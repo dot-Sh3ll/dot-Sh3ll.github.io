@@ -197,7 +197,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
     manquée ouvre l'étape à revoir ; terminée après une manche sans faute. Moteur `suiteLab(id, X, dessin, états, {libre})`.
   - *Défi d'entrée* : en tête de chaque chapitre (2 à 8), « Vous connaissez déjà ? Essayez » ouvre la consolidation du chapitre (`DEFI`). Réussie au
     premier essai (`ST.rate` garde les essais manqués), les étapes du chapitre sont terminées (`ST.connu`) et ses pièges s'affichent sous le bilan.
-  - *Reprise* : deux entrées hors parcours et hors progression, section « Vous y avez déjà joué ? » (nom choisi par Paul, 30/11/2026 ; affichée en tête du sommaire, ouverte par défaut, sans changer les numéros ; à reprendre pour les autres jeux), annoncées sur la première étape : `reprise` « Je connais déjà, je reviens »
+  - *Reprise* : deux entrées hors parcours et hors progression, section « Vous avez déjà joué à ce jeu ? » (EN « Have you played this game before? » ; noms choisis par Paul, 30/11/2026 ; affichée en tête du sommaire, ouverte par défaut, sans changer les numéros), annoncées sur la première étape : `reprise` « Oui, et j'ai besoin de me rafraîchir la mémoire » (EN « Yes, and I need a refresher »)
     (14 situations) et `avant-de-jouer` (5 questions). `situations()` les compose à partir des consolidations et des cas des étapes ; `PARC.rp`.
   - *Retour après 18 h et plus* (`ST.vu`, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer (`RV`).
   - *Points d'arrêt* : une ligne en fin de chapitre (« bon endroit pour s'arrêter »), et l'invitation à jouer après l'épreuve.
@@ -222,6 +222,8 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Vocabulaire : « Limite de cartes en main » partout (choix de Paul). La règle s'affiche après une mauvaise réponse aussi.
   **Reste (mises en ligne 2 et 3)** : tour montré, combat montré, « Votre premier tour, seul », consolidations des chapitres 3 à 8, puis lot 4
   (avec « Vous y avez déjà joué ? » en tête du sommaire). Écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension) pas encore faits.
+- **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
+  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis. À faire : Mage Knight (avec son lot 4), Puerto Rico, Imperium.
 - Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues

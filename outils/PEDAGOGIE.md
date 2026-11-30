@@ -61,7 +61,7 @@ Aeon's End n'a pas de partie « Apprendre » : pas concerné.
   chaque ligne manquée ouvre l'étape à revoir. Jamais de « Félicitations, vous savez jouer ! » sur un simple quiz.
 - **Défi d'entrée** en tête de chaque chapitre : « Vous connaissez déjà ? Essayez » ouvre la consolidation du chapitre. Réussie au premier essai,
   le chapitre est tenu pour connu ; ses pièges s'affichent quand même (ils ne se sautent jamais). Manquée : parcours normal, sans commentaire.
-- **Reprise** : « Je connais déjà, je reviens » (10 à 15 situations couvrant noyau et pièges, chaque échec ouvre la seule étape concernée) et
+- **Reprise, dans chaque tutoriel (demande de Paul)** : chapitre « Vous avez déjà joué à ce jeu ? » en tête du sommaire, ouvert par défaut ; « Oui, et j'ai besoin de me rafraîchir la mémoire » (10 à 15 situations couvrant noyau et pièges, chaque échec ouvre la seule étape concernée) et
   « Avant de jouer » (squelette du tour + 3 à 5 pièges). Hors parcours, rien d'enregistré.
 - **Retour après une absence** : trois questions sur des étapes terminées, que l'on peut passer mais pas supprimer.
 - **Points d'arrêt** : une ligne en fin de chapitre (« bon endroit pour s'arrêter, reprendre demain fixe mieux »), invitation à jouer dans les jours
