@@ -32,8 +32,8 @@ Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille cha
 index.html            accueil, page SOURCE (FR + EN écrits à la main) : on ne modifie que celle-ci
 en/                   accueil anglais GÉNÉRÉ depuis index.html par seo.py (ne pas modifier) ; de/ : redirection vers /en/
 <appli>/index.html    appli en français ; <appli>/en.html : anglais (même dossier = même jeu)
-commun/               socle partagé : tokens.css (jetons), composants.css (barre du site, onglets, pied, encart fiches),
-                      polices.css + polices/ (woff2 hébergés, plus de Google Fonts)
+commun/               socle partagé : tokens.css (jetons), composants.css (barre du site, onglets, pied, encart fiches, recherche),
+                      polices.css + polices/ (woff2 hébergés, plus de Google Fonts), sauvegarde.js, recherche.js (recherche dans les tutoriels)
 fiches/               PDF à imprimer (nom sans espaces ni accents ; version anglaise à part)
 img/og/               images de partage 1200×630 (og_images.py) ; icons/ : icônes PWA
 sw.js, manifest.webmanifest   PWA ; liste du cache et version écrites par outils/site/sw.py
@@ -49,7 +49,7 @@ Applis (registre : `outils/site/jeux.json`) :
 | `mage-knight` | mk | `#7db7ef` bleu | Marcellus | FR EN | **format commun** : `outils/mage-knight/` + `build.sh` (assembleur, schémas, thème, précisions) |
 | `imperium` | imp | `#ec7f6d` corail | Cinzel / Marcellus | FR EN | **format commun** : `outils/imperium/` + `build.sh` (assembleur, schémas, thème) |
 | `aeons-end` | ae | `#c495f5` violet | Marcellus | FR EN | **format commun** : `outils/aeons-end/` + `build.sh` ; FR et EN à la main (allemand retiré le 26/11/2026, `de.html` renvoie vers `en.html`) |
-| `puerto-rico` | pr | `#e2cc9f` sable | Fraunces | FR EN | **format commun** : `outils/puerto-rico/` + `assembler.py puerto-rico` |
+| `puerto-rico` | pr | `#e2cc9f` sable | Fraunces | FR EN | **format commun** : `outils/puerto-rico/` + `build.sh` (assembleur puis schémas : sans `schemas.py`, les 2 schémas disparaissent) |
 | `nemesis` | nr | `#9bd33a` vert acide | Rajdhani | FR EN | **format commun** : `outils/nemesis/` (`page.html`, `i18n/`, `contenu/<langue>/`) + `assembler.py nemesis` |
 
 Chaque jeu garde **sa police de titre et son thème** (clair ou sombre). L'expérience est commune : même barre du site,
@@ -85,6 +85,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 | `/*precisions*/…/*/precisions*/` (script de Mage Knight) | `outils/mage-knight/precisions.py` | encadré « À ne pas oublier », bloc replié « Précisions (n) » par chapitre, chapitre facultatif « Cas épineux » (partie « Pour aller plus loin », après le Glossaire) |
 | `<!--schemas-->…<!--/schemas-->` | `outils/site/schemas.py` | schémas SVG des tutoriels Mage Knight, Imperium, Puerto Rico, insérés sous les règles du chapitre |
 | `<!--PARTAGE:fichier-->` (dans `page.html`) | `outils/site/assembler.py` | morceau commun lu dans `outils/site/partage/` : `expliquer.js` (moteur du mode « Expliquer le jeu ») et `expliquer.css` |
+| `<!--COMMUN:fichier.js-->` (dans `page.html`) | `outils/site/assembler.py` | balise `<script defer>` vers `commun/fichier.js` avec son empreinte (`recherche.js`) |
 | `<!--theme-->…<!--/theme-->`, `#lrmp-theme`, `#theme-js` | `outils/site/theme.py` | bouton de thème clair / sombre d'Imperium, Aeon's End et Mage Knight (palettes : `outils/site/themes/<code>.css`) |
 
 ## Mode « Expliquer le jeu » (onglet après « Apprendre », dans toutes les applis sauf Aeon's End)
@@ -128,6 +129,22 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   l'ordre « but → matériel → rythme → tour → menaces → fin ».
 - Ligne de durée sous l'introduction (`ex_duree` dans `i18n/<langue>.json` + `<p class="lrmp-ex-duree">` dans `page.html`, Nemesis seulement
   pour l'instant : « Durée estimée de l'explication : environ 8 minutes ») : à proposer pour chaque jeu une fois validé, avec la durée donnée par Paul.
+
+## Recherche dans les tutoriels (30/11/2026 ; Nemesis, Puerto Rico, Imperium, Mage Knight, FR et EN)
+
+- Un champ « Rechercher une règle… » en tête du sommaire d'« Apprendre » (touche `/` pour y aller, Échap pour effacer). Pendant la frappe, les
+  résultats remplacent le chapitre : les points de règle, lignes de tableau et définitions qui contiennent le mot, en entier, groupés par chapitre,
+  mot surligné ; le sommaire ne garde que les chapitres trouvés, avec le nombre de passages. Un clic ouvre le chapitre sur le passage (cadre jaune),
+  tous les mots y sont surlignés et une barre en bas de l'écran donne « ← Résultats », occurrence précédente / suivante, « × ».
+- Recherche sans accents ni majuscules, par début de mot (« bless » trouve Blessure, blessé), pluriels ramenés au singulier, plusieurs mots = tous
+  présents dans le même passage, mots vides ignorés ; si aucun mot ne commence ainsi, on cherche à l'intérieur des mots. Mini-jeux et quiz exclus.
+- Code : `commun/recherche.js` (moteur, textes FR et EN, rien d'enregistré dans le navigateur) + section « recherche » de `commun/composants.css`.
+  Chaque `page.html` décrit son tutoriel dans `window.LRMP_RECH` (champ, zone, lecture, `chapitres()`, `ouvrir`, `racine`, `courant` ; voir l'en-tête
+  du script), masque son sommaire sous `html.lrmp-rech-q` et son chapitre sous `html.lrmp-rech-r`, et charge le script par `<!--COMMUN:recherche.js-->`.
+  Imperium lit ses étapes dans la page (`window.IMP_TUTO`, posé dans `contenu/<langue>/ateliers.js`) ; Mage Knight repose le champ dans le sommaire à chaque affichage.
+- Après une modification de `commun/recherche.js` : reconstruire les quatre applis (`build.sh`, nouvelle empreinte) puis `seo.py`.
+  Après une modification du CSS : `chrome.py` sur chaque appli puis `seo.py` (règle des feuilles communes).
+- Pistes non faites : chercher aussi dans l'aide-mémoire ; à proposer à Paul.
 
 ## Langues
 
@@ -257,9 +274,10 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 ## À faire (par ordre d'intérêt)
 
-0. **Prochaine étape (choix de Paul, 30/11/2026)** : repasse sur la pédagogie des tutoriels (« Apprendre ») et du mode « Expliquer le jeu »
-   de toutes les applis, d'après un document que Paul va transmettre. Attendre ce document ; le lire en entier ; proposer d'abord
-   la liste des changements par appli à Paul, puis travailler un jeu à la fois (captures avec `expliquer.py`, validation écran par écran).
+0. **Prochaine étape (choix de Paul, 30/11/2026)** : repasse sur la pédagogie des tutoriels (« Apprendre ») et des aide-mémoire
+   de toutes les applis, d'après le document de Paul « Apprendre les règles d'un jeu : lignes directrices de conception »
+   (Claude Doc, https://claude.ai/artifact/A1kv9oHyH4hRRcbFZiumqe ; lire d'abord sa section 17 pour une appli existante). Proposer d'abord
+   la liste des changements par appli à Paul, puis travailler un jeu à la fois (captures, validation écran par écran).
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).

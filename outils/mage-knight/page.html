@@ -143,6 +143,12 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .stack:empty{display:none}
 .app-tuto #side-nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;max-height:92vh;overflow:auto}
 .app-tuto #side-nav[hidden],.app-tuto #c-top[hidden],.app-tuto #c-bot[hidden]{display:none}
+/* recherche (commun/recherche.js) : le sommaire laisse la place aux chapitres trouvés, les résultats remplacent le chapitre */
+.app-tuto #side-nav #lrmp-rech{margin:8px 0 6px;flex:1 0 100%}
+.lrmp-rech-q .app-tuto #side-nav>.part,.lrmp-rech-q .app-tuto #side-nav>button{display:none}
+.lrmp-rech-r .app-tuto .coursemain>:not(#lrmp-rech-zone){display:none!important}
+.app-tuto #lrmp-rech-zone .lrmp-rech-res{padding-top:8px}
+@media (max-width:900px){.app-tuto #side-nav #lrmp-rech .lrmp-rech-bilan,.app-tuto #side-nav #lrmp-rech .lrmp-rech-chaps{display:none}}
 .app-tuto #side-nav button{display:flex;gap:8px;align-items:baseline;text-align:left;border:0;background:none;padding:5px 8px;border-radius:6px;font-size:.95rem}
 .app-tuto #side-nav button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .app-tuto #side-nav button.cur{background:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -413,6 +419,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
   <div class="courselay" id="courselay">
   <nav id="side-nav" aria-label="{{sommaire}}"></nav>
   <div class="coursemain">
+  <div id="rech-zone"></div>
   <div id="c-top" class="stack"></div>
   <div id="ch1">
 
@@ -463,7 +470,15 @@ const APPROOT=document.getElementById("app-tuto");const $=s=>APPROOT.querySelect
 
 <!--CONTENU:ateliers-->
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};
+/* recherche dans le tutoriel (commun/recherche.js). Le sommaire est réécrit à chaque affichage : le champ y est reposé, sous la progression. */
+const RECH=document.createElement('div');
+{const nav0=renderNav;renderNav=function(){nav0();const b=$('#side-nav .barlabel');if(b)b.after(RECH)}}
+window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox',
+ chapitres:()=>COURSE.map((T,i)=>({id:i,n:i+1,partie:T.part,titre:T.h,court:T.t,
+  html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`)+(typeof precis==='function'?precis(T):'')})),
+ ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel'),courant:()=>TI};
 function render(){const free=CH==='free';
+  if(free&&window.LRMP_RECH.effacer)window.LRMP_RECH.effacer();
   if(S&&BOARD>=0&&BOARD!==7&&LESSONS[BOARD].ok(S))winCase('L'+BOARD);
   if(free&&BOARD!==7){BOARD=7;setupBoard(7)}
   $('#side-nav').hidden=free;$('#c-top').hidden=free;$('#c-bot').hidden=free;$('#courselay').classList.toggle('free',free);
@@ -510,6 +525,7 @@ const APPROOT=document.getElementById("app-comp");const $=s=>APPROOT.querySelect
 S=load()||blank();render();
 
 })();</script>
+<!--COMMUN:recherche.js-->
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];
  function show(m){if(!modes.includes(m))m='jouer';document.documentElement.setAttribute('data-mode',m);document.getElementById('app-tuto').hidden=m!=='apprendre'&&m!=='libre';if(window.mkChap)window.mkChap(m==='libre'?'free':'course');document.getElementById('app-comp').hidden=m!=='jouer';document.getElementById('app-aide').hidden=m!=='aide';document.getElementById('app-ex').hidden=m!=='expliquer';

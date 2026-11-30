@@ -113,6 +113,11 @@ nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;
   .tocbtn{display:block}
 }
 main.read{padding:26px 0 90px;min-width:0}
+/* recherche (commun/recherche.js) : le sommaire laisse la place aux chapitres trouvés, les résultats remplacent le chapitre */
+.readcol{min-width:0}
+.lrmp-rech-q .toc #toclist,.lrmp-rech-q .toc .tocbtn{display:none}
+.lrmp-rech-r #read{display:none}
+@media (max-width:860px){nav #lrmp-rech .lrmp-rech-bilan,nav #lrmp-rech .lrmp-rech-chaps{display:none}}
 section.ch{display:none;max-width:760px}
 section.ch.on{display:block}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
@@ -329,7 +334,7 @@ h1{font-weight:700;text-transform:uppercase}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=e93af5fa">
+<link rel="stylesheet" href="../commun/composants.css?v=3ebbe82f">
 <!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -372,10 +377,11 @@ h1{font-weight:700;text-transform:uppercase}
     <p class="merci">With the official FAQ clarifications (v1.2).</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
+    <div id="rech"></div>
     <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show contents</button>
     <ol id="toclist"></ol>
   </nav>
-  <main class="read" id="read"></main>
+  <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
 
 <div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>Teach the game</h1><p>A guide for teaching the game at the table in about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later.</p><p class="lrmp-ex-duree">Estimated teaching time: about 8 minutes.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
@@ -1224,8 +1230,13 @@ $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('nemr-theme',th);app
 aide();salles();
 const h=location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
 if(!CH.some(c=>c.id===h))tab(LS.get('nemr-tab','learn'));
+/* ---------- recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche ---------- */
+window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entier:'.rcard',
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure><figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`<h3>Clarifications</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur};
 })();
 </script>
+<script src="../commun/recherche.js?v=2fd6db308a" defer></script>
 <footer class="page small muted" style="padding-top:0">Free, unofficial fan-made game aid, not affiliated with Awaken Realms or its partner publishers. Nemesis: Retaliation © Awaken Realms. Rules summarised from the English rulebook and the Rooms help sheet. Thanks to <a href="https://boardgamegeek.com/profile/Bernaar" rel="noopener">Bernaar</a> for <a href="https://boardgamegeek.com/thread/3718303/article/48230420#48230420" rel="noopener">their round-up of rules questions</a> and to <a href="https://boardgamegeek.com/profile/_Tiberias_" rel="noopener">Antoine Prono</a> for <a href="https://boardgamegeek.com/thread/3697212/faq-francaise-pour-nemesis-retaliation" rel="noopener">the French FAQ</a> on BoardGameGeek.</footer>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>

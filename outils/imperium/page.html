@@ -141,6 +141,11 @@ dl.glo dd{margin:2px 0 0}
 .tok i.e{background:var(--mat);border-radius:50%}
 .tok i.off{background:var(--sunk);border:1px dashed var(--line)}
 .menu{display:none}
+/* recherche (commun/recherche.js) : le sommaire laisse la place aux étapes trouvées, les résultats remplacent l'étape */
+.lrmp-rech-q #nav #toc,.lrmp-rech-q #nav .menu{display:none!important}
+.lrmp-rech-r #main>section.ch{display:none!important}
+#nav #lrmp-rech{margin:12px 0 10px}
+@media (max-width:860px){#nav #lrmp-rech .lrmp-rech-bilan,#nav #lrmp-rech .lrmp-rech-chaps{display:none}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
   nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -452,10 +457,11 @@ button.natb.sel small{color:inherit}
   <p class="brand">{{apprendre_titre}}<small>{{apprendre_sous_titre}}</small></p>
   <div class="bar"><i id="bar"></i></div>
   <p class="barlabel" id="barlabel"></p>
+  <div id="rech"></div>
   <button class="menu" id="menu" type="button">{{afficher_sommaire}}</button>
   <ol id="toc"></ol>
 </nav>
-<main id="main"></main>
+<main id="main"><div id="rech-zone"></div></main>
 </div></div>
 <div class="tab" id="tab-solo"><p id="hd"></p><div class="wrap">
   <section class="panel" aria-live="polite"><h2 id="title">{{nouvelle_partie}}</h2><ul id="log"></ul><div id="prompt"></div></section>
@@ -482,5 +488,16 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);
 <!--CONTENU:glossaire-->
 
 </script>
+<script>
+/* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque étape est lu dans la page, où toutes les étapes sont déjà écrites */
+(function(){const T=window.IMP_TUTO,q=s=>document.querySelector(s);if(!T)return;
+window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone',
+ chapitres:()=>T.STEPS.map((s,i)=>({id:s.id,n:i+1,titre:s.t,html:q('#s-'+s.id).innerHTML})),
+ ouvrir:id=>T.go(id),racine:()=>q('#s-'+T.cur()),courant:()=>T.cur(),
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},
+     en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
+})();
+</script>
+<!--COMMUN:recherche.js-->
 </body>
 </html>

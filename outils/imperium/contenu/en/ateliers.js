@@ -394,7 +394,7 @@ function labNations(){
   $('#nats').innerHTML=NATS.map(n=>`<div class="nat"><h3>${n[0]}</h3><div class="meta"><span class="stars" aria-label="Complexity ${n[1]} of 5">${'★'.repeat(n[1])}${'☆'.repeat(5-n[1])}</span> · ${n[2]}</div><p>${n[3]}</p>${n[4]?`<p><b>${n[4]}</b></p>`:''}</div>`).join('');
 }
 
-build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
+build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;window.IMP_TUTO={STEPS,go,cur:()=>STEPS.some(s=>s.id===store.step)?store.step:STEPS[0].id};
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
  const EXTRA={'Countdown':'Normal end of the game. Triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by a card effect. In solo, also when the Bot\'s Dynasty deck runs out or it gains King of Kings. Finish the round, play one last round, then count the points.',

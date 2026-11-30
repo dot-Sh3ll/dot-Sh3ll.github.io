@@ -10,6 +10,8 @@ Sources dans outils/<dossier>/ :
   ou, pour une appli en plusieurs morceaux, page.html contient des emplacements nommés <!--CONTENU:nom-->,
   remplis par contenu/<langue>/nom.js ou nom.html (même règle : un morceau absent reprend l'anglais). Ex. : outils/nemesis.
   <!--PARTAGE:fichier--> : morceau commun à toutes les applis, lu dans outils/site/partage/ (ex. expliquer.js, expliquer.css).
+  <!--COMMUN:fichier.js--> : script commun servi depuis commun/ (ex. recherche.js), remplacé par sa balise <script defer> avec
+                         l'empreinte du fichier ; après une modification du script, reconstruire les applis qui l'utilisent.
 Réglages lus dans outils/site/jeux.json (entrée <dossier>) : code, couleur, police.
 
 Une page est écrite pour chaque fichier i18n/<langue>.json : <dossier>/index.html (fr), <dossier>/<langue>.html.
@@ -17,7 +19,7 @@ Les clés manquantes reprennent l'anglais (puis le français) et sont signalées
 Puis : langue (lang.py), en-tête et feuilles communes (chrome.py), PWA (pwa.py), pied de page (pied.py), fiches (fiches.py).
 Relancer ensuite outils/site/seo.py.
 """
-import glob, json, os, re, subprocess, sys
+import glob, hashlib, json, os, re, subprocess, sys
 
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
@@ -89,6 +91,10 @@ def main():
         # morceaux partagés par toutes les applis (outils/site/partage/, ex. le mode « Expliquer le jeu »)
         s = re.sub(r"<!--PARTAGE:([a-z0-9_.-]+)-->",
                    lambda m: open(os.path.join(H, "partage", m.group(1)), encoding="utf-8").read().strip(), s)
+        # scripts communs servis depuis commun/ (ex. la recherche dans les tutoriels) : chargés à part, avec leur empreinte
+        s = re.sub(r"<!--COMMUN:([a-z0-9_.-]+\.js)-->",
+                   lambda m: '<script src="../commun/%s?v=%s" defer></script>' % (m.group(1), hashlib.sha1(
+                       open(os.path.join(H, "..", "..", "commun", m.group(1)), "rb").read()).hexdigest()[:10]), s)
         out =os.path.join(d, page_file(c))
         open(out, "w", encoding="utf-8").write(s)
         print("ok", out)

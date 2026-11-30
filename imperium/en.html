@@ -166,6 +166,11 @@ dl.glo dd{margin:2px 0 0}
 .tok i.e{background:var(--mat);border-radius:50%}
 .tok i.off{background:var(--sunk);border:1px dashed var(--line)}
 .menu{display:none}
+/* recherche (commun/recherche.js) : le sommaire laisse la place aux étapes trouvées, les résultats remplacent l'étape */
+.lrmp-rech-q #nav #toc,.lrmp-rech-q #nav .menu{display:none!important}
+.lrmp-rech-r #main>section.ch{display:none!important}
+#nav #lrmp-rech{margin:12px 0 10px}
+@media (max-width:860px){#nav #lrmp-rech .lrmp-rech-bilan,#nav #lrmp-rech .lrmp-rech-chaps{display:none}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
   nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -539,7 +544,7 @@ button.natb.sel small{color:inherit}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=e93af5fa">
+<link rel="stylesheet" href="../commun/composants.css?v=3ebbe82f">
 <!--/commun-->
 <style id="sitehead-css-imp">
 html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
@@ -603,10 +608,11 @@ header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(
   <p class="brand">Learn the rules<small>Based on the Imperium: Horizons rulebook (19 July 2026 version)</small></p>
   <div class="bar"><i id="bar"></i></div>
   <p class="barlabel" id="barlabel"></p>
+  <div id="rech"></div>
   <button class="menu" id="menu" type="button">Show contents</button>
   <ol id="toc"></ol>
 </nav>
-<main id="main"></main>
+<main id="main"><div id="rech-zone"></div></main>
 </div></div>
 <div class="tab" id="tab-solo"><p id="hd"></p><div class="wrap">
   <section class="panel" aria-live="polite"><h2 id="title">New game</h2><ul id="log"></ul><div id="prompt"></div></section>
@@ -1352,7 +1358,7 @@ function labNations(){
   $('#nats').innerHTML=NATS.map(n=>`<div class="nat"><h3>${n[0]}</h3><div class="meta"><span class="stars" aria-label="Complexity ${n[1]} of 5">${'★'.repeat(n[1])}${'☆'.repeat(5-n[1])}</span> · ${n[2]}</div><p>${n[3]}</p>${n[4]?`<p><b>${n[4]}</b></p>`:''}</div>`).join('');
 }
 
-build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
+build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;window.IMP_TUTO={STEPS,go,cur:()=>STEPS.some(s=>s.id===store.step)?store.step:STEPS[0].id};
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
  const EXTRA={'Countdown':'Normal end of the game. Triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by a card effect. In solo, also when the Bot\'s Dynasty deck runs out or it gains King of Kings. Finish the round, play one last round, then count the points.',
@@ -2605,6 +2611,17 @@ document.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>show(+b.data
 })();
 
 </script>
+<script>
+/* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque étape est lu dans la page, où toutes les étapes sont déjà écrites */
+(function(){const T=window.IMP_TUTO,q=s=>document.querySelector(s);if(!T)return;
+window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone',
+ chapitres:()=>T.STEPS.map((s,i)=>({id:s.id,n:i+1,titre:s.t,html:q('#s-'+s.id).innerHTML})),
+ ouvrir:id=>T.go(id),racine:()=>q('#s-'+T.cur()),courant:()=>T.cur(),
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},
+     en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
+})();
+</script>
+<script src="../commun/recherche.js?v=2fd6db308a" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>
 <a href="../?app=Imperium#avis">💌 Report a problem</a>
