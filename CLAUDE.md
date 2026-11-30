@@ -197,7 +197,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
     manquée ouvre l'étape à revoir ; terminée après une manche sans faute. Moteur `suiteLab(id, X, dessin, états, {libre})`.
   - *Défi d'entrée* : en tête de chaque chapitre (2 à 8), « Vous connaissez déjà ? Essayez » ouvre la consolidation du chapitre (`DEFI`). Réussie au
     premier essai (`ST.rate` garde les essais manqués), les étapes du chapitre sont terminées (`ST.connu`) et ses pièges s'affichent sous le bilan.
-  - *Reprise* : deux entrées hors parcours et hors progression, section « Vous y avez déjà joué ? » (nom choisi par Paul, 30/11/2026 ; à reprendre pour les autres jeux), annoncées sur la première étape : `reprise` « Je connais déjà, je reviens »
+  - *Reprise* : deux entrées hors parcours et hors progression, section « Vous y avez déjà joué ? » (nom choisi par Paul, 30/11/2026 ; affichée en tête du sommaire, ouverte par défaut, sans changer les numéros ; à reprendre pour les autres jeux), annoncées sur la première étape : `reprise` « Je connais déjà, je reviens »
     (14 situations) et `avant-de-jouer` (5 questions). `situations()` les compose à partir des consolidations et des cas des étapes ; `PARC.rp`.
   - *Retour après 18 h et plus* (`ST.vu`, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer (`RV`).
   - *Points d'arrêt* : une ligne en fin de chapitre (« bon endroit pour s'arrêter »), et l'invitation à jouer après l'épreuve.
