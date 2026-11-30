@@ -1,5 +1,5 @@
 {
- "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 3 premiers sont affichés, le premier nourrit aussi la pastille sous le titre (texte court dans `court`). Après modification : python3 outils/site/nouveautes.py puis seo.py.",
+ "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 3 premiers sont affichés (`court` ne sert plus : la pastille a été remplacée par les deux cartes, sous l'accroche). Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
   {"date": "2026-11-30", "lien": "nemesis/",
    "court": {"fr": "Nemesis : un tutoriel en 8 chapitres, avec des exercices sans guidage", "en": "Nemesis: a tutorial in 8 chapters, with unguided exercises"},

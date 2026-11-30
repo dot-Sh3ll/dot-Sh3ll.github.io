@@ -83,21 +83,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero h1 em{font-style:italic}
 .hero p{margin:0;color:var(--muted);max-width:640px}
 .hero p.accroche{color:#e4e1da;font-size:clamp(1.08rem,1.9vw,1.4rem);line-height:1.45;margin:0 0 10px;max-width:820px}
-.neuf{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;max-width:100%;margin:10px 0 0;padding:6px 16px 6px 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35;transition:border-color .18s ease}
-.neuf:hover{border-color:var(--gold)}
-.neuf i{flex:none;align-self:center;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(255,190,4,.16)}
-.neuf b{color:var(--gold);font-weight:700}.neuf time{color:var(--faint);font-size:.86rem;white-space:nowrap}
-.actu{display:grid;grid-template-columns:3fr 2fr;gap:18px;margin:56px 0 0;scroll-margin-top:170px}
+.actu{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin:22px 0 0}
 body.filtre .actu{display:none}
-.actu-c{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px 22px}
-.actu-c h3{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0 0 12px}
-.actu-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.actu-c li{display:grid;grid-template-columns:62px 1fr;gap:10px;color:var(--muted);font-size:.96rem}
+.actu-c{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 22px 18px}
+.actu-c h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0 0 10px}
+.actu-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.actu-c li{display:grid;grid-template-columns:58px 1fr;gap:10px;color:var(--muted);font-size:.93rem;line-height:1.45}
 .actu-c li time{color:var(--faint);font-size:.84rem;font-weight:600;padding-top:2px;white-space:nowrap}
 .actu-c li b{color:var(--ink);font-weight:600}.actu-c a{color:var(--gold)}
 .avenir li{grid-template-columns:14px 1fr}.avenir li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;border:1.5px solid var(--gold)}
-.avenir p{margin:14px 0 0;color:var(--faint);font-size:.9rem}
-@media (max-width:760px){.actu{grid-template-columns:1fr;margin-top:40px}.actu-c{padding:18px 18px 20px}}
+.hero .avenir p{margin:12px 0 0;max-width:none;color:var(--faint);font-size:.88rem}
+/* téléphone : les deux cartes côte à côte, à faire glisser (la seconde dépasse à droite), pour ne pas repousser les jeux d'un écran */
+@media (max-width:760px){.actu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:16px -16px 0 0;padding-right:16px;scrollbar-width:none}.actu::-webkit-scrollbar{display:none}.actu-c{flex:0 0 86%;scroll-snap-align:start;padding:14px 16px 16px}.actu-c li{grid-template-columns:1fr;gap:1px;font-size:.9rem}.avenir li{grid-template-columns:14px 1fr;gap:8px}}
 
 /* --- recherche et filtres --- */
 .filters{position:sticky;top:81px;z-index:5;margin:0 0 30px;padding:10px 0;background:rgba(13,15,22,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -239,7 +236,10 @@ footer p{margin:0 0 6px}
 <section class="wrap hero">
   <h1><span class="fr">Apprenez le jeu <em>en jouant</em>.</span><span class="en">Learn the game <em>by playing it</em>.</span></h1>
   <p class="accroche"><span class="fr">Tutoriels interactifs, mini-jeux et quiz : à la fin, vous saurez jouer, sans rouvrir le livret ni interroger une IA en pleine partie.</span><span class="en">Interactive tutorials, mini-games and quizzes: by the end, you'll know how to play, with no need to reopen the rulebook or ask an AI mid-game.</span></p>
-  <!--neuf--><a class="neuf" href="#actu"><i aria-hidden="true"></i><b><span class="fr">Nouveau</span><span class="en">New</span></b><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span class="neuf-t"><span class="fr">Nemesis : un tutoriel en 8 chapitres, avec des exercices sans guidage</span><span class="en">Nemesis: a tutorial in 8 chapters, with unguided exercises</span></span></a><!--/neuf-->
+  <!--neuf--><section class="actu" id="actu" aria-labelledby="actu-t">
+    <div class="actu-c"><h3 id="actu-t"><span class="fr">Quoi de neuf</span><span class="en">What's new</span></h3><ul><li><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span><span class="fr"><b>Nemesis: Retaliation</b> : le tutoriel est repensé en 8 chapitres courts, avec un tour montré pas à pas, un exercice sans guidage à la fin de chaque chapitre et une épreuve finale.</span><span class="en"><b>Nemesis: Retaliation</b>: the tutorial has been rebuilt in 8 short chapters, with a turn shown step by step, an unguided exercise at the end of each chapter and a final test.</span> <a href="../nemesis/"><span class="fr">Voir</span><span class="en">See it</span></a></span></li><li><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span><span class="fr"><b>Recherche dans les tutoriels</b> : tapez un mot, retrouvez le point de règle (Nemesis, Puerto Rico, Imperium, Mage Knight).</span><span class="en"><b>Search inside the tutorials</b>: type a word, find the rule (Nemesis, Puerto Rico, Imperium, Mage Knight).</span></span></li><li><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span><span class="fr"><b>Aide-mémoire</b> : un bloc « À ne pas oublier » dans les quatre jeux, pour ce que rien sur la table ne rappelle.</span><span class="en"><b>Reference tabs</b>: a "Don't forget" block in all four games, for what nothing on the table reminds you of.</span></span></li></ul></div>
+    <div class="actu-c avenir"><h3><span class="fr">À venir</span><span class="en">What's next</span></h3><ul><li><span><span class="fr">La même refonte du tutoriel pour <b>Puerto Rico</b>, <b>Mage Knight</b> et <b>Imperium</b>.</span><span class="en">The same tutorial overhaul for <b>Puerto Rico</b>, <b>Mage Knight</b> and <b>Imperium</b>.</span></span></li><li><span><span class="fr">Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, dans ces trois jeux.</span><span class="en">The <b>"Teach the game"</b> mode, for presenting the rules at the table, in those three games.</span></span></li></ul><p><span class="fr">Une idée, un jeu à proposer ?</span><span class="en">An idea, a game to suggest?</span> <a href="#avis"><span class="fr">Dites-le-moi</span><span class="en">Tell me</span></a>.</p></div>
+  </section><!--/neuf-->
   <!--soon--><!--/soon-->
 </section>
 
@@ -404,10 +404,7 @@ footer p{margin:0 0 6px}
     <p class="empty" data-empty hidden><span class="fr">Pas encore de fiche pour cette recherche.</span><span class="en">No printable matches your search yet.</span></p>
   </div>
 
-  <!--actu--><section class="actu" id="actu" aria-labelledby="actu-t">
-    <div class="actu-c"><h3 id="actu-t"><span class="fr">Quoi de neuf</span><span class="en">What's new</span></h3><ul><li><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span><span class="fr"><b>Nemesis: Retaliation</b> : le tutoriel est repensé en 8 chapitres courts, avec un tour montré pas à pas, un exercice sans guidage à la fin de chaque chapitre et une épreuve finale.</span><span class="en"><b>Nemesis: Retaliation</b>: the tutorial has been rebuilt in 8 short chapters, with a turn shown step by step, an unguided exercise at the end of each chapter and a final test.</span> <a href="../nemesis/"><span class="fr">Voir</span><span class="en">See it</span></a></span></li><li><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span><span class="fr"><b>Recherche dans les tutoriels</b> : tapez un mot, retrouvez le point de règle (Nemesis, Puerto Rico, Imperium, Mage Knight).</span><span class="en"><b>Search inside the tutorials</b>: type a word, find the rule (Nemesis, Puerto Rico, Imperium, Mage Knight).</span></span></li><li><time datetime="2026-11-30"><span class="fr">30 nov.</span><span class="en">Nov 30</span></time><span><span class="fr"><b>Aide-mémoire</b> : un bloc « À ne pas oublier » dans les quatre jeux, pour ce que rien sur la table ne rappelle.</span><span class="en"><b>Reference tabs</b>: a "Don't forget" block in all four games, for what nothing on the table reminds you of.</span></span></li></ul></div>
-    <div class="actu-c avenir"><h3><span class="fr">À venir</span><span class="en">What's next</span></h3><ul><li><span><span class="fr">La même refonte du tutoriel pour <b>Puerto Rico</b>, <b>Mage Knight</b> et <b>Imperium</b>.</span><span class="en">The same tutorial overhaul for <b>Puerto Rico</b>, <b>Mage Knight</b> and <b>Imperium</b>.</span></span></li><li><span><span class="fr">Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, dans ces trois jeux.</span><span class="en">The <b>"Teach the game"</b> mode, for presenting the rules at the table, in those three games.</span></span></li></ul><p><span class="fr">Une idée, un jeu à proposer ?</span><span class="en">An idea, a game to suggest?</span> <a href="#avis"><span class="fr">Dites-le-moi</span><span class="en">Tell me</span></a>.</p></div>
-  </section><!--/actu-->
+  <!--actu--><!--/actu-->
 
   <section class="about">
     <div class="me">

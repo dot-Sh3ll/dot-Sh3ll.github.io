@@ -64,7 +64,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   sur téléphone (≤ 640 px) icône « mp » + « Less Rules, More Play » sur deux lignes en Fraunces (masqué ≤ 360 px). À droite : FR · EN soulignés en jaune,
   trait de 2 px, « Offrir un café » + tasse SVG à droite (tasse seule sur téléphone, `TASSE` dans `chrome.py`). `--sitehead-h` : 81 px, 65 px sur téléphone.
 - **Polices hors applis** : titres en Fraunces 600 (italique dans `commun/polices/fraunces-italic-*`), texte Figtree. Les applis gardent leurs polices et thèmes.
-- **Accueil** : titre « Apprenez le jeu *en jouant*. » ; sous l'accroche, la pastille « Nouveau » (30/11/2026, à la place des quatre atouts) ; recherche + menu « Tous les jeux » (`<select id="jeu">`, remplace les boutons par jeu ; `?jeu=` marche
+- **Accueil** : titre « Apprenez le jeu *en jouant*. » ; sous l'accroche, les cartes « Quoi de neuf » et « À venir » (30/11/2026, à la place des quatre atouts) ; recherche + menu « Tous les jeux » (`<select id="jeu">`, remplace les boutons par jeu ; `?jeu=` marche
   toujours ; `accueil.py` y ajoute les nouveaux jeux) ; bio « Qui suis-je ? » (27/11 : ancien responsable UX design, association à Strasbourg) ; cartes d'applis et fiches **sans émojis** (27/11/2026 ; `glyphe` et `icone` restent dans les JSON d'`accueil.py`, non affichés), cartes d'applis sur fond sombre, bordure et lueur intérieure de la couleur du jeu, halo et petits points
   en dégradé depuis le bas ; fiches au même style, halo depuis la droite (depuis le bas sur téléphone), bouton « ⬇ PDF », nombre de pages à la ligne (`<br>`).
 - Maquettes : artefact Design « Less Rules, More Play · maquette du nouveau logo » (https://claude.ai/artifact/6kzgCKHjFaG5YpiGCrQ2SZ), propositions de cartes A à F.
@@ -343,11 +343,11 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    questions de production), lot 4 (défi d'entrée, parcours de reprise, tour complet sans aide). Un jeu à la fois, validation sur captures.
 
 0 bis. **« Quoi de neuf » et « À venir » sur l'accueil (demande de Paul, 30/11/2026, en ligne ; but : montrer que le site est actif)** :
-   une pastille « Nouveau · date · une phrase » sous l'accroche (elle remplace la liste des quatre atouts, retirée avec l'accord de Paul) qui mène
-   à une section en deux cartes, « Quoi de neuf » (3 entrées datées) et « À venir », placée après les fiches, avant « Qui suis-je ? » ; masquée
-   pendant une recherche ou un filtre. Source : `outils/site/accueil/nouveautes.json`, puis `python3 outils/site/nouveautes.py` et `seo.py`
-   (blocs `<!--neuf-->` et `<!--actu-->` d'`index.html`, à ne pas écrire à la main). **À chaque mise en ligne notable : ajouter l'entrée en tête
-   de `neuf` (avec son texte `court`) et tenir « À venir » à jour.** Ne rien y annoncer que Paul n'a pas décidé (pas de Pax Pamir).
+   deux cartes côte à côte **sous l'accroche**, à la place de la liste des quatre atouts : « Quoi de neuf » (3 entrées datées) et « À venir ».
+   Choix de Paul : il a préféré ces deux cartes en haut à la pastille d'une ligne que j'avais proposée (ne pas la remettre). Masquées pendant
+   une recherche ou un filtre. Source : `outils/site/accueil/nouveautes.json`, puis `python3 outils/site/nouveautes.py` et `seo.py`
+   (bloc `<!--neuf-->` d'`index.html`, à ne pas écrire à la main ; `<!--actu-->` reste vide). **À chaque mise en ligne notable : ajouter l'entrée
+   en tête de `neuf` et tenir « À venir » à jour.** Ne rien y annoncer que Paul n'a pas décidé (pas de Pax Pamir).
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).
