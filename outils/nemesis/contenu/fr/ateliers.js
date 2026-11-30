@@ -76,7 +76,11 @@ init(r){let S;const POS=[1,3,5,7];
    c.bruit=true;return `Couloir ${n} : vide et sans marqueur, <b>posez un marqueur Bruit</b>.`});
   draw();
   $('#br-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 6px">${x}</p>`).join('')+'<p class="small muted" style="margin:0">Faites un autre jet sur la même situation pour voir les marqueurs se transformer.</p>';$('#br-out',r).className=S.room.length?'out bad':'out'};
- $$('#br-dice button',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-roll',r).onclick=()=>{const v=DE_BRUIT[rnd(10)];roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',`<p style="margin:0 0 6px"><b>Le dé donne : ${v==='D'?'Danger':v}.</b></p>`)};$('#br-new',r).onclick=neu;neu()}},
+ $$('#br-dice button',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-roll',r).onclick=()=>{const v=DE_BRUIT[rnd(10)],U=PARC.ui,tete=`<p style="margin:0 0 6px"><b>${U.predDe.replace('{v}',v==='D'?'Danger':v)}</b></p>`;
+  if(v==='D'){roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete);return}
+  const cs=S.cors.filter(c=>c.num===+v),cat=cs.length?cs.map(c=>c.intrus.length||c.app?'entre':c.bruit?'resout':'pose'):['rien'];
+  $('#br-out',r).className='out';$('#br-out',r).innerHTML=tete+`<p style="margin:0 0 6px">${U.predQ}</p><div class="row choix">${['rien','pose','resout','entre'].map(k=>`<button type="button" data-p="${k}">${U.pred[k]}</button>`).join('')}</div>`;
+  $$('#br-out [data-p]',r).forEach(b=>b.onclick=()=>{const ok=cat.includes(b.dataset.p);roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete+`<p style="margin:0 0 6px"><b>${ok?U.predOk:U.predKo}</b></p>`)})};$('#br-new',r).onclick=neu;neu()}},
 
 /* ===== tir et mêlée ===== */
 tir:{html:()=>`<div class="lab"><h3>Simulateur : tir et mêlée dans une salle</h3><p class="hint">Choisissez la cible et le type d'attaque, puis la face obtenue au dé Tir. La touche est toujours posée <b>avant</b> le jet.</p>

@@ -76,7 +76,11 @@ init(r){let S;const POS=[1,3,5,7];
    c.bruit=true;return `Corridor ${n}: empty and unmarked, <b>place a Noise marker</b>.`});
   draw();
   $('#br-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 6px">${x}</p>`).join('')+'<p class="small muted" style="margin:0">Roll again on the same situation to watch the markers turn into Intruders.</p>';$('#br-out',r).className=S.room.length?'out bad':'out'};
- $$('#br-dice button',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-roll',r).onclick=()=>{const v=DE_BRUIT[rnd(10)];roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',`<p style="margin:0 0 6px"><b>You roll: ${v==='D'?'Hazard':v}.</b></p>`)};$('#br-new',r).onclick=neu;neu()}},
+ $$('#br-dice button',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-roll',r).onclick=()=>{const v=DE_BRUIT[rnd(10)],U=PARC.ui,tete=`<p style="margin:0 0 6px"><b>${U.predDe.replace('{v}',v==='D'?'Hazard':v)}</b></p>`;
+  if(v==='D'){roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete);return}
+  const cs=S.cors.filter(c=>c.num===+v),cat=cs.length?cs.map(c=>c.intrus.length||c.app?'entre':c.bruit?'resout':'pose'):['rien'];
+  $('#br-out',r).className='out';$('#br-out',r).innerHTML=tete+`<p style="margin:0 0 6px">${U.predQ}</p><div class="row choix">${['rien','pose','resout','entre'].map(k=>`<button type="button" data-p="${k}">${U.pred[k]}</button>`).join('')}</div>`;
+  $$('#br-out [data-p]',r).forEach(b=>b.onclick=()=>{const ok=cat.includes(b.dataset.p);roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete+`<p style="margin:0 0 6px"><b>${ok?U.predOk:U.predKo}</b></p>`)})};$('#br-new',r).onclick=neu;neu()}},
 
 /* ===== shooting and melee ===== */
 tir:{html:()=>`<div class="lab"><h3>Simulator: Shooting and Melee in a Room</h3><p class="hint">Pick the target and the type of attack, then the face rolled on the Shoot die. The Hit is always placed <b>before</b> the roll.</p>

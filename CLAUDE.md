@@ -166,7 +166,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   mise en place déplacé avant les bâtiments par `page.html`. Mage Knight : `contenu/<langue>/aide.html`, panneau `.oubli` (6 entrées, dont trois
   reprises des « À ne pas oublier » de `precisions.py`). Imperium : `build()` des `ateliers.js` (« Votre tour » en premier, 4 entrées, puis les douze
   rappels ; lien vers l'étape « Installer une partie »). Les fiches PDF ne sont pas touchées.
-- **Lot 3, Nemesis, première passe en ligne (30/11/2026, plan validé par Paul)** : parcours de 30 étapes (39 depuis la deuxième passe) en 8 blocs. Plan, tri des 166 points
+- **Lot 3, Nemesis, première passe en ligne (30/11/2026, plan validé par Paul)** : parcours de 30 étapes (45 aujourd'hui) en 8 blocs. Plan, tri des 166 points
   de règle et 18 pièges : Claude Doc https://claude.ai/artifact/KweayTQBYSc3WSADHfCn7p. Mécanique : `STEPS` dans `outils/nemesis/page.html` désigne,
   par leur rang, les points de règle (`src`), la référence repliée (`ref`), les précisions (`faq`), les questions (`cas`, `quiz`), le schéma (`fig`)
   et le mini-jeu (`lab`) des chapitres d'origine, qui restent dans `contenu/<langue>/chapitres.js` : **ne pas réordonner les points de règle ni les
@@ -184,9 +184,13 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   entre, Sécurisation au lieu de l'attaque, phase Intrus : premier dans l'ordre du tour et Sécurisation sans effet) ; couloir et ordre des réponses
   tirés au hasard. `combat-seul` (fin du bloc Se battre, `LABS.combat`, `PARC.tx`) : deux tirs sur un Adulte, carte à payer, touche avant le dé,
   vrai dé Tir à 8 faces, verdict rendu par l'apprenant. Chaque texte a été vérifié contre les points de règle de `chapitres.js`.
-  **Reste à faire sur Nemesis** : consolidations des blocs 2, 5, 6 et 7 (même modèle, visuelles), une question par piège là où il n'y en a pas
-  (feu en fin de tour, cubes perdus dans un couloir, jet de bruit pour embarquer ou hiberner, échappé ou en hibernation), prédiction avant résultat
-  dans le simulateur de bruit.
+  **Suite du même jour (en ligne)** : 45 étapes, une consolidation à la fin de chaque bloc du parcours (sauf « Le cadre »). `manche-seule`
+  (`PARC.mn`), `complexe-seul` (`cx`), `tenir-seul` (`tn`), `sortir-seul` (`st`) : 5 décisions chacune sur un dessin qui évolue, moteur commun
+  `sceneLab(id, clé, règles du bilan, dessin, états)` dans `page.html` (deux états par décision : question, réponse ; ordre des réponses tiré au
+  hasard ; textes communs dans `PARC.ren`). Les pièges qui n'avaient pas de question y sont : feu en fin de tour, touches perdues dans un couloir,
+  jet de bruit pour embarquer, hibernation et complexe détruit. Simulateur de bruit (`ateliers.js`, bouton « Lancer le dé ») : prédiction avant le
+  résultat (`PARC.ui.pred*`).
+  **Reste à faire sur Nemesis** : relecture de Paul sur les six consolidations ; lot 4.
 - Suite : lot 3 pour les autres jeux (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
