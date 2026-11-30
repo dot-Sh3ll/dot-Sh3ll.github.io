@@ -44,8 +44,6 @@ CH = [
              "Used dice are rerolled and put back in the Source as they land. Even if they all turn gold or black, the Source is not rerolled mid-Round: the balance is only checked at the start of each Round.",
              "An effect that lets you \"take a die\" from the Source comes on top of your free die for the turn; it does not replace it."]},
  {"fr": "Le tour", "en": "The turn",
-  "att_fr": "Votre Limite de cartes en main ne vous oblige jamais à défausser : si vous avez déjà autant de cartes ou plus, vous ne piochez simplement pas.",
-  "att_en": "Your Hand Limit never forces you to discard: if you already hold that many cards or more, you simply don't draw.",
   "faq_fr": ["Les points de Mouvement et d'Influence non dépensés disparaissent dès que votre action commence ; les points de Soin, dès qu'un combat commence.",
              "Après votre action, même un combat, vous pouvez encore jouer des effets spéciaux et des Soins avant la fin du tour, mais ni vous déplacer ni interagir.",
              "Une fois la fin du tour commencée, plus rien ne se joue : ni carte, ni Compétence, ni Unité."],
@@ -60,8 +58,6 @@ CH = [
              "A failed assault sends you back to the space you entered from, with no Wound, no Move cost and no provoking. It is not a Forced Withdrawal.",
              "Defeating a rampaging enemy never moves you onto its space."]},
  {"fr": "Interaction", "en": "Interaction",
-  "att_fr": "Vous ne pouvez pas interagir avec un site le tour où vous venez de le conquérir : votre action du tour était le combat. Revenez-y un tour suivant.",
-  "att_en": "You cannot interact with a site on the turn you conquer it: your action that turn was the combat. Come back on a later turn.",
   "faq_fr": ["Le modificateur de Réputation s'applique dès que vous annoncez l'interaction, même si vous n'achetez rien ; une Réputation positive peut à elle seule payer un Soin ou un recrutement.",
              "Vous pouvez recruter plusieurs Unités dans la même interaction, et vous servir de la première pour payer la deuxième.",
              "Sur la case X, vous ne pouvez plus interagir, mais vous pouvez toujours piller, brûler un Monastère ou donner l'assaut : ces actions restent permises même si elles font normalement baisser la Réputation."],
@@ -69,8 +65,6 @@ CH = [
              "You may recruit several Units in the same interaction, and use the first one to help pay for the second.",
              "On the X space you can no longer interact, but you can still plunder, burn a Monastery or assault: these actions remain allowed even though they normally lower Reputation."]},
  {"fr": "Le combat", "en": "Combat",
-  "att_fr": "Vaincre un ennemi errant ne vous fait pas entrer sur sa case : vous restez où vous êtes.",
-  "att_en": "Defeating a rampaging enemy does not move you onto its space: you stay where you are.",
   "faq_fr": ["Seule la phase des Dégâts est obligatoire ; vous pouvez ne rien jouer dans les trois autres.",
              "La Gloire, et la Réputation pour les ennemis qui en rapportent, se gagnent pour chaque ennemi vaincu, même si d'autres survivent. La récompense d'un site, elle, demande de vaincre tous ses défenseurs.",
              "Lors d'un assaut, les ennemis errants que vous ne battez pas ne vous empêchent pas de conquérir le site."],
@@ -78,8 +72,6 @@ CH = [
              "Fame, and Reputation for enemies that give it, are earned for each enemy defeated, even if others survive. A site's reward, however, requires defeating all its defenders.",
              "During an assault, rampaging enemies you fail to beat do not stop you from conquering the site."]},
  {"fr": "Blessures", "en": "Wounds",
-  "att_fr": "Chaque attaque se convertit en Blessures séparément. Si votre Héros a une Armure de 4, des attaques de 3, 4, 5 et 6 lui font 1 + 1 + 2 + 2 = 6 Blessures, pas 18 ÷ 4 = 5.",
-  "att_en": "Each attack is turned into Wounds separately. If your Hero has Armor 4, attacks of 3, 4, 5 and 6 give it 1 + 1 + 2 + 2 = 6 Wounds, not 18 ÷ 4 = 5.",
   "faq_fr": ["Pour une même attaque, si des Unités encaissent, elles passent avant le Héros ; dès que le Héros en prend une part, tout le reste de cette attaque va au Héros.",
              "Les Blessures que Toxique envoie dans votre défausse ne comptent pas pour être Assommé. On n'est Assommé qu'une fois par tour, et Unités et Compétences restent utilisables.",
              "En vous Reposant, vous annoncez seulement que vous vous reposez : vous pouvez d'abord jouer des Soins, puis choisir le Repos Standard ou le Repos Prolongé.",
@@ -96,8 +88,6 @@ CH = [
   "faq_en": ["At an even Level you take both the Skill and the Advanced Action: you cannot turn the card down.",
              "The card gained by levelling up goes on top of that turn's combat rewards in your Deck."]},
  {"fr": "La Manche", "en": "The Round",
-  "att_fr": "Annoncer la fin de la Manche remplace tout votre tour : pas de fin de tour, donc pas de Blessure retirée par une Clairière Magique.",
-  "att_en": "Announcing the end of the Round replaces your whole turn: no end-of-turn sequence, so no Wound removed by a Magical Glade.",
   "faq_fr": ["Le Fantôme n'annonce la fin de la Manche que si son Deck est vide au début de son tour. S'il le vide en retournant ses cartes, il l'annonce au tour suivant.",
              "Au début de chaque Manche de Jour, on révèle les jetons Ruines et les garnisons des sites fortifiés voisins d'un Héros, avant le choix des Tactiques.",
              "Toutes les étapes de fin de Manche sont obligatoires : Unités redressées, Compétences retournées, cartes remélangées."],
@@ -129,8 +119,6 @@ CH = [
              "Cumbersome: each Move point reduces the attack even if you don't bring it to 0; the remaining Damage is lower.",
              "Arcane Immunity: the enemy ignores your effects, but its attacks can still be reduced."]},
  {"fr": "Plusieurs ennemis", "en": "Several enemies",
-  "att_fr": "Dans un groupe, seules deux choses s'étendent à tout le groupe : les Résistances et la Fortification. Insaisissable, Défense ou Immunité aux Arcanes restent propres à chaque ennemi.",
-  "att_en": "In a group, only two things extend to the whole group: Resistances and Fortification. Elusive, Defend or Arcane Immunity stay with each enemy.",
   "faq_fr": ["Si un seul ennemi du groupe est doublement Fortifié, aucune Attaque à Distance ni de Siège n'est possible contre ce groupe en première phase.",
              "Un groupe est vaincu en entier ou pas du tout ; les points en trop sont perdus et ne passent pas à un autre groupe.",
              "Si votre déplacement provoque un ennemi errant, vous ne pouvez plus entrer dans un site d'aventures ce tour-ci.",
@@ -250,8 +238,6 @@ def bloc(lang):
     data = []
     for c in CH:
         d = {"t": c[lang], "faq": c["faq_" + lang]}
-        if ("att_" + lang) in c:
-            d["att"] = c["att_" + lang]
         data.append(d)
     ep = EPINEUX[lang]
     js = ("/*precisions*/\n"
@@ -279,11 +265,6 @@ def apply(lang):
         s = re.sub(r",\s*\['" + re.escape(pp) + r"',\['[^']*'\]\]\];", "];", s)
     m = re.search(r"(const PARTS=\[.*?)\];", s, re.S)
     s = s[:m.end(1)] + f",\n ['{part}',['{EPINEUX[lang]['t']}']]" + s[m.end(1):]
-    # affichage dans le chapitre
-    tpl = "${T.lab?labHtml():''}</div>"
-    if "${T.lab?labHtml():''}${precis(T)}</div>" not in s:
-        assert s.count(tpl) == 1, "gabarit de renderCourse introuvable"
-        s = s.replace(tpl, "${T.lab?labHtml():''}${precis(T)}</div>")
     u = {k: v.format(url=URL, bill=BILL) for k, v in UI[lang].items()}
     s = re.sub(r"<!--sources-->.*?<!--/sources-->", "", s, flags=re.S)
     s = re.sub(r" ?<!--merci-->.*?<!--/merci-->", "", s, flags=re.S)
@@ -299,21 +280,6 @@ def apply(lang):
     m = re.search(r"(<footer>(?:Tutoriel non officiel|Unofficial tutorial)[^<]*)</footer>", s)
     assert m, "mention du tutoriel introuvable"
     s = s[:m.end(1)] + f' <!--merci-->{u["merci"]}<!--/merci-->' + s[m.end(1):]
-    # compteur : « Cas épineux » (opt) hors du total ; s'il est réussi, le total passe à 31 et une 🔥 apparaît
-    calc = ("const OPT=COURSE.findIndex(t=>t.opt),fire=OPT>=0&&chapDone(OPT),"
-            "done=COURSE.filter((t,i)=>i!==OPT&&chapDone(i)).length+(fire?1:0),TOT=COURSE.length-(OPT>=0&&!fire?1:0);")
-    old = "function renderNav(){const done=COURSE.filter((t,i)=>chapDone(i)).length;"
-    if old in s:
-        s = s.replace(old, "function renderNav(){" + calc)
-    assert "function renderNav(){" + calc in s, "renderNav introuvable"
-    s = s.replace("width:${Math.round(100*done/COURSE.length)}%", "width:${Math.round(100*done/TOT)}%")
-    lab = {"fr": "${chd} chapitre${chd>1?'s':''} terminé${chd>1?'s':''} sur ${NBP}${fire?' 🔥':''}",
-           "en": "${chd} of ${NBP} chapters completed${fire?' 🔥':''}"}[lang]
-    # numéro du chapitre : sur 30 ; le chapitre facultatif est annoncé comme tel
-    s = re.sub(r"(chapitre|chapter) \$\{TI\+1\} (sur|of) \$\{COURSE\.length\}",
-               lambda m: "${T.opt?'" + u["fac"] + "':`" + m.group(1) + " ${TI+1} " + m.group(2) + " ${COURSE.length-1}`}", s)
-    s, n = re.subn(r'class="barlabel">[^<]*<', 'class="barlabel">' + lab + '<', s, count=1)
-    assert n == 1, "libellé de progression introuvable"
     open(p, "w", encoding="utf-8").write(s)
     print("précisions :", os.path.relpath(p, ROOT))
 

@@ -167,6 +167,9 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto #side-nav button{border:1px solid var(--line);padding:3px 8px}}
 .app-tuto .eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .app-tuto .chtitle{font-size:1.5rem}
+.app-tuto .pos{font-size:.85rem;color:var(--muted);margin:2px 0 10px}.app-tuto .pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin-right:6px}
+.app-tuto .piege{border:1px solid var(--line);border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel));padding:10px 13px;border-radius:0 8px 8px 0;margin:12px 0 0;line-height:1.45}
+.app-tuto .piege b:first-child{color:var(--bad)}.app-tuto .piege span{display:block;margin-top:3px;font-weight:600}.app-tuto details.lrmp-prec .q{margin:0 0 10px}
 .app-tuto dl.glo{margin:0;max-width:70ch}
 .app-tuto dl.glo dt{font-weight:700;margin-top:10px}
 .app-tuto dl.glo dd{margin:0;color:var(--muted)}
@@ -472,19 +475,142 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 const APPROOT=document.getElementById("app-tuto");const $=s=>APPROOT.querySelector(s);
 <!--CONTENU:plateau-->
 <!--CONTENU:chapitres-->
+<!--CONTENU:parcours-->
 
 <!--CONTENU:ateliers-->
+/* ---------- parcours en chapitres (lot 3, 30/11/2026) ----------
+   Chaque étape reprend des points de règle, questions et mini-jeux des étapes d'origine (chapitres.js, ateliers.js), désignés par leur rang :
+   src = points de règle affichés ([i, k] = la phrase k du point i), vis = précisions affichées avec les règles, ref = points gardés en
+   référence (repliés), faq = précisions (repliées), quiz / qref = questions ('étape d'origine:rang', 'n:clé' = question neuve de parcours.js),
+   cases = mini-jeux, lab = simulateur, all = étape d'origine reprise en entier, c = chapitre, hp = groupe hors parcours.
+   Titres, positions, pièges, points ajoutés et questions neuves : contenu/<langue>/parcours.js. Rien n'est traduit deux fois.
+   NE PAS réordonner les points de règle ni les questions d'une étape d'origine sans mettre STEPS à jour. */
+const SLUG=['but','cartes','mana','tour','mouvement','interaction','combat','blessures','niveaux','manche','journuit','unites','elements','capacites','plusieurs','sorts','artefacts','habites','aventures','cites','jcj','coop','solo','legion-sites','legion-ennemis','legion-unites','volkare','tezla-factions','tezla-chefs','glossaire','epineux'];
+const STEPS=[
+{id:'but',c:0,src:[['but',[0,2,3]],['solo',[1]]],ref:[['solo',[0]]],quiz:['solo:1']},
+{id:'devant-vous',c:1,src:[['but',[1]],['cartes',[0]],['mana',[0]]],quiz:['but:1']},
+{id:'jouer-cartes',c:1,src:[['cartes',[1,2,3]],['tour',[5]]],ref:[['tour',[4]]],cases:['L0'],quiz:['cartes:0']},
+{id:'mana-source',c:1,src:[['mana',[1,2,5]]],faq:[['mana',[1,2]]],cases:['L1'],quiz:['mana:0']},
+{id:'se-deplacer',c:1,src:[['mouvement',[0,1,2]]],ref:[['mouvement',[6]]],cases:['L2']},
+{id:'interagir',c:1,src:[['interaction',[0,1,2,3]]],faq:[['interaction',[0,1]]],cases:['L3','L10'],quiz:['interaction:0']},
+{id:'le-tour',c:1,src:[['tour',[0,3]],['cartes',[4]]],faq:[['tour',[0,1,2]]],quiz:['interaction:1','epineux:2','n:passer','n:reste']},
+{id:'ennemis-errants',c:2,src:[['but',[6]],['mouvement',[[3,1]]]],cases:['L9'],quiz:['epineux:8']},
+{id:'attaquer',c:2,src:[['combat',[0,3,4]],['elements',[4]]],quiz:['combat:0','cartes:1']},
+{id:'parer',c:2,src:[['combat',[1]]],quiz:['combat:1','n:parade-seuil']},
+{id:'encaisser',c:2,src:[['combat',[2]],['blessures',[1,2,3]],['cartes',[6]]],cases:['t-tour'],quiz:['n:tranches']},
+{id:'apres-combat',c:2,src:[['combat',[5,6,7]],['aventures',[5]]],faq:[['combat',[0,1]],['mouvement',[2]]],cases:['L4'],quiz:['epineux:0']},
+{id:'se-reposer',c:3,src:[['tour',[1,2]],['blessures',[4]]],faq:[['blessures',[2]]],cases:['s-repos1','s-repos2'],quiz:['tour:0','tour:1','blessures:1']},
+{id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
+{id:'unites-activer',c:3,src:[['unites',[1,2,3,4]]],quiz:['n:epuisee']},
+{id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
+{id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
+{id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
+{id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:0','niveaux:1','tour:2','n:carte-gagnee']},
+{id:'fin-du-tour',c:4,src:[['tour',[6]],['mouvement',[7]]],quiz:['mouvement:1','n:fin-ordre']},
+{id:'fin-de-manche',c:4,src:[['manche',[5]],['cartes',[5]]],quiz:['manche:0','manche:2','epineux:3']},
+{id:'nouvelle-manche',c:4,src:[['manche',[0,1,2,3,4]]],ref:[['unites',[0]]],faq:[['manche',[1,2]]],cases:['t-manche'],quiz:['manche:1']},
+{id:'nuit',c:4,src:[['journuit',[0,1,2]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','journuit:2','n:noir-joker']},
+{id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif','L5'],quiz:['capacites:0']},
+{id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
+{id:'feu-glace',c:5,src:[['elements',[0,1,2]]],vis:[['elements',[0]]],cases:['a-glace'],quiz:['elements:0','epineux:7'],lab:1},
+{id:'resistances',c:5,src:[['elements',[3,6]]],ref:[['elements',[5]]],faq:[['elements',[1]]],cases:['a-resist'],quiz:['elements:1','n:couleur-element'],lab:2},
+{id:'groupe-attaquer',c:5,src:[['plusieurs',[0,2,3]]],ref:[['plusieurs',[1]]],faq:[['plusieurs',[0,1,2]]],quiz:['plusieurs:0']},
+{id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
+{id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]],['interaction',[5]]],ref:[['plusieurs',[6]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
+{id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1','sorts:2']},
+{id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
+{id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
+{id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
+{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]],['plusieurs',[3]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
+{id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
+{id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite'],quiz:['cites:0']},
+{id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['cites:1']},
+{id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]],quiz:['n:score']},
+{id:'preparer',hp:1,src:[['but',[4,5]]],cases:['t-setup'],quiz:['but:0']},
+{id:'fantome',hp:1,src:[['solo',[2,3,4]]],faq:[['manche',[0]],['solo',[0]]],cases:['t-fantome'],quiz:['solo:0']},
+{id:'coop',hp:1,all:'coop',ref:[['cites',[6]]]},
+{id:'jcj',hp:1,all:'jcj',ref:[['mouvement',[5]],['habites',[5]],['cites',[5]]],faq:[['habites',[2]]]},
+{id:'legion-sites',hp:2,all:'legion-sites'},
+{id:'legion-ennemis',hp:2,all:'legion-ennemis',faq:[['capacites',[1,2]]],quiz:['epineux:4']},
+{id:'legion-unites',hp:2,all:'legion-unites'},
+{id:'volkare',hp:2,all:'volkare'},
+{id:'tezla-factions',hp:2,all:'tezla-factions'},
+{id:'tezla-chefs',hp:2,all:'tezla-chefs'},
+{id:'glossaire',hp:3,all:'glossaire'}];
+/* ancienne étape -> première étape qui reprend son contenu (reprise de l'étape ouverte dans une ancienne sauvegarde) */
+const ALIAS={cartes:'jouer-cartes',mana:'mana-source',tour:'le-tour',mouvement:'se-deplacer',interaction:'interagir',combat:'attaquer',blessures:'encaisser',manche:'fin-de-manche',journuit:'nuit',unites:'unites-activer',elements:'feu-glace',capacites:'vif-brutal',plusieurs:'groupe-attaquer',sorts:'lancer-sort',artefacts:'ruines-artefacts',habites:'village-monastere',aventures:'site-aventures',cites:'cite-assaut',solo:'fantome',epineux:'but'};
+const LEG=COURSE.slice(),O={},QS={};
+LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
+Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
+{const phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
+  pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
+  fq=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>(O[id].faq||[])[i])).filter(Boolean),qs=l=>(l||[]).map(i=>QS[i]).filter(Boolean);
+ const neuf=STEPS.map(s=>{const e=PARC.e[s.id]||{},A=s.all?O[s.all]:null,t=e.t||A.t;
+  return {id:s.id,c:s.c,hp:s.hp||0,part:s.hp?PARC.hors[s.hp-1]:PARC.chap[s.c],t,h:e.t||A.h,pos:e.pos||'',pieges:e.p||[],lab:s.lab||0,glo:A?A.glo:null,
+   de:A?[s.all]:[...new Set(s.src.map(x=>x[0]))],rules:A?(A.rules||[]):pts(s.src).concat(e.r||[],fq(s.vis)),ref:pts(s.ref),faq:(A?(A.faq||[]):[]).concat(fq(s.faq)),
+   quiz:(A?A.quiz:[]).concat(qs(s.quiz)),qref:qs(s.qref),cases:A?(A.cases||[]):(s.cases||[])}});
+ COURSE.length=0;neuf.forEach(s=>COURSE.push(s))}
+const PARCOURS=COURSE.map((t,i)=>i).filter(i=>!COURSE[i].hp);
+
+/* ---------- progression. Clé mk-course, jamais renommée. Format 2 (30/11/2026) : étape ouverte, réponses et étapes vues par identifiant.
+   L'ancien format (rangs : ti, ans[rang][question], seen) est lu une fois : réponses recopiées, étape ouverte retrouvée par ALIAS, et une
+   ancienne étape terminée marque comme terminées (FIN) les étapes qui ne reprennent que du contenu d'étapes terminées. Rien n'est remis à zéro ;
+   l'ancien contenu est gardé tel quel dans v1. ---------- */
+let CH='course',TI=0,BOARD=-1,V1=null;const QA={},ACT={},CDONE=new Set(),SEEN=new Set(),FIN=new Set();
+try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.done||[]).forEach(x=>CDONE.add(x));
+ if(v.v===2){TI=Math.max(0,COURSE.findIndex(s=>s.id===v.cur));Object.assign(QA,v.qa||{});(v.seen||[]).forEach(x=>SEEN.add(x));(v.fin||[]).forEach(x=>FIN.add(x));V1=v.v1||null}
+ else if(v.ans||v.done||v.ti||v.seen){const ans=v.ans||[],vu=new Set(v.seen||[]),fait=new Set();
+  ans.forEach((a,i)=>{if(LEG[i]&&Array.isArray(a))a.forEach((k,j)=>{if(k!==null&&k!==undefined&&LEG[i].quiz[j])QA[SLUG[i]+':'+j]=k})});
+  LEG.forEach((t,i)=>{if((t.cases||[]).every(c=>CDONE.has(c))&&t.quiz.every((q,j)=>(ans[i]||[])[j]===q.a)&&(t.glo?vu.has(i):true))fait.add(SLUG[i])});
+  COURSE.forEach(s=>{if(s.de.length&&s.de.every(x=>fait.has(x)))FIN.add(s.id)});
+  if([...vu].some(i=>LEG[i]&&LEG[i].glo))SEEN.add('glossaire');
+  const o=LEG[v.ti||0],cible=o?(ALIAS[o.slug]||o.slug):'but';TI=Math.max(0,COURSE.findIndex(s=>s.id===cible));
+  V1={ti:v.ti,ans:v.ans,seen:v.seen};persist()}}catch(e){}
+function persist(){try{localStorage.setItem('mk-course',JSON.stringify({v:2,cur:COURSE[TI].id,done:[...CDONE],qa:QA,seen:[...SEEN],fin:[...FIN],v1:V1}))}catch(e){}}
+const chapDone=i=>{const s=COURSE[i];return FIN.has(s.id)||(s.cases.every(c=>CDONE.has(c))&&s.quiz.every(q=>QA[q.id]===q.a)&&(s.glo?SEEN.has(s.id):true))};
+const activeCase=()=>{const c=COURSE[TI].cases;return c.length?(ACT[TI]&&c.includes(ACT[TI])?ACT[TI]:c[0]):null};
+function winCase(id){if(!CDONE.has(id)){CDONE.add(id);persist()}}
+
+/* ---------- rendu du parcours (commun aux deux langues ; textes : PARC.ui) ---------- */
+function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id];
+  if(c.type==='board'){if(BOARD!==c.li){BOARD=c.li;setupBoard(c.li)}}
+  else if(c.type==='arena'){if(!AR||AR.id!==id)arStart(id)}
+  else if(c.type==='story'){if(!ST||ST.id!==id)stStart(id)}
+  else if(!SL||SL.id!==id)slStart(id);
+  return id}
+const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
+function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b>${n}.</b> `:''}${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${q.id}|${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact:U.non} ${q.why}</p>`}</div>`}
+function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
+  const fr=COURSE.filter(t=>t.part===T.part),nref=T.ref.length+T.faq.length+T.qref.length,
+   eye=T.hp?T.part:U.eye.replace('{n}',T.c+1).replace('{N}',PARC.chap.length).replace('{c}',T.part).replace('{k}',fr.indexOf(T)+1).replace('{m}',fr.length);
+  $('#c-top').innerHTML=`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}
+    ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
+   ${T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
+    <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
+  const fin=TI===PARCOURS[PARCOURS.length-1];
+  $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
+   +`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
+const MKOUV=new Set(),MKFERM=new Set();function mkParts(){return{PN:[...new Set(COURSE.map(t=>t.part))],NBP:PARC.chap.length}}
+function renderNav(){const U=PARC.ui,M=mkParts(),cur=COURSE[TI].part,done=PARCOURS.filter(chapDone).length,
+   chd=PARC.chap.filter(p=>PARCOURS.every(i=>COURSE[i].part!==p||chapDone(i))).length;
+  /* sommaire par chapitres (comme Nemesis) : seul le chapitre en cours est ouvert ; le hors parcours suit, sans numéro et hors de la progression */
+  let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/PARCOURS.length)}%"></i></div><div class="barlabel">${U.prog(chd,M.NBP)}</div>`;
+  M.PN.forEach((p,k)=>{const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===cur&&!MKFERM.has(p))||MKOUV.has(p);
+   h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
+   if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${hp?'·':j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
+  $('#side-nav').innerHTML=h}
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};
 /* recherche dans le tutoriel (commun/recherche.js). Le sommaire est réécrit à chaque affichage : le champ y est reposé, sous la progression. */
 const RECH=document.createElement('div');
 {const nav0=renderNav;renderNav=function(){nav0();const b=$('#side-nav .barlabel');if(b)b.after(RECH)}}
 window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox',
  chapitres:()=>COURSE.map((T,i)=>({id:i,n:i+1,partie:T.part,titre:T.h,court:T.t,
-  html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`)+(typeof precis==='function'?precis(T):'')})),
+  html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.concat(T.pieges.map(x=>`<b>${PARC.ui.piege}.</b> ${x[0]} ${x[1]}`),T.ref,T.faq).map(r=>`<li>${r}</li>`).join('')}</ul>`)})),
  ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel:not(.rappel)'),courant:()=>TI};
 /* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */
 const RAP={};
-function rappelHtml(){const T=COURSE[TI];if(T.opt||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&COURSE[k].quiz&&COURSE[k].quiz.length);if(!src.length)return '';
+function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length);if(!src.length)return '';
  return `<div class="panel rappel"><h2>{{rappel_titre}}</h2><p class="muted">{{rappel_pourquoi}}</p>${src.map((k,n)=>{const S=COURSE[k],q=S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
   return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rap="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?q.why:`{{rappel_faux}} <button data-topic="${k}">{{rappel_revoir}} « ${S.t} »</button>`}</p>`}</div>`}).join('')}</div>`}
 {const cours0=renderCourse;renderCourse=function(){cours0();$('#c-top').insertAdjacentHTML('afterbegin',rappelHtml())}}
@@ -501,11 +627,11 @@ function render(){const free=CH==='free';
 APPROOT.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-hex]');if(!t||t.disabled)return;const d=t.dataset;
   if(d.chap){const m=d.chap==='free'?'libre':'apprendre';const a=document.querySelector('.modes a[data-mode="'+m+'"]');if(a)a.click();return}
-  if(d.part!==undefined){const p=mkParts().PN[+d.part];MKOUV.has(p)?MKOUV.delete(p):MKOUV.add(p);return renderNav()}
+  if(d.part!==undefined){const p=mkParts().PN[+d.part];if(t.getAttribute('aria-expanded')==='true'){MKOUV.delete(p);MKFERM.add(p)}else{MKFERM.delete(p);MKOUV.add(p)}return renderNav()}
   if(d.topic!==undefined){TI=+d.topic;CH='course';persist();render();return $('#courselay').scrollIntoView({block:'start'})}
   if(d.case){ACT[TI]=d.case;const c=CASES[d.case];if(c.type==='board'){BOARD=c.li;setupBoard(c.li)}return render()}
   if(d.rap){const [n,x]=d.rap.split(':');RAP[TI+':'+n]=+x;return render()}
-  if(d.ans){const [j,k]=d.ans.split(':');ANS[TI][+j]=+k;persist();return render()}
+  if(d.ans){const [q,k]=d.ans.split('|');QA[q]=+k;persist();return render()}
   if(d.lab)return labAct(d.lab);
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
   if(d.foe!==undefined)return arEnemy(+d.foe);

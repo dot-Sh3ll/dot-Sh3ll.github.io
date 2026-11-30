@@ -142,13 +142,7 @@ Object.assign(CH_CASES,{'Légion : sites':['a-rempart','t-dedale'],'Légion : en
 COURSE.forEach(c=>c.cases=CH_CASES[c.t]||[]);
 const caseTitle=id=>CASES[id].type==='board'?LESSONS[CASES[id].li].h:CASES[id].title;
 
-let CH='course',TI=0,BOARD=-1;const ANS=COURSE.map(()=>[]),ACT={},CDONE=new Set(),SEEN=new Set();
-try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}');TI=Math.min(COURSE.length-1,v.ti||0);(v.done||[]).forEach(x=>CDONE.add(x));(v.ans||[]).forEach((a,i)=>{if(ANS[i])ANS[i]=a});(v.seen||[]).forEach(x=>SEEN.add(x))}catch(e){}
-function persist(){try{localStorage.setItem('mk-course',JSON.stringify({ti:TI,done:[...CDONE],ans:ANS,seen:[...SEEN]}))}catch(e){}}
-const quizDone=i=>COURSE[i].quiz.every((q,j)=>ANS[i][j]===q.a);
-const chapDone=i=>COURSE[i].cases.every(c=>CDONE.has(c))&&quizDone(i)&&(COURSE[i].glo?SEEN.has(i):true);
-const activeCase=()=>{const c=COURSE[TI].cases;return c.length?(ACT[TI]&&c.includes(ACT[TI])?ACT[TI]:c[0]):null};
-function winCase(id){if(!CDONE.has(id)){CDONE.add(id);persist()}}
+/* état, progression et rendu du parcours : page.html (commun aux deux langues) */
 
 /* --- Arène de combat --- */
 let AR=null,ST=null,SL=null;
@@ -264,27 +258,3 @@ function slStart(id){SL={id,d:CASES[id],sel:new Set(),fb:null}}
 function slHtml(){const d=SL.d;return `<div class="story"><p class="sit">${d.intro}</p><div class="row">${d.items.map((it,i)=>`<button data-sl="${i}" class="chipb ${SL.sel.has(i)?'on':''} ${it[1]===1?'wd':''}">${it[0]}</button>`).join('')}</div>
    <div class="row"><button class="primary" data-sl="go">${d.action}</button></div>${SL.fb?`<p class="fb ${SL.fb[0]?'good':'bad'}">${SL.fb[1]}</p>`:''}</div>`}
 
-/* --- Rendu du parcours --- */
-function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id];
-  if(c.type==='board'){if(BOARD!==c.li){BOARD=c.li;setupBoard(c.li)}}
-  else if(c.type==='arena'){if(!AR||AR.id!==id)arStart(id)}
-  else if(c.type==='story'){if(!ST||ST.id!==id)stStart(id)}
-  else if(!SL||SL.id!==id)slStart(id);
-  return id}
-function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id];if(T.glo){SEEN.add(TI);persist()}
-  $('#c-top').innerHTML=`<div class="panel"><div class="eyebrow">${(M=>T.opt?T.part+' · facultatif':'Chapitre '+(M.PN.indexOf(T.part)+1)+' sur '+M.NBP+' · '+T.part+' · étape '+(COURSE.filter(t=>t.part===T.part).indexOf(T)+1)+' sur '+COURSE.filter(t=>t.part===T.part).length)(mkParts())}</div><h2 class="chtitle">${T.h}</h2>
-    ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`}${T.lab?labHtml():''}${precis(T)}</div>
-   ${T.cases.length?`<div class="panel"><div class="row between"><h2>Mini-jeu${T.cases.length>1?'x':''}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} réussi${T.cases.length>1?'s':''}</span></div>
-    <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">Ce cas se joue sur le plateau ci-dessous : consigne à gauche, cartes en bas.</p>`:c.type==='arena'?arHtml():c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
-  $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>Vérifier</h2>${T.quiz.map((q,j)=>{const a=ANS[TI][j];return `<div class="q"><p><b>${j+1}.</b> ${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${j}:${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?'Exact. '+q.why:'Pas tout à fait. Relisez les règles de l\'étape et réessayez.'}</p>`}</div>`}).join('')}</div>`:'')
-   +`<div class="row between">${TI>0?`<button data-topic="${TI-1}">Étape précédente</button>`:'<span></span>'}${TI<COURSE.length-1?`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">Étape suivante</button>`:`<button class="primary" data-chap="free">Lancer une partie libre</button>`}</div>`}
-const MKOUV=new Set();function mkParts(){const OPT=COURSE.findIndex(t=>t.opt),PN=[...new Set(COURSE.map(t=>t.part))],optP=OPT>=0?COURSE[OPT].part:null;return{PN,optP,NBP:PN.filter(p=>p!==optP).length}}
-function renderNav(){const OPT=COURSE.findIndex(t=>t.opt),fire=OPT>=0&&chapDone(OPT),done=COURSE.filter((t,i)=>i!==OPT&&chapDone(i)).length+(fire?1:0),TOT=COURSE.length-(OPT>=0&&!fire?1:0);
-  /* sommaire par chapitres (comme Nemesis) : les parties sont des chapitres repliables, seul le chapitre en cours est ouvert */
-  const M=mkParts(),pdone=p=>COURSE.every((t,i)=>t.part!==p||chapDone(i)),NBP=M.NBP,chd=M.PN.filter(p=>p!==M.optP&&pdone(p)).length,cur=COURSE[TI].part;
-  let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/TOT)}%"></i></div><div class="barlabel">${chd} chapitre${chd>1?'s':''} terminé${chd>1?'s':''} sur ${NBP}${fire?' 🔥':''}</div>`;
-  M.PN.forEach((p,k)=>{const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),dn=l.filter(x=>chapDone(x[1])).length,o=p===cur||MKOUV.has(p);
-   h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${p===M.optP?p:(k+1)+'. '+p}</span><span class="pn">${dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
-   if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
-  $('#side-nav').innerHTML=h}

@@ -83,7 +83,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 | `<!--pwa-->…<!--/pwa-->` | `outils/site/pwa.py` | manifest, icônes, service worker, **GoatCounter** (code `shell`) |
 | `<footer class="lrmp-pied">` | `outils/site/pied.py` | retour, « Signaler un problème » (formulaire avec le jeu choisi), Ko-fi, mention fan |
 | `<!--fiches-->…<!--/fiches-->` | `outils/site/fiches.py` | encart « À imprimer » de l'aide-mémoire, rappel en fin de tutoriel |
-| `/*precisions*/…/*/precisions*/` (script de Mage Knight) | `outils/mage-knight/precisions.py` | encadré « À ne pas oublier », bloc replié « Précisions (n) » par chapitre, chapitre facultatif « Cas épineux » (partie « Pour aller plus loin », après le Glossaire) |
+| `/*precisions*/…/*/precisions*/` (script de Mage Knight) | `outils/mage-knight/precisions.py` | précisions de chaque étape d'origine (redistribuées par `STEPS` dans « Pour référence »), questions de l'ancienne étape « Cas épineux » (reprises par `STEPS`), en-tête et remerciement |
 | `<!--schemas-->…<!--/schemas-->` | `outils/site/schemas.py` | schémas SVG des tutoriels Mage Knight, Imperium, Puerto Rico, insérés sous les règles du chapitre |
 | `<!--PARTAGE:fichier-->` (dans `page.html`) | `outils/site/assembler.py` | morceau commun lu dans `outils/site/partage/` : `expliquer.js` (moteur du mode « Expliquer le jeu ») et `expliquer.css` |
 | `<!--COMMUN:fichier.js-->` (dans `page.html`) | `outils/site/assembler.py` | balise `<script defer>` vers `commun/fichier.js` avec son empreinte (`recherche.js`) |
@@ -212,7 +212,17 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Imperium : 4 étapes, rien à regrouper.
 - Constat (à ne pas « corriger ») : la clé de sauvegarde anglaise de Nemesis est `en:en:nemr-tuto` (préfixe de l'i18n + préfixe de `lang.py`) ;
   la renommer ferait perdre les progressions.
-- Suite : lot 3 pour les autres jeux (même méthode : tri, pièges, plan soumis à Paul), lot 4.
+- **Lot 3, Mage Knight, première mise en ligne (30/11/2026, plan validé par Paul : Claude Doc « Mage Knight · plan des lots 3 et 4 »,
+  https://claude.ai/artifact/F3txFEqqaJuK9KvWJrc2if)** : 39 étapes en 8 chapitres + hors parcours (mise en place et modes : Préparer une partie,
+  Fantôme, Coopération, JcJ ; extensions ; Glossaire). « Cas épineux » dissous dans les étapes. `STEPS`, `SLUG`, `ALIAS`, migration et rendu du
+  parcours dans `outils/mage-knight/page.html` (commun aux deux langues) ; titres, positions, 27 pièges, 2 points de règle ajoutés (ennemi errant,
+  mana de la Clairière) et 12 questions neuves dans `contenu/<langue>/parcours.js` ; points de règle et questions d'origine inchangés dans
+  `chapitres.js` (**ne pas les réordonner sans mettre `STEPS` à jour**). `mk-course` passe au format 2 (identifiants ; ancien contenu gardé dans
+  `v1`), une seule fois. `precisions.py` ne pose plus que les précisions, l'étape « Cas épineux » (lue par `SLUG`, hors affichage) et l'en-tête.
+  Vocabulaire : « Limite de cartes en main » partout (choix de Paul). La règle s'affiche après une mauvaise réponse aussi.
+  **Reste (mises en ligne 2 et 3)** : tour montré, combat montré, « Votre premier tour, seul », consolidations des chapitres 3 à 8, puis lot 4
+  (avec « Vous y avez déjà joué ? » en tête du sommaire). Écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension) pas encore faits.
+- Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
 

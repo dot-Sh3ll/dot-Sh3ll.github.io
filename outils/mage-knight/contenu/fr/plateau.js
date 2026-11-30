@@ -105,7 +105,7 @@ const LESSONS=[
  {t:'Forteresse',h:'Assaut, fin de tour et niveau',
   txt:`<p>Entrer dans une forteresse lance l'<b>assaut</b>. Sa garnison est <b>fortifiée</b> : les Attaques à distance n'ont aucun effet, seul le siège compte en première phase. Attaquer une place forte coûte aussi 1 point de Réputation.</p>
   <p>Chaque ennemi vaincu rapporte de la <b>Gloire</b>. À la fin du tour, si vous avez franchi un palier, vous montez de <b>niveau</b>.</p>
-  <p>Terminez toujours par « Fin du tour » : cartes jouées défaussées, puis pioche jusqu'à votre Limite de Main.</p>`,
+  <p>Terminez toujours par « Fin du tour » : cartes jouées défaussées, puis pioche jusqu'à votre Limite de cartes en main.</p>`,
   goal:'Prenez la forteresse (Armure 4, Attaque 4), puis terminez votre tour pour passer niveau 2.',hint:'Endurance et Rapidité inclinée donnent les 3 points pour entrer. Détermination en effet amélioré avec le dé bleu pare 5. Les deux Rage font Attaque 4.',
   setup(s){s.hero='4,-1';[1,2,3].forEach(t=>s.revealed.add(t));s.siteEnemy={'5,-1':E('Miliciens',4,4,3)};s.hand=['rapidite','rage','rage','determination','endurance'];s.source=['b','w','g'].map(c=>({c,used:false}))},ok:s=>s.keepOwned&&s.level>=2},
  {t:'Partie libre',h:'Première expédition',
@@ -299,7 +299,7 @@ async function levelUps(){while(S.level<5&&S.fame>=TH[S.level]){S.level++;
     const id=await ask('Niveau '+S.level+' !',pool.map(x=>({label:C[x].n,sub:C[x].bt+' / '+C[x].st,value:x})),'Aux niveaux pairs, vous gagnez une Compétence (non simulée ici) et une carte Action Avancée, prise dans une Offre de trois cartes et placée sur le dessus de votre Deck. Laquelle prenez-vous ?',true);
     S.advTaken.push(id);S.deck.unshift(mk(id));say('Niveau '+S.level+' : '+C[id].n+' rejoint votre deck.','good')}
   else if(S.level===3){S.armor=3;S.cmd=2;say('Niveau 3 : Armure 3 et un deuxième jeton Commandement.','good')}
-  else{S.handLimit=6;S.cmd=3;say('Niveau 5 : Limite de Main 6 et un troisième jeton Commandement.','good')}}}
+  else{S.handLimit=6;S.cmd=3;say('Niveau 5 : Limite de cartes en main 6 et un troisième jeton Commandement.','good')}}}
 async function endTurn(rest){
   if(S.over)return;
   if(S.combat){say('Terminez d\'abord le combat.','bad');return render()}
@@ -402,7 +402,7 @@ function renderSide(){let s='';const c=S.combat;
   }
   if(!S.noMana){s+=`<div class="sub">Source de mana</div><div class="row">${S.source.map(d=>{const off=(d.c==='gold'&&!S.day)||(d.c==='black');return `<span class="die mc-${d.c} ${d.used?'used':off?'off':''}" title="Dé ${COL[d.c]}${off?' : inutilisable '+(d.c==='black'?'(réservé aux Sorts, la nuit)':'la nuit'):''}" style="color:${d.c==='w'||d.c==='gold'?'#12202a':'#fff'}">${COL[d.c].slice(0,2)}</span>`}).join('')}<small>${S.dieUsed>=1+S.extraDice?'Dé du tour utilisé':'1 dé par tour'}</small></div>
     <div class="row"><span class="sub">Cristaux</span>${BASIC.map(c=>`${gem(c)}<b>${S.crystals[c]}</b>`).join(' ')}</div>${S.tokens.length?`<div class="row"><span class="sub">Jetons</span>${S.tokens.map(c=>`<span class="tok mc-${c}" title="jeton ${COL[c]}"></span>`).join('')}</div>`:''}${S.conc?'<p><b>Concentration active</b> : prochain effet amélioré gratuit, +2.</p>':''}`}
-  s+=`<div class="sub">Feuille de héros</div><div class="stat"><span>Niveau</span><span>${S.level}</span><span>Gloire</span><span>${S.fame}${S.level<5?' / '+TH[S.level]:''}</span><span>Réputation</span><span>${S.rep>0?'+':''}${S.rep}${repMod()?' (Influence '+(repMod()>0?'+':'')+repMod()+')':''}</span><span>Armure</span><span>${S.armor}</span><span>Limite de Main</span><span>${S.handLimit}</span><span>Commandement</span><span>${S.units.length} / ${S.cmd}</span></div>`;
+  s+=`<div class="sub">Feuille de héros</div><div class="stat"><span>Niveau</span><span>${S.level}</span><span>Gloire</span><span>${S.fame}${S.level<5?' / '+TH[S.level]:''}</span><span>Réputation</span><span>${S.rep>0?'+':''}${S.rep}${repMod()?' (Influence '+(repMod()>0?'+':'')+repMod()+')':''}</span><span>Armure</span><span>${S.armor}</span><span>Limite de cartes en main</span><span>${S.handLimit}</span><span>Commandement</span><span>${S.units.length} / ${S.cmd}</span></div>`;
   if(S.units.length)s+=`<div class="sub">Unités</div>`+S.units.map((u,i)=>{const d=UNITS[u.id];return `<div class="unit ${u.spent?'spent':''} ${u.wounded?'wounded':''}"><div class="row"><b>${d.n}</b><span>Armure ${d.armor}</span></div><small>${d.ab.map(label).join(' · ')}</small><button data-unit="${i}">${c&&c.phase===2?(u.wounded?'Déjà Blessée':'Encaisser '+d.armor+' dégâts'):u.wounded?'Blessée : soigner ('+d.lvl+')':u.spent?'Épuisée':'Activer'}</button></div>`}).join('');
   $('#side').innerHTML=s}
 function renderHand(){
