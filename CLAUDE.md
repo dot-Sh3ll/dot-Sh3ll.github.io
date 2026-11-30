@@ -159,10 +159,13 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   dans `page.html` (Imperium : dans `ateliers.js`). Mage Knight : rien changé (pas de chapitre de mise en place, modes et extensions déjà en fin).
 - **Imperium** : une étape est terminée quand chaque situation de « Que faites-vous ? » a reçu sa bonne réponse (`store.ok` dans `imperium-tuto`) ;
   le bouton s'appelle « Étape suivante » et ne valide plus rien. Les étapes déjà terminées le restent.
-- **Lot 2 (aide-mémoire, FIC-1, FIC-2, CIB-3), Nemesis fait le 30/11/2026** : bloc « À ne pas oublier » juste sous le squelette de la manche
-  (cinq entrées « Quand… : … », classe `ul.quand`, tirées des chapitres manche, déplacement, bruit, tir et marqueurs), « Règles d'or » réécrites
-  en partant de la situation, lien « Mise en place » vers les deux chapitres hors parcours (`data-ch`). À faire sur le même modèle, après accord de
-  Paul sur Nemesis : Puerto Rico, Mage Knight, Imperium. Les fiches PDF ne sont pas touchées.
+- **Lot 2 (aide-mémoire, FIC-1, FIC-2, CIB-3), fait le 30/11/2026 sur les quatre jeux, modèle validé par Paul sur Nemesis** : un bloc
+  « À ne pas oublier » juste sous le squelette du tour, en entrées « Quand… : … » (`ul.quand`) pour ce que rien sur la table ne rappelle, toutes
+  tirées du tutoriel ; la mise en place à part, en fin de page. Nemesis : `contenu/<langue>/aide.js` (5 entrées, règles d'or réécrites par situation,
+  liens `data-ch` vers les chapitres hors parcours). Puerto Rico : clé `aide_memoire_puerto_rico` des `i18n` (6 entrées, fins de phase), tableau de
+  mise en place déplacé avant les bâtiments par `page.html`. Mage Knight : `contenu/<langue>/aide.html`, panneau `.oubli` (6 entrées, dont trois
+  reprises des « À ne pas oublier » de `precisions.py`). Imperium : `build()` des `ateliers.js` (« Votre tour » en premier, 4 entrées, puis les douze
+  rappels ; lien vers l'étape « Installer une partie »). Les fiches PDF ne sont pas touchées.
 - Suite : lot 3 (tutoriels, un jeu à la fois, Nemesis d'abord, tableau des règles triées soumis à Paul avant d'écrire), lot 4.
 
 ## Langues
@@ -296,8 +299,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 0. **Prochaine étape (choix de Paul, 30/11/2026)** : repasse sur la pédagogie des tutoriels (« Apprendre ») et des aide-mémoire
    de toutes les applis, d'après le document de Paul « Apprendre les règles d'un jeu : lignes directrices de conception »
    (Claude Doc, https://claude.ai/artifact/A1kv9oHyH4hRRcbFZiumqe ; lire d'abord sa section 17 pour une appli existante). Plan en quatre lots
-   validé par Paul ; **lot 1 fait** (section « Repasse pédagogique, lot 1 »). Reste : lot 2 (aide-mémoire : squelette du tour et oublis en haut,
-   entrées « Quand… »), lot 3 (un tour montré avant les actions, une idée par étape, pièges sortis des « Précisions », position dans le tour,
+   validé par Paul ; **lots 1 et 2 faits** (section « Repasse pédagogique, lot 1 »). Reste : lot 3 (un tour montré avant les actions, une idée par étape, pièges sortis des « Précisions », position dans le tour,
    questions de production), lot 4 (défi d'entrée, parcours de reprise, tour complet sans aide). Un jeu à la fois, validation sur captures.
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers

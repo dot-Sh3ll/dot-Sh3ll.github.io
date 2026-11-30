@@ -177,8 +177,10 @@ function build(){
     /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
     if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
   const b=CHM.bilan.html;
-  $('#aide').innerHTML='<h1>Reference</h1>'+b.slice(b.indexOf('<h2>Reference</h2>')).replace('<h2>Reference</h2>','<h2>The twelve reminders</h2>')
-    +'<h2>All keywords</h2>'+CHM['mots-cles'].html+'<h2>The eight Classics nations</h2>'+CHM.nations.html;
+  /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
+  const iA=b.indexOf('<h2>Reference</h2>'),iT=b.indexOf('<h2>The turn in one line</h2>');
+  $('#aide').innerHTML='<h1>Reference</h1><h2>Your turn</h2>'+b.slice(iT+29)+'<h2>Don\'t forget</h2><ul class="quand"><li><b>When your turn ends (Cleanup)</b>: place 1 Progress from the supply on a Market card, take your tokens back, discard what you like, draw to 5.</li><li><b>When a card leaves the Market</b>: refill it at once: it always holds 5 cards.</li><li><b>When you Acquire a card other than a Region from the Exile pile</b>: you must also Recover an Unrest.</li><li><b>When all players have played (Solstice)</b>: no Action and no Exhaust ability; Solstice effects resolve simultaneously.</li></ul><h2>The twelve reminders</h2>'+b.slice(iA+18,iT)
+    +'<h2>All keywords</h2>'+CHM['mots-cles'].html+'<h2>The eight Classics nations</h2>'+CHM.nations.html+'<h2>Setup</h2><p>A list to follow with the box open, nothing to memorise: <a href="#apprendre" data-go="installer">Set up a game</a> (Learn tab, extras).</p>';
   toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
     if(b.dataset.go)go(b.dataset.go)});

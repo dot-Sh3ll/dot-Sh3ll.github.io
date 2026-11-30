@@ -166,6 +166,8 @@ dl.glo dd{margin:2px 0 0}
 .tok i.e{background:var(--mat);border-radius:50%}
 .tok i.off{background:var(--sunk);border:1px dashed var(--line)}
 .menu{display:none}
+.aide ul.quand{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.aide ul.quand>li{margin:0;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0}
 .rappel{border:1px dashed var(--line);border-radius:10px;padding:12px 14px 14px;margin:18px 0 6px}
 .rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
 .rappel-p,.regle-fin{font-size:14.5px;color:var(--muted);margin:0 0 10px}
@@ -1147,8 +1149,10 @@ function build(){
     /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
     if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
   const b=CHM.bilan.html;
-  $('#aide').innerHTML='<h1>Aide-mémoire</h1>'+b.slice(b.indexOf('<h2>Aide-mémoire</h2>')).replace('<h2>Aide-mémoire</h2>','<h2>Les douze rappels</h2>')
-    +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html;
+  /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
+  const iA=b.indexOf('<h2>Aide-mémoire</h2>'),iT=b.indexOf('<h2>Le tour en une ligne</h2>');
+  $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser ; les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
+    +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html+'<h2>Mise en place</h2><p>Une liste à suivre boîte ouverte, rien à retenir : <a href="#apprendre" data-go="installer">Installer une partie</a> (onglet Apprendre, hors parcours).</p>';
   toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
     if(b.dataset.go)go(b.dataset.go)});

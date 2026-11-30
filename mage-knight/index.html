@@ -243,6 +243,9 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .verdict.no{color:var(--bad)}
 .app-tuto section.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .app-tuto section.ref .panel{font-size:.94rem}
+.app-tuto section.ref .panel.oubli{border-left:4px solid var(--bad)}
+.app-tuto section.ref ul.quand{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px}
+@media (min-width:900px){.app-tuto section.ref .panel.oubli{grid-column:span 2}}
 .app-tuto section.ref ul,.app-tuto section.ref ol{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:3px}
 .app-tuto table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .app-tuto th,.app-tuto td{text-align:left;padding:2px 6px;border-bottom:1px solid var(--line)}
@@ -745,6 +748,8 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
       <li>Fin du tour : défaussez les cartes jouées, puis piochez jusqu'à votre Limite de Main.</li></ol>
       <p>À la place, vous pouvez vous Reposer : défaussez une carte normale et autant de Blessures que vous voulez (Repos Standard), ou une seule Blessure si vous n'avez que cela en main (Repos Prolongé). Chaque tour, il faut jouer ou défausser au moins une carte.</p>
       <p>Le deck n'est remélangé qu'à la fin de la Manche. Quand il est vide au début de votre tour, vous pouvez annoncer la fin de la Manche ; deck et main vides, l'annonce est obligatoire. Le jour devient nuit, et inversement.</p></div>
+    <div class="panel oubli"><h3>À ne pas oublier</h3>
+      <ul class="quand"><li><b>Quand votre tour se termine</b> : relancez le dé pris à la Source, vos jetons de mana disparaissent, défaussez les cartes jouées, puis piochez jusqu'à votre Limite de Main. Déjà autant de cartes ou plus : vous ne piochez pas, et vous ne défaussez rien.</li><li><b>Quand votre deck est vide au début de votre tour</b> : vous pouvez annoncer la fin de la Manche ; deck et main vides, c'est obligatoire. L'annonce remplace tout votre tour.</li><li><b>Quand vous commencez ou finissez votre tour sur une Clairière Magique</b> : au début, un jeton de mana or (noir la nuit) ; à la fin, une Blessure retirée de la main ou de la défausse. Sur une Mine : un cristal à la fin du tour.</li><li><b>Quand vous longez la case d'Orques Maraudeurs</b> : vous les provoquez.</li><li><b>Quand vous vainquez un ennemi errant</b> : vous restez où vous êtes : vous n'entrez pas sur sa case.</li><li><b>Quand vous venez de conquérir un site</b> : pas d'interaction ce tour-ci : votre action du tour était le combat.</li></ul></div>
     <div class="panel"><h3>Jouer une carte</h3>
       <ul><li><b>Effet de base</b> : gratuit.</li><li><b>Effet amélioré</b> : payez un mana de la couleur de la carte.</li>
       <li><b>Inclinée</b> (à l'horizontale) : n'importe quelle carte vaut Mouvement 1, Influence 1, Attaque 1 ou Parade 1.</li>
