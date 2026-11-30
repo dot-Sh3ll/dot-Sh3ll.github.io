@@ -17,9 +17,9 @@ Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille cha
 - **Aucune URL publique ne doit casser** (Search Console, liens partagés sur Discord). Une URL qui change :
   redirection + sitemap, et demander à Paul avant. Ne jamais supprimer `googleaae1513be976b5cd.html`.
 - **Pousser directement sur `main`, sans demander.** Avant : `git fetch && git pull --rebase` (Paul édite parfois `main`).
-  Après : suivre la publication et dire à Paul quand c'est en ligne :
+  Après : **ne pas attendre la publication** (choix de Paul, 30/11/2026) ; dire « poussé, en ligne d'ici une à deux minutes ».
+  Ne vérifier l'état que si Paul signale un problème ou le demande :
   `gh api "repos/dot-Sh3ll/dot-sh3ll.github.io/actions/runs?per_page=4" --jq '.workflow_runs[] | [.name, .head_sha[0:7], .status, .conclusion] | @tsv'`
-  (attendre « pages build and deployment … completed success » sur le dernier commit ; « Vérifier le site » doit aussi passer).
 - Push refusé (403, « not in this session's authorized repository set ») : ajouter le dépôt à la session avec l'accès
   en écriture, mettre le remote en minuscules (`git remote set-url origin https://github.com/dot-Sh3ll/dot-sh3ll.github.io`),
   réessayer. Le message « This repository moved » qui suit est sans conséquence.
