@@ -124,6 +124,11 @@ section.ch.on{display:block}
 .rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}details.plus .faq{margin-bottom:6px}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -1156,6 +1161,71 @@ const FIG={
 "cap": "Alice is first in Turn order. In the Intruder Phase, only Turn order matters. Priority to the player who caused an Intruder to arrive only applies outside this phase, when the Intruder enters their Room because of them. A Larva Attack draws no card: it infects."
 }
 };
+/* ---------- learning path (lot 3, 30/11/2026): titles, leads, pitfalls and the shown turn of the 30 steps.
+   Rules, questions, mini-games and diagrams come from the original chapters (CH), picked by STEPS in page.html. ---------- */
+const PARC={
+blocs:['The frame','Your first Turn','The Round','When an Intruder shows up','Fighting','The Facility','Holding on','Getting out and ending'],
+pos:['Before the game','Player Phase, your Turn','Player Phase, the end of your Turn','The whole Round','Intruder Phase','Event Phase','Cleanup Phase','End of the game','At any time'],
+ui:{pos:'In the Round',piege:'Pitfall',ref:'For reference',tourT:'A full Turn, step by step',tourH:'You decide nothing here: move the Turn forward and watch what each move costs.',main:'Cards in hand',oxy:'Oxygen',prec:'Previous',suiv:'Next',pas:'Step {n} of {t}',fini:'The whole Turn has been shown.'},
+tour:[
+ ['The start of your Turn','You are in the Landing Zone. You must perform 2 Actions.',5,7],
+ ['Action 1: Move','Cost: 1 card. You discard a card from your hand, face up: its effect is not resolved. You choose an adjacent Corridor that is still unexplored.',4,7],
+ ['Exploration','You draw an Exploration card and orient it like the board. You place the Room shown and its Corridors, then you move your miniature into the new Room.',4,7],
+ ['The arrival effect: a Noise roll','You roll the Noise die: 3. Only one Corridor numbered 3 is adjacent to your Room and it is empty: you place a Noise marker there.',4,7],
+ ['Action 2: play an Action card','Cost: 0. You reveal Search, resolve its effect, then discard it: draw 1 Item card per Item icon of the Room, keep 1, put the others under their deck.',3,7],
+ ['The end of your Turn','Your Section\'s Life Support is inactive: you lose 1 Oxygen. Your Room has no Fire: no damage.',3,6],
+ ['And then?','The next player takes their Turn. When yours comes back, you perform 2 more Actions with your 3 cards, or you Pass. When everyone has Passed: Intruder Phase, Event Phase, then Cleanup, where everyone draws back up to 5 cards.',3,6]],
+e:{
+'cadre':{t:'The goal of the game',l:'You are a Marine sent into an infested alien Facility. The squad has a shared mission, but everyone also pursues their own Objectives: there can be several winners, or none.'},
+'devant-vous':{t:'What you have in front of you',l:'Three things are enough to follow your first Turn: your 5 Action cards in hand, your Oxygen counter set to 7, your Health track. At the start, all three Life Support systems of the Facility are inactive.'},
+'tour-montre':{t:'A full Turn, shown',l:'Before the details of the Actions, here is a whole Turn, as simple as it gets. Each move comes back in the following steps.'},
+'deux-actions':{t:'Two Actions, paid for with cards',l:'On your Turn, you perform 2 Actions. Your Action cards do two things: you play them for their effect, or you discard them to pay for another Action.'},
+'explorer':{t:'Moving and exploring',l:'Moving costs 1 card and takes you to the Room at the end of an adjacent Corridor. If nobody has been there yet, you discover it.',
+ p:[['People often think a Noise roll only follows an Exploration.','It does not: every Movement causes a Noise roll, even into a discovered Room, even if another Character is there.']]},
+'jet-de-bruit':{t:'The Noise roll',l:'Every Movement makes noise. The die points at Corridors adjacent to your Room, or announces a Hazard. Three cases follow, from the calmest to the worst.'},
+'fin-de-tour':{t:'The end of your Turn, and Passing',l:'After your 2 Actions come two checks that nothing on the table reminds you of. And when you cannot or will not act anymore, you Pass.',
+ p:[['Nothing signals the end of the Turn, so it gets forgotten.','When you end your Turn, even when you Pass: your Section\'s Life Support is inactive, so you lose 1 Oxygen.'],
+    ['People remember burning Intruders, not themselves.','When you end your Turn in a Room with Fire: you lose 1 Health.'],
+    ['People think they Pass automatically once their hand is empty.','They do not: Pass is an Action, and you must perform it. If you cannot perform any other Action, you must Pass.']]},
+'phases':{t:'The four phases of a Round',l:'A Round always runs through the same phases: the players, the Intruders, an Event, the Cleanup.'},
+'evenement':{t:'The Event Phase and the Intruder bag',l:'Every Round, an Event card shakes up the Facility, then a token drawn from the bag makes the colony grow.',
+ p:[['By reflex, people put the token they just drew back into the bag.','That is wrong: the drawn token goes back under its stack, outside the bag. Only the Blank token always returns to the bag.']]},
+'compte-tours':{t:'The Round track',l:'The Round track advances one space at each Cleanup. Three spaces matter: the Lander token\'s, the Autodestruction token\'s, and the last one.'},
+'intrus-arrive':{t:'An Intruder appears',l:'Sooner or later, a Noise roll brings something in. Here is what happens when an Intruder arrives in your Room.',
+ p:[['People wait for the Intruder Phase to resolve its Attack.','That is wrong: an Intruder that appears in a Room or enters it Attacks a Character there at once.']]},
+'encaisser':{t:'Taking the hit: Serious Wound, Armor, Larva',l:'An Intruder Attack costs Health, inflicts a Serious Wound, or worse. The Larva follows a rule of its own.',
+ p:[['People draw an Attack card for a Larva, as for the other Intruders.','That is wrong: no card. You get 1 Contamination card in your discard pile and the Larva goes onto your Character board: you are infected.']]},
+'en-combat':{t:'You are in Combat',l:'As soon as an Intruder is in your Room, you are in Combat: some Actions are forbidden, and leaving has a price.',
+ p:[['People leave the Room as if nothing were there.','That is wrong: when you Move, each Intruder in your Room and in the chosen Corridor first resolves an Attack against you, from largest to smallest, 3 at most.']]},
+'securiser':{t:'Securing a Room',l:'A Secure token stops the next Attack of an Intruder that arrives. It does nothing else.',
+ p:[['People feel protected against an Intruder already in the Room.','They are not: the token only works against an Intruder that enters the Room or is placed in it. It is then discarded instead of the Attack, whether you like it or not.']]},
+'phase-intrus':{t:'The Intruder Phase, and how they move',l:'Once every player has Passed, the Intruders Attack. They also move at other times, always by the same rules.'},
+'le-tir':{t:'Shooting',l:'Shooting targets an Intruder in your Room. Each shot adds a Hit, and the more Hits it carries, the more likely it is to die.',
+ p:[['As in most games, people spend one Ammo for every shot.','Not here: a single shot spends nothing, except on the Ammo face of the die. That result applies on top of your Weapon\'s effect, unless the Weapon says "instead".']]},
+'melee':{t:'Melee',l:'Without a loaded ranged Weapon, Melee remains. It costs a lot before you even roll the die.',
+ p:[['People roll the die straight away.','First, get 1 Contamination card. Only then do you choose your target.']]},
+'la-rafale':{t:'Bursts and Grenades',l:'A Burst targets an adjacent Corridor, not your Room. It spends Ammo and can hit several Intruders at once.',
+ p:[['People leave their Hit markers on Intruders that go into a Corridor.','That is wrong: a wounded Intruder that goes into a Corridor discards its Hit markers. Intruders in Corridors do not keep their wounds.']]},
+'la-reine':{t:'The Queen',l:'The Queen carries no Hit markers: her Hits advance along a track, and she has her own Health cards.',
+ p:[['People shoot the Queen like an Adult, counting markers on her.','The Hit first moves her marker one space along the track, then you roll the die: it is compared with the marker\'s position.']]},
+'lieux':{t:'Sections, Rooms, Corridors and Doors',l:'The Facility is built during the game. Here is how to read what is in front of you.'},
+'utiliser-salle':{t:'Using a Room',l:'Each Room has an effect, printed on its tile. No need to memorise them: they are all in the Rooms tab.'},
+'feu-panne':{t:'Fire and Malfunction',l:'Two markers change what a Room lets you do and what it costs you.'},
+'contaminations':{t:'Contamination and the Scanner',l:'Contamination cards clog your deck and may hide an infection. Only the Scanner can tell.',
+ p:[['It has the same back as an Action card, so people discard it to pay.','That is wrong: a Contamination card never pays for an Action.']]},
+'equipement':{t:'Items, Tactical Gear, Trading',l:'What you carry fits in two hands, a Backpack and a Tactical Belt.'},
+'objectif':{t:'Choosing your Objective',l:'You were dealt two Objectives. Once per game, you keep only one.',
+ p:[['People keep both Objectives as long as possible, to wait and see.','It has a price: the first player to choose draws 3 Action cards, the next ones 2, the last ones 1. And you never choose in the middle of an Action.']]},
+'reactions':{t:'Reactions, empty deck, Robot',l:'Three rules that come up in almost every game, without belonging to a precise moment of the Turn.'},
+'vaisseau':{t:'The Lander and the Anti-Aircraft',l:'The first way out alive: the Lander, if it manages to land.',
+ p:[['People board without any risk.','That is wrong: boarding requires a Noise roll. If an Intruder is in the Room after the roll, the Action fails.']]},
+'navette':{t:'The Shuttle and hibernation',l:'Two other ways to end the game in a safe place, each with its limit.',
+ p:[['People enter the Shuttle or a pod without any risk.','That is wrong: the Shuttle and hibernating also require a Noise roll. An Intruder in the Room after the roll, and the Action fails.']]},
+'autodestruction':{t:'Autodestruction',l:'One player can doom the Facility. The Round track will say when.',
+ p:[['People feel safe once hibernating.','They are not: if the Facility is destroyed, hibernating Characters die. And an Autodestruction already started still explodes if the game ends first, just before the end-of-game sequence.']]},
+'fin-de-partie':{t:'The end of the game',l:'Getting out is not enough: you still have to survive what you carry inside you, then reveal your Objective.',
+ p:[['People put "escaped" and "hibernating" in the same box.','They differ: a Character who escaped counts as escaped even if they die during hatching; a hibernating Character has not escaped.']]}
+}};
 
 /* ---------- fiches de salles (chapitre et onglet Salles) ---------- */
 const SC_COL={A:'var(--secA)',B:'var(--secB)',C:'var(--secC)','?':'var(--secX)'};
@@ -1163,6 +1233,48 @@ const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd
  <div class="meta"><span>no. ${String(x.n).padStart(2,'0')}</span>${x.obj?`<span>${[...x.obj].map(it).join('')}</span>`:''}${x.ic.map(k=>`<span>${k==='ordi'?ordi+' ':''}${ICN[k]}</span>`).join('')}</div>
  <div class="fx">${x.fx}</div>${x.pr.length?`<ul>${x.pr.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</div>`;
 
+/* ---------- parcours en 30 étapes (lot 3, 30/11/2026) ----------
+   Chaque étape reprend des points de règle, questions, mini-jeux et schémas des chapitres d'origine (CH, dans chapitres.js), désignés par leur rang :
+   src = points de règle affichés, ref = points gardés en référence (repliés), faq = précisions (repliées), cas / quiz = [chapitre, rang],
+   pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
+const STEPS=[
+{id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
+{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['mep-joueurs',1],['mep-complexe',2]]},
+{id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
+{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3,5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['actions',0],['objets',0]]},
+{id:'explorer',b:1,pos:1,src:[['deplacement',[0,2,3,4]]],ref:[['deplacement',[5,6]]],faq:['deplacement'],cas:[['deplacement',1]],quiz:[['deplacement',0]]},
+{id:'jet-de-bruit',b:1,pos:1,lab:'bruit',src:[['bruit',[0,1,2]]],faq:['bruit'],quiz:[['bruit',1]]},
+{id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
+{id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
+{id:'evenement',b:2,pos:5,lab:'sac',src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',0],['sac',2]]},
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]],['fin',[0]]],quiz:[['mep-complexe',1]]},
+{id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[3,4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
+{id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
+{id:'en-combat',b:3,pos:1,fig:'deplacement',src:[['actions',[4]],['deplacement',[1]]],ref:[['cartes',[2]]],cas:[['actions',1],['deplacement',0]],quiz:[['cartes',2]]},
+{id:'securiser',b:3,pos:1,src:[['marqueurs',[4,5]]],faq:['marqueurs'],cas:[['marqueurs',0]]},
+{id:'phase-intrus',b:3,pos:4,fig:'depl-intrus',src:[['attaques',[2,5]],['depl-intrus',[0,1,2,3,4]]],ref:[['depl-intrus',[5,6,7,8]]],faq:['depl-intrus'],cas:[['attaques',0],['depl-intrus',0]],quiz:[['depl-intrus',0]]},
+{id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
+{id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
+{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3,4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['rafale',0],['ceinture',1]],quiz:[['rafale',0]]},
+{id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0],['reine',1],['sac',1]]},
+{id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3,5,6]],['bruit',[5]]],ref:[['plateau',[1,4,7]]],faq:['plateau'],quiz:[['plateau',0],['plateau',1],['plateau',2]]},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0,4]]],ref:[['salles',[1,2,3]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
+{id:'feu-panne',b:5,pos:8,src:[['marqueurs',[0,2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
+{id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2,3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',0],['contamination',1]]},
+{id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]],['ceinture',[1,2,3]]],ref:[['objets',[3,4,5]],['ceinture',[6]]],faq:['objets','ceinture'],quiz:[['objets',1],['ceinture',0]]},
+{id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],cas:[['cartes',0]],quiz:[['cartes',0]]},
+{id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
+{id:'vaisseau',b:7,pos:1,fig:'evasion',src:[['evasion',[0,1,2,3]]],cas:[['evasion',0]]},
+{id:'navette',b:7,pos:1,src:[['evasion',[4]]],quiz:[['evasion',0]]},
+{id:'autodestruction',b:7,pos:1,src:[['evasion',[5]]],faq:['evasion'],quiz:[['evasion',1]]},
+{id:'fin-de-partie',b:7,pos:7,lab:'fin',src:[['fin',[1,2,3,4,5,6]]],quiz:[['fin',0],['fin',1]]}];
+/* anciennes adresses (#bruit, #tir…) : elles ouvrent la première étape qui reprend le chapitre */
+const ALIAS={but:'cadre',manche:'phases',actions:'deux-actions',cartes:'reactions',sante:'encaisser',ceinture:'equipement',plateau:'lieux',marqueurs:'feu-panne',deplacement:'explorer',bruit:'jet-de-bruit',salles:'utiliser-salle',sac:'evenement','depl-intrus':'phase-intrus',attaques:'intrus-arrive',tir:'le-tir',rafale:'la-rafale',reine:'la-reine',contamination:'contaminations',objets:'equipement',robot:'reactions',evasion:'vaisseau',fin:'fin-de-partie'};
+{const O=Object.fromEntries(CH.map(c=>[c.id,c])),pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>O[id].rules[i])),
+  qs=(l,k)=>(l||[]).map(([id,i])=>k==='cas'?O[id].cas[i]:O[id].quiz[i]);
+ const neuf=STEPS.map(s=>{const e=PARC.e[s.id];return {id:s.id,part:PARC.blocs[s.b],t:e.t,lead:e.l,pieges:e.p||[],pos:PARC.pos[s.pos],fig:s.fig,lab:s.lab,
+   rules:pts(s.src),ref:pts(s.ref),faq:(s.faq||[]).flatMap(id=>O[id].faq||[]),html:s.html?O[s.html].html:'',cas:qs(s.cas,'cas'),quiz:qs(s.quiz,'quiz')}});
+ const hors=['mep-complexe','mep-joueurs','modes'].map(id=>O[id]);CH.length=0;CH.push(...neuf,...hors)}
 /* ---------- hors parcours : mise en place, variantes, extensions. Mêmes chapitres et mêmes adresses, rangés après le parcours,
    hors de la progression (les chapitres déjà terminés le restent). ---------- */
 const HORS={'mep-complexe':0,'mep-joueurs':0,modes:1},HPN=['Extras · Setup','Extras · Game modes'];
@@ -1174,14 +1286,23 @@ function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].qu
 /* ---------- tutoriel ---------- */
 const ST=LS.get('en:nemr-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('en:nemr-tuto',ST);
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} of ${NP} chapters completed`}
+if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q);
+ STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))ST.done[s.id]=1;
+  (s.cas||[]).forEach(([id,i],j)=>{if(oq[id+':c'+i])ST.q[s.id+':c'+j]=oq[id+':c'+i]});(s.quiz||[]).forEach(([id,i],j)=>{if(oq[id+':q'+i])ST.q[s.id+':q'+j]=oq[id+':q'+i]})});
+ if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];ST.v2=1;saveST()}
+/* le tour montré (étape « tour-montre ») : l'appli joue le premier tour type, l'apprenant fait avancer ; terminé quand il est vu en entier */
+LABS.tour={html:()=>`<div class="lab"><h3>${PARC.ui.tourT}</h3><p class="hint">${PARC.ui.tourH}</p><div id="tm"></div></div>`,
+ init:h=>{let k=0;const T=PARC.tour,U=PARC.ui,d=()=>{const f=T[k];$('#tm',h).innerHTML=`<p class="small muted">${U.pas.replace('{n}',k+1).replace('{t}',T.length)}</p><div class="counts"><div>${U.main} <b>${f[2]}</b></div><div>${U.oxy} <b>${f[3]}</b></div></div><div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
+   $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};
+   if(k===T.length-1){ST.fin=ST.fin||{};if(!ST.fin['tour-montre']){ST.fin['tour-montre']=1;saveST();const c=CH.find(x=>x.id==='tour-montre');if(c)check(c)}}};d()}};
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} of ${NP} steps completed`}
 function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="completed">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent='Show contents'})}
 function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?'<span class="tag">What do you do?</span>':''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
- let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:c.part+' · step '+(i+1)+' of '+NP}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
- ${c.hp?`<p class="hpnote">Extra: read this chapter when you need it, with the box open. It does not count towards your progress.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One or two questions on chapters you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${qBlock(RP,'r',c.id)}</div>`:''}
- <h2>The rules</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure class="fig">${FIG[c.id].svg}<figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`<div class="faq"><h3>Clarifications</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:c.part+' · step '+(i+1)+' of '+NP}</div><h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
+ ${c.hp?`<p class="hpnote">Extra: read this chapter when you need it, with the box open. It does not count towards your progress.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One or two questions on steps you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${qBlock(RP,'r',c.id)}</div>`:''}
+ ${c.rules.length?`<h2>The rules</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure class="fig">${FIG[c.fig||c.id].svg}<figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${c.hp?(c.faq?`<div class="faq"><h3>Clarifications</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''):((c.ref||[]).length+(c.faq||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${(c.ref||[]).length+(c.faq||[]).length})</summary>${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(c.faq||[]).length?`<div class="faq"><h3>Clarifications</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</details>`:'')}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length)h+=`<h2>Mini-games</h2>${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length)h+=`<h2>Check your understanding</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">Open the reference sheet →</button>`}</div></section>`;
@@ -1196,10 +1317,10 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST
  check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?`${ok} of ${all.length} question${all.length>1?'s':''} solved, ${first} on the first try.`:'';
- if(ok===all.length&&all.length&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
- $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Chapter completed.</div>`:''}
+ if(((ok===all.length&&all.length)||(!all.length&&ST.fin&&ST.fin[c.id]))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
+ $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Step completed.</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?'Hide contents':'Show contents'};
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+window.addEventListener('hashchange',()=>{const id=ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
 
 /* ---------- reference sheet (English) ---------- */
 function aide(){
@@ -1212,7 +1333,7 @@ function aide(){
  <li><b>Intruder Phase</b> — 1 Hit to each Intruder in a Room with Fire (burning Nest: −1 Egg); then Intruders Attack, Room by Room from the top left, largest first, on the first in Turn order.</li>
  <li><b>Event Phase</b> — Event card (movement, main effect, secondary effect); then 1 token from the Intruder bag. Lander passengers: launch possible at the start of the phase.</li>
  <li><b>Cleanup Phase</b> — Starting Player token to the left; everyone draws up to 5 cards; Round track +1 (Lander on space 10: Anti-Aircraft check; Autodestruction: explosion; after Round 14: end).</li></ol>
- <h2 id="am-oubli">Don't forget</h2><ul class="quand"><li><b>When you end your Turn, even when you Pass</b>: −1 Oxygen if your Section's Life Support is inactive, then −1 Health if your Room has Fire.</li><li><b>When you leave a Room</b>: each Intruder in your Room and in the chosen Corridor Attacks you first, from largest to smallest (3 Attacks at most).</li><li><b>When you arrive in a discovered Room, even an occupied one</b>: Noise roll. Through an unexplored Corridor: the arrival effect of the Exploration card (often a Noise roll).</li><li><b>When an Intruder appears in a Room or enters it</b>: it Attacks a Character there at once. If it enters a Room with a Secure token: discard 1 token instead of the Attack; this is mandatory.</li><li><b>When you make a Melee Attack</b>: get 1 Contamination card before you choose your target.</li></ul>
+ <h2 id="am-oubli">Don't forget</h2><ul class="quand"><li><b>When you end your Turn, even when you Pass</b>: −1 Oxygen if your Section's Life Support is inactive, then −1 Health if your Room has Fire.</li><li><b>When you leave a Room</b>: each Intruder in your Room and in the chosen Corridor Attacks you first, from largest to smallest (3 Attacks at most).</li><li><b>When you arrive in a discovered Room, even an occupied one</b>: Noise roll. Through an unexplored Corridor: the arrival effect of the Exploration card (often a Noise roll).</li><li><b>When an Intruder appears in a Room or enters it</b>: it Attacks a Character there at once. If it enters or is placed in a Room with a Secure token: discard 1 token instead of the Attack; this is mandatory.</li><li><b>When you make a Melee Attack</b>: get 1 Contamination card before you choose your target.</li></ul>
  <h2 id="am-act">Actions</h2><div class="tw"><table><tr><th class="c">Cost</th><th>Action</th><th>Remember</th></tr>${ACT.map(x=>`<tr><td class="c">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table></div>
  <p class="small">Not in Combat = impossible in a Room with at least 1 Intruder. Cards discarded to pay are not resolved; Contamination cards never pay.</p>
  <h2 id="am-bruit">Noise roll</h2><ul><li><b>1 to 4</b> — each adjacent Corridor with that number: Intruder there → the largest enters and Attacks; Noise marker → resolve it (bag, Corridor column); nothing → place a Noise marker.</li><li><b>Hazard</b> — token from the bag, Room column: the Intruder shown appears in your Room.</li><li>Reinforced Corridor = 0; full Corridor = 6 Intruders (Queen = 4) or 1 Noise marker.</li></ul>
@@ -1248,12 +1369,13 @@ const TH=['auto','dark','light'];let th=LS.get('nemr-theme','auto');
 const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);$('#theme').title='Theme: '+{auto:'automatic',dark:'dark',light:'light'}[th]};
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('nemr-theme',th);applyTh()};applyTh();
 aide();salles();
-const h=location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
+const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
 if(!CH.some(c=>c.id===h))tab(LS.get('nemr-tab','learn'));
 /* ---------- recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche ---------- */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entier:'.rcard',
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure><figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`<h3>Clarifications</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
- ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur};
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure><figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.faq&&c.faq.length?`<h3>Clarifications</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
 })();
 </script>
 <script src="../commun/recherche.js?v=2fd6db308a" defer></script>

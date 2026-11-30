@@ -124,6 +124,11 @@ section.ch.on{display:block}
 .rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}details.plus .faq{margin-bottom:6px}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -1156,6 +1161,71 @@ const FIG={
 "cap": "Alice est première dans l'ordre du tour. En phase Intrus, seul l'ordre du tour compte. La priorité au joueur qui a provoqué l'arrivée d'un Intrus ne joue qu'en dehors de cette phase, quand l'Intrus entre dans sa salle à cause de lui. L'attaque d'une Larve ne tire pas de carte : elle infecte."
 }
 };
+/* ---------- parcours (lot 3, 30/11/2026) : titres, introductions, pièges et tour montré des 30 étapes.
+   Les points de règle, questions, mini-jeux et schémas viennent des chapitres d'origine (CH), choisis par STEPS dans page.html. ---------- */
+const PARC={
+blocs:['Le cadre','Votre premier tour','La manche','Quand un Intrus arrive','Se battre','Le complexe','Tenir jusqu\'au bout','Sortir et finir'],
+pos:['Avant la partie','Phase Joueurs, votre tour','Phase Joueurs, la fin de votre tour','Toute la manche','Phase Intrus','Phase Événement','Phase Nettoyage','Fin de partie','À tout moment'],
+ui:{pos:'Dans la manche',piege:'Piège',ref:'Pour référence',tourT:'Un tour complet, pas à pas',tourH:'Vous ne décidez rien : faites avancer le tour et regardez ce que chaque geste coûte.',main:'Cartes en main',oxy:'Oxygène',prec:'Précédent',suiv:'Suivant',pas:'Pas {n} sur {t}',fini:'Tour montré en entier.'},
+tour:[
+ ['Le début de votre tour','Vous êtes dans la zone d\'atterrissage. Vous devez faire 2 actions.',5,7],
+ ['Action 1 : Se déplacer','Coût : 1 carte. Vous défaussez une carte de votre main, face visible : son effet n\'est pas résolu. Vous choisissez un couloir adjacent, encore inexploré.',4,7],
+ ['L\'exploration','Vous piochez une carte Exploration et vous l\'orientez comme le plateau. Vous placez la salle indiquée et ses couloirs, puis vous déplacez votre figurine dans la nouvelle salle.',4,7],
+ ['L\'effet d\'arrivée : un jet de bruit','Vous lancez le dé Bruit : 3. Un seul couloir 3 est adjacent à votre salle et il est vide : vous y posez un marqueur Bruit.',4,7],
+ ['Action 2 : jouer une carte Action','Coût : 0. Vous révélez Fouille, vous résolvez son effet, puis vous la défaussez : piochez 1 carte Objet par icône Objet de la salle, gardez-en 1, remettez les autres sous leur paquet.',3,7],
+ ['La fin de votre tour','Le recycleur d\'air de votre section est inactif : vous perdez 1 oxygène. Votre salle n\'est pas en feu : pas de dégâts.',3,6],
+ ['Et ensuite ?','Le joueur suivant joue son tour. Quand le vôtre revient, vous refaites 2 actions avec vos 3 cartes, ou vous passez. Quand tout le monde a passé : phase Intrus, phase Événement, puis Nettoyage, où chacun remonte à 5 cartes.',3,6]],
+e:{
+'cadre':{t:'Le but du jeu',l:'Vous êtes un Marine envoyé dans un complexe extraterrestre infesté. L\'escouade a une mission commune, mais chacun poursuit aussi ses propres objectifs : il peut y avoir plusieurs gagnants, ou aucun.'},
+'devant-vous':{t:'Ce que vous avez devant vous',l:'Trois choses suffisent pour suivre votre premier tour : vos 5 cartes Action en main, votre cadran d\'oxygène réglé sur 7, votre piste de santé. Au départ, les trois recycleurs d\'air du complexe sont inactifs.'},
+'tour-montre':{t:'Un tour complet, montré',l:'Avant le détail des actions, voici un tour entier, le plus simple possible. Chaque geste reviendra dans les étapes suivantes.'},
+'deux-actions':{t:'Deux actions, payées en cartes',l:'À votre tour, vous faites 2 actions. Vos cartes Action servent à deux choses : les jouer pour leur effet, ou les défausser pour payer une autre action.'},
+'explorer':{t:'Se déplacer et explorer',l:'Se déplacer coûte 1 carte et vous emmène dans la salle au bout d\'un couloir adjacent. Si personne n\'y est encore allé, vous la découvrez.',
+ p:[['On croit souvent que le jet de bruit ne suit qu\'une exploration.','C\'est faux : tout déplacement entraîne un jet de bruit, même vers une salle déjà découverte, même si un autre personnage s\'y trouve.']]},
+'jet-de-bruit':{t:'Le jet de bruit',l:'Chaque déplacement fait du bruit. Le dé désigne des couloirs adjacents à votre salle, ou annonce un Danger. Trois cas se suivent, du plus calme au plus grave.'},
+'fin-de-tour':{t:'La fin de votre tour, et Passer',l:'Après vos 2 actions, deux vérifications que rien sur la table ne vous rappelle. Et quand vous ne pouvez ou ne voulez plus agir, vous passez.',
+ p:[['Rien ne signale la fin de tour, et on l\'oublie.','Quand vous terminez votre tour, même en passant : recycleur de votre section inactif, donc 1 oxygène en moins.'],
+    ['On pense aux Intrus qui brûlent, pas à soi.','Quand vous terminez votre tour dans une salle en feu : 1 point de santé en moins.'],
+    ['On croit passer tout seul quand la main est vide.','C\'est faux : Passer est une action, que vous devez faire. Si vous ne pouvez faire aucune autre action, vous devez passer.']]},
+'phases':{t:'Les quatre phases d\'une manche',l:'Une manche enchaîne toujours les mêmes phases : les joueurs, les Intrus, un événement, le nettoyage.'},
+'evenement':{t:'La phase Événement et le sac Intrus',l:'À chaque manche, une carte Événement bouscule le complexe, puis un jeton tiré du sac fait grandir la colonie.',
+ p:[['Par réflexe, on remet dans le sac le jeton qu\'on vient de tirer.','C\'est faux : le jeton pioché retourne sous sa pile, hors du sac. Seul le jeton vierge revient toujours dans le sac.']]},
+'compte-tours':{t:'Le compte-tours',l:'Le compte-tours avance d\'une case à chaque Nettoyage. Trois cases comptent : celle du jeton Vaisseau, celle du jeton Autodestruction, et la dernière.'},
+'intrus-arrive':{t:'Un Intrus apparaît',l:'Tôt ou tard, un jet de bruit fait venir quelque chose. Voici ce qui se passe quand un Intrus arrive dans votre salle.',
+ p:[['On attend la phase Intrus pour résoudre son attaque.','C\'est faux : un Intrus qui apparaît dans une salle ou y entre attaque aussitôt un personnage présent.']]},
+'encaisser':{t:'Encaisser : blessure grave, armure, Larve',l:'Une attaque d\'Intrus fait perdre de la santé, inflige une blessure grave, ou pire. La Larve, elle, suit sa propre règle.',
+ p:[['On pioche une carte Attaque pour une Larve, comme pour les autres Intrus.','C\'est faux : pas de carte. Vous recevez 1 carte Contamination dans votre défausse et la Larve va sur votre plateau Personnage : vous êtes infecté.']]},
+'en-combat':{t:'Vous êtes en combat',l:'Dès qu\'un Intrus est dans votre salle, vous êtes engagé dans un combat : certaines actions vous sont interdites, et partir a un prix.',
+ p:[['On quitte la salle comme si de rien n\'était.','C\'est faux : quand vous vous déplacez, chaque Intrus de votre salle et du couloir emprunté résout d\'abord une attaque contre vous, du plus gros au plus petit, 3 au plus.']]},
+'securiser':{t:'Sécuriser une salle',l:'Un jeton Sécurisation arrête la prochaine attaque d\'un Intrus qui arrive. Il ne fait rien d\'autre.',
+ p:[['On se croit protégé d\'un Intrus déjà présent dans la salle.','C\'est faux : le jeton ne joue que contre un Intrus qui entre dans la salle ou qui y est placé. Il est alors défaussé au lieu de l\'attaque, que vous le vouliez ou non.']]},
+'phase-intrus':{t:'La phase Intrus, et leurs déplacements',l:'Quand tous les joueurs ont passé, les Intrus attaquent. Ils se déplacent aussi, à d\'autres moments, toujours selon les mêmes règles.'},
+'le-tir':{t:'Le tir',l:'Tirer vise un Intrus de votre salle. Chaque tir lui ajoute une touche, et plus il en porte, plus il a de chances de mourir.',
+ p:[['Comme dans la plupart des jeux, on dépense une munition à chaque tir.','Pas ici : le tir au coup par coup ne dépense rien, sauf sur la face munitions du dé. Ce résultat s\'applique en plus de l\'effet de votre arme, sauf si elle dit « au lieu de ».']]},
+'melee':{t:'La mêlée',l:'Sans arme à distance chargée, il reste la mêlée. Elle coûte cher avant même de lancer le dé.',
+ p:[['On lance le dé tout de suite.','D\'abord, recevez 1 carte Contamination. Ensuite seulement vous choisissez votre cible.']]},
+'la-rafale':{t:'La rafale et la grenade',l:'La rafale vise un couloir adjacent, pas votre salle. Elle dépense des munitions et peut toucher plusieurs Intrus à la fois.',
+ p:[['On laisse leurs cubes aux Intrus qui partent dans un couloir.','C\'est faux : un Intrus blessé qui va dans un couloir défausse ses cubes de touches. Les Intrus des couloirs ne gardent pas leurs blessures.']]},
+'la-reine':{t:'La Reine',l:'La Reine ne porte pas de cubes : ses touches avancent sur une piste, et elle a ses propres cartes Santé.',
+ p:[['On tire sur la Reine comme sur un Adulte, en comptant des cubes sur elle.','La touche fait d\'abord avancer son cube d\'un cran sur la piste, puis vous lancez le dé : il se compare à la position du cube.']]},
+'lieux':{t:'Sections, salles, couloirs et portes',l:'Le complexe se construit pendant la partie. Voici comment lire ce que vous avez sous les yeux.'},
+'utiliser-salle':{t:'Utiliser une salle',l:'Chaque salle a un effet, imprimé sur sa tuile. Inutile de les retenir : ils sont tous dans l\'onglet Salles.'},
+'feu-panne':{t:'Feu et panne',l:'Deux marqueurs changent ce qu\'une salle permet et ce qu\'elle vous coûte.'},
+'contaminations':{t:'Contamination et scanner',l:'Les cartes Contamination encombrent votre deck et cachent peut-être une infection. Seul le scanner le dit.',
+ p:[['Elle a le même dos qu\'une carte Action, alors on la défausse pour payer.','C\'est faux : une carte Contamination ne paie jamais une action.']]},
+'equipement':{t:'Objets, jetons tactiques, échanger',l:'Ce que vous portez tient dans deux mains, un sac à dos et une ceinture tactique.'},
+'objectif':{t:'Choisir son objectif',l:'Vous avez reçu deux objectifs. Une fois par partie, vous en gardez un seul.',
+ p:[['On garde ses deux objectifs le plus longtemps possible, pour voir venir.','Cela se paie : le premier joueur à choisir pioche 3 cartes Action, les suivants 2, les derniers 1. Et le choix ne se fait jamais au milieu d\'une action.']]},
+'reactions':{t:'Réactions, pioche vide, robot',l:'Trois règles qui reviennent dans presque toutes les parties, sans appartenir à un moment précis du tour.'},
+'vaisseau':{t:'Le vaisseau et la DCA',l:'Première façon de sortir vivant : le vaisseau, s\'il arrive à se poser.',
+ p:[['On embarque sans risque.','C\'est faux : embarquer demande un jet de bruit. S\'il y a un Intrus dans la salle après le jet, l\'action échoue.']]},
+'navette':{t:'La navette et l\'hibernation',l:'Deux autres façons de finir la partie en lieu sûr, chacune avec sa limite.',
+ p:[['On entre dans la navette ou dans une nacelle sans risque.','C\'est faux : la navette et l\'hibernation demandent aussi un jet de bruit. Un Intrus dans la salle après le jet, et l\'action échoue.']]},
+'autodestruction':{t:'L\'autodestruction',l:'Un joueur peut condamner le complexe. Le compte-tours dira quand.',
+ p:[['On se croit à l\'abri en hibernation.','C\'est faux : si le complexe est détruit, les hibernés meurent. Et une autodestruction enclenchée explose même si la partie se termine avant, juste avant la séquence de fin.']]},
+'fin-de-partie':{t:'La fin de partie',l:'Être sorti ne suffit pas : il reste à survivre à ce que vous portez en vous, puis à révéler votre objectif.',
+ p:[['On range « parti » et « en hibernation » dans la même case.','Ce n\'est pas pareil : un personnage échappé compte comme échappé même s\'il meurt à l\'éclosion ; un personnage en hibernation n\'est pas échappé.']]}
+}};
 
 /* ---------- fiches de salles (chapitre et onglet Salles) ---------- */
 const SC_COL={A:'var(--secA)',B:'var(--secB)',C:'var(--secC)','?':'var(--secX)'};
@@ -1163,6 +1233,48 @@ const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd
  <div class="meta"><span>n° ${String(x.n).padStart(2,'0')}</span>${x.obj?`<span>${[...x.obj].map(it).join('')}</span>`:''}${x.ic.map(k=>`<span>${k==='ordi'?ordi+' ':''}${ICN[k]}</span>`).join('')}</div>
  <div class="fx">${x.fx}</div>${x.pr.length?`<ul>${x.pr.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</div>`;
 
+/* ---------- parcours en 30 étapes (lot 3, 30/11/2026) ----------
+   Chaque étape reprend des points de règle, questions, mini-jeux et schémas des chapitres d'origine (CH, dans chapitres.js), désignés par leur rang :
+   src = points de règle affichés, ref = points gardés en référence (repliés), faq = précisions (repliées), cas / quiz = [chapitre, rang],
+   pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
+const STEPS=[
+{id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
+{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['mep-joueurs',1],['mep-complexe',2]]},
+{id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
+{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3,5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['actions',0],['objets',0]]},
+{id:'explorer',b:1,pos:1,src:[['deplacement',[0,2,3,4]]],ref:[['deplacement',[5,6]]],faq:['deplacement'],cas:[['deplacement',1]],quiz:[['deplacement',0]]},
+{id:'jet-de-bruit',b:1,pos:1,lab:'bruit',src:[['bruit',[0,1,2]]],faq:['bruit'],quiz:[['bruit',1]]},
+{id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
+{id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
+{id:'evenement',b:2,pos:5,lab:'sac',src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',0],['sac',2]]},
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]],['fin',[0]]],quiz:[['mep-complexe',1]]},
+{id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[3,4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
+{id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
+{id:'en-combat',b:3,pos:1,fig:'deplacement',src:[['actions',[4]],['deplacement',[1]]],ref:[['cartes',[2]]],cas:[['actions',1],['deplacement',0]],quiz:[['cartes',2]]},
+{id:'securiser',b:3,pos:1,src:[['marqueurs',[4,5]]],faq:['marqueurs'],cas:[['marqueurs',0]]},
+{id:'phase-intrus',b:3,pos:4,fig:'depl-intrus',src:[['attaques',[2,5]],['depl-intrus',[0,1,2,3,4]]],ref:[['depl-intrus',[5,6,7,8]]],faq:['depl-intrus'],cas:[['attaques',0],['depl-intrus',0]],quiz:[['depl-intrus',0]]},
+{id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
+{id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
+{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3,4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['rafale',0],['ceinture',1]],quiz:[['rafale',0]]},
+{id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0],['reine',1],['sac',1]]},
+{id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3,5,6]],['bruit',[5]]],ref:[['plateau',[1,4,7]]],faq:['plateau'],quiz:[['plateau',0],['plateau',1],['plateau',2]]},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0,4]]],ref:[['salles',[1,2,3]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
+{id:'feu-panne',b:5,pos:8,src:[['marqueurs',[0,2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
+{id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2,3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',0],['contamination',1]]},
+{id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]],['ceinture',[1,2,3]]],ref:[['objets',[3,4,5]],['ceinture',[6]]],faq:['objets','ceinture'],quiz:[['objets',1],['ceinture',0]]},
+{id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],cas:[['cartes',0]],quiz:[['cartes',0]]},
+{id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
+{id:'vaisseau',b:7,pos:1,fig:'evasion',src:[['evasion',[0,1,2,3]]],cas:[['evasion',0]]},
+{id:'navette',b:7,pos:1,src:[['evasion',[4]]],quiz:[['evasion',0]]},
+{id:'autodestruction',b:7,pos:1,src:[['evasion',[5]]],faq:['evasion'],quiz:[['evasion',1]]},
+{id:'fin-de-partie',b:7,pos:7,lab:'fin',src:[['fin',[1,2,3,4,5,6]]],quiz:[['fin',0],['fin',1]]}];
+/* anciennes adresses (#bruit, #tir…) : elles ouvrent la première étape qui reprend le chapitre */
+const ALIAS={but:'cadre',manche:'phases',actions:'deux-actions',cartes:'reactions',sante:'encaisser',ceinture:'equipement',plateau:'lieux',marqueurs:'feu-panne',deplacement:'explorer',bruit:'jet-de-bruit',salles:'utiliser-salle',sac:'evenement','depl-intrus':'phase-intrus',attaques:'intrus-arrive',tir:'le-tir',rafale:'la-rafale',reine:'la-reine',contamination:'contaminations',objets:'equipement',robot:'reactions',evasion:'vaisseau',fin:'fin-de-partie'};
+{const O=Object.fromEntries(CH.map(c=>[c.id,c])),pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>O[id].rules[i])),
+  qs=(l,k)=>(l||[]).map(([id,i])=>k==='cas'?O[id].cas[i]:O[id].quiz[i]);
+ const neuf=STEPS.map(s=>{const e=PARC.e[s.id];return {id:s.id,part:PARC.blocs[s.b],t:e.t,lead:e.l,pieges:e.p||[],pos:PARC.pos[s.pos],fig:s.fig,lab:s.lab,
+   rules:pts(s.src),ref:pts(s.ref),faq:(s.faq||[]).flatMap(id=>O[id].faq||[]),html:s.html?O[s.html].html:'',cas:qs(s.cas,'cas'),quiz:qs(s.quiz,'quiz')}});
+ const hors=['mep-complexe','mep-joueurs','modes'].map(id=>O[id]);CH.length=0;CH.push(...neuf,...hors)}
 /* ---------- hors parcours : mise en place, variantes, extensions. Mêmes chapitres et mêmes adresses, rangés après le parcours,
    hors de la progression (les chapitres déjà terminés le restent). ---------- */
 const HORS={'mep-complexe':0,'mep-joueurs':0,modes:1},HPN=['Hors parcours · Mise en place','Hors parcours · Modes de jeu'];
@@ -1174,14 +1286,23 @@ function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].qu
 /* ---------- tutoriel ---------- */
 const ST=LS.get('nemr-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('nemr-tuto',ST);
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} chapitre${d>1?'s':''} terminé${d>1?'s':''} sur ${NP}`}
+if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q);
+ STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))ST.done[s.id]=1;
+  (s.cas||[]).forEach(([id,i],j)=>{if(oq[id+':c'+i])ST.q[s.id+':c'+j]=oq[id+':c'+i]});(s.quiz||[]).forEach(([id,i],j)=>{if(oq[id+':q'+i])ST.q[s.id+':q'+j]=oq[id+':q'+i]})});
+ if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];ST.v2=1;saveST()}
+/* le tour montré (étape « tour-montre ») : l'appli joue le premier tour type, l'apprenant fait avancer ; terminé quand il est vu en entier */
+LABS.tour={html:()=>`<div class="lab"><h3>${PARC.ui.tourT}</h3><p class="hint">${PARC.ui.tourH}</p><div id="tm"></div></div>`,
+ init:h=>{let k=0;const T=PARC.tour,U=PARC.ui,d=()=>{const f=T[k];$('#tm',h).innerHTML=`<p class="small muted">${U.pas.replace('{n}',k+1).replace('{t}',T.length)}</p><div class="counts"><div>${U.main} <b>${f[2]}</b></div><div>${U.oxy} <b>${f[3]}</b></div></div><div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
+   $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};
+   if(k===T.length-1){ST.fin=ST.fin||{};if(!ST.fin['tour-montre']){ST.fin['tour-montre']=1;saveST();const c=CH.find(x=>x.id==='tour-montre');if(c)check(c)}}};d()}};
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} étape${d>1?'s':''} terminée${d>1?'s':''} sur ${NP}`}
 function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="terminé">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent='Afficher le sommaire'})}
 function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?'<span class="tag">Que faites-vous ?</span>':''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
- let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:c.part+' · étape '+(i+1)+' sur '+NP}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
- ${c.hp?`<p class="hpnote">Hors parcours : ce chapitre se lit le moment venu, boîte ouverte. Il ne compte pas dans la progression.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux questions sur des chapitres déjà lus. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${qBlock(RP,'r',c.id)}</div>`:''}
- <h2>Les points de règle</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure class="fig">${FIG[c.id].svg}<figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`<div class="faq"><h3>Précisions</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:c.part+' · étape '+(i+1)+' sur '+NP}</div><h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
+ ${c.hp?`<p class="hpnote">Hors parcours : ce chapitre se lit le moment venu, boîte ouverte. Il ne compte pas dans la progression.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux questions sur des étapes déjà lues. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${qBlock(RP,'r',c.id)}</div>`:''}
+ ${c.rules.length?`<h2>Les points de règle</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure class="fig">${FIG[c.fig||c.id].svg}<figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${c.hp?(c.faq?`<div class="faq"><h3>Précisions</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''):((c.ref||[]).length+(c.faq||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${(c.ref||[]).length+(c.faq||[]).length})</summary>${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(c.faq||[]).length?`<div class="faq"><h3>Précisions</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</details>`:'')}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length)h+=`<h2>Mini-jeux</h2>${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length)h+=`<h2>Vérifiez que vous avez compris</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">Ouvrir l'aide-mémoire →</button>`}</div></section>`;
@@ -1196,10 +1317,10 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST
  check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?`${ok} question${ok>1?'s':''} sur ${all.length} résolue${ok>1?'s':''}, dont ${first} du premier coup.`:'';
- if(ok===all.length&&all.length&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
- $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Chapitre terminé.</div>`:''}
+ if(((ok===all.length&&all.length)||(!all.length&&ST.fin&&ST.fin[c.id]))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
+ $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Étape terminée.</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+window.addEventListener('hashchange',()=>{const id=ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
 
 /* ---------- aide-mémoire ---------- */
 function aide(){
@@ -1212,7 +1333,7 @@ function aide(){
  <li><b>Phase Intrus</b> — 1 touche à chaque Intrus d'une salle en feu (nid en feu : −1 œuf) ; puis les Intrus attaquent, salle par salle depuis le haut à gauche, les plus gros d'abord, sur le premier dans l'ordre du tour.</li>
  <li><b>Phase Événement</b> — carte Événement (déplacements, effet principal, effet secondaire) ; puis 1 jeton du sac Intrus. Passagers du vaisseau : décollage possible au début de la phase.</li>
  <li><b>Phase Nettoyage</b> — jeton Premier joueur à gauche ; chacun remonte à 5 cartes ; compte-tours +1 (Vaisseau en case 10 : DCA ; Autodestruction : explosion ; après la 14e manche : fin).</li></ol>
- <h2 id="am-oubli">À ne pas oublier</h2><ul class="quand"><li><b>Quand vous terminez votre tour, même en passant</b> : −1 oxygène si le recycleur de votre section est inactif, puis −1 santé si votre salle est en feu.</li><li><b>Quand vous quittez une salle</b> : chaque Intrus de votre salle et du couloir emprunté vous attaque d'abord, du plus gros au plus petit (3 attaques au plus).</li><li><b>Quand vous arrivez dans une salle déjà découverte, même occupée</b> : jet de bruit. Par un couloir inexploré : l'effet d'arrivée de la carte Exploration (souvent un jet de bruit).</li><li><b>Quand un Intrus apparaît dans une salle ou y entre</b> : il attaque aussitôt un personnage présent. S'il entre dans une salle qui a un jeton Sécurisation : défaussez 1 jeton au lieu de l'attaque, c'est obligatoire.</li><li><b>Quand vous combattez en mêlée</b> : recevez 1 carte Contamination avant de choisir votre cible.</li></ul>
+ <h2 id="am-oubli">À ne pas oublier</h2><ul class="quand"><li><b>Quand vous terminez votre tour, même en passant</b> : −1 oxygène si le recycleur de votre section est inactif, puis −1 santé si votre salle est en feu.</li><li><b>Quand vous quittez une salle</b> : chaque Intrus de votre salle et du couloir emprunté vous attaque d'abord, du plus gros au plus petit (3 attaques au plus).</li><li><b>Quand vous arrivez dans une salle déjà découverte, même occupée</b> : jet de bruit. Par un couloir inexploré : l'effet d'arrivée de la carte Exploration (souvent un jet de bruit).</li><li><b>Quand un Intrus apparaît dans une salle ou y entre</b> : il attaque aussitôt un personnage présent. S'il entre ou s'il est placé dans une salle qui a un jeton Sécurisation : défaussez 1 jeton au lieu de l'attaque, c'est obligatoire.</li><li><b>Quand vous combattez en mêlée</b> : recevez 1 carte Contamination avant de choisir votre cible.</li></ul>
  <h2 id="am-act">Actions</h2><div class="tw"><table><tr><th class="c">Coût</th><th>Action</th><th>À retenir</th></tr>${ACT.map(x=>`<tr><td class="c">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table></div>
  <p class="small">Hors combat = impossible dans une salle avec au moins 1 Intrus. Les cartes défaussées pour payer ne sont pas résolues ; les Contaminations ne paient jamais.</p>
  <h2 id="am-bruit">Jet de bruit</h2><ul><li><b>1 à 4</b> — chaque couloir adjacent de ce numéro : Intrus présent → le plus gros entre et attaque ; marqueur Bruit → résolvez-le (sac, colonne couloir) ; rien → posez un marqueur Bruit.</li><li><b>Danger</b> — jeton du sac, colonne salle : l'Intrus indiqué apparaît dans votre salle.</li><li>Couloir renforcé = 0 ; couloir plein = 6 Intrus (Reine = 4) ou 1 marqueur Bruit.</li></ul>
@@ -1248,12 +1369,13 @@ const TH=['auto','dark','light'];let th=LS.get('nemr-theme','auto');
 const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);$('#theme').title='Thème : '+{auto:'automatique',dark:'sombre',light:'clair'}[th]};
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('nemr-theme',th);applyTh()};applyTh();
 aide();salles();
-const h=location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
+const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
 if(!CH.some(c=>c.id===h))tab(LS.get('nemr-tab','learn'));
 /* ---------- recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche ---------- */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entier:'.rcard',
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure><figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`<h3>Précisions</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
- ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur};
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure><figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.faq&&c.faq.length?`<h3>Précisions</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
 })();
 </script>
 <script src="../commun/recherche.js?v=2fd6db308a" defer></script>

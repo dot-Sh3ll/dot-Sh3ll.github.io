@@ -96,6 +96,11 @@ section.ch.on{display:block}
 .rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}details.plus .faq{margin-bottom:6px}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -285,13 +290,55 @@ const sect=s=>`<span class="sec sec-${s==='?'?'x':s}">${s}</span>`;
 
 /* ---------- salles (aide de jeu Salles de la boîte) ----------
    s : section (A, B, C) ou « ? » ; n : numéro ; obj : icônes Objet ; ic : autres icônes ; fx : effet ; pr : précisions */
-<!--CONTENU:salles--><!--CONTENU:chapitres--><!--CONTENU:ateliers--><!--CONTENU:schemas-->
+<!--CONTENU:salles--><!--CONTENU:chapitres--><!--CONTENU:ateliers--><!--CONTENU:schemas--><!--CONTENU:parcours-->
 /* ---------- fiches de salles (chapitre et onglet Salles) ---------- */
 const SC_COL={A:'var(--secA)',B:'var(--secB)',C:'var(--secC)','?':'var(--secX)'};
 const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd"><div class="nm">${x.fr}</div>${sect(x.s)}</div>
  <div class="meta">{{salle_numero}}${x.obj?`<span>${[...x.obj].map(it).join('')}</span>`:''}${x.ic.map(k=>`<span>${k==='ordi'?ordi+' ':''}${ICN[k]}</span>`).join('')}</div>
  <div class="fx">${x.fx}</div>${x.pr.length?`<ul>${x.pr.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</div>`;
 
+/* ---------- parcours en 30 étapes (lot 3, 30/11/2026) ----------
+   Chaque étape reprend des points de règle, questions, mini-jeux et schémas des chapitres d'origine (CH, dans chapitres.js), désignés par leur rang :
+   src = points de règle affichés, ref = points gardés en référence (repliés), faq = précisions (repliées), cas / quiz = [chapitre, rang],
+   pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
+const STEPS=[
+{id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
+{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['mep-joueurs',1],['mep-complexe',2]]},
+{id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
+{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3,5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['actions',0],['objets',0]]},
+{id:'explorer',b:1,pos:1,src:[['deplacement',[0,2,3,4]]],ref:[['deplacement',[5,6]]],faq:['deplacement'],cas:[['deplacement',1]],quiz:[['deplacement',0]]},
+{id:'jet-de-bruit',b:1,pos:1,lab:'bruit',src:[['bruit',[0,1,2]]],faq:['bruit'],quiz:[['bruit',1]]},
+{id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
+{id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
+{id:'evenement',b:2,pos:5,lab:'sac',src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',0],['sac',2]]},
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]],['fin',[0]]],quiz:[['mep-complexe',1]]},
+{id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[3,4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
+{id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
+{id:'en-combat',b:3,pos:1,fig:'deplacement',src:[['actions',[4]],['deplacement',[1]]],ref:[['cartes',[2]]],cas:[['actions',1],['deplacement',0]],quiz:[['cartes',2]]},
+{id:'securiser',b:3,pos:1,src:[['marqueurs',[4,5]]],faq:['marqueurs'],cas:[['marqueurs',0]]},
+{id:'phase-intrus',b:3,pos:4,fig:'depl-intrus',src:[['attaques',[2,5]],['depl-intrus',[0,1,2,3,4]]],ref:[['depl-intrus',[5,6,7,8]]],faq:['depl-intrus'],cas:[['attaques',0],['depl-intrus',0]],quiz:[['depl-intrus',0]]},
+{id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
+{id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
+{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3,4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['rafale',0],['ceinture',1]],quiz:[['rafale',0]]},
+{id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0],['reine',1],['sac',1]]},
+{id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3,5,6]],['bruit',[5]]],ref:[['plateau',[1,4,7]]],faq:['plateau'],quiz:[['plateau',0],['plateau',1],['plateau',2]]},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0,4]]],ref:[['salles',[1,2,3]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
+{id:'feu-panne',b:5,pos:8,src:[['marqueurs',[0,2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
+{id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2,3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',0],['contamination',1]]},
+{id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]],['ceinture',[1,2,3]]],ref:[['objets',[3,4,5]],['ceinture',[6]]],faq:['objets','ceinture'],quiz:[['objets',1],['ceinture',0]]},
+{id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],cas:[['cartes',0]],quiz:[['cartes',0]]},
+{id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
+{id:'vaisseau',b:7,pos:1,fig:'evasion',src:[['evasion',[0,1,2,3]]],cas:[['evasion',0]]},
+{id:'navette',b:7,pos:1,src:[['evasion',[4]]],quiz:[['evasion',0]]},
+{id:'autodestruction',b:7,pos:1,src:[['evasion',[5]]],faq:['evasion'],quiz:[['evasion',1]]},
+{id:'fin-de-partie',b:7,pos:7,lab:'fin',src:[['fin',[1,2,3,4,5,6]]],quiz:[['fin',0],['fin',1]]}];
+/* anciennes adresses (#bruit, #tir…) : elles ouvrent la première étape qui reprend le chapitre */
+const ALIAS={but:'cadre',manche:'phases',actions:'deux-actions',cartes:'reactions',sante:'encaisser',ceinture:'equipement',plateau:'lieux',marqueurs:'feu-panne',deplacement:'explorer',bruit:'jet-de-bruit',salles:'utiliser-salle',sac:'evenement','depl-intrus':'phase-intrus',attaques:'intrus-arrive',tir:'le-tir',rafale:'la-rafale',reine:'la-reine',contamination:'contaminations',objets:'equipement',robot:'reactions',evasion:'vaisseau',fin:'fin-de-partie'};
+{const O=Object.fromEntries(CH.map(c=>[c.id,c])),pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>O[id].rules[i])),
+  qs=(l,k)=>(l||[]).map(([id,i])=>k==='cas'?O[id].cas[i]:O[id].quiz[i]);
+ const neuf=STEPS.map(s=>{const e=PARC.e[s.id];return {id:s.id,part:PARC.blocs[s.b],t:e.t,lead:e.l,pieges:e.p||[],pos:PARC.pos[s.pos],fig:s.fig,lab:s.lab,
+   rules:pts(s.src),ref:pts(s.ref),faq:(s.faq||[]).flatMap(id=>O[id].faq||[]),html:s.html?O[s.html].html:'',cas:qs(s.cas,'cas'),quiz:qs(s.quiz,'quiz')}});
+ const hors=['mep-complexe','mep-joueurs','modes'].map(id=>O[id]);CH.length=0;CH.push(...neuf,...hors)}
 /* ---------- hors parcours : mise en place, variantes, extensions. Mêmes chapitres et mêmes adresses, rangés après le parcours,
    hors de la progression (les chapitres déjà terminés le restent). ---------- */
 const HORS={'mep-complexe':0,'mep-joueurs':0,modes:1},HPN=[{{hp_noms}}];
@@ -303,14 +350,23 @@ function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].qu
 /* ---------- tutoriel ---------- */
 const ST={{sauvegarde_lire}}{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>{{sauvegarde_ecrire}}ST);
+if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q);
+ STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))ST.done[s.id]=1;
+  (s.cas||[]).forEach(([id,i],j)=>{if(oq[id+':c'+i])ST.q[s.id+':c'+j]=oq[id+':c'+i]});(s.quiz||[]).forEach(([id,i],j)=>{if(oq[id+':q'+i])ST.q[s.id+':q'+j]=oq[id+':q'+i]})});
+ if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];ST.v2=1;saveST()}
+/* le tour montré (étape « tour-montre ») : l'appli joue le premier tour type, l'apprenant fait avancer ; terminé quand il est vu en entier */
+LABS.tour={html:()=>`<div class="lab"><h3>${PARC.ui.tourT}</h3><p class="hint">${PARC.ui.tourH}</p><div id="tm"></div></div>`,
+ init:h=>{let k=0;const T=PARC.tour,U=PARC.ui,d=()=>{const f=T[k];$('#tm',h).innerHTML=`<p class="small muted">${U.pas.replace('{n}',k+1).replace('{t}',T.length)}</p><div class="counts"><div>${U.main} <b>${f[2]}</b></div><div>${U.oxy} <b>${f[3]}</b></div></div><div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
+   $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};
+   if(k===T.length-1){ST.fin=ST.fin||{};if(!ST.fin['tour-montre']){ST.fin['tour-montre']=1;saveST();const c=CH.find(x=>x.id==='tour-montre');if(c)check(c)}}};d()}};
 function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';{{progression}}}
 function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?{{valide_aria}}:''}</a></li>`});$('#toclist').innerHTML=h;
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');{{sommaire_fermer}}
 function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?{{cas_question}}:''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
- let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">{{etape}}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
+ let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">{{etape}}</div><h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
  ${c.hp?`<p class="hpnote">{{hp_note}}</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">{{rappel_titre}}</p><p class="rappel-p">{{rappel_pourquoi}}</p>${qBlock(RP,'r',c.id)}</div>`:''}
- {{titre_regles}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure class="fig">${FIG[c.id].svg}<figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`<div class="faq">{{faq_titre}}<ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ ${c.rules.length?`{{titre_regles}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure class="fig">${FIG[c.fig||c.id].svg}<figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${c.hp?(c.faq?`<div class="faq">{{faq_titre}}<ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''):((c.ref||[]).length+(c.faq||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${(c.ref||[]).length+(c.faq||[]).length})</summary>${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(c.faq||[]).length?`<div class="faq">{{faq_titre}}<ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</details>`:'')}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length){{titre_cas}}${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length){{titre_verifier}}${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" {{bouton_ouvrir_aide}}`}</div></section>`;
@@ -325,10 +381,10 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST
  check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?{{bilan_quiz}}:'';
- if(ok===all.length&&all.length&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
+ if(((ok===all.length&&all.length)||(!all.length&&ST.fin&&ST.fin[c.id]))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
  $('#donebox').innerHTML=ST.done[c.id]?{{chapitre_valide}}:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);{{sommaire_basculer}}
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+window.addEventListener('hashchange',()=>{const id=ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
 
 <!--CONTENU:aide-->/* ---------- onglet Salles ---------- */
 function salles(){$('#sallespage').innerHTML=`{{salles_entete}}
@@ -345,12 +401,13 @@ const TH=['auto','dark','light'];let th=LS.get('nemr-theme','auto');
 const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);{{theme_titre}}};
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('nemr-theme',th);applyTh()};applyTh();
 aide();salles();
-const h=location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
+const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
 if(!CH.some(c=>c.id===h))tab(LS.get('nemr-tab','learn'));
 /* ---------- recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche ---------- */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entier:'.rcard',
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${typeof FIG!=='undefined'&&FIG[c.id]?`<figure><figcaption>${FIG[c.id].cap}</figcaption></figure>`:''}${c.faq?`{{faq_titre}}<ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
- ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur};
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure><figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.faq&&c.faq.length?`{{faq_titre}}<ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
 })();
 </script>
 <!--COMMUN:recherche.js-->
