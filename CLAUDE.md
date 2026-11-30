@@ -347,7 +347,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    Choix de Paul : il a préféré ces deux cartes en haut à la pastille d'une ligne que j'avais proposée (ne pas la remettre). Masquées pendant
    une recherche ou un filtre. Source : `outils/site/accueil/nouveautes.json`, puis `python3 outils/site/nouveautes.py` et `seo.py`
    (bloc `<!--neuf-->` d'`index.html`, à ne pas écrire à la main ; `<!--actu-->` reste vide). **À chaque mise en ligne notable : ajouter l'entrée
-   en tête de `neuf` et tenir « À venir » à jour.** Ne rien y annoncer que Paul n'a pas décidé (pas de Pax Pamir).
+   en tête de `neuf` et tenir « À venir » à jour.** Ne rien y annoncer que Paul n'a pas décidé (pas de Pax Pamir). Toujours nommer les jeux concernés (jamais « les quatre jeux »), et soumettre le texte à Paul avant de pousser.
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).
