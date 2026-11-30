@@ -129,6 +129,18 @@ section.ch.on{display:block}
 .piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
 details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
 details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}details.plus .faq{margin-bottom:6px}
+.planfig{padding:6px 8px;margin:10px 0}.planfig svg{max-width:520px}
+.tapis{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 12px}
+.mainj{display:flex;gap:6px;flex-wrap:wrap}
+.cartej{width:74px;height:96px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;line-height:1.2;display:grid;place-items:center;text-align:center;opacity:1}
+.cartej.f{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cartej.x{opacity:.35;text-decoration:line-through;border-style:dashed}
+.cartej[disabled]{cursor:default;opacity:1}.cartej.x[disabled]{opacity:.35}
+.cartej[data-carte]{border-color:var(--terra);cursor:pointer}
+.oxyj{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--muted);font-weight:600}.oxyj span{margin-right:6px}
+.oxyj i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--muted);font-size:12.5px}
+.oxyj i.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -1166,7 +1178,22 @@ const FIG={
 const PARC={
 blocs:['Le cadre','Votre premier tour','La manche','Quand un Intrus arrive','Se battre','Le complexe','Tenir jusqu\'au bout','Sortir et finir'],
 pos:['Avant la partie','Phase Joueurs, votre tour','Phase Joueurs, la fin de votre tour','Toute la manche','Phase Intrus','Phase Événement','Phase Nettoyage','Fin de partie','À tout moment'],
-ui:{pos:'Dans la manche',piege:'Piège',ref:'Pour référence',tourT:'Un tour complet, pas à pas',tourH:'Vous ne décidez rien : faites avancer le tour et regardez ce que chaque geste coûte.',main:'Cartes en main',oxy:'Oxygène',prec:'Précédent',suiv:'Suivant',pas:'Pas {n} sur {t}',fini:'Tour montré en entier.'},
+ui:{couloir:'Couloir',marqueur:'Bruit',zone:['Zone','d\'atterrissage'],salle:'Salle découverte',planAlt:'Plan : la zone d\'atterrissage, ses trois couloirs numérotés 1, 2 et 4, et la salle découverte avec ses couloirs 3 et 2',carte:'Carte Action',fouille:'Fouille',pos:'Dans la manche',piege:'Piège',ref:'Pour référence',tourT:'Un tour complet, pas à pas',tourH:'Vous ne décidez rien : faites avancer le tour et regardez ce que chaque geste coûte.',main:'Cartes en main',oxy:'Oxygène',prec:'Précédent',suiv:'Suivant',pas:'Pas {n} sur {t}',fini:'Tour montré en entier.'},
+ex:{t:'À vous : un tour complet, sans guidage',h:'Faites vos 2 actions, puis terminez votre tour. Limites de cet exercice : le dé Bruit ne donne jamais Danger, et la Fouille ne se joue que dans la salle que vous découvrez.',
+ debut:'C\'est votre tour. Vous êtes dans la zone d\'atterrissage, 5 cartes en main, oxygène à 7, recycleurs inactifs.',
+ aDep:'Se déplacer',aFou:'Jouer Fouille',aFin:'Terminer mon tour',valider:'Valider les marqueurs',lancer:'Lancer le dé Bruit',re:'Recommencer',
+ fOxy:'Perdre 1 oxygène',fSante:'Perdre 1 santé',fPioche:'Piocher jusqu\'à 5 cartes',fSuivant:'Rien d\'autre : au joueur suivant',
+ payer:'Se déplacer coûte 1 carte. Choisissez dans votre main la carte à défausser.',payeOk:'Carte défaussée face visible : son effet n\'est pas résolu.',payeFouille:'C\'est permis, mais vous venez de défausser votre Fouille : vous ne pourrez plus la jouer.',choisir:'Choisissez maintenant un couloir adjacent sur le plan.',
+ explore:'Couloir inexploré : vous piochez une carte Exploration, la salle et ses couloirs se posent, votre figurine avance. L\'effet d\'arrivée demande un jet de bruit.',
+ deRes:'Le dé Bruit donne {n}. Sur le plan, cochez chaque couloir où vous posez un marqueur Bruit, puis validez. Aucun couloir ? Validez sans rien cocher.',
+ bruitKo:'Pas tout à fait. Le dé donne {n} : repérez tous les couloirs de ce numéro adjacents à votre salle, y compris celui par lequel vous êtes arrivé. Chaque couloir vide de ce numéro reçoit un marqueur. Recommencez.',
+ bruitOk:'Exact : chaque couloir adjacent de ce numéro, vide, reçoit un marqueur Bruit.',bruitRien:'Exact : aucun couloir de ce numéro n\'est adjacent à votre salle, il ne se passe rien.',
+ fouZone:'Dans cet exercice, la Fouille ne se joue que dans la salle que vous découvrez. Déplacez-vous d\'abord.',fouPlus:'Vous n\'avez plus la carte Fouille en main.',fouOk:'Fouille jouée, coût 0 : vous piochez 1 carte Objet par icône Objet de la salle, vous en gardez 1, puis vous défaussez Fouille.',
+ dejaDep:'Dans cet exercice, un seul déplacement suffit. Il vous reste une action à faire dans cette salle.',plus2:'Vous avez déjà fait vos 2 actions. Il reste à terminer votre tour.',pas2:'Vous devez faire 2 actions avant de terminer votre tour.',
+ finQ:'Vos 2 actions sont faites. Que reste-t-il à faire avant de laisser la main ?',oxyOk:'Exact : le recycleur de votre section est inactif, donc 1 oxygène en moins à la fin de chaque tour. Autre chose ?',oxyDeja:'L\'oxygène ne se perd qu\'une fois par tour.',
+ santeKo:'Non : on ne perd 1 santé en fin de tour que si la salle est en feu. Ce n\'est pas le cas ici.',piocheKo:'Non : on ne remonte à 5 cartes qu\'à la phase Nettoyage, à la fin de la manche.',oubliOxy:'Vous oubliez quelque chose : le recycleur de votre section est inactif.',
+ bravo:'Tour joué sans erreur. C\'est exactement ce que vous ferez à la table.',revoir:'Tour terminé. Regardez les lignes marquées ✗, puis recommencez : un tour sans erreur termine cette étape.',
+ b:{payer:'Payer le déplacement avec 1 carte',bruit:'Résoudre le jet de bruit du premier coup',fouille:'Jouer Fouille dans la salle découverte',oxy:'Perdre 1 oxygène en fin de tour, sans qu\'on vous le rappelle',fin:'Terminer le tour sans geste en trop'}},
 tour:[
  ['Le début de votre tour','Vous êtes dans la zone d\'atterrissage. Vous devez faire 2 actions.',5,7],
  ['Action 1 : Se déplacer','Coût : 1 carte. Vous défaussez une carte de votre main, face visible : son effet n\'est pas résolu. Vous choisissez un couloir adjacent, encore inexploré.',4,7],
@@ -1179,7 +1206,7 @@ e:{
 'cadre':{t:'Le but du jeu',l:'Vous êtes un Marine envoyé dans un complexe extraterrestre infesté. L\'escouade a une mission commune, mais chacun poursuit aussi ses propres objectifs : il peut y avoir plusieurs gagnants, ou aucun.'},
 'devant-vous':{t:'Ce que vous avez devant vous',l:'Trois choses suffisent pour suivre votre premier tour : vos 5 cartes Action en main, votre cadran d\'oxygène réglé sur 7, votre piste de santé. Au départ, les trois recycleurs d\'air du complexe sont inactifs.'},
 'tour-montre':{t:'Un tour complet, montré',l:'Avant le détail des actions, voici un tour entier, le plus simple possible. Chaque geste reviendra dans les étapes suivantes.'},
-'deux-actions':{t:'Deux actions, payées en cartes',l:'À votre tour, vous faites 2 actions. Vos cartes Action servent à deux choses : les jouer pour leur effet, ou les défausser pour payer une autre action.'},
+'deux-actions':{t:'Deux actions par tour',l:'À votre tour, vous faites 2 actions. Chacune a un coût, de 0 à 2 cartes Action.'},
 'explorer':{t:'Se déplacer et explorer',l:'Se déplacer coûte 1 carte et vous emmène dans la salle au bout d\'un couloir adjacent. Si personne n\'y est encore allé, vous la découvrez.',
  p:[['On croit souvent que le jet de bruit ne suit qu\'une exploration.','C\'est faux : tout déplacement entraîne un jet de bruit, même vers une salle déjà découverte, même si un autre personnage s\'y trouve.']]},
 'jet-de-bruit':{t:'Le jet de bruit',l:'Chaque déplacement fait du bruit. Le dé désigne des couloirs adjacents à votre salle, ou annonce un Danger. Trois cas se suivent, du plus calme au plus grave.'},
@@ -1199,21 +1226,20 @@ e:{
  p:[['On quitte la salle comme si de rien n\'était.','C\'est faux : quand vous vous déplacez, chaque Intrus de votre salle et du couloir emprunté résout d\'abord une attaque contre vous, du plus gros au plus petit, 3 au plus.']]},
 'securiser':{t:'Sécuriser une salle',l:'Un jeton Sécurisation arrête la prochaine attaque d\'un Intrus qui arrive. Il ne fait rien d\'autre.',
  p:[['On se croit protégé d\'un Intrus déjà présent dans la salle.','C\'est faux : le jeton ne joue que contre un Intrus qui entre dans la salle ou qui y est placé. Il est alors défaussé au lieu de l\'attaque, que vous le vouliez ou non.']]},
-'phase-intrus':{t:'La phase Intrus, et leurs déplacements',l:'Quand tous les joueurs ont passé, les Intrus attaquent. Ils se déplacent aussi, à d\'autres moments, toujours selon les mêmes règles.'},
+'phase-intrus':{t:'La phase Intrus',l:'Quand tous les joueurs ont passé, les Intrus attaquent.'},
 'le-tir':{t:'Le tir',l:'Tirer vise un Intrus de votre salle. Chaque tir lui ajoute une touche, et plus il en porte, plus il a de chances de mourir.',
  p:[['Comme dans la plupart des jeux, on dépense une munition à chaque tir.','Pas ici : le tir au coup par coup ne dépense rien, sauf sur la face munitions du dé. Ce résultat s\'applique en plus de l\'effet de votre arme, sauf si elle dit « au lieu de ».']]},
 'melee':{t:'La mêlée',l:'Sans arme à distance chargée, il reste la mêlée. Elle coûte cher avant même de lancer le dé.',
  p:[['On lance le dé tout de suite.','D\'abord, recevez 1 carte Contamination. Ensuite seulement vous choisissez votre cible.']]},
-'la-rafale':{t:'La rafale et la grenade',l:'La rafale vise un couloir adjacent, pas votre salle. Elle dépense des munitions et peut toucher plusieurs Intrus à la fois.',
- p:[['On laisse leurs cubes aux Intrus qui partent dans un couloir.','C\'est faux : un Intrus blessé qui va dans un couloir défausse ses cubes de touches. Les Intrus des couloirs ne gardent pas leurs blessures.']]},
+'la-rafale':{t:'La rafale',l:'La rafale vise un couloir adjacent, pas votre salle. Elle dépense des munitions et peut toucher plusieurs Intrus à la fois.'},
 'la-reine':{t:'La Reine',l:'La Reine ne porte pas de cubes : ses touches avancent sur une piste, et elle a ses propres cartes Santé.',
  p:[['On tire sur la Reine comme sur un Adulte, en comptant des cubes sur elle.','La touche fait d\'abord avancer son cube d\'un cran sur la piste, puis vous lancez le dé : il se compare à la position du cube.']]},
-'lieux':{t:'Sections, salles, couloirs et portes',l:'Le complexe se construit pendant la partie. Voici comment lire ce que vous avez sous les yeux.'},
+'lieux':{t:'Sections, salles et couloirs',l:'Le complexe se construit pendant la partie. Voici comment lire ce que vous avez sous les yeux.'},
 'utiliser-salle':{t:'Utiliser une salle',l:'Chaque salle a un effet, imprimé sur sa tuile. Inutile de les retenir : ils sont tous dans l\'onglet Salles.'},
 'feu-panne':{t:'Feu et panne',l:'Deux marqueurs changent ce qu\'une salle permet et ce qu\'elle vous coûte.'},
 'contaminations':{t:'Contamination et scanner',l:'Les cartes Contamination encombrent votre deck et cachent peut-être une infection. Seul le scanner le dit.',
  p:[['Elle a le même dos qu\'une carte Action, alors on la défausse pour payer.','C\'est faux : une carte Contamination ne paie jamais une action.']]},
-'equipement':{t:'Objets, jetons tactiques, échanger',l:'Ce que vous portez tient dans deux mains, un sac à dos et une ceinture tactique.'},
+'equipement':{t:'Objets : mains et sac à dos',l:'Ce que vous portez tient dans deux mains et un sac à dos.'},
 'objectif':{t:'Choisir son objectif',l:'Vous avez reçu deux objectifs. Une fois par partie, vous en gardez un seul.',
  p:[['On garde ses deux objectifs le plus longtemps possible, pour voir venir.','Cela se paie : le premier joueur à choisir pioche 3 cartes Action, les suivants 2, les derniers 1. Et le choix ne se fait jamais au milieu d\'une action.']]},
 'reactions':{t:'Réactions, pioche vide, robot',l:'Trois règles qui reviennent dans presque toutes les parties, sans appartenir à un moment précis du tour.'},
@@ -1223,8 +1249,18 @@ e:{
  p:[['On entre dans la navette ou dans une nacelle sans risque.','C\'est faux : la navette et l\'hibernation demandent aussi un jet de bruit. Un Intrus dans la salle après le jet, et l\'action échoue.']]},
 'autodestruction':{t:'L\'autodestruction',l:'Un joueur peut condamner le complexe. Le compte-tours dira quand.',
  p:[['On se croit à l\'abri en hibernation.','C\'est faux : si le complexe est détruit, les hibernés meurent. Et une autodestruction enclenchée explose même si la partie se termine avant, juste avant la séquence de fin.']]},
-'fin-de-partie':{t:'La fin de partie',l:'Être sorti ne suffit pas : il reste à survivre à ce que vous portez en vous, puis à révéler votre objectif.',
- p:[['On range « parti » et « en hibernation » dans la même case.','Ce n\'est pas pareil : un personnage échappé compte comme échappé même s\'il meurt à l\'éclosion ; un personnage en hibernation n\'est pas échappé.']]}
+'fin-de-partie':{t:'La fin de partie : infection et éclosion',l:'Être sorti ne suffit pas : il reste à survivre à ce que vous portez en vous.'},
+'payer-jouer':{t:'Payer une action, jouer une carte',l:'Une même carte Action a deux usages : la jouer pour son effet, ou la défausser pour payer autre chose. La Fouille est celle que vous jouerez le plus souvent en début de partie.'},
+'intrus-bougent':{t:'Comment les Intrus se déplacent',l:'Les Intrus bougent en groupe, vers le personnage le plus proche. Trois règles suffisent pour prévoir où ils iront.'},
+'intrus-evenement':{t:'Événements et priorités de cible',l:'Les cartes Événement déplacent les Intrus d\'un coup. Quand deux personnages sont à égale distance, un ordre de priorité tranche.'},
+'grenade':{t:'La grenade, et les blessures dans les couloirs',l:'La grenade frappe un couloir comme une rafale, sans en être une. Et dans un couloir, les blessures ne se conservent pas.',
+ p:[['On laisse leurs cubes aux Intrus qui partent dans un couloir.','C\'est faux : un Intrus blessé qui va dans un couloir défausse ses cubes de touches. Les Intrus des couloirs ne gardent pas leurs blessures.']]},
+'portes':{t:'Portes et couloirs renforcés',l:'Deux façons de fermer le passage : une porte arrête presque tout, un couloir renforcé ne fait plus de bruit.'},
+'infection-eclosion':{t:'Infection et éclosion',l:'Deux procédures décident de votre sort quand une infection se révèle. Vous les retrouverez à la fin de la partie.'},
+'ceinture-tactique':{t:'La ceinture tactique et l\'oxygène',l:'Quatre emplacements à gauche de votre plateau, pour les jetons qui vous sauvent : munitions, oxygène, medpack, grenade.'},
+'objectif-revele':{t:'Révéler son objectif',l:'Si vous êtes encore en vie après l\'infection et l\'éclosion, il reste une seule question : avez-vous fait ce que vous deviez faire ?',
+ p:[['On range « parti » et « en hibernation » dans la même case.','Ce n\'est pas pareil : un personnage échappé compte comme échappé même s\'il meurt à l\'éclosion ; un personnage en hibernation n\'est pas échappé.']]},
+'premier-tour':{t:'Votre premier tour, seul',l:'Personne ne vous dit quoi faire : explorez une salle, fouillez-la, puis terminez votre tour. À la table, vous n\'aurez pas plus d\'aide.'}
 }};
 
 /* ---------- fiches de salles (chapitre et onglet Salles) ---------- */
@@ -1241,10 +1277,12 @@ const STEPS=[
 {id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
 {id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['mep-joueurs',1],['mep-complexe',2]]},
 {id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
-{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3,5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['actions',0],['objets',0]]},
+{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['actions',0]]},
+{id:'payer-jouer',de:'deux-actions',b:1,pos:1,src:[['actions',[5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['objets',0]]},
 {id:'explorer',b:1,pos:1,src:[['deplacement',[0,2,3,4]]],ref:[['deplacement',[5,6]]],faq:['deplacement'],cas:[['deplacement',1]],quiz:[['deplacement',0]]},
 {id:'jet-de-bruit',b:1,pos:1,lab:'bruit',src:[['bruit',[0,1,2]]],faq:['bruit'],quiz:[['bruit',1]]},
 {id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
+{id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
 {id:'evenement',b:2,pos:5,lab:'sac',src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',0],['sac',2]]},
 {id:'compte-tours',b:2,pos:6,src:[['manche',[4]],['fin',[0]]],quiz:[['mep-complexe',1]]},
@@ -1252,22 +1290,29 @@ const STEPS=[
 {id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
 {id:'en-combat',b:3,pos:1,fig:'deplacement',src:[['actions',[4]],['deplacement',[1]]],ref:[['cartes',[2]]],cas:[['actions',1],['deplacement',0]],quiz:[['cartes',2]]},
 {id:'securiser',b:3,pos:1,src:[['marqueurs',[4,5]]],faq:['marqueurs'],cas:[['marqueurs',0]]},
-{id:'phase-intrus',b:3,pos:4,fig:'depl-intrus',src:[['attaques',[2,5]],['depl-intrus',[0,1,2,3,4]]],ref:[['depl-intrus',[5,6,7,8]]],faq:['depl-intrus'],cas:[['attaques',0],['depl-intrus',0]],quiz:[['depl-intrus',0]]},
+{id:'phase-intrus',b:3,pos:4,src:[['attaques',[2,5]]],cas:[['attaques',0]]},
+{id:'intrus-bougent',de:'phase-intrus',b:3,pos:8,fig:'depl-intrus',src:[['depl-intrus',[0,1,2]]],quiz:[['depl-intrus',0]]},
+{id:'intrus-evenement',de:'phase-intrus',b:3,pos:5,src:[['depl-intrus',[3,4]]],ref:[['depl-intrus',[5,6,7,8]]],faq:['depl-intrus'],cas:[['depl-intrus',0]]},
 {id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
 {id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
-{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3,4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['rafale',0],['ceinture',1]],quiz:[['rafale',0]]},
+{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]],quiz:[['rafale',0]]},
+{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['ceinture',1]]},
 {id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0],['reine',1],['sac',1]]},
-{id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3,5,6]],['bruit',[5]]],ref:[['plateau',[1,4,7]]],faq:['plateau'],quiz:[['plateau',0],['plateau',1],['plateau',2]]},
+{id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
+{id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]],['bruit',[5]]],ref:[['plateau',[7]]],faq:['plateau'],quiz:[['plateau',2]]},
 {id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0,4]]],ref:[['salles',[1,2,3]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
 {id:'feu-panne',b:5,pos:8,src:[['marqueurs',[0,2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
-{id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2,3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',0],['contamination',1]]},
-{id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]],['ceinture',[1,2,3]]],ref:[['objets',[3,4,5]],['ceinture',[6]]],faq:['objets','ceinture'],quiz:[['objets',1],['ceinture',0]]},
+{id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2]]],quiz:[['contamination',0]]},
+{id:'infection-eclosion',de:'contaminations',b:6,pos:8,src:[['contamination',[3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',1]]},
+{id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]]],ref:[['objets',[3,4,5]]],faq:['objets'],quiz:[['objets',1]]},
+{id:'ceinture-tactique',de:'equipement',b:6,pos:1,src:[['ceinture',[1,2,3]]],ref:[['ceinture',[6]]],faq:['ceinture'],quiz:[['ceinture',0]]},
 {id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],cas:[['cartes',0]],quiz:[['cartes',0]]},
 {id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
 {id:'vaisseau',b:7,pos:1,fig:'evasion',src:[['evasion',[0,1,2,3]]],cas:[['evasion',0]]},
 {id:'navette',b:7,pos:1,src:[['evasion',[4]]],quiz:[['evasion',0]]},
 {id:'autodestruction',b:7,pos:1,src:[['evasion',[5]]],faq:['evasion'],quiz:[['evasion',1]]},
-{id:'fin-de-partie',b:7,pos:7,lab:'fin',src:[['fin',[1,2,3,4,5,6]]],quiz:[['fin',0],['fin',1]]}];
+{id:'fin-de-partie',b:7,pos:7,lab:'fin',src:[['fin',[1,2,3]]],quiz:[['fin',0]]},
+{id:'objectif-revele',de:'fin-de-partie',b:7,pos:7,src:[['fin',[4,5,6]]],quiz:[['fin',1]]}];
 /* anciennes adresses (#bruit, #tir…) : elles ouvrent la première étape qui reprend le chapitre */
 const ALIAS={but:'cadre',manche:'phases',actions:'deux-actions',cartes:'reactions',sante:'encaisser',ceinture:'equipement',plateau:'lieux',marqueurs:'feu-panne',deplacement:'explorer',bruit:'jet-de-bruit',salles:'utiliser-salle',sac:'evenement','depl-intrus':'phase-intrus',attaques:'intrus-arrive',tir:'le-tir',rafale:'la-rafale',reine:'la-reine',contamination:'contaminations',objets:'equipement',robot:'reactions',evasion:'vaisseau',fin:'fin-de-partie'};
 {const O=Object.fromEntries(CH.map(c=>[c.id,c])),pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>O[id].rules[i])),
@@ -1289,12 +1334,69 @@ const saveST=()=>LS.set('nemr-tuto',ST);
 if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q);
  STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))ST.done[s.id]=1;
   (s.cas||[]).forEach(([id,i],j)=>{if(oq[id+':c'+i])ST.q[s.id+':c'+j]=oq[id+':c'+i]});(s.quiz||[]).forEach(([id,i],j)=>{if(oq[id+':q'+i])ST.q[s.id+':q'+j]=oq[id+':q'+i]})});
- if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];ST.v2=1;saveST()}
+ if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];ST.v2=1;ST.v3=1;saveST()}
+/* seconde passe : sept étapes ont été découpées ; l'étape née d'une étape terminée l'est aussi, et les réponses suivent leur question */
+if(!ST.v3){const V2={'deux-actions':{c:[['actions',0]],q:[['actions',0],['objets',0]]},'phase-intrus':{c:[['attaques',0],['depl-intrus',0]],q:[['depl-intrus',0]]},equipement:{c:[],q:[['objets',1],['ceinture',0]]},
+  'la-rafale':{c:[['rafale',0],['ceinture',1]],q:[['rafale',0]]},contaminations:{c:[],q:[['contamination',0],['contamination',1]]},lieux:{c:[],q:[['plateau',0],['plateau',1],['plateau',2]]},'fin-de-partie':{c:[],q:[['fin',0],['fin',1]]}};
+ Object.keys(V2).forEach(P=>{const val={};for(const k of ['c','q'])V2[P][k].forEach(([id,i],j)=>{const key=P+':'+k+j;if(ST.q[key]){val[k+id+i]=ST.q[key];delete ST.q[key]}});
+  STEPS.filter(s=>s.id===P||s.de===P).forEach(s=>{if(s.de&&ST.done[P])ST.done[s.id]=1;(s.cas||[]).forEach(([id,i],j)=>{if(val['c'+id+i])ST.q[s.id+':c'+j]=val['c'+id+i]});(s.quiz||[]).forEach(([id,i],j)=>{if(val['q'+id+i])ST.q[s.id+':q'+j]=val['q'+id+i]})})});
+ ST.v3=1;saveST()}
+/* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
+   e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}
+   Couloirs 0, 1, 2 : ceux de la zone d'atterrissage (numéros 1, 2, 4). Couloirs 3, 4 : ceux de la salle découverte (numéros 3, 2). */
+const PL={num:[1,2,4,3,2],y:[62,130,198]};
+function plan(e){const U=PARC.ui,y=e.k==null?130:PL.y[e.k],adj=e.ou?[e.k,3,4]:[0,1,2];
+ const cor=(i,x1,y1,x2,y2,ouvert)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,on=(e.sel||[]).includes(i),br=(e.bruit||[]).includes(i),cl=e.clic&&adj.includes(i);
+  return `<g${cl?` data-cor="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${U.couloir} ${PL.num[i]}" style="cursor:pointer"`:''}><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${ouvert?'f-cor-end':'f-cor-open'}" style="stroke-width:${on?5:3}${on?';stroke:var(--terra)':''}"/><circle cx="${mx}" cy="${my}" r="15" class="${on?'f-int':'f-case'}"/><text x="${mx}" y="${my+5}" text-anchor="middle" class="fth">${PL.num[i]}</text>${br?`<rect x="${mx-34}" y="${my-34}" width="68" height="18" rx="4" class="f-box"/><text x="${mx}" y="${my-21}" text-anchor="middle" class="fts f-warn">${U.marqueur}</text>`:''}</g>`};
+ let g=`<rect x="8" y="92" width="124" height="76" rx="10" class="f-room"/><text x="70" y="126" text-anchor="middle" class="fth">${U.zone[0]}</text><text x="70" y="145" text-anchor="middle" class="fth">${U.zone[1]}</text>`;
+ [0,1,2].forEach(i=>{g+=cor(i,132,130,250,PL.y[i],!(e.k===i))});
+ if(e.k!=null){g+=`<rect x="250" y="${y-32}" width="140" height="64" rx="10" class="f-renf"/><text x="320" y="${y+13}" text-anchor="middle" class="fth">${U.salle}</text>`;g+=cor(3,390,y,512,y-50,true)+cor(4,390,y,512,y+50,true)}
+ g+=`<circle cx="${e.ou?320:70}" cy="${e.ou?y-16:106}" r="8" class="f-me"/>`;
+ return `<figure class="fig planfig"><svg viewBox="0 0 520 260" role="img" aria-label="${U.planAlt}">${g}</svg></figure>
+ <div class="tapis"><div class="mainj" aria-label="${U.main}">${e.main.map((c,i)=>`<button type="button" class="cartej${c.x?' x':''}${c.f?' f':''}" ${e.payer&&!c.x?`data-carte="${i}"`:'disabled'}>${c.f?U.fouille:U.carte}</button>`).join('')}</div>
+ <div class="oxyj" aria-label="${U.oxy} ${e.oxy}"><span>${U.oxy}</span>${[0,1,2,3,4,5,6,7].map(n=>`<i class="${n===e.oxy?'on':''}">${n}</i>`).join('')}</div></div>`}
+const main5=()=>[{},{},{},{},{f:1}];
 /* le tour montré (étape « tour-montre ») : l'appli joue le premier tour type, l'apprenant fait avancer ; terminé quand il est vu en entier */
 LABS.tour={html:()=>`<div class="lab"><h3>${PARC.ui.tourT}</h3><p class="hint">${PARC.ui.tourH}</p><div id="tm"></div></div>`,
- init:h=>{let k=0;const T=PARC.tour,U=PARC.ui,d=()=>{const f=T[k];$('#tm',h).innerHTML=`<p class="small muted">${U.pas.replace('{n}',k+1).replace('{t}',T.length)}</p><div class="counts"><div>${U.main} <b>${f[2]}</b></div><div>${U.oxy} <b>${f[3]}</b></div></div><div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
+ init:h=>{let k=0;const T=PARC.tour,U=PARC.ui,
+  E=[{ou:0,k:null,bruit:[],x:0,oxy:7},{ou:0,k:null,bruit:[],x:1,oxy:7},{ou:1,k:1,bruit:[],x:1,oxy:7},{ou:1,k:1,bruit:[3],x:1,oxy:7},{ou:1,k:1,bruit:[3],x:1,f:1,oxy:7},{ou:1,k:1,bruit:[3],x:1,f:1,oxy:6},{ou:1,k:1,bruit:[3],x:1,f:1,oxy:6}],
+  d=()=>{const f=T[k],e=E[k],m=main5();if(e.x)m[0].x=1;if(e.f)m[4].x=1;
+   $('#tm',h).innerHTML=`<p class="small muted">${U.pas.replace('{n}',k+1).replace('{t}',T.length)}</p>${plan({ou:e.ou,k:e.k,bruit:e.bruit,main:m,oxy:e.oxy})}<div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
    $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};
-   if(k===T.length-1){ST.fin=ST.fin||{};if(!ST.fin['tour-montre']){ST.fin['tour-montre']=1;saveST();const c=CH.find(x=>x.id==='tour-montre');if(c)check(c)}}};d()}};
+   if(k===T.length-1)finLab('tour-montre')};d()}};
+function finLab(id){ST.fin=ST.fin||{};if(!ST.fin[id]){ST.fin[id]=1;saveST();const c=CH.find(x=>x.id===id);if(c)check(c)}}
+/* le premier tour joué seul (étape « premier-tour ») : aucune consigne pas à pas ; chaque geste est vérifié contre la règle, bilan règle par règle à la fin.
+   Limites affichées à l'apprenant : le dé ne donne jamais Danger, la Fouille ne se joue que dans la salle découverte. */
+LABS.premier={html:()=>`<div class="lab"><h3>${PARC.ex.t}</h3><p class="hint">${PARC.ex.h}</p><div id="pt"></div></div>`,
+ init:h=>{const X=PARC.ex;let e,ph,msg,cls,de,bilan,faute;
+  const neuf=()=>{e={ou:0,k:null,bruit:[],main:main5(),oxy:7,sel:[]};ph='action';msg=X.debut;cls='';de=0;bilan={};faute={};e.n=0;e.oxyFait=0};
+  const note=(k,ok)=>{if(!(k in bilan))bilan[k]=ok;else if(!ok)bilan[k]=false};
+  const dessin=()=>{e.payer=ph==='payer';e.clic=ph==='couloir'||ph==='bruit';let b='';
+   if(ph==='action')b=`<button type="button" data-a="dep">${X.aDep}</button><button type="button" data-a="fou">${X.aFou}</button><button type="button" data-a="fin">${X.aFin}</button>`;
+   if(ph==='bruit')b=`<button type="button" class="pri" data-a="val">${X.valider}</button>`;
+   if(ph==='de')b=`<button type="button" class="pri" data-a="de">${X.lancer}</button>`;
+   if(ph==='fin')b=`<button type="button" data-a="oxy">${X.fOxy}</button><button type="button" data-a="sante">${X.fSante}</button><button type="button" data-a="pioche">${X.fPioche}</button><button type="button" data-a="suivant">${X.fSuivant}</button>`;
+   if(ph==='bilan')b=`<button type="button" data-a="re">${X.re}</button>`;
+   $('#pt',h).innerHTML=`${plan(e)}<div class="out ${cls}" aria-live="polite">${msg}</div><div class="row" style="margin-top:10px">${b}</div>${ph==='bilan'?`<ul class="bilan">${['payer','bruit','fouille','oxy','fin'].map(k=>`<li class="${bilan[k]?'ok':'ko'}">${bilan[k]?'✓':'✗'} ${X.b[k]}</li>`).join('')}</ul>`:''}`;
+   $$('[data-a]',h).forEach(x=>x.onclick=()=>agir(x.dataset.a));$$('[data-carte]',h).forEach(x=>x.onclick=()=>payer(+x.dataset.carte));
+   $$('[data-cor]',h).forEach(x=>{const f=()=>couloir(+x.dataset.cor);x.onclick=f;x.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();f()}}})};
+  const dit=(m,c)=>{msg=m;cls=c||''};
+  function agir(a){
+   if(a==='re'){neuf();return dessin()}
+   if(a==='dep'){if(e.n>=2)return dit(X.plus2,'bad'),dessin();if(e.ou)return dit(X.dejaDep,''),dessin();ph='payer';dit(X.payer);return dessin()}
+   if(a==='fou'){if(e.n>=2)return dit(X.plus2,'bad'),dessin();if(!e.ou)return dit(X.fouZone,''),dessin();if(e.main[4].x)return dit(X.fouPlus,'bad'),dessin();e.main[4].x=1;e.n++;note('fouille',true);dit(X.fouOk,'ok');return dessin()}
+   if(a==='fin'){if(e.n<2){note('fin',false);return dit(X.pas2,'bad'),dessin()}ph='fin';dit(X.finQ);return dessin()}
+   if(a==='de'){const t=[1,2,2,3,3,4,4,4];de=t[Math.floor(Math.random()*t.length)];ph='bruit';e.sel=[];dit(X.deRes.replace('{n}',de));return dessin()}
+   if(a==='val'){const adj=[e.k,3,4],bon=adj.filter(i=>PL.num[i]===de),ok=bon.length===e.sel.length&&bon.every(i=>e.sel.includes(i));note('bruit',ok);
+    if(!ok){e.sel=[];return dit(X.bruitKo.replace('{n}',de),'bad'),dessin()}e.bruit=bon;e.sel=[];ph='action';dit(bon.length?X.bruitOk:X.bruitRien,'ok');return dessin()}
+   if(a==='oxy'){if(e.oxyFait)return dit(X.oxyDeja,'bad'),dessin();e.oxy--;e.oxyFait=1;note('oxy',true);dit(X.oxyOk,'ok');return dessin()}
+   if(a==='sante'){note('fin',false);return dit(X.santeKo,'bad'),dessin()}
+   if(a==='pioche'){note('fin',false);return dit(X.piocheKo,'bad'),dessin()}
+   if(a==='suivant'){if(!e.oxyFait){note('oxy',false);return dit(X.oubliOxy,'bad'),dessin()}note('fin',true);if(!('fouille' in bilan))note('fouille',false);ph='bilan';const tout=['payer','bruit','fouille','oxy','fin'].every(k=>bilan[k]);dit(tout?X.bravo:X.revoir,tout?'ok':'');if(tout)finLab('premier-tour');return dessin()}}
+  function payer(i){if(e.main[i].f){note('payer',true);dit(X.payeFouille,'')}else{note('payer',true);dit(X.payeOk,'ok')}e.main[i].x=1;ph='couloir';msg+=' '+X.choisir;dessin()}
+  function couloir(i){if(ph==='couloir'){e.k=i;e.ou=1;e.n++;ph='de';dit(X.explore,'ok');return dessin()}
+   if(ph==='bruit'){e.sel=e.sel.includes(i)?e.sel.filter(x=>x!==i):e.sel.concat(i);return dessin()}}
+  neuf();dessin()}};
 function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} étape${d>1?'s':''} terminée${d>1?'s':''} sur ${NP}`}
 function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="terminé">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent='Afficher le sommaire'})}

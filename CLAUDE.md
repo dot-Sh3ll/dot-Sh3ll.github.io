@@ -166,16 +166,21 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   mise en place déplacé avant les bâtiments par `page.html`. Mage Knight : `contenu/<langue>/aide.html`, panneau `.oubli` (6 entrées, dont trois
   reprises des « À ne pas oublier » de `precisions.py`). Imperium : `build()` des `ateliers.js` (« Votre tour » en premier, 4 entrées, puis les douze
   rappels ; lien vers l'étape « Installer une partie »). Les fiches PDF ne sont pas touchées.
-- **Lot 3, Nemesis, première passe en ligne (30/11/2026, plan validé par Paul)** : parcours de 30 étapes en 8 blocs. Plan, tri des 166 points
+- **Lot 3, Nemesis, première passe en ligne (30/11/2026, plan validé par Paul)** : parcours de 30 étapes (39 depuis la deuxième passe) en 8 blocs. Plan, tri des 166 points
   de règle et 18 pièges : Claude Doc https://claude.ai/artifact/KweayTQBYSc3WSADHfCn7p. Mécanique : `STEPS` dans `outils/nemesis/page.html` désigne,
   par leur rang, les points de règle (`src`), la référence repliée (`ref`), les précisions (`faq`), les questions (`cas`, `quiz`), le schéma (`fig`)
   et le mini-jeu (`lab`) des chapitres d'origine, qui restent dans `contenu/<langue>/chapitres.js` : **ne pas réordonner les points de règle ni les
   questions d'un chapitre sans mettre `STEPS` à jour**. Titres, introductions, pièges (réfutation en deux phrases) et tour montré :
   `contenu/<langue>/parcours.js` (`PARC`). Position dans la manche sous le titre ; référence et précisions dans un bloc replié « Pour référence (n) ».
   Reprise des sauvegardes une fois (`ST.v2`) : ancien chapitre terminé → étapes qui le reprennent, réponses recopiées ; anciennes adresses par `ALIAS`.
-  **Reste à faire sur Nemesis** : consolidations de fin de bloc et premier tour joué sans guidage (exercices neufs à écrire avec Paul), une question
-  par piège là où il n'y en a pas, prédiction avant résultat dans le simulateur de bruit, découpe des 7 étapes encore à 6 ou 7 points de règle
-  (deux-actions, phase-intrus, equipement, la-rafale, contaminations, lieux, fin-de-partie).
+  **Deuxième passe (30/11/2026, en ligne)** : 39 étapes, 5 points de règle au plus par étape (les 7 étapes lourdes découpées ; reprise des
+  sauvegardes par `ST.v3`, table `V2` dans `page.html`). Le tour montré est dessiné : `plan(e)` (plan miniature SVG, main de 5 cartes, cadran
+  d'oxygène), commun à `LABS.tour` et à `LABS.premier`. Étape `premier-tour` « Votre premier tour, seul » (fin du bloc 1) : aucun guidage, chaque
+  geste vérifié contre la règle (payer 1 carte, couloir, dé, cocher les couloirs qui reçoivent un marqueur Bruit, Fouille, fin de tour), bilan sur
+  5 règles ; l'étape n'est terminée qu'après un tour sans faute (`ST.fin`). Textes : `PARC.ex` et `PARC.ui` de `parcours.js`.
+  Demande de Paul : donner une dimension visuelle aux exercices et aux points que cela éclaire (comme Mage Knight).
+  **Reste à faire sur Nemesis** : consolidations de fin de bloc (visuelles, sur le modèle de `premier-tour`), une question par piège là où il
+  n'y en a pas, prédiction avant résultat dans le simulateur de bruit ; contenu neuf à soumettre à Paul.
 - Suite : lot 3 pour les autres jeux (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
