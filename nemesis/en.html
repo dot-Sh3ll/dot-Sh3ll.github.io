@@ -141,6 +141,8 @@ details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.p
 .oxyj i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--muted);font-size:12.5px}
 .oxyj i.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
 ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}
+.row.choix button{text-align:left}
+@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -1194,6 +1196,8 @@ ex:{t:'Your go: a full Turn, with no guidance',h:'Perform your 2 Actions, then e
  santeKo:'No: you only lose 1 Health at the end of your Turn if your Room has Fire. It does not here.',piocheKo:'No: you only draw back up to 5 cards in the Cleanup Phase, at the end of the Round.',oubliOxy:'You are forgetting something: your Section\'s Life Support is inactive.',
  bravo:'Turn played without a mistake. This is exactly what you will do at the table.',revoir:'Turn over. Look at the lines marked ✗, then start again: a Turn without a mistake completes this step.',
  b:{payer:'Pay for the Movement with 1 card',bruit:'Resolve the Noise roll at the first attempt',fouille:'Play Search in the discovered Room',oxy:'Lose 1 Oxygen at the end of the Turn, without being reminded',fin:'End the Turn without any extra move'}},
+ren:{"t": "Your go: an Encounter, with no guidance", "h": "Five moments of the same scene. Each time, say what happens: nobody whispers the rule to you.", "salle": "Your Room", "alt": "Map: your Room and its three Corridors numbered 2, 3 and 4", "leg": "1: you, first in Turn order · 2: Bruno · A: Adult · S: Secure token", "non": "No.", "suite": "Continue", "voir": "See the summary", "re": "Start again", "bravo": "Encounter resolved without a mistake. You know what happens when something comes out of a Corridor.", "revoir": "Scene over. Look at the lines marked ✗, then start again: a scene without a mistake completes this step.", "pas": [{"q": "You have just entered this Room: Noise roll. The die shows {n}, and Corridor {n} already has a Noise marker. What do you do?", "o": ["I place a second Noise marker", "I remove the marker and draw a token from the Intruder bag", "Nothing: the Corridor is already marked"], "a": 1, "w": "A Corridor that is already marked: you resolve the marker. You remove it and draw a token from the bag, which you resolve in that Corridor. Here, the white number on the back is 1: an Adult appears in Corridor {n}."}, {"q": "An Adult has just appeared in Corridor {n}, right next to you. Does it Attack you?", "o": ["Yes, right away: I am the one who made the Noise", "No: it is in a Corridor, not in my Room", "Yes, as soon as it appears, wherever it is"], "a": 1, "w": "The Surprise Attack only applies to an Intruder that appears in a Room or enters one. In its Corridor, the Adult waits. Now comes Bruno's Turn: he moves and joins you."}, {"q": "Every Movement causes a Noise roll, even into an occupied Room. Bruno rolls the die: {n}, the Corridor where the Adult is waiting. What happens?", "o": ["Bruno places a Noise marker in Corridor {n}", "The Adult enters your Room", "Bruno draws a new token from the Intruder bag"], "a": 1, "w": "A Corridor picked by the die that holds at least 1 Intruder: the largest one enters the Room. The Adult is now with you."}, {"q": "The Adult enters the Room, which contains 2 Secure tokens. What happens?", "o": ["It Attacks Bruno, who caused it to arrive", "It Attacks me: I am first in Turn order", "1 Secure token is discarded: no Attack"], "a": 2, "w": "When an Intruder enters a Room containing at least 1 Character and 1 Secure token, 1 token is discarded instead of the Attack. It is mandatory. Without a token, it would have Attacked Bruno, who caused it to arrive."}, {"q": "Let us say nobody shoots or moves. The Intruder Phase comes: the Adult is still there, and 1 Secure token is left. What happens?", "o": ["The last token is discarded: no Attack", "The Adult Attacks Bruno: he is the one who brought it", "The Adult Attacks me: I am first in Turn order"], "a": 2, "w": "Secure tokens do not protect against Intruders already present. In the Intruder Phase, each Intruder Attacks the first in Turn order among the Characters in its Room: you. You draw an Intruder Attack card and resolve the effect of the Adult icon."}], "b": {"marqueur": "Resolve a Noise marker that is already there", "couloir": "No Attack while the Intruder is in a Corridor", "entre": "A Corridor picked by the die that holds an Intruder: it enters", "secu": "A Secure token replaces the Attack of an Intruder that enters", "phase": "Intruder Phase: first in Turn order, Secure tokens no longer help"}},
+tx:{"t": "Your go: a Combat, with no guidance", "h": "An Adult is in your Room and already has 1 Hit marker. You have 2 Actions and a loaded Weapon. Shoot, and read the die yourself.", "vous": "You", "alt": "Your Room: you and an Adult with {c} Hit marker(s)", "de": "Shoot die", "deLeg": "★: Critical hit · ▮: Ammo", "mun": ["Weapon empty", "Half Ammo token", "Full Ammo token"], "face": {"C": "Critical hit", "M": "the Ammo face"}, "debut": "It is your Turn. The Adult is wounded: 1 Hit marker. Your 2 Actions are ahead of you.", "aTir": "Fire a Shot", "touche": "Deal 1 Hit to the Adult", "lancer": "Roll the Shoot die", "re": "Start again", "non": "No.", "payer": "Shooting costs 1 card. Choose the card to discard from your hand.", "paye": "Card discarded. You aim at the Adult: now resolve the Shot.", "deAvant": "Not yet: the Hit is dealt before the roll, no matter what.", "toucheOk": "1 Hit dealt: the Adult now has {c}.", "toucheDeja": "Only one Hit per Shot.", "deRes": "The Shoot die shows: {f}. What happens?", "v": {"mort": "The Adult dies", "vit": "The Adult survives", "mun": "It survives, and I spend Ammo"}, "eCrit": "Critical hit: the Adult dies.", "eMort": "{f} is lower than or equal to {c} Hit markers: the Adult dies.", "eVit": "{f} is higher than {c}: the Adult survives and keeps its Hit markers.", "eMun": "Ammo face: you spend Ammo (a full token is flipped, a half token is discarded). The Adult survives, with its Hit markers.", "encore": "You have 1 Action left.", "finMort": "The Adult is dead.", "finVit": "Your 2 Actions are done: the Adult is still there, with its {c} Hit markers.", "bravo": "Combat resolved without a mistake.", "revoir": "Look at the lines marked ✗, then start again: a Combat without a mistake completes this step.", "b": {"touche": "Deal the Hit before rolling the die", "lire": "Read the die at the first attempt: Critical hit, number against Hit markers, Ammo"}},
 tour:[
  ['The start of your Turn','You are in the Landing Zone. You must perform 2 Actions.',5,7],
  ['Action 1: Move','Cost: 1 card. You discard a card from your hand, face up: its effect is not resolved. You choose an adjacent Corridor that is still unexplored.',4,7],
@@ -1260,7 +1264,9 @@ e:{
 'ceinture-tactique':{t:'The Tactical Belt and Oxygen',l:'Four slots on the left of your board, for the tokens that save you: Ammo, Oxygen, Medpack, Grenade.'},
 'objectif-revele':{t:'Revealing your Objective',l:'If you are still alive after infection and hatching, one question remains: did you do what you had to do?',
  p:[['People put "escaped" and "hibernating" in the same box.','They differ: a Character who escaped counts as escaped even if they die during hatching; a hibernating Character has not escaped.']]},
-'premier-tour':{t:'Your first Turn, on your own',l:'Nobody tells you what to do: explore a Room, search it, then end your Turn. At the table, you will get no more help than this.'}
+'premier-tour':{t:'Your first Turn, on your own',l:'Nobody tells you what to do: explore a Room, search it, then end your Turn. At the table, you will get no more help than this.'},
+'rencontre':{t:"An Encounter, on your own",l:"A Noise marker, an Adult, two Secure tokens and Bruno: it is up to you to say what happens, move after move."},
+'combat-seul':{t:"A Combat, on your own",l:"An Adult in your Room, a loaded Weapon, 2 Actions. Nobody reads the die for you."}
 }};
 
 /* ---------- fiches de salles (chapitre et onglet Salles) ---------- */
@@ -1293,11 +1299,13 @@ const STEPS=[
 {id:'phase-intrus',b:3,pos:4,src:[['attaques',[2,5]]],cas:[['attaques',0]]},
 {id:'intrus-bougent',de:'phase-intrus',b:3,pos:8,fig:'depl-intrus',src:[['depl-intrus',[0,1,2]]],quiz:[['depl-intrus',0]]},
 {id:'intrus-evenement',de:'phase-intrus',b:3,pos:5,src:[['depl-intrus',[3,4]]],ref:[['depl-intrus',[5,6,7,8]]],faq:['depl-intrus'],cas:[['depl-intrus',0]]},
+{id:'rencontre',b:3,pos:3,src:[],lab:'rencontre'},
 {id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
 {id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
 {id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]],quiz:[['rafale',0]]},
 {id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['ceinture',1]]},
 {id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0],['reine',1],['sac',1]]},
+{id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
 {id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]],['bruit',[5]]],ref:[['plateau',[7]]],faq:['plateau'],quiz:[['plateau',2]]},
 {id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0,4]]],ref:[['salles',[1,2,3]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
@@ -1397,6 +1405,67 @@ LABS.premier={html:()=>`<div class="lab"><h3>${PARC.ex.t}</h3><p class="hint">${
   function couloir(i){if(ph==='couloir'){e.k=i;e.ou=1;e.n++;ph='de';dit(X.explore,'ok');return dessin()}
    if(ph==='bruit'){e.sel=e.sel.includes(i)?e.sel.filter(x=>x!==i):e.sel.concat(i);return dessin()}}
   neuf();dessin()}};
+/* ---------- consolidations de fin de bloc (30/11/2026) : même principe que « premier-tour », aucune consigne, bilan règle par règle, terminé après un passage sans faute ---------- */
+function melange(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bilanHtml(K,bil,B){return `<ul class="bilan">${K.map(k=>`<li class="${bil[k]?'ok':'ko'}">${bil[k]?'✓':'✗'} ${B[k]}</li>`).join('')}</ul>`}
+/* « rencontre » (fin du bloc Intrus) : 5 décisions sur un même plan. Le couloir marqué est tiré au hasard, l'ordre des réponses aussi. */
+LABS.rencontre={html:()=>`<div class="lab"><h3>${PARC.ren.t}</h3><p class="hint">${PARC.ren.h}</p><div id="rc"></div></div>`,
+ init:h=>{const X=PARC.ren,U=PARC.ui,NUM=[2,3,4],C=[[190,120,66,120],[330,104,456,58],[330,136,456,182]],K=['marqueur','couloir','entre','secu','phase'],
+  E=[{br:1,ad:0,bruno:0,se:2},{br:0,ad:1,bruno:0,se:2},{br:0,ad:1,bruno:1,se:2},{br:0,ad:2,bruno:1,se:2},{br:0,ad:2,bruno:1,se:1},{br:0,ad:2,bruno:1,se:1}];
+  let k,m,bil,fait,msg,cls,ordre;
+  const T=x=>x.replace(/\{n\}/g,NUM[m]);
+  const neuf=()=>{k=0;m=Math.floor(Math.random()*3);bil={};fait=0;msg='';cls='';ordre=melange([0,1,2])};
+  const scene=e=>{let g='';C.forEach((c,i)=>{const mx=(c[0]+c[2])/2,my=(c[1]+c[3])/2,ax=c[0]+(c[2]-c[0])*.82,ay=c[1]+(c[3]-c[1])*.82;
+    g+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}" class="f-cor-end" style="stroke-width:3"/><circle cx="${mx}" cy="${my}" r="14" class="f-case"/><text x="${mx}" y="${my+5}" text-anchor="middle" class="fth">${NUM[i]}</text>`;
+    if(i===m&&e.br)g+=`<rect x="${mx-30}" y="${my-36}" width="60" height="18" rx="4" class="f-box"/><text x="${mx}" y="${my-23}" text-anchor="middle" class="fts f-warn">${U.marqueur}</text>`;
+    if(i===m&&e.ad===1)g+=`<circle cx="${ax}" cy="${ay}" r="13" class="f-int"/><text x="${ax}" y="${ay+5}" text-anchor="middle" class="f-intt">A</text>`});
+   g+=`<rect x="190" y="76" width="140" height="88" rx="10" class="f-renf"/><text x="260" y="96" text-anchor="middle" class="fth">${X.salle}</text>`;
+   g+=`<circle cx="222" cy="120" r="12" class="f-me"/><text x="222" y="125" text-anchor="middle" class="f-met">1</text>`;
+   if(e.bruno)g+=`<circle cx="254" cy="120" r="12" class="f-me" style="opacity:.6"/><text x="254" y="125" text-anchor="middle" class="f-met">2</text>`;
+   if(e.ad===2)g+=`<circle cx="298" cy="120" r="13" class="f-int"/><text x="298" y="125" text-anchor="middle" class="f-intt">A</text>`;
+   for(let i=0;i<e.se;i++)g+=`<rect x="${212+i*22}" y="140" width="16" height="16" rx="3" class="f-case"/><text x="${220+i*22}" y="152" text-anchor="middle" class="fts">S</text>`;
+   return `<figure class="fig planfig"><svg viewBox="50 34 422 172" role="img" aria-label="${T(X.alt)}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${X.leg}</p>`};
+  const d=()=>{const fin=k>=X.pas.length,p=fin?null:X.pas[k];let b='';
+   if(fin)b=`<button type="button" data-r="re">${X.re}</button>`;
+   else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===X.pas.length-1?X.voir:X.suite}</button>`;
+   else b=ordre.map(i=>`<button type="button" data-o="${i}">${T(p.o[i])}</button>`).join('');
+   $('#rc',h).innerHTML=`${scene(E[Math.min(k+(fait?1:0),5)])}${fin?'':`<p style="margin:0 0 6px"><b>${T(p.q)}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?bilanHtml(K,bil,X.b):''}`;
+   $$('[data-o]',h).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(K[k] in bil))bil[K[k]]=ok;if(ok){fait=1;msg=T(p.w);cls='ok'}else{msg=X.non+' '+T(p.w);cls='bad';fait=1}d()});
+   $$('[data-r]',h).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;ordre=melange([0,1,2]);msg='';cls='';
+    if(k>=X.pas.length){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:X.revoir;cls=tout?'ok':'';if(tout)finLab('rencontre')}d()})};
+  neuf();d()}};
+/* « combat-seul » (fin du bloc Se battre) : deux tirs sur un Adulte ; l'apprenant paie, pose la touche, lance le dé (vrai dé Tir, 8 faces) et rend lui-même le verdict. */
+LABS.combat={html:()=>`<div class="lab"><h3>${PARC.tx.t}</h3><p class="hint">${PARC.tx.h}</p><div id="cb"></div></div>`,
+ init:h=>{const X=PARC.tx,U=PARC.ui,F=['C','2','3','4','4','5','5','M'],FL=['★','2','3','4','4','5','5','▮'],K=['touche','lire'];let S,bil,msg,cls;
+  const neuf=()=>{S={c:1,n:0,main:[{},{},{},{},{}],ph:'action',t:0,fi:-1,mort:0,mun:2};bil={};msg=X.debut;cls=''};
+  const note=(q,ok)=>{if(!(q in bil))bil[q]=ok;else if(!ok)bil[q]=false};
+  const dit=(m,c)=>{msg=m;cls=c||''};
+  const scene=()=>{let g=`<rect x="110" y="16" width="300" height="138" rx="10" class="f-renf"/><text x="260" y="38" text-anchor="middle" class="fth">${PARC.ren.salle}</text><circle cx="190" cy="90" r="14" class="f-me"/><text x="190" y="124" text-anchor="middle" class="fts">${X.vous}</text>`;
+   let a=`<circle cx="330" cy="84" r="24" class="f-int"/><text x="330" y="89" text-anchor="middle" class="f-intt">A</text>`;
+   for(let i=0;i<S.c;i++)a+=`<rect x="${330-S.c*8+i*16+2}" y="116" width="12" height="12" rx="2" style="fill:var(--terra)"/>`;
+   if(S.mort)a=`<g style="opacity:.3">${a}</g><line x1="300" y1="54" x2="360" y2="114" style="stroke:var(--terra);stroke-width:4"/><line x1="360" y1="54" x2="300" y2="114" style="stroke:var(--terra);stroke-width:4"/>`;
+   return `<figure class="fig planfig"><svg viewBox="96 6 328 158" role="img" aria-label="${X.alt.replace('{c}',S.c)}">${g}${a}</svg></figure>
+   <div class="tapis"><div class="mainj" aria-label="${U.main}">${S.main.map((c,i)=>`<button type="button" class="cartej${c.x?' x':''}" ${S.ph==='payer'&&!c.x?`data-carte="${i}"`:'disabled'}>${U.carte}</button>`).join('')}</div>
+   <div><div class="oxyj"><span>${X.de}</span>${FL.map((f,i)=>`<i class="${i===S.fi?'on':''}">${f}</i>`).join('')}</div><p class="small muted" style="margin:6px 0 0">${X.deLeg} · ${X.mun[S.mun]}</p></div></div>`};
+  const juste=()=>{const f=F[S.fi];return f==='C'||(/\d/.test(f)&&+f<=S.c)?'mort':f==='M'?'mun':'vit'};
+  const expl=()=>{const f=F[S.fi],r=x=>x.replace('{f}',f).replace('{c}',S.c);return f==='C'?X.eCrit:f==='M'?X.eMun:r(+f<=S.c?X.eMort:X.eVit)};
+  const d=()=>{let b='';
+   if(S.ph==='action')b=`<button type="button" class="pri" data-a="tir">${X.aTir}</button>`;
+   if(S.ph==='tir')b=`<button type="button" data-a="touche">${X.touche}</button><button type="button" data-a="de">${X.lancer}</button>`;
+   if(S.ph==='verdict')b=melange(['mort','vit','mun']).map(v=>`<button type="button" data-v="${v}">${X.v[v]}</button>`).join('');
+   if(S.ph==='bilan')b=`<button type="button" data-a="re">${X.re}</button>`;
+   $('#cb',h).innerHTML=`${scene()}<div class="out ${cls}" aria-live="polite">${msg}</div><div class="row choix" style="margin-top:10px">${b}</div>${S.ph==='bilan'?bilanHtml(K,bil,X.b):''}`;
+   $$('[data-carte]',h).forEach(x=>x.onclick=()=>{S.main[+x.dataset.carte].x=1;S.ph='tir';S.t=0;S.fi=-1;dit(X.paye);d()});
+   $$('[data-v]',h).forEach(x=>x.onclick=()=>{const j=juste(),ok=x.dataset.v===j;note('lire',ok);if(!ok){dit(X.non+' '+expl(),'bad');return d()}
+    let m=expl();if(j==='mort')S.mort=1;if(j==='mun')S.mun--;S.n++;
+    if(S.mort||S.n>=2){S.ph='bilan';const tout=K.every(q=>bil[q]);m+=' '+(S.mort?'':X.finVit.replace('{c}',S.c)+' ')+(tout?X.bravo:X.revoir);dit(m,tout?'ok':'');if(tout)finLab('combat-seul')}
+    else{S.ph='action';dit(m+' '+X.encore,'ok')}d()});
+   $$('[data-a]',h).forEach(x=>x.onclick=()=>{const a=x.dataset.a;
+    if(a==='re'){neuf();return d()}
+    if(a==='tir'){S.ph='payer';dit(X.payer);return d()}
+    if(a==='touche'){if(S.t){dit(X.toucheDeja,'bad');return d()}S.c++;S.t=1;note('touche',true);dit(X.toucheOk.replace('{c}',S.c),'ok');return d()}
+    if(a==='de'){if(!S.t){note('touche',false);dit(X.deAvant,'bad');return d()}S.fi=Math.floor(Math.random()*8);S.ph='verdict';dit(X.deRes.replace('{f}',X.face[F[S.fi]]||F[S.fi]));return d()}})};
+  neuf();d()}};
 function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} of ${NP} steps completed`}
 function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="completed">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent='Show contents'})}

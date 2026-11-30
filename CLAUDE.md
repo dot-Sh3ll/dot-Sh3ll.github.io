@@ -179,8 +179,14 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   geste vérifié contre la règle (payer 1 carte, couloir, dé, cocher les couloirs qui reçoivent un marqueur Bruit, Fouille, fin de tour), bilan sur
   5 règles ; l'étape n'est terminée qu'après un tour sans faute (`ST.fin`). Textes : `PARC.ex` et `PARC.ui` de `parcours.js`.
   Demande de Paul : donner une dimension visuelle aux exercices et aux points que cela éclaire (comme Mage Knight).
-  **Reste à faire sur Nemesis** : consolidations de fin de bloc (visuelles, sur le modèle de `premier-tour`), une question par piège là où il
-  n'y en a pas, prédiction avant résultat dans le simulateur de bruit ; contenu neuf à soumettre à Paul.
+  **Consolidations de fin de bloc (30/11/2026, en ligne ; Paul : « construis directement mais vérifie »)** : 41 étapes. `rencontre` (fin du bloc
+  Intrus, `LABS.rencontre`, textes `PARC.ren`) : 5 décisions sur un même plan (marqueur Bruit déjà posé, pas d'attaque depuis un couloir, l'Intrus
+  entre, Sécurisation au lieu de l'attaque, phase Intrus : premier dans l'ordre du tour et Sécurisation sans effet) ; couloir et ordre des réponses
+  tirés au hasard. `combat-seul` (fin du bloc Se battre, `LABS.combat`, `PARC.tx`) : deux tirs sur un Adulte, carte à payer, touche avant le dé,
+  vrai dé Tir à 8 faces, verdict rendu par l'apprenant. Chaque texte a été vérifié contre les points de règle de `chapitres.js`.
+  **Reste à faire sur Nemesis** : consolidations des blocs 2, 5, 6 et 7 (même modèle, visuelles), une question par piège là où il n'y en a pas
+  (feu en fin de tour, cubes perdus dans un couloir, jet de bruit pour embarquer ou hiberner, échappé ou en hibernation), prédiction avant résultat
+  dans le simulateur de bruit.
 - Suite : lot 3 pour les autres jeux (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
@@ -316,6 +322,9 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    (Claude Doc, https://claude.ai/artifact/A1kv9oHyH4hRRcbFZiumqe ; lire d'abord sa section 17 pour une appli existante). Plan en quatre lots
    validé par Paul ; **lots 1 et 2 faits** (section « Repasse pédagogique, lot 1 »). Reste : lot 3 (un tour montré avant les actions, une idée par étape, pièges sortis des « Précisions », position dans le tour,
    questions de production), lot 4 (défi d'entrée, parcours de reprise, tour complet sans aide). Un jeu à la fois, validation sur captures.
+
+0 bis. **Idée de Paul (30/11/2026), à réfléchir avec lui, rien de construit** : sur le site, un bloc « Quoi de neuf » ou « Dernière mise à jour
+   majeure » et un bloc « What's next » qui dit ce qui est en préparation.
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).
