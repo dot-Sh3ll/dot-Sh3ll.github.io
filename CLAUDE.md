@@ -257,6 +257,10 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 ## À faire (par ordre d'intérêt)
 
+0. **Prochaine étape (choix de Paul, 30/11/2026)** : repasse sur la pédagogie des tutoriels (« Apprendre ») et du mode « Expliquer le jeu »
+   de toutes les applis, d'après un document que Paul va transmettre. Attendre ce document ; le lire en entier ; proposer d'abord
+   la liste des changements par appli à Paul, puis travailler un jeu à la fois (captures avec `expliquer.py`, validation écran par écran).
+
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
