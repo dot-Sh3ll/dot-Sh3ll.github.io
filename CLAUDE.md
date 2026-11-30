@@ -64,8 +64,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   sur téléphone (≤ 640 px) icône « mp » + « Less Rules, More Play » sur deux lignes en Fraunces (masqué ≤ 360 px). À droite : FR · EN soulignés en jaune,
   trait de 2 px, « Offrir un café » + tasse SVG à droite (tasse seule sur téléphone, `TASSE` dans `chrome.py`). `--sitehead-h` : 81 px, 65 px sur téléphone.
 - **Polices hors applis** : titres en Fraunces 600 (italique dans `commun/polices/fraunces-italic-*`), texte Figtree. Les applis gardent leurs polices et thèmes.
-- **Accueil** : titre « Apprenez le jeu *en jouant*. » ; atouts sans émojis séparés par « · » (liste à puces sur téléphone) : Tutoriels interactifs · Automas pour
-  joueur solo · Compagnons de partie · Fiches à imprimer ; recherche + menu « Tous les jeux » (`<select id="jeu">`, remplace les boutons par jeu ; `?jeu=` marche
+- **Accueil** : titre « Apprenez le jeu *en jouant*. » ; sous l'accroche, la pastille « Nouveau » (30/11/2026, à la place des quatre atouts) ; recherche + menu « Tous les jeux » (`<select id="jeu">`, remplace les boutons par jeu ; `?jeu=` marche
   toujours ; `accueil.py` y ajoute les nouveaux jeux) ; bio « Qui suis-je ? » (27/11 : ancien responsable UX design, association à Strasbourg) ; cartes d'applis et fiches **sans émojis** (27/11/2026 ; `glyphe` et `icone` restent dans les JSON d'`accueil.py`, non affichés), cartes d'applis sur fond sombre, bordure et lueur intérieure de la couleur du jeu, halo et petits points
   en dégradé depuis le bas ; fiches au même style, halo depuis la droite (depuis le bas sur téléphone), bouton « ⬇ PDF », nombre de pages à la ligne (`<br>`).
 - Maquettes : artefact Design « Less Rules, More Play · maquette du nouveau logo » (https://claude.ai/artifact/6kzgCKHjFaG5YpiGCrQ2SZ), propositions de cartes A à F.
@@ -241,6 +240,7 @@ Toujours depuis la racine du dépôt.
 | Schémas des tutoriels Mage Knight, Imperium, Puerto Rico | `python3 outils/site/schemas.py <dossier>` ou `--tout` (les `build.sh` de Mage Knight, Imperium et Puerto Rico le font) |
 | Mage Knight : « À ne pas oublier », « Précisions » et chapitre « Cas épineux » (compendium BGG) | `python3 outils/mage-knight/precisions.py` (contenu FR et EN dans le script ; `outils/mage-knight/build.sh` le lance) |
 | Bouton de thème (Imperium, Aeon's End, Mage Knight) | `python3 outils/site/theme.py <dossier>` ou `--tout` (les `build.sh` de ces trois applis le font) |
+| Accueil : « Quoi de neuf » et « À venir » | `python3 outils/site/nouveautes.py` (source `outils/site/accueil/nouveautes.json`) puis `seo.py` |
 | Accueil : carte d'appli, de fiche, date de mise à jour | `python3 outils/site/accueil.py appli\|fiche <json>` ; `accueil.py maj <dossier ou pdf>` (badge « Mis à jour ») — ne pas couper sa sortie avec `\| head` |
 | « Expliquer le jeu » : captures, planches de 3 écrans, débordements, texte Markdown | `python3 outils/site/expliquer.py <dossier> [--ecrans 1,5,aide,plus] [--fr\|--en] [--theme clair\|sombre]` (sortie `/tmp/lrmp-expliquer/<dossier>/`, voir `rapport.md`) |
 | Images de partage | `python3 outils/site/og_images.py` (Playwright) |
@@ -342,8 +342,12 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    validé par Paul ; **lots 1 et 2 faits** (section « Repasse pédagogique, lot 1 »). Reste : lot 3 (un tour montré avant les actions, une idée par étape, pièges sortis des « Précisions », position dans le tour,
    questions de production), lot 4 (défi d'entrée, parcours de reprise, tour complet sans aide). Un jeu à la fois, validation sur captures.
 
-0 bis. **Idée de Paul (30/11/2026), à réfléchir avec lui, rien de construit** : sur le site, un bloc « Quoi de neuf » ou « Dernière mise à jour
-   majeure » et un bloc « What's next » qui dit ce qui est en préparation.
+0 bis. **« Quoi de neuf » et « À venir » sur l'accueil (demande de Paul, 30/11/2026, en ligne ; but : montrer que le site est actif)** :
+   une pastille « Nouveau · date · une phrase » sous l'accroche (elle remplace la liste des quatre atouts, retirée avec l'accord de Paul) qui mène
+   à une section en deux cartes, « Quoi de neuf » (3 entrées datées) et « À venir », placée après les fiches, avant « Qui suis-je ? » ; masquée
+   pendant une recherche ou un filtre. Source : `outils/site/accueil/nouveautes.json`, puis `python3 outils/site/nouveautes.py` et `seo.py`
+   (blocs `<!--neuf-->` et `<!--actu-->` d'`index.html`, à ne pas écrire à la main). **À chaque mise en ligne notable : ajouter l'entrée en tête
+   de `neuf` (avec son texte `court`) et tenir « À venir » à jour.** Ne rien y annoncer que Paul n'a pas décidé (pas de Pax Pamir).
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).

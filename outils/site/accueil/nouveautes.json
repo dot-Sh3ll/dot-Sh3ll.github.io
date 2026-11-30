@@ -1,0 +1,19 @@
+{
+ "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 3 premiers sont affichés, le premier nourrit aussi la pastille sous le titre (texte court dans `court`). Après modification : python3 outils/site/nouveautes.py puis seo.py.",
+ "neuf": [
+  {"date": "2026-11-30", "lien": "nemesis/",
+   "court": {"fr": "Nemesis : un tutoriel en 8 chapitres, avec des exercices sans guidage", "en": "Nemesis: a tutorial in 8 chapters, with unguided exercises"},
+   "fr": "<b>Nemesis: Retaliation</b> : le tutoriel est repensé en 8 chapitres courts, avec un tour montré pas à pas, un exercice sans guidage à la fin de chaque chapitre et une épreuve finale.",
+   "en": "<b>Nemesis: Retaliation</b>: the tutorial has been rebuilt in 8 short chapters, with a turn shown step by step, an unguided exercise at the end of each chapter and a final test."},
+  {"date": "2026-11-30",
+   "fr": "<b>Recherche dans les tutoriels</b> : tapez un mot, retrouvez le point de règle (Nemesis, Puerto Rico, Imperium, Mage Knight).",
+   "en": "<b>Search inside the tutorials</b>: type a word, find the rule (Nemesis, Puerto Rico, Imperium, Mage Knight)."},
+  {"date": "2026-11-30",
+   "fr": "<b>Aide-mémoire</b> : un bloc « À ne pas oublier » dans les quatre jeux, pour ce que rien sur la table ne rappelle.",
+   "en": "<b>Reference tabs</b>: a \"Don't forget\" block in all four games, for what nothing on the table reminds you of."}
+ ],
+ "avenir": [
+  {"fr": "La même refonte du tutoriel pour <b>Puerto Rico</b>, <b>Mage Knight</b> et <b>Imperium</b>.", "en": "The same tutorial overhaul for <b>Puerto Rico</b>, <b>Mage Knight</b> and <b>Imperium</b>."},
+  {"fr": "Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, dans ces trois jeux.", "en": "The <b>\"Teach the game\"</b> mode, for presenting the rules at the table, in those three games."}
+ ]
+}
