@@ -99,7 +99,51 @@ clé de sauvegarde renommée.
 
 La seule vraie mesure reste une première partie : recueillir les règles manquées à la table et les verser dans la liste des pièges du jeu.
 
-## 8. Les 73 lignes du document, en une phrase chacune
+## 8. Prochain jeu : Mage Knight (point de départ au 30/11/2026)
+
+Choix de Paul : la repasse continue par **Mage Knight** (lot 3 puis lot 4). État des lieux, à confirmer en ouvrant les fichiers.
+
+**Ce qui existe**
+- Sources : `outils/mage-knight/` (`page.html`, `i18n/`, `contenu/<langue>/` : `chapitres.js` les règles et quiz, `ateliers.js` les cas pratiques,
+  l'arène de combat, les récits à étapes et le rendu du parcours, `plateau.js` le plateau simulé, `compagnon.js`, `aide.html`, `expliquer.js`),
+  puis `sh outils/mage-knight/build.sh` (assembleur, schémas, thème, **`precisions.py`**) et `seo.py`.
+- 30 étapes en 7 chapitres + « Pour aller plus loin » : Les bases (8), Progresser (4), Combats avancés (5), Le monde (3), À plusieurs et en solo
+  (3), Extensions (6), Annexe (1, le glossaire), Cas épineux (1, facultatif). Ordre et regroupement : `PARTS` à la fin de `chapitres.js`.
+- **6 à 8 points de règle par étape** (27 étapes sur 27 mesurées) : c'est l'écart principal avec « 5 au plus, une idée par étape ».
+- Environ 70 questions de quiz ; des **cas pratiques** sur plateau simulé et dans l'arène de combat (liste `cases` de chaque étape), que Paul
+  cite comme le modèle à suivre pour la dimension visuelle. L'onglet « S'entraîner » annonce déjà les limites de son simulateur.
+- Déjà faits : lot 1 (rappels différés `rappelHtml()` dans `page.html`, vocabulaire), lot 2 (panneau « À ne pas oublier » de `aide.html`),
+  recherche, 6 schémas (`outils/site/schemas.py`), sommaire par chapitres (`renderNav()`, `mkParts()`).
+- `precisions.py` ajoute à la construction : un encadré « À ne pas oublier » par étape (au plus un), un bloc replié « Précisions (n) », l'étape
+  facultative « Cas épineux », et **réécrit par expressions régulières** l'en-tête du sommaire et le libellé de progression : tout changement de
+  `renderNav()` ou de ces libellés doit être reporté dans ce script (il s'arrête sur une erreur s'il ne retrouve pas ce qu'il cherche).
+
+**Ce que demande le lot 3 ici**
+- Sortir du parcours ce qui n'est pas le noyau : « Extensions » (6 étapes) et « Annexe » sont dans la progression, contrairement aux autres jeux ;
+  à proposer à Paul (hors parcours, mêmes adresses).
+- Un **tour complet montré** avant le détail (le tutoriel entre par But du jeu, Les cartes, Le mana, Le tour) : premier tour type de la Mission
+  de Reconnaissance, sur le plateau simulé.
+- Découper les étapes lourdes (Le combat et Mouvement ont 8 points), garder les quatre phases nommées du combat et leur schéma.
+- Sortir les pièges des blocs « Précisions » repliés vers le fil de l'étape, avec réfutation et question (un encadré replié ne compte pas comme
+  enseigné). Les « À ne pas oublier » de `precisions.py` et les 11 questions de « Cas épineux » sont la première liste de pièges.
+- Une consolidation sans guidage à la fin de chaque chapitre, sur le plateau ou dans l'arène ; paires à exercer mêlées : Attaque à distance et
+  Attaque de siège, Parade et Dégâts, Résistances.
+- Lot 4 ensuite : défi d'entrée par chapitre, reprise, « Avant de jouer », épreuve finale (un tour entier sur le plateau simulé).
+
+**Pièges techniques**
+- **La progression est enregistrée par rang** : `localStorage['mk-course'] = {ti, done, ans, seen}`, où `ti` est le rang de l'étape en cours,
+  `ans[i][j]` la réponse à la question `j` de l'étape de rang `i`, `seen` des rangs, `done` des identifiants de cas. **Réordonner, découper ou
+  insérer une étape décale tout** : écrire d'abord une migration vers des identifiants stables (lire l'ancien format une fois, ne rien remettre
+  à zéro), comme `ST.v2` / `ST.v3` sur Nemesis. Ne pas renommer la clé.
+- L'étape s'ouvre par un clic (`data-topic` = rang) géré dans `page.html` ; pas d'adresse par étape comme sur Nemesis (`#id`).
+- Les deux langues ont chacune leurs fichiers `chapitres.js` et `ateliers.js` : tout changement de code se fait deux fois, à l'identique.
+- Thème : sombre par défaut, clair en option ; une couleur en dur doit avoir sa version claire dans `outils/site/themes/mk.css`.
+- Avant de pousser : rejouer un cas pratique, un combat dans l'arène, la recherche et « S'entraîner », en français et en anglais.
+
+**Premier livrable attendu** : un Claude Doc « Mage Knight · plan du lot 3 » (tri des points de règle en quatre destinations, liste des pièges,
+chapitres et étapes proposés, premier tour type, sort des extensions), soumis à Paul avant toute construction.
+
+## 9. Les 73 lignes du document, en une phrase chacune
 
 - **CIB-1 · Rattacher chaque contenu à l'une des six capacités** : Avant d'écrire une étape, un exercice ou une ligne de fiche, nommer la capacité qu'il entraîne. Aucune : le couper. *Erreur type : Une étape sur l'histoire du jeu ou son auteur. Une question de quiz sur le nombre de cartes dans la boîte.*
 - **CIB-2 · Séparer ce qui doit être en tête de ce qui peut rester sur la table** : En tête : ce qui sert à voir ses options, ce qui s'applique à chaque tour, et tout ce que rien sur la table ne rappellera. Sur la table : ce qui est imprimé sur un composant ou la fiche et se consulte à un moment prévisible (mise en place, tableaux, coûts imprimés). *Erreur type : Faire mémoriser un tableau de coûts déjà imprimé sur le plateau. À l'inverse, laisser sur la seule fiche une règle sans déclencheur visible.*

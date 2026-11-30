@@ -345,7 +345,8 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
    lots 3 et 4 faits sur **Nemesis** (jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
-   **Prochaine étape : lot 3 puis lot 4 pour Puerto Rico, Mage Knight et Imperium, un jeu à la fois** (demander à Paul lequel d'abord) : tri des
+   **Prochaine étape (choix de Paul, 30/11/2026) : lot 3 puis lot 4 pour Mage Knight** (point de départ, écarts et pièges techniques :
+   `outils/PEDAGOGIE.md`, section 8 ; attention, la progression `mk-course` est enregistrée par rang d'étape), puis Puerto Rico et Imperium : tri des
    points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant** de construire ; ensuite construire, vérifier chaque texte
    contre les règles, montrer des captures. « À venir » de l'accueil annonce déjà cette refonte et « Expliquer le jeu » pour ces trois jeux.
 
