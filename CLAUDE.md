@@ -5,6 +5,8 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
+**Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** (méthode pédagogique du site, condensé du
+document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
 ## Règles de travail (à respecter sans exception)
 
@@ -203,6 +205,11 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   chapitre en cours est ouvert, compteur « 3/8 » ou ✓), étapes numérotées dans leur chapitre, « n chapitres terminés sur 8 », la barre avance
   toujours étape par étape ; en-tête d'étape « Chapitre 2 sur 8 · … · étape 5 sur 8 ». Dans les textes : « chapitre » pour un bloc, « étape »
   pour une page. Les variables `b`, `blocs` gardent leur nom dans le code. À reprendre tel quel pour le lot 3 des autres jeux.
+  **Étendu le 30/11/2026 (demande de Paul)** : Puerto Rico (4 chapitres : Découvrir, Les personnages, Les bâtiments, Fin de partie ; `toc()` et
+  `progress()` de `page.html`, clés `chapitre_valide_sur`, `etape_sur` des `i18n`) et Mage Knight (7 chapitres + « Pour aller plus loin » ;
+  `renderNav()` et `mkParts()` dans `contenu/<langue>/ateliers.js`, clic sur un chapitre dans `page.html`, **libellé de progression réécrit par
+  `precisions.py` : le modifier là aussi**). Dans ces deux jeux, une page s'appelle désormais « étape » (« Étape suivante », « Voir l'étape « … » »).
+  Imperium : 4 étapes, rien à regrouper.
 - Constat (à ne pas « corriger ») : la clé de sauvegarde anglaise de Nemesis est `en:en:nemr-tuto` (préfixe de l'i18n + préfixe de `lang.py`) ;
   la renommer ferait perdre les progressions.
 - Suite : lot 3 pour les autres jeux (même méthode : tri, pièges, plan soumis à Paul), lot 4.
@@ -336,11 +343,11 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 ## À faire (par ordre d'intérêt)
 
-0. **Prochaine étape (choix de Paul, 30/11/2026)** : repasse sur la pédagogie des tutoriels (« Apprendre ») et des aide-mémoire
-   de toutes les applis, d'après le document de Paul « Apprendre les règles d'un jeu : lignes directrices de conception »
-   (Claude Doc, https://claude.ai/artifact/A1kv9oHyH4hRRcbFZiumqe ; lire d'abord sa section 17 pour une appli existante). Plan en quatre lots
-   validé par Paul ; **lots 1 et 2 faits** (section « Repasse pédagogique, lot 1 »). Reste : lot 3 (un tour montré avant les actions, une idée par étape, pièges sortis des « Précisions », position dans le tour,
-   questions de production), lot 4 (défi d'entrée, parcours de reprise, tour complet sans aide). Un jeu à la fois, validation sur captures.
+0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
+   lots 3 et 4 faits sur **Nemesis** (jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
+   **Prochaine étape : lot 3 puis lot 4 pour Puerto Rico, Mage Knight et Imperium, un jeu à la fois** (demander à Paul lequel d'abord) : tri des
+   points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant** de construire ; ensuite construire, vérifier chaque texte
+   contre les règles, montrer des captures. « À venir » de l'accueil annonce déjà cette refonte et « Expliquer le jeu » pour ces trois jeux.
 
 0 bis. **« Quoi de neuf » et « À venir » sur l'accueil (demande de Paul, 30/11/2026, en ligne ; but : montrer que le site est actif)** :
    deux cartes côte à côte **sous l'accroche**, à la place de la liste des quatre atouts : « Quoi de neuf » (3 entrées datées) et « À venir ».

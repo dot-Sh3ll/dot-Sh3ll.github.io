@@ -104,7 +104,8 @@ nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;
 .toc a.on .n{color:inherit}
 .toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
 .toc a.on .tick{color:inherit}
-.toc .part{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--terra);font-weight:700;margin:14px 8px 3px}
+.toc .part{margin:6px 0 2px}.toc .part button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font:inherit;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);font-weight:700;cursor:pointer}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}.toc .part .pn{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:600;white-space:nowrap}
 .tocbtn{display:none;width:100%;margin:10px 0 0}
 @media (max-width:860px){
   .learn{grid-template-columns:1fr}
@@ -1265,13 +1266,19 @@ function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].qu
 /* ---------- tutoriel ---------- */
 const ST=LS.get('pr1897-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('pr1897-tuto',ST);
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} chapitre${d>1?'s':''} terminé${d>1?'s':''} sur ${NP}`}
-function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="terminé">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=[...new Set(CH.filter(c=>!c.hp).map(c=>c.part))].filter(p=>CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length,NBC=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} chapitre${ch>1?'s':''} terminé${ch>1?'s':''} sur ${NBC}`}
+/* sommaire par chapitres (comme Nemesis) : chapitres repliables, seul le chapitre en cours est ouvert, étapes numérotées dans leur chapitre */
+const OUV=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
+const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
+function toc(){const cur=(CH.find(c=>c.id===ST.cur)||CH[0]).part;let h='';PARTS.forEach((part,k)=>{const l=CH.filter(c=>c.part===part),hp=l[0].hp,dn=l.filter(c=>ST.done[c.id]).length,o=part===cur||OUV.has(part);
+  h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${hp?part:(k+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+  if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':j+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="terminé">✓</span>':''}</a></li>`})});$('#toclist').innerHTML=h;
+ $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const part=PARTS[+b.dataset.part];OUV.has(part)?OUV.delete(part):OUV.add(part);toc()});
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent='Afficher le sommaire'})}
 function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?'<span class="tag">Que faites-vous ?</span>':''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
- let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:c.part+' · étape '+(i+1)+' sur '+NP}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
- ${c.hp?`<p class="hpnote">Hors parcours : ce chapitre se lit le moment venu, boîte ouverte. Il ne compte pas dans la progression.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux questions sur des chapitres déjà lus. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${qBlock(RP,'r',c.id)}</div>`:''}
+ let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:'Chapitre '+(PARTS.indexOf(c.part)+1)+' sur '+NB+' · '+c.part+' · étape '+rang(c)+' sur '+taille(c)}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
+ ${c.hp?`<p class="hpnote">Hors parcours : ce chapitre se lit le moment venu, boîte ouverte. Il ne compte pas dans la progression.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux questions sur des étapes déjà lues. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${qBlock(RP,'r',c.id)}</div>`:''}
  <h2>Les points de règle</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length)h+=`<h2>Mini-jeux</h2>${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length)h+=`<h2>Vérifiez que vous avez compris</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
@@ -1287,7 +1294,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?`${ok} question${ok>1?'s':''} sur ${all.length} résolue${ok>1?'s':''}, dont ${first} du premier coup.`:'';
  if(ok===all.length&&all.length&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
- $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Chapitre terminé.</div>`:''}
+ $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Étape terminée.</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
 

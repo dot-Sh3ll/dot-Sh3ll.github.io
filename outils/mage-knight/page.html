@@ -152,6 +152,8 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto #side-nav button{display:flex;gap:8px;align-items:baseline;text-align:left;border:0;background:none;padding:5px 8px;border-radius:6px;font-size:.95rem}
 .app-tuto #side-nav button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .app-tuto #side-nav button.cur{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.app-tuto #side-nav button.part{justify-content:space-between;align-items:center;width:100%;flex-basis:100%;border:0;margin:8px 0 0;padding:6px 8px;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.app-tuto #side-nav button.part[aria-expanded="true"]{color:var(--ink)}.app-tuto #side-nav button.part .pn{letter-spacing:0;font-size:.74rem;white-space:nowrap}
 .app-tuto #side-nav .n{font-size:.75rem;width:18px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
 .app-tuto #side-nav button.cur .n,.app-tuto #side-nav button.cur .tick{color:inherit}
 .app-tuto #side-nav .tick{margin-left:auto;color:var(--good);font-weight:700}
@@ -499,6 +501,7 @@ function render(){const free=CH==='free';
 APPROOT.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-hex]');if(!t||t.disabled)return;const d=t.dataset;
   if(d.chap){const m=d.chap==='free'?'libre':'apprendre';const a=document.querySelector('.modes a[data-mode="'+m+'"]');if(a)a.click();return}
+  if(d.part!==undefined){const p=mkParts().PN[+d.part];MKOUV.has(p)?MKOUV.delete(p):MKOUV.add(p);return renderNav()}
   if(d.topic!==undefined){TI=+d.topic;CH='course';persist();render();return $('#courselay').scrollIntoView({block:'start'})}
   if(d.case){ACT[TI]=d.case;const c=CASES[d.case];if(c.type==='board'){BOARD=c.li;setupBoard(c.li)}return render()}
   if(d.rap){const [n,x]=d.rap.split(':');RAP[TI+':'+n]=+x;return render()}
