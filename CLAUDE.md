@@ -190,7 +190,22 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   hasard ; textes communs dans `PARC.ren`). Les pièges qui n'avaient pas de question y sont : feu en fin de tour, touches perdues dans un couloir,
   jet de bruit pour embarquer, hibernation et complexe détruit. Simulateur de bruit (`ateliers.js`, bouton « Lancer le dé ») : prédiction avant le
   résultat (`PARC.ui.pred*`).
-  **Reste à faire sur Nemesis** : relecture de Paul sur les six consolidations ; lot 4.
+  **Reste à faire sur Nemesis** : relecture de Paul sur les consolidations et sur le lot 4.
+- **Lot 4, Nemesis (30/11/2026, en ligne ; EXP-1, DUR-2, DUR-3, DUR-5, MET-4)**, 46 étapes :
+  - *Épreuve finale* `epreuve` (`PARC.ep`) : dix moments d'une manche, cas neufs, aide-mémoire autorisé ; bilan règle par règle, chaque ligne
+    manquée ouvre l'étape à revoir ; terminée après une manche sans faute. Moteur `suiteLab(id, X, dessin, états, {libre})`.
+  - *Défi d'entrée* : en tête de chaque chapitre (2 à 8), « Vous connaissez déjà ? Essayez » ouvre la consolidation du chapitre (`DEFI`). Réussie au
+    premier essai (`ST.rate` garde les essais manqués), les étapes du chapitre sont terminées (`ST.connu`) et ses pièges s'affichent sous le bilan.
+  - *Reprise* : deux entrées hors parcours et hors progression, annoncées sur la première étape : `reprise` « Je connais déjà, je reviens »
+    (14 situations) et `avant-de-jouer` (5 questions). `situations()` les compose à partir des consolidations et des cas des étapes ; `PARC.rp`.
+  - *Retour après 18 h et plus* (`ST.vu`, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer (`RV`).
+  - *Points d'arrêt* : une ligne en fin de chapitre (« bon endroit pour s'arrêter »), et l'invitation à jouer après l'épreuve.
+- **Sommaire par chapitres (choix délégué par Paul, 30/11/2026 : « 45 étapes » fait peur)** : Nemesis affiche 8 chapitres repliables (seul le
+  chapitre en cours est ouvert, compteur « 3/8 » ou ✓), étapes numérotées dans leur chapitre, « n chapitres terminés sur 8 », la barre avance
+  toujours étape par étape ; en-tête d'étape « Chapitre 2 sur 8 · … · étape 5 sur 8 ». Dans les textes : « chapitre » pour un bloc, « étape »
+  pour une page. Les variables `b`, `blocs` gardent leur nom dans le code. À reprendre tel quel pour le lot 3 des autres jeux.
+- Constat (à ne pas « corriger ») : la clé de sauvegarde anglaise de Nemesis est `en:en:nemr-tuto` (préfixe de l'i18n + préfixe de `lang.py`) ;
+  la renommer ferait perdre les progressions.
 - Suite : lot 3 pour les autres jeux (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
