@@ -1917,7 +1917,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id];if(T.
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>Vérifier</h2>${T.quiz.map((q,j)=>{const a=ANS[TI][j];return `<div class="q"><p><b>${j+1}.</b> ${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${j}:${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?'Exact. '+q.why:'Pas tout à fait. Relisez les règles du chapitre et réessayez.'}</p>`}</div>`}).join('')}</div>`:'')
    +`<div class="row between">${TI>0?`<button data-topic="${TI-1}">Chapitre précédent</button>`:'<span></span>'}${TI<COURSE.length-1?`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">Chapitre suivant</button>`:`<button class="primary" data-chap="free">Lancer une partie libre</button>`}</div>`}
 function renderNav(){const OPT=COURSE.findIndex(t=>t.opt),fire=OPT>=0&&chapDone(OPT),done=COURSE.filter((t,i)=>i!==OPT&&chapDone(i)).length+(fire?1:0),TOT=COURSE.length-(OPT>=0&&!fire?1:0);
-  let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/TOT)}%"></i></div><div class="barlabel">${done} chapitre${done>1?'s':''} validé${done>1?'s':''} sur ${TOT}${fire?' 🔥':''}</div>`,last='';
+  let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/TOT)}%"></i></div><div class="barlabel">${done} chapitre${done>1?'s':''} terminé${done>1?'s':''} sur ${TOT}${fire?' 🔥':''}</div>`,last='';
   COURSE.forEach((t,i)=>{if(t.part!==last){h+=`<div class="part">${t.part}</div>`;last=t.part}h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${i+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`});
   $('#side-nav').innerHTML=h}
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};
@@ -1927,7 +1927,13 @@ const RECH=document.createElement('div');
 window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox',
  chapitres:()=>COURSE.map((T,i)=>({id:i,n:i+1,partie:T.part,titre:T.h,court:T.t,
   html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`)+(typeof precis==='function'?precis(T):'')})),
- ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel'),courant:()=>TI};
+ ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel:not(.rappel)'),courant:()=>TI};
+/* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */
+const RAP={};
+function rappelHtml(){const T=COURSE[TI];if(T.opt||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&COURSE[k].quiz&&COURSE[k].quiz.length);if(!src.length)return '';
+ return `<div class="panel rappel"><h2>Avant de continuer : vous vous souvenez ?</h2><p class="muted">Une ou deux questions sur des chapitres déjà lus. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${src.map((k,n)=>{const S=COURSE[k],q=S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
+  return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rap="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?q.why:`Pas tout à fait. Essayez une autre réponse. <button data-topic="${k}">Revoir « ${S.t} »</button>`}</p>`}</div>`}).join('')}</div>`}
+{const cours0=renderCourse;renderCourse=function(){cours0();$('#c-top').insertAdjacentHTML('afterbegin',rappelHtml())}}
 function render(){const free=CH==='free';
   if(free&&window.LRMP_RECH.effacer)window.LRMP_RECH.effacer();
   if(S&&BOARD>=0&&BOARD!==7&&LESSONS[BOARD].ok(S))winCase('L'+BOARD);
@@ -1943,6 +1949,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.chap){const m=d.chap==='free'?'libre':'apprendre';const a=document.querySelector('.modes a[data-mode="'+m+'"]');if(a)a.click();return}
   if(d.topic!==undefined){TI=+d.topic;CH='course';persist();render();return $('#courselay').scrollIntoView({block:'start'})}
   if(d.case){ACT[TI]=d.case;const c=CASES[d.case];if(c.type==='board'){BOARD=c.li;setupBoard(c.li)}return render()}
+  if(d.rap){const [n,x]=d.rap.split(':');RAP[TI+':'+n]=+x;return render()}
   if(d.ans){const [j,k]=d.ans.split(':');ANS[TI][+j]=+k;persist();return render()}
   if(d.lab)return labAct(d.lab);
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}

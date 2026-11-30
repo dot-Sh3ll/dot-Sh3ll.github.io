@@ -120,6 +120,11 @@ main.read{padding:26px 0 90px;min-width:0}
 @media (max-width:860px){nav #lrmp-rech .lrmp-rech-bilan,nav #lrmp-rech .lrmp-rech-chaps{display:none}}
 section.ch{display:none;max-width:760px}
 section.ch.on{display:block}
+.rappel{border:1px dashed var(--line);border-radius:10px;padding:12px 14px 14px;margin:18px 0 6px}
+.rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
+.rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.revoir{margin:6px 0 0;display:block;font-size:14.5px}
+.hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
 h2{font-family:var(--display);font-weight:600;font-size:23px;margin:34px 0 10px;text-wrap:balance}
@@ -1246,23 +1251,33 @@ init(r){let S,sc=0;
  $$('#sh-sc button',r).forEach(b=>b.onclick=()=>{$$('#sh-sc button',r).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sc=+b.dataset.i;load()});
  load()}};
 
+/* ---------- hors parcours : mise en place, variantes, extensions. Mêmes chapitres et mêmes adresses, rangés après le parcours,
+   hors de la progression (les chapitres déjà terminés le restent). ---------- */
+const HORS={mep:0,deux:1,ext1:1,ext2:1,ext3:1,ext4:1},HPN=['Extras · Setup','Extras · Variant and expansions'];
+CH.forEach(c=>{if(c.id in HORS){c.hp=1+HORS[c.id];c.part=HPN[HORS[c.id]]}});
+CH.sort((a,b)=>(a.hp||0)-(b.hp||0));
+const NP=CH.filter(c=>!c.hp).length;
+/* rappel à l'ouverture d'un chapitre : une question tirée du chapitre lu 3 étapes plus tôt, une autre 5 étapes plus tôt (texte hors de vue) */
+function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
 /* ---------- tutorial ---------- */
 const ST=LS.get('pr1897-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('pr1897-tuto',ST);
-function progress(){const d=CH.filter(c=>ST.done[c.id]).length;$('#bar').style.width=(100*d/CH.length)+'%';$('#barlabel').textContent=`${d} of ${CH.length} chapter${CH.length>1?'s':''} completed`}
-function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="completed">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${d} of ${NP} chapters completed`}
+function toc(){let h='',part='';CH.forEach((c,i)=>{if(c.part!==part){part=c.part;h+=`<li class="part">${part}</li>`}h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':i+1}</span><span>${c.t}</span>${ST.done[c.id]?'<span class="tick" aria-label="completed">✓</span>':''}</a></li>`});$('#toclist').innerHTML=h;
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent='Show contents'})}
-function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}">${kind==='c'?'<span class="tag">What do you do?</span>':''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
-function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1];
- let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.part} · step ${i+1} of ${CH.length}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
+function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?'<span class="tag">What do you do?</span>':''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
+ let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:c.part+' · step '+(i+1)+' of '+NP}</div><h1>${c.t}</h1><p class="lead">${c.lead}</p>
+ ${c.hp?`<p class="hpnote">Extra: read this chapter when you need it, with the box open. It does not count towards your progress.</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One or two questions on chapters you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${qBlock(RP,'r',c.id)}</div>`:''}
  <h2>The rules</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length)h+=`<h2>Mini-games</h2>${qBlock(c.cas,'c',c.id)}`;
- if(c.quiz&&c.quiz.length)h+=`<h2>Check what you've learnt</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
+ if(c.quiz&&c.quiz.length)h+=`<h2>Check your understanding</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">Open the reference →</button>`}</div></section>`;
  const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
  $$('.q',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,a=+q.dataset.a,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
   b.classList.add(j===a?'right':'wrong');if(j===a){st.ok=true;if(st.picked.length===1)st.first=true}$('.why',q).hidden=false;
-  if(j!==a){$('.why',q).innerHTML=`<b>Not quite.</b> Try another answer.`;$('.why',q).hidden=false}else $('.why',q).innerHTML=(q.classList.contains('case')?c.cas:c.quiz)[+k.split(':')[1].slice(1)].w;
+  const kd=k.split(':')[1],src={c:c.cas,q:c.quiz,r:RP}[kd[0]],de=q.dataset.de&&CH.find(x=>x.id===q.dataset.de);
+  if(j!==a){$('.why',q).innerHTML=`<b>Not quite.</b> Try another answer.`+(de?` <button type="button" class="ghost revoir" data-go="${de.id}">Go back to “${de.t}”</button>`:'');$('.why',q).hidden=false;$$('[data-go]',q).forEach(b=>b.onclick=()=>show(b.dataset.go,true))}else $('.why',q).innerHTML=src[+kd.slice(1)].w;
   saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}

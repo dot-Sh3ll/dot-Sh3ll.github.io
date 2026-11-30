@@ -166,6 +166,12 @@ dl.glo dd{margin:2px 0 0}
 .tok i.e{background:var(--mat);border-radius:50%}
 .tok i.off{background:var(--sunk);border:1px dashed var(--line)}
 .menu{display:none}
+.rappel{border:1px dashed var(--line);border-radius:10px;padding:12px 14px 14px;margin:18px 0 6px}
+.rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
+.rappel-p,.regle-fin{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.regle-fin{margin:14px 0 0}
+.hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
+#toc li.hp{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:14px 8px 3px}
 /* recherche (commun/recherche.js) : le sommaire laisse la place aux étapes trouvées, les résultats remplacent l'étape */
 .lrmp-rech-q #nav #toc,.lrmp-rech-q #nav .menu{display:none!important}
 .lrmp-rech-r #main>section.ch{display:none!important}
@@ -1048,6 +1054,8 @@ const CHM=Object.fromEntries(CH.map(c=>[c.id,c]));
 const STEPS=[{id:'decouvrir',t:'Découvrir le jeu',ch:['depart','bases','cartes']},{id:'installer',t:'Installer une partie',ch:['mise-en-place']},
  {id:'tour',t:'Jouer son tour',ch:['tour','resoudre'],guided:true},{id:'marche',t:'Le Marché et votre deck',ch:['marche','deck']},
  {id:'manche',t:'Manche, Gloire et fin de partie',ch:['solstice','gloire','fin']},{id:'plus',t:'Variantes et solo',ch:['variantes','solo']}];
+/* hors parcours : l'installation et les variantes passent après le parcours, hors de la progression (mêmes identifiants) */
+STEPS.forEach(s=>{if(s.id==='installer'||s.id==='plus')s.hp=1});STEPS.sort((a,b)=>(a.hp||0)-(b.hp||0));const NP=STEPS.filter(s=>!s.hp).length;
 const SC={
 decouvrir:[
  {s:'Vous devez Payer 4 Matériaux. Votre réserve : 2 Matériaux, 3 Population, 1 Progrès.',q:'Comment réglez-vous ce coût ?',a:1,o:[
@@ -1121,26 +1129,28 @@ plus:[
  {s:'Partie solo. Il reste une Instabilité dans la pile. Une carte du Marché vous ferait gagner beaucoup de points, avec une Instabilité dessous.',q:'L\'acquérez-vous ?',a:1,o:[
   ['Oui, les points d\'abord','La carte de remplacement prendrait la dernière Instabilité : Effondrement, et en solo c\'est une défaite automatique.'],
   ['Non','Contre la C.I.V., un Effondrement vous fait perdre quelle que soit la répartition des Instabilités. Renvoyez d\'abord des Instabilités, ou Innovez.']]}]};
-function scen(box,list){list.forEach(q=>{const d=document.createElement('div');d.className='q';
+function scen(box,list,ok){list.forEach((q,n)=>{const d=document.createElement('div');d.className='q';
   d.innerHTML=`<div class="sit">${q.s}</div><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="why"></div>`;box.append(d);
   $$('button',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('button',d).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(i===q.a?'right':'wrong');
-    $('.why',d).innerHTML=(i===q.a?'<b>Bon choix.</b> ':'<b>Pas le meilleur choix.</b> ')+q.o[i][1]})})}
+    $('.why',d).innerHTML=(i===q.a?'<b>Bon choix.</b> ':'<b>Pas le meilleur choix.</b> ')+q.o[i][1];if(i===q.a&&ok)ok(n)})})}
 function build(){
   const toc=$('#toc'),main=$('#main');
   STEPS.forEach((s,i)=>{
-    const li=document.createElement('li');li.innerHTML=`<a href="#apprendre" data-id="${s.id}"><span class="n">${i+1}</span><span>${s.t}</span><span class="tick"></span></a>`;toc.append(li);
+    const li=document.createElement('li');li.innerHTML=`<a href="#apprendre" data-id="${s.id}"><span class="n">${s.hp?'':i+1}</span><span>${s.t}</span><span class="tick"></span></a>`;if(s.hp&&!STEPS[i-1].hp){const h=document.createElement('li');h.className='hp';h.textContent='Hors parcours';toc.append(h)}toc.append(li);
     const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;
-    el.innerHTML=`<div class="eyebrow">Étape ${i+1} sur ${STEPS.length}</div><h1>${s.t}</h1>`+s.ch.map(id=>(s.ch.length>1?`<h2 class="chh">${CHM[id].t}</h2>`:'')+CHM[id].html).join('')
+    el.innerHTML=`<div class="eyebrow">${s.hp?'Hors parcours':`Étape ${i+1} sur ${NP}`}</div><h1>${s.t}</h1>${s.hp?`<p class="hpnote">Hors parcours : cette étape se lit le moment venu, boîte ouverte. Elle ne compte pas dans la progression.</p>`:''}${!s.hp&&i?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux situations tirées des étapes précédentes. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p><div class="qs"></div></div>`:''}`+s.ch.map(id=>(s.ch.length>1?`<h2 class="chh">${CHM[id].t}</h2>`:'')+CHM[id].html).join('')
       +(s.guided?'<h2 class="chh">Un tour complet, guidé</h2><div class="lab" id="guided"></div>':'')
-      +`<div class="quiz"><h2>Que faites-vous ?</h2><div class="qs"></div></div><div class="endnav">${i?`<button type="button" data-go="${STEPS[i-1].id}">Étape précédente</button>`:'<span></span>'}
-      ${i<STEPS.length-1?`<button type="button" class="pri" data-done="${s.id}" data-go="${STEPS[i+1].id}">J'ai compris, étape suivante</button>`:`<button type="button" class="pri" data-done="${s.id}">Terminer le tutoriel</button>`}</div>`;
-    main.append(el);scen($('.qs',el),SC[s.id])});
+      +`<div class="quiz"><h2>Que faites-vous ?</h2><div class="qs"></div>${s.hp?'':`<p class="regle-fin">Une étape est terminée quand chaque situation ci-dessus a reçu sa bonne réponse. Vous pouvez aussi passer.</p>`}</div><div class="endnav">${i?`<button type="button" data-go="${STEPS[i-1].id}">Étape précédente</button>`:'<span></span>'}
+      ${i<STEPS.length-1?`<button type="button" class="pri"${i===NP-1?' data-fin':''} data-go="${STEPS[i+1].id}">${i===NP-1?'Hors parcours : installer une partie':'Étape suivante'}</button>`:'<span></span>'}</div>`;
+    main.append(el);store.ok=store.ok||{};const fait=store.ok[s.id]=store.ok[s.id]||{};
+    scen($('.quiz .qs',el),SC[s.id],n=>{fait[n]=1;if(SC[s.id].every((_,k)=>fait[k]))store.done[s.id]=1;save();progress()});
+    /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
+    if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
   const b=CHM.bilan.html;
   $('#aide').innerHTML='<h1>Aide-mémoire</h1>'+b.slice(b.indexOf('<h2>Aide-mémoire</h2>')).replace('<h2>Aide-mémoire</h2>','<h2>Les douze rappels</h2>')
     +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html;
   toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-done]');if(!b)return;
-    if(b.dataset.done){store.done[b.dataset.done]=1;save();progress()}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
     if(b.dataset.go)go(b.dataset.go)});
   $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};
 }
@@ -1152,9 +1162,9 @@ function show(){
   $('#nav').classList.remove('open');
 }
 function progress(){
-  const n=STEPS.filter(s=>store.done[s.id]).length;
-  $('#bar').style.width=(100*n/STEPS.length)+'%';
-  $('#barlabel').textContent=n+' étape'+(n>1?'s':'')+' sur '+STEPS.length+' terminée'+(n>1?'s':'');
+  const n=STEPS.filter(s=>!s.hp&&store.done[s.id]).length;
+  $('#bar').style.width=(100*n/NP)+'%';
+  $('#barlabel').textContent=n+' étape'+(n>1?'s':'')+' sur '+NP+' terminée'+(n>1?'s':'');
   $$('#toc a').forEach(a=>$('.tick',a).textContent=store.done[a.dataset.id]?'fait':'');
 }
 function labGuided(){
@@ -2614,7 +2624,7 @@ document.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>show(+b.data
 <script>
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque étape est lu dans la page, où toutes les étapes sont déjà écrites */
 (function(){const T=window.IMP_TUTO,q=s=>document.querySelector(s);if(!T)return;
-window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone',
+window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone,.rappel,.hpnote',
  chapitres:()=>T.STEPS.map((s,i)=>({id:s.id,n:i+1,titre:s.t,html:q('#s-'+s.id).innerHTML})),
  ouvrir:id=>T.go(id),racine:()=>q('#s-'+T.cur()),courant:()=>T.cur(),
  ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},
@@ -2631,7 +2641,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 </footer>
 <!--fiches-->
 <script>
-(function(){var F=[{"t": "Aide de jeu", "d": "Votre tour, les trois ordres, le Nettoyage, le Solstice, le mélange du deck, le Marché et la fin de partie. 2 pages.", "u": "../fiches/imperium-aide-de-jeu.pdf", "x": ""}, {"t": "Mots-clés", "d": "Les 37 mots-clés des cartes, d&#x27;Abandonner à Voler, au sens exact des règles. 2 pages.", "u": "../fiches/imperium-mots-cles.pdf", "x": ""}],C={"aide": "#aide h1", "fin": [".endnav button[data-done]:not([data-go])", ".endnav"]},T={"k": "À imprimer", "aide": "Vous préférez le papier ? Ces fiches A5 se gardent près du plateau pendant la partie.", "fin_t": "Prêt pour votre première partie ?", "fin": "Imprimez les fiches et gardez-les près du plateau :", "dl": "PDF", "frtag": ""};
+(function(){var F=[{"t": "Aide de jeu", "d": "Votre tour, les trois ordres, le Nettoyage, le Solstice, le mélange du deck, le Marché et la fin de partie. 2 pages.", "u": "../fiches/imperium-aide-de-jeu.pdf", "x": ""}, {"t": "Mots-clés", "d": "Les 37 mots-clés des cartes, d&#x27;Abandonner à Voler, au sens exact des règles. 2 pages.", "u": "../fiches/imperium-mots-cles.pdf", "x": ""}],C={"aide": "#aide h1", "fin": [".endnav button[data-fin]", ".endnav"]},T={"k": "À imprimer", "aide": "Vous préférez le papier ? Ces fiches A5 se gardent près du plateau pendant la partie.", "fin_t": "Prêt pour votre première partie ?", "fin": "Imprimez les fiches et gardez-les près du plateau :", "dl": "PDF", "frtag": ""};
 function box(kind){var a=document.createElement('aside');a.className='lrmp-fiches';a.dataset.kind=kind;
  a.innerHTML='<p class="k">'+(kind==='fin'?T.fin_t:T.k)+'</p><p class="t">'+(kind==='fin'?T.fin:T.aide)+'</p><ul>'+F.map(function(f){
   return '<li><span class="n">'+f.t+'<small>'+f.d+'</small></span><a class="d" href="'+f.u+'" download>⬇ '+T.dl+f.x+'</a></li>'}).join('')+'</ul>';return a}

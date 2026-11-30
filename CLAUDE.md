@@ -146,6 +146,21 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Après une modification du CSS : `chrome.py` sur chaque appli puis `seo.py` (règle des feuilles communes).
 - Pistes non faites : chercher aussi dans l'aide-mémoire ; à proposer à Paul.
 
+## Repasse pédagogique, lot 1 (30/11/2026, en ligne ; d'après le document de Paul, lignes MET-1, MET-2, DUR-1, MFT-4, ORD-7)
+
+- **Vocabulaire** : « Vérifiez que vous avez compris » (plus « acquis »), chapitre « terminé » (plus « validé »), partout.
+- **Rappel à l'ouverture d'un chapitre** (« Avant de continuer : vous vous souvenez ? ») : une question du quiz du chapitre lu 3 chapitres plus tôt,
+  une autre 5 plus tôt (Imperium : une situation de chacune des deux étapes précédentes). Ne compte pas dans la progression ; une mauvaise réponse
+  propose « Revoir « chapitre » ». Nemesis et Puerto Rico : `rappel()` dans `page.html`, réponses dans `ST.q` (clés `chapitre:rN`) ;
+  Mage Knight : `rappelHtml()` dans `page.html`, réponses non enregistrées ; Imperium : dans `build()` des `ateliers.js`.
+- **Hors parcours** : mise en place, modes, variantes et extensions passent après le parcours, sous « Hors parcours · … », sans numéro et hors de la
+  progression. Mêmes identifiants, donc mêmes adresses (`#mep-complexe`…) et mêmes progressions enregistrées. Nemesis : `mep-complexe`, `mep-joueurs`,
+  `modes` (parcours de 22 chapitres) ; Puerto Rico : `mep`, `deux`, `ext1` à `ext4` (14) ; Imperium : `installer`, `plus` (4 étapes) ; listes `HORS`
+  dans `page.html` (Imperium : dans `ateliers.js`). Mage Knight : rien changé (pas de chapitre de mise en place, modes et extensions déjà en fin).
+- **Imperium** : une étape est terminée quand chaque situation de « Que faites-vous ? » a reçu sa bonne réponse (`store.ok` dans `imperium-tuto`) ;
+  le bouton s'appelle « Étape suivante » et ne valide plus rien. Les étapes déjà terminées le restent.
+- Suite : lot 2 (aide-mémoire), lot 3 (tutoriels, un jeu à la fois, Nemesis d'abord, tableau des règles triées soumis à Paul avant d'écrire), lot 4.
+
 ## Langues
 
 - **Langues du site : `fr` et `en` seulement.** Allemand et espagnol abandonnés (26-27/11/2026) : outils, tables et textes retirés ; il ne reste que les redirections des anciennes adresses et la recopie des sauvegardes « de: ».
@@ -276,8 +291,10 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 0. **Prochaine étape (choix de Paul, 30/11/2026)** : repasse sur la pédagogie des tutoriels (« Apprendre ») et des aide-mémoire
    de toutes les applis, d'après le document de Paul « Apprendre les règles d'un jeu : lignes directrices de conception »
-   (Claude Doc, https://claude.ai/artifact/A1kv9oHyH4hRRcbFZiumqe ; lire d'abord sa section 17 pour une appli existante). Proposer d'abord
-   la liste des changements par appli à Paul, puis travailler un jeu à la fois (captures, validation écran par écran).
+   (Claude Doc, https://claude.ai/artifact/A1kv9oHyH4hRRcbFZiumqe ; lire d'abord sa section 17 pour une appli existante). Plan en quatre lots
+   validé par Paul ; **lot 1 fait** (section « Repasse pédagogique, lot 1 »). Reste : lot 2 (aide-mémoire : squelette du tour et oublis en haut,
+   entrées « Quand… »), lot 3 (un tour montré avant les actions, une idée par étape, pièges sortis des « Précisions », position dans le tour,
+   questions de production), lot 4 (défi d'entrée, parcours de reprise, tour complet sans aide). Un jeu à la fois, validation sur captures.
 
 1. **Schémas** : faits et validés par Paul, en FR et EN (Nemesis 11, Mage Knight 6, Imperium 4, Puerto Rico 2 ; les 9 derniers
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).

@@ -307,7 +307,7 @@ def apply(lang):
         s = s.replace(old, "function renderNav(){" + calc)
     assert "function renderNav(){" + calc in s, "renderNav introuvable"
     s = s.replace("width:${Math.round(100*done/COURSE.length)}%", "width:${Math.round(100*done/TOT)}%")
-    lab = {"fr": "${done} chapitre${done>1?'s':''} validé${done>1?'s':''} sur ${TOT}${fire?' 🔥':''}",
+    lab = {"fr": "${done} chapitre${done>1?'s':''} terminé${done>1?'s':''} sur ${TOT}${fire?' 🔥':''}",
            "en": "${done} of ${TOT} chapters completed${fire?' 🔥':''}"}[lang]
     # numéro du chapitre : sur 30 ; le chapitre facultatif est annoncé comme tel
     s = re.sub(r"(chapitre|chapter) \$\{TI\+1\} (sur|of) \$\{COURSE\.length\}",

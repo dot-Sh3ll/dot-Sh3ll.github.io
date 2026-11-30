@@ -141,6 +141,12 @@ dl.glo dd{margin:2px 0 0}
 .tok i.e{background:var(--mat);border-radius:50%}
 .tok i.off{background:var(--sunk);border:1px dashed var(--line)}
 .menu{display:none}
+.rappel{border:1px dashed var(--line);border-radius:10px;padding:12px 14px 14px;margin:18px 0 6px}
+.rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
+.rappel-p,.regle-fin{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.regle-fin{margin:14px 0 0}
+.hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
+#toc li.hp{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:14px 8px 3px}
 /* recherche (commun/recherche.js) : le sommaire laisse la place aux étapes trouvées, les résultats remplacent l'étape */
 .lrmp-rech-q #nav #toc,.lrmp-rech-q #nav .menu{display:none!important}
 .lrmp-rech-r #main>section.ch{display:none!important}
@@ -491,7 +497,7 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);
 <script>
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque étape est lu dans la page, où toutes les étapes sont déjà écrites */
 (function(){const T=window.IMP_TUTO,q=s=>document.querySelector(s);if(!T)return;
-window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone',
+window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone,.rappel,.hpnote',
  chapitres:()=>T.STEPS.map((s,i)=>({id:s.id,n:i+1,titre:s.t,html:q('#s-'+s.id).innerHTML})),
  ouvrir:id=>T.go(id),racine:()=>q('#s-'+T.cur()),courant:()=>T.cur(),
  ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},
