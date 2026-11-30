@@ -159,7 +159,11 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   dans `page.html` (Imperium : dans `ateliers.js`). Mage Knight : rien changé (pas de chapitre de mise en place, modes et extensions déjà en fin).
 - **Imperium** : une étape est terminée quand chaque situation de « Que faites-vous ? » a reçu sa bonne réponse (`store.ok` dans `imperium-tuto`) ;
   le bouton s'appelle « Étape suivante » et ne valide plus rien. Les étapes déjà terminées le restent.
-- Suite : lot 2 (aide-mémoire), lot 3 (tutoriels, un jeu à la fois, Nemesis d'abord, tableau des règles triées soumis à Paul avant d'écrire), lot 4.
+- **Lot 2 (aide-mémoire, FIC-1, FIC-2, CIB-3), Nemesis fait le 30/11/2026** : bloc « À ne pas oublier » juste sous le squelette de la manche
+  (cinq entrées « Quand… : … », classe `ul.quand`, tirées des chapitres manche, déplacement, bruit, tir et marqueurs), « Règles d'or » réécrites
+  en partant de la situation, lien « Mise en place » vers les deux chapitres hors parcours (`data-ch`). À faire sur le même modèle, après accord de
+  Paul sur Nemesis : Puerto Rico, Mage Knight, Imperium. Les fiches PDF ne sont pas touchées.
+- Suite : lot 3 (tutoriels, un jeu à la fois, Nemesis d'abord, tableau des règles triées soumis à Paul avant d'écrire), lot 4.
 
 ## Langues
 
