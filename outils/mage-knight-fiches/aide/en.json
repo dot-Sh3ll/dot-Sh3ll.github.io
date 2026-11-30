@@ -105,7 +105,7 @@
  "Sites d'aventure": "Adventure sites",
  "<b>Y entrer est votre Action.</b><b><br/></b>": "<b>Entering is your Action.</b><b><br/></b>",
  "<b style=\"color:#52789d\">Ruines</b>[D]": "<b style=\"color:#52789d\">Ancient Ruins</b>[D]",
- "<span style=\"color: rgb(28, 27, 34)\">Jeton caché de Nuit, révélé de Jour ou si un joueur y entre.</span>": "<span style=\"color: rgb(28, 27, 34)\">Token face down at Night, revealed by Day or when a player enters.</span>",
+ "<span style=\"color: rgb(28, 27, 34)\">Jeton jaune visible le Jour ; posé caché la Nuit, révélé au début de la Manche de Jour suivante ou quand un joueur entre.</span>": "<span style=\"color: rgb(28, 27, 34)\">Yellow token face up by Day; placed face down at Night, revealed at the start of the next Day Round or when a player enters.</span>",
  "Si autel : 3 mana du jeton → <span class=\"gain\">récompense : 7 Gloire<br/></span>": "Altar: 3 mana shown on the token → <span class=\"gain\">reward: 7 Fame<br/></span>",
  "Si ennemis : affrontez-les, <span class=\"gain\">gagnez la récompense du jeton</span>": "Enemies: fight them, <span class=\"gain\">gain the token's reward</span>",
  "Invaincus : ils restent": "Undefeated: they stay",

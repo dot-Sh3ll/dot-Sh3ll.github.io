@@ -51,8 +51,8 @@ EN = [
  ("<b>Score :</b> réussi si l'objectif est atteint. Pour comparer vos parties : la Gloire du joueur le moins avancé et les meilleurs Hauts Faits des deux, plus 5 points par quête réussie au palier I, 10 au palier II, 15 au palier III, et 30 par Manche non utilisée.",
   "<b>Score:</b> a win if the goal is met. To compare your games: the Fame of the player furthest behind and the best Achievements of the two, plus 5 points per tier I quest completed, 10 per tier II, 15 per tier III, and 30 per unused Round."),
  # Mise en place
- ("<li>Plateau en pyramide.</li>", "<li>Pyramid board.</li>"),
- ("<li>Plateau ouvert, tuile de départ côté B.</li>", "<li>Open board, starting tile side B.</li>"),
+ ("<li>Plateau en pyramide.</li>", "<li>Wedge Map.</li>"),
+ ("<li>Plateau ouvert, tuile de départ côté B.</li>", "<li>Fully Open Map, starting tile side B.</li>"),
  ("<li>7 tuiles Campagne : gardez en priorité celles avec Village ou Monastère.</li>", "<li>7 Countryside tiles: keep in priority those with a Village or Monastery.</li>"),
  ("<li>8 tuiles Campagne.</li>", "<li>8 Countryside tiles.</li>"),
  ("<li>2 tuiles Royaume sans Cité.</li>", "<li>2 Core tiles without a City.</li>"),
