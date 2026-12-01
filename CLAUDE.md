@@ -110,7 +110,13 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   publications Reddit / BGG mis à jour. **Modèle le plus récent du ton de Paul : ses corrections sont résumées dans `outils/EXPLIQUER.md`, à lire avant d'écrire.**
 - **Puerto Rico en ligne depuis le 01/12/2026 (FR, EN)** : 10 écrans (le jeu en une phrase, votre domaine, choisir un personnage, planter et recruter,
   produire, construire, vendre, expédier, ce que vous gardez (révélation annoncée à l'écran 1), la fin de la partie), 9 entrées « Pour plus tard ».
-  Poussé avant relecture à la demande de Paul, puis corrigé (écrans 1 à 8) ; durée « environ 8 minutes » ; accueil à jour. **Prochain : Imperium.**
+  Poussé avant relecture à la demande de Paul, puis corrigé (écrans 1 à 8) ; durée « environ 8 minutes » ; accueil à jour. Vocabulaire tranché par Paul : « personnage » partout en français (plus « rôle »), « role » en anglais.
+- **Imperium en ligne depuis le 01/12/2026 (FR, EN)**, réécrit au format commun : 11 écrans (le jeu en une phrase, votre nation devant vous, trois ressources,
+  un seul ordre, Activation, le Marché, les Instabilités, le Nettoyage, votre nation évolue (révélation annoncée à l'écran 2), Gloire et Renommée, la fin de la
+  partie (l'Effondrement, annoncé aux écrans 1 et 7)), 15 entrées « Pour plus tard ». Pièges tirés de `PARC.e[…].p`. Retirés de l'ancien brouillon faute de source
+  dans le tutoriel : « −2 points par Instabilité » et l'usage de chaque ressource. Poussé avant relecture à la demande de Paul : **restent ses corrections, la durée
+  (`ex_duree` + `<p class="lrmp-ex-duree">`) et l'accueil (« Quoi de neuf », « À venir »), à ne mettre à jour qu'après sa validation.**
+  Dans `outils/imperium/page.html`, `.ex-corps ol.steps li{display:block;border-bottom:0}` empêche la liste à cocher de la mise en place de déteindre sur `ol.steps`.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
 
@@ -421,8 +427,9 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
-   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight et Puerto Rico en ligne et corrigés par Paul. **Prochain : Imperium** (ancien format, à réécrire).
-   Aeon's End : pas concerné. Annoncé dans « À venir » de l'accueil.
+   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight et Puerto Rico en ligne et corrigés par Paul. **Imperium en ligne le 01/12/2026,
+   avant relecture : attendre les corrections de Paul, puis sa durée, puis mettre l'accueil à jour** (« Quoi de neuf » avec le lien `imperium/#expliquer`, « À venir » sans « Expliquer le jeu »).
+   Aeon's End : pas concerné.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).
    Constat du 26/11 : en plein écran 1366×768, Nemesis déborde sur les écrans 3, 5, 6, l'aide-mémoire et « Pour plus tard »

@@ -12,7 +12,7 @@ const CH=[
 <!--f:h-but--><h2>The goal of the game</h2>
 <!--f:but--><p>You lead an ancient nation, represented by a deck of cards that grows and transforms over the game. The game ends in one of two ways:</p>
 <ul><li><b>Countdown</b> (the normal case): the player with the most victory points wins.</li>
-<li><b>Collapse</b> (rarer): the ${R.ins} pile is empty, the game stops at once and the player with the fewest ${R.ins} gagne.</li></ul>
+<li><b>Collapse</b> (rarer): the ${R.ins} pile is empty, the game stops at once and the player with the fewest ${R.ins} wins.</li></ul>
 <!--f:boite--><h2>What applies to your box</h2>
 <div class="tw"><table>
 <tr><th>You use</th><th>You ignore with Classics alone</th></tr>
@@ -29,7 +29,7 @@ quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the
 {id:'bases',part:'Discover',t:'The five ideas of the game',html:`
 <!--f:intro--><p class="lead">Imperium rests on five simple ideas. Keep them in mind and the rest of the rules almost follows by itself.</p>
 <!--f:h-deck--><h2>1. Your deck cycles, and it grows</h2>
-<!--f:deck--><p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b>cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
+<!--f:deck--><p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b> cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
 <!--f:h-res--><h2>2. Three resources</h2>
 <!--f:res--><p>${R.mat}, ${R.pop} and ${R.prog}. They come mostly from your ${R.reg} cards in play. They are either in the common supply, in your reserve, or placed on cards. A resource placed on a card can be neither spent nor moved, and does not count for scoring, unless a card says otherwise. Tokens are unlimited.</p>
 <!--f:lab-pay--><div class="lab"><h3>Mini-game: can I pay?</h3>
@@ -46,7 +46,7 @@ quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the
 <!--f:h-gagner--><h2>4. Gaining new cards</h2>
 <!--f:gagner--><p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Innovate</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
 <!--f:h-ren--><h2>5. Fame and Glory</h2>
-<!--f:ren--><p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b>card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
+<!--f:ren--><p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b> card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
 <!--f:h-zones--><h2>A player's areas</h2>
 <!--f:lab-zones--><div class="lab"><h3>Mini-game: what is each area for?</h3><p class="hint">Click an area.</p>
 <div class="zones" id="zones"></div><div class="out" id="zout">Choose an area to read its role.</div></div>`,
@@ -213,7 +213,7 @@ quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region to gain Materials
 <!--f:h-hist--><h2>History</h2>
 <!--f:hist--><p>Putting a card into your History means sliding it under your Power card. It leaves play for good, but its points still count. You may look at your own History, not other players'. Many strong cards are single-use and go into History after being played.</p>
 <!--f:h-gloire--><h2>Glory and Fame</h2>
-<!--f:gloire--><p>The <b>Glory</b> card makes you Abandon three Regions in play to gain a ${R.ren}card. So you need three Regions in front of you, and replaying them will cost you Actions.</p>
+<!--f:gloire--><p>The <b>Glory</b> card makes you Abandon three Regions in play to gain a ${R.ren} card. So you need three Regions in front of you, and replaying them will cost you Actions.</p>
 <!--f:rdr--><h3>The Fame deck and King of Kings</h3>
 <ul><li>The King of Kings card always stays at the very bottom of the Fame deck. While face-down cards remain, Looking at, gaining or Drawing a Fame card only concerns those.</li>
 <li>A card put back into this deck goes on top, without shuffling.</li>
