@@ -32,7 +32,7 @@ D = os.path.join(H, "accueil")
 ORDER = ["fr", "en"]
 LANGS = {}
 for f in sorted(os.listdir(D)):
-    if f.endswith(".json") and not f.endswith(".todo.json"):
+    if f.endswith(".json") and not f.endswith(".todo.json") and f != "nouveautes.json":  # nouveautes.json : « Quoi de neuf », pas une langue
         LANGS[f[:-5]] = json.load(open(os.path.join(D, f), encoding="utf-8"))
 # Langues gardées en réserve : leur JSON reste à jour mais l'accueil ne les propose pas (aucune : allemand et espagnol abandonnés).
 INACTIFS = set()
