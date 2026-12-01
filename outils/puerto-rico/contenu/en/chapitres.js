@@ -115,7 +115,7 @@ html:`<div class="ex"><b>Rulebook example (4 players).</b> 6 workers on the Work
 lab:'recruit',
 cas:[
 {q:`You have 2 workers to place. One semicircle is left on your Corn Estate and none elsewhere. Where does the second one go?`,o:[`Onto the Portrait`,`You must free a semicircle by moving a worker`,`It goes back to the supply`],a:0,w:`The Portrait is for when every semicircle is taken. You could also move other workers, but that creates no extra room.`},
-{q:`During a Production phase, you would like to move a worker from your Corn Estate to your Coffee Roaster.`,o:[`Allowed at any time`,`Not allowed: workers only move in the Recruitment phase`],a:1,w:`Exception: the Bohio from Expansion I.`},
+{q:`During a Production phase, you would like to move a worker from your Corn Estate to your Coffee Roaster.`,o:[`Allowed at any time`,`Not allowed: workers only move in the Recruitment phase`],a:1,w:`Workers are only placed and moved in the Recruitment phase.`},
 {q:`End of the phase, 4 players. There are only 2 empty semicircles on all Buildings combined. How many workers go onto the Register?`,o:[`2`,`4`,`0`],a:1,w:`At least as many as there are players.`}
 ],
 quiz:[

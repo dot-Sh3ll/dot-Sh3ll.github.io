@@ -115,7 +115,7 @@ html:`<div class="ex"><b>Exemple du livret (4 joueurs).</b> 6 ouvriers sur le Re
 lab:'recruit',
 cas:[
 {q:`Vous avez 2 ouvriers à poser. Il vous reste un demi-cercle libre sur votre plantation de Maïs et aucun autre. Où va le second ?`,o:[`Sur le Portrait`,`Vous devez libérer un demi-cercle en déplaçant un ouvrier`,`Il retourne à la réserve`],a:0,w:`Le Portrait sert quand tous les demi-cercles sont pris. Vous pourriez aussi déplacer d'autres ouvriers, mais ça ne crée pas de place en plus.`},
-{q:`En pleine phase du Producteur, vous voudriez déplacer un ouvrier de votre plantation de Maïs vers votre Brûlerie de Café.`,o:[`Permis à tout moment`,`Interdit : les ouvriers ne bougent qu'en phase du Recruteur`],a:1,w:`Exception : le Bohio de l'extension I.`},
+{q:`En pleine phase du Producteur, vous voudriez déplacer un ouvrier de votre plantation de Maïs vers votre Brûlerie de Café.`,o:[`Permis à tout moment`,`Interdit : les ouvriers ne bougent qu'en phase du Recruteur`],a:1,w:`Les ouvriers ne se posent et ne se déplacent qu'en phase du Recruteur.`},
 {q:`Fin de la phase, 4 joueurs. Il n'y a que 2 demi-cercles vides sur tous les bâtiments réunis. Combien d'ouvriers vont sur le Registre ?`,o:[`2`,`4`,`0`],a:1,w:`Au minimum autant que de joueurs.`}
 ],
 quiz:[
@@ -196,7 +196,7 @@ quiz:[
 lead:`La phase la plus encadrée du jeu. Charger rapporte des PV, et c'est <b>obligatoire</b> dès qu'on peut. L'atelier vous fait jouer des phases complètes : le simulateur refuse les chargements illégaux et vous explique pourquoi.`,
 rules:[
 `Le Capitaine charge en premier, puis chacun dans le sens horaire, et <b>ça tourne plusieurs fois</b> jusqu'à ce que plus personne ne puisse charger.`,
-`À votre tour, si vous pouvez charger, <b>vous devez charger</b>. Vous choisissez librement le type, mais <b>un seul type</b> par tour.`,
+`Quand c'est à vous de charger, si vous pouvez charger, <b>vous devez charger</b>. Vous choisissez librement le type, mais <b>un seul type</b> à chaque fois.`,
 `Un navire ne transporte <b>qu'un type</b> de marchandise, et <b>deux navires ne transportent jamais le même type</b>.`,
 `Si vous chargez un type qui n'est sur aucun navire et que plusieurs navires sont vides, vous devez prendre <b>celui qui vous permet de charger le plus de barils</b>. Si plusieurs navires vides permettent le même chargement, vous choisissez.`,
 `Vous chargez <b>le maximum possible</b> de ce type : pas question de garder des barils s'il reste de la place.`,
@@ -209,11 +209,11 @@ cas:[
 {q:`Navires de 5 et 7 cales vides, celui de 6 porte 3 Maïs. Vous avez 2 Maïs et 6 Sucre. Où peut aller votre Sucre ?`,o:[`Sur le navire de 5 ou de 7, au choix`,`Sur le navire de 7 : c'est là qu'elle charge le plus de barils`,`Sur le navire de 6`],a:1,w:`Exemple du livret : sur le 7, Anne charge ses 6 Sucres, sur le 5 seulement 5. Le plus gros chargement est obligatoire.`},
 {q:`Navires de 5 et 7 vides. Vous avez 2 Café. Où les chargez-vous ?`,o:[`Obligatoirement sur le 7`,`Sur l'un ou l'autre : vous chargez 2 barils dans les deux cas`],a:1,w:`La règle impose le navire qui permet de charger le plus. Ici les deux en prennent 2 : choix libre. (Le livret français dit « le plus grand navire » : à trancher avant la partie si un joueur a appris cette version.)`},
 {q:`Le navire de Tabac est plein. Le navire de 5 est vide. Vous n'avez que du Tabac.`,o:[`Vous le chargez sur le navire de 5`,`Vous ne pouvez pas charger : le Tabac a déjà son navire`],a:1,w:`Deux navires ne peuvent pas porter le même type, même si le premier est plein.`},
-{q:`Vous préféreriez garder votre Café pour le vendre. Le navire de Café a 2 places libres.`,o:[`Vous pouvez passer votre tour`,`Si c'est votre seule marchandise chargeable, vous devez charger`],a:1,w:`Le chargement est obligatoire. Vous pouvez seulement choisir un autre type si vous en avez un qui peut aussi être chargé.`}
+{q:`Vous préféreriez garder votre Café pour le vendre. Le navire de Café a 2 places libres.`,o:[`Vous pouvez passer sans charger`,`Si c'est votre seule marchandise chargeable, vous devez charger`],a:1,w:`Le chargement est obligatoire. Vous pouvez seulement choisir un autre type si vous en avez un qui peut aussi être chargé.`}
 ],
 quiz:[
 {q:`Le Capitaine charge à trois reprises dans la phase. Combien de PV bonus reçoit-il ?`,o:[`1`,`3`,`0`],a:0,w:`Le privilège ne compte qu'une fois par phase.`},
-{q:`Un joueur peut-il charger deux types différents dans le même tour ?`,o:[`Oui, s'il y a deux navires`,`Non, un seul type par tour`],a:1,w:`Un type par tour. Il chargera peut-être l'autre au tour suivant de la rotation.`}
+{q:`Un joueur peut-il charger deux types différents en une seule fois ?`,o:[`Oui, s'il y a deux navires`,`Non, un seul type à chaque fois`],a:1,w:`Un seul type à chaque fois. Il chargera peut-être l'autre quand ce sera de nouveau à lui de charger.`}
 ]},
 
 {id:'stockage',part:'Les personnages',t:'Le Capitaine : stocker et vider',

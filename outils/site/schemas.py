@@ -367,7 +367,7 @@ FIGS = {
  },
  "puerto-rico": {
   "fr": [
-   {"anchor": "capitaine", "svg": pr_capitaine({"joueurs": ["Capitaine", "Joueur 2", "Joueur 3"],
+   {"anchor": "navires", "svg": pr_capitaine({"joueurs": ["Capitaine", "Joueur 2", "Joueur 3"],
       "tours": [("1er tour de table", "+++"), ("2e tour", "+-+"), ("3e tour", "--+"), ("4e tour", "---")], "charge": "charge", "rien": "ne peut pas",
       "fin": "Plus personne ne peut charger", "fins": "stockage, puis on vide les navires pleins",
       "note": "Tant qu'un joueur peut charger, on continue : chacun une seule fois par tour de table.",
@@ -375,7 +375,7 @@ FIGS = {
     "cap": "Exemple à trois : au 3e tour de table, seul le joueur 3 peut encore charger, alors il charge. Au 4e, plus personne : la phase passe au stockage (chapitre suivant)."},
   ],
   "en": [
-   {"anchor": "capitaine", "svg": pr_capitaine({"joueurs": ["Captain", "Player 2", "Player 3"],
+   {"anchor": "navires", "svg": pr_capitaine({"joueurs": ["Captain", "Player 2", "Player 3"],
       "tours": [("1st time round", "+++"), ("2nd time", "+-+"), ("3rd time", "--+"), ("4th time", "---")], "charge": "loads", "rien": "cannot",
       "fin": "Nobody can load any more", "fins": "storage, then full ships are emptied",
       "note": "As long as someone can load, play goes on: each player once per time round.",
@@ -469,7 +469,7 @@ FIGS["imperium"]["en"] += [
   "cap": "The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by an effect. Tie at Collapse: break it with Countdown points."},
 ]
 FIGS["puerto-rico"]["fr"] += [
-  {"anchor": "batisseur", "svg": pr_carrieres({"titre": "Vous avez 3 Carrières occupées. Combien comptent ?",
+  {"anchor": "carrieres", "svg": pr_carrieres({"titre": "Vous avez 3 Carrières occupées. Combien comptent ?",
     "h1": "Rangée du bâtiment", "h2": "Plafond", "h3": "Vos 3 Carrières", "h4": "Exemple du livret",
     "lignes": [("1re rangée", 1, "Dépôt de Matériaux : 2 − 1 = 1"), ("2e rangée", 2, "Comptoir : 5 − 2 = 3"), ("3e rangée", 3, "Port : 8 − 3 = 5"), ("Grands bâtiments", 4, "Palais du Gouverneur : 10 − 3 = 7")],
     "l1": "compte : 1 Peso de moins", "l2": "au-delà du plafond : ne compte pas",
@@ -478,7 +478,7 @@ FIGS["puerto-rico"]["fr"] += [
   "cap": "Chaque Carrière occupée retire 1 Peso, sans dépasser le plafond de la rangée où se trouve le bâtiment sur le plateau."},
 ]
 FIGS["puerto-rico"]["en"] += [
-  {"anchor": "batisseur", "svg": pr_carrieres({"titre": "You have 3 occupied Quarries. How many count?",
+  {"anchor": "carrieres", "svg": pr_carrieres({"titre": "You have 3 occupied Quarries. How many count?",
     "h1": "Building's section", "h2": "Cap", "h3": "Your 3 Quarries", "h4": "Rulebook example",
     "lignes": [("Top section", 1, "Builders Yard: 2 − 1 = 1"), ("Second section", 2, "Office: 5 − 2 = 3"), ("Third section", 3, "Harbor: 8 − 3 = 5"), ("Large Buildings", 4, "City Hall: 10 − 3 = 7")],
     "l1": "counts: 1 coin less", "l2": "beyond the cap: does not count",

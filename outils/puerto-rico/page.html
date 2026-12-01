@@ -96,6 +96,11 @@ section.ch.on{display:block}
 .rappel-t{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 2px}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}details.plus .note{margin:8px 0}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -253,18 +258,65 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 <!--CONTENU:expliquer-->
 lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 <div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
-<!--CONTENU:donnees--><!--CONTENU:chapitres--><!--CONTENU:ateliers--><!--CONTENU:navires-->
+<!--CONTENU:donnees--><!--CONTENU:chapitres--><!--CONTENU:ateliers--><!--CONTENU:navires--><!--CONTENU:parcours-->
+/* ---------- parcours en étapes (lot 3, 01/12/2026) ----------
+   Chaque étape reprend des points de règle, questions, mini-jeux et exemples des chapitres d'origine (CH, dans chapitres.js), désignés par leur rang :
+   src = points de règle affichés, ref = points gardés en référence (repliés), refh = encadré d'un chapitre replié avec eux, html = encadrés et tableaux
+   des chapitres d'origine, cas / quiz = [chapitre, rang] ou ['n', clé de PARC.q] (question neuve), pos = position dans le tour (PARC.pos).
+   Titres, introductions et pièges : contenu/<langue>/parcours.js. Ne pas réordonner les points de règle ni les questions de chapitres.js sans mettre STEPS à jour. */
+const STEPS=[
+{id:'but',b:0,pos:0,src:[['but',[0,1,2]]],quiz:[['but',0],['n','but']]},
+{id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]],quiz:[['but',1]]},
+{id:'tour',b:1,pos:1,src:[['tour',[0,1,2,3,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
+{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['paysan',2]],quiz:[['paysan',0],['paysan',1]]},
+{id:'recruteur',b:1,pos:3,src:[['recruteur',[0,1,2,3]]],ref:[['recruteur',[4]]],html:['recruteur'],cas:[['recruteur',0],['recruteur',1],['n','portrait']],quiz:[['recruteur',0]]},
+{id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],lab:'recruit',cas:[['recruteur',2]],quiz:[['recruteur',1]]},
+{id:'producteur',b:1,pos:5,src:[['producteur',[0,1,2,3,4]]],ref:[['producteur',[5,6]]],html:['but','producteur'],lab:'prod',cas:[['producteur',0],['producteur',1],['producteur',2]],quiz:[['producteur',0],['producteur',1],['but',2]]},
+{id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
+{id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
+{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
+{id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
+{id:'tuile',b:2,pos:0,src:[['bat',[1,2,3,4,6]]],ref:[['bat',[0]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',0],['bat',1]]},
+{id:'marchand',b:3,pos:8,src:[['marchand',[0,1,5]]],ref:[['marchand',[6]]],cas:[['n','rien']],quiz:[['marchand',0]]},
+{id:'maison',b:3,pos:9,src:[['marchand',[2,3,4]]],lab:'trade',cas:[['marchand',0],['marchand',2]]},
+{id:'aventurier',b:3,pos:1,src:[['aventurier',[0,1,3]]],ref:[['aventurier',[2]]],cas:[['aventurier',0]],quiz:[['aventurier',0]]},
+{id:'capitaine',b:4,pos:10,src:[['capitaine',[0,1,4,6]]],ref:[['capitaine',[7]]],cas:[['capitaine',3],['n','maximum']],quiz:[['capitaine',0],['capitaine',1]]},
+{id:'navires',b:4,pos:10,src:[['capitaine',[2,3,5]]],lab:'ship',cas:[['capitaine',0],['capitaine',1],['capitaine',2]]},
+{id:'stocker',b:4,pos:11,src:[['stockage',[0,2,4]]],cas:[['stockage',0],['stockage',2]]},
+{id:'entrepots',b:4,pos:11,src:[['stockage',[1,3]]],ref:[['stockage',[5]]],lab:'store',cas:[['stockage',1],['n','entrepot']],quiz:[['stockage',0]]},
+{id:'hacienda',b:5,pos:2,src:[['petits',[1,2]]],cas:[['petits',0]]},
+{id:'ouvrier-offert',b:5,pos:14,src:[['petits',[4,9]]],cas:[['petits',2]],quiz:[['petits',0]]},
+{id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['petits',3],['marchand',1]],quiz:[['marchand',1]]},
+{id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],lab:'cards',cas:[['petits',1]],quiz:[['petits',1],['stockage',1]]},
+{id:'fin',b:6,pos:12,src:[['fin',[0,1,2,3]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
+{id:'grands',b:6,pos:12,src:[['grands',[0,1,2,3]]],cas:[['grands',0]],quiz:[['grands',1]]},
+{id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],lab:'large',cas:[['grands',1]],quiz:[['grands',0],['fin',1]]},
+{id:'decompte',b:6,pos:12,src:[['fin',[4,5]]],cas:[['fin',1],['n','score']]}];
+/* anciennes adresses dont le chapitre a changé de nom : elles ouvrent la première étape qui le reprend */
+const ALIAS={stockage:'stocker',bat:'tuile',petits:'hacienda'};
+const HPIDS=['mep','deux','ext1','ext2','ext3','ext4'];
+{const O=Object.fromEntries(CH.map(c=>[c.id,c])),pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>O[id].rules[i])),
+  qs=(l,k)=>(l||[]).map(([id,i])=>id==='n'?PARC.q[i]:k==='cas'?O[id].cas[i]:O[id].quiz[i]);
+ const neuf=STEPS.map(s=>{const e=PARC.e[s.id];return {id:s.id,b:s.b,part:PARC.blocs[s.b],t:e.t,lead:e.l,pieges:e.p||[],pos:PARC.pos[s.pos],lab:s.lab,
+   rules:pts(s.src),ref:pts(s.ref).concat((s.refh||[]).map(id=>O[id].html)),html:(s.html||[]).map(id=>O[id].html).join(''),cas:qs(s.cas,'cas'),quiz:qs(s.quiz,'quiz')}});
+ const hors=HPIDS.map(id=>O[id]);CH.length=0;CH.push(...neuf,...hors)}
 /* ---------- hors parcours : mise en place, variantes, extensions. Mêmes chapitres et mêmes adresses, rangés après le parcours,
    hors de la progression (les chapitres déjà terminés le restent). ---------- */
 const HORS={mep:0,deux:1,ext1:1,ext2:1,ext3:1,ext4:1},HPN=[{{hp_noms}}];
 CH.forEach(c=>{if(c.id in HORS){c.hp=1+HORS[c.id];c.part=HPN[HORS[c.id]]}});
-CH.sort((a,b)=>(a.hp||0)-(b.hp||0));
 const NP=CH.filter(c=>!c.hp).length;
 /* rappel à l'ouverture d'un chapitre : une question tirée du chapitre lu 3 étapes plus tôt, une autre 5 étapes plus tôt (texte hors de vue) */
 function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
 {{tutoriel}}
 const ST=LS.get('pr1897-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('pr1897-tuto',ST);
+/* reprise des progressions, une seule fois (01/12/2026) : un ancien chapitre terminé termine les étapes qui reprennent ses points de règle,
+   et chaque réponse suit sa question. L'ancien contenu reste dans ST.v1. */
+if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q),nd={},nq={};ST.v1={done:od,q:oq,cur:ST.cur};
+ HPIDS.forEach(id=>{if(od[id])nd[id]=1});Object.keys(oq).forEach(k=>{if(HPIDS.includes(k.split(':')[0]))nq[k]=oq[k]});
+ STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))nd[s.id]=1;
+  ['cas','quiz'].forEach(t=>(s[t]||[]).forEach(([id,i],j)=>{const v=id!=='n'&&oq[id+':'+t[0]+i];if(v)nq[s.id+':'+t[0]+j]=v}))});
+ ST.done=nd;ST.q=nq;if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;ST.v2=1;saveST()}
 function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=[...new Set(CH.filter(c=>!c.hp).map(c=>c.part))].filter(p=>CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length,NBC=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent={{chapitre_valide_sur}}}
 /* sommaire par chapitres (comme Nemesis) : chapitres repliables, seul le chapitre en cours est ouvert, étapes numérotées dans leur chapitre */
 const OUV=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
@@ -276,9 +328,9 @@ function toc(){const cur=(CH.find(c=>c.id===ST.cur)||CH[0]).part;let h='';PARTS.
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');{{tocbtn_textcontent_afficher_le}}
 function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?{{que_faites_vous}}:''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
- let h=`<section class="ch on" id="ch-${c.id}">{{etape_sur}}<h1>${c.t}</h1><p class="lead">${c.lead}</p>
+ let h=`<section class="ch on" id="ch-${c.id}">{{etape_sur}}<h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
  ${c.hp?`<p class="hpnote">{{hp_note}}</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">{{rappel_titre}}</p><p class="rappel-p">{{rappel_pourquoi}}</p>${qBlock(RP,'r',c.id)}</div>`:''}
- {{les_points_de_regle}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ ${c.rules.length?`{{les_points_de_regle}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length){{h_cas_pratiques}}${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length){{h_verifiez_que_c}}${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" {{data_tab_aide_ouvrir}}`}</div></section>`;
@@ -286,7 +338,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST
  $$('.q',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,a=+q.dataset.a,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
   b.classList.add(j===a?'right':'wrong');if(j===a){st.ok=true;if(st.picked.length===1)st.first=true}$('.why',q).hidden=false;
   const kd=k.split(':')[1],src={c:c.cas,q:c.quiz,r:RP}[kd[0]],de=q.dataset.de&&CH.find(x=>x.id===q.dataset.de);
-  if(j!==a){$('.why',q).innerHTML={{pas_tout_a_fait}}+(de?` <button type="button" class="ghost revoir" data-go="${de.id}">{{rappel_revoir}}</button>`:'');$('.why',q).hidden=false;$$('[data-go]',q).forEach(b=>b.onclick=()=>show(b.dataset.go,true))}else $('.why',q).innerHTML=src[+kd.slice(1)].w;
+  if(j!==a){$('.why',q).innerHTML=`<b>${PARC.ui.nonRegle}</b> `+src[+kd.slice(1)].w+(de?` <button type="button" class="ghost revoir" data-go="${de.id}">{{rappel_revoir}}</button>`:'');$('.why',q).hidden=false;$$('[data-go]',q).forEach(b=>b.onclick=()=>show(b.dataset.go,true))}else $('.why',q).innerHTML=src[+kd.slice(1)].w;
   saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
@@ -295,7 +347,7 @@ function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.c
  if(ok===all.length&&all.length&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
  $('#donebox').innerHTML=ST.done[c.id]?{{chapitre_valide}}:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);{{tocbtn_textcontent_o_masquer}}};
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+window.addEventListener('hashchange',()=>{const id=ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
 
 {{aide_memoire}}
 {{function_aide_const_roles}}
@@ -317,11 +369,11 @@ const TH=['auto','dark','light'];let th=LS.get('pr1897-theme','auto');
 const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);{{theme_title_theme_auto}}};
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('pr1897-theme',th);applyTh()};applyTh();
 aide();
-const h=location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
+const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1);show(CH.some(c=>c.id===h)?h:ST.cur,false);
 if(!CH.some(c=>c.id===h)){const t=LS.get('pr1897-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${c.html||''}`})),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
  ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur};
 })();
 </script>
