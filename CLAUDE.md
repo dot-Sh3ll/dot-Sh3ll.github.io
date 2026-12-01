@@ -420,7 +420,9 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).
    Constat du 26/11 : en plein écran 1366×768, Nemesis déborde sur les écrans 3, 5, 6, l'aide-mémoire et « Pour plus tard »
    (jusqu'à 122 px, boutons hors de l'écran) ; Mage Knight sur l'aide-mémoire et « Pour plus tard » ; Imperium sur l'aide-mémoire (9 px). Rien en 1920×1080 ni sur téléphone.
-   À montrer à Paul avant de toucher au moteur commun.
+   **Réglé le 01/12/2026 (accord de Paul sur captures avant / après)** : en plein écran, `ajuster()` (`partage/expliquer.js`) resserre le contenu de la carte
+   par pas de 4 % (`--ex-z`, `zoom`, jusqu'à 76 %) tant que la boîte dépasse l'écran ; les boutons gardent leur taille. Un écran qui tient n'est pas touché.
+   Rapport sans débordement sur Nemesis, Mage Knight, Puerto Rico, Imperium (FR, EN, 1366×768, 1920×1080, téléphone). Écran le plus serré : Nemesis 3 (76 %).
 4. **Recherche dans l'aide-mémoire** (demande de Paul, 01/12/2026) : étendre `commun/recherche.js` aux onglets Aide-mémoire des quatre jeux à tutoriel
    (annoncé dans « À venir » de l'accueil).
 5. **Schémas interactifs** (demande de Paul, 01/12/2026) : ajouter aux dessins des tutoriels des versions interactives des schémas.

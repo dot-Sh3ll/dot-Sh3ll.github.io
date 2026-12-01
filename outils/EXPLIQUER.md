@@ -39,7 +39,13 @@ mais affiche « Section en chantier » (`EXPL.chantier`, en fin de `expliquer.js
 Relecture précédente des brouillons : Claude Doc « Expliquer le jeu · écrans à relire » (https://claude.ai/artifact/9Q1c8epAcy8n7Ut9qMpj6S),
 antérieure aux consignes de ton.
 
-## Problème connu à régler avant (moteur commun)
+## Plein écran : réglé le 01/12/2026
+
+Accord de Paul sur captures avant / après. En plein écran, `ajuster()` (dans `outils/site/partage/expliquer.js`) resserre le contenu de la carte par pas
+de 4 % (variable `--ex-z`, propriété `zoom`, plancher 76 %) tant que la boîte dépasse l'écran ; les boutons gardent leur taille. Les quatre applis sont
+reconstruites, rapport sans débordement. Si un nouvel écran descend sous 80 % en 1366×768, raccourcir d'abord sa phrase à dire. Constat d'origine ci-dessous.
+
+## Constat d'origine (26/11/2026), pour mémoire
 
 En plein écran 1366×768, certaines boîtes dépassent l'écran (constat du 26/11/2026) : Nemesis sur les écrans 3, 5, 6, l'aide-mémoire et
 « Pour plus tard » (jusqu'à 122 px, boutons hors de l'écran) ; Mage Knight sur l'aide-mémoire et « Pour plus tard » ; Imperium sur

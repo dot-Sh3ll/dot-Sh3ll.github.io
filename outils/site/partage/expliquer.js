@@ -28,9 +28,15 @@ window.lrmpExpliquer=function(boite,D){
       ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
     const b=k=>boite.querySelector(`[data-x="${k}"]`);
     b('prec').onclick=()=>aller(i-1);b('suiv').onclick=()=>aller(i+1);
+    ajuster();
     if(b('fs'))b('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():boite.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+  /* Plein écran : resserrer le contenu par pas de 4 % (jusqu'à 76 %) tant que la boîte dépasse l'écran. */
+  function ajuster(){const s=boite.querySelector('.ex-stage');if(!s)return;s.style.removeProperty('--ex-z');
+    if(document.fullscreenElement!==boite)return;
+    for(let z=.96;z>=.76&&boite.scrollHeight>boite.clientHeight+1;z-=.04)s.style.setProperty('--ex-z',z.toFixed(2))}
   function aller(k){i=Math.max(0,Math.min(T-1,k));dessiner();const s=boite.querySelector('.ex-stage');if(s&&!document.fullscreenElement&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})}
   document.addEventListener('keydown',e=>{if(!boite.offsetParent&&document.fullscreenElement!==boite)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;
     if(e.key==='ArrowRight'||e.key===' '){aller(i+1);e.preventDefault()}else if(e.key==='ArrowLeft')aller(i-1)});
+  document.addEventListener('fullscreenchange',ajuster);addEventListener('resize',ajuster);
   dessiner();
 };

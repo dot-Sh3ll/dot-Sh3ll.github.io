@@ -74,3 +74,7 @@
 .lrmp-ex-boite:fullscreen .ex-plus{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
 .lrmp-ex-boite:fullscreen .ex-plus li{grid-template-columns:1fr;align-content:start;gap:2px;padding:8px 14px}
 .ex-chantier{min-height:auto;padding-bottom:clamp(24px,4vw,44px)}
+/* Plein écran : le contenu se resserre (--ex-z, posé par ajuster() dans expliquer.js, de 1 à 0,76) pour que la carte et les boutons tiennent dans l'écran. */
+.lrmp-ex-boite:fullscreen .ex-stage>*{zoom:var(--ex-z,1)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
+.lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}

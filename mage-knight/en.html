@@ -515,6 +515,10 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .lrmp-ex-boite:fullscreen .ex-plus{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
 .lrmp-ex-boite:fullscreen .ex-plus li{grid-template-columns:1fr;align-content:start;gap:2px;padding:8px 14px}
 .ex-chantier{min-height:auto;padding-bottom:clamp(24px,4vw,44px)}
+/* Plein écran : le contenu se resserre (--ex-z, posé par ajuster() dans expliquer.js, de 1 à 0,76) pour que la carte et les boutons tiennent dans l'écran. */
+.lrmp-ex-boite:fullscreen .ex-stage>*{zoom:var(--ex-z,1)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
+.lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .mk-ex{max-width:1080px;margin:0 auto;padding:18px 16px 28px;font-family:var(--f-body);--ex-surface:#131b28;--ex-sunk:var(--sunk);--ex-accent:var(--gold);--ex-accent-ink:var(--gold-ink);--ex-display:var(--f-display)}
 </style>
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
@@ -671,10 +675,16 @@ window.lrmpExpliquer=function(boite,D){
       ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
     const b=k=>boite.querySelector(`[data-x="${k}"]`);
     b('prec').onclick=()=>aller(i-1);b('suiv').onclick=()=>aller(i+1);
+    ajuster();
     if(b('fs'))b('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():boite.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+  /* Plein écran : resserrer le contenu par pas de 4 % (jusqu'à 76 %) tant que la boîte dépasse l'écran. */
+  function ajuster(){const s=boite.querySelector('.ex-stage');if(!s)return;s.style.removeProperty('--ex-z');
+    if(document.fullscreenElement!==boite)return;
+    for(let z=.96;z>=.76&&boite.scrollHeight>boite.clientHeight+1;z-=.04)s.style.setProperty('--ex-z',z.toFixed(2))}
   function aller(k){i=Math.max(0,Math.min(T-1,k));dessiner();const s=boite.querySelector('.ex-stage');if(s&&!document.fullscreenElement&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})}
   document.addEventListener('keydown',e=>{if(!boite.offsetParent&&document.fullscreenElement!==boite)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;
     if(e.key==='ArrowRight'||e.key===' '){aller(i+1);e.preventDefault()}else if(e.key==='ArrowLeft')aller(i-1)});
+  document.addEventListener('fullscreenchange',ajuster);addEventListener('resize',ajuster);
   dessiner();
 };
 const EXPL={
