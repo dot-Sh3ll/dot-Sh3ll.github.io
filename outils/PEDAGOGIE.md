@@ -24,8 +24,8 @@ toute déduction se signale à Paul.
 |---|---|---|---|
 | 1 | Vocabulaire (« terminé », « Vérifiez que vous avez compris »), rappels différés à l'ouverture d'une étape, mise en place et variantes hors parcours | MET-1, MET-2, DUR-1, MFT-4, ORD-7 | Fait : Nemesis, Puerto Rico, Mage Knight, Imperium |
 | 2 | Aide-mémoire : bloc « À ne pas oublier » en entrées « Quand… : … », mise en place en fin de page | FIC-1, FIC-2, CIB-3 | Fait : les quatre jeux |
-| 3 | Tour montré avant les actions, une idée par étape (5 points de règle au plus), pièges réfutés dans le fil, position dans le tour, consolidation sans guidage en fin de chapitre, exercices visuels | ORD-2, DEC-1, DEC-3, DEC-5, EXC-3, MFT-3, MED-5 | Fait : Nemesis ; Mage Knight en partie (découpage, pièges, hors parcours ; tour montré et consolidations à venir). **Reste : Puerto Rico, Imperium** |
-| 4 | Défi d'entrée par chapitre, parcours de reprise, « Avant de jouer », questions de retour, points d'arrêt, épreuve finale | EXP-1, DUR-2, DUR-3, DUR-5, MET-4 | Fait : Nemesis. **Reste : les trois autres** |
+| 3 | Tour montré avant les actions, une idée par étape (5 points de règle au plus), pièges réfutés dans le fil, position dans le tour, consolidation sans guidage en fin de chapitre, exercices visuels | ORD-2, DEC-1, DEC-3, DEC-5, EXC-3, MFT-3, MED-5 | Fait : Nemesis, Mage Knight. **Reste : Puerto Rico, Imperium** |
+| 4 | Défi d'entrée par chapitre, parcours de reprise, « Avant de jouer », questions de retour, points d'arrêt, épreuve finale | EXP-1, DUR-2, DUR-3, DUR-5, MET-4 | Fait : Nemesis, Mage Knight. **Reste : Puerto Rico, Imperium** |
 | + | Sommaire en chapitres repliables, progression « n chapitres terminés sur N » | MOT-4 | Fait : Nemesis, Puerto Rico, Mage Knight (Imperium n'a que 4 étapes) |
 
 Aeon's End n'a pas de partie « Apprendre » : pas concerné.

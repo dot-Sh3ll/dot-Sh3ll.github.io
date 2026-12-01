@@ -227,10 +227,15 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   (`noHint`) : `combat-seul` (c3, Garde à Armure 4 et Attaque 4, pile sur le seuil) et `ennemi-seul` (c6, un ennemi Vif et un ennemi Résistant à battre
   séparément) ; suites de cinq décisions (moteur `DC`, `dcHtml()`, réponses mélangées, bilan par règle) : `recuperer-seul` (c4), `manche-seule` (c5),
   `carte-seule` (c7), `cite-seule` (c8). Textes `PARC.cs`. Chaque réponse vérifiée contre les points de règle de `chapitres.js`.
-  **Reste** : lot 4
-  (avec « Vous y avez déjà joué ? » en tête du sommaire). Écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension) pas encore faits.
+  **Lot 4 (01/12/2026, en ligne)** : 51 étapes. Épreuve finale `epreuve` (fin du chapitre 8, dix cas neufs, `PARC.l4.ep`) ; défi d'entrée en tête
+  des chapitres 2 à 8 (`CONS`, `lot4Haut()`) : consolidation réussie du premier coup (`RATE` garde les ratés) → chapitre tenu pour connu (`CONNU`,
+  étapes ajoutées à `FIN`), ses pièges affichés sur la consolidation (`lot4Bas()`) ; section « Vous avez déjà joué à ce jeu ? » (hp 4, en tête du
+  sommaire, ouverte par défaut) : `reprise` (14 situations tirées des consolidations et des questions) et `avant-de-jouer` (6 questions), rien
+  d'enregistré ; retour après 18 h et plus (`VU`, `RV`) : trois questions sur des étapes terminées, « Passer » ; points d'arrêt en fin de chapitre et
+  invitation à jouer après l'épreuve. `rate`, `connu`, `vu` ajoutés à `mk-course` (format 2 inchangé).
+  **Reste** : écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension dans des étapes de base).
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
-  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis. À faire : Mage Knight (avec son lot 4), Puerto Rico, Imperium.
+  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight. À faire : Puerto Rico, Imperium.
 - Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
@@ -363,7 +368,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 ## À faire (par ordre d'intérêt)
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
-   lots 3 et 4 faits sur **Nemesis** (jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
+   lots 3 et 4 faits sur **Nemesis** et **Mage Knight** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
    **Prochaine étape (choix de Paul, 30/11/2026) : lot 3 puis lot 4 pour Mage Knight** (point de départ, écarts et pièges techniques :
    `outils/PEDAGOGIE.md`, section 8 ; attention, la progression `mk-course` est enregistrée par rang d'étape), puis Puerto Rico et Imperium : tri des
    points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant** de construire ; ensuite construire, vérifier chaque texte

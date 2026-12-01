@@ -167,6 +167,8 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto #side-nav button{border:1px solid var(--line);padding:3px 8px}}
 .app-tuto .eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .app-tuto .chtitle{font-size:1.5rem}
+.app-tuto .mkd-defi{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 12px;align-items:center;border-style:dashed}.app-tuto .mkd-defi span{flex:1 1 260px;min-height:0;line-height:1.45}.app-tuto .mkd-defi button{flex:0 0 auto}
+.app-tuto .mkd-pause{margin:0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);line-height:1.45}
 .app-tuto .mkd{display:flex;flex-direction:column;gap:10px}.app-tuto .mkd-etape{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .app-tuto .mkd-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
 .app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.village{fill:color-mix(in srgb,var(--gold) 26%,var(--panel))}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
@@ -547,6 +549,9 @@ const STEPS=[
 {id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['cites:1']},
 {id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]],quiz:['n:score']},
 {id:'cite-seule',c:7,src:[],cases:['c8']},
+{id:'epreuve',c:7,src:[],cases:['ep']},
+{id:'reprise',hp:4,libre:1,src:[],cases:['rp']},
+{id:'avant-de-jouer',hp:4,libre:1,src:[],cases:['av']},
 {id:'preparer',hp:1,src:[['but',[4,5]]],cases:['t-setup'],quiz:['but:0']},
 {id:'fantome',hp:1,src:[['solo',[2,3,4]]],faq:[['manche',[0]],['solo',[0]]],cases:['t-fantome'],quiz:['solo:0']},
 {id:'coop',hp:1,all:'coop',ref:[['cites',[6]]]},
@@ -668,7 +673,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
- else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if(!DC.ko.size)winCase(DC.id)}}
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if(!DC.ko.size&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
  else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
  render()}
 const LEG=COURSE.slice(),O={},QS={};
@@ -699,10 +704,47 @@ try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.done||[])
   const o=LEG[v.ti||0],cible=o?(ALIAS[o.slug]||o.slug):'but';TI=Math.max(0,COURSE.findIndex(s=>s.id===cible));
   V1={ti:v.ti,ans:v.ans,seen:v.seen};persist()}}catch(e){}
 function persist(){try{localStorage.setItem('mk-course',JSON.stringify({v:2,cur:COURSE[TI].id,done:[...CDONE],qa:QA,seen:[...SEEN],fin:[...FIN],v1:V1}))}catch(e){}}
-const chapDone=i=>{const s=COURSE[i];return FIN.has(s.id)||(s.cases.every(c=>CDONE.has(c))&&s.quiz.every(q=>QA[q.id]===q.a)&&(s.glo?SEEN.has(s.id):true))};
+const chapDone=i=>{const s=COURSE[i];if(s.libre)return false;return FIN.has(s.id)||(s.cases.every(c=>CDONE.has(c))&&s.quiz.every(q=>QA[q.id]===q.a)&&(s.glo?SEEN.has(s.id):true))};
 const activeCase=()=>{const c=COURSE[TI].cases;return c.length?(ACT[TI]&&c.includes(ACT[TI])?ACT[TI]:c[0]):null};
 function winCase(id){if(!CDONE.has(id)){CDONE.add(id);persist()}}
 
+/* ---------- lot 4 (01/12/2026) ----------
+   CONS : consolidation de chaque chapitre (défi d'entrée). RATE : consolidations manquées au moins une fois ; CONNU : chapitres tenus pour connus.
+   « Vous avez déjà joué à ce jeu ? » (hp 4, en tête du sommaire) : reprise et « Avant de jouer », composées de cas déjà écrits, rien d'enregistré.
+   Épreuve finale : dix cas neufs (PARC.l4.ep). Retour après 18 h et plus : trois questions sur des étapes terminées, que l'on peut passer. */
+const CONS={1:['premier-tour-seul','x-seul'],2:['combat-seul','c3'],3:['recuperer-seul','c4'],4:['manche-seule','c5'],5:['ennemi-seul','c6'],6:['carte-seule','c7'],7:['cite-seule','c8']};
+const sIdx=id=>COURSE.findIndex(x=>x.id===id);
+PARC.cs.ep=PARC.l4.ep;CASES.ep={type:'dec',title:PARC.l4.ep.t};
+{const pasDe=(X,ix)=>ix.map(i=>{const p=X.pas[i];return {k:X.b[p.k][1],q:p.q,o:p.o}}),
+  deQ=id=>{const q=QS[id],s=COURSE.find(x=>x.quiz.includes(q));return {k:s.id,q:q.q,o:q.o.map((t,j)=>[t,j===q.a?1:0,q.why])}},
+  avecB=(o,l)=>{o.pas=l;o.b={};l.forEach(p=>{o.b[p.k]=[(COURSE.find(x=>x.id===p.k)||{}).t,p.k]});return o};
+ PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:PARC.l4.rep.i,bravo:PARC.l4.rep.bravo},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3,4]),deQ('n:parade-seuil'),deQ('epineux:8')]);
+ PARC.cs.av=avecB({t:PARC.l4.av.t,i:PARC.l4.av.i,bravo:PARC.l4.av.bravo},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
+ CASES.rp={type:'dec',title:PARC.l4.rep.t};CASES.av={type:'dec',title:PARC.l4.av.t}}
+const RATE=new Set(),CONNU=new Set();let VU=0,RV=null;const RVA={};
+try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.rate||[]).forEach(x=>RATE.add(x));(v.connu||[]).forEach(x=>CONNU.add(x));VU=v.vu||0}catch(e){}
+{const now=Date.now(),faites=PARCOURS.filter(i=>chapDone(i)&&COURSE[i].quiz.length);
+ if(VU&&now-VU>18*3600e3&&faites.length>=3)RV=shuffle(faites.slice()).slice(0,3).map(i=>{const s=COURSE[i];return {s:i,q:s.quiz[Math.floor(Math.random()*s.quiz.length)]}});
+ VU=now}
+{const p0=persist;persist=function(){p0();try{const v=JSON.parse(localStorage.getItem('mk-course'));v.rate=[...RATE];v.connu=[...CONNU];v.vu=VU;localStorage.setItem('mk-course',JSON.stringify(v))}catch(e){}}}
+persist();
+/* manqué au premier essai, ou réussi du premier coup : le chapitre est alors tenu pour connu */
+function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
+ if(AR&&AR.over&&!AR.ok&&cons.includes(AR.id)&&!RATE.has(AR.id)){RATE.add(AR.id);ch=true}
+ if(DC&&DC.fin&&DC.ko.size&&cons.includes(DC.id)&&!RATE.has(DC.id)){RATE.add(DC.id);ch=true}
+ if(PS&&PS.ok===false&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
+ Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
+ if(ch)persist()}
+function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
+ if(RV&&!RV.passe){h+=`<div class="panel rappel"><h2>${L.rv.t}</h2>${RV.map((r,n)=>{const q=r.q,a=RVA[n];return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rv="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact+' '+q.why:`${U.non} ${q.why} <button data-topic="${r.s}">${PARC.ps.voir}</button>`}</p>`}</div>`}).join('')}<div class="row"><button data-rv="passer">${L.rv.passer}</button></div></div>`}
+ if(T.id==='but')h+=`<div class="panel mkd-defi"><span><b>${L.entreeT}</b> ${L.entreeP}</span><button data-topic="${sIdx('reprise')}">${L.rep.t}</button><button data-topic="${sIdx('avant-de-jouer')}">${L.av.t}</button></div>`;
+ const C1=CONS[T.c];if(C1&&!T.hp&&COURSE.filter(x=>!x.hp&&x.c===T.c)[0]===T&&!CONNU.has(T.c)&&!PARCOURS.every(i=>COURSE[i].c!==T.c||chapDone(i)))
+  h+=`<div class="panel mkd-defi"><span><b>${L.defiT}</b> ${L.defiP.replace('{t}',COURSE[sIdx(C1[0])].t)}</span><button data-topic="${sIdx(C1[0])}">${L.defiB}</button></div>`;
+ return h}
+function lot4Bas(T){const L=PARC.l4;let h='';const C1=CONS[T.c];
+ if(C1&&C1[0]===T.id&&CONNU.has(T.c)){const p=COURSE.filter(x=>!x.hp&&x.c===T.c).flatMap(x=>x.pieges);if(p.length)h+=`<div class="panel"><p class="mkd-sit">${L.connuT}</p>${p.map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}</div>`}
+ if(!T.hp&&chapDone(TI)){const l=COURSE.filter(x=>!x.hp&&x.c===T.c);if(l[l.length-1]===T)h+=`<p class="mkd-pause">${T.id==='epreuve'?L.jouer:L.pause.replace('{c}',T.part)}</p>`}
+ return h}
 /* ---------- rendu du parcours (commun aux deux langues ; textes : PARC.ui) ---------- */
 function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id];
   if(c.type==='board'){if(BOARD!==c.li){BOARD=c.li;setupBoard(c.li)}}
@@ -713,25 +755,26 @@ function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id]
   return id}
 const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
 function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b>${n}.</b> `:''}${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${q.id}|${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact:U.non} ${q.why}</p>`}</div>`}
-function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
+function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;suiviDefis();if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
   const fr=COURSE.filter(t=>t.part===T.part),nref=T.ref.length+T.faq.length+T.qref.length,
    eye=T.hp?T.part:U.eye.replace('{n}',T.c+1).replace('{N}',PARC.chap.length).replace('{c}',T.part).replace('{k}',fr.indexOf(T)+1).replace('{m}',fr.length);
-  $('#c-top').innerHTML=`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}
+  $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
     ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
-   +`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
+   +lot4Bas(T)+`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
 const MKOUV=new Set(),MKFERM=new Set();function mkParts(){return{PN:[...new Set(COURSE.map(t=>t.part))],NBP:PARC.chap.length}}
 function renderNav(){const U=PARC.ui,M=mkParts(),cur=COURSE[TI].part,done=PARCOURS.filter(chapDone).length,
    chd=PARC.chap.filter(p=>PARCOURS.every(i=>COURSE[i].part!==p||chapDone(i))).length;
   /* sommaire par chapitres (comme Nemesis) : seul le chapitre en cours est ouvert ; le hors parcours suit, sans numéro et hors de la progression */
   let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/PARCOURS.length)}%"></i></div><div class="barlabel">${U.prog(chd,M.NBP)}</div>`;
-  M.PN.forEach((p,k)=>{const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===cur&&!MKFERM.has(p))||MKOUV.has(p);
+  const RP=PARC.hors[3],ORD=M.PN.map((p,k)=>k).sort((x,y)=>(M.PN[y]===RP)-(M.PN[x]===RP));
+  ORD.forEach(k=>{const p=M.PN[k];const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===cur&&!MKFERM.has(p))||MKOUV.has(p)||(p===RP&&!MKFERM.has(p));
    h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
-   if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${hp?'·':j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
+   if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${hp?'':j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
   $('#side-nav').innerHTML=h}
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};
 /* recherche dans le tutoriel (commun/recherche.js). Le sommaire est réécrit à chaque affichage : le champ y est reposé, sous la progression. */
@@ -769,6 +812,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.dm)return dmAct(d.dm);
   if(d.ps)return psAct(d.ps);
   if(d.dc)return dcAct(d.dc);
+  if(d.rv){if(d.rv==='passer'){RV.passe=true}else{const [n,x]=d.rv.split(':');RVA[+n]=+x}return render()}
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
   if(d.foe!==undefined)return arEnemy(+d.foe);
   if(d.aunit!==undefined)return arUnit(+d.aunit);

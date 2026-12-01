@@ -2,7 +2,7 @@
    Pages : réseau d'abord (toujours la dernière version), copie locale si pas de réseau.
    Polices (commun/polices), icônes, PDF : copie locale d'abord, mise à jour en arrière-plan.
    VERSION et PRECACHE sont écrits par outils/site/sw.py (lancé par seo.py) : ne pas les modifier à la main. */
-const VERSION = "e304ccc5fa";  // empreinte du contenu, écrite par outils/site/sw.py
+const VERSION = "7d1a21ee8d";  // empreinte du contenu, écrite par outils/site/sw.py
 const CACHE = "aides-de-jeu-" + VERSION;
 const PRECACHE = [
   "./", "index.html", "en/", "mage-knight/",
