@@ -235,7 +235,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   **Retouches (01/12/2026, en ligne)** : écarts 5, 6 et 8 du plan faits (aide-mémoire : mana noir aligné, panneau « Nouvelle Manche », entrée Limite près d'une Forteresse ; précision des Draconiens passée dans « Légion : sites »). Écrans de reprise et « Avant de jouer » présentés comme Nemesis (choix de Paul) : titre, introduction, panneau « Parcours de reprise » / « Six questions avant la partie », « Étape n sur m », sans carte « Mini-jeu » (`PARC.l4.rep/av` : `i`, `lt`, `h`). **Mage Knight : lots 3 et 4 terminés.**
   Accueil : entrée « Quoi de neuf » du 01/12/2026 (texte validé par Paul). Récapitulatifs préparés pour Reddit (Nemesis, Mage Knight), dans le style de Paul : « Few news from the … Tutorial! », une puce par nouveauté, « Happy learning ».
 - **Lots 3 et 4, Puerto Rico (01/12/2026, en ligne ; plan validé par Paul : Claude Doc « Puerto Rico 1897 · plan des lots 3 et 4 »,
-  https://claude.ai/artifact/7YqmVGqh9JVMrsvqBL9Bv7)** : 41 étapes en 7 chapitres (Le cadre, Votre premier tour, Construire, Vendre, Expédier,
+  https://claude.ai/artifact/7YqmVGqh9JVMrsvqBL9Bv7)** : 35 étapes en 7 chapitres (Le cadre, Votre premier tour, Construire, Vendre, Expédier,
   Les bâtiments beiges, Les grands bâtiments et la fin) + hors parcours inchangé. `STEPS`, `ALIAS` (`stockage`→`stocker`, `bat`→`tuile`,
   `petits`→`hacienda`), reprise des sauvegardes `ST.v2` (ancien contenu dans `ST.v1`) dans `outils/puerto-rico/page.html` ; titres, positions,
   33 pièges, 9 questions neuves (`PARC.q`) et tous les textes des exercices dans `contenu/<langue>/parcours.js`. Points de règle et questions

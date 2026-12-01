@@ -101,7 +101,7 @@ La seule vraie mesure reste une première partie : recueillir les règles manqu�
 
 ## 8. Puerto Rico 1897 : fait le 01/12/2026 (point de départ conservé ci-dessous) ; prochain jeu : Imperium
 
-**Fait (01/12/2026)** : plan validé (https://claude.ai/artifact/7YqmVGqh9JVMrsvqBL9Bv7), 41 étapes en 7 chapitres, détail dans CLAUDE.md. Recettes nouvelles : dessin de table (`table(e)`, deux mises en page selon la largeur, lisible à 390 px), moteur de décisions `suite()` avec un dessin par état, `situations()` pour la reprise. Pour Imperium : même méthode (tri, pièges, plan dans un Claude Doc avant de construire).
+**Fait (01/12/2026)** : plan validé (https://claude.ai/artifact/7YqmVGqh9JVMrsvqBL9Bv7), 35 étapes en 7 chapitres, détail dans CLAUDE.md. Recettes nouvelles : dessin de table (`table(e)`, deux mises en page selon la largeur, lisible à 390 px), moteur de décisions `suite()` avec un dessin par état, `situations()` pour la reprise. Pour Imperium : même méthode (tri, pièges, plan dans un Claude Doc avant de construire).
 
 Ordre décidé par Paul : Nemesis (fait), Mage Knight (fait le 01/12/2026), **puis Puerto Rico**, puis Imperium. Même méthode : tri, pièges et plan
 soumis à Paul dans un Claude Doc **avant** de construire (modèle : « Mage Knight · plan des lots 3 et 4 »,
