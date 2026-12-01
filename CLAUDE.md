@@ -117,7 +117,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   dans le tutoriel : « −2 points par Instabilité » et l'usage de chaque ressource. Corrigé par Paul le 02/12/2026 (écran 2 « Devant vous, votre nation » et « coin de table » ;
   écran 5 refait « Activation : 3 Actions, 5 jetons Épuisé » (Épuiser ne coûte pas d'Action) ; écran 6 : ce sont les cartes ou l'ordre Recherche qui font prendre au Marché ;
   écran 9 : on mélange seulement quand le deck est épuisé, Développements une fois la pioche Nation vide) puis **validé (« nickel »)** ; accueil à jour le 02/12/2026.
-  **Reste : la durée** (`ex_duree` + `<p class="lrmp-ex-duree">` dans `page.html`, comme Mage Knight et Puerto Rico), que Paul donnera.
+  Durée « environ 8 minutes » (`ex_duree`, donnée par Paul le 02/12/2026).
   Dans `outils/imperium/page.html`, `.ex-corps ol.steps li{display:block;border-bottom:0}` empêche la liste à cocher de la mise en place de déteindre sur `ol.steps`.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
@@ -432,7 +432,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
    réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight, Puerto Rico et Imperium en ligne et validés (Imperium le 02/12/2026, accueil à jour).
-   **Reste : la durée d'Imperium** (donnée par Paul), puis les publications Reddit et BGG d'Imperium et de Puerto Rico, qu'il collera (ligne « 🗣️ Teach the game », ligne datée en bas, coquilles corrigées, ses mots gardés, émojis).
+   Durée d'Imperium posée le 02/12/2026 (8 minutes). **Reste : les publications Reddit et BGG d'Imperium et de Puerto Rico**, qu'il collera (ligne « 🗣️ Teach the game », ligne datée en bas, coquilles corrigées, ses mots gardés, émojis).
    Aeon's End : pas concerné.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).
