@@ -1,4 +1,4 @@
-const CAT={reg:'Region',tra:'Tradition',civ:'Civilised',vas:'Tributary',ren:'Fame',ins:'Unrest'};
+const CAT={reg:'Region',tra:'Uncivilised',civ:'Civilised',vas:'Tributary',ren:'Fame',ins:'Unrest'};
 const RES={mat:'Materials',pop:'Population',prog:'Progress'};
 const chip=(k,t)=>`<span class="chip c-${k}">${t||CAT[k]||RES[k]}</span>`;
 const cats=a=>a.map(c=>chip(c)).join(' / ');
@@ -31,7 +31,7 @@ cel:{B:[['atk',[steal(1,1)]],['ren',[conv('mat','prog'),A]],GLO(DYN,you('ins')),
   ['perm',[mill(1),A]],['atk',[alt({g:acq('tra','civ')}),you('ins')]],['E',[acq(...ALL),you('gain',{mat:2})]],
   ['vas',[g(0,0,2),A]],['autre',[A,you('ins')]]]},
 gre:{B:[['atk',[mill(2),steal(2,0),you('gain',{pop:1})]],['ren',[mill(3),A]],GLO(inn('civ')),
-  ['Progress',[alt({c:[sp('mat',1)],g:inn('civ')},{g:acq('tra')})]],['B',[mill(1),A]],['reg',[g(1),PLAY,EX]],['perm',[g(1,1),A]],
+  ['Advance',[alt({c:[sp('mat',1)],g:inn('civ')},{g:acq('tra')})]],['B',[mill(1),A]],['reg',[g(1),PLAY,EX]],['perm',[g(1,1),A]],
   ['autre',[alt({c:[sp('pop',2)],g:inn('reg')},{c:[sp('mat',2)],g:inn('tra')},{d:[mill(2),A]})]]],
  E:[['atk',[acq(...ALL),you('recallperm')]],['ren',[mill(2),g(0,0,2),A]],GLO(g(0,0,2)),['B',[mill(1),A]],
   ['reg',[mill(1),PLAY,EX]],['perm',[A]],['E',[alt({g:acq('civ','tra')})]],
@@ -47,14 +47,14 @@ per:{B:[['ren',[mill(3),A]],GLO(inn('reg')),['vas',[g(2,2),mill(1),A]],
  E:[['ren',[rep('pop',3),A]],GLO(DYN),['B',[A]],['vas',[g(0,0,2),A]],['atk',[inn('vas'),you('gain',{mat:2}),you('ins')]],
   ['reg',[PLAY,EX]],['perm',[A]],['E',[acq(...ALL),A]],['autre',[alt({g:acq('reg')},{d:[g(0,0,1)]})]]]},
 rom:{B:[['atk',[you('recall'),you('ins')]],['ren',[conv('pop','prog'),A]],GLO(g(0,0,1),you('recall')),['reg',[mill(1),PLAY,EX]],
-  ['perm',[g(0,1),A]],['Progress',[alt({c:[sp('mat',5)],g:inn('civ')},{g:acq('tra')},{d:[g(0,1)]})]],PROSP,
+  ['perm',[g(0,1),A]],['Advance',[alt({c:[sp('mat',5)],g:inn('civ')},{g:acq('tra')},{d:[g(0,1)]})]],PROSP,
   ['B',[alt({c:[sp('pop',3)],g:inn('vas')},{g:acq('reg')},{d:[g(0,1)]})]],['vas',[mill(2),g(0,0,1),A]],['autre',[g(2)]]],
  E:[['B',[A]],['ren',[conv('pop','prog'),A]],['atk',[you('disc',1),you('aban')]],GLO(you('disc',2)),
   ['Prosperity',[per({mat:1,pop:1}),you('draw')]],['reg',[g(0,1),PLAY,EX]],['perm',[mill(1),A]],['vas',[mill(2),A]],
   ['E',[inn('civ'),A]],['autre',[alt({c:[sp('mat',3)],d:[g(0,0,1)]}),g(0,1),A]]]},
 scy:{B:[['atk',[mill(2),you('recall'),you('scy')]],
   ['Conquer',[alt({c:[sp('pop',4)],g:inn('vas')},{g:acq('reg')},{d:[g(0,1)]})]],
-  ['Progress',[alt({c:[sp('mat',4)],g:inn('civ')},{g:acq('tra')},{d:[g(1)]})]],['reg',[g(0,1),PLAY,EX]],['perm',[mill(2),g(2),A]],
+  ['Advance',[alt({c:[sp('mat',4)],g:inn('civ')},{g:acq('tra')},{d:[g(1)]})]],['reg',[g(0,1),PLAY,EX]],['perm',[mill(2),g(2),A]],
   ['B',[alt({if:s=>s.play.length>0,d:[per({mat:1})]},{d:[inn('reg')]})]],['vas',[alt({g:RET},{d:[inn('reg'),A]})]],
   ['autre',[alt({g:RET},{g:acq('tra')},{d:[A]})]]],
  E:[['ren',[per({prog:1}),A]],GLO(SCYGL),['B',[alt({g:RET}),A]],['reg',[g(0,1),PLAY,EX]],['perm',[mill(1),A]],
@@ -71,54 +71,54 @@ const c=(n,o={})=>Object.assign({n,cat:null,st:null,perm:false,atk:false,vp:0},o
 const INS=()=>c('Unrest',{cat:'ins',vp:-2});
 const NAT={
 car:{name:'Carthaginians',flip:true,cleanup:'2 Materials',ownIns:2,
-  deck:[c('Glory'),c('Prosperity'),c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Dido, Queen of Carthage',{st:'B'}),c('Carthaginian Merchants',{st:'B'}),
+  deck:[c('Glory'),c('Prosperity'),c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Dido, Queen of Carthage',{st:'B'}),c('Carthaginian Merchants',{st:'B'}),
     c('Balearic Islands',{cat:'reg',perm:true}),c('Mauretania',{cat:'reg',perm:true}),INS(),INS()],
-  nat:[c('Prosperity'),c('Caravans',{perm:true}),c('Progress',{st:'B'}),c('Iberia',{cat:'reg',perm:true}),c('Berbers',{cat:'vas'})],
+  nat:[c('Prosperity'),c('Caravans',{perm:true}),c('Advance',{st:'B'}),c('Iberia',{cat:'reg',perm:true}),c('Berbers',{cat:'vas'})],
   adv:c('City of Carthage',{perm:true}),
   dev:[c('Elephants',{st:'E',atk:true,vp:2}),c('Elephants',{st:'E',atk:true,vp:2}),c('Hegemony',{st:'E',vp:2}),c('Hannibal',{st:'E',vp:4}),
     c('Merchant Ships',{st:'E',perm:true,vp:4}),c('Monopoly',{st:'E',atk:true,vp:5})]},
 cel:{name:'Celts',flip:true,ownIns:3,
-  deck:[c('Druids'),c('Glory'),c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Boudica',{st:'B',atk:true}),c('Cattle Raid',{st:'B',atk:true}),
+  deck:[c('Druids'),c('Glory'),c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Boudica',{st:'B',atk:true}),c('Cattle Raid',{st:'B',atk:true}),
     c('Cauldron of Cerridwen',{perm:true}),c('Celtica',{cat:'reg',perm:true}),INS(),INS()],
   nat:[c('Conquer',{st:'B'}),c('Armorica',{cat:'reg',perm:true}),c('Gallia Belgica',{cat:'reg',perm:true}),c('Britannia',{cat:'reg',perm:true}),c('Hibernia',{cat:'reg',perm:true}),INS()],
   adv:c('Celtic Gold'),
   dev:[c('Celtic Innovation',{st:'E',atk:true,vp:4}),c('Chain Mail',{st:'E',perm:true,vp:4}),c('Chariots',{st:'E',perm:true,vp:4}),c('Ogham Script',{st:'E',perm:true,vp:4}),c('Vercingetorix',{st:'E',vp:5})]},
 gre:{name:'Greeks',flip:true,ownIns:3,
-  deck:[c('Glory'),c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Colonists',{st:'B'}),c('Greek Mercenaries',{atk:true}),c('City of Sparta',{st:'B',perm:true}),
+  deck:[c('Glory'),c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Colonists',{st:'B'}),c('Greek Mercenaries',{atk:true}),c('City of Sparta',{st:'B',perm:true}),
     c('Peloponnese',{cat:'reg',perm:true}),c('Pholoe Forest',{cat:'reg',perm:true}),INS(),INS()],
   nat:[c('City of Athens',{perm:true}),c('Plains of Thessaly',{cat:'reg',perm:true}),INS()],
   adv:c('Olympic Games'),
   dev:[c('Greek Prosperity',{st:'E',vp:2}),c('Pericles',{st:'E',vp:3}),c('City of Corinth',{st:'E',perm:true,vp:3}),c('Science',{st:'E',perm:true,vp:3}),
     c('Greek Innovation',{st:'E',atk:true,vp:3}),c('Direct Democracy',{st:'E',perm:true,vp:3}),c('Lighthouse',{st:'E',perm:true,vp:3}),c('Philosophy',{st:'E',vp:5})]},
 mac:{name:'Macedonians',flip:true,ownIns:3,
-  deck:[c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Conquer',{st:'B'}),c('Philip II',{st:'B'}),c('Phalanx',{perm:true}),
+  deck:[c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Conquer',{st:'B'}),c('Philip II',{st:'B'}),c('Phalanx',{perm:true}),
     c('Aliakmon Valley',{cat:'reg',perm:true}),c('Orestis',{cat:'reg',perm:true}),c('Pelagonia',{cat:'reg',perm:true}),INS(),INS(),INS()],
   nat:[c('Prosperity'),c('Uxians',{cat:'vas',atk:true}),c('Glory')],
   adv:c('Alexander'),
   dev:[c('Development',{st:'E',vp:3}),c('Parmenion',{st:'E',vp:2}),c('Companion Cavalry',{st:'E',perm:true,vp:3}),c('Alexander the Great',{st:'E',vp:4}),
     c('Mosaics',{st:'E',perm:true,vp:3}),c('Alexandria in Egypt',{st:'E',perm:true,vp:2}),c('Alexandria in Ariana',{st:'E',perm:true,vp:5})]},
 per:{name:'Persians',flip:true,ownIns:3,
-  deck:[c('Glory'),c('Prosperity'),c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Conquer',{st:'B'}),c('Lydians',{cat:'vas',st:'B'}),
+  deck:[c('Glory'),c('Prosperity'),c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Conquer',{st:'B'}),c('Lydians',{cat:'vas',st:'B'}),
     c('Bactria',{cat:'reg',perm:true}),c('Zagros',{cat:'reg',perm:true}),INS(),INS()],
   nat:[c('Arachosia',{cat:'reg',perm:true}),c('Nisaean Plain',{cat:'reg',perm:true}),c('Median Empire',{cat:'vas',st:'B'}),INS()],
   adv:c('City of Persepolis',{perm:true}),
   dev:[c('Battering Ram',{st:'E',atk:true,vp:2}),c('Development',{st:'E',vp:3}),c('Windmills',{st:'E',perm:true,vp:2}),c('Satrap',{st:'E',vp:3}),
     c('Persian Gold',{st:'E',atk:true,vp:4}),c('Babylonians',{cat:'vas',st:'E',vp:4}),c('Darius I',{st:'E',vp:5})]},
 rom:{name:'Romans',flip:true,ownIns:3,
-  deck:[c('Glory'),c('Prosperity'),c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Triumvirate',{st:'B'}),c('City of Rome',{perm:true}),c('Dalmatia',{cat:'reg',perm:true}),
+  deck:[c('Glory'),c('Prosperity'),c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Triumvirate',{st:'B'}),c('City of Rome',{perm:true}),c('Dalmatia',{cat:'reg',perm:true}),
     c('Roman Expansion',{st:'B',atk:true}),INS(),INS()],
   nat:[c('Prosperity'),c('Bread and Circuses',{perm:true}),c('Gallia Aquitania',{cat:'reg',perm:true}),c('Raetia',{cat:'reg',perm:true}),INS()],
   adv:c('Julius Caesar',{st:'E'}),
   dev:[c('Military Genius',{st:'E',atk:true,vp:3}),c('Roman Invasion',{st:'E',atk:true,vp:2}),c('Legions',{st:'E',perm:true,vp:2}),c('The Senate',{st:'E',vp:3}),
     c('Rome, the Eternal City',{st:'E',perm:true,vp:4}),c('Emperor Trajan',{st:'E',vp:5})]},
 scy:{name:'Scythians',flip:true,ownIns:5,
-  deck:[c('Nomads'),c('Nomads',{st:'B'}),c('Progress',{st:'B'}),c('Conquer',{st:'B'}),c('Carpathians',{cat:'reg',st:'B',perm:true}),c('Tian Shan',{cat:'reg',st:'B',perm:true}),
+  deck:[c('Nomads'),c('Nomads',{st:'B'}),c('Advance',{st:'B'}),c('Conquer',{st:'B'}),c('Carpathians',{cat:'reg',st:'B',perm:true}),c('Tian Shan',{cat:'reg',st:'B',perm:true}),
     c('Mounted Archers',{perm:true}),c('Tents',{st:'B',perm:true}),INS(),INS(),INS()],
   nat:[INS(),INS(),c('Tamga',{perm:true,vp:5}),c('Pontic Steppe',{cat:'reg',perm:true}),c('Tarim Basin',{cat:'reg',perm:true}),c('Caucasus',{cat:'reg',perm:true}),c('Raiders',{st:'B',atk:true})],
   adv:c('Glory'),
   dev:[c('Ateas',{st:'E',vp:3}),c('Kurgans',{st:'E',perm:true,vp:2}),c('City of Gelonus',{st:'E',perm:true,vp:2}),c('Jewellery',{vp:7})]},
 vik:{name:'Vikings',flip:false,ownIns:3,
-  deck:[c('Gothja',{st:'B'}),c('Scandinavia',{cat:'reg',st:'B',perm:true}),c('Progress',{st:'B'}),c('Prosperity'),c('Glory'),c('Erik the Red',{st:'B'}),
+  deck:[c('Gothja',{st:'B'}),c('Scandinavia',{cat:'reg',st:'B',perm:true}),c('Advance',{st:'B'}),c('Prosperity'),c('Glory'),c('Erik the Red',{st:'B'}),
     c('Jomsviking',{st:'B',atk:true}),c('Althing',{st:'B',atk:true}),INS()],
   nat:[c('Iceland',{cat:'reg',st:'B',perm:true}),c('Combs',{st:'B',perm:true,vp:5}),c('Greenland',{cat:'reg',st:'B',perm:true}),c('Faroe Islands',{cat:'reg',st:'B',perm:true}),
     c('Vinland',{cat:'reg',st:'B',perm:true,vp:6}),c('Sagas',{st:'B',perm:true,vp:5}),c('City of Dubh Linn',{st:'B',perm:true,vp:5}),c('Longships',{st:'B',perm:true}),
@@ -227,7 +227,7 @@ async function trainEnd(collapse){const me=await scoreSheet(collapse?'Collapse: 
   dropTR();TR=null;board();const p=$('#prompt');p.innerHTML='<div class="row"><button type="button" class="pri" id="again">New game</button></div>';$('#again').onclick=start}
 function scoreSheet(title){return new Promise(res=>{const p=$('#prompt'),F=[['x1','Points from fixed-value cards'],['x2','Points from star cards (10 at most per card)'],['x3','Points from question-mark cards whose condition is met'],['x4','Number of Unrest cards (−2 each)'],['x5','Other negative points'],['x6','Progress tokens in your reserve']];
   if(window.AUTO)return res(42);
-  p.innerHTML=`<div class="q">${title}</div><div class="hint">Count all your cards: hand, play area, deck, discard pile, History, reserved cards and Power card. Leave out the Nation deck and unpaid Developments.</div><div class="form">
+  p.innerHTML=`<div class="q">${title}</div><div class="hint">Count all your cards: hand, play area, deck, discard pile, History, garrisoned cards and Power card. Leave out the Nation deck and unpaid Developments.</div><div class="form">
    ${F.map(([i,l])=>`<label class="f" for="${i}">${l}<input type="number" id="${i}" min="0" value="0"></label>`).join('')}
    <div>Total: <span class="big" id="xt">0</span> points</div><div class="row"><button type="button" class="pri" id="xok">Confirm my score</button></div></div>`;
   const tot=()=>{const v=i=>Math.max(0,+$('#'+i).value||0);return v('x1')+v('x2')+v('x3')-2*v('x4')-v('x5')+v('x6')};
@@ -353,11 +353,11 @@ async function run(x,ctx){
   case'acq':return !!(await takeFromMarket('acquires',x.c,true));
   case'acqex':{const ok=await ask(`The Bot acquires a ${chip(x.c)} from the Exile pile. Is there one?`,[['Yes',1],['No',0]],'If there are several, it takes the one worth the most points.');if(!ok)return false;
     const r=await cardForm('Describe the Region taken from the Exile pile.',{fixed:x.c});S.deck.unshift(r.card);if(TURN)TURN.took.push(r.card.n);await todo(`${cname(r.card)} goes on top of the Bot's deck. Place it on the "Bot's cards" stack.`);return true}
-  case'inn':{if(await takeFromMarket('innovates',[x.c],false))return true;
+  case'inn':{if(await takeFromMarket('breaks through for',[x.c],false))return true;
     const hasPile=x.c!=='vas';
     const r=await ask(`None ${chip(x.c)} from the Market. ${hasPile?`Take the top face-down card of the deck ${CAT[x.c]}. If that deck is empty, reveal`:'Reveal'} the Main deck cards one by one until the first ${chip(x.c)}, then shuffle the others back in.`,[['I have a card',1],['No card of this category',0,'']]);
     if(!r){log('No card available: the Bot gains 2 Progress instead.');gain({prog:2});return true}
-    const f=await cardForm('Describe the card obtained.',{fixed:x.c});S.deck.unshift(f.card);if(TURN)TURN.found.push(f.card.n);await todo(`The Bot innovates ${cname(f.card)} : the card goes on top of its deck. Place it on the "Bot's cards" stack.`);return true}
+    const f=await cardForm('Describe the card obtained.',{fixed:x.c});S.deck.unshift(f.card);if(TURN)TURN.found.push(f.card.n);await todo(`The Bot breaks through for ${cname(f.card)} : the card goes on top of its deck. Place it on the "Bot's cards" stack.`);return true}
   case'fame':return fameCard('deck');
   case'famearch':return fameCard('hist');
   case'conv':{const n=S.res[x.from];if(!n)return false;S.res[x.from]=0;S.res[x.to]+=n;log(`The Bot spends its ${n} ${chip(x.from)} and gains ${n} ${chip(x.to)}.`);return true}
@@ -384,8 +384,8 @@ async function run(x,ctx){
     return false}
   }return false}
 
-const ROWNAME={ren:'Fame',reg:'Region',tra:'Tradition',vas:'Tributary',civ:'Civilised',B:'Barbarian icon',E:'Empire icon',perm:'permanent card',atk:'Attack',autre:'Other'};
-const matches=(x,k)=>CAT[k]?(x.cat===k||x.cat2===k):k==='B'||k==='E'?x.st===k:k==='perm'?x.perm:k==='atk'?x.atk:k==='autre'?true:norm(x.n)===norm(k);
+const ROWNAME={ren:'Fame',reg:'Region',tra:'Uncivilised',vas:'Tributary',civ:'Civilised',B:'Barbarian icon',E:'Empire icon',perm:'permanent card',atk:'Attack',autre:'Other'};
+const matches=(x,k)=>CAT[k]?(x.cat===k||x.cat2===k):k==='B'||k==='E'?x.st===k:k==='perm'?x.perm:k==='atk'?x.atk:k==='autre'?true:(norm(x.n)===norm(k)||norm(k)==='advance'&&norm(x.n)==='progress');
 async function resolve(x,where){
   log(`${where} : ${x.n}`,'card');
   if(x.cat==='ins'){if(TURN)TURN.ret++;await todo('Unrest: it goes back to the pile. Put a card from the "Bot\'s Unrest" stack back into the common pile.');return}
@@ -449,7 +449,7 @@ function endGame(collapse){drop();REC=null;TURN=null;LOG=[];$('#title').textCont
   log(`The Bot's score: <span class="big">${sc.total}</span> points`,'end');
   log(`${sc.cards} card points (${sc.n} cards in its deck, discard pile, History, Regions in play and slots), ${sc.prog} for Progress, ${sc.r} for its ${S.res.mat+S.res.pop} Materials and Population (1 point per ${sc.div}).`);
   const p=$('#prompt'),F=[['x1','Points from fixed-value cards'],['x2','Points from star cards (10 at most per card)'],['x3','Points from question-mark cards whose condition is met'],['x4','Number of Unrest cards (−2 each)'],['x5','Other negative points'],['x6','Progress tokens in your reserve']];
-  p.innerHTML=`<div class="q">Your score sheet</div><div class="hint">Count all your cards: hand, play area, deck, discard pile, History, reserved cards and Power card. Leave out the Nation deck and unpaid Developments.</div><div class="form">
+  p.innerHTML=`<div class="q">Your score sheet</div><div class="hint">Count all your cards: hand, play area, deck, discard pile, History, garrisoned cards and Power card. Leave out the Nation deck and unpaid Developments.</div><div class="form">
    ${F.map(([i,l])=>`<label class="f" for="${i}">${l}<input type="number" id="${i}" min="0" value="0"></label>`).join('')}
    <div>Total: <span class="big" id="xt">0</span> points</div><div class="row"><button type="button" class="pri" id="xok">Confirm my score</button></div></div>`;
   const tot=()=>{const v=i=>Math.max(0,+$('#'+i).value||0);return v('x1')+v('x2')+v('x3')-2*v('x4')-v('x5')+v('x6')};

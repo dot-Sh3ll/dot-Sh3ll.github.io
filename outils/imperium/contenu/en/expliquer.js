@@ -23,26 +23,26 @@ ecrans:[
  pl:'A small pitfall to flag',
  piege:'Only Progress replaces another resource. Population never pays for Materials, and Materials never pay for Population.'},
 {t:'Your turn: a single order',
- dire:'“Players take turns, going clockwise. On your turn, you will announce a single order out of three, resolve it, then do your Cleanup. Nearly always, your order will be Activation: it is the one that lets you play your cards. The other two, Research and Pacify, take your whole turn: I’ll tell you what they are for in a moment, once we have talked about the Market and Unrest. And when everyone has played, the round will close with the Solstice: each player will resolve the Solstice effects on their cards. But that, I’ll show you at the end of the first round.”',
- html:`<div class="flow ligne"><div>Announce an order<small>a single one, out of three</small></div><span aria-hidden="true">→</span><div>Resolve it<small>Activation, nearly always</small></div><span aria-hidden="true">→</span><div>Cleanup<small>at the end of every turn</small></div></div>
- <div class="duo"><div><h3>Three orders</h3><p>Activation, Research, Pacify.</p></div><div><h3>End of the round</h3><p>When everyone has played: the Solstice.</p></div></div>`,
+ dire:'“Players take turns, going clockwise. On your turn, you will announce a single order out of three, resolve it, then do your Cleanup. Nearly always, your order will be Activate: it is the one that lets you play your cards. The other two, Innovate and Revolt, take your whole turn: I’ll tell you what they are for in a moment, once we have talked about the Market and Unrest. And when everyone has played, the round will close with the Solstice: each player will resolve the Solstice effects on their cards. But that, I’ll show you at the end of the first round.”',
+ html:`<div class="flow ligne"><div>Announce an order<small>a single one, out of three</small></div><span aria-hidden="true">→</span><div>Resolve it<small>Activate, nearly always</small></div><span aria-hidden="true">→</span><div>Cleanup<small>at the end of every turn</small></div></div>
+ <div class="duo"><div><h3>Three orders</h3><p>Activate, Innovate, Revolt.</p></div><div><h3>End of the round</h3><p>When everyone has played: the Solstice.</p></div></div>`,
  pl:'A small pitfall to flag',
- piege:'Research and Pacify take your whole turn: no Action, no Exhaust ability.'},
-{t:'Activation: 3 Actions, 5 Exhaust tokens',
- dire:'“With the Activation order, you will have two kinds of tokens, to use in whatever order you like. First your 3 Action tokens: an Action is most often playing a card from your hand. You remove an Action token from your State card, resolve the card’s text, then it goes to your discard pile… except permanent cards, like your Regions, which stay in play in front of you. Three tokens, so usually three cards played. Then your 5 Exhaust tokens, and those cost you no Action: you place one on a card in play to use its Exhaust ability. Once per turn per card: yes, an exhausted card has given all it had.”',
+ piege:'Innovate and Revolt take your whole turn: no Action, no Exhaust ability.'},
+{t:'Activate: 3 Actions, 5 Exhaust tokens',
+ dire:'“With the Activate order, you will have two kinds of tokens, to use in whatever order you like. First your 3 Action tokens: an Action is most often playing a card from your hand. You remove an Action token from your State card, resolve the card’s text, then it goes to your discard pile… except permanent cards, like your Regions, which stay in play in front of you. Three tokens, so usually three cards played. Then your 5 Exhaust tokens, and those cost you no Action: you place one on a card in play to use its Exhaust ability. Once per turn per card: yes, an exhausted card has given all it had.”',
  html:`<div class="duo"><div><h3>3 Action tokens</h3><p>An Action = playing a card from your hand: remove a token, resolve the card's text.</p></div><div><h3>5 Exhaust tokens</h3><p>Without spending an Action: place a token on a card in play, for its Exhaust ability.</p></div></div>
  <p class="big1">Both, in whatever order you like.</p>`,
  pl:'A small pitfall to flag',
  piege:'The same card can only be Exhausted once per turn: one Exhaust token per card, and only if you still have one on your State card.'},
-{t:'The Market: Acquire or Innovate',
- dire:'“In the middle of the table, the Market: five visible cards, always five. And look closely: under each card, except under Regions, an Unrest card is tucked. You don’t help yourself freely at the Market: your cards are what let you take a card there, and their text tells you whether you Acquire or Innovate. To Acquire is to take the card… with the Unrest tucked under it. Yes, a nation that grows fast creates disorder. To Innovate is to take it without the Unrest. Either way, it goes into your hand, and you gain the resources placed on it. And the Research order, remember? Well, that is the other way: you will discard your whole hand, and Innovate one card.”',
- html:`<p class="big1">Your cards are what make you take a Market card. Their text says: Acquire or Innovate.</p>
- <div class="trio"><div><h3>Acquire</h3><p>The card, its resources, and the Unrest tucked under it.</p></div><div><h3>Innovate</h3><p>The card and its resources. The Unrest goes back to the pile.</p></div><div><h3>Or the Research order</h3><p>Discard your whole hand, then Innovate one card.</p></div></div>`,
+{t:'The Market: Acquire or Break through',
+ dire:'“In the middle of the table, the Market: five visible cards, always five. And look closely: under each card, except under Regions, an Unrest card is tucked. You don’t help yourself freely at the Market: your cards are what let you take a card there, and their text tells you whether you Acquire or Break through. To Acquire is to take the card… with the Unrest tucked under it. Yes, a nation that grows fast creates disorder. To Break through is to take it without the Unrest. Either way, it goes into your hand, and you gain the resources placed on it. And the Innovate order, remember? Well, that is the other way: you will discard your whole hand, and Break through for one card.”',
+ html:`<p class="big1">Your cards are what make you take a Market card. Their text says: Acquire or Break through.</p>
+ <div class="trio"><div><h3>Acquire</h3><p>The card, its resources, and the Unrest tucked under it.</p></div><div><h3>Break through</h3><p>The card and its resources. The Unrest goes back to the pile.</p></div><div><h3>Or the Innovate order</h3><p>Discard your whole hand, then Break through for one card.</p></div></div>`,
  pl:'A small pitfall to flag',
- piege:'You don’t leave the Unrest in the Market: to Acquire is to take it with the card. To avoid it, you must Innovate.'},
+ piege:'You don’t leave the Unrest in the Market: to Acquire is to take it with the card. To avoid it, you must Break through.'},
 {t:'Unrest',
- dire:'“Let’s talk about this Unrest: it is your nation’s internal disorder. Unrest cards are useless, and they clog your deck. There are three ways to get rid of them: play the Unrest card, as an Action, paying the cost written on it; or use a card that tells you to return one; or else the Pacify order, which I promised to come back to. It will take your whole turn, but you will return to the pile, without paying anything, all the Unrest in your hand. And that Unrest pile, keep an eye on it: every new Market card gets one, except Regions, and the pile melts away. What happens when it is empty… I’ll explain later. But you’d rather it didn’t empty.”',
- html:`<div class="trio"><div><h3>Play it</h3><p>An Action, then 3 Materials, or 1 Population, or 2 discarded cards.</p></div><div><h3>A card effect</h3><p>“Return an Unrest card”: without paying the Unrest's cost.</p></div><div><h3>Pacify order</h3><p>Return all the Unrest in your hand, without paying anything.</p></div></div>`,
+ dire:'“Let’s talk about this Unrest: it is your nation’s internal disorder. Unrest cards are useless, and they clog your deck. There are three ways to get rid of them: play the Unrest card, as an Action, paying the cost written on it; or use a card that tells you to return one; or else the Revolt order, which I promised to come back to. It will take your whole turn, but you will return to the pile, without paying anything, all the Unrest in your hand. And that Unrest pile, keep an eye on it: every new Market card gets one, except Regions, and the pile melts away. What happens when it is empty… I’ll explain later. But you’d rather it didn’t empty.”',
+ html:`<div class="trio"><div><h3>Play it</h3><p>An Action, then 3 Materials, or 1 Population, or 2 discarded cards.</p></div><div><h3>A card effect</h3><p>“Return an Unrest card”: without paying the Unrest's cost.</p></div><div><h3>Revolt order</h3><p>Return all the Unrest in your hand, without paying anything.</p></div></div>`,
  pl:'A small pitfall to flag',
  piege:'Playing an Unrest card isn’t free: it takes one of your Actions, on top of the cost written on it.'},
 {t:'Cleanup',
@@ -74,19 +74,19 @@ plus:[
 ['Already 5 cards or more in hand','At the Cleanup of whoever has them.'],
 ['Solstice effects','At the end of the first round.'],
 ['Free Action, gaining an Action','At the first card that mentions them.'],
-['Innovating a face-down card','When no visible card suits.'],
-['Recall, Reserve, putting a card into History','At the first card that carries these words.'],
+['Breaking through for a face-down card','When no visible card suits.'],
+['Recall, Garrison, putting a card into History','At the first card that carries these words.'],
 ['Attacks','At the first card marked with the Attack icon.'],
 ['Exile and Exchange','At the first card that asks for it.'],
 ['The 10-point cap on star cards','At the first star card gained.'],
 ['King of Kings','When it is the only card left in the Fame deck.'],
 ['Carthaginians, Celts, Vikings: their special rules','Only if someone plays one of these nations.'],
 ['Solo against the Bot, and the variants','Only if you play them.']],
-aide:`<div><h3>Your turn</h3><ul><li>A single order: Activation, Research or Pacify.</li><li>Then Cleanup.</li><li>When everyone has played: the Solstice.</li></ul></div>
-<div><h3>Activation</h3><ul><li>3 Action tokens: an Action = playing a card from your hand.</li><li>5 Exhaust tokens, without spending an Action: one per card in play, per turn.</li><li>A cost is never paid by half.</li></ul></div>
+aide:`<div><h3>Your turn</h3><ul><li>A single order: Activate, Innovate or Revolt.</li><li>Then Cleanup.</li><li>When everyone has played: the Solstice.</li></ul></div>
+<div><h3>Activate</h3><ul><li>3 Action tokens: an Action = playing a card from your hand.</li><li>5 Exhaust tokens, without spending an Action: one per card in play, per turn.</li><li>A cost is never paid by half.</li></ul></div>
 <div><h3>Paying</h3><ul><li>1 ${G} = 1 ${P}, or 2 ${M}, with no change given.</li><li>Only your reserve pays, not the resources placed on a card.</li></ul></div>
-<div><h3>Market</h3><ul><li><b>Acquire</b>: the card, its resources and the Unrest under it.</li><li><b>Innovate</b>: the card and its resources, without the Unrest.</li><li><b>Research</b>: discard your hand, Innovate one card.</li></ul></div>
-<div><h3>Unrest</h3><ul><li>Play it: an Action, then 3 Materials, 1 Population or 2 discarded cards.</li><li><b>Pacify</b>: all the Unrest in your hand, without paying anything.</li></ul></div>
+<div><h3>Market</h3><ul><li><b>Acquire</b>: the card, its resources and the Unrest under it.</li><li><b>Break through</b>: the card and its resources, without the Unrest.</li><li><b>Innovate</b>: discard your hand, Break through for one card.</li></ul></div>
+<div><h3>Unrest</h3><ul><li>Play it: an Action, then 3 Materials, 1 Population or 2 discarded cards.</li><li><b>Revolt</b>: all the Unrest in your hand, without paying anything.</li></ul></div>
 <div><h3>Cleanup</h3><ol><li>1 Progress from the supply onto a Market card.</li><li>Tokens taken back.</li><li>Discard freely.</li><li>Draw up to 5 cards.</li></ol></div>
 <div><h3>Empty deck</h3><ul><li>Before shuffling: a Nation card, then the Accession (Empire), then a paid Development.</li><li>Barbarian or Empire card: playable from your hand if your State card shows the same side.</li></ul></div>
 <div><h3>Glory</h3><ul><li>Abandon three Regions in play to gain a Fame card.</li><li>Replaying them will cost Actions.</li></ul></div>

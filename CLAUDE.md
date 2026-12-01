@@ -278,6 +278,12 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   `ALIAS`, situations réussies recopiées ; ajouts `q`, `fin`, `rate`, `connu`, `vu`. Schémas : `OU` d'Imperium cherche le titre `h1` de l'étape.
   Écart 1 du plan fait (« Comment suivre ce tutoriel »). Une question des chapitres renvoyait à la précédente (« la même carte ») : contexte ajouté par `PARC.qsit`.
   02/12/2026 (Paul) : quiz `['bases',0]` (« 4 Matériaux, 2 Matériaux et 1 Progrès ») retiré de l'étape `ressources`, redondant avec la situation `decouvrir:0` ; réponses enregistrées décalées une fois (`store.vRes`).
+- **Imperium, termes anglais officiels (02/12/2026, retour d'un joueur anglophone, vérifiés sur les livrets Osprey)** : l'anglais suivait jusque-là une traduction maison.
+  Désormais : ordres **Activate**, **Innovate**, **Revolt** (plus « Activation », « Research », « Pacify ») ; au Marché **Acquire** et **Break through** (« break through for a Region »,
+  plus « Innovate ») ; **Uncivilised** (plus « Tradition ») ; **Garrison / Garrisoned** pour glisser une carte sous une autre (« reserve » reste la réserve de jetons) ;
+  carte de départ **Advance** (plus « Progress » ; la ressource reste Progress). Fait dans `contenu/en/*.js`, le bloc anglais de `schemas.py` et `imperium-fiches/en.py` (PDF régénérés).
+  Le bot solo reconnaît encore « Progress » dans une partie enregistrée avant la correction (`matches` de `solo.js`). Le français n'a pas changé. Les noms de cartes
+  « Celtic Innovation » et « Greek Innovation » sont gardés. Non signalé, laissé tel quel : « Countdown » (le livret dit « Scoring ») et « Cleanup » (« Clean up »).
 - **« Mini-quiz avant d'y rejouer » (EN « Mini-quiz before you play again »)** : nouveau nom de l'entrée « Avant de jouer » (`avant-de-jouer`, adresse inchangée) dans les quatre tutoriels, demande de Paul du 02/12/2026 (`PARC…av.t` et, pour Mage Knight, `PARC.e['avant-de-jouer'].t`).
 - **« Vous avez déjà joué à ce jeu ? » replié et jamais rouvert au chargement (demande de Paul, 02/12/2026 ; remplace « ouvert par défaut » partout ci-dessus)** : dans les quatre
   tutoriels, la section reste en tête du sommaire mais repliée ; si la dernière étape ouverte était `reprise` ou `avant-de-jouer`, le chargement reprend à la

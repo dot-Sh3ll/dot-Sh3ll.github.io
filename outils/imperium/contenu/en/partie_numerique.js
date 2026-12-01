@@ -5,186 +5,186 @@ const ICN={prod:'Production',eau:'Water',fert:'Fertile',ville:'City',metro:'Metr
 const TXT_INS='Choose: pay 1 Population OR discard 2 cards OR pay 3 Materials. If you do, return this card to the Unrest pile.';
 const DINS=()=>mk('Unrest',{cat:'ins',vp:-2,t:TXT_INS});
 const DPROSP='All players MAY draw 1 card. Choose: gain 1 Material per Production icon OR gain 1 Population per Region you have in play.';
-const GLOIRE='This card can\'t be reserved. Abandon 3 Regions to look at up to 2 Fame cards. Keep one of them and put the other back on the Fame deck.';
-const PROG='Choose: pay 3 Materials to acquire a Tradition or a Civilised OR pay 5 Materials to innovate a Tradition or Civilised.';
-const CONQ='Choose: pay 2 Population to acquire a Region or a Tributary OR pay 3 Population to innovate a Region or Tributary.';
+const GLOIRE='This card can\'t be garrisoned. Abandon 3 Regions to look at up to 2 Fame cards. Keep one of them and put the other back on the Fame deck.';
+const PROG='Choose: pay 3 Materials to acquire an Uncivilised or a Civilised OR pay 5 Materials to break through for an Uncivilised or Civilised.';
+const CONQ='Choose: pay 2 Population to acquire a Region or a Tributary OR pay 3 Population to break through for a Region or Tributary.';
 const MYNAT={rom:{name:'Romans',
   power:{n:'Romans',t:'Passive: each time you look at any number of cards from the Fame deck, look at 1 extra card then gain 1 Progress.',vt:'s',vtx:'1 VP per 4 Population'},
-  deck:()=>[mk('Glory',{t:'This card can\'t be reserved. Abandon 3 Regions to look at up to 2 Fame cards. Keep one of them and put the other back on the Fame deck.',glory:true}),
+  deck:()=>[mk('Glory',{t:'This card can\'t be garrisoned. Abandon 3 Regions to look at up to 2 Fame cards. Keep one of them and put the other back on the Fame deck.',glory:true}),
     mk('Prosperity',{t:DPROSP}),
-    mk('Progress',{st:'B',t:'Choose: pay 3 Materials to acquire a Tradition or a Civilised OR pay 5 Materials to innovate a Tradition or Civilised.'}),
-    mk('Conquer',{st:'B',t:'Choose: pay 2 Population to acquire a Region or a Tributary OR pay 3 Population to innovate a Region or Tributary.'}),
-    mk('Triumvirate',{st:'B',t:'Innovate a Tradition. Put Triumvirate into your History.'}),
+    mk('Advance',{st:'B',t:'Choose: pay 3 Materials to acquire an Uncivilised or a Civilised OR pay 5 Materials to break through for an Uncivilised or Civilised.'}),
+    mk('Conquer',{st:'B',t:'Choose: pay 2 Population to acquire a Region or a Tributary OR pay 3 Population to break through for a Region or Tributary.'}),
+    mk('Triumvirate',{st:'B',t:'Break through for an Uncivilised. Put Triumvirate into your History.'}),
     mk('City of Rome',{perm:true,ic:['ville'],t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
-    mk('Dalmatia',{cat:'reg',perm:true,ic:['prod'],t:'Gain 1 Population. You MAY reserve 1 card.'}),
+    mk('Dalmatia',{cat:'reg',perm:true,ic:['prod'],t:'Gain 1 Population. You MAY garrison 1 card.'}),
     mk('Roman Expansion',{st:'B',atk:true,t:'Acquire a Region. You MAY acquire a Region again. Each other player recalls a Region. Put Roman Expansion into your History.'}),
     DINS(),DINS()],
   nat:()=>[mk('Prosperity',{t:DPROSP}),
     mk('Bread and Circuses',{perm:true,t:'Solstice: discard 1 card. You MAY return an Unrest. You MAY return an Unrest from your discard pile.'}),
-    mk('Gallia Aquitania',{cat:'reg',perm:true,ic:['prod','fert'],t:'You MAY reserve 1 card.'}),
-    mk('Raetia',{cat:'reg',perm:true,ic:['prod','eau'],t:'Gain 1 Material. You MAY reserve 1 card.'}),DINS()],
+    mk('Gallia Aquitania',{cat:'reg',perm:true,ic:['prod','fert'],t:'You MAY garrison 1 card.'}),
+    mk('Raetia',{cat:'reg',perm:true,ic:['prod','eau'],t:'Gain 1 Material. You MAY garrison 1 card.'}),DINS()],
   adv:()=>mk('Julius Caesar',{st:'E',adv:true,t:'Free action. Choose: draw 2 cards OR you MAY acquire a Region or a Tributary. Put Julius Caesar into your History.'}),
-  dev:()=>[mk('Military Genius',{st:'E',atk:true,vp:3,cost:{mat:4,pop:1},t:'Each other player discards 2 cards. You MAY innovate a Tradition.'}),
+  dev:()=>[mk('Military Genius',{st:'E',atk:true,vp:3,cost:{mat:4,pop:1},t:'Each other player discards 2 cards. You MAY break through for an Uncivilised.'}),
     mk('Roman Invasion',{st:'E',atk:true,vp:2,cost:{pop:3},t:'You MAY acquire a Region or a Tributary. Each other player abandons a Region.'}),
     mk('Legions',{st:'E',perm:true,vp:2,cost:{pop:3},t:'Passive: increase your hand size by 1. Your Conquer cards lose the Barbarian icon.'}),
-    mk('The Senate',{st:'E',vp:3,cost:{mat:4},t:'You MAY acquire a Tradition. You MAY put 1 card from your hand into your History.'}),
+    mk('The Senate',{st:'E',vp:3,cost:{mat:4},t:'You MAY acquire an Uncivilised. You MAY put 1 card from your hand into your History.'}),
     mk('Rome, the Eternal City',{st:'E',perm:true,ic:['metro'],vp:4,cost:{mat:3,pop:3},t:'Can only be played if City of Rome is in play. Put City of Rome into your History. Solstice: Choose: gain 1 Material OR gain 1 Population OR draw 1 card.'}),
-    mk('Emperor Trajan',{st:'E',vt:'s',vp:5,vtx:'1 VP per 3 Population',cost:{mat:2,pop:1},t:'Acquire a Tradition, a Civilised, a Region or a Tributary. Put Emperor Trajan into your History.'})]},
+    mk('Emperor Trajan',{st:'E',vt:'s',vp:5,vtx:'1 VP per 3 Population',cost:{mat:2,pop:1},t:'Acquire an Uncivilised, a Civilised, a Region or a Tributary. Put Emperor Trajan into your History.'})]},
 car:{name:'Carthaginians',
   power:{n:'Carthaginians',t:'Passive: when you must place 1 Progress on a Market card, place 2 Materials on that card instead.',vt:'s',vtx:'1 VP per 3 Materials'},
-  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Prosperity',{t:DPROSP}),mk('Progress',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),
+  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Prosperity',{t:DPROSP}),mk('Advance',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),
     mk('Dido, Queen of Carthage',{st:'B',t:'Gain 1 Population. You MAY acquire a Region and play it as a Free action. Put Dido into your History.'}),
     mk('Carthaginian Merchants',{st:'B',t:'Free action. Add 1 Material onto a Market card. You MAY put 1 card from your hand or discard pile into your History.'}),
-    mk('Balearic Islands',{cat:'reg',perm:true,ic:['prod','prod','eau'],t:'You MAY reserve 1 card.'}),
-    mk('Mauretania',{cat:'reg',perm:true,ic:['prod'],t:'Gain 2 Materials. You MAY reserve 1 card.'}),DINS(),DINS()],
-  nat:()=>[mk('Prosperity',{t:DPROSP}),mk('Progress',{st:'B',t:PROG}),
+    mk('Balearic Islands',{cat:'reg',perm:true,ic:['prod','prod','eau'],t:'You MAY garrison 1 card.'}),
+    mk('Mauretania',{cat:'reg',perm:true,ic:['prod'],t:'Gain 2 Materials. You MAY garrison 1 card.'}),DINS(),DINS()],
+  nat:()=>[mk('Prosperity',{t:DPROSP}),mk('Advance',{st:'B',t:PROG}),
     mk('Caravans',{perm:true,t:'Exhaust: pay 3 Materials and discard 1 card to acquire 1 Market card that has Materials on it.'}),
-    mk('Iberia',{cat:'reg',perm:true,ic:['prod','fert'],t:'You MAY reserve 1 card.'}),mk('Berbers',{cat:'vas',t:'Gain 2 Population.'})],
+    mk('Iberia',{cat:'reg',perm:true,ic:['prod','fert'],t:'You MAY garrison 1 card.'}),mk('Berbers',{cat:'vas',t:'Gain 2 Population.'})],
   adv:()=>mk('City of Carthage',{perm:true,ic:['ville'],adv:true,t:'Solstice: you MAY discard 1 card to Choose: gain 1 Material OR gain 1 Population OR draw 1 card.'}),
-  dev:()=>[mk('Hannibal',{st:'E',vp:4,cost:{pop:4},t:'You MAY acquire a Tradition, a Civilised, a Region or a Tributary. You MAY draw 1 card. You MAY recover 1 card from your History. Put Hannibal into your History.'}),
-    ...[0,1].map(()=>mk('Elephants',{st:'E',atk:true,vp:2,cost:{pop:3},t:'Each other player abandons a Region. You MAY innovate a Region or Tributary. Put these Elephants into your History.'})),
+  dev:()=>[mk('Hannibal',{st:'E',vp:4,cost:{pop:4},t:'You MAY acquire an Uncivilised, a Civilised, a Region or a Tributary. You MAY draw 1 card. You MAY recover 1 card from your History. Put Hannibal into your History.'}),
+    ...[0,1].map(()=>mk('Elephants',{st:'E',atk:true,vp:2,cost:{pop:3},t:'Each other player abandons a Region. You MAY break through for a Region or Tributary. Put these Elephants into your History.'})),
     mk('Merchant Ships',{st:'E',perm:true,vp:4,cost:{mat:4,pop:1},t:'Exhaust: you MAY recall a Water Region or a Fertile Region to acquire 1 Market card that has Materials on it.'}),
     mk('Monopoly',{st:'E',atk:true,vt:'s',vp:5,vtx:'1 VP per 5 Materials',cost:{mat:7},t:'Gain 2 Materials and draw 1 card. Give each other player 1 card from your hand or discard pile.'}),
-    mk('Hegemony',{st:'E',vp:2,cost:{mat:3,pop:1},t:'Pay 2 Materials to acquire a Tradition, a Civilised, a Region or a Tributary. Each player MAY draw 1 card.'})]},
+    mk('Hegemony',{st:'E',vp:2,cost:{mat:3,pop:1},t:'Pay 2 Materials to acquire an Uncivilised, a Civilised, a Region or a Tributary. Each player MAY draw 1 card.'})]},
 cel:{name:'Celts',
-  power:{n:'Celts',vt:'s',vtx:'1 VP per Tradition',t:'Exhaust: when you acquire or innovate a Tradition, exhaust Celts, then each other player recovers an Unrest.'},
-  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Progress',{st:'B',t:PROG}),
-    mk('Druids',{t:'Choose: gain 1 Progress OR pay 1 Population to innovate a Tradition OR return an Unrest to gain 1 Population.'}),
+  power:{n:'Celts',vt:'s',vtx:'1 VP per Uncivilised card',t:'Exhaust: when you acquire or break through for an Uncivilised, exhaust Celts, then each other player recovers an Unrest.'},
+  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Advance',{st:'B',t:PROG}),
+    mk('Druids',{t:'Choose: gain 1 Progress OR pay 1 Population to break through for an Uncivilised OR return an Unrest to gain 1 Population.'}),
     mk('Cattle Raid',{st:'B',atk:true,t:'Gain 2 Materials. Steal 1 Material from each player with at least one Region in play. Steal 1 Progress from each player who is an Empire.'}),
-    mk('Celtica',{cat:'reg',perm:true,ic:['prod'],t:'You MAY recover 1 card from your discard pile and place it on top of your deck. You MAY reserve 1 card.'}),
+    mk('Celtica',{cat:'reg',perm:true,ic:['prod'],t:'You MAY recover 1 card from your discard pile and place it on top of your deck. You MAY garrison 1 card.'}),
     mk('Boudica',{st:'B',atk:true,t:'Gain 1 Progress. Each other player abandons a Region. Put Boudica into your History.'}),
     mk('Cauldron of Cerridwen',{perm:true,t:'Exhaust: pay 1 Progress to gain 2 Population.'}),
     mk('Conquer',{st:'B',t:CONQ}),DINS(),DINS()],
   nat:()=>[mk('Conquer',{st:'B',t:CONQ}),
-    mk('Gallia Belgica',{cat:'reg',perm:true,ic:['eau'],t:'You MAY draw 1 card. You MAY reserve 1 card.'}),
-    mk('Hibernia',{cat:'reg',perm:true,ic:['fert'],t:'You MAY recover 1 card from your discard pile. You MAY reserve 1 card.'}),
-    mk('Armorica',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY reserve 1 card.'}),
-    mk('Britannia',{cat:'reg',perm:true,ic:['prod','fert'],t:'You MAY reserve 1 card.'}),DINS()],
+    mk('Gallia Belgica',{cat:'reg',perm:true,ic:['eau'],t:'You MAY draw 1 card. You MAY garrison 1 card.'}),
+    mk('Hibernia',{cat:'reg',perm:true,ic:['fert'],t:'You MAY recover 1 card from your discard pile. You MAY garrison 1 card.'}),
+    mk('Armorica',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY garrison 1 card.'}),
+    mk('Britannia',{cat:'reg',perm:true,ic:['prod','fert'],t:'You MAY garrison 1 card.'}),DINS()],
   adv:()=>mk('Celtic Gold',{adv:true,t:'Each other player gains 1 Material. Gain 4 Materials per Fertile icon in your play area.'}),
   dev:()=>[mk('Chain Mail',{st:'E',perm:true,vp:4,cost:{mat:3,pop:1},t:'Passive: gain 1 Progress when you play an Attack.'}),
-    mk('Vercingetorix',{st:'E',vt:'s',vp:5,vtx:'1 VP per Tradition',cost:{mat:4},t:'You MAY acquire a Tradition, a Civilised, a Region or a Tributary. Put Vercingetorix into your History.'}),
-    mk('Celtic Innovation',{st:'E',atk:true,vp:4,cost:{mat:2,pop:2},t:'You MAY acquire a Tradition or a Civilised. Each other player recovers an Unrest.'}),
+    mk('Vercingetorix',{st:'E',vt:'s',vp:5,vtx:'1 VP per Uncivilised card',cost:{mat:4},t:'You MAY acquire an Uncivilised, a Civilised, a Region or a Tributary. Put Vercingetorix into your History.'}),
+    mk('Celtic Innovation',{st:'E',atk:true,vp:4,cost:{mat:2,pop:2},t:'You MAY acquire an Uncivilised or a Civilised. Each other player recovers an Unrest.'}),
     mk('Ogham Script',{st:'E',perm:true,vp:4,cost:{mat:2,pop:2},t:'Passive: increase your hand size by 1. Exhaust: you MAY put 1 card from your hand into your History. You MAY put 1 card from your discard pile into your History.'}),
     mk('Chariots',{st:'E',perm:true,vp:4,cost:{pop:3},t:'Passive: you may acquire an exiled Region. Your Conquer cards and your Attacks lose the Barbarian icon.'})]},
 gre:{name:'Greeks',
-  power:{n:'Greeks',vt:'s',vtx:'1 VP per 7 cards',t:'Exhaust: spend 2 Actions to innovate a Tradition or Civilised.'},
-  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Progress',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),
+  power:{n:'Greeks',vt:'s',vtx:'1 VP per 7 cards',t:'Exhaust: spend 2 Actions to break through for an Uncivilised or Civilised.'},
+  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Advance',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),
     mk('Colonists',{st:'B',t:'Choose: pay 1 Population to acquire a Region OR gain 1 Progress OR return an Unrest.'}),
     mk('Greek Mercenaries',{atk:true,t:'Gain 1 Progress. Draw 1 card. Steal 2 Materials from each other player. Each other player gains 1 Population.'}),
     mk('City of Sparta',{st:'B',perm:true,ic:['ville'],t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
-    mk('Peloponnese',{cat:'reg',perm:true,ic:['prod','eau'],t:'Gain 1 Population. You MAY reserve 1 card.'}),
-    mk('Pholoe Forest',{cat:'reg',perm:true,ic:['prod'],t:'You MAY reserve 1 card.'}),DINS(),DINS()],
+    mk('Peloponnese',{cat:'reg',perm:true,ic:['prod','eau'],t:'Gain 1 Population. You MAY garrison 1 card.'}),
+    mk('Pholoe Forest',{cat:'reg',perm:true,ic:['prod'],t:'You MAY garrison 1 card.'}),DINS(),DINS()],
   nat:()=>[mk('City of Athens',{perm:true,ic:['ville'],t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
-    mk('Plains of Thessaly',{cat:'reg',perm:true,ic:['prod'],t:'Gain 1 Material. You MAY reserve 1 card.'}),DINS()],
+    mk('Plains of Thessaly',{cat:'reg',perm:true,ic:['prod'],t:'Gain 1 Material. You MAY garrison 1 card.'}),DINS()],
   adv:()=>mk('Olympic Games',{adv:true,t:'Draw 2 cards. Put 1 card from your hand into your History.'}),
   dev:()=>[mk('Lighthouse',{st:'E',perm:true,vp:3,cost:{mat:5},t:'Exhaust: Choose: recover an Attack from your discard pile and place it on top of your deck OR exchange 1 exiled card with 1 Market card.'}),
     mk('Direct Democracy',{st:'E',perm:true,vp:3,cost:{mat:3,pop:2},t:'Passive: playing your Unrest costs you 1 less Material or 1 less card to discard (minimum 1). Exhaust: play an Unrest as a Free action.'}),
-    mk('Science',{st:'E',perm:true,vp:3,cost:{mat:3,pop:2},t:'Passive: increase your hand size by 1. Your Progress cards lose the Barbarian icon.'}),
-    mk('Philosophy',{st:'E',vt:'s',vp:5,vtx:'1 VP per 5 cards',cost:{mat:6},t:'Abandon a permanent card (other than a Region) to innovate a Tradition or Civilised.'}),
-    mk('Greek Innovation',{st:'E',atk:true,vp:3,cost:{mat:3,pop:2},t:'Place 2 cards from your hand on top of your deck to acquire a Tradition, a Civilised, a Region or a Tributary. Each other player recalls a permanent card.'}),
+    mk('Science',{st:'E',perm:true,vp:3,cost:{mat:3,pop:2},t:'Passive: increase your hand size by 1. Your Advance cards lose the Barbarian icon.'}),
+    mk('Philosophy',{st:'E',vt:'s',vp:5,vtx:'1 VP per 5 cards',cost:{mat:6},t:'Abandon a permanent card (other than a Region) to break through for an Uncivilised or Civilised.'}),
+    mk('Greek Innovation',{st:'E',atk:true,vp:3,cost:{mat:3,pop:2},t:'Place 2 cards from your hand on top of your deck to acquire an Uncivilised, a Civilised, a Region or a Tributary. Each other player recalls a permanent card.'}),
     mk('City of Corinth',{st:'E',perm:true,ic:['ville'],vp:3,cost:{mat:3,pop:2},t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR 1 Material OR draw 1 card.'}),
-    mk('Pericles',{st:'E',vp:3,cost:{mat:3,pop:2},t:'Free action. Acquire a Tradition, a Civilised, a Region or a Tributary. Put Pericles into your History.'}),
+    mk('Pericles',{st:'E',vp:3,cost:{mat:3,pop:2},t:'Free action. Acquire an Uncivilised, a Civilised, a Region or a Tributary. Put Pericles into your History.'}),
     mk('Greek Prosperity',{st:'E',vp:2,cost:{mat:2,pop:2},t:'Choose: gain 1 Material per Production icon OR gain 1 Population per Region OR draw a card per City and Metropolis icon you have in play.'})]},
 mac:{name:'Macedonians',
   power:{n:'Macedonians',vt:'s',vtx:'1 VP per 2 Regions',t:'Passive: when you play a Region from your discard pile, gain 2 Materials.'},
-  deck:()=>[mk('Philip II',{st:'B',t:'Acquire a Tradition, a Civilised, a Region or a Tributary. Put Philip II into your History.'}),
-    mk('Conquer',{st:'B',t:CONQ}),mk('Conquer',{st:'B',t:CONQ}),mk('Progress',{st:'B',t:PROG}),
+  deck:()=>[mk('Philip II',{st:'B',t:'Acquire an Uncivilised, a Civilised, a Region or a Tributary. Put Philip II into your History.'}),
+    mk('Conquer',{st:'B',t:CONQ}),mk('Conquer',{st:'B',t:CONQ}),mk('Advance',{st:'B',t:PROG}),
     mk('Phalanx',{perm:true,t:'Exhaust: spend 1 Action to play a Region from your discard pile.'}),
-    mk('Orestis',{cat:'reg',perm:true,t:'Gain 2 Materials. You MAY reserve 1 card.'}),
-    mk('Aliakmon Valley',{cat:'reg',perm:true,ic:['fert','eau'],t:'Gain 1 Population. You MAY reserve 1 card.'}),
-    mk('Pelagonia',{cat:'reg',perm:true,ic:['fert'],t:'Gain 1 Population. You MAY reserve 1 card.'}),DINS(),DINS(),DINS()],
+    mk('Orestis',{cat:'reg',perm:true,t:'Gain 2 Materials. You MAY garrison 1 card.'}),
+    mk('Aliakmon Valley',{cat:'reg',perm:true,ic:['fert','eau'],t:'Gain 1 Population. You MAY garrison 1 card.'}),
+    mk('Pelagonia',{cat:'reg',perm:true,ic:['fert'],t:'Gain 1 Population. You MAY garrison 1 card.'}),DINS(),DINS(),DINS()],
   nat:()=>[mk('Prosperity',{t:DPROSP}),
     mk('Uxians',{cat:'vas',atk:true,t:'Steal 2 Materials from each other player. You MAY return 1 used Exhaust token to your State card.'}),
     mk('Glory',{t:GLOIRE,glory:true})],
-  adv:()=>mk('Alexander',{adv:true,t:'Draw 1 card. You MAY innovate a Region or Tributary. Put Alexander into your History.'}),
+  adv:()=>mk('Alexander',{adv:true,t:'Draw 1 card. You MAY break through for a Region or Tributary. Put Alexander into your History.'}),
   dev:()=>[mk('Mosaics',{st:'E',perm:true,vp:3,cost:{mat:4,pop:1},t:'Exhaust: pay 1 Material to recover 1 card from your discard pile.'}),
     mk('Alexander the Great',{st:'E',vp:4,cost:{mat:4,pop:2},needHist:'Alexander',t:'Can only be played if Alexander is in your History. Free action. You MAY acquire a Region twice, including from exiled cards. Put Alexander the Great into your History.'}),
     mk('Companion Cavalry',{st:'E',perm:true,vp:3,cost:{pop:3},t:'Passive: your Conquer cards lose the Barbarian icon. Exhaust: when you play a Region, exhaust this card to draw 1 card.'}),
-    mk('Development',{st:'E',vp:3,cost:{mat:4,pop:1},t:'Choose: develop 1 card OR pay 2 Materials to acquire a Tradition or a Civilised.'}),
+    mk('Development',{st:'E',vp:3,cost:{mat:4,pop:1},t:'Choose: develop 1 card OR pay 2 Materials to acquire an Uncivilised or a Civilised.'}),
     mk('Alexandria in Ariana',{st:'E',perm:true,ic:['ville'],vt:'s',vp:5,vtx:'1 VP per 2 Regions',cost:{mat:4,pop:2},t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
     mk('Alexandria in Egypt',{st:'E',perm:true,ic:['metro'],vp:2,cost:{mat:4,pop:1},t:'Solstice: Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
     mk('Parmenion',{st:'E',vp:2,cost:{mat:2,pop:2},t:'You MAY acquire a Region or a Tributary and play it as a Free action. Put Parmenion into your History.'})]},
 per:{name:'Persians',
-  power:{n:'Persians',vt:'s',vtx:'1 VP per 3 Tributaries',t:'Exhaust: spend 1 Action, place 2 cards from your hand on top of your deck and pay 1 Population to innovate a Tributary.'},
-  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Prosperity',{t:DPROSP}),mk('Progress',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),mk('Conquer',{st:'B',t:CONQ}),
+  power:{n:'Persians',vt:'s',vtx:'1 VP per 3 Tributaries',t:'Exhaust: spend 1 Action, place 2 cards from your hand on top of your deck and pay 1 Population to break through for a Tributary.'},
+  deck:()=>[mk('Glory',{t:GLOIRE,glory:true}),mk('Prosperity',{t:DPROSP}),mk('Advance',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),mk('Conquer',{st:'B',t:CONQ}),
     mk('Lydians',{cat:'vas',st:'B',t:'Gain 2 Population. Put Lydians into your History.'}),
-    mk('Bactria',{cat:'reg',perm:true,t:'Gain 3 Materials. You MAY reserve 1 card.'}),
-    mk('Zagros',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY reserve 1 card.'}),DINS(),DINS()],
+    mk('Bactria',{cat:'reg',perm:true,t:'Gain 3 Materials. You MAY garrison 1 card.'}),
+    mk('Zagros',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY garrison 1 card.'}),DINS(),DINS()],
   nat:()=>[mk('Median Empire',{cat:'vas',st:'B',t:'Gain 4 Materials. Put Median Empire into your History.'}),
-    mk('Arachosia',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY put 1 card from your discard pile into your History. You MAY reserve 1 card.'}),
-    mk('Nisaean Plain',{cat:'reg',perm:true,ic:['fert','fert'],t:'You MAY reserve 1 card.'}),DINS()],
+    mk('Arachosia',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY put 1 card from your discard pile into your History. You MAY garrison 1 card.'}),
+    mk('Nisaean Plain',{cat:'reg',perm:true,ic:['fert','fert'],t:'You MAY garrison 1 card.'}),DINS()],
   adv:()=>mk('City of Persepolis',{perm:true,ic:['ville'],adv:true,t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
   dev:()=>[mk('Persian Gold',{st:'E',atk:true,vp:4,cost:{mat:7},t:'All players gain 2 Materials. You gain 1 Progress. Each other player recovers an Unrest.'}),
     mk('Satrap',{st:'E',vp:3,cost:{mat:4,pop:2},t:'Free action. Pay 3 Materials to gain 1 Action.'}),
     mk('Windmills',{st:'E',perm:true,vp:2,cost:{mat:4},t:'Free action. Exhaust: for the rest of the turn, consider 1 Fertile icon as 3 Water icons.'}),
-    mk('Development',{st:'E',vp:3,cost:{mat:4,pop:2},t:'Choose: develop 1 card OR pay 2 Materials to acquire a Tradition or a Civilised.'}),
-    mk('Darius I',{st:'E',vt:'s',vp:5,vtx:'1 VP per Tributary',cost:{mat:3,pop:2},t:'Acquire a Tradition, a Civilised, a Region or a Tributary. Put Darius I into your History.'}),
-    mk('Babylonians',{cat:'vas',st:'E',vp:4,cost:{pop:5},t:'Free action. Acquire a Tradition, a Civilised, a Region or a Tributary. Put Babylonians into your History.'}),
-    mk('Battering Ram',{st:'E',atk:true,vp:2,cost:{pop:4},t:'Each other player abandons a City card. You MAY innovate a Region or Tributary.'})]},
+    mk('Development',{st:'E',vp:3,cost:{mat:4,pop:2},t:'Choose: develop 1 card OR pay 2 Materials to acquire an Uncivilised or a Civilised.'}),
+    mk('Darius I',{st:'E',vt:'s',vp:5,vtx:'1 VP per Tributary',cost:{mat:3,pop:2},t:'Acquire an Uncivilised, a Civilised, a Region or a Tributary. Put Darius I into your History.'}),
+    mk('Babylonians',{cat:'vas',st:'E',vp:4,cost:{pop:5},t:'Free action. Acquire an Uncivilised, a Civilised, a Region or a Tributary. Put Babylonians into your History.'}),
+    mk('Battering Ram',{st:'E',atk:true,vp:2,cost:{pop:4},t:'Each other player abandons a City card. You MAY break through for a Region or Tributary.'})]},
 scy:{name:'Scythians',
-  power:{n:'Scythians',vt:'s',vtx:'1 VP per 6 Population',t:'Exhaust: spend 1 Action and recover an Unrest to innovate a Region.'},
+  power:{n:'Scythians',vt:'s',vtx:'1 VP per 6 Population',t:'Exhaust: spend 1 Action and recover an Unrest to break through for a Region.'},
   deck:()=>[...[0,1].map(()=>mk('Nomads',{st:'B',t:'All players MAY draw 1 card. Gain 1 Material per Production icon you have in play.'})),
-    mk('Progress',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),
+    mk('Advance',{st:'B',t:PROG}),mk('Conquer',{st:'B',t:CONQ}),
     mk('Mounted Archers',{perm:true,t:'Exhaust: you MAY exhaust this card to avoid the effects of an Attack played by another player (even during their turn). Solstice: you MAY pay 1 Material to gain 1 Population.'}),
-    mk('Tian Shan',{cat:'reg',st:'B',perm:true,t:'Gain 1 Population. You MAY reserve 1 card.'}),
-    mk('Carpathians',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'Gain 1 Population. You MAY reserve 1 card.'}),
+    mk('Tian Shan',{cat:'reg',st:'B',perm:true,t:'Gain 1 Population. You MAY garrison 1 card.'}),
+    mk('Carpathians',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'Gain 1 Population. You MAY garrison 1 card.'}),
     mk('Tents',{st:'B',perm:true,t:'Exhaust: when you play a Region, exhaust this card to gain 1 Population. Solstice: you MAY recall a Region.'}),DINS(),DINS(),DINS()],
   nat:()=>[mk('Tamga',{perm:true,vt:'s',vp:5,vtx:'1 VP per 2 Regions',t:'Exhaust: discard 1 card to draw 2 cards.'}),
     mk('Raiders',{st:'B',atk:true,t:'Free action. Draw 2 cards. All other players recall a Region. Steal 1 Population from each player who is an Empire.'}),
-    mk('Pontic Steppe',{cat:'reg',perm:true,ic:['prod','fert'],t:'Gain 1 Population. You MAY reserve 1 card.'}),
-    mk('Tarim Basin',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY draw 1 card. You MAY reserve 1 card.'}),
-    mk('Caucasus',{cat:'reg',perm:true,ic:['prod'],t:'Gain 1 Population. You MAY reserve 1 card.'}),DINS(),DINS()],
+    mk('Pontic Steppe',{cat:'reg',perm:true,ic:['prod','fert'],t:'Gain 1 Population. You MAY garrison 1 card.'}),
+    mk('Tarim Basin',{cat:'reg',perm:true,ic:['prod','eau'],t:'You MAY draw 1 card. You MAY garrison 1 card.'}),
+    mk('Caucasus',{cat:'reg',perm:true,ic:['prod'],t:'Gain 1 Population. You MAY garrison 1 card.'}),DINS(),DINS()],
   adv:()=>mk('Glory',{adv:true,glory:true,t:GLOIRE}),
   dev:()=>[mk('City of Gelonus',{st:'E',perm:true,ic:['ville'],vp:2,cost:{pop:3},t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
     mk('Kurgans',{st:'E',perm:true,vp:2,cost:{pop:3},t:'Passive: increase your hand size by 1. Exhaust: put 1 card from your discard pile into your History.'}),
     mk('Ateas',{st:'E',vp:3,cost:{pop:4},t:'You MAY acquire a Region. You MAY return an Unrest. Put Ateas into your History.'}),
-    mk('Jewellery',{vp:7,nop:true,cost:{mat:7},t:'This card can\'t be played or reserved.'})]},
+    mk('Jewellery',{vp:7,nop:true,cost:{mat:7},t:'This card can\'t be played or garrisoned.'})]},
 vik:{name:'Vikings',noEmp:true,noHist:true,
   power:{n:'Vikings',vt:'s',vtx:'1 VP per star card',t:'Passive: cards that should be put into your History are discarded instead. When you recover an Unrest, look at the top card of your Nation deck; you MAY place it at the bottom of the Nation deck. Exhaust: when you return an Unrest, exhaust Vikings to draw 2 cards.'},
-  deck:()=>[mk('Prosperity',{t:DPROSP}),mk('Glory',{t:GLOIRE,glory:true}),mk('Progress',{st:'B',t:PROG}),
+  deck:()=>[mk('Prosperity',{t:DPROSP}),mk('Glory',{t:GLOIRE,glory:true}),mk('Advance',{st:'B',t:PROG}),
     mk('Althing',{st:'B',atk:true,t:'Steal 1 Material from each other player. Choose: gain 1 Progress OR return an Unrest.'}),
     mk('Gothja',{st:'B',t:'Look at the top card of your Nation deck. You MAY shuffle the Nation deck and gain 1 Population. Choose: return an Unrest OR draw 2 cards.'}),
     mk('Jomsviking',{st:'B',atk:true,t:'Pay 1 Population and 2 Materials to acquire a Region or a Tributary. Each other player discards 1 card.'}),
     mk('Erik the Red',{st:'B',t:'Abandon Scandinavia and pay 1 Population to find a Region you add to your hand. Exile Erik the Red.'}),
-    mk('Scandinavia',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'You MAY reserve 1 card.'}),DINS()],
-  nat:()=>[mk('Faroe Islands',{cat:'reg',st:'B',perm:true,t:'You MAY reserve 1 card. Choose: exile 1 Market card OR gain 1 Population.'}),
+    mk('Scandinavia',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'You MAY garrison 1 card.'}),DINS()],
+  nat:()=>[mk('Faroe Islands',{cat:'reg',st:'B',perm:true,t:'You MAY garrison 1 card. Choose: exile 1 Market card OR gain 1 Population.'}),
     mk('City of Dubh Linn',{st:'B',perm:true,ic:['ville'],vt:'s',vp:5,vtx:'1 VP per 8 Materials',t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'}),
-    mk('Greenland',{cat:'reg',st:'B',perm:true,t:'You MAY reserve 1 card. Choose: gain 1 Population OR look at the top card of your Nation deck, then you MAY shuffle the Nation deck.'}),
+    mk('Greenland',{cat:'reg',st:'B',perm:true,t:'You MAY garrison 1 card. Choose: gain 1 Population OR look at the top card of your Nation deck, then you MAY shuffle the Nation deck.'}),
     mk('Combs',{st:'B',perm:true,vt:'s',vp:5,vtx:'1 VP per 3 Population',t:'Exhaust: ignore the Empire icon on the next card you play this turn.'}),
-    mk('Iceland',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'You MAY reserve 1 card. Choose: gain 2 Materials OR look at the top card of your Nation deck, then you MAY shuffle the Nation deck.'}),
+    mk('Iceland',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'You MAY garrison 1 card. Choose: gain 2 Materials OR look at the top card of your Nation deck, then you MAY shuffle the Nation deck.'}),
     mk('Viking Raid',{st:'B',atk:true,t:'Free action. Steal 2 Materials from each other player. Players who can\'t pay recover an Unrest.'}),
     mk('Skis',{st:'B',perm:true,vp:2,t:'Exhaust: when you play a Region, exhaust Skis to Choose: draw 1 card OR gain 2 Materials.'}),
     mk('Longships',{st:'B',perm:true,t:'Passive: you MAY acquire exiled Regions; when you do, gain 1 Population. Exhaust: when you play an Attack, exhaust Longships to gain 2 Materials.'}),
     mk('Rollo the Walker',{st:'B',t:'Draw a Fame card. Exile Rollo the Walker.'}),
-    mk('Sagas',{st:'B',perm:true,vt:'s',vp:5,vtx:'1 VP per card reserved here',t:'Solstice: you MAY reserve 1 card.'}),
-    mk('Vinland',{cat:'reg',st:'B',perm:true,ic:['prod','eau','fert'],vt:'c',vp:6,vtx:'6 VP if in play',t:'This card can only be played if Longships AND Greenland are in play. Choose: return an Unrest OR you MAY reserve 1 card.'}),DINS(),DINS()],
-  adv:()=>mk('Harald Hardrada',{st:'B',adv:true,zenith:true,vt:'s',vp:5,vtx:'2 VP per star card',t:'PLACING THIS CARD IN THE DISCARD PILE TRIGGERS THE END OF THE GAME. Draw a Fame card. You MAY innovate a Region.'}),
+    mk('Sagas',{st:'B',perm:true,vt:'s',vp:5,vtx:'1 VP per card garrisoned here',t:'Solstice: you MAY garrison 1 card.'}),
+    mk('Vinland',{cat:'reg',st:'B',perm:true,ic:['prod','eau','fert'],vt:'c',vp:6,vtx:'6 VP if in play',t:'This card can only be played if Longships AND Greenland are in play. Choose: return an Unrest OR you MAY garrison 1 card.'}),DINS(),DINS()],
+  adv:()=>mk('Harald Hardrada',{st:'B',adv:true,zenith:true,vt:'s',vp:5,vtx:'2 VP per star card',t:'PLACING THIS CARD IN THE DISCARD PILE TRIGGERS THE END OF THE GAME. Draw a Fame card. You MAY break through for a Region.'}),
   dev:()=>[]}};
 /* --- Marché de démonstration (en attendant les cartes communes de la boîte) --- */
 const DEMO=false;
 function demoCommons(){const L=[],add=(n,cat,o)=>L.push(mk(n,Object.assign({cat,demo:true},o)));
   const R=[['prod'],['fert'],['riv'],['prod','fert'],['prod','riv'],['ocean'],['fert','riv'],['chasse'],['prod','ocean'],['fert'],['prod'],['riv','chasse'],['ocean','fert'],['prod','chasse']];
-  R.forEach((ic,i)=>add('Region '+(i+1)+' (demo)','reg',{perm:true,ic,vp:i%3===0?1:0,t:i%2?'Gain 1 Material. You MAY reserve 1 card.':'Gain 1 Population. You MAY reserve 1 card.'}));
-  const TT=[['Gain 2 Materials.',1],['Gain 2 Population.',1],['Draw 2 cards.',1],['Gain 1 Action. Draw 1 card.',2],['Exhaust: gain 1 Population.',2,{perm:true}],['Exhaust: gain 1 Material.',2,{perm:true}],['Gain 1 Progress. You MAY acquire a Region.',2],['Return an Unrest from your hand or discard pile. Gain 1 Population.',1],['Acquire a Region or a Tributary.',2,{st:'B'}],['Innovate a Civilised.',3,{st:'E'}],['Each other player recovers an Unrest. Gain 1 Material.',1,{atk:true}],['Passive: increase your hand size by 1.',3,{perm:true}]];
-  for(let i=0;i<16;i++){const [t,vp,o]=TT[i%TT.length];add('Tradition '+(i+1)+' (demo)','tra',Object.assign({vp,t},o||{}))}
-  const CC=[['Gain 2 Progress.',2],['Draw 3 cards. Discard 1 card.',3],['Exhaust: gain 1 Progress.',3,{perm:true}],['Acquire a Tradition or a Civilised.',3],['Put 1 card from your hand into your History. Gain 2 Materials.',2],['1 VP per Region you have in play (10 max).',5,{vt:'s',vtx:'1 VP per Region in play'}]];
+  R.forEach((ic,i)=>add('Region '+(i+1)+' (demo)','reg',{perm:true,ic,vp:i%3===0?1:0,t:i%2?'Gain 1 Material. You MAY garrison 1 card.':'Gain 1 Population. You MAY garrison 1 card.'}));
+  const TT=[['Gain 2 Materials.',1],['Gain 2 Population.',1],['Draw 2 cards.',1],['Gain 1 Action. Draw 1 card.',2],['Exhaust: gain 1 Population.',2,{perm:true}],['Exhaust: gain 1 Material.',2,{perm:true}],['Gain 1 Progress. You MAY acquire a Region.',2],['Return an Unrest from your hand or discard pile. Gain 1 Population.',1],['Acquire a Region or a Tributary.',2,{st:'B'}],['Break through for a Civilised.',3,{st:'E'}],['Each other player recovers an Unrest. Gain 1 Material.',1,{atk:true}],['Passive: increase your hand size by 1.',3,{perm:true}]];
+  for(let i=0;i<16;i++){const [t,vp,o]=TT[i%TT.length];add('Uncivilised '+(i+1)+' (demo)','tra',Object.assign({vp,t},o||{}))}
+  const CC=[['Gain 2 Progress.',2],['Draw 3 cards. Discard 1 card.',3],['Exhaust: gain 1 Progress.',3,{perm:true}],['Acquire an Uncivilised or a Civilised.',3],['Put 1 card from your hand into your History. Gain 2 Materials.',2],['1 VP per Region you have in play (10 max).',5,{vt:'s',vtx:'1 VP per Region in play'}]];
   for(let i=0;i<12;i++){const [t,vp,o]=CC[i%CC.length];add('Civilised '+(i+1)+' (demo)','civ',Object.assign({vp,t,white:true},o||{}))}
   for(let i=0;i<10;i++)add('Tributary '+(i+1)+' (demo)','vas',{vp:3,t:i%2?'Gain 3 Population. Put this card into your History.':'Gain 3 Materials. Put this card into your History.'});
   const F=[];for(let i=0;i<8;i++)F.push(mk('Fame '+(i+1)+' (demo)',{cat:'ren',demo:true,vp:6+i,t:'No effect.'}));
   return {com:L,fame:F,kok:{A:'Gain 3 Progress. (demo text)',B:'Gain 2 Progress. (demo text)'},ins:12}}
 /* --- Cartes communes réelles de la boîte Antique (d'après les photos) --- */
 function realCommons(){const L=[],T=(n,o)=>L.push(mk(n,Object.assign({cat:'tra'},o))),R=(n,ic,t,o)=>L.push(mk(n,Object.assign({cat:'reg',perm:true,ic,t},o||{}))),C=(n,o)=>L.push(mk(n,Object.assign({cat:'civ',white:true},o))),V=(n,o)=>L.push(mk(n,Object.assign({cat:'vas'},o)));
-  const EX='Exile 1 Market card. You MAY reserve 1 card.';
-  // Traditions
-  T('Diplomacy',{cat2:'civ',vp:1,t:'Pay 3 Materials to innovate a Tributary.'});
+  const EX='Exile 1 Market card. You MAY garrison 1 card.';
+  // Uncivilised cards
+  T('Diplomacy',{cat2:'civ',vp:1,t:'Pay 3 Materials to break through for a Tributary.'});
   for(let i=0;i<3;i++)T('City',{cat2:'civ',perm:true,ic:['ville'],vp:1,t:'Solstice: you MAY discard 1 card to Choose: gain 1 Population OR gain 1 Material OR draw 1 card.'});
   T('Shaduf',{perm:true,vt:'s',vp:5,vtx:'2 VP per Water icon',t:'Exhaust: when you gain Materials from a Water card in play, exhaust this card to gain 1 Progress.'});
-  T('Game',{cat2:'civ',vp:1,t:'Free action. Pay 1 Material and announce a category: Tradition, Civilised, Region or Tributary. Reveal the top card of the Main deck. If it matches the announced category, add it to your hand. Otherwise exile it.'});
+  T('Game',{cat2:'civ',vp:1,t:'Free action. Pay 1 Material and announce a category: Uncivilised, Civilised, Region or Tributary. Reveal the top card of the Main deck. If it matches the announced category, add it to your hand. Otherwise exile it.'});
   for(let i=0;i<2;i++)T('City',{st:'B',perm:true,vt:'c',vp:2,vtx:'2 VP if in your History',t:'Exhaust: all players MAY gain 2 Materials. Solstice: you MAY gain 2 Progress. If you do, Choose: abandon this City OR put it into your History.'});
-  T('Elders',{vp:1,t:'Choose: acquire a Tradition OR innovate a Tradition and all other players gain 1 Progress.'});
+  T('Elders',{vp:1,t:'Choose: acquire an Uncivilised OR break through for an Uncivilised and all other players gain 1 Progress.'});
   T('Command',{cat2:'civ',vp:1,t:'Free action. Choose: draw 1 card OR put 1 card from your hand or discard pile into your History.'});
   T('Sanctuary',{st:'B',perm:true,vp:1,t:'Exhaust: pay 1 Material to draw 1 card. Solstice: you MAY discard 1 card to return an Unrest from your discard pile.'});
-  T('Invasion',{atk:true,vp:1,t:'Pay 3 Materials. All other players recover an Unrest. Choose: innovate a Tributary OR innovate a Region and each other player recalls a Region.'});
+  T('Invasion',{atk:true,vp:1,t:'Pay 3 Materials. All other players recover an Unrest. Choose: break through for a Tributary OR break through for a Region and each other player recalls a Region.'});
   T('Ships',{perm:true,vt:'s',vp:5,vtx:'1 VP per Water icon and per Fertile icon',t:'Exhaust: recall a Water Region to gain 2 Materials and 1 Population OR recall a Fertile Region to gain 1 Action.'});
   T('Agriculture',{perm:true,vt:'s',vp:5,vtx:'2 VP per Fertile icon',t:'Exhaust: for the rest of the turn, consider 1 Fertile icon as 3 Water icons.'});
   T('Jade Mask',{ic:['masque'],vt:'c',vp:1,vtx:'1 VP if in your History',t:'Draw up to 3 cards if possible. Then place 1 card from your hand on top of your deck.'});
@@ -215,24 +215,24 @@ function realCommons(){const L=[],T=(n,o)=>L.push(mk(n,Object.assign({cat:'tra'}
   C('Urban Development',{vt:'s',vp:5,vtx:'2 VP per City icon and per Metropolis icon',t:'Gain 1 Material and 1 Population per City icon and per Metropolis icon in your play area.'});
   C('Mercenaries',{vt:'s',vp:5,vtx:'1 VP per 4 Population',t:'Free action. Pay 1 Population to gain 1 Action.'});
   // Vassaux (Olmèques 3+ et Maurya 4 écartés en solo)
-  V('Armenians',{vp:3,t:'Acquire a Tradition. Put Armenians into your History.'});
+  V('Armenians',{vp:3,t:'Acquire an Uncivilised. Put Armenians into your History.'});
   V('Sumerians',{vp:3,nop:true,t:'This card can\'t be played. Return up to 2 Unrest before VP are counted.'});
   V('Qin',{perm:true,vt:'s',vp:5,vtx:'1 VP per 3 permanent cards in play, Regions excluded',t:'Passive: increase your hand size by 1.'});
   V('Assyrians',{vp:3,t:'Free action. Gain 1 Population.'});
   V('Egyptians',{vt:'s',vp:5,vtx:'1 VP per Civilised',t:'If you are Barbarian, place the top card of your Nation deck into your discard pile. If you are Empire, develop 1 card. Put Egyptians into your History.'});
-  V('Hittites',{vp:3,t:'Innovate a Region. Put Hittites into your History.'});
+  V('Hittites',{vp:3,t:'Break through for a Region. Put Hittites into your History.'});
   V('Ionians',{vp:3,t:'Free action. Return up to 2 Unrest from your hand or the discard pile. Put Ionians into your History.'});
   V('Minoans',{st:'B',vt:'s',vp:5,vtx:'1 VP for every 4 Progress',t:'Free action. Place 1 card from your hand on top of your deck and gain 2 Progress.'});
   V('Aksumites',{vt:'s',vp:5,vtx:'1 VP per Tributary',t:'Gain 4 Materials.'});
   // Renommées
   const F=[],RN=(n,o)=>F.push(mk(n,Object.assign({cat:'ren'},o)));
-  for(let i=0;i<2;i++)RN('Triumph',{vp:11,nop:true,t:'This card can\'t be played or reserved.'});
+  for(let i=0;i<2;i++)RN('Triumph',{vp:11,nop:true,t:'This card can\'t be played or garrisoned.'});
   RN('Grandiose',{perm:true,vp:7,t:'Passive: increase your hand size by 1.'});
   RN('Magnificence',{vp:9,t:'Free action. Draw 1 card if possible and Choose: discard it OR place it on top of your deck OR put it into your History.'});
   RN('Glorious',{vp:6,t:'Free action. If you are Barbarian, draw up to 4 cards. If you are Empire, develop 1 card without paying its cost. Put Glorious into your History.'});
   RN('Infamy',{atk:true,vt:'s',vp:5,vtx:'1 VP per Unrest of the other players',t:'Free action. Steal 1 Progress from each other player. Players who can\'t pay recover an Unrest.'});
   RN('Grandeur',{vt:'c',vp:6,vtx:'2 VP, or 6 VP if in your History',t:'Free action. Gain 1 Action. You MAY put Grandeur into your History.'});
-  RN('Praise',{vt:'c',vp:7,vtx:'3 VP, or 7 VP if in your History',t:'Choose: put Praise into your History OR innovate a Tradition, Civilised, Region or Tributary.'});
+  RN('Praise',{vt:'c',vp:7,vtx:'3 VP, or 7 VP if in your History',t:'Choose: put Praise into your History OR break through for an Uncivilised, Civilised, Region or Tributary.'});
   return {com:L,fame:F,ins:8,
     kok:{A:'Resolved when there is no more Fame card to draw or look at, then flipped to side B. THIS TRIGGERS THE END OF THE GAME. Barbarian: gain 6 Progress. Empire: gain 3 Progress and develop 1 card without paying its cost.',
          B:'Resolve it and leave it in place; several players can resolve it. Barbarian: gain 4 Progress. Empire: develop 1 card without paying its cost.'}}}
@@ -304,9 +304,9 @@ run=async function(x,ctx){if(!S||!S.dig)return _run(x,ctx);const M=MK();
   if(x.t==='exile'){const i=M.slots.findIndex(s=>s&&!slotTok(s));if(i<0){log('No Market card can be exiled.');return false}
     const s=M.slots[i];M.exile.push(s.card);if(s.ins)M.ins++;if(TURN)TURN.ex++;log(`The Bot exiles ${cname(s.card)} (emplacement ${i+1}).`,'do');refill(i);return true}
   if(x.t==='acqex'){const L=M.exile.filter(c=>c.cat===x.c).sort((a,b)=>b.vp-a.vp);if(!L.length)return false;const c0=L[0];M.exile.splice(M.exile.indexOf(c0),1);S.deck.unshift(c0);if(TURN)TURN.took.push(c0.n);log(`The Bot takes back ${cname(c0)} in the Exile pile.`,'do');return true}
-  if(x.t==='inn'){if(await takeFromMarket('innovates',[x.c],false))return true;const card=blindTake(x.c);
+  if(x.t==='inn'){if(await takeFromMarket('breaks through for',[x.c],false))return true;const card=blindTake(x.c);
     if(!card){log('No card available: the Bot gains 2 Progress instead.');gain({prog:2});return true}
-    S.deck.unshift(card);if(TURN)TURN.found.push(card.n);log(`The Bot innovates ${cname(card)} blind: the card goes on top of its deck.`,'do');return true}
+    S.deck.unshift(card);if(TURN)TURN.found.push(card.n);log(`The Bot breaks through for ${cname(card)} blind: the card goes on top of its deck.`,'do');return true}
   if(x.t==='steal'){const P=D(),got={mat:Math.min(x.mat||0,P.res.mat),prog:Math.min(x.prog||0,P.res.prog)};
     if(!got.mat&&!got.prog){log('You have nothing to be stolen.','you');return false}
     const r=await ask('The Bot steals '+['mat','prog'].filter(k=>got[k]).map(k=>got[k]+' '+chip(k)).join(' and ')+'.',[['I take it',1],['Cancelled by one of my cards',0,'']],'It is an Attack.');
@@ -333,7 +333,7 @@ function unlocked(c){const P=D(),has=n=>P.play.some(x=>x.n===n);
   if(c.st!=='B')return false;
   if(c.n==='Conquer'&&(has('Legions')||has('Companion Cavalry')||has('Chariots')))return true;
   if(c.atk&&has('Chariots'))return true;
-  if(c.n==='Progress'&&has('Science'))return true;return false}
+  if((c.n==='Advance'||c.n==='Progress')&&has('Science'))return true;return false}
 function moveCard(card,to){if(to==='hist'&&MYNAT[D().nat].noHist){to='disc';log(`The ${MYNAT[D().nat].name} have no History: ${card.n} is discarded.`)}detach(card);const P=D();
   if(card.tok){for(const r in card.tok)P.res[r]+=card.tok[r];card.tok=null}
   if(to==='disc'||to==='hist'||to==='hand'){(card.rs||[]).forEach(r=>{P[to==='hand'?'hand':to].push(r)});card.rs=[]}
@@ -384,14 +384,14 @@ const B=(a,l,id,dis,k='')=>`<button type="button" data-a="${a}" ${id?`data-id="$
 function renderMarket(){const M=MK(),K=M.kok;
   const pile=(l,n,x='')=>`<div class="pl"><b>${n}</b><span>${l}</span>${x}</div>`;
   $('#dg-market').innerHTML=`<div class="mkhead"><h2>Market</h2></div>
-   <div class="piles">${pile('Region',M.reg.length,M.under.reg?'<small>+ Tributary</small>':'')}${pile('Tradition',M.tra.length,M.under.tra?'<small>+ Tributary</small>':'')}${pile('Civilised',M.civ.length,M.under.civ?'<small>+ Tributary</small>':'')}${pile('Main',M.main.length)}${pile('Fame',M.fame.length,`<small>King of Kings ${K.down?'flipped':'side '+K.side}</small>`)}
+   <div class="piles">${pile('Region',M.reg.length,M.under.reg?'<small>+ Tributary</small>':'')}${pile('Uncivilised',M.tra.length,M.under.tra?'<small>+ Tributary</small>':'')}${pile('Civilised',M.civ.length,M.under.civ?'<small>+ Tributary</small>':'')}${pile('Main',M.main.length)}${pile('Fame',M.fame.length,`<small>King of Kings ${K.down?'flipped':'side '+K.side}</small>`)}
     <div class="pl ins ${M.ins<=2?'crit':M.ins<=4?'low':''}"><b>${M.ins}</b><span>Unrest</span></div><details class="pl"><summary><b>${M.exile.length}</b><span>Exile</span></summary>${M.exile.map(c=>`<div class="mini">${c.n}</div>`).join('')}</details></div>
    <div class="slots5">${M.slots.map((s,i)=>s?`<div class="slotw"><div class="slab">Slot ${i+1}</div>${tile(s.card,'',`${slotTok(s)?`<p class="tok">On the card: ${['prog','mat','pop'].filter(r=>s.tok[r]).map(r=>s.tok[r]+' '+chip(r)).join(' ')}</p>`:''}${s.ins?'<p class="und">Unrest under it</p>':''}`)}</div>`:`<div class="slotw empty">Slot ${i+1} empty</div>`).join('')}</div>`}
 function quick(c){const out=[],t=c.t||'';const g=/(?:Gagnez|Gain) (\d+) (Matériaux?|Materials?|Population|Progrès|Progress)/g;let m;
   while((m=g.exec(t)))out.push(B('q-gain',`+${m[1]} ${m[2]}`,c.id+'|'+m[1]+'|'+(m[2].startsWith('Mat')?'mat':m[2]==='Population'?'pop':'prog')));
   const d=/(?:Piochez|Draw) (\d+) (?:cartes?|cards?)/.exec(t);if(d)out.push(B('q-draw',`Draw ${d[1]}`,d[1]));
   if(/acqu[ée]rir|Acquérez|\bacquire\b/i.test(t))out.push(B('t-acq','Acquire…'));
-  if(/innover|Innovez|\binnovate\b/i.test(t))out.push(B('t-inn','Innovate…'));
+  if(/innover|Innovez|\bbreak(?:s|ing)? through\b/i.test(t))out.push(B('t-inn','Break through…'));
   if(c.glory)out.push(B('t-glory','Abandon 3 Regions and look at Fame cards',c.id));
   if(/Gagnez 1 Action|Gain 1 Action/i.test(t))out.push(B('q-act','+1 Action'));
   if(/Exilez|exilez|\b[Ee]xile \d/.test(t))out.push(B('t-exile','Exile…'));
@@ -401,12 +401,12 @@ function quick(c){const out=[],t=c.t||'';const g=/(?:Gagnez|Gain) (\d+) (Matéri
 function renderMe(){const P=D(),act=P.phase==='act',sol=P.phase==='sol',on=act||sol,busy=DG.busy;
   const R=['mat','pop','prog'].map(r=>`<span class="rs">${chip(r)} <b>${P.res[r]}</b>${on?B('res-',`−`,r,busy,'sm')+B('res+','+',r,busy,'sm'):''}</span>`).join('');
   let ctrl='';
-  if(P.phase==='order')ctrl=`<div class="q">Round ${S.round} : choose your order.</div><div class="row">${B('o-act','Activation',0,busy,'pri')}${B('o-rech','Research',0,busy)}${B('o-pac','Pacify',0,busy)}</div>`;
+  if(P.phase==='order')ctrl=`<div class="q">Round ${S.round} : choose your order.</div><div class="row">${B('o-act','Activate',0,busy,'pri')}${B('o-rech','Innovate',0,busy)}${B('o-pac','Revolt',0,busy)}</div>`;
   else if(act)ctrl=`<div class="row">${B('end-act','End my actions → Cleanup',0,busy||!!P.cur,'pri')}${B('undo','Undo the last action',0,busy||!DG.undo.length,'undo')}</div>`;
   else if(sol)ctrl=`<div class="q">Solstice: apply the effects below with the tools, then confirm.</div><ul>${[...P.play,P.power].filter(c=>/Solstice/.test(c.t)).map(c=>`<li><b>${c.n}</b>: ${c.t.slice(c.t.indexOf('Solstice'))}</li>`).join('')||'<li>No Solstice effect in play.</li>'}</ul><div class="row">${B('sol-done','Solstice resolved',0,busy,'pri')}${B('undo','Undo the last action',0,busy||!DG.undo.length,'undo')}</div>`;
   const cur=P.cur?`<div class="curz"><h3>Card being resolved</h3>${tile(P.cur,quick(P.cur)+B('cur-disc','Done: discard',0,busy,'pri')+B('cur-hist','Put into History',0,busy)+B('cur-play','Leave in play',0,busy))}<p class="hint">Apply the text with the quick buttons or the tools, then finish.</p></div>`:'';
-  const hand=P.hand.map(c=>tile(c,act?B('play','Play',c.id,busy||!!P.cur,'pri')+B('playfree','Free action',c.id,busy||!!P.cur,'sm')+B('disc','Discard',c.id,busy,'sm')+`<details class="more"><summary>More</summary>${B('arch','Put into History',c.id,busy)}${B('top','On top of the deck',c.id,busy)}${B('reserve','Reserve under…',c.id,busy)}${B('give','Give to the Bot',c.id,busy)}${c.cat==='ins'?B('retins','Return (effect)',c.id,busy):''}</details>`:'')).join('')||'<p class="muted">Empty hand.</p>';
-  const play=P.play.map(c=>tile(c,on?(/Épuiser|^Exhaust/.test(c.t)&&act?B('exh','Exhaust',c.id,busy||c.ex||P.exh<1):'')+(c.cat==='reg'?B('aban','Abandon',c.id,busy,'sm')+B('recall','Recall',c.id,busy,'sm'):'')+B('arch','Put into History',c.id,busy,'sm')+(c.perm&&c.cat!=='reg'?B('recall','Take back into hand',c.id,busy,'sm'):''):'',(c.rs&&c.rs.length?`<p class="rsv">Reserved under it: ${c.rs.map(r=>r.n).join(', ')}</p>`:'')+(c.tok&&(c.tok.mat+c.tok.pop+c.tok.prog)?`<p class="tok">Tokens: ${['mat','pop','prog'].filter(r=>c.tok[r]).map(r=>c.tok[r]+' '+chip(r)).join(' ')}</p>`:''))).join('')||'<p class="muted">Nothing in play.</p>';
+  const hand=P.hand.map(c=>tile(c,act?B('play','Play',c.id,busy||!!P.cur,'pri')+B('playfree','Free action',c.id,busy||!!P.cur,'sm')+B('disc','Discard',c.id,busy,'sm')+`<details class="more"><summary>More</summary>${B('arch','Put into History',c.id,busy)}${B('top','On top of the deck',c.id,busy)}${B('reserve','Garrison under…',c.id,busy)}${B('give','Give to the Bot',c.id,busy)}${c.cat==='ins'?B('retins','Return (effect)',c.id,busy):''}</details>`:'')).join('')||'<p class="muted">Empty hand.</p>';
+  const play=P.play.map(c=>tile(c,on?(/Épuiser|^Exhaust/.test(c.t)&&act?B('exh','Exhaust',c.id,busy||c.ex||P.exh<1):'')+(c.cat==='reg'?B('aban','Abandon',c.id,busy,'sm')+B('recall','Recall',c.id,busy,'sm'):'')+B('arch','Put into History',c.id,busy,'sm')+(c.perm&&c.cat!=='reg'?B('recall','Take back into hand',c.id,busy,'sm'):''):'',(c.rs&&c.rs.length?`<p class="rsv">Garrisoned under it: ${c.rs.map(r=>r.n).join(', ')}</p>`:'')+(c.tok&&(c.tok.mat+c.tok.pop+c.tok.prog)?`<p class="tok">Tokens: ${['mat','pop','prog'].filter(r=>c.tok[r]).map(r=>c.tok[r]+' '+chip(r)).join(' ')}</p>`:''))).join('')||'<p class="muted">Nothing in play.</p>';
   const list=(z,lab,btn)=>`<details><summary>${lab} (${P[z].length})</summary><ul class="lib">${P[z].map(c=>`<li><span>${tileMini(c)}</span>${on&&btn?B(btn[0],btn[1],c.id,busy,'sm'):''}</li>`).join('')}</ul></details>`;
   const devs=P.dev.map(c=>tile(c,on?B('dev','Develop (effect)',c.id,busy||!canPayCost(c),'sm'):'')).join('');
   const T=(id,l)=>B(id,l,0,busy||!on,'sm');
@@ -416,7 +416,7 @@ function renderMe(){const P=D(),act=P.phase==='act',sol=P.phase==='sol',on=act||
    <h3>My play area</h3><div class="cards">${tile(P.power,on&&/Épuiser|^Exhaust/.test(P.power.t)&&act?B('pexh','Exhaust',0,busy||P.pex||P.exh<1):'')}${play}</div>
    <details class="tools" ${on?'open':''}><summary>Toolbox</summary>
     <div class="tg2"><div><h4>Cards</h4>${T('t-draw','Draw 1')}${T('t-drawp','Draw 1, if possible')}${T('q-act','Gain 1 Action')}${T('t-getins','Recover an Unrest')}${T('t-find','Find a card')}${T('t-fame','Gain a Fame card')}${T('t-glory','Look at the Fame deck')}</div>
-     <div><h4>Market</h4>${T('t-acq','Acquire…')}${T('t-inn','Innovate…')}${T('t-exile','Exile…')}${T('t-addprog','Add 1 Progress onto a card')}</div>
+     <div><h4>Market</h4>${T('t-acq','Acquire…')}${T('t-inn','Break through…')}${T('t-exile','Exile…')}${T('t-addprog','Add 1 Progress onto a card')}</div>
      <div><h4>Against the Bot</h4>${T('b-ins','It recovers an Unrest')}${T('b-aban','It abandons a Region')}${T('b-recall','It recalls a Region')}${T('b-draw','It draws 1 card')}${T('b-steal-mat','Steal 1 Material from it')}${T('b-steal-prog','Steal 1 Progress from it')}<p class="hint">"Discard" has no effect on the Bot.</p></div></div></details>
    <div class="piles2"><div class="pl"><b>${P.deck.length}</b><span>Deck</span></div><div class="pl"><b>${P.natPile.length}${P.adv?' + 1':''}</b><span>Nation deck${P.adv?' + Accession':''}</span></div></div>
    ${list('disc','My discard pile',['tohand','Take back into hand'])}${list('hist','My History',null)}
@@ -444,11 +444,11 @@ async function onAct(e){const b=e.target.closest('[data-a]');if(!b||b.disabled||
 const cardBy=id=>{const P=D();for(const z of ['hand','play','disc','hist'])for(const c of P[z]){if(c.id===id)return c}return P.cur&&P.cur.id===id?P.cur:P.dev.find(c=>c.id===id)};
 async function doAct(a,id,P){const c=id?cardBy(id):null;
   switch(a){
-  case'o-act':P.phase='act';log(`Round ${S.round} : you choose Activation.`);return;
-  case'o-rech':{log(`Round ${S.round} : you choose Research. You discard your hand.`);P.hand.slice().forEach(x=>moveCard(x,'disc'));
-    const cat=await ask('Research: in which category do you innovate?',[['Region','reg'],['Tradition','tra'],['Civilised','civ'],['Tributary','vas']]);await innoverMe([cat]);return cleanup()}
-  case'o-pac':{const ins=P.hand.filter(x=>x.cat==='ins');log(`Round ${S.round} : you choose Pacify.`);
-    if(ins.length){const sel=await pickCards('Pacify: which Unrest do you return to the pile?',ins,0,ins.length);sel.forEach(x=>{detach(x);MK().ins++});log(`You return ${sel.length} Unrest${sel.length>1?'s':''}.`)}
+  case'o-act':P.phase='act';log(`Round ${S.round} : you choose Activate.`);return;
+  case'o-rech':{log(`Round ${S.round} : you choose Innovate. You discard your hand.`);P.hand.slice().forEach(x=>moveCard(x,'disc'));
+    const cat=await ask('Innovate: for which category do you break through?',[['Region','reg'],['Uncivilised','tra'],['Civilised','civ'],['Tributary','vas']]);await innoverMe([cat]);return cleanup()}
+  case'o-pac':{const ins=P.hand.filter(x=>x.cat==='ins');log(`Round ${S.round} : you choose Revolt.`);
+    if(ins.length){const sel=await pickCards('Revolt: which Unrest do you return to the pile?',ins,0,ins.length);sel.forEach(x=>{detach(x);MK().ins++});log(`You return ${sel.length} Unrest${sel.length>1?'s':''}.`)}
     return cleanup()}
   case'end-act':return cleanup();
   case'sol-done':return afterSolstice();
@@ -479,7 +479,7 @@ async function doAct(a,id,P){const c=id?cardBy(id):null;
   case'tohand':moveCard(c,'hand');log(`${c.n} comes back to your hand.`);return;
   case'retins':detach(c);MK().ins++;log('You return an Unrest to the pile (card effect).');return;
   case'reserve':{const hosts=P.play.filter(x=>x.id!==c.id);if(!hosts.length){await ask('No card in play to reserve it under.',[['Got it',1]]);return}
-    const [h]=await pickCards(`Under which card do you reserve ${c.n} ?`,hosts,1,1);detach(c);(h.rs=h.rs||[]).push(c);log(`${c.n} is reserved under ${h.n}.`);return}
+    const [h]=await pickCards(`Under which card do you reserve ${c.n} ?`,hosts,1,1);detach(c);(h.rs=h.rs||[]).push(c);log(`${c.n} is garrisoned under ${h.n}.`);return}
   case'give':detach(c);S.deck.unshift(c);log(`You give ${c.n} to the Bot: the card goes on top of its deck.`);return;
   case'exh':P.exh--;c.ex=true;log(`You exhaust ${c.n}.`);await ask(`${c.n} — ${c.t.slice(c.t.indexOf('Exhaust'))}`,[['Apply with the tools',1]],'Use the quick buttons or the toolbox to apply the effect.');return;
   case'pexh':P.exh--;P.pex=true;log('You exhaust your Power card.');return;
@@ -497,7 +497,7 @@ async function doAct(a,id,P){const c=id?cardBy(id):null;
   case't-fame':return gainFame();
   case't-glory':return glory(c&&c.glory);
   case't-acq':return acquireMe();
-  case't-inn':{const cat=await ask('Innovate: which category?',[['Region','reg'],['Tradition','tra'],['Civilised','civ'],['Tributary','vas'],['Cancel','no','']]);if(cat!=='no')await innoverMe([cat]);return}
+  case't-inn':{const cat=await ask('Break through: which category?',[['Region','reg'],['Uncivilised','tra'],['Civilised','civ'],['Tributary','vas'],['Cancel','no','']]);if(cat!=='no')await innoverMe([cat]);return}
   case't-exile':{const M=MK(),ok=M.slots.map((s,i)=>s&&!slotTok(s)?[`${i+1} · ${s.card.n}`,i]:null).filter(Boolean);if(!ok.length){await ask('All the Market cards carry tokens: none can be exiled.',[['Got it',1]]);return}
     const i=await ask('Which Market card do you exile?',[...ok,['Cancel','no','']]);if(i==='no')return;const s=M.slots[i];M.exile.push(s.card);if(s.ins)M.ins++;log(`You exile ${s.card.n}.`);refill(i);return}
   case't-addprog':{const M=MK(),i=await ask('On which Market card do you place 1 Progress from the supply?',M.slots.map((s,i)=>s?[`${i+1} · ${s.card.n}`,i]:null).filter(Boolean));M.slots[i].tok.prog++;return}
@@ -516,7 +516,7 @@ async function regionEffects(c){const P=D(),M=MK();if(/^(?:Épuiser|Exhaust)/.te
   if(/Exilez 1 carte du Marché|[Ee]xile 1 Market card/.test(c.t)){const ok=M.slots.map((s,i)=>s&&!slotTok(s)?[`${i+1} · ${s.card.n}`,i]:null).filter(Boolean);
     if(ok.length){const i=await ask(`${c.n} : exile 1 Market card (mandatory). A card carrying tokens can't be exiled.`,ok);const s=M.slots[i];M.exile.push(s.card);if(s.ins)M.ins++;log(`You exile ${s.card.n}.`);refill(i)}
     else log('All the Market cards carry tokens: nothing to exile.')}
-  if(/réserver 1 carte|reserve 1 card/.test(c.t)&&P.hand.length){const sel=await pickCards(`${c.n} : you MAY reserve 1 card from your hand under it.`,P.hand,0,1);if(sel[0]){detach(sel[0]);(c.rs=c.rs||[]).push(sel[0]);log(`${sel[0].n} is reserved under ${c.n}.`)}}}
+  if(/réserver 1 carte|garrison 1 card/.test(c.t)&&P.hand.length){const sel=await pickCards(`${c.n} : you MAY garrison 1 card from your hand under it.`,P.hand,0,1);if(sel[0]){detach(sel[0]);(c.rs=c.rs||[]).push(sel[0]);log(`${sel[0].n} is garrisoned under ${c.n}.`)}}}
 async function acquireMe(){const P=D(),M=MK();const opts=M.slots.map((s,i)=>s?[`${i+1} · ${s.card.n} (${CAT[s.card.cat]||'—'}${s.card.cat2?' / '+CAT[s.card.cat2]:''})${s.ins?' + Unrest':''}`,i]:null).filter(Boolean);
   const ex=M.exile.length?[['In the Exile pile…','ex','']]:[];
   const i=await ask('Acquire: which card do you take? Follow the categories shown on your card.',[...opts,...ex,['Cancel','no','']]);
@@ -527,9 +527,9 @@ async function acquireMe(){const P=D(),M=MK();const opts=M.slots.map((s,i)=>s?[`
 async function innoverMe(cats){const P=D(),M=MK(),cat=cats[0];
   const opts=M.slots.map((s,i)=>s&&(s.card.cat===cat||s.card.cat2===cat)?[`Market ${i+1} · ${s.card.n}`,i]:null).filter(Boolean);
   const blind=cat==='vas'?'Search the Main deck (or a visible Tributary)':`Take the top card of the deck ${CAT[cat]}`;
-  const ch=await ask(`Innovate a ${chip(cat)} : choose.`,[...opts,[blind,'blind',opts.length?'':'pri']]);
-  if(ch==='blind'){const card=blindTake(cat);if(!card){P.res.prog+=2;log('No card of this category: you gain 2 Progress.');return}P.hand.push(card);log(`You innovate: ${card.n} comes into your hand.`);return}
-  const s=M.slots[ch];for(const r in s.tok)P.res[r]+=s.tok[r];P.hand.push(s.card);if(s.ins)M.ins++;log(`You innovate ${s.card.n}${s.ins?' : its Unrest goes back to the pile':''}.`);refill(ch)}
+  const ch=await ask(`Break through for a ${chip(cat)} : choose.`,[...opts,[blind,'blind',opts.length?'':'pri']]);
+  if(ch==='blind'){const card=blindTake(cat);if(!card){P.res.prog+=2;log('No card of this category: you gain 2 Progress.');return}P.hand.push(card);log(`You break through: ${card.n} comes into your hand.`);return}
+  const s=M.slots[ch];for(const r in s.tok)P.res[r]+=s.tok[r];P.hand.push(s.card);if(s.ins)M.ins++;log(`You break through for ${s.card.n}${s.ins?' : its Unrest goes back to the pile':''}.`);refill(ch)}
 async function gainFame(){const P=D(),M=MK();if(M.fame.length){const f=M.fame.shift();P.hand.push(f);log(`You gain ${f.n}.`);return}return kokMe()}
 async function kokMe(){const P=D(),K=MK().kok;if(K.me){await ask('You have already resolved King of Kings: nothing happens.',[['Got it',1]]);return}
   K.me=true;const side=K.side;await ask(`<b>King of Kings, side ${side}</b>: ${K.txt[side]}`,[['Resolve',1]],'Each player resolves King of Kings only once per game.');
@@ -621,7 +621,7 @@ async function start(){
   if(camp&&!META.camp){META.camp={me:$('#cm').value,level:0,wins:0,losses:0,bonus:false,added:[],removed:[]};saveMeta()}
   newGame(nat,camp?META.camp.level:diff);S.camp=camp;board();const N=NAT[nat],C=camp?META.camp:null;
   $('#title').textContent='Setup';
-  p.innerHTML=`<h3 style="margin-top:0">Your nation</h3><ol class="setup"><li>Power card, and State card Barbarian side up with 3 Action tokens and 5 Exhaust tokens.</li><li>Developments face up. Accession face up, shuffled Nation cards placed crosswise on top.</li><li>Reserve: 3 Materials, 2 Population, 1 Progress.</li><li>Set aside your cards marked 3+ or 4, shuffle the rest to form your deck, draw 5 cards.</li></ol><h3>The Market (as for 2 players)</h3><ol class="setup"><li>Set aside the common cards marked 3+ or 4, then sort by banner colour.</li><li>Unrest pile face up.</li><li>King of Kings side A, with 6 face-down Fame cards on top.</li><li>Region, Tradition and Civilised decks: 6 cards each.</li><li>Main deck: the Tributaries and everything else, shuffled.</li><li>Market: 2 cards from the Main deck, then 1 Civilised, 1 Tradition, 1 Region.</li><li>An Unrest under each Market card except the Region, and 1 Progress on each white-banner card.</li></ol><h3>The Bot</h3><ol class="setup">
+  p.innerHTML=`<h3 style="margin-top:0">Your nation</h3><ol class="setup"><li>Power card, and State card Barbarian side up with 3 Action tokens and 5 Exhaust tokens.</li><li>Developments face up. Accession face up, shuffled Nation cards placed crosswise on top.</li><li>Reserve: 3 Materials, 2 Population, 1 Progress.</li><li>Set aside your cards marked 3+ or 4, shuffle the rest to form your deck, draw 5 cards.</li></ol><h3>The Market (as for 2 players)</h3><ol class="setup"><li>Set aside the common cards marked 3+ or 4, then sort by banner colour.</li><li>Unrest pile face up.</li><li>King of Kings side A, with 6 face-down Fame cards on top.</li><li>Region, Uncivilised and Civilised decks: 6 cards each.</li><li>Main deck: the Tributaries and everything else, shuffled.</li><li>Market: 2 cards from the Main deck, then 1 Civilised, 1 Uncivilised, 1 Region.</li><li>An Unrest under each Market card except the Region, and 1 Progress on each white-banner card.</li></ol><h3>The Bot</h3><ol class="setup">
   <li>The Market slots are numbered 1 to 5, from left to right. Place the markers under them if you want a reference.</li>
   <li>From the box of the ${N.name}, take ${N.ownIns?`their ${N.ownIns} Unrest cards with no player-count icon and set them aside: this is the "Bot's Unrest" stack`:'their Unrest cards and add them to the common pile'}. Their other cards stay in the box: the app manages them.</li>
   <li>Keep a corner of the table for a second stack, "Bot's cards", where the cards it takes from the Market will go.</li>

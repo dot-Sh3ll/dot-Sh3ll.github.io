@@ -10,7 +10,7 @@ const ZONES=[['Deck','Your personal draw pile, face down. You draw your hand fro
 ['Power card','Your nation\'s own power. It can often be Exhausted like a card in play.'],
 ['History','The cards put into History under your Power card. Out of play, but their points count.'],
 ['Reserve','Your available Materials, Population and Progress tokens. Start: 3 Materials, 2 Population, 1 Progress.'],
-['Reserved cards','Cards slid under a card in play. Unusable, but counted for scoring.']];
+['Garrisoned cards','Cards slid under a card in play. Unusable, but counted for scoring.']];
 const ANAT=[[8,6,'Header icon','Marks a permanent card, which stays in play once placed, or an Attack, which hits the other players.'],
 [66,6,'Name','The card\'s title. Some cards refer to each other by name.'],
 [90,6,'Banner','Its colour matches the category. It is used to sort the cards during setup. Cards with no category have a grey banner.'],
@@ -22,23 +22,23 @@ const ANAT=[[8,6,'Header icon','Marks a permanent card, which stays in play once
 [18,84,'Starting location','Icon telling where the card goes at setup: in play, Nation deck, Accession, Development or Unrest pile. No icon: starting deck.'],
 [36,84,'Player count limit','A card marked 3+ isn\'t used with two players or solo; a card marked 4 is only used with four.'],
 [40,93,'Number','The card\'s reference. The first digit gives the box: 1 for Classics.'],
-[60,84,'Category','Region, Tradition, Civilised, Tributary, Fame or Unrest. Determines what you can Acquire or Innovate.'],
+[60,84,'Category','Region, Uncivilised, Civilised, Tributary, Fame or Unrest. Determines what you can Acquire or Break through.'],
 [90,93,'Victory points','Fixed, conditional, variable (10 at most) or negative value.']];
 const ST1=['Choose a nation and take all its cards (look at the colour of the bottom-left corner).','Place your Power card in front of you. If it has two sides, use side B to start.','Place your State card Barbarian side up.','Place 3 Action tokens and 5 Exhaust tokens on your State card.','Line up your Development cards face up: this is your Development area.','Place your Accession card face up. Shuffle your Nation cards and place them on top, face down, crosswise.','Take 3 Materials, 2 Population and 1 Progress: this is your reserve.','Set aside your nation\'s starting Unrest cards (Celts, Vikings): they will join the common pile. Remove the 3+ or 4 cards that don\'t match the player count.','Shuffle the remaining cards: this is your deck. Leave room on the right for your discard pile and play area.','Draw 5 cards.'];
-const ST2=n=>['Form the supply: all tokens within reach.','Sort the common cards by the colour of their banner.',n<4?(n===3?'Remove the common cards marked 4.':'Remove the common cards marked 3+ and 4.'):'With four players, all common cards are used.','Place all the Unrest cards face up in a pile, with those set aside by the players. Leave room next to it for the Exile pile.','Place King of Kings side A up. Shuffle the other Fame cards and place on top of it, crosswise, a face-down pile of '+(n+4)+' cards. The surplus goes back in the box unseen.','Form three face-down decks of '+(n+4)+' cards each: Region, Tradition, Civilised.','Shuffle together all the Tributaries and the rest of the Regions, Traditions and Civilised cards: this is the Main deck, placed horizontally.','Flip one card from each of the Region, Tradition and Civilised decks, and two cards from the Main deck: the five Market cards.','Tuck an Unrest under each Market card that isn\'t a Region.','Place 1 Progress on each white-banner Market card (the Civilised cards).','Pick the first player at random. Place the Solstice token between them and the player on their right.'];
-const ORD=[['Activation','The order for almost all your turns.','<ul><li>You take Actions and use Exhaust abilities, in whatever order and combination you like.</li><li>You stop when you can\'t or don\'t want to do anything more.</li><li>Then Cleanup.</li></ul><p><b>Choose it when</b> you have cards to play or useful Exhaust abilities.</p>'],
-['Research','One chosen card, without Unrest.','<ol><li>Put your whole hand into your discard pile.</li><li>Innovate a Region, a Tradition, a Civilised or a Tributary. Not a Fame card.</li><li>Then Cleanup.</li></ol><p>No Action, no Exhaust ability. Passive abilities stay active.</p><p><b>Choose it when</b> your hand is weak and a Market card really tempts you, or you want to avoid an Unrest. In Classics, this order was called Innovation.</p>'],
-['Pacify','The big clean-up.','<ol><li>Return as many Unrest cards from your hand to the pile as you like, without paying anything.</li><li>Then Cleanup.</li></ol><p>No Action, no Exhaust ability. Passive abilities can trigger.</p><p><b>Choose it when</b> your hand is drowning in Unrest, or to push back a Collapse.</p>']];
-const CNT=[['The cards in your hand',1],['The cards in your play area',1],['The cards in your deck',1],['The cards in your discard pile',1],['The cards in your History',1],['Your Power card',1],['The cards Reserved under your cards in play',1],['The cards still in your Nation deck',0],['The undeveloped cards in your Development area',0],['The Progress tokens in your reserve',1],['The Progress tokens placed on your cards',0]];
+const ST2=n=>['Form the supply: all tokens within reach.','Sort the common cards by the colour of their banner.',n<4?(n===3?'Remove the common cards marked 4.':'Remove the common cards marked 3+ and 4.'):'With four players, all common cards are used.','Place all the Unrest cards face up in a pile, with those set aside by the players. Leave room next to it for the Exile pile.','Place King of Kings side A up. Shuffle the other Fame cards and place on top of it, crosswise, a face-down pile of '+(n+4)+' cards. The surplus goes back in the box unseen.','Form three face-down decks of '+(n+4)+' cards each: Region, Uncivilised, Civilised.','Shuffle together all the Tributaries and the rest of the Regions, Uncivilised cards and Civilised cards: this is the Main deck, placed horizontally.','Flip one card from each of the Region, Uncivilised and Civilised decks, and two cards from the Main deck: the five Market cards.','Tuck an Unrest under each Market card that isn\'t a Region.','Place 1 Progress on each white-banner Market card (the Civilised cards).','Pick the first player at random. Place the Solstice token between them and the player on their right.'];
+const ORD=[['Activate','The order for almost all your turns.','<ul><li>You take Actions and use Exhaust abilities, in whatever order and combination you like.</li><li>You stop when you can\'t or don\'t want to do anything more.</li><li>Then Cleanup.</li></ul><p><b>Choose it when</b> you have cards to play or useful Exhaust abilities.</p>'],
+['Innovate','One chosen card, without Unrest.','<ol><li>Put your whole hand into your discard pile.</li><li>Break through for a Region, an Uncivilised, a Civilised or a Tributary. Not a Fame card.</li><li>Then Cleanup.</li></ol><p>No Action, no Exhaust ability. Passive abilities stay active.</p><p><b>Choose it when</b> your hand is weak and a Market card really tempts you, or you want to avoid an Unrest.</p>'],
+['Revolt','The big clean-up.','<ol><li>Return as many Unrest cards from your hand to the pile as you like, without paying anything.</li><li>Then Cleanup.</li></ol><p>No Action, no Exhaust ability. Passive abilities can trigger.</p><p><b>Choose it when</b> your hand is drowning in Unrest, or to push back a Collapse.</p>']];
+const CNT=[['The cards in your hand',1],['The cards in your play area',1],['The cards in your deck',1],['The cards in your discard pile',1],['The cards in your History',1],['Your Power card',1],['The cards Garrisoned under your cards in play',1],['The cards still in your Nation deck',0],['The undeveloped cards in your Development area',0],['The Progress tokens in your reserve',1],['The Progress tokens placed on your cards',0]];
 const NATS=[['Romans',1,'Warlike','Fast expansion: conquer Regions to play Glory and gain Fame. Your Legions extend conquests once you are an Empire. Bring the City of Rome into play and evolve it. A few extra cities help your deck cycle.',''],
 ['Persians',1,'Warlike','Subjugate the other nations: pile up Tributaries and expand your territories. Once an Empire, attack with the Battering Ram and spread Unrest with Persian Gold, or bet on Satrap to gain Actions, after securing your Materials with Windmills.',''],
-['Macedonians',1,'Rather peaceful','The expansion nation: pile up Regions and keep them in play. Conquer stays useful once you are an Empire thanks to Alexander and his Cavalry. Play Glory early and often, in synergy with the Phalanxes, and Reserve cards under your surplus Regions.',''],
+['Macedonians',1,'Rather peaceful','The expansion nation: pile up Regions and keep them in play. Conquer stays useful once you are an Empire thanks to Alexander and his Cavalry. Play Glory early and often, in synergy with the Phalanxes, and Garrison cards under your surplus Regions.',''],
 ['Carthaginians',2,'Warlike','Control the Market and amass Materials with Caravans and Merchant Ships. Once an Empire: Elephants led by Hannibal, or Monopoly to send Unrest and unwanted cards to others. Look for oceans.','Special rule: at Cleanup, you add Materials onto a Market card instead of Progress. The amount depends on your Power card.'],
 ['Celts',2,'Ruthless','Aggressive play: acquire cards and hand out Unrest with your Druids. Without Prosperity, your resources come from Cattle Raid and Cerridwen\'s Cauldron. You aim to lengthen the game to Develop your five cards.','Special rule: the side A effect of your Power card hinders others, but it isn\'t an Attack: no protection against it.'],
 ['Scythians',2,'Warlike','Nomads: expand your territory and exploit your Regions with Tents and Mounted Archers. A light and very fast deck thanks to Tamga, but poor in points: watch for variable-points cards in the Market.',''],
 ['Greeks',3,'Warlike','Cities and technology. Colonists and Greek Mercenaries launch your expansion. Once an Empire, Science helps you progress and the Olympic Games help you manage. Lighthouse manipulates the Exile pile: remember what you Exile.',''],
-['Vikings',3,'Ruthless','Your Nation deck offers you free cards, in an order you don\'t control. Lean on Gothja, and Reserve cards with your Regions and Sagas to tame your deck.','Special rules: you never become an Empire, you have no Development area and no History (a card to put into History is Discarded). The card at the bottom of your Nation deck is your Zenith: when it joins your discard pile, the end of the game is triggered and your State card doesn\'t flip.']];
-const GLO=[['Abandon','Put a Region in play into your discard pile. Resources on it return to your reserve; a card Reserved under it is discarded too. Some effects let you Abandon only a Reserved card.'],
+['Vikings',3,'Ruthless','Your Nation deck offers you free cards, in an order you don\'t control. Lean on Gothja, and Garrison cards with your Regions and Sagas to tame your deck.','Special rules: you never become an Empire, you have no Development area and no History (a card to put into History is Discarded). The card at the bottom of your Nation deck is your Zenith: when it joins your discard pile, the end of the game is triggered and your State card doesn\'t flip.']];
+const GLO=[['Abandon','Put a Region in play into your discard pile. Resources on it return to your reserve; a card Garrisoned under it is discarded too. Some effects let you Abandon only a Garrisoned card.'],
 ['Acquiring','Take a visible Market card of the stated category, with its resources and the Unrest under it. The Market is refilled at once.'],
 ['Action (gain, spend)','Gain: take an Action token from the supply, even beyond three. Spend: remove the number of tokens required, otherwise the effect is impossible.'],
 ['Free action','The card is played without an Action token. At most once per turn for the same card. Costs written on the card are still due.'],
@@ -53,23 +53,23 @@ const GLO=[['Abandon','Put a Region in play into your discard pile. Resources on
 ['Develop','Pay the cost of a card in your Development area, your choice, and put it into your discard pile. Through a card effect, this is possible even if a marker is already on the area, and without placing one. The Vikings never Develop.'],
 ['Give a card','Choose a card from your hand; an opponent takes it into their hand.'],
 ['Exchange','Replace a Market card with another one. Tokens stay in place, the Unrest is renewed (except Region), and the removed card goes where the other one came from.'],
-['Exhaust','During your Activation order, place an Exhaust token on the card to resolve its effect. Once per turn per card. Putting a card down doesn\'t trigger its Exhaust ability.'],
+['Exhaust','During your Activate order, place an Exhaust token on the card to resolve its effect. Once per turn per card. Putting a card down doesn\'t trigger its Exhaust ability.'],
 ['Exile','Send the card to the Exile pile. From the Market: the Unrest goes back to its pile, the card is replaced. Impossible if the card carries tokens.'],
 ['Gaining resources from Regions','Ability that triggers when a Region in play with the stated icon is used to gain you that resource, by its own effect or another card\'s such as Prosperity.'],
 ['History','The cards put into History under your Power card. Out of play, but counted for scoring. Only you may look at them. The Vikings have none.'],
-['Innovate','Announce a category, then take either a visible Market card (without the Unrest, which goes back to the pile) or the top face-down card of the matching deck. Tributary or empty deck: search the Main deck; nothing found: 2 Progress.'],
+['Break through','Announce a category, then take either a visible Market card (without the Unrest, which goes back to the pile) or the top face-down card of the matching deck. Tributary or empty deck: search the Main deck; nothing found: 2 Progress.'],
 ['Passive','Effect permanently active while the card is in play: during all orders, the Solstice and the Countdown.'],
 ['Pay','Return the required tokens from your reserve to the supply. 1 Progress can replace 1 Population or 2 Materials. No other conversion.'],
 ['Nation deck','Your Nation cards face down on the Accession. Whatever happens, the Accession stays at the very bottom and is never shuffled with them.'],
 ['Draw','Take cards from your deck into your hand. Empty deck: shuffle your discard pile and continue. You always draw the top card of the pile.'],
 ['Draw, if possible','Like Draw, but never shuffling the discard pile: empty deck, you stop.'],
 ['Place on your deck','Place the card (from your hand, unless stated otherwise) face down on your deck.'],
-['Recall','Take a Region in play back into your hand, with the cards Reserved under it. The resources return to your reserve. If you replay it this turn, you can Exhaust it again with another token.'],
+['Recall','Take a Region in play back into your hand, with the cards Garrisoned under it. The resources return to your reserve. If you replay it this turn, you can Exhaust it again with another token.'],
 ['Recover','Take the stated card into your hand, or into the specified area. In a face-up area, you choose. Recovering an Unrest: from the common pile; the last one triggers the Collapse.'],
 ['Look at','Secretly look at the stated cards, then put them back, in the order of your choice. In the Fame deck, ignore King of Kings; in the Nation deck, ignore the Accession, unless it is the only card.'],
 ['Return a card','Put an Unrest back into the common pile. Playing it from your hand: an Action and its cost. Through another card\'s effect: no cost.'],
 ['Return a token','Take back an Exhaust token placed on one of your cards and put it back on your State card. You can reuse it this turn.'],
-['Reserve','Slide a card from your hand, face up, under the relevant card in play. It is no longer in play, but counts for scoring and shares the fate of the card holding it.'],
+['Garrison','Slide a card from your hand, face up, under the relevant card in play. It is no longer in play, but counts for scoring and shares the fate of the card holding it.'],
 ['Remove a resource','Return the stated resource to the supply. No conversion.'],
 ['Solstice','Effect resolved automatically at the end of each round.'],
 ['All players / all other players','The first includes you, the second doesn\'t.'],
@@ -89,7 +89,7 @@ decouvrir:[
   ['I can\'t pay','Yes you can: your Progress covers the 2 missing Materials.']]},
  {s:'Your State card shows Barbarian. You have a card marked Empire in hand. In the Market, another Empire card tempts you.',q:'What can you do this turn?',a:1,o:[
   ['Play the Empire card from my hand','Impossible: a card marked Empire can only be played from your hand if your State card shows Empire.'],
-  ['Acquire the Market\'s Empire card for later','Acquiring or Innovating is allowed whatever your State. You\'ll play it after your Accession.'],
+  ['Acquire the Market\'s Empire card for later','Acquiring or Breaking through is allowed whatever your State. You\'ll play it after your Accession.'],
   ['Neither','The State icon only limits playing the card from your hand, not obtaining it.']]},
  {s:'Final Countdown. One of your star cards says "1 VP per Region". You own 13 Regions.',q:'How many points does this card earn you?',a:1,o:[
   ['13 points','A variable-points card is capped.'],
@@ -100,7 +100,7 @@ installer:[
   ['Yes, as under every card','Every Market card gets one, except Regions.'],
   ['No','There is never an Unrest under a Region. That is what makes Regions low-risk to acquire.']]},
  {s:'You are setting up a solo game, so with the quantities of a 2-player game.',q:'How many face-down Fame cards do you place on King of Kings?',a:0,o:[
-  ['6','With 2 players or solo: 6 Fame cards, and 6 cards in each of the Region, Tradition and Civilised decks.'],
+  ['6','With 2 players or solo: 6 Fame cards, and 6 cards in each of the Region, Uncivilised and Civilised decks.'],
   ['8','8 is the quantity for 4 players.'],
   ['All of them','The surplus goes back in the box unseen: you don\'t know which Fame cards are missing.']]},
  {s:'Two Unrest cards from your nation have no icon in the bottom-left corner.',q:'Where do they go at setup?',a:0,o:[
@@ -109,9 +109,9 @@ installer:[
   ['In the box','Only cards marked 3+ or 4 are set aside when the player count doesn\'t match.']]}],
 tour:[
  {s:'Your hand: four Unrest and an unplayable Glory card (you only have one Region in play). Your reserve is empty.',q:'Which order do you announce?',a:2,o:[
-  ['Activation','You could play an Unrest by discarding two other cards, but you would only return one and the others would come back later.'],
-  ['Research','You would gain a card, but your four Unrest would go to the discard pile and come back at the next shuffle.'],
-  ['Pacify','You return all four Unrest to the pile without paying anything. This is exactly the situation this order is for.']]},
+  ['Activate','You could play an Unrest by discarding two other cards, but you would only return one and the others would come back later.'],
+  ['Innovate','You would gain a card, but your four Unrest would go to the discard pile and come back at the next shuffle.'],
+  ['Revolt','You return all four Unrest to the pile without paying anything. This is exactly the situation this order is for.']]},
  {s:'You have no Action token left. A Region in play says "Exhaust: gain 2 Materials" and carries no token. You have 2 Exhaust tokens left. You have a card marked Free action in hand.',q:'What can you still do?',a:2,o:[
   ['Nothing more','Exhaust abilities and Free actions don\'t use Action tokens.'],
   ['Only exhaust the Region','That is possible, but so is the Free action.'],
@@ -121,10 +121,10 @@ tour:[
   ['No','What comes before "to" is a mandatory cost. With no other card to discard, the card is unplayable.'],
   ['Yes, only to acquire the Region','The first sentence is mandatory and its cost unpayable: the whole card can\'t be played.']]}],
 marche:[
- {s:'There is only one card left in the Unrest pile. A Market Tradition interests you; an Unrest is tucked under it.',q:'How do you take it?',a:1,o:[
+ {s:'There is only one card left in the Unrest pile. A Market Uncivilised interests you; an Unrest is tucked under it.',q:'How do you take it?',a:1,o:[
   ['Acquire it','You take its Unrest, then the replacement card receives the last Unrest from the pile: immediate Collapse.'],
-  ['Innovate it','The Unrest goes back to the pile, which goes back up to two cards. The replacement card takes one: one is left, the game goes on.'],
-  ['It doesn\'t matter','The difference is huge: Acquiring empties the pile, Innovating refills it.']]},
+  ['Break through for it','The Unrest goes back to the pile, which goes back up to two cards. The replacement card takes one: one is left, the game goes on.'],
+  ['It doesn\'t matter','The difference is huge: Acquiring empties the pile, Breaking through refills it.']]},
  {s:'Cleanup. Your hand: 2 Unrest and 3 good cards you couldn\'t play. Your deck holds 1 card, your Nation deck 2.',q:'What do you discard to evolve your nation as fast as possible?',a:1,o:[
   ['Nothing','With 5 cards in hand you don\'t draw: your deck doesn\'t cycle and no Nation card comes in.'],
   ['My whole hand','You draw 5 cards, your deck runs out, and a Nation card joins your discard pile before the shuffle. That is the rulebook\'s advice.'],
@@ -134,8 +134,8 @@ marche:[
   ['I shuffle my discard pile without adding anything, then draw','The shuffle still happens, but with no Nation or Development card.'],
   ['I don\'t draw','Only an "if possible" effect stops you. Here you must shuffle and draw.']]}],
 manche:[
- {s:'You play Glory: you abandon three Regions. Two of them hold a Reserved card.',q:'What happens to the Reserved cards?',a:1,o:[
-  ['They stay in play','A Reserved card always shares the fate of the card holding it.'],
+ {s:'You play Glory: you abandon three Regions. Two of them hold a Garrisoned card.',q:'What happens to the Garrisoned cards?',a:1,o:[
+  ['They stay in play','A Garrisoned card always shares the fate of the card holding it.'],
   ['They go to the discard pile with their Regions','So they will come back into your deck: think about it before playing Glory.'],
   ['They return to my hand','That would be the case if the Regions were Recalled, not Abandoned.']]},
  {s:'Your opponent triggers the Countdown during their turn. You play after them and you are last in the round.',q:'How many turns do you have left?',a:1,o:[
@@ -144,16 +144,16 @@ manche:[
   ['None','The Countdown doesn\'t stop the game on the spot, unlike the Collapse.']]},
  {s:'Solstice. One of your cards says "Solstice: you MAY discard 1 card to gain 1 Population". You would also like to exhaust a Region.',q:'What can you do?',a:1,o:[
   ['Both','No Exhaust ability during the Solstice.'],
-  ['Only the Solstice effect, if I want','The effect is optional thanks to "may". Exhaust abilities will wait for your next Activation order.'],
+  ['Only the Solstice effect, if I want','The effect is optional thanks to "may". Exhaust abilities will wait for your next Activate order.'],
   ['Nothing','The Solstice effect is still available.']]}],
 plus:[
- {s:'The Bot\'s turn. The revealed card matches two lines of its table. The first asks it to spend 3 Population to innovate; it only has one.',q:'What do you do?',a:2,o:[
+ {s:'The Bot\'s turn. The revealed card matches two lines of its table. The first asks it to spend 3 Population to break through; it only has one.',q:'What do you do?',a:2,o:[
   ['It spends its remaining Population','A cost is never half-paid.'],
   ['Nothing: the card goes to the discard pile','First look for another applicable line.'],
   ['I move to the next matching line','If nothing in the line can be resolved, go down to the next line that matches the card.']]},
  {s:'Solo game. There is one Unrest left in the pile. A Market card would earn you lots of points, with an Unrest under it.',q:'Do you acquire it?',a:1,o:[
   ['Yes, points first','The replacement card would take the last Unrest: Collapse, and in solo that is an automatic loss.'],
-  ['No','Against the Bot, a Collapse makes you lose whatever the Unrest split. Return some Unrest first, or Innovate.']]}]};
+  ['No','Against the Bot, a Collapse makes you lose whatever the Unrest split. Return some Unrest first, or Break through.']]}]};
 /* aide-mémoire (onglet Aide-mémoire) : posé par le moteur du parcours (page.html) */
 function aideMem(){
   const b=CHM.bilan.html;
@@ -164,12 +164,12 @@ function aideMem(){
 }
 function labGuided(){
   const box=$('#guided');let G;
-  const TXT=[['Tents (in play)','Exhaust: when you play a Region, exhaust this card to gain 1 Population.'],['Carpathians (Region)','Gain 1 Population. You MAY reserve 1 card.'],
-   ['Conquer','Choose: pay 2 Population to acquire a Region or a Tributary, OR pay 3 Population to innovate a Region or Tributary.'],
-   ['Progress','Choose: pay 3 Materials to acquire a Tradition or a Civilised, OR pay 5 Materials to innovate a Tradition or Civilised.'],
+  const TXT=[['Tents (in play)','Exhaust: when you play a Region, exhaust this card to gain 1 Population.'],['Carpathians (Region)','Gain 1 Population. You MAY garrison 1 card.'],
+   ['Conquer','Choose: pay 2 Population to acquire a Region or a Tributary, OR pay 3 Population to break through for a Region or Tributary.'],
+   ['Advance','Choose: pay 3 Materials to acquire an Uncivilised or a Civilised, OR pay 5 Materials to break through for an Uncivilised or Civilised.'],
    ['Unrest','Choose: pay 1 Population OR discard 2 cards OR pay 3 Materials. If you do, return this card to the Unrest pile.']];
   const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tents'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
-    hand:[{n:'Carpathians',k:'reg'},{n:'Conquer',k:'conq'},{n:'Progress',k:'prog'},{n:'Unrest',k:'ins'},{n:'Unrest',k:'ins'}],
+    hand:[{n:'Carpathians',k:'reg'},{n:'Conquer',k:'conq'},{n:'Advance',k:'prog'},{n:'Unrest',k:'ins'},{n:'Unrest',k:'ins'}],
     msg:'You play the Scythians, still Barbarians. The Tents are already in play. Start by announcing your order.'};draw()};
   /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
   const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
@@ -180,19 +180,19 @@ function labGuided(){
   function play(i){const c=G.hand[i];
     if(c.k==='vas'||c.k==='com'){info('Keep this card for a later turn: its effect depends on the actual card.');return}
     if(G.a<1){ko('You have no Action token left: you can\'t play a card from your hand, except a Free action. You still have Exhaust abilities, or Cleanup.');return}
-    if(c.k==='reg'){G.a--;G.hand.splice(i,1);G.play.push(c.n);G.pop++;G.win=true;ok(c.n+' enters play and gives you 1 Population. You may reserve a card under it.');
-      G.sub=[['Reserve an Unrest under it',()=>{if(!G.hand.some(x=>x.k==='ins')){info('You have no Unrest in hand.')}else{drop('ins');info('The Unrest is slid under the Region: it will never come back to your hand. It still counts in your score, but your deck is lighter.')}G.sub=null}],
-        ['Reserve nothing',()=>{info('Nothing is reserved. Time to think about the Tents.');G.sub=null}]];return}
+    if(c.k==='reg'){G.a--;G.hand.splice(i,1);G.play.push(c.n);G.pop++;G.win=true;ok(c.n+' enters play and gives you 1 Population. You may garrison a card under it.');
+      G.sub=[['Garrison an Unrest under it',()=>{if(!G.hand.some(x=>x.k==='ins')){info('You have no Unrest in hand.')}else{drop('ins');info('The Unrest is slid under the Region: it will never come back to your hand. It still counts in your score, but your deck is lighter.')}G.sub=null}],
+        ['Garrison nothing',()=>{info('Nothing is garrisoned. Time to think about the Tents.');G.sub=null}]];return}
     if(c.k==='conq'){info('Conquer: which option do you choose?');G.sub=[
       ['Pay 2 Population: acquire the Market Region',()=>{if(!payPop(2)){ko('You need 2 Population. Progress can replace it, 1 for 1.');G.sub=null;return}spend('conq');G.hand.push({n:'New Region',k:'reg'});ok('You pay 2 Population and take the Region into your hand. No Unrest: there is never one under a Region. Conquer goes to the discard pile and the Market is refilled at once.')}],
       ['Pay 2 Population: acquire the Tributary',()=>{if(!payPop(2)){ko('You need 2 Population. Progress can replace it, 1 for 1.');G.sub=null;return}spend('conq');G.hand.push({n:'Tributary',k:'vas'},{n:'Unrest',k:'ins'});ok('You pay 2 Population. The Tributary comes into your hand with the Unrest tucked under it: that is the price of Acquiring.')}],
-      ['Pay 3 Population: innovate a Region',()=>{if(!payPop(3)){ko('You need 3 Population, Progress included.');G.sub=null;return}spend('conq');G.hand.push({n:'New Region',k:'reg'});ok('You pay 3 Population and take a Region. Innovating avoids the Unrest, but a Region never has one: here, Acquiring would have cost 1 less Population for the same result.')}],
+      ['Pay 3 Population: break through for a Region',()=>{if(!payPop(3)){ko('You need 3 Population, Progress included.');G.sub=null;return}spend('conq');G.hand.push({n:'New Region',k:'reg'});ok('You pay 3 Population and take a Region. Breaking through avoids the Unrest, but a Region never has one: here, Acquiring would have cost 1 less Population for the same result.')}],
       ['Cancel',()=>{G.sub=null;info('Conquer stays in your hand.')}]];return}
-    if(c.k==='prog'){info('Progress: which option do you choose?');const m='You are short on Materials. Reminder: 1 Progress is worth 2 Materials, Population doesn\'t count.';G.sub=[
-      ['Pay 3 Materials: acquire the Tradition',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Tradition',k:'com'},{n:'Unrest',k:'ins'});ok('You pay 3 Materials. The Tradition comes into your hand with its Unrest.')}],
+    if(c.k==='prog'){info('Advance: which option do you choose?');const m='You are short on Materials. Reminder: 1 Progress is worth 2 Materials, Population doesn\'t count.';G.sub=[
+      ['Pay 3 Materials: acquire the Uncivilised',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Uncivilised',k:'com'},{n:'Unrest',k:'ins'});ok('You pay 3 Materials. The Uncivilised comes into your hand with its Unrest.')}],
       ['Pay 3 Materials: acquire the Civilised card',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.prog+=G.civ;const n=G.civ;G.civ=0;G.hand.push({n:'Civilised',k:'com'},{n:'Unrest',k:'ins'});ok('You pay 3 Materials. You also gain '+n+' Progress placed on the card, and the Civilised card comes with its Unrest.')}],
-      ['Pay 5 Materials: innovate a Tradition',()=>{if(!payMat(5)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Tradition',k:'com'});ok('You pay 5 Materials, counting Progress as 2 Materials each. The Tradition comes without the Unrest, which goes back to the pile.')}],
-      ['Cancel',()=>{G.sub=null;info('Progress stays in your hand.')}]];return}
+      ['Pay 5 Materials: break through for an Uncivilised',()=>{if(!payMat(5)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Uncivilised',k:'com'});ok('You pay 5 Materials, counting Progress as 2 Materials each. The Uncivilised comes without the Unrest, which goes back to the pile.')}],
+      ['Cancel',()=>{G.sub=null;info('Advance stays in your hand.')}]];return}
     if(c.k==='ins'){info('Unrest: how do you pay to return it?');const done=t=>{G.a--;G.hand.splice(G.hand.indexOf(c),1);G.win=false;G.sub=null;ok(t+' The Unrest goes back to the common pile. It cost you an Action.')};G.sub=[
       ['Pay 1 Population',()=>{if(!payPop(1)){ko('You have neither Population nor Progress.');G.sub=null;return}done('You pay 1 Population.')}],
       ['Pay 3 Materials',()=>{if(!payMat(3)){ko('You need 3 Materials, Progress included.');G.sub=null;return}done('You pay 3 Materials.')}],
@@ -206,14 +206,14 @@ function labGuided(){
     box.innerHTML=`
     <div class="row gstat"><span>Actions: <b>${G.a}</b></span><span>Exhaust tokens: <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck: <b>${G.deck}</b> cards</span></div>
     <p><b>In play:</b> ${G.play.join(', ')}${G.tent?' (Tents exhausted)':''}<br><b>In hand:</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'no cards'}<br>
-    <b>Market:</b> Tributary, Tradition, Civilised (${G.civ} Progress on it), Tradition, Region. An Unrest under each card except the Region.</p>
+    <b>Market:</b> Tributary, Uncivilised, Civilised (${G.civ} Progress on it), Uncivilised, Region. An Unrest under each card except the Region.</p>
     <details><summary>Card text</summary><ul>${TXT.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join('')}</ul></details>
     <div class="out ${G.cls}" style="margin-top:10px">${G.msg}</div><div class="row" id="gbtn" style="margin-top:10px"></div>`;
     const add=(l,f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(k)b.className=k;b.onclick=()=>{f();draw()};$('#gbtn').append(b)};
     if(G.ph==='order'){
-      add('Activation',()=>{G.ph='act';ok('Good choice: you have cards to play and an Exhaust ability in play. You have 3 Actions.')},'pri');
-      add('Research',()=>ko('You would discard a hand full of playable cards for a single card. Research is for when your hand is weak.'));
-      add('Pacify',()=>ko('You would only return 2 Unrest and lose the rest of your turn. Keep this order for a hand drowning in Unrest.'))}
+      add('Activate',()=>{G.ph='act';ok('Good choice: you have cards to play and an Exhaust ability in play. You have 3 Actions.')},'pri');
+      add('Innovate',()=>ko('You would discard a hand full of playable cards for a single card. Innovate is for when your hand is weak.'));
+      add('Revolt',()=>ko('You would only return 2 Unrest and lose the rest of your turn. Keep this order for a hand drowning in Unrest.'))}
     else if(G.ph==='act'){
       if(G.sub)G.sub.forEach(([l,f])=>add(l,f));
       else{G.hand.forEach((c,i)=>add('Play: '+c.n,()=>play(i)));add('Exhaust the Tents',tentes);
@@ -267,8 +267,8 @@ function labSetup(){
   let n=2;const steps=(el,arr)=>{el.innerHTML='';arr.forEach((t,i)=>{const li=document.createElement('li');const id=el.id+'-'+i;
     li.innerHTML=`<input type="checkbox" id="${id}"><span><label for="${id}">${t}</label></span>`;$('input',li).onchange=e=>li.classList.toggle('done',e.target.checked);el.append(li)})};
   const draw=()=>{$$('#np button').forEach(b=>b.classList.toggle('sel',+b.dataset.n===n));
-    $('#npout').innerHTML=n===1?'<b>Solo:</b> set up the common decks as for 2 players, then open the Play solo tab. Fame, Region, Tradition and Civilised decks: 6 cards each.'
-      :`<b>${n} players:</b> ${n+4} face-down cards in the Fame deck (on top of King of Kings) and ${n+4} cards in each of the Region, Tradition and Civilised decks.`;
+    $('#npout').innerHTML=n===1?'<b>Solo:</b> set up the common decks as for 2 players, then open the Play solo tab. Fame, Region, Uncivilised and Civilised decks: 6 cards each.'
+      :`<b>${n} players:</b> ${n+4} face-down cards in the Fame deck (on top of King of Kings) and ${n+4} cards in each of the Region, Uncivilised and Civilised decks.`;
     steps($('#st2'),ST2(Math.max(2,n)))};
   [[1,'Solo'],[2,'2'],[3,'3'],[4,'4']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.dataset.n=v;b.textContent=l;b.onclick=()=>{n=v;draw()};$('#np').append(b)});
   steps($('#st1'),ST1);draw();
@@ -290,10 +290,10 @@ function labTokens(){
   acts.forEach(([l,f])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{out.textContent=f();draw()};$('#tkbtn').append(b)});draw();
 }
 function labMarket(){
-  const CATS=['Region','Tradition','Civilised','Tributary'],COL={Région:'var(--reg)',Tradition:'var(--tra)',Civilisé:'var(--civ)',Vassal:'var(--vas)'};
-  const SRC=['Main','Main','Civilised','Tradition','Region'];let S;
+  const CATS=['Region','Uncivilised','Civilised','Tributary'],COL={Région:'var(--reg)',Uncivilised:'var(--tra)',Civilisé:'var(--civ)',Vassal:'var(--vas)'};
+  const SRC=['Main','Main','Civilised','Uncivilised','Region'];let S;
   const rnd=()=>CATS[Math.floor(Math.random()*4)];
-  const init=()=>{S={pile:7,hu:0,hc:0,res:0,sel:-1,over:false,cards:[{c:'Tributary',p:0,u:1},{c:'Tradition',p:0,u:1},{c:'Civilised',p:1,u:1},{c:'Tradition',p:0,u:1},{c:'Region',p:0,u:0}]};S.pile-=4;say('Select a Market card.');draw()};
+  const init=()=>{S={pile:7,hu:0,hc:0,res:0,sel:-1,over:false,cards:[{c:'Tributary',p:0,u:1},{c:'Uncivilised',p:0,u:1},{c:'Civilised',p:1,u:1},{c:'Uncivilised',p:0,u:1},{c:'Region',p:0,u:0}]};S.pile-=4;say('Select a Market card.');draw()};
   const say=(t,k)=>{const o=$('#mout');o.className='out'+(k?' '+k:'');o.innerHTML=t};
   const draw=()=>{$('#mk').innerHTML=S.cards.map((k,i)=>`<button type="button" class="mcard${S.sel===i?' sel':''}" data-i="${i}"><span class="ban" style="background:${COL[k.c]}">${k.c}</span><span class="bd">Slot ${i+1}<br>Draw ${SRC[i]}<br>${k.p?k.p+' Progress placed'+(k.p>1?'s':''):'No tokens'}</span><span class="un${k.u?'':' none'}">${k.u?'Unrest under it':'Nothing under it'}</span></button>`).join('');
     $$('#mk button').forEach(b=>b.onclick=()=>{if(S.over)return;S.sel=+b.dataset.i;draw()});
@@ -306,7 +306,7 @@ function labMarket(){
   const need=()=>{if(S.sel<0){say('Select a card first.','warn');return false}return true};
   $('#mAcq').onclick=()=>{if(!need())return;const k=S.cards[S.sel];let t=`You Acquire the card ${k.c} : it goes into your hand.`;S.hc++;
     if(k.p){S.res+=k.p;t+=` You gain ${k.p} Progress.`}if(k.u){S.hu++;t+=' The Unrest under it also comes into your hand.'}collapse(t+refill(S.sel))};
-  $('#mInn').onclick=()=>{if(!need())return;const k=S.cards[S.sel];let t=`You Innovate the card ${k.c} : it goes into your hand.`;S.hc++;
+  $('#mInn').onclick=()=>{if(!need())return;const k=S.cards[S.sel];let t=`You Break through for the card ${k.c} : it goes into your hand.`;S.hc++;
     if(k.p){S.res+=k.p;t+=` You gain ${k.p} Progress.`}
     const c=S.sel<2?rnd():SRC[S.sel];
     if(k.u&&c!=='Region'){S.cards[S.sel]={c,p:0,u:1};collapse(t+` A new card ${c} arrives from the deck ${SRC[S.sel]}. The Unrest simply stays in place under it: it is the same as returning it to the pile and taking one again, the pile doesn't change.`);return}
@@ -372,7 +372,7 @@ lancerParcours();
   'Collapse':'Immediate end of the game as soon as the Unrest pile is empty. In multiplayer, the player with the fewest Unrest wins. In solo, you lose automatically.',
   'Dynasty deck':'The Bot\'s card reserve: its Nation cards, then its Accession, then its Developments from strongest to weakest. A card comes out each time its deck is empty. When it runs out, the Countdown is triggered.',
   'King of Kings':'Last card of the Fame deck. When it is the only one left, gaining a Fame card makes you resolve it instead, only once per player. The Bot gains 6 Progress if it is Barbarian; as an Empire, it gains 3 Progress and a card from its Dynasty deck, and the end of the game is triggered.'};
- const PAT=[['Exile','exil[\\p{L}]*'],['Innovate','innov[\\p{L}]*'],['Acquiring','acqui[\\p{L}]*'],['Abandon','abandon[\\p{L}]*'],['Recall','recall[\\p{L}]*'],['History','histor[\\p{L}]*'],
+ const PAT=[['Exile','exil[\\p{L}]*'],['Break through','break(?:s|ing)? through'],['Acquiring','acqui[\\p{L}]*'],['Abandon','abandon[\\p{L}]*'],['Recall','recall[\\p{L}]*'],['History','histor[\\p{L}]*'],
   ['Return a card','return[\\p{L}]*'],['Recover','recover[\\p{L}]*'],['Solstice','Solstice'],['Countdown','Countdown'],['Collapse','Collapse'],['Dynasty deck','Dynasty deck'],['Attack','Attack'],['King of Kings','King of Kings']]
   .map(([k,r])=>[k,new RegExp(L+'(?:'+r+')','iu')]);
  window.IMP_HELP=k=>{const g=(window.IMP_GLO||[]).find(x=>x[0]===k),t=g?g[1]:EXTRA[k];if(!t)return;$('#helpt').textContent=k;$('#helpb').textContent=t;$('#help').hidden=false;$('#helpx').focus()};

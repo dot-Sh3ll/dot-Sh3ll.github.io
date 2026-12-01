@@ -1,5 +1,5 @@
 const R={mat:'<span class="chip c-mat">Materials</span>',pop:'<span class="chip c-pop">Population</span>',prog:'<span class="chip c-prog">Progress</span>',
- reg:'<span class="chip c-reg">Region</span>',tra:'<span class="chip c-tra">Tradition</span>',civ:'<span class="chip c-civ">Civilised</span>',vas:'<span class="chip c-vas">Tributary</span>',
+ reg:'<span class="chip c-reg">Region</span>',tra:'<span class="chip c-tra">Uncivilised</span>',civ:'<span class="chip c-civ">Civilised</span>',vas:'<span class="chip c-vas">Tributary</span>',
  ren:'<span class="chip c-ren">Fame</span>',ins:'<span class="chip c-ins">Unrest</span>'};
 let store={done:{}};
 try{store=JSON.parse(localStorage.getItem('imperium-tuto'))||store}catch(e){}
@@ -44,7 +44,7 @@ quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the
 <!--f:h-act--><h2>3. Actions and Exhaust tokens</h2>
 <!--f:act--><p>On your turn you usually have <b>3 Action tokens</b> and <b>5 Exhaust tokens</b>, placed on your State card. An Action is most often used to play a card from your hand. An Exhaust token is placed on a card that stayed in play to use its Exhaust ability, once per turn per card. Everything returns to your State card during your Cleanup.</p>
 <!--f:h-gagner--><h2>4. Gaining new cards</h2>
-<!--f:gagner--><p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Innovate</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
+<!--f:gagner--><p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Break through</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
 <!--f:h-ren--><h2>5. Fame and Glory</h2>
 <!--f:ren--><p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b> card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
 <!--f:h-zones--><h2>A player's areas</h2>
@@ -77,7 +77,7 @@ quiz:[{q:'You must Pay 4 Materials. You have 2 Materials and 1 Progress. Can you
 <li><b>Conditional value</b> (icon with a question mark): the number shown if the condition is met, otherwise zero.</li>
 <li><b>Variable value</b> (icon with a star): depends on what you own, with a <b>cap of 10 points per card</b>, including your Power card.</li>
 <li><b>Negative value</b>: the card takes points away from you.</li></ul>
-<!--f:etat--><div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Innovate it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
+<!--f:etat--><div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Break through for it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
 quiz:[{q:'According to its text, a variable-value card should earn you 14 points. How many do you score?',o:['14','10','7'],a:1,w:'A variable-points card never scores more than 10 points.'},
 {q:'You are an Empire and a Barbarian card stayed in your play area. Can you use its Exhaust ability?',o:['Yes','No, it is blocked','Only once per game'],a:0,w:'The State icon limits playing the card from your hand, not using a card already in play.'}]},
 
@@ -87,7 +87,7 @@ quiz:[{q:'According to its text, a variable-value card should earn you 14 points
 <div class="out" id="npout"></div>
 <h2>Each player</h2><ol class="steps" id="st1"></ol>
 <h2>The Market and the common decks</h2><ol class="steps" id="st2"></ol>
-<div class="note"><b>The Market, from left to right.</b> Two slots fed by the Main deck, then one Civilised slot, one Tradition slot and one Region slot. It always holds five cards: any emptied slot is refilled at once.</div>`,
+<div class="note"><b>The Market, from left to right.</b> Two slots fed by the Main deck, then one Civilised slot, one Uncivilised slot and one Region slot. It always holds five cards: any emptied slot is refilled at once.</div>`,
 quiz:[{q:'Under which Market cards is an Unrest card tucked?',o:['Under all of them','Under all except Regions','Only under the two Main deck cards'],a:1,w:'Regions never have Unrest under them; every other Market card has one.'},
 {q:'Where does your Accession card go?',o:['In your starting hand','At the very bottom of your Nation deck, face up','In the Development area'],a:1,w:'The Nation deck is placed crosswise on top of the Accession, which will therefore be the last card to come out.'}]},
 
@@ -102,11 +102,11 @@ quiz:[{q:'Under which Market cards is an Unrest card tucked?',o:['Under all of t
 <!--f:lorsque|ul--><li>Some Exhaust abilities respond to an event ("when…"). They resolve right after the sentence that triggered them, before the next sentence.</li>
 <!--f:gratuite|ul--><li><b>Free action</b>: the card is played without an Action token, even if you have none left. The same card can only be played this way once per turn. Free does not mean without cost: costs written on the card are still due.</li>
 <!--f:gagner|ul--><li><b>Gain an Action</b>: take an Action token from the supply, even if you go above three. You go back to three at Cleanup.</li></ul>
-<!--f:lab-jetons--><div class="lab"><h3>Simulator: token counter</h3><p class="hint">Simulate an Activation turn and see what each move uses up.</p>
+<!--f:lab-jetons--><div class="lab"><h3>Simulator: token counter</h3><p class="hint">Simulate an Activate turn and see what each move uses up.</p>
 <p>Actions: <span class="tok" id="tkA"></span> &nbsp; Exhausted: <span class="tok" id="tkE"></span></p>
 <div class="row" id="tkbtn"></div><div class="out" id="tkout">You start with 3 Actions and 5 Exhaust tokens.</div></div>`,
-quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Tradition card visible in the Market, without taking the Unrest under it. Which order?',o:['Activation','Research','Pacify'],a:1,w:'Research: you discard your hand and Innovate a card, without the Unrest.'},
-{q:'During a Research order, can you use an Exhaust ability?',o:['Yes, just one','No, neither Action nor Exhaust ability','Yes, if it is free'],a:1,w:'Research and Pacify replace the whole turn. Only Passive abilities stay active.'},
+quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Uncivilised card visible in the Market, without taking the Unrest under it. Which order?',o:['Activate','Innovate','Revolt'],a:1,w:'Innovate: you discard your hand and Break through for a card, without the Unrest.'},
+{q:'During an Innovate order, can you use an Exhaust ability?',o:['Yes, just one','No, neither Action nor Exhaust ability','Yes, if it is free'],a:1,w:'Innovate and Revolt replace the whole turn. Only Passive abilities stay active.'},
 {q:'You have used your 3 Actions. A card lets you play another one "as a Free action". Is that possible?',o:['No, you need a token','Yes, without an Action token','Yes, by spending an Exhaust token'],a:1,w:'A Free action uses no token and remains possible with no Action token available.'}]},
 
 {id:'resoudre',part:'Play',t:'Resolving a card',html:`
@@ -130,31 +130,31 @@ quiz:[{q:'"Pay 2 Materials to Draw 2 cards." You only have 1 Material and no Pro
 {q:'"Gain 2 Population. You may Discard a card to Draw a card." What is mandatory?',o:['Everything','Only gaining 2 Population','Only the discard'],a:1,w:'The text after "may" is optional; the first sentence is mandatory.'},
 {q:'A card says "All other players Recover an Unrest card". Are you affected?',o:['Yes','No'],a:1,w:'"All other players" excludes you.'}]},
 
-{id:'marche',part:'Play',t:'The Market: Acquire and Innovate',html:`
+{id:'marche',part:'Play',t:'The Market: Acquire and Break through',html:`
 <!--f:intro--><p class="lead">Two verbs to take a card, and one big difference: the Unrest.</p>
 <!--f:x-grid--><div class="grid2">
 <!--f:acq--><div class="nat"><h3>Acquiring</h3><p>Choose a visible Market card of the allowed category. Gain the resources placed on it. Take the card into your hand, <b>with the Unrest card tucked under it</b>. The Market is refilled at once, and an Unrest from the pile is tucked under the new card, unless it is a Region.</p></div>
-<!--f:inn--><div class="nat"><h3>Innovate</h3><p>Announce a category, then choose: either a visible Market card (you gain its resources, the Unrest under it <b>goes back to the pile</b>), or the top face-down card of the Region, Tradition or Civilised deck. "When you Acquire" effects do not trigger.</p></div>
+<!--f:inn--><div class="nat"><h3>Break through</h3><p>Announce a category, then choose: either a visible Market card (you gain its resources, the Unrest under it <b>goes back to the pile</b>), or the top face-down card of the Region, Uncivilised or Civilised deck. "When you Acquire" effects do not trigger.</p></div>
 <!--f:x-grid2--></div>
-<!--f:h-cas--><h3>Special cases of Innovate</h3>
-<!--f:vassaux|ul--><ul><li>Tributaries have no deck of their own. To Innovate one blind, reveal cards from the Main deck one by one until the first Tributary, take it, then shuffle the other revealed cards back into the Main deck.</li>
-<!--f:vide|ul--><li>Same procedure for a category whose deck is empty. As long as the Region, Tradition or Civilised deck has cards, you may not search the Main deck for that category.</li>
+<!--f:h-cas--><h3>Breaking through: special cases</h3>
+<!--f:vassaux|ul--><ul><li>Tributaries have no deck of their own. To Break through for one blind, reveal cards from the Main deck one by one until the first Tributary, take it, then shuffle the other revealed cards back into the Main deck.</li>
+<!--f:vide|ul--><li>Same procedure for a category whose deck is empty. As long as the Region, Uncivilised or Civilised deck has cards, you may not search the Main deck for that category.</li>
 <!--f:rien|ul--><li>If the search finds nothing, you gain 2 Progress instead.</li>
-<!--f:recherche|ul--><li>With the Research order, you Innovate a Region, a Tradition, a Civilised or a Tributary, never a Fame card.</li></ul>
+<!--f:recherche|ul--><li>With the Innovate order, you Break through for a Region, an Uncivilised, a Civilised or a Tributary, never a Fame card.</li></ul>
 <!--f:remplacer--><h3>Replacing a taken card</h3>
 <p>A card taken from one of the first two slots is replaced from the Main deck. The others are replaced from their slot's deck, or from the Main deck if that one is empty. So a card sometimes ends up in a slot that doesn't match its category. If an effect makes you Acquire several cards, finish each acquisition, replacement included, before the next: you may take the card that just arrived.</p>
 <!--f:lab-marche--><div class="lab"><h3>Mini-game: a small Market</h3><p class="hint">Select a card, then choose a verb. Watch the Unrest pile: it is deliberately small here so you can see the Collapse coming.</p>
 <div class="mk" id="mk"></div>
 <div class="row" style="margin-top:10px">
-<button type="button" id="mAcq" class="pri">Acquiring</button><button type="button" id="mInn">Innovate this card</button><button type="button" id="mBlind">Innovate blind (same category)</button><button type="button" id="mProg">Place 1 Progress (Cleanup)</button><button type="button" id="mReset">Restart</button></div>
+<button type="button" id="mAcq" class="pri">Acquiring</button><button type="button" id="mInn">Break through for this card</button><button type="button" id="mBlind">Break through blind (same category)</button><button type="button" id="mProg">Place 1 Progress (Cleanup)</button><button type="button" id="mReset">Restart</button></div>
 <div class="row" style="margin-top:10px"><div class="pile"><b id="mPile">0</b><span>Unrest pile</span></div><div class="pile"><b id="mHandU">0</b><span>Unrest taken</span></div><div class="pile"><b id="mHandC">0</b><span>Cards gained</span></div><div class="pile"><b id="mRes">0</b><span>Progress gained</span></div></div>
 <div class="out" id="mout">Select a Market card.</div></div>
 <!--f:exil--><h2>Exile and Exchange</h2>
-<p><b>Exile</b> a Market card sends it to the Exile pile, next to the Market. The Unrest under it goes back to its pile, and the card is replaced normally. A card carrying tokens can't be Exiled. Some cards let you Acquire or Innovate from the Exile pile: if you Acquire a card other than a Region there, you must also Recover an Unrest.</p>
+<p><b>Exile</b> a Market card sends it to the Exile pile, next to the Market. The Unrest under it goes back to its pile, and the card is replaced normally. A card carrying tokens can't be Exiled. Some cards let you Acquire or Break through from the Exile pile: if you Acquire a card other than a Region there, you must also Recover an Unrest.</p>
 <p><b>Exchange</b> replaces a Market card with another one from elsewhere (your hand, for example). Tokens stay on the slot, the old Unrest goes back to the pile and a new one is tucked under the incoming card, except a Region. If the exchange requires "the same category", both cards must share a category icon.</p>`,
-quiz:[{q:'You Acquire a Tradition carrying 2 Progress with an Unrest under it. What do you get?',o:['Only the card','The card and the 2 Progress','The card, the 2 Progress and the Unrest'],a:2,w:'Acquiring gives you everything: resources to your reserve, card and Unrest to your hand.'},
-{q:'You Innovate the same card. What happens to the Unrest?',o:['I take it','It goes back to the Unrest pile','It goes to the Exile pile'],a:1,w:'That is the whole point of Innovating: the card without the Unrest.'},
-{q:'The Civilised deck still has cards. Can you search the Main deck to Innovate a Civilised card?',o:['Yes','No, not until the Civilised deck is empty'],a:1,w:'Searching the Main deck is only allowed for Tributaries or for a category whose deck is empty.'}]},
+quiz:[{q:'You Acquire an Uncivilised carrying 2 Progress with an Unrest under it. What do you get?',o:['Only the card','The card and the 2 Progress','The card, the 2 Progress and the Unrest'],a:2,w:'Acquiring gives you everything: resources to your reserve, card and Unrest to your hand.'},
+{q:'You Break through for that card. What happens to the Unrest?',o:['I take it','It goes back to the Unrest pile','It goes to the Exile pile'],a:1,w:'That is the whole point of Breaking through: the card without the Unrest.'},
+{q:'The Civilised deck still has cards. Can you search the Main deck to Break through for a Civilised card?',o:['Yes','No, not until the Civilised deck is empty'],a:1,w:'Searching the Main deck is only allowed for Tributaries or for a category whose deck is empty.'}]},
 
 {id:'deck',part:'Play',t:'Cleanup and reshuffling the deck',html:`
 <!--f:intro--><p class="lead">It is the engine of the game, and the part of the rules people come back to most often at first.</p>
@@ -193,7 +193,7 @@ quiz:[{q:'Where does the Progress token you add to the Market during Cleanup com
 <!--f:s6|ul--><li>An effect marked <b>End of Solstice</b> (a keyword introduced with Horizons) resolves after all your other Solstice effects.</li>
 <!--f:s7|ul--><li><b>During the Solstice, no Action and no Exhaust ability.</b> Passive abilities stay active.</li></ul>
 <!--f:ensuite--><p>Then a new round starts with the player to the left of the Solstice token.</p>
-<!--f:familles--><div class="note"><b>The three kinds of lasting effects.</b> <b>Exhaust</b>: you decide, during your Activation order, by placing a token. <b>Passive</b>: always active while the card is in play, including during Research, Pacify, the Solstice and the Countdown. <b>Solstice</b>: automatic at the end of the round.</div>`,
+<!--f:familles--><div class="note"><b>The three kinds of lasting effects.</b> <b>Exhaust</b>: you decide, during your Activate order, by placing a token. <b>Passive</b>: always active while the card is in play, including during Innovate, Revolt, the Solstice and the Countdown. <b>Solstice</b>: automatic at the end of the round.</div>`,
 quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region to gain Materials. Possible?',o:['Yes','No'],a:1,w:'No Action and no Exhaust ability during the Solstice.'},
 {q:'You have three Solstice effects. Who decides their order?',o:['The first player','Me','The order the cards were played in'],a:1,w:'When several of your effects resolve at the same time, you choose their order.'}]},
 
@@ -202,14 +202,14 @@ quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region to gain Materials
 <!--f:h-ins--><h2>Unrest</h2>
 <!--f:ins--><p>They have no useful effect and dilute your deck. If the common pile runs out, it is a Collapse. Three ways to get rid of them:</p>
 <!--f:ins1|ul--><ul><li><b>Play it as an Action</b>: spend an Action token, then pay 3 ${R.mat}, or 1 ${R.pop}, or discard 2 cards. It goes back to the pile.</li>
-<!--f:ins2|ul--><li><b>The Pacify order</b>: it takes your whole turn, but you return all the Unrest in your hand without paying anything.</li>
+<!--f:ins2|ul--><li><b>The Revolt order</b>: it takes your whole turn, but you return all the Unrest in your hand without paying anything.</li>
 <!--f:ins3|ul--><li><b>A card effect</b> that says "Return an Unrest card": you then ignore the Unrest text, so no cost.</li></ul>
 <!--f:recup--><p>Recovering an Unrest means taking it from the common pile. Taking the last one triggers the Collapse.</p>
 <!--f:h-reg--><h2>Regions and cards in play</h2>
 <!--f:perm|ul--><ul><li>A permanent card stays in your play area until an effect removes it.</li>
 <!--f:aband|ul--><li><b>Abandon</b> a Region: it goes to your discard pile. <b>Recall</b> a Region: it returns to your hand. Only Regions can be Abandoned or Recalled.</li>
-<!--f:deuxcas|ul--><li>In both cases, resources placed on it return to your reserve, and cards Reserved under it follow the Region. An Exhaust token placed on it doesn't return to your State card before the end of the turn.</li>
-<!--f:reserver|ul--><li><b>Reserve</b>: slide a card from your hand, face up, under the card in play that carries this keyword. A Reserved card is no longer in play: you can't play it, discard it or use its abilities. It still counts for scoring. It is a good way to slim down your deck.</li></ul>
+<!--f:deuxcas|ul--><li>In both cases, resources placed on it return to your reserve, and cards Garrisoned under it follow the Region. An Exhaust token placed on it doesn't return to your State card before the end of the turn.</li>
+<!--f:reserver|ul--><li><b>Garrison</b>: slide a card from your hand, face up, under the card in play that carries this keyword. A Garrisoned card is no longer in play: you can't play it, discard it or use its abilities. It still counts for scoring. It is a good way to slim down your deck.</li></ul>
 <!--f:h-hist--><h2>History</h2>
 <!--f:hist--><p>Putting a card into your History means sliding it under your Power card. It leaves play for good, but its points still count. You may look at your own History, not other players'. Many strong cards are single-use and go into History after being played.</p>
 <!--f:h-gloire--><h2>Glory and Fame</h2>
@@ -221,7 +221,7 @@ quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region to gain Materials
 <li>Each player can only resolve it once per game, whichever side.</li>
 <li>When the card ends up flipped face down, the Countdown is triggered.</li></ul>`,
 quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost you?',o:['Nothing','An Action, plus 3 Materials or 1 Population or 2 discarded cards','Only 2 discarded cards'],a:1,w:'You need the Action to play the card, then the cost written on it.'},
-{q:'You Abandon a Region carrying 2 Materials with a Reserved card under it. What happens to them?',o:['Everything is lost','The Materials go to my reserve, the Reserved card is discarded with the Region','Everything stays in play'],a:1,w:'The resources return to the reserve and the Reserved card shares the Region\'s fate.'},
+{q:'You Abandon a Region carrying 2 Materials with a Garrisoned card under it. What happens to them?',o:['Everything is lost','The Materials go to my reserve, the Garrisoned card is discarded with the Region','Everything stays in play'],a:1,w:'The resources return to the reserve and the Garrisoned card shares the Region\'s fate.'},
 {q:'Does a card in your History count for scoring?',o:['Yes','No'],a:0,w:'It is no longer in play, but its victory points count.'}]},
 
 {id:'fin',part:'Play',t:'End of the game and scoring',html:`
@@ -294,9 +294,9 @@ quiz:[{q:'In Training mode, when does the game normally end?',o:['When the Main 
 <li>Slide the unresolved card to slot 1, face down, then fill the other slots from the Bot deck.</li>
 <li>Deck empty when filling: the top card of the Dynasty deck goes to its discard pile, which is shuffled to rebuild the deck. When it is the Accession, flip its State card and use the new table.</li></ol>
 <h2>How it chooses</h2>
-<ul><li><b>Acquire or Innovate</b>: the Market card worth the most points; if tied, the one carrying the most tokens; then the lowest slot number. Each Progress placed on a card makes it worth 1 more point in its eyes.</li>
+<ul><li><b>Acquire or Break through</b>: the Market card worth the most points; if tied, the one carrying the most tokens; then the lowest slot number. Each Progress placed on a card makes it worth 1 more point in its eyes.</li>
 <li>Cards it gains go <b>on top of its deck</b>: the card first, the Unrest on top.</li>
-<li>If it must Innovate with no valid card, it takes the top card of the relevant deck; if that is impossible, it gains 2 Progress.</li>
+<li>If it must Break through with no valid card, it takes the top card of the relevant deck; if that is impossible, it gains 2 Progress.</li>
 <li><b>Exile</b>: the lowest slot with no token. <b>Abandon / Recall</b>: its most recently played Region (to its discard pile, or on top of its deck).</li>
 <li>It only shuffles its discard pile during its Cleanup.</li>
 <li>It ignores your effects that would make it Discard or Return an Unrest. Any effect of its that gives you an Unrest, steals from you, makes you discard, Abandon or Recall counts as an Attack: your protections work.</li>
@@ -319,17 +319,17 @@ quiz:[{q:'A Bot card matches two lines of its table. Which one do you apply?',o:
 <p class="lead">Ten questions to check it all holds together, then the reminders to keep near the table.</p>
 <div id="finalscore" class="out"></div>
 <h2>Reference</h2>
-<ol><li>1 Progress pays for 1 Population or 2 Materials.</li><li>The same card can only be played once per turn as a Free action.</li><li>Each player resolves King of Kings only once per game.</li><li>No Action and no Exhaust ability during the Solstice.</li><li>A variable-points card caps at 10, Power card included.</li><li>Solstice effects resolve simultaneously.</li><li>Innovate from the Main deck: only for a Tributary or a category whose deck is empty.</li><li>The Market always holds 5 cards, refilled at once.</li><li>Acquiring a card other than a Region from the Exile pile also makes you Recover an Unrest.</li><li>An icon Considered as another one is no longer the original icon, until the end of the turn.</li><li>At the end of your turn: 1 Progress from the supply onto a Market card.</li><li>Only Regions can be Recalled or Abandoned.</li></ol>
+<ol><li>1 Progress pays for 1 Population or 2 Materials.</li><li>The same card can only be played once per turn as a Free action.</li><li>Each player resolves King of Kings only once per game.</li><li>No Action and no Exhaust ability during the Solstice.</li><li>A variable-points card caps at 10, Power card included.</li><li>Solstice effects resolve simultaneously.</li><li>Break through from the Main deck: only for a Tributary or a category whose deck is empty.</li><li>The Market always holds 5 cards, refilled at once.</li><li>Acquiring a card other than a Region from the Exile pile also makes you Recover an Unrest.</li><li>An icon Considered as another one is no longer the original icon, until the end of the turn.</li><li>At the end of your turn: 1 Progress from the supply onto a Market card.</li><li>Only Regions can be Recalled or Abandoned.</li></ol>
 <h2>The turn in one line</h2>
-<p>Choose Activation, Research or Pacify. Then Cleanup: Progress to the Market, tokens back, free discard, draw to 5. End of round: Solstice.</p>`,
+<p>Choose Activate, Innovate or Revolt. Then Cleanup: Progress to the Market, tokens back, free discard, draw to 5. End of round: Solstice.</p>`,
 quiz:[
 {q:'How many tokens do you usually have at the start of your turn?',o:['3 Actions and 5 Exhaust','5 Actions and 3 Exhaust','4 of each'],a:0,w:'3 Action tokens and 5 Exhaust tokens on your State card.'},
-{q:'Which of these is not one of the three orders?',o:['Activation','Pacify','Expansion'],a:2,w:'The three orders are Activation, Research and Pacify.'},
+{q:'Which of these is not one of the three orders?',o:['Activate','Revolt','Expansion'],a:2,w:'The three orders are Activate, Innovate and Revolt.'},
 {q:'You Acquire a Region from the Market. Do you get an Unrest?',o:['Yes','No, Regions have none under them'],a:1,w:'No Unrest is ever tucked under a Region.'},
 {q:'What is your default hand limit?',o:['4','5','7'],a:1,w:'Five cards, unless an effect says otherwise.'},
 {q:'Your Nation deck is empty and you shuffle your discard pile. What can you add?',o:['Nothing','A Development card, by paying its cost','A Market card'],a:1,w:'You choose a card from your Development area and pay its cost.'},
 {q:'What does the Glory card do?',o:['It gives 3 Regions','It makes you Abandon 3 Regions in play to gain a Fame card','It removes 3 Unrest'],a:1,w:'Three Regions in play go to the discard pile in exchange for a Fame card.'},
-{q:'Is a card Reserved under a Region "in play"?',o:['Yes','No, but it counts for scoring'],a:1,w:'It is no longer in your play area: no ability, no discard possible, but its points count.'},
+{q:'Is a card Garrisoned under a Region "in play"?',o:['Yes','No, but it counts for scoring'],a:1,w:'It is no longer in your play area: no ability, no discard possible, but its points count.'},
 {q:'Do cards left in your Nation deck at the end count for scoring?',o:['Yes','No'],a:1,w:'Neither the Nation deck nor the Development area count.'},
 {q:'When does the Solstice happen?',o:['At the start of each turn','At the end of each round, once everyone has played','Once per game'],a:1,w:'It is the very last step of each round.'},
 {q:'How much is a Progress token in your reserve worth at the Countdown?',o:['0 points','1 point','2 points'],a:1,w:'1 point per Progress in reserve. Those placed on cards don\'t count.'}]}
