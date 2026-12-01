@@ -157,7 +157,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Hors parcours** : mise en place, modes, variantes et extensions passent après le parcours, sous « Hors parcours · … », sans numéro et hors de la
   progression. Mêmes identifiants, donc mêmes adresses (`#mep-complexe`…) et mêmes progressions enregistrées. Nemesis : `mep-complexe`, `mep-joueurs`,
   `modes` (parcours de 22 chapitres) ; Puerto Rico : `mep`, `deux`, `ext1` à `ext4` (14) ; Imperium : `installer`, `plus` (4 étapes) ; listes `HORS`
-  dans `page.html` (Imperium : dans `ateliers.js`). Mage Knight : rien changé (pas de chapitre de mise en place, modes et extensions déjà en fin).
+  dans `page.html` (Imperium : dans `ateliers.js`). Mage Knight : hors parcours depuis son lot 3 (`hp` dans `STEPS`).
 - **Imperium** : une étape est terminée quand chaque situation de « Que faites-vous ? » a reçu sa bonne réponse (`store.ok` dans `imperium-tuto`) ;
   le bouton s'appelle « Étape suivante » et ne valide plus rien. Les étapes déjà terminées le restent.
 - **Lot 2 (aide-mémoire, FIC-1, FIC-2, CIB-3), fait le 30/11/2026 sur les quatre jeux, modèle validé par Paul sur Nemesis** : un bloc
@@ -207,8 +207,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   pour une page. Les variables `b`, `blocs` gardent leur nom dans le code. À reprendre tel quel pour le lot 3 des autres jeux.
   **Étendu le 30/11/2026 (demande de Paul)** : Puerto Rico (4 chapitres : Découvrir, Les personnages, Les bâtiments, Fin de partie ; `toc()` et
   `progress()` de `page.html`, clés `chapitre_valide_sur`, `etape_sur` des `i18n`) et Mage Knight (7 chapitres + « Pour aller plus loin » ;
-  `renderNav()` et `mkParts()` dans `contenu/<langue>/ateliers.js`, clic sur un chapitre dans `page.html`, **libellé de progression réécrit par
-  `precisions.py` : le modifier là aussi**). Dans ces deux jeux, une page s'appelle désormais « étape » (« Étape suivante », « Voir l'étape « … » »).
+  depuis son lot 3, `renderNav()` et `mkParts()` sont dans `page.html`, communs aux deux langues, textes dans `PARC.ui`). Dans ces deux jeux, une page s'appelle désormais « étape » (« Étape suivante », « Voir l'étape « … » »).
   Imperium : 4 étapes, rien à regrouper.
 - Constat (à ne pas « corriger ») : la clé de sauvegarde anglaise de Nemesis est `en:en:nemr-tuto` (préfixe de l'i18n + préfixe de `lang.py`) ;
   la renommer ferait perdre les progressions.
@@ -234,6 +233,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   d'enregistré ; retour après 18 h et plus (`VU`, `RV`) : trois questions sur des étapes terminées, « Passer » ; points d'arrêt en fin de chapitre et
   invitation à jouer après l'épreuve. `rate`, `connu`, `vu` ajoutés à `mk-course` (format 2 inchangé).
   **Reste** : écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension dans des étapes de base).
+  Accueil : entrée « Quoi de neuf » du 01/12/2026 (texte validé par Paul). Paul a publié sur Reddit un récapitulatif pour Nemesis et pour Mage Knight.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
   (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight. À faire : Puerto Rico, Imperium.
 - Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
@@ -269,7 +269,7 @@ Toujours depuis la racine du dépôt.
 | Barre du site + feuilles communes + polices d'une appli | `python3 outils/site/chrome.py <dossier>` |
 | Pied de page | `python3 outils/site/pied.py <dossier> "<option du formulaire>"` |
 | Schémas des tutoriels Mage Knight, Imperium, Puerto Rico | `python3 outils/site/schemas.py <dossier>` ou `--tout` (les `build.sh` de Mage Knight, Imperium et Puerto Rico le font) |
-| Mage Knight : « À ne pas oublier », « Précisions » et chapitre « Cas épineux » (compendium BGG) | `python3 outils/mage-knight/precisions.py` (contenu FR et EN dans le script ; `outils/mage-knight/build.sh` le lance) |
+| Mage Knight : précisions (compendium BGG), questions de l'ancienne étape « Cas épineux », en-tête | `python3 outils/mage-knight/precisions.py` (contenu FR et EN dans le script ; `outils/mage-knight/build.sh` le lance) |
 | Bouton de thème (Imperium, Aeon's End, Mage Knight) | `python3 outils/site/theme.py <dossier>` ou `--tout` (les `build.sh` de ces trois applis le font) |
 | Accueil : « Quoi de neuf » et « À venir » | `python3 outils/site/nouveautes.py` (source `outils/site/accueil/nouveautes.json`) puis `seo.py` |
 | Accueil : carte d'appli, de fiche, date de mise à jour | `python3 outils/site/accueil.py appli\|fiche <json>` ; `accueil.py maj <dossier ou pdf>` (badge « Mis à jour ») — ne pas couper sa sortie avec `\| head` |
@@ -369,10 +369,10 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
    lots 3 et 4 faits sur **Nemesis** et **Mage Knight** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
-   **Prochaine étape (choix de Paul, 30/11/2026) : lot 3 puis lot 4 pour Mage Knight** (point de départ, écarts et pièges techniques :
-   `outils/PEDAGOGIE.md`, section 8 ; attention, la progression `mk-course` est enregistrée par rang d'étape), puis Puerto Rico et Imperium : tri des
-   points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant** de construire ; ensuite construire, vérifier chaque texte
-   contre les règles, montrer des captures. « À venir » de l'accueil annonce déjà cette refonte et « Expliquer le jeu » pour ces trois jeux.
+   **Prochaine étape : lot 3 puis lot 4 pour Puerto Rico** (point de départ, mesures, pièges probables et recettes reprises de Mage Knight :
+   `outils/PEDAGOGIE.md`, section 8), puis Imperium : tri des points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant**
+   de construire ; ensuite construire, vérifier chaque texte contre les règles, montrer des captures, pousser. « À venir » de l'accueil annonce
+   cette refonte pour Puerto Rico et Imperium, et « Expliquer le jeu » pour Puerto Rico, Mage Knight et Imperium.
 
 0 bis. **« Quoi de neuf » et « À venir » sur l'accueil (demande de Paul, 30/11/2026, en ligne ; but : montrer que le site est actif)** :
    deux cartes côte à côte **sous l'accroche**, à la place de la liste des quatre atouts : « Quoi de neuf » (3 entrées datées) et « À venir ».
