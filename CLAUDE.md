@@ -220,7 +220,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   `chapitres.js` (**ne pas les réordonner sans mettre `STEPS` à jour**). `mk-course` passe au format 2 (identifiants ; ancien contenu gardé dans
   `v1`), une seule fois. `precisions.py` ne pose plus que les précisions, l'étape « Cas épineux » (lue par `SLUG`, hors affichage) et l'en-tête.
   Vocabulaire : « Limite de cartes en main » partout (choix de Paul). La règle s'affiche après une mauvaise réponse aussi.
-  **Reste (mises en ligne 2 et 3)** : tour montré, combat montré, « Votre premier tour, seul », consolidations des chapitres 3 à 8, puis lot 4
+  **Mise en ligne 2 (01/12/2026, captures validées par Paul)** : 42 étapes. `tour-montre` (2.2, 9 moments, `TM` + `tmHtml()`), `premier-tour-seul`
+  (fin du chapitre 2, `PS` + `psHtml()` : aucune consigne, gestes vérifiés, bilan sur 5 règles, terminé après un tour sans faute), `combat-montre`
+  (3.2, 7 moments, `CM` + `cmHtml()`). Moteur dans `page.html` (mini-jeux `x-tour`, `x-combat`, `x-seul`), textes `PARC.tm`, `PARC.cm`, `PARC.ps`.
+  **Reste (mise en ligne 3)** : consolidations des chapitres 3 à 8, puis lot 4
   (avec « Vous y avez déjà joué ? » en tête du sommaire). Écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension) pas encore faits.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
   (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis. À faire : Mage Knight (avec son lot 4), Puerto Rico, Imperium.

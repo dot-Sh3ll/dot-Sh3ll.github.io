@@ -97,3 +97,41 @@ q:{
 "conquete-interaction":{q:"You have just conquered a Keep. Can you recruit there this turn?",o:["Yes, it is mine","No: my action for the turn was the combat","Yes, by losing 1 Reputation"],a:1,why:"One action per turn, and it was the combat. You can interact there on a later turn."},
 "score":{q:"End of the game: you have 2 Spells, 1 Artifact, 3 Advanced Actions and 4 Crystals. How many points for these lines of the Scoring card?",o:["9","11","13"],a:1,why:"2 points per Spell or Artifact (6), 1 per Advanced Action (3), 1 per pair of Crystals (2)."}
 }};
+/* ---------- release 2 (01/12/2026): turn shown, combat shown, first turn on your own ---------- */
+Object.assign(PARC.e,{
+"tour-montre":{t:"A full turn, shown",pos:"Your turn, from start to finish"},
+"premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
+"combat-montre":{t:"A full combat, shown",pos:"Combat: the four phases"}});
+PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
+PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+ lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
+ pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
+ {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
+ {t:"You enter the first Plains: 2 points. 4 are left.",r:"Entering a space costs Move points depending on its terrain. Plains cost 2."},
+ {t:"Second Plains: 2 points. 2 are left.",r:"You can play new cards along the way."},
+ {t:"The Village: 2 points. Your Movement is over: what comes next is your action.",r:"Regular Turn: an optional Movement, then a single action. No more Movement after the action."},
+ {t:"Your action: interacting with the Village. You play Promise for its stronger effect, paid with the white die from the Source: Influence 4.",r:"The stronger effect costs one mana of the card's colour. Source: only one die per turn."},
+ {t:"Peasants cost 4 Influence: you recruit them. They take your only Command token and are Ready straight away.",r:"Recruiting: the site's icon must appear on the Unit card, you pay its cost and you need a free Command token."},
+ {t:"End of the turn. The white die is rerolled. The four played cards go to the discard pile, Rage stays in hand, and you draw 4 cards to get back to 5.",r:"At the end of the turn, played cards go to the discard pile, the others stay in hand, then you draw up to your Hand Limit."},
+ {t:"That is a whole turn: Movement first, then a single action, then the end of the turn. The next steps go over each moment in detail."}]};
+PARC.cm={titre:"A full combat, shown",phases:["Ranged and Siege","Block","Damage","Attack"],armure:"Armor",attaque:"Attack",vaincus:"Defeated",pares:"Attack blocked",gloire:"Fame",rep:"Reputation",
+ pas:[{t:"Prowlers, Orc Marauders, are camped on the next space: Armor 3, Attack 4. You challenge them: it is your action for the turn. In hand: Rage, Rage, Determination, Swiftness, March. The Source shows a red, a green and a blue die.",r:"Challenging a rampaging enemy: from a space adjacent to its own, you attack it. It is your action for the turn."},
+ {t:"Phase 1, Ranged and Siege. Swiftness's stronger effect would give Ranged Attack 3, but it needs white mana and the Source shows none. Nothing to play: you move on to the next phase.",r:"Phase 1: only Ranged and Siege Attacks count. Defeating the enemy here spares you its counterattack."},
+ {t:"Phase 2, Block. The Prowlers attack for 4. Determination and one Rage, played as Block 2 each, make 4: the attack is blocked.",r:"You must match or exceed the enemy Attack. It is all or nothing: a Block that is too weak reduces nothing."},
+ {t:"Phase 3, Damage. The attack is blocked: there is nothing to take.",r:"An enemy neither defeated nor blocked deals Damage equal to its Attack."},
+ {t:"Phase 4, Attack. You play the other Rage for its stronger effect, paid with the red die: Attack 4, against Armor 3. The Prowlers are defeated.",r:"In this phase, all your Attacks count. You must reach the enemy Armor in a single attack."},
+ {t:"You score 2 Fame at once, and 1 Reputation for defeated Orc Marauders. You stay on your space. If the Fame changes your Level, that happens at the end of the turn.",r:"An enemy's Fame is scored at once. The Level only changes at the end of the turn."},
+ {t:"A combat is always these four phases, in this order, each played once. The next steps go over them one by one."}]};
+PARC.ps={titre:"Your first turn, on your own",
+ situation:"You stand on a Plains space, at the edge of an unexplored area. Just behind it lies a Village. This turn, recruit Peasants there (4 Influence). Nobody tells you what to do: play your cards, move, act, then end your turn.",
+ limites:"What this exercise simplifies: the revealed tile is known in advance, your Reputation is 0, and the Source shows a white, a green and a red die.",
+ lieux:["Plains","Village"],alt:"Your space, then two unexplored spaces; once revealed: a Plains and the Village.",
+ base:"Basic",am:"Stronger",incM:"Sideways: +1 Move",incI:"Sideways: +1 Influence",jouee:"Played",
+ explorer:"Reveal the tile (2 points)",allerPlaine:"Enter the Plains",allerVillage:"Enter the Village",
+ recruter:"Recruit the {u} (4 Influence)",finir:"End my turn",re:"Start again",
+ deja:"Already done.",unDe:"You have already taken a die from the Source this turn: only one die per turn.",pasCouleur:"You need {c} mana, and the Source shows none.",inutile:"{c} gives you nothing for what you are doing this turn.",joue:"{c} played.",
+ apres:"Your action is done: no more Movement this turn.",manque:"You need {n} Move points. Play some cards first.",revele:"Tile revealed: a Plains and the Village. +1 Fame (First Reconnaissance).",voisine:"This space is not next to yours.",avance:"You enter the Plains.",auVillage:"You are at the Village.",
+ pasVillage:"You must be at the Village to recruit there.",pasInf:"Peasants cost 4 Influence; you have {n}.",recrute:"Peasants recruited: that was your action for the turn.",uneCarte:"Every turn, you must play or discard at least one card.",
+ finQ:"End of the turn: what do you do? Choose everything that applies.",finO:["Reroll the die taken from the Source","Discard the played cards","Keep the unplayed cards in hand","Draw up to 5 cards","Also discard the unplayed cards","Shuffle the discard pile into the Deck"],valider:"Check",
+ b:{mvt:"Pay for each move and the exploration with Move points",mana:"Stronger effect: one mana of the card's colour, only one die per turn",inter:"Recruit at the Village with enough Influence",apres:"No Movement after the action",fin:"End of the turn by the rules"},
+ reussi:"Solved",aRefaire:"Try again",bravo:"Turn played without a mistake. That is exactly what you will do at the table.",revoir:"Look at the lines marked ✗, then start again: a turn without a mistake completes this step.",voir:"Review the step"};
