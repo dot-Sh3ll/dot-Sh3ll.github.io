@@ -244,7 +244,7 @@ function arHtml(){const d=AR.d,p=AR.phase,ph=['Distance et Siège','Parade','Dé
      `<div class="card"><div class="band mc-${c.c}"></div><div class="in"><div class="cname">${c.n}${c.ex?' <small>(exemple)</small>':''}</div><div class="eff"><i>${c.type==='s'?'Base, 1 mana '+COL[c.c]:'Base'}</i>${c.bt}</div><div class="eff"><i>${c.type==='x'?'Amélioré, en le détruisant':c.type==='s'?'Amélioré, '+COL[c.c]+' + noir':'Amélioré, 1 mana '+COL[c.c]}</i>${c.st}</div>
       <div class="btns"><button data-ap="base" data-uid="${c.uid}">Base</button><button data-ap="strong" data-uid="${c.uid}">Amélioré</button><button class="side" data-ap="side" data-uid="${c.uid}">Inclinée (+1)</button></div></div></div>`).join('')||'<p class="muted">Plus de cartes en main.</p>'}</div>
    <div class="log" aria-live="polite">${AR.log.map(l=>`<div>${l}</div>`).join('')}</div>
-   <div class="row"><button data-ar="restart">Recommencer ce cas</button></div><details class="hint"><summary>Une solution</summary><p>${d.hint}</p></details></div>`}
+   <div class="row"><button data-ar="restart">Recommencer ce cas</button></div>${d.noHint?'':`<details class="hint"><summary>Une solution</summary><p>${d.hint}</p></details>`}</div>`}
 
 /* --- Récits à étapes et sélections --- */
 function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():{}}}

@@ -223,7 +223,11 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   **Mise en ligne 2 (01/12/2026, captures validées par Paul)** : 42 étapes. `tour-montre` (2.2, 9 moments, `TM` + `tmHtml()`), `premier-tour-seul`
   (fin du chapitre 2, `PS` + `psHtml()` : aucune consigne, gestes vérifiés, bilan sur 5 règles, terminé après un tour sans faute), `combat-montre`
   (3.2, 7 moments, `CM` + `cmHtml()`). Moteur dans `page.html` (mini-jeux `x-tour`, `x-combat`, `x-seul`), textes `PARC.tm`, `PARC.cm`, `PARC.ps`.
-  **Reste (mise en ligne 3)** : consolidations des chapitres 3 à 8, puis lot 4
+  **Mise en ligne 3 (01/12/2026)** : 48 étapes, une consolidation sans guidage à la fin de chaque chapitre 2 à 8. Arène sans « Une solution »
+  (`noHint`) : `combat-seul` (c3, Garde à Armure 4 et Attaque 4, pile sur le seuil) et `ennemi-seul` (c6, un ennemi Vif et un ennemi Résistant à battre
+  séparément) ; suites de cinq décisions (moteur `DC`, `dcHtml()`, réponses mélangées, bilan par règle) : `recuperer-seul` (c4), `manche-seule` (c5),
+  `carte-seule` (c7), `cite-seule` (c8). Textes `PARC.cs`. Chaque réponse vérifiée contre les points de règle de `chapitres.js`.
+  **Reste** : lot 4
   (avec « Vous y avez déjà joué ? » en tête du sommaire). Écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension) pas encore faits.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
   (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis. À faire : Mage Knight (avec son lot 4), Puerto Rico, Imperium.

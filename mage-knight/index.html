@@ -201,7 +201,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-t{margin:0;font-size:1.02rem;line-height:1.5}.app-tuto .mkd-r{margin:0;padding:8px 12px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:0 6px 6px 0;font-size:.92rem}.app-tuto .mkd-r b{color:var(--accent)}
 .app-tuto .mkd-foe{display:flex;flex-direction:column;gap:2px;border:2px solid var(--bad);border-radius:8px;padding:8px 10px;max-width:260px}.app-tuto .mkd-foe em{font-style:normal;font-weight:700;color:var(--accent)}.app-tuto .mkd-foe.mort{opacity:.6;border-style:dashed}
 .app-tuto .mkd-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.app-tuto .mkd-carte{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-carte .t{font-weight:700;display:flex;gap:6px;align-items:center}.app-tuto .mkd-carte .t i{width:8px;height:16px;border-radius:2px}.app-tuto .mkd-carte .e{font-size:.82rem;color:var(--muted);line-height:1.35}.app-tuto .mkd-carte .b{display:flex;flex-wrap:wrap;gap:4px}.app-tuto .mkd-carte .b button{font-size:.78rem;padding:3px 7px}.app-tuto .mkd-carte.jou{opacity:.55}
-.app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
+.app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-sit{margin:0;font-weight:600;line-height:1.5}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
 .app-tuto .mkd-qbox{display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-qbox button{text-align:left}.app-tuto .mkd-qbox button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .app-tuto .mkd-bilan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}.app-tuto .mkd-bilan .ok{color:var(--good)}.app-tuto .mkd-bilan .ko{color:var(--bad)}.app-tuto .mkd-bilan button{margin-left:8px;font-size:.8rem;padding:2px 8px}
 .app-tuto .pos{font-size:.85rem;color:var(--muted);margin:2px 0 10px}.app-tuto .pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin-right:6px}
@@ -1793,6 +1793,45 @@ PARC.ps={titre:"Votre premier tour, seul",
  finQ:"Fin du tour : que faites-vous ? Choisissez tout ce qui s'applique.",finO:["Relancer le dé pris à la Source","Défausser les cartes jouées","Garder en main les cartes non jouées","Piocher jusqu'à 5 cartes","Défausser aussi les cartes non jouées","Mélanger la défausse dans le Deck"],valider:"Valider",
  b:{mvt:"Payer chaque déplacement et l'exploration en points de Mouvement",mana:"Effet amélioré : un mana de la couleur de la carte, un seul dé par tour",inter:"Recruter au Village avec assez d'Influence",apres:"Aucun Mouvement après l'action",fin:"Fin du tour dans les règles"},
  reussi:"Réussi",aRefaire:"À refaire",bravo:"Tour joué sans faute. C'est exactement ce que vous ferez à la table.",revoir:"Regardez les lignes marquées ✗, puis recommencez : un tour sans faute termine cette étape.",voir:"Revoir l'étape"};
+/* ---------- mise en ligne 3 (01/12/2026) : consolidations des chapitres 3 à 8 ---------- */
+Object.assign(PARC.e,{
+"combat-seul":{t:"Votre premier combat, seul",pos:"Combat : les quatre phases"},
+"recuperer-seul":{t:"Encaisser et récupérer, sans aide",pos:"Combat, puis les tours suivants"},
+"manche-seule":{t:"Une Manche entière, sans aide",pos:"De la fin d'un tour à la Manche suivante"},
+"ennemi-seul":{t:"Lire un ennemi, seul",pos:"Combat : les quatre phases"},
+"carte-seule":{t:"Sur la carte, sans aide",pos:"Votre tour : du Mouvement à l'action"},
+"cite-seule":{t:"Prendre une Cité, sans aide",pos:"De l'assaut à la fin de partie"}});
+PARC.cs={ui:{revoir:"Regardez les lignes marquées ✗, puis recommencez : un passage sans faute termine cette étape.",suite:"Continuer",bilan:"Voir le bilan"},
+c3:{t:"Votre premier combat, seul",e:"Garde du pont",i:"Un Garde du pont (Armure 4, Attaque 4) vous barre la route. Vous le défiez. Aucune solution n'est proposée : jouez les quatre phases et sortez vainqueur, sans Blessure.",k:"Vous avez pris {n} Blessure(s). Recommencez : il existe une façon de parer exactement."},
+c6:{t:"Lire un ennemi, seul",e:["Loups enragés","Golems de pierre"],i:"Deux ennemis à la fois. Lisez leurs capacités avant de jouer : rien ne vous sera soufflé. Battez-les tous les deux, sans Blessure.",k:"Vous avez pris {n} Blessure(s). Relisez les capacités de chaque ennemi, puis recommencez."},
+c4:{t:"Encaisser et récupérer, sans aide",i:"Un combat qui tourne mal, puis les tours qui suivent : cinq moments, sans aide.",bravo:"Cinq décisions, aucune erreur : vous savez encaisser et récupérer.",
+ b:{blessures:["Convertir les Dégâts en Blessures","encaisser"],unite:["Ce qu'une Unité Blessée peut encore faire","unites-activer"],repos:["Le Repos Standard","se-reposer"],clairiere:["La Clairière Magique","se-soigner"],soin:["Le Soin d'une Unité","se-soigner"]},
+ pas:[{k:"blessures",q:"Des Brutes vous infligent 8 Dégâts non parés. Vos Villageois (Armure 3) encaissent d'abord ; votre Héros a une Armure de 2. Combien de Blessures pour votre Héros ?",o:[["3",1,"8 − 3 = 5 Dégâts restants : trois tranches d'Armure 2, la dernière incomplète."],["5",0,"L'Armure ne se soustrait pas : chaque tranche de 2 Dégâts, même incomplète, donne une Blessure. 5 restants font 3 Blessures."],["2",0,"Il reste 5 Dégâts après les Villageois : trois tranches d'Armure 2."]]},
+  {k:"unite",q:"Au tour suivant, un autre ennemi vous attaque. Vos Villageois, Blessés au combat d'avant, peuvent-ils encaisser ?",o:[["Non : une Unité Blessée ne peut ni agir ni encaisser",1,"Il faudra d'abord les soigner."],["Oui : ils sont encore Disponibles",0,"Disponible ou Épuisée ne change rien : Blessée, une Unité ne peut ni agir ni encaisser."],["Oui, une fois par Manche",0,"Une Unité Blessée ne peut ni agir ni encaisser."]]},
+  {k:"repos",q:"Votre main : Marche, Rage et 3 Blessures. Vous vous Reposez. Que défaussez-vous ?",o:[["Une carte autre que Blessure et les 3 Blessures",1,"C'est un Repos Standard : une carte normale et autant de Blessures que vous voulez."],["Une seule Blessure",0,"Ça, c'est le Repos Prolongé, quand votre main ne contient que des Blessures."],["Les 3 Blessures seulement",0,"Le Repos Standard demande de défausser aussi une carte autre que Blessure."]]},
+  {k:"clairiere",q:"Vous finissez ce tour de Repos sur une Clairière Magique. Une Blessure est dans votre défausse.",o:[["La Clairière retire une Blessure de votre main ou de votre défausse",1,"C'est une étape de la fin du tour, pas un Soin : elle marche même un tour de Repos."],["Rien : on ne se soigne pas pendant un Repos",0,"La Clairière n'est pas un Soin : elle agit à la fin du tour, Repos ou non."],["Elle soigne aussi vos Villageois",0,"La Clairière n'aide jamais les Unités."]]},
+  {k:"soin",q:"Vous jouez Soin 2. Vos Villageois (niveau 1) portent une Blessure, et vous avez une Blessure en main. Que pouvez-vous soigner ?",o:[["Les deux : 1 point pour votre main, 1 point pour les Villageois",1,"Soigner une Unité coûte autant de points que son niveau : 1 pour des Villageois."],["Seulement votre main",0,"Un point suffit pour des Villageois de niveau 1."],["Seulement les Villageois, pour 2 points",0,"Une Unité coûte autant de points que son niveau, ici 1."]]}]},
+c5:{t:"Une Manche entière, sans aide",i:"De la fin d'un tour jusqu'à la Nuit qui tombe : cinq moments, dans l'ordre de la partie.",bravo:"Manche déroulée sans erreur.",
+ b:{cristaux:["Les Cristaux : trois par couleur au plus","jetons-cristaux"],niveau:["Monter de Niveau","niveaux"],manche:["Deck vide et fin de la Manche","fin-de-manche"],nuit:["Ce que la Nuit change","nuit"]},
+ pas:[{k:"cristaux",q:"Vous finissez votre tour sur une Mine de Cristal verte. Vous avez déjà 3 Cristaux verts.",o:[["Vous ne recevez rien",1,"Trois par couleur au plus ; le Cristal d'une Mine en trop est perdu."],["Vous recevez un jeton de mana vert",0,"C'est le cas d'un Cristal gagné en trop par un effet. Celui d'une Mine est perdu."],["Vous recevez un quatrième Cristal",0,"Trois Cristaux par couleur au plus."]]},
+  {k:"niveau",q:"Ce même tour, votre Gloire a franchi la ligne du Niveau 2. Quand, et que recevez-vous ?",o:[["À la fin du tour : une Compétence et une Action Avancée, qui va sur le dessus de votre Deck",1,"Le Niveau change en fin de tour ; toute carte gagnée va sur le dessus du Deck."],["Tout de suite : une Action Avancée dans votre main",0,"Le Niveau ne change qu'à la fin du tour, et la carte va sur le dessus du Deck."],["À la Manche suivante : un jeton Commandement",0,"Le jeton Commandement, c'est aux Niveaux impairs ; et le Niveau change en fin de tour."]]},
+  {k:"manche",q:"Au début de votre tour suivant, votre Deck est vide ; il vous reste 2 cartes en main.",o:[["Vous choisissez : jouer un tour, ou annoncer la fin de la Manche",1,"L'annonce n'est obligatoire que si votre main est vide aussi."],["Vous mélangez votre défausse pour piocher",0,"On ne remélange jamais sa défausse en cours de Manche."],["Vous devez annoncer la fin de la Manche",0,"Seulement si votre main est vide aussi."]]},
+  {k:"manche",q:"Vous annoncez la fin de la Manche.",o:[["Vous ne jouez pas ; chaque autre joueur joue un dernier tour",1,"L'annonce remplace tout votre tour, fin de tour comprise."],["Vous jouez votre tour, puis chacun joue un dernier tour",0,"L'annonce remplace votre tour."],["La Manche s'arrête aussitôt pour tous",0,"Chaque autre joueur joue encore un dernier tour."]]},
+  {k:"nuit",q:"La Nuit commence. Vous voulez entrer dans une Forêt, puis payer l'effet amélioré d'une carte verte avec le dé or de la Source.",o:[["La Forêt coûte 5, et le dé or ne sert à rien",1,"La Nuit, la Forêt coûte 5 au lieu de 3, et l'or est inutilisable."],["La Forêt coûte 3, et l'or remplace le vert",0,"La Nuit, la Forêt coûte 5, et l'or ne sert plus."],["La Forêt coûte 5, et l'or remplace le vert",0,"La Nuit, l'or est inutilisable, d'où qu'il vienne."]]}]},
+c7:{t:"Sur la carte, sans aide",i:"Une Forteresse, une Tour de Mage, un Donjon, un Antre : cinq moments sur la carte.",bravo:"Cinq lieux, aucune erreur.",
+ b:{assaut:["Donner l'assaut à une Forteresse","assaut"],sort:["Payer un Sort amélioré","lancer-sort"],aventure:["Donjon et Antre","antre-donjon"]},
+ pas:[{k:"assaut",q:"Vous entrez dans une Forteresse non conquise. Le jeton de la garnison ne porte pas la capacité Fortifié. En phase 1, votre Attaque à Distance 4 atteint-elle son Armure de 3 ?",o:[["Non : les défenseurs d'un site fortifié sont toujours Fortifiés, seul le Siège compte",1,"Gardez cette Attaque pour la phase 4."],["Oui : 4 contre 3",0,"Les défenseurs d'un site fortifié sont toujours Fortifiés : en phase 1, seul le Siège les touche."],["Oui, mais divisée par deux",0,"Elle ne compte pas du tout en phase 1 : seul le Siège touche un ennemi Fortifié."]]},
+  {k:"assaut",q:"Vous conquérez la Forteresse. Pouvez-vous y recruter ce tour-ci ?",o:[["Non : votre action du tour était le combat",1,"Revenez y interagir à un tour suivant."],["Oui, elle est à vous",0,"Une seule action par tour, et c'était le combat."],["Oui, en perdant 1 Réputation de plus",0,"Une seule action par tour, et c'était le combat."]]},
+  {k:"sort",q:"Il fait Nuit. Vous voulez l'effet amélioré d'un Sort rouge. Vous avez un Cristal rouge ; la Source montre un dé noir.",o:[["C'est possible : le Cristal paie le rouge, le dé paie le noir",1,"Un seul dé de la Source, et le reste vient d'un Cristal."],["C'est impossible : il faudrait deux dés",0,"Le Cristal fournit le rouge ; le dé de la Source, le noir."],["C'est impossible la Nuit",0,"Au contraire : l'effet amélioré d'un Sort n'est possible que la Nuit, ou dans un Donjon."]]},
+  {k:"aventure",q:"En plein Jour, vous entrez dans un Donjon avec vos Villageois Disponibles.",o:[["Vos Villageois restent dehors, et les règles de Nuit s'appliquent",1,"Dans un Donjon, ni Unités ni mana or."],["Vos Villageois peuvent encaisser, mais pas agir",0,"Ils restent dehors : ni capacité, ni Dégâts."],["Rien de particulier : il fait Jour",0,"Dans un Donjon, les règles de Nuit s'appliquent même en plein Jour, et vos Unités restent dehors."]]},
+  {k:"aventure",q:"Un autre jour, vous échouez face au monstre d'un Antre.",o:[["Il reste sur place, face visible",1,"Le prochain Héros qui entrera affrontera le même monstre."],["Son jeton est défaussé",0,"Ça, c'est le Donjon."],["Il devient un ennemi errant",0,"Il reste dans l'Antre, face visible."]]}]},
+c8:{t:"Prendre une Cité, sans aide",i:"D'un assaut sur la Cité Blanche jusqu'au score : cinq moments.",bravo:"Cité prise et partie comptée sans erreur.",
+ b:{assaut:["L'assaut d'une Cité","cite-assaut"],boucliers:["Boucliers et Seigneur","cite-assaut"],cite:["Les bonus d'une Cité conquise","cite-conquise"],score:["Le score","score"]},
+ pas:[{k:"assaut",q:"Vous entrez dans une Cité Blanche non conquise. Un défenseur a une Armure de 4. Quelle Attaque faut-il, et peut-il être touché à Distance en phase 1 ?",o:[["5, et pas à Distance : il est Fortifié",1,"La Cité Blanche ajoute 1 à l'Armure, et les défenseurs d'une Cité sont Fortifiés."],["4, et à Distance si vous voulez",0,"La Cité Blanche ajoute 1 Armure, et ses défenseurs sont Fortifiés."],["5, et à Distance si vous voulez",0,"Les défenseurs d'une Cité sont Fortifiés : en phase 1, seul le Siège les touche."]]},
+  {k:"boucliers",q:"Vous battez 2 défenseurs sur 3.",o:[["Vous posez 2 Boucliers sur la carte Cité ; elle n'est pas conquise",1,"Il faut vaincre tous les défenseurs, et ceux que vous avez battus ne reviennent pas."],["La Cité est à vous",0,"Il faut vaincre tous ses défenseurs."],["Rien n'est gagné : les défenseurs vaincus reviendront",0,"Ils ne reviennent pas, et vos 2 Boucliers restent sur la carte Cité."]]},
+  {k:"boucliers",q:"Un autre joueur bat le dernier défenseur et pose 1 Bouclier.",o:[["Vous êtes Seigneur : 2 Boucliers contre 1",1,"Le Seigneur est celui qui a le plus de Boucliers ; à égalité, celui qui a posé le premier."],["Il est Seigneur : il a conquis la Cité",0,"Seul le nombre de Boucliers compte."],["Personne n'est Seigneur",0,"Le joueur qui a le plus de Boucliers est Seigneur."]]},
+  {k:"cite",q:"Vous finissez votre tour à côté de cette Cité. Votre Limite de cartes en main est de 5, et une Forteresse à vous est voisine elle aussi. Jusqu'à combien piochez-vous ?",o:[["7 : +2 pour le Seigneur, sans s'ajouter au bonus de la Forteresse",1,"On garde le meilleur des deux bonus."],["8 : +2 et +1",0,"Les deux bonus ne s'additionnent pas : on garde le meilleur."],["6",0,"Le Seigneur d'une Cité où il a posé un Bouclier a +2."]]},
+  {k:"score",q:"Fin de partie : vous avez 3 Sorts, 2 Actions Avancées, 5 Cristaux et une Unité de niveau 2 Blessée. Combien de points pour ces lignes de la carte de Score ?",o:[["11",1,"3 Sorts × 2 = 6, 2 Actions Avancées = 2, 2 paires de Cristaux = 2, l'Unité Blessée compte la moitié de son niveau = 1."],["12",0,"L'Unité Blessée compte pour la moitié de son niveau : 1, pas 2."],["13",0,"5 Cristaux ne font que 2 paires, et l'Unité Blessée compte la moitié de son niveau."]]}]}};
 
 
 /* --- Cas pratiques : cartes d'exemple pour l'arène --- */
@@ -2041,7 +2080,7 @@ function arHtml(){const d=AR.d,p=AR.phase,ph=['Distance et Siège','Parade','Dé
      `<div class="card"><div class="band mc-${c.c}"></div><div class="in"><div class="cname">${c.n}${c.ex?' <small>(exemple)</small>':''}</div><div class="eff"><i>${c.type==='s'?'Base, 1 mana '+COL[c.c]:'Base'}</i>${c.bt}</div><div class="eff"><i>${c.type==='x'?'Amélioré, en le détruisant':c.type==='s'?'Amélioré, '+COL[c.c]+' + noir':'Amélioré, 1 mana '+COL[c.c]}</i>${c.st}</div>
       <div class="btns"><button data-ap="base" data-uid="${c.uid}">Base</button><button data-ap="strong" data-uid="${c.uid}">Amélioré</button><button class="side" data-ap="side" data-uid="${c.uid}">Inclinée (+1)</button></div></div></div>`).join('')||'<p class="muted">Plus de cartes en main.</p>'}</div>
    <div class="log" aria-live="polite">${AR.log.map(l=>`<div>${l}</div>`).join('')}</div>
-   <div class="row"><button data-ar="restart">Recommencer ce cas</button></div><details class="hint"><summary>Une solution</summary><p>${d.hint}</p></details></div>`}
+   <div class="row"><button data-ar="restart">Recommencer ce cas</button></div>${d.noHint?'':`<details class="hint"><summary>Une solution</summary><p>${d.hint}</p></details>`}</div>`}
 
 /* --- Récits à étapes et sélections --- */
 function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():{}}}
@@ -2080,23 +2119,27 @@ const STEPS=[
 {id:'parer',c:2,src:[['combat',[1]]],quiz:['combat:1','n:parade-seuil']},
 {id:'encaisser',c:2,src:[['combat',[2]],['blessures',[1,2,3]],['cartes',[6]]],cases:['t-tour'],quiz:['n:tranches']},
 {id:'apres-combat',c:2,src:[['combat',[5,6,7]],['aventures',[5]]],faq:[['combat',[0,1]],['mouvement',[2]]],cases:['L4'],quiz:['epineux:0']},
+{id:'combat-seul',c:2,src:[],cases:['c3']},
 {id:'se-reposer',c:3,src:[['tour',[1,2]],['blessures',[4]]],faq:[['blessures',[2]]],cases:['s-repos1','s-repos2'],quiz:['tour:0','tour:1','blessures:1']},
 {id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
 {id:'unites-activer',c:3,src:[['unites',[1,2,3,4]]],quiz:['n:epuisee']},
 {id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
 {id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
+{id:'recuperer-seul',c:3,src:[],cases:['c4']},
 {id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
 {id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:0','niveaux:1','tour:2','n:carte-gagnee']},
 {id:'fin-du-tour',c:4,src:[['tour',[6]],['mouvement',[7]]],quiz:['mouvement:1','n:fin-ordre']},
 {id:'fin-de-manche',c:4,src:[['manche',[5]],['cartes',[5]]],quiz:['manche:0','manche:2','epineux:3']},
 {id:'nouvelle-manche',c:4,src:[['manche',[0,1,2,3,4]]],ref:[['unites',[0]]],faq:[['manche',[1,2]]],cases:['t-manche'],quiz:['manche:1']},
 {id:'nuit',c:4,src:[['journuit',[0,1,2]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','journuit:2','n:noir-joker']},
+{id:'manche-seule',c:4,src:[],cases:['c5']},
 {id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif','L5'],quiz:['capacites:0']},
 {id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
 {id:'feu-glace',c:5,src:[['elements',[0,1,2]]],vis:[['elements',[0]]],cases:['a-glace'],quiz:['elements:0','epineux:7'],lab:1},
 {id:'resistances',c:5,src:[['elements',[3,6]]],ref:[['elements',[5]]],faq:[['elements',[1]]],cases:['a-resist'],quiz:['elements:1','n:couleur-element'],lab:2},
 {id:'groupe-attaquer',c:5,src:[['plusieurs',[0,2,3]]],ref:[['plusieurs',[1]]],faq:[['plusieurs',[0,1,2]]],quiz:['plusieurs:0']},
 {id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
+{id:'ennemi-seul',c:5,src:[],cases:['c6']},
 {id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]],['interaction',[5]]],ref:[['plusieurs',[6]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
 {id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1','sorts:2']},
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
@@ -2104,9 +2147,11 @@ const STEPS=[
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
 {id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]],['plusieurs',[3]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
+{id:'carte-seule',c:6,src:[],cases:['c7']},
 {id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite'],quiz:['cites:0']},
 {id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['cites:1']},
 {id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]],quiz:['n:score']},
+{id:'cite-seule',c:7,src:[],cases:['c8']},
 {id:'preparer',hp:1,src:[['but',[4,5]]],cases:['t-setup'],quiz:['but:0']},
 {id:'fantome',hp:1,src:[['solo',[2,3,4]]],faq:[['manche',[0]],['solo',[0]]],cases:['t-fantome'],quiz:['solo:0']},
 {id:'coop',hp:1,all:'coop',ref:[['cites',[6]]]},
@@ -2210,6 +2255,27 @@ function dmAct(v){const [k,n]=v.split(':');if(k==='tm'){TMI=Math.max(0,Math.min(
  else{CMI=Math.max(0,Math.min(CM.length-1,CMI+(+n)));if(CMI===CM.length-1)winCase('x-combat')}render()}
 function psAct(v){const a=v.split(':');if(a[0]==='j')psJouer(a[1],a[2]);else if(a[0]==='case')psCase(+a[1]);else if(a[0]==='recruter')psRecruter();else if(a[0]==='fin')psFin();
  else if(a[0]==='q'){const i=+a[1];PS.q.has(i)?PS.q.delete(i):PS.q.add(i)}else if(a[0]==='valider')psValider();else if(a[0]==='re')psNew();render()}
+/* ---------- lot 3, mise en ligne 3 (01/12/2026) : consolidations des chapitres 3 à 8, sans aucun guidage.
+   Arène sans « Une solution » (c3, c6) ; suites de cinq décisions (c4, c5, c7, c8 : moteur DC, ordre des réponses tiré au hasard,
+   une réponse fausse au premier essai = ligne ✗ du bilan, qui renvoie à l'étape de la règle). Textes : PARC.cs. ---------- */
+Object.assign(CASES,{
+ 'c3':{type:'arena',noHint:1,title:PARC.cs.c3.t,intro:PARC.cs.c3.i,enemies:[en(PARC.cs.c3.e,4,4)],hand:['rage','rage','determination','marche'],dice:['r'],check:a=>a.wounds?PARC.cs.c3.k.replace('{n}',a.wounds):null},
+ 'c6':{type:'arena',noHint:1,title:PARC.cs.c6.t,intro:PARC.cs.c6.i,enemies:[en(PARC.cs.c6.e[0],3,2,{ab:['Vif']}),en(PARC.cs.c6.e[1],3,3,{res:['phys']})],hand:['lfeu','rage','rage','determination','marche','endurance'],dice:['b'],check:a=>a.wounds?PARC.cs.c6.k.replace('{n}',a.wounds):null},
+ 'c4':{type:'dec',title:PARC.cs.c4.t},'c5':{type:'dec',title:PARC.cs.c5.t},'c7':{type:'dec',title:PARC.cs.c7.t},'c8':{type:'dec',title:PARC.cs.c8.t}});
+let DC=null;
+function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
+function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
+ if(DC.fin){const ok=!DC.ko.size;return `<div class="mkd"><div class="goal ${ok?'done':''}"><div class="lab">${ok?PARC.ps.reussi:PARC.ps.aRefaire}</div>${ok?X.bravo:U.revoir}</div>
+  <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
+  <div class="row"><button data-dc="re">${PARC.ps.re}</button></div></div>`}
+ const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
+ return `<div class="mkd"><p class="mkd-t">${X.i}</p><div class="mkd-etape">${PARC.tm.etape.replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
+  <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
+  ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}</div>`}
+function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if(!DC.ko.size)winCase(DC.id)}}
+ else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
+ render()}
 const LEG=COURSE.slice(),O={},QS={};
 LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
@@ -2247,7 +2313,7 @@ function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id]
   if(c.type==='board'){if(BOARD!==c.li){BOARD=c.li;setupBoard(c.li)}}
   else if(c.type==='arena'){if(!AR||AR.id!==id)arStart(id)}
   else if(c.type==='story'){if(!ST||ST.id!==id)stStart(id)}
-  else if(c.type==='demo'||c.type==='seul'){}
+  else if(c.type==='demo'||c.type==='seul'||c.type==='dec'){}
   else if(!SL||SL.id!==id)slStart(id);
   return id}
 const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
@@ -2259,7 +2325,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
@@ -2307,6 +2373,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.lab)return labAct(d.lab);
   if(d.dm)return dmAct(d.dm);
   if(d.ps)return psAct(d.ps);
+  if(d.dc)return dcAct(d.dc);
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
   if(d.foe!==undefined)return arEnemy(+d.foe);
   if(d.aunit!==undefined)return arUnit(+d.aunit);

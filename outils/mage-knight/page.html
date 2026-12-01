@@ -176,7 +176,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-t{margin:0;font-size:1.02rem;line-height:1.5}.app-tuto .mkd-r{margin:0;padding:8px 12px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:0 6px 6px 0;font-size:.92rem}.app-tuto .mkd-r b{color:var(--accent)}
 .app-tuto .mkd-foe{display:flex;flex-direction:column;gap:2px;border:2px solid var(--bad);border-radius:8px;padding:8px 10px;max-width:260px}.app-tuto .mkd-foe em{font-style:normal;font-weight:700;color:var(--accent)}.app-tuto .mkd-foe.mort{opacity:.6;border-style:dashed}
 .app-tuto .mkd-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.app-tuto .mkd-carte{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-carte .t{font-weight:700;display:flex;gap:6px;align-items:center}.app-tuto .mkd-carte .t i{width:8px;height:16px;border-radius:2px}.app-tuto .mkd-carte .e{font-size:.82rem;color:var(--muted);line-height:1.35}.app-tuto .mkd-carte .b{display:flex;flex-wrap:wrap;gap:4px}.app-tuto .mkd-carte .b button{font-size:.78rem;padding:3px 7px}.app-tuto .mkd-carte.jou{opacity:.55}
-.app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
+.app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-sit{margin:0;font-weight:600;line-height:1.5}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
 .app-tuto .mkd-qbox{display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-qbox button{text-align:left}.app-tuto .mkd-qbox button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .app-tuto .mkd-bilan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}.app-tuto .mkd-bilan .ok{color:var(--good)}.app-tuto .mkd-bilan .ko{color:var(--bad)}.app-tuto .mkd-bilan button{margin-left:8px;font-size:.8rem;padding:2px 8px}
 .app-tuto .pos{font-size:.85rem;color:var(--muted);margin:2px 0 10px}.app-tuto .pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin-right:6px}
@@ -514,23 +514,27 @@ const STEPS=[
 {id:'parer',c:2,src:[['combat',[1]]],quiz:['combat:1','n:parade-seuil']},
 {id:'encaisser',c:2,src:[['combat',[2]],['blessures',[1,2,3]],['cartes',[6]]],cases:['t-tour'],quiz:['n:tranches']},
 {id:'apres-combat',c:2,src:[['combat',[5,6,7]],['aventures',[5]]],faq:[['combat',[0,1]],['mouvement',[2]]],cases:['L4'],quiz:['epineux:0']},
+{id:'combat-seul',c:2,src:[],cases:['c3']},
 {id:'se-reposer',c:3,src:[['tour',[1,2]],['blessures',[4]]],faq:[['blessures',[2]]],cases:['s-repos1','s-repos2'],quiz:['tour:0','tour:1','blessures:1']},
 {id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
 {id:'unites-activer',c:3,src:[['unites',[1,2,3,4]]],quiz:['n:epuisee']},
 {id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
 {id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
+{id:'recuperer-seul',c:3,src:[],cases:['c4']},
 {id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
 {id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:0','niveaux:1','tour:2','n:carte-gagnee']},
 {id:'fin-du-tour',c:4,src:[['tour',[6]],['mouvement',[7]]],quiz:['mouvement:1','n:fin-ordre']},
 {id:'fin-de-manche',c:4,src:[['manche',[5]],['cartes',[5]]],quiz:['manche:0','manche:2','epineux:3']},
 {id:'nouvelle-manche',c:4,src:[['manche',[0,1,2,3,4]]],ref:[['unites',[0]]],faq:[['manche',[1,2]]],cases:['t-manche'],quiz:['manche:1']},
 {id:'nuit',c:4,src:[['journuit',[0,1,2]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','journuit:2','n:noir-joker']},
+{id:'manche-seule',c:4,src:[],cases:['c5']},
 {id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif','L5'],quiz:['capacites:0']},
 {id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
 {id:'feu-glace',c:5,src:[['elements',[0,1,2]]],vis:[['elements',[0]]],cases:['a-glace'],quiz:['elements:0','epineux:7'],lab:1},
 {id:'resistances',c:5,src:[['elements',[3,6]]],ref:[['elements',[5]]],faq:[['elements',[1]]],cases:['a-resist'],quiz:['elements:1','n:couleur-element'],lab:2},
 {id:'groupe-attaquer',c:5,src:[['plusieurs',[0,2,3]]],ref:[['plusieurs',[1]]],faq:[['plusieurs',[0,1,2]]],quiz:['plusieurs:0']},
 {id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
+{id:'ennemi-seul',c:5,src:[],cases:['c6']},
 {id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]],['interaction',[5]]],ref:[['plusieurs',[6]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
 {id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1','sorts:2']},
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
@@ -538,9 +542,11 @@ const STEPS=[
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
 {id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]],['plusieurs',[3]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
+{id:'carte-seule',c:6,src:[],cases:['c7']},
 {id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite'],quiz:['cites:0']},
 {id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['cites:1']},
 {id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]],quiz:['n:score']},
+{id:'cite-seule',c:7,src:[],cases:['c8']},
 {id:'preparer',hp:1,src:[['but',[4,5]]],cases:['t-setup'],quiz:['but:0']},
 {id:'fantome',hp:1,src:[['solo',[2,3,4]]],faq:[['manche',[0]],['solo',[0]]],cases:['t-fantome'],quiz:['solo:0']},
 {id:'coop',hp:1,all:'coop',ref:[['cites',[6]]]},
@@ -644,6 +650,27 @@ function dmAct(v){const [k,n]=v.split(':');if(k==='tm'){TMI=Math.max(0,Math.min(
  else{CMI=Math.max(0,Math.min(CM.length-1,CMI+(+n)));if(CMI===CM.length-1)winCase('x-combat')}render()}
 function psAct(v){const a=v.split(':');if(a[0]==='j')psJouer(a[1],a[2]);else if(a[0]==='case')psCase(+a[1]);else if(a[0]==='recruter')psRecruter();else if(a[0]==='fin')psFin();
  else if(a[0]==='q'){const i=+a[1];PS.q.has(i)?PS.q.delete(i):PS.q.add(i)}else if(a[0]==='valider')psValider();else if(a[0]==='re')psNew();render()}
+/* ---------- lot 3, mise en ligne 3 (01/12/2026) : consolidations des chapitres 3 à 8, sans aucun guidage.
+   Arène sans « Une solution » (c3, c6) ; suites de cinq décisions (c4, c5, c7, c8 : moteur DC, ordre des réponses tiré au hasard,
+   une réponse fausse au premier essai = ligne ✗ du bilan, qui renvoie à l'étape de la règle). Textes : PARC.cs. ---------- */
+Object.assign(CASES,{
+ 'c3':{type:'arena',noHint:1,title:PARC.cs.c3.t,intro:PARC.cs.c3.i,enemies:[en(PARC.cs.c3.e,4,4)],hand:['rage','rage','determination','marche'],dice:['r'],check:a=>a.wounds?PARC.cs.c3.k.replace('{n}',a.wounds):null},
+ 'c6':{type:'arena',noHint:1,title:PARC.cs.c6.t,intro:PARC.cs.c6.i,enemies:[en(PARC.cs.c6.e[0],3,2,{ab:['Vif']}),en(PARC.cs.c6.e[1],3,3,{res:['phys']})],hand:['lfeu','rage','rage','determination','marche','endurance'],dice:['b'],check:a=>a.wounds?PARC.cs.c6.k.replace('{n}',a.wounds):null},
+ 'c4':{type:'dec',title:PARC.cs.c4.t},'c5':{type:'dec',title:PARC.cs.c5.t},'c7':{type:'dec',title:PARC.cs.c7.t},'c8':{type:'dec',title:PARC.cs.c8.t}});
+let DC=null;
+function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
+function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
+ if(DC.fin){const ok=!DC.ko.size;return `<div class="mkd"><div class="goal ${ok?'done':''}"><div class="lab">${ok?PARC.ps.reussi:PARC.ps.aRefaire}</div>${ok?X.bravo:U.revoir}</div>
+  <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
+  <div class="row"><button data-dc="re">${PARC.ps.re}</button></div></div>`}
+ const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
+ return `<div class="mkd"><p class="mkd-t">${X.i}</p><div class="mkd-etape">${PARC.tm.etape.replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
+  <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
+  ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}</div>`}
+function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if(!DC.ko.size)winCase(DC.id)}}
+ else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
+ render()}
 const LEG=COURSE.slice(),O={},QS={};
 LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
@@ -681,7 +708,7 @@ function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id]
   if(c.type==='board'){if(BOARD!==c.li){BOARD=c.li;setupBoard(c.li)}}
   else if(c.type==='arena'){if(!AR||AR.id!==id)arStart(id)}
   else if(c.type==='story'){if(!ST||ST.id!==id)stStart(id)}
-  else if(c.type==='demo'||c.type==='seul'){}
+  else if(c.type==='demo'||c.type==='seul'||c.type==='dec'){}
   else if(!SL||SL.id!==id)slStart(id);
   return id}
 const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
@@ -693,7 +720,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
@@ -741,6 +768,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.lab)return labAct(d.lab);
   if(d.dm)return dmAct(d.dm);
   if(d.ps)return psAct(d.ps);
+  if(d.dc)return dcAct(d.dc);
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
   if(d.foe!==undefined)return arEnemy(+d.foe);
   if(d.aunit!==undefined)return arUnit(+d.aunit);
