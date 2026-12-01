@@ -52,6 +52,7 @@
  "aide_de_jeu_de": "<footer class=\"page small muted\" style=\"padding-top:0\">Aide de jeu de fan, gratuite et non officielle, sans lien avec Ravensburger ni alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Règles résumées d'après le livret de règles français.</footer>",
  "ex_titre": "Expliquer le jeu",
  "ex_intro": "Un fil rouge pour présenter le jeu à la table en une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard.",
+ "ex_duree": "Durée estimée de l'explication : environ 8 minutes.",
  "rappel_titre": "Avant de continuer : vous vous souvenez ?",
  "rappel_pourquoi": "Une ou deux questions sur des étapes déjà lues. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.",
  "rappel_revoir": "Revoir « ${de.t} »",

@@ -110,8 +110,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   publications Reddit / BGG mis à jour. **Modèle le plus récent du ton de Paul : ses corrections sont résumées dans `outils/EXPLIQUER.md`, à lire avant d'écrire.**
 - **Puerto Rico en ligne depuis le 01/12/2026 (FR, EN)** : 10 écrans (le jeu en une phrase, votre domaine, choisir un personnage, planter et recruter,
   produire, construire, vendre, expédier, ce que vous gardez (révélation annoncée à l'écran 1), la fin de la partie), 9 entrées « Pour plus tard ».
-  Poussé sur demande de Paul avant relecture (« pousse, je vais corriger une fois en ligne ») : **attendre ses corrections, puis sa durée**
-  (`ex_duree` et `<p class="lrmp-ex-duree">` à poser comme Mage Knight), puis l'accueil et ses publications. Imperium : à réécrire ensuite.
+  Poussé sur demande de Paul avant relecture (« pousse, je vais corriger une fois en ligne ») : corrections de Paul faites (écrans 1 à 8), durée « environ 8 minutes », puis l'accueil et ses publications. Imperium : à réécrire ensuite.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
 
