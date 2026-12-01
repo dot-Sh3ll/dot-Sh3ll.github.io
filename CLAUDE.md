@@ -234,8 +234,25 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   invitation à jouer après l'épreuve. `rate`, `connu`, `vu` ajoutés à `mk-course` (format 2 inchangé).
   **Retouches (01/12/2026, en ligne)** : écarts 5, 6 et 8 du plan faits (aide-mémoire : mana noir aligné, panneau « Nouvelle Manche », entrée Limite près d'une Forteresse ; précision des Draconiens passée dans « Légion : sites »). Écrans de reprise et « Avant de jouer » présentés comme Nemesis (choix de Paul) : titre, introduction, panneau « Parcours de reprise » / « Six questions avant la partie », « Étape n sur m », sans carte « Mini-jeu » (`PARC.l4.rep/av` : `i`, `lt`, `h`). **Mage Knight : lots 3 et 4 terminés.**
   Accueil : entrée « Quoi de neuf » du 01/12/2026 (texte validé par Paul). Récapitulatifs préparés pour Reddit (Nemesis, Mage Knight), dans le style de Paul : « Few news from the … Tutorial! », une puce par nouveauté, « Happy learning ».
+- **Lots 3 et 4, Puerto Rico (01/12/2026, en ligne ; plan validé par Paul : Claude Doc « Puerto Rico 1897 · plan des lots 3 et 4 »,
+  https://claude.ai/artifact/7YqmVGqh9JVMrsvqBL9Bv7)** : 41 étapes en 7 chapitres (Le cadre, Votre premier tour, Construire, Vendre, Expédier,
+  Les bâtiments beiges, Les grands bâtiments et la fin) + hors parcours inchangé. `STEPS`, `ALIAS` (`stockage`→`stocker`, `bat`→`tuile`,
+  `petits`→`hacienda`), reprise des sauvegardes `ST.v2` (ancien contenu dans `ST.v1`) dans `outils/puerto-rico/page.html` ; titres, positions,
+  33 pièges, 9 questions neuves (`PARC.q`) et tous les textes des exercices dans `contenu/<langue>/parcours.js`. Points de règle et questions
+  d'origine inchangés dans `chapitres.js` (**ne pas les réordonner sans mettre `STEPS` à jour**). Dessins dans la page : `table(e)` (cartes
+  Personnage, Registre, trois domaines ; mise en page téléphone à 340 de large), `domaineD`, `flotteD`, `maisonD`. Tour montré `tour-montre`
+  (`TM`, 9 pas), consolidations sans guidage par le moteur `suite(id, X, dessin, états, {libre})` : `premier-tour` (`PARC.ps`),
+  `construire-seul`, `marchand-seul`, `capitaine-seul`, `domaine-seul`, `decompte-seul` (`PARC.cs.c3` à `c7`). Lot 4 : épreuve `epreuve`
+  (`PARC.ep`, dix moments, deux tours à 4), défis d'entrée (`DEFI`, `ST.rate`, `ST.connu`), retour après 18 h (`ST.vu`, `RV`), points d'arrêt,
+  « Vous avez déjà joué à ce jeu ? » en tête du sommaire et ouvert (`reprise` 14 situations, `avant-de-jouer` 6 questions, `situations()`).
+  Schémas : ancres `carrieres` et `navires` dans `schemas.py`. Écarts faits : « à chaque fois que vous chargez » (FR), Bohio retiré d'une
+  explication du Recruteur, entrée « tuile sans ouvrier » dans « À ne pas oublier », fins de partie nommées à l'étape 1 ; la phrase sur le livret
+  français (« le plus grand navire ») est gardée. Écart au plan : la consolidation du Capitaine est une suite de six décisions dessinées ; le
+  simulateur de navires reste guidé à l'étape « Quel navire ? ». La règle s'affiche aussi après une mauvaise réponse. **Puerto Rico : lots 3 et 4 terminés.**
+- **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
+  la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
-  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight. À faire : Puerto Rico, Imperium.
+  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight, Puerto Rico. À faire : Imperium.
 - Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
 
 ## Langues
@@ -368,9 +385,8 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 ## À faire (par ordre d'intérêt)
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
-   lots 3 et 4 faits sur **Nemesis** et **Mage Knight** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
-   **Prochaine étape : lot 3 puis lot 4 pour Puerto Rico** (point de départ, mesures, pièges probables et recettes reprises de Mage Knight :
-   `outils/PEDAGOGIE.md`, section 8), puis Imperium : tri des points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant**
+   lots 3 et 4 faits sur **Nemesis**, **Mage Knight** et **Puerto Rico** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
+   **Prochaine étape : lot 3 puis lot 4 pour Imperium** (recettes reprises de Mage Knight et Puerto Rico : `outils/PEDAGOGIE.md`, section 8) : tri des points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant**
    de construire ; ensuite construire, vérifier chaque texte contre les règles, montrer des captures, pousser. « À venir » de l'accueil annonce
    cette refonte pour Puerto Rico et Imperium, et « Expliquer le jeu » pour Puerto Rico, Mage Knight et Imperium.
 

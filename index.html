@@ -280,7 +280,7 @@ footer p{margin:0 0 6px}
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-nr">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-    <a class="card pr" data-game="pr" data-created="2026-11-23" data-updated="2026-11-25" href="puerto-rico/">
+    <a class="card pr" data-game="pr" data-created="2026-11-23" data-updated="2026-12-01" href="puerto-rico/">
       <div class="banner"><h3>Puerto Rico 1897</h3></div>
       <div class="body">
         <p class="fr">Apprenez chaque point de règle avec des simulateurs (chargement des navires, Maison de commerce, coûts de construction), des mini-jeux et des quiz. Avec aide-mémoire des bâtiments.</p>
@@ -471,8 +471,10 @@ footer p{margin:0 0 6px}
   function fmt(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString(W("locale"),{day:"numeric",month:"short",year:"numeric"}) }catch(e){ return d } }
   function decorate(){
     document.querySelectorAll("[data-created]").forEach(function(el){
-      var c=el.dataset.created, u=el.dataset.updated||c, isNew=(NOW-new Date(c+"T12:00:00"))/DAY<=FRESH,
-          isUpd=!isNew&&u!==c&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH;
+      /* badge seulement sur ce qui a été ajouté ou mis à jour en dernier sur le site (même date), sinon tout paraît neuf (demande de Paul, 01/12/2026) */
+      var last=[].slice.call(document.querySelectorAll("[data-created]")).map(function(e){ return e.dataset.updated||e.dataset.created }).sort().pop();
+      var c=el.dataset.created, u=el.dataset.updated||c, recent=u===last&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH, isNew=recent&&u===c,
+          isUpd=recent&&u!==c;
       var old=el.querySelector(".badge"); if(old) old.remove();
       if(isNew||isUpd){
         var b=document.createElement("span"); b.className="badge "+(isNew?"new":"upd");
