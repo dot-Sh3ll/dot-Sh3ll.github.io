@@ -285,7 +285,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   `#avant-de-jouer` (Nemesis, Puerto Rico) et l'encart de la première étape y mènent toujours. Mage Knight : test sur `hp===4` (les étapes de `COURSE` n'ont pas de champ `libre`).
 - **Ligne de durée d'« Expliquer le jeu » (02/12/2026, demande de Paul)** : elle dit aussi que le jeu doit être installé avant d'expliquer :
   « Durée estimée de l'explication : environ N minutes, une fois le jeu entièrement mis en place. » (EN « …, once the game is fully set up. »), dans les quatre jeux.
-- **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
+- **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`). Les boutons doivent pouvoir revenir à la ligne (Mage Knight débordait sur téléphone avec `flex:0 0 auto`, corrigé le 02/12/2026 : `flex:0 1 auto;min-width:0;max-width:100%;white-space:normal`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
