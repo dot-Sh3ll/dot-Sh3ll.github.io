@@ -96,7 +96,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - Contenu : `outils/<appli>/contenu/<langue>/expliquer.js` (`const EXPL={ui, ecrans:[{t, dire, html, piege, pl}], aide, plus}`).
   `dire` = phrase en italique entre guillemets sous le titre (le récit de Paul) ; `piege` = encadré, titré `pl`
   (« Attention », « Petit rappel »…). Mises en page : `big1`, `duo`, `trio`, `quad`, `flow`, `ol.steps` (`ol.steps etiq` +
-  `data-l="Phase 1"` pour des étiquettes), `ex-cadre` + `h4` (cadre titré), `tags`.
+  `data-l="Phase 1"` pour des étiquettes), `ex-cadre` + `h4` (cadre titré), `tags` ; `flow ligne` garde le déroulé sur une seule ligne (hors téléphone).
 - **Seules sources : le tutoriel et l'aide-mémoire de l'appli.** Ton voulu par Paul : informel, un peu de récit, des révélations
   (« Chose que je ne vous ai pas encore dite… »). Paul relit écran par écran sur captures avant toute mise en ligne.
 - Captures et relecture : `python3 outils/site/expliquer.py <dossier>` (voir Commandes).
@@ -104,12 +104,11 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   « Section en chantier » ; les brouillons sont dans leurs `expliquer.js` (Mage Knight et Puerto Rico : FR seulement, l'`en`
   est une copie du français à traduire ; Imperium : ses anciens écrans, sans `dire`). Brouillons relus dans le doc
   « Expliquer le jeu · écrans à relire » (https://claude.ai/artifact/9Q1c8epAcy8n7Ut9qMpj6S). Retirer `EXPL.chantier` une fois validé.
-- **Mage Knight validé et en ligne le 01/12/2026 (FR, EN)**, Mission de Reconnaissance (EN « First Reconnaissance »), 11 écrans : le jeu en une phrase, vos cartes,
+- **Mage Knight en ligne depuis le 01/12/2026 (FR, EN)**, corrigé deux fois par Paul après lecture en ligne : 11 écrans (le jeu en une phrase, vos cartes,
   le mana, votre tour, se déplacer et explorer, interagir et recruter, les ennemis sur la carte, le combat en quatre phases, Blessures / Repos / Soin,
-  la Manche (révélation : le Deck ne se remélange pas), la fin de la partie (la tuile Cité, annoncée à l'écran 1). Niveaux et Nuit sont dans « Pour plus tard » (12 entrées).
-  Validé par Paul au premier jet (« c'est bon pour moi »). Ligne de durée posée : environ 10 minutes (Paul, 01/12/2026)
-  (clé `ex_duree` à ajouter aux `i18n` de Mage Knight + `<p class="lrmp-ex-duree">{{ex_duree}}</p>` dans son `page.html`, comme Nemesis).
-  Restent en chantier : Puerto Rico, puis Imperium.
+  la fin d'une Manche, la fin de la partie selon le scénario), 15 entrées « Pour plus tard », durée « environ 10 minutes » (`ex_duree`). Accueil et
+  publications Reddit / BGG mis à jour. **Modèle le plus récent du ton de Paul : ses corrections sont résumées dans `outils/EXPLIQUER.md`, à lire avant d'écrire.**
+  Puerto Rico : brouillon repris le 01/12/2026, en relecture chez Paul (derrière `EXPL.chantier`). Imperium : à réécrire ensuite.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
 
@@ -420,7 +419,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
-   réglé le 01/12/2026). Nemesis et Mage Knight faits (Mage Knight le 01/12/2026, durée à poser). Suite, un jeu à la fois avec Paul, écran par écran : Puerto Rico, puis Imperium.
+   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis et Mage Knight faits. Suite, un jeu à la fois avec Paul, écran par écran : Puerto Rico (brouillon en relecture), puis Imperium.
    Aeon's End : pas concerné. Annoncé dans « À venir » de l'accueil.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).

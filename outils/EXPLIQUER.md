@@ -1,6 +1,6 @@
 # Passation : chantier « Expliquer le jeu » (Mage Knight, Puerto Rico, Imperium)
 
-Écrit le 01/12/2026, pour la session qui reprendra ce chantier. À lire avec `CLAUDE.md` (sections « Mode « Expliquer le jeu » »
+Écrit le 01/12/2026, mis à jour le même jour après Mage Knight, pour la session qui reprendra ce chantier. À lire avec `CLAUDE.md` (sections « Mode « Expliquer le jeu » »
 et « Ton et rhétorique ») et `outils/PEDAGOGIE.md`. Modèle validé et en ligne : **Nemesis** (`outils/nemesis/contenu/<langue>/expliquer.js`).
 
 ## Le but
@@ -32,12 +32,36 @@ mais affiche « Section en chantier » (`EXPL.chantier`, en fin de `expliquer.js
 
 | Appli | Fichier | État |
 |---|---|---|
-| Mage Knight | `outils/mage-knight/contenu/<langue>/expliquer.js` | **Validé par Paul et en ligne le 01/12/2026 (FR, EN)** : 11 écrans, 12 entrées « Pour plus tard », `EXPL.chantier` retiré. Reste la ligne de durée (Paul la donnera après lecture en ligne). Sert de deuxième modèle, avec Nemesis : promesse à l'écran 1 payée au dernier écran, Repos promis à l'écran 4 et expliqué à l'écran 9, pièges repris de `PARC.e[…].p`. |
-| Puerto Rico | `outils/puerto-rico/contenu/<langue>/expliquer.js` | 10 écrans au format Nemesis, avec `dire` (Puerto Rico en une phrase, votre domaine, cinq marchandises, choisir un personnage, Paysan et Recruteur, Bâtisseur, Producteur et Marchand, Capitaine…). **FR seulement, `en` = copie du français.** À reprendre avec le ton et le vocabulaire du tutoriel refait. |
+| Mage Knight | `outils/mage-knight/contenu/<langue>/expliquer.js` | **En ligne depuis le 01/12/2026 (FR, EN)**, corrigé deux fois par Paul après lecture en ligne : 11 écrans, 15 entrées « Pour plus tard », durée « environ 10 minutes » (`ex_duree`). **C'est le modèle le plus récent du ton de Paul : le lire avant d'écrire un autre jeu.** |
+| Puerto Rico | `outils/puerto-rico/contenu/<langue>/expliquer.js` | **Brouillon repris le 01/12/2026 (FR), en relecture chez Paul**, toujours derrière `EXPL.chantier`. 10 écrans : le jeu en une phrase, le domaine, choisir un personnage, Paysan et Recruteur, Producteur, Bâtisseur, Marchand (et Aventurier), Capitaine, ce qu'on garde (révélation annoncée à l'écran 1), fin de partie. `en` = ancienne copie du français, à traduire après validation. |
 | Imperium | `outils/imperium/contenu/<langue>/expliquer.js` | **Ancien format** (tableau `SL` de couples [titre, html], sans `dire`), FR et EN. À réécrire au format `{t, dire, html, piege, pl}` ; les anciens écrans servent de matière, pas de modèle. |
 
 Relecture précédente des brouillons : Claude Doc « Expliquer le jeu · écrans à relire » (https://claude.ai/artifact/9Q1c8epAcy8n7Ut9qMpj6S),
 antérieure aux consignes de ton.
+
+## Ce que les corrections de Paul sur Mage Knight ont appris (01/12/2026) : à appliquer dès le premier jet
+
+Paul a validé le premier jet sur captures (« c'est bon pour moi »), puis a dicté deux séries de corrections **après l'avoir lu en ligne**. Prévoir ce
+deuxième temps : pousser vite, puis corriger. Ses dictées contiennent la ponctuation à voix haute (« deux points », « virgule ») et des hésitations
+(« un point, 2 points ») : les interpréter, ne jamais écrire une quantité que le tutoriel ne donne pas, et lui signaler chaque interprétation.
+
+- **`dire` explique au futur, à la tablée** : « Pendant votre tour, vous pourrez faire deux choses : … », « il vous en coûtera plus ou moins… »,
+  « Sachez que… », « Comme vous vous en doutez, … », « Eh oui, … Mais rassurez-vous, ça ne change pas grand-chose : je vous en parlerai pendant la partie. »
+- **Énumérer** : « Il y a trois moyens d'avoir du mana : … ; ou bien … ; ou bien encore … ».
+- **Justifier une règle par le thème** quand c'est possible : « Débarrasser une région de ses ennemis errants augmente votre Réputation : les Villages sont
+  toujours heureux de se sentir un peu plus en sécurité. »
+- **Rien qui date ou situe la soirée** (« Ce soir, on joue… » retiré). L'écran de fin de partie dit ce qui déclenche la fin en général, avec des exemples,
+  et ce qui se passe si l'objectif n'est pas atteint.
+- **Les calculs et les détails d'exécution sont différés** : « Dégâts et Blessures sont deux choses différentes. Le petit calcul…, je vous l'expliquerai le
+  moment venu. » → entrée dans `plus`. De même l'activation des Unités, le Soin d'une Unité. Une précision comme « appliquée une seule fois par tour » sort de l'écran.
+- **Encadrés = la règle dite simplement**, pas un exemple chiffré : « Si vous ne parez pas totalement une attaque, vous prenez l'intégralité de ses Dégâts.
+  C'est tout ou rien. » Si l'encadré dit l'essentiel, pas de ligne « Ce qu'il faut retenir ».
+- **Écran allégé** : deux ou trois cases au plus, à l'infinitif et sans pronom flou (« égaler ou dépasser l'Attaque de l'ennemi », pas « son Attaque »).
+- **Verbes du jeu** : « recruter » (pas « convaincre »), « acheter des soins » (pas « payer du Soin »), « Au Niveau 1, vous ne pouvez recruter qu'une seule Unité ».
+- **Déroulé du tour sur une ligne** : `<div class="flow ligne">` (ajouté au moteur ; repasse sur plusieurs lignes sur téléphone).
+- **Durée** : Paul la donne après lecture en ligne (Mage Knight : 10 minutes pour 11 écrans ; Nemesis : 8 pour 10).
+- **Après la mise en ligne** : entrée « Quoi de neuf » (lien `…/#expliquer`), « À venir » sans le jeu fait, puis mise à jour des publications Reddit et BGG du
+  jeu, que Paul colle dans la conversation : ligne « 🗣️ Teach the game » dans la liste, ligne datée « EDIT » en bas, coquilles corrigées, ses mots gardés.
 
 ## Plein écran : réglé le 01/12/2026
 

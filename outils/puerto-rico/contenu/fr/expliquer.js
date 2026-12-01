@@ -1,67 +1,76 @@
 const EXPL={
 ui:{ecran:'Écran {n} sur {t}',precedent:'Précédent',suivant:'Suivant',voirPlus:'Pour plus tard',voirAide:'Afficher l\'aide-mémoire',debut:'Revenir au début',
-  aide:'Aide-mémoire',aideTitre:'Votre tour, en un coup d\'œil',plus:'Pour plus tard',plusTitre:'Gardez-le pour plus tard',
+  aide:'Aide-mémoire',aideTitre:'Résumé de ce que fait chaque personnage',plus:'Pour plus tard',plusTitre:'Gardez-le pour plus tard',
   plusIntro:'Inutile d\'en parler avant le premier tour. Expliquez chaque point quand la partie le rencontre.',
   pleinEcran:'Plein écran',fleches:'Flèches du clavier pour avancer.',dire:'À dire',piege:'Piège à signaler'},
 ecrans:[
 {t:'Puerto Rico en une phrase',
- html:`<p class="big1">Vous dirigez une exploitation : vous plantez, recrutez, produisez, vendez et expédiez. Le plus de points de victoire (PV) à la fin l'emporte.</p>
- <div class="trio"><div><h3>Expédier</h3><p>Des jetons PV pour chaque baril chargé sur un navire.</p></div><div><h3>Construire</h3><p>Les PV imprimés sur vos bâtiments.</p></div><div><h3>Grands bâtiments</h3><p>Un bonus s'ils sont occupés à la fin.</p></div></div>`,
- dire:'« On joue une quinzaine de tours. À chaque tour, on choisit un personnage, et tout le monde fait son action. »'},
+ dire:'« Vous êtes à la tête d\'une exploitation agricole : vous plantez, vous recrutez, vous produisez, puis vous vendez et vous expédiez vos marchandises. Celui qui a le plus de points de victoire à la fin l\'emporte. Il y a trois moyens d\'en gagner : expédier vos marchandises sur les navires ; ou bien construire des bâtiments ; ou bien encore profiter du bonus des grands bâtiments, à la fin de la partie. Et sachez une chose : à un moment de la partie, les marchandises que vous n\'aurez pas réussi à expédier, vous les perdrez presque toutes… je vous dirai quand. »',
+ html:`<h3>Comment gagner ?</h3><div class="trio"><div><h3>Expédier</h3><p>1 PV par baril chargé sur un navire.</p></div><div><h3>Construire</h3><p>Les PV imprimés sur vos bâtiments.</p></div><div><h3>Grands bâtiments</h3><p>Un bonus s'ils sont occupés à la fin de la partie.</p></div></div>`},
 {t:'Votre domaine',
- html:`<div class="duo"><div><h3>12 cases Parcelles</h3><p>En haut : plantations et Carrières.</p></div><div><h3>12 cases Ville</h3><p>En bas : bâtiments.</p></div></div>
- <p class="big1">Le Portrait garde vos Pesos, vos barils et les ouvriers sans place. Chaque demi-cercle accueille 1 ouvrier : une tuile avec au moins 1 ouvrier est <b>occupée</b>, et seules les tuiles occupées fonctionnent.</p>`,
- dire:'« Une tuile sans ouvrier ne sert à rien. Tout le jeu consiste à remplir vos demi-cercles. »'},
-{t:'Cinq marchandises',
- html:`<div class="flow"><div>Maïs<small>vente 0</small></div><div>Fruits<small>vente 1</small></div><div>Sucre<small>vente 2</small></div><div>Tabac<small>vente 3</small></div><div>Café<small>vente 4</small></div></div>
- <div class="duo"><div><h3>Maïs</h3><p>Une plantation occupée suffit, sans bâtiment.</p></div><div><h3>Les quatre autres</h3><p>La plantation occupée <b>et</b> une place occupée dans le bâtiment du même type.</p></div></div>`,
- dire:'« Plus une marchandise rapporte, plus elle demande de bâtiments. »'},
-{t:'Choisir un personnage',
- html:`<p class="big1">Le Gouverneur choisit un personnage et agit en premier, avec le <b>privilège</b>. Puis chacun, dans le sens horaire, fait la même action sans le privilège.</p>
- <div class="duo"><div><h3>Un personnage chacun</h3><p>Le joueur suivant choisit parmi ceux qui restent. Choisir est obligatoire, agir est facultatif (sauf pour le Capitaine).</p></div><div><h3>Fin du tour</h3><p>1 Peso sur chaque personnage non choisi. La carte Gouverneur passe à gauche.</p></div></div>
- <p>L'Aventurier rapporte 1 Peso à celui qui le prend. Les autres ne font rien.</p>`,
- dire:'« Quand vous choisissez un personnage, tout le monde joue la phase. Vous seul en profitez davantage. »',
- piege:'Prendre un personnage qui avantage les autres plus que vous. Prendre l\'Aventurier sert aussi à leur refuser une phase.'},
-{t:'Paysan et Recruteur',
- html:`<div class="duo"><div><h3>Paysan</h3><p>Chacun prend une plantation visible. Le Paysan peut prendre une Carrière à la place.</p></div><div><h3>Recruteur</h3><p>Il prend 1 ouvrier de la réserve, puis le Registre se distribue à tour de rôle. Chacun pose ou déplace librement ses ouvriers.</p></div></div>
- <p class="big1">C'est le seul moment où les ouvriers bougent.</p>`,
- dire:'« Une nouvelle tuile arrive vide. Elle ne travaillera qu\'après le prochain Recruteur. »'},
-{t:'Bâtisseur',
- html:`<p class="big1">Chacun peut acheter 1 bâtiment à la Banque et le pose sur une case Ville.</p>
- <div class="trio"><div><h3>−1 Peso</h3><p>Pour le Bâtisseur (privilège).</p></div><div><h3>−1 par Carrière</h3><p>Chaque Carrière occupée fait encore baisser le prix.</p></div><div><h3>Un seul exemplaire</h3><p>Jamais deux fois le même bâtiment. Il arrive sans ouvrier.</p></div></div>`,
- dire:'« Les bâtiments beiges tordent les règles à votre avantage : lisez la tuile avant d\'acheter. »'},
-{t:'Producteur et Marchand',
- html:`<div class="duo"><div><h3>Producteur</h3><p>Tout le monde produit. Pour chaque marchandise : le plus petit des deux nombres, plantations occupées ou places occupées dans le bâtiment. Le Producteur reçoit 1 baril de plus.</p></div><div><h3>Marchand</h3><p>Chacun peut vendre 1 baril à la Maison de Commerce. Le Marchand gagne 1 Peso de plus. 4 places, jamais deux barils du même type.</p></div></div>`,
- dire:'« Le Producteur fait produire tout le monde. Choisissez-le quand vous en profitez plus que les autres. »'},
-{t:'Capitaine : charger',
- html:`<p class="big1">À tour de rôle, plusieurs fois, jusqu'à ce que plus personne ne puisse charger.</p>
- <ol class="steps"><li>Si vous pouvez charger, vous <b>devez</b> charger.</li><li>Un seul type de marchandise par tour, et le maximum possible.</li><li>Un navire ne porte qu'un type, et deux navires jamais le même.</li></ol>
- <p>1 PV par baril. Le Capitaine gagne 1 PV de plus, une fois.</p>`,
- dire:'« Au Capitaine, on n\'a pas le choix : si un baril peut monter, il monte. »',
- piege:'Charger est obligatoire. Personne ne garde ses barils « pour plus tard » s\'il reste de la place.'},
-{t:'Capitaine : ce qu\'on garde',
- html:`<p class="big1">Quand plus personne ne peut charger, chacun ne garde qu'<b>1 baril</b> sur son Portrait. Les autres retournent à la réserve.</p>
- <div class="duo"><div><h3>Entrepôts</h3><p>Ils permettent de garder en plus tous les barils d'un ou plusieurs types.</p></div><div><h3>Navires</h3><p>Les navires pleins sont vidés. Les autres gardent leur cargaison.</p></div></div>`,
- dire:'« Après le Capitaine, vous perdez presque tout ce qui n\'est pas parti. »',
- piege:'C\'est la règle que les débutants découvrent trop tard. Le stockage n\'est vérifié qu\'à ce moment-là.'},
-{t:'Fin de partie',
- html:`<p class="big1">La partie s'arrête à la fin du tour où l'un de ces trois cas arrive :</p>
- <div class="trio"><div><h3>Ouvriers</h3><p>Pas assez d'ouvriers pour remplir le Registre.</p></div><div><h3>Ville pleine</h3><p>Un joueur remplit ses 12 cases Ville.</p></div><div><h3>Jetons PV</h3><p>Le dernier jeton PV est pris.</p></div></div>
- <p>Score : jetons PV + PV imprimés des bâtiments + bonus des grands bâtiments occupés. Égalité : le plus de Pesos et de barils.</p>`}],
+ dire:'« Devant vous, votre plateau Domaine. En haut, les Parcelles : c\'est là que vous poserez vos plantations et vos Carrières. En bas, la Ville : c\'est là que vous poserez vos bâtiments. Le Portrait, lui, accueille vos Pesos, vos barils et les ouvriers qui n\'ont pas de place. Maintenant, regardez les demi-cercles sur les tuiles : chacun accueille un ouvrier. Et retenez bien ceci : une tuile sans ouvrier ne fonctionne pas. Eh oui, une plantation ne se récolte pas toute seule. »',
+ html:`<div class="trio"><div><h3>Parcelles</h3><p>12 cases, en haut : plantations et Carrières.</p></div><div><h3>Ville</h3><p>12 cases, en bas : bâtiments.</p></div><div><h3>Portrait</h3><p>Vos Pesos, vos barils, vos ouvriers sans place.</p></div></div>
+ <p class="big1">Une tuile avec au moins 1 ouvrier est occupée. Seules les tuiles occupées fonctionnent.</p>`},
+{t:'Un tour : choisir un personnage',
+ dire:'« Le cœur du jeu tient en une règle : à votre tour, vous choisissez un personnage, et tout le monde fait son action. Mais vous seul profitez de son privilège, un petit avantage réservé à celui qui l\'a choisi. Celui qui a la carte Gouverneur choisit en premier, puis son voisin de gauche choisit parmi les personnages qui restent, et ainsi de suite : un personnage chacun. Quand tout le monde a choisi, le tour est fini : on pose 1 Peso sur chaque personnage que personne n\'a pris… et celui qui le choisira plus tard empochera ces Pesos. Puis la carte Gouverneur passe au joueur de gauche. »',
+ html:`<div class="flow ligne"><div>Choisir un personnage<small>obligatoire</small></div><span aria-hidden="true">→</span><div>Vous agissez en premier<small>avec le privilège</small></div><span aria-hidden="true">→</span><div>Les autres agissent<small>sens horaire, sans privilège</small></div></div>
+ <div class="duo"><div><h3>Agir est facultatif</h3><p>Sauf pour le Capitaine.</p></div><div><h3>Fin du tour</h3><p>1 Peso sur chaque personnage non choisi. La carte Gouverneur passe à gauche.</p></div></div>`,
+ pl:'Petit piège à signaler',
+ piege:'Chaque phase commence par celui qui a choisi le personnage, pas par le Gouverneur. Le Gouverneur choisit seulement en premier.'},
+{t:'Planter et recruter',
+ dire:'« Commençons par les deux personnages qui font grandir votre domaine. Avec le Paysan, chacun pourra prendre une des plantations visibles et la poser sur une de ses Parcelles. Son privilège : il peut prendre une Carrière à la place. Les Carrières, vous le verrez, font baisser le prix des bâtiments. Avec le Recruteur, les ouvriers arrivent : il en prend d\'abord un dans la réserve, c\'est son privilège, puis on se partage ceux du Registre, un par un, en commençant par lui. Sachez que c\'est aussi le seul moment où vous pourrez déplacer vos ouvriers d\'une tuile à une autre. »',
+ html:`<div class="duo"><div><h3>Paysan</h3><p>Une plantation visible chacun. Privilège : une Carrière à la place.</p></div><div><h3>Recruteur</h3><p>Privilège : 1 ouvrier de la réserve. Puis le Registre, un ouvrier à la fois. Chacun pose et déplace ses ouvriers.</p></div></div>`,
+ pl:'Attention',
+ piege:'Une nouvelle tuile arrive sans ouvrier : elle ne fonctionnera qu\'une fois occupée, lors d\'une phase du Recruteur.'},
+{t:'Produire',
+ dire:'« Avec le Producteur, tout le monde produit. Il y a cinq marchandises : le Maïs, les Fruits, le Sucre, le Tabac et le Café. Pour le Maïs, c\'est simple : une plantation occupée, et vous recevez un baril. Pour les quatre autres, il vous faudra en plus le bâtiment qui transforme la récolte, avec un ouvrier dedans. Eh oui, le Café ne se torréfie pas tout seul. Le privilège du Producteur : un baril de plus. Mais méfiez-vous : c\'est le personnage le plus risqué, parce qu\'il aide souvent davantage les autres que celui qui le prend. »',
+ html:`<div class="duo"><div><h3>Maïs</h3><p>Une plantation occupée suffit : 1 baril.</p></div><div><h3>Fruits, Sucre, Tabac, Café</h3><p>Une plantation occupée et une place occupée dans le bâtiment du même type.</p></div></div>
+ <p>Privilège : 1 baril de plus, d'une marchandise que le Producteur a produite.</p>`,
+ pl:'Petit piège à signaler',
+ piege:'Un bâtiment construit mais sans ouvrier ne produit rien. Et sans son bâtiment, une plantation de Fruits, de Sucre, de Tabac ou de Café ne donne rien non plus.'},
+{t:'Construire',
+ dire:'« Avec le Bâtisseur, chacun pourra acheter un bâtiment à la Banque et le poser dans sa Ville. Son privilège : il le paie 1 Peso de moins. Vous vous souvenez des Carrières du Paysan ? Eh bien, chaque Carrière occupée fait encore baisser le prix. Il y a deux familles de bâtiments : ceux qui transforment vos récoltes, dont on vient de parler, et les bâtiments beiges, qui changent une règle à votre avantage. Ceux-là, on lira leur tuile ensemble au premier achat. Et sachez que chaque bâtiment vous rapportera des points de victoire à la fin de la partie. »',
+ html:`<div class="trio"><div><h3>Privilège</h3><p>Le Bâtisseur paie 1 Peso de moins.</p></div><div><h3>Carrières</h3><p>Chaque Carrière occupée fait encore baisser le prix.</p></div><div><h3>Points de victoire</h3><p>Imprimés en haut à droite de la tuile.</p></div></div>`,
+ pl:'Attention',
+ piege:'Un bâtiment arrive sans ouvrier, et vous ne pouvez jamais avoir deux fois le même. Ses PV, eux, comptent à la fin même s\'il est resté vide.'},
+{t:'Vendre',
+ dire:'« Pour acheter tout ça, il vous faudra des Pesos. Avec le Marchand, chacun pourra vendre un baril, un seul, à la Maison de Commerce. Chaque marchandise a son prix : le Maïs ne rapporte rien, le Café rapporte 4 Pesos. Le privilège du Marchand : 1 Peso de plus sur sa vente. La petite chose coquine : la Maison de Commerce n\'a que quatre places, et elle ne prend jamais deux barils du même type. Si votre voisin y vend son Tabac avant vous, le vôtre vous reste sur les bras. Et si vous voulez juste des Pesos sans aider personne, il y a l\'Aventurier : 1 Peso pour vous, et rien pour les autres. »',
+ html:`<ul class="tags"><li>Prix de vente, en Pesos :</li><li>Maïs <b>0</b></li><li>Fruits <b>1</b></li><li>Sucre <b>2</b></li><li>Tabac <b>3</b></li><li>Café <b>4</b></li></ul>
+ <div class="trio"><div><h3>Maison de Commerce</h3><p>4 places. Jamais deux barils du même type.</p></div><div><h3>Privilège</h3><p>Le Marchand gagne 1 Peso de plus.</p></div><div><h3>Aventurier</h3><p>1 Peso pour celui qui le prend, rien pour les autres. Absent à 3 joueurs.</p></div></div>`,
+ pl:'Petit rappel',
+ piege:'La Maison de Commerce ne se vide que lorsqu\'elle est pleine. Sinon, ses barils restent, et bloquent leur type pour la prochaine fois.'},
+{t:'Expédier',
+ dire:'« Et maintenant, le personnage qui rapporte des points de victoire : le Capitaine. Chacun, à tour de rôle, charge ses barils sur les navires : 1 point de victoire par baril chargé. Et ça tourne autour de la table, tant que quelqu\'un peut encore charger. Le privilège du Capitaine : 1 point de victoire de plus, une seule fois. Mais attention, ici, rien n\'est facultatif : si vous pouvez charger, vous devez charger. Même si vous comptiez vendre ce Café au prochain Marchand. Eh oui, le Capitaine n\'attend pas. »',
+ html:`<ol class="steps"><li>Si vous pouvez charger, vous <b>devez</b> charger.</li><li>Un seul type de marchandise à chaque fois, et le maximum possible.</li><li>Un navire ne transporte qu'un type, et deux navires jamais le même.</li></ol>
+ <p>1 PV par baril chargé. Privilège : 1 PV de plus, une seule fois dans la phase.</p>`,
+ pl:'Petit piège à signaler',
+ piege:'Le navire de Tabac est plein ? Vous n\'ouvrez pas un autre navire pour le Tabac : deux navires ne transportent jamais le même type.'},
+{t:'Ce que vous gardez',
+ dire:'« Chose que je ne vous ai pas encore dite… Vous vous souvenez, je vous avais prévenus que vous perdriez presque toutes les marchandises que vous n\'auriez pas expédiées ? Eh bien, c\'est maintenant. Quand plus personne ne peut charger, chacun ne garde qu\'un seul baril, celui de son choix. Tout le reste retourne à la réserve. Rassurez-vous, il existe des Entrepôts pour en garder davantage, et le reste du temps, vous pouvez avoir autant de barils que vous voulez. Mais retenez-le : si un voisin choisit le Capitaine au mauvais moment pour vous, c\'est presque toute votre récolte qui s\'envole. »',
+ html:`<div class="trio"><div><h3>1 seul baril</h3><p>Chacun garde 1 baril de son choix. Le reste retourne à la réserve.</p></div><div><h3>Entrepôts</h3><p>Ils permettent de garder en plus tous les barils d'un ou plusieurs types.</p></div><div><h3>Navires</h3><p>Les navires pleins sont vidés. Les autres gardent leur cargaison et leur type.</p></div></div>`,
+ pl:'Attention',
+ piege:'Un Entrepôt ne dispense jamais de charger : on charge d\'abord, on stocke ensuite.'},
+{t:'La fin de la partie',
+ dire:'« La partie dure une quinzaine de tours, et trois événements peuvent en annoncer la fin : il n\'y a plus assez d\'ouvriers pour remplir le Registre ; ou bien un joueur a rempli les 12 cases de sa Ville ; ou bien encore le dernier jeton de points de victoire a été pris. Mais la partie ne s\'arrête pas sur-le-champ : on termine toujours le tour en cours. Ensuite, on compte : vos jetons, les points imprimés sur vos bâtiments, et le bonus de vos grands bâtiments… à condition qu\'ils soient occupés. »',
+ html:`<div class="trio"><div><h3>Ouvriers</h3><p>Plus assez d'ouvriers pour remplir le Registre.</p></div><div><h3>Ville pleine</h3><p>Un joueur a rempli ses 12 cases Ville.</p></div><div><h3>Jetons PV</h3><p>Le dernier jeton PV est pris.</p></div></div>
+ <p>On termine toujours le tour en cours. Votre score est égal à vos jetons PV, plus les PV de vos bâtiments, plus le bonus de vos grands bâtiments occupés. Égalité : le plus de Pesos et de barils.</p>`}],
 plus:[
-['Les petits bâtiments beiges','Au premier achat : on lit la tuile ensemble.'],
-['Les grands bâtiments','Quand un joueur approche des 10 Pesos.'],
-['Le plafond des Carrières par rangée','Au premier Bâtisseur.'],
-['Le navire vide qui prend le plus de barils','Au premier Capitaine.'],
-['Le remplissage du Registre','À la fin du premier Recruteur.'],
+['Les plantations défaussées, puis révélées','À la fin de la première phase du Paysan.'],
+['Le remplissage du Registre','À la fin de la première phase du Recruteur.'],
+['Combien de barils vous produisez (le plus petit des deux nombres)','Au premier Producteur où quelqu\'un a un bâtiment de production.'],
+['Les bâtiments beiges','Au premier achat : on lit la tuile ensemble.'],
+['Le plafond des Carrières selon la rangée du bâtiment','Au premier achat avec une Carrière occupée.'],
+['Quel navire vide choisir','Au premier Capitaine.'],
+['Les grands bâtiments et leurs bonus','Quand un joueur approche des 10 Pesos.'],
 ['Une marchandise épuisée','Quand la réserve d\'un type se vide.'],
 ['La partie à deux et les extensions','Seulement si vous y jouez.']],
-aide:`<div><h3>Votre tour</h3><ul><li>Choisissez un personnage.</li><li>Tout le monde fait l'action, vous avez le privilège.</li></ul></div>
-<div><h3>Paysan · Recruteur</h3><ul><li><b>Paysan</b> : 1 plantation chacun ; Carrière possible pour lui.</li><li><b>Recruteur</b> : +1 ouvrier de la réserve pour lui, puis le Registre à tour de rôle ; déplacements libres.</li></ul></div>
-<div><h3>Bâtisseur</h3><ul><li>1 bâtiment chacun.</li><li>−1 pour lui, −1 par Carrière occupée (plafond selon la rangée).</li></ul></div>
-<div><h3>Producteur · Marchand</h3><ul><li><b>Producteur</b> : tout le monde produit ; +1 baril pour lui.</li><li><b>Marchand</b> : 1 vente chacun, +1 Peso pour lui ; 4 places, pas de doublon.</li></ul></div>
-<div><h3>Capitaine</h3><ul><li>Charger est obligatoire, 1 PV par baril, +1 PV pour lui.</li><li>Puis 1 baril gardé, plus les entrepôts.</li></ul></div>
-<div><h3>Aventurier · Fin</h3><ul><li><b>Aventurier</b> : 1 Peso pour lui, rien pour les autres.</li><li><b>Fin</b> : Registre impossible à remplir, Ville pleine ou dernier jeton PV ; on finit le tour.</li></ul></div>`
+aide:`<div><h3>Un tour</h3><ul><li>Chacun choisit un personnage, le Gouverneur en premier.</li><li>Tout le monde fait l'action ; celui qui a choisi agit en premier, avec le privilège.</li><li>Fin du tour : 1 Peso sur chaque personnage non choisi, la carte Gouverneur passe à gauche.</li></ul></div>
+<div><h3>Paysan · Recruteur</h3><ul><li><b>Paysan</b> : 1 plantation chacun ; une Carrière à la place pour lui.</li><li><b>Recruteur</b> : 1 ouvrier de la réserve pour lui, puis le Registre à tour de rôle ; chacun pose et déplace ses ouvriers.</li></ul></div>
+<div><h3>Producteur</h3><ul><li>Maïs : plantation occupée. Les autres : plantation et bâtiment occupés.</li><li>1 baril de plus pour lui.</li></ul></div>
+<div><h3>Bâtisseur</h3><ul><li>1 bâtiment chacun, jamais deux fois le même.</li><li>1 Peso de moins pour lui, et 1 de moins par Carrière occupée (plafond selon la rangée).</li></ul></div>
+<div><h3>Marchand · Aventurier</h3><ul><li><b>Marchand</b> : 1 vente chacun, 1 Peso de plus pour lui ; 4 places, pas de doublon.</li><li><b>Aventurier</b> : 1 Peso pour lui, rien pour les autres.</li></ul></div>
+<div><h3>Capitaine</h3><ul><li>Charger est obligatoire : 1 PV par baril, 1 PV de plus pour lui.</li><li>Puis chacun garde 1 baril, plus ceux de ses Entrepôts.</li></ul></div>
+<div><h3>Fin de partie</h3><ul><li>Registre impossible à remplir, Ville pleine ou dernier jeton PV : on termine le tour.</li><li>Jetons PV + PV des bâtiments + bonus des grands bâtiments occupés.</li></ul></div>`
 };
 
-EXPL.chantier={k:'En cours de rédaction',t:'Section en chantier',p:'Ce mode est en cours de rédaction. Revenez bientôt !'};
+EXPL.chantier={k:'En cours de rédaction',t:'Section en chantier',p:'Ce mode est en cours de rédaction. Revenez bientôt !'};
