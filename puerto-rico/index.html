@@ -302,6 +302,8 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 .ex-corps .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
 .ex-corps .flow>div{background:var(--xk);border:1px solid var(--xl);border-radius:10px;padding:10px 14px;font-weight:600}
 .ex-corps .flow>span{font-size:1.3em;color:var(--xa)}
+.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}
+@media (max-width:640px){.ex-corps .flow.ligne{flex-wrap:wrap}}
 .ex-corps .flow small{display:block;font-weight:400;font-size:.75em;color:var(--xm);margin-top:2px}
 .ex-corps ol.steps{counter-reset:k;list-style:none;padding:0;margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .ex-corps ol.steps li{counter-increment:k;background:var(--xk);border-radius:12px;padding:42px 16px 14px;position:relative;margin:0;font-size:.92em}

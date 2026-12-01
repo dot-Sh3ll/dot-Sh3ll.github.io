@@ -107,7 +107,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Mage Knight validé et en ligne le 01/12/2026 (FR, EN)**, Mission de Reconnaissance (EN « First Reconnaissance »), 11 écrans : le jeu en une phrase, vos cartes,
   le mana, votre tour, se déplacer et explorer, interagir et recruter, les ennemis sur la carte, le combat en quatre phases, Blessures / Repos / Soin,
   la Manche (révélation : le Deck ne se remélange pas), la fin de la partie (la tuile Cité, annoncée à l'écran 1). Niveaux et Nuit sont dans « Pour plus tard » (12 entrées).
-  Validé par Paul au premier jet (« c'est bon pour moi »). **Ligne de durée : pas encore posée**, Paul donnera la durée après lecture en ligne
+  Validé par Paul au premier jet (« c'est bon pour moi »). Ligne de durée posée : environ 10 minutes (Paul, 01/12/2026)
   (clé `ex_duree` à ajouter aux `i18n` de Mage Knight + `<p class="lrmp-ex-duree">{{ex_duree}}</p>` dans son `page.html`, comme Nemesis).
   Restent en chantier : Puerto Rico, puis Imperium.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
