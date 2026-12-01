@@ -233,7 +233,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   d'enregistré ; retour après 18 h et plus (`VU`, `RV`) : trois questions sur des étapes terminées, « Passer » ; points d'arrêt en fin de chapitre et
   invitation à jouer après l'épreuve. `rate`, `connu`, `vu` ajoutés à `mk-course` (format 2 inchangé).
   **Reste** : écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension dans des étapes de base).
-  Accueil : entrée « Quoi de neuf » du 01/12/2026 (texte validé par Paul). Paul a publié sur Reddit un récapitulatif pour Nemesis et pour Mage Knight.
+  Accueil : entrée « Quoi de neuf » du 01/12/2026 (texte validé par Paul). Récapitulatifs préparés pour Reddit (Nemesis, Mage Knight), dans le style de Paul : « Few news from the … Tutorial! », une puce par nouveauté, « Happy learning ».
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
   (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight. À faire : Puerto Rico, Imperium.
 - Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
