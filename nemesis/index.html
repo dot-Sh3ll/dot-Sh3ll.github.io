@@ -144,7 +144,7 @@ details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.p
 ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}
 .cartej.cont{border-color:var(--terra);color:var(--terra);font-size:9.5px;padding:2px}
 .chipj{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--terra-soft);color:var(--terra);font-size:13px;font-weight:600;margin-right:6px}
-.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
+.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}.defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
 .pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
 ul.bilan li .revoir{margin-left:8px}
 .row.choix button{text-align:left}
@@ -1415,7 +1415,7 @@ const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
   if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${P.retT}</p><p class="rappel-p">${P.retP} <button type="button" class="ghost" data-passer>${P.retPasser}</button></p>${qBlock(RV.list,'v',c.id)}</div>`}
- if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b> ${P.entreeP}</span><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div>`;
+ if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
  const d=!c.hp&&DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
  if(d&&i>0&&CH[i-1].b!==c.b&&CH.some(x=>x.b===c.b&&!x.hp&&!ST.done[x.id]))h+=`<div class="defi"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${P.defiB}</button></div>`;
  return h}

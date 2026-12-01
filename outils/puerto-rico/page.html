@@ -111,7 +111,7 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .row.choix button{text-align:left}@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
 .f-vide2{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.f-ship{fill:color-mix(in srgb,var(--accent) 10%,var(--surface));stroke:var(--accent);stroke-width:1}.ftb{fill:var(--ink);font-weight:600}
 .sc-note{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));padding:8px 12px;border-radius:0 7px 7px 0;margin:0 0 10px;font-size:15.5px}.sc-note p{margin:0}
-.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
+.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}.defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
 .pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
@@ -476,7 +476,7 @@ function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTM
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
   if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${P.retT}</p><p class="rappel-p">${P.retP} <button type="button" class="ghost" data-passer>${P.retPasser}</button></p>${qBlock(RV.list,'v',c.id)}</div>`}
- if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b> ${P.entreeP}</span><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div>`;
+ if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
  const d=!c.hp&&DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
  if(d&&i>0&&CH[i-1].b!==c.b&&CH.some(x=>x.b===c.b&&!x.hp&&!ST.done[x.id]))h+=`<div class="defi"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${P.defiB}</button></div>`;
  return h}

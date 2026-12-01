@@ -167,7 +167,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto #side-nav button{border:1px solid var(--line);padding:3px 8px}}
 .app-tuto .eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .app-tuto .chtitle{font-size:1.5rem}
-.app-tuto .mkd-defi{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 12px;align-items:center;border-style:dashed}.app-tuto .mkd-defi span{flex:1 1 260px;min-height:0;line-height:1.45}.app-tuto .mkd-defi button{flex:0 0 auto}
+.app-tuto .mkd-defi{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 12px;align-items:center;border-style:dashed}.app-tuto .mkd-defi span{flex:1 1 200px;min-height:0;line-height:1.45}.app-tuto .mkd-defi button{flex:0 0 auto}.app-tuto .mkd-defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
 .app-tuto .mkd-pause{margin:0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);line-height:1.45}
 .app-tuto .mkd{display:flex;flex-direction:column;gap:10px}.app-tuto .mkd-etape{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .app-tuto .mkd-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
@@ -737,7 +737,7 @@ function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
  if(RV&&!RV.passe){h+=`<div class="panel rappel"><h2>${L.rv.t}</h2>${RV.map((r,n)=>{const q=r.q,a=RVA[n];return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rv="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact+' '+q.why:`${U.non} ${q.why} <button data-topic="${r.s}">${PARC.ps.voir}</button>`}</p>`}</div>`}).join('')}<div class="row"><button data-rv="passer">${L.rv.passer}</button></div></div>`}
- if(T.id==='but')h+=`<div class="panel mkd-defi"><span><b>${L.entreeT}</b> ${L.entreeP}</span><button data-topic="${sIdx('reprise')}">${L.rep.t}</button><button data-topic="${sIdx('avant-de-jouer')}">${L.av.t}</button></div>`;
+ if(T.id==='but')h+=`<div class="panel mkd-defi"><span><b>${L.entreeT}</b><br>${L.entreeP}</span><div class="defi-b"><button data-topic="${sIdx('reprise')}">${L.rep.t}</button><button data-topic="${sIdx('avant-de-jouer')}">${L.av.t}</button></div></div>`;
  const C1=CONS[T.c];if(C1&&!T.hp&&COURSE.filter(x=>!x.hp&&x.c===T.c)[0]===T&&!CONNU.has(T.c)&&!PARCOURS.every(i=>COURSE[i].c!==T.c||chapDone(i)))
   h+=`<div class="panel mkd-defi"><span><b>${L.defiT}</b> ${L.defiP.replace('{t}',COURSE[sIdx(C1[0])].t)}</span><button data-topic="${sIdx(C1[0])}">${L.defiB}</button></div>`;
  return h}
