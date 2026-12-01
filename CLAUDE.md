@@ -249,6 +249,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   explication du Recruteur, entrée « tuile sans ouvrier » dans « À ne pas oublier », fins de partie nommées à l'étape 1 ; la phrase sur le livret
   français (« le plus grand navire ») est gardée. Écart au plan : la consolidation du Capitaine est une suite de six décisions dessinées ; le
   simulateur de navires reste guidé à l'étape « Quel navire ? ». La règle s'affiche aussi après une mauvaise réponse. **Puerto Rico : lots 3 et 4 terminés.**
+- **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight (et Imperium à venir) : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
@@ -386,7 +387,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
    lots 3 et 4 faits sur **Nemesis**, **Mage Knight** et **Puerto Rico** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
-   **Prochaine étape : lot 3 puis lot 4 pour Imperium** (recettes reprises de Mage Knight et Puerto Rico : `outils/PEDAGOGIE.md`, section 8) : tri des points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant**
+   **Prochaine étape : lot 3 puis lot 4 pour Imperium** (plan soumis le 01/12/2026, en attente de validation : Claude Doc « Imperium · plan des lots 3 et 4 », https://claude.ai/artifact/5HGhcZeuJn3442KNig7Zqp ; 29 étapes et 6 consolidations en 7 chapitres, prose découpée en fragments sans changer un mot, moteur d'« Apprendre » repris de Puerto Rico) (recettes reprises de Mage Knight et Puerto Rico : `outils/PEDAGOGIE.md`, section 8) : tri des points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant**
    de construire ; ensuite construire, vérifier chaque texte contre les règles, montrer des captures, pousser. « À venir » de l'accueil annonce
    cette refonte pour Puerto Rico et Imperium, et « Expliquer le jeu » pour Puerto Rico, Mage Knight et Imperium.
 
