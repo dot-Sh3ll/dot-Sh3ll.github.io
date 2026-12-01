@@ -646,7 +646,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 
 </div>
 
-<div class="app app-ex" id="app-ex" hidden><div class="lrmp-ex mk-ex"><div class="lrmp-ex-tete"><h1>Expliquer le jeu</h1><p>Un fil rouge pour présenter le jeu à la table, pensé pour une première partie en Mission de Reconnaissance : une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard.</p><p class="lrmp-ex-duree">Durée estimée de l'explication : environ 10 minutes.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<div class="app app-ex" id="app-ex" hidden><div class="lrmp-ex mk-ex"><div class="lrmp-ex-tete"><h1>Expliquer le jeu</h1><p>Un fil rouge pour présenter le jeu à la table, pensé pour une première partie en Mission de Reconnaissance : une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard.</p><p class="lrmp-ex-duree">Durée estimée de l'explication : environ 10 minutes, une fois le jeu entièrement mis en place.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
 <script>/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.js-->).
    lrmpExpliquer(boite, D) : D = {ecrans:[{t, html, dire?, piege?, pl?}], aide:html, plus?:[[quoi, quand]], ui:{…}}
    dire : la phrase à dire, en italique sous le titre ; piege : encadré, titré pl (sinon ui.piege).
@@ -2367,6 +2367,8 @@ try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.done||[])
   V1={ti:v.ti,ans:v.ans,seen:v.seen};persist()}}catch(e){}
 function persist(){try{localStorage.setItem('mk-course',JSON.stringify({v:2,cur:COURSE[TI].id,done:[...CDONE],qa:QA,seen:[...SEEN],fin:[...FIN],v1:V1}))}catch(e){}}
 const chapDone=i=>{const s=COURSE[i];if(s.libre)return false;return FIN.has(s.id)||(s.cases.every(c=>CDONE.has(c))&&s.quiz.every(q=>QA[q.id]===q.a)&&(s.glo?SEEN.has(s.id):true))};
+/* au chargement, on ne rouvre jamais un raccourci « Vous avez déjà joué à ce jeu ? » (reprise, mini-quiz) resté ouvert à la dernière visite : on reprend à la première étape non terminée du parcours (demande de Paul, 02/12/2026) ; */
+if(COURSE[TI].hp===4){const k=PARCOURS.find(i=>!chapDone(i));TI=k===undefined?PARCOURS[0]:k}
 const activeCase=()=>{const c=COURSE[TI].cases;return c.length?(ACT[TI]&&c.includes(ACT[TI])?ACT[TI]:c[0]):null};
 function winCase(id){if(!CDONE.has(id)){CDONE.add(id);persist()}}
 
@@ -2434,7 +2436,7 @@ function renderNav(){const U=PARC.ui,M=mkParts(),cur=COURSE[TI].part,done=PARCOU
   /* sommaire par chapitres (comme Nemesis) : seul le premier chapitre est ouvert au départ (demande de Paul, 01/12/2026) ; le hors parcours suit, sans numéro et hors de la progression */
   let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/PARCOURS.length)}%"></i></div><div class="barlabel">${U.prog(chd,M.NBP)}</div>`;
   const RP=PARC.hors[3],ORD=M.PN.map((p,k)=>k).sort((x,y)=>(M.PN[y]===RP)-(M.PN[x]===RP));
-  ORD.forEach(k=>{const p=M.PN[k];const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===M.PN.find(q=>!COURSE.find(t=>t.part===q).hp)&&!MKFERM.has(p))||MKOUV.has(p)||(p===RP&&!MKFERM.has(p));
+  ORD.forEach(k=>{const p=M.PN[k];const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===M.PN.find(q=>!COURSE.find(t=>t.part===q).hp)&&!MKFERM.has(p))||MKOUV.has(p);
    h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
    if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${hp?'':j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
   $('#side-nav').innerHTML=h}

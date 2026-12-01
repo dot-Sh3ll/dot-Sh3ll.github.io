@@ -680,7 +680,7 @@ header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(
   <section class="panel" aria-live="polite"><h2 id="title">New game</h2><ul id="log"></ul><div id="prompt"></div></section>
   <aside class="panel" id="board"></aside>
 </div></div>
-<div class="tab" id="tab-expliquer"><div class="lrmp-ex imp-ex"><div class="lrmp-ex-tete"><h1>Teach the game</h1><p>A guide for teaching the game at the table in about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later.</p><p class="lrmp-ex-duree">Estimated teaching time: about 8 minutes.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<div class="tab" id="tab-expliquer"><div class="lrmp-ex imp-ex"><div class="lrmp-ex-tete"><h1>Teach the game</h1><p>A guide for teaching the game at the table in about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later.</p><p class="lrmp-ex-duree">Estimated teaching time: about 8 minutes, once the game is fully set up.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
 <div class="tab" id="tab-aide"><div class="aide" id="aide"></div></div>
 <div id="help" hidden><div role="dialog" aria-labelledby="helpt"><h2 id="helpt"></h2><p id="helpb"></p><button type="button" class="pri" id="helpx">Close</button></div></div>
 <script>
@@ -1279,6 +1279,8 @@ IMP=(()=>{
     les réponses suivent leur question (q2 → q1), une seule fois */
  if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;
+ /* au chargement, on ne rouvre jamais un raccourci « Vous avez déjà joué à ce jeu ? » (reprise, mini-quiz) resté ouvert à la dernière visite : on reprend à la première étape non terminée du parcours (demande de Paul, 02/12/2026) ; */
+ if(S(store.step)&&S(store.step).libre)store.step=(steps.find(s=>!s.hp&&!store.done[s.id])||steps[0]).id;
  /* ---------- questions : situation éventuelle, choix, explication après chaque réponse, juste ou fausse ---------- */
  function qHtml(list,sid,kind){return `<div class="qs">${list.map((x,i)=>{const k=`${sid}:${kind}${i}`,st=store.q[k];return `<div class="q" data-k="${k}" data-a="${x.a}"${x.de?` data-de="${x.de}"`:''}>${x.sit?`<div class="sit">${x.sit}</div>`:''}<p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why">${st&&st.ok?(x.ws?x.ws[x.a]:x.w):''}</div></div>`}).join('')}</div>`}
  function wireQs(el,list,sid,kind){$$(`.q[data-k^="${sid}:${kind}"]`,el).forEach((q,i)=>{const x=list[i];$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=store.q[k]||(store.q[k]={picked:[]});
@@ -1320,10 +1322,10 @@ IMP=(()=>{
    const t=e.target.closest('[data-tabgo]');if(t){const o=document.querySelector(`.lrmp-onglets [data-tab="${t.dataset.tabgo}"]`);if(o)o.click()}
    if(e.target.closest('[data-passer]')){RV.off=1;$$('.retourbox').forEach(z=>z.innerHTML='')}});
   $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?P.menuF:P.menuO}}
- /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et ouvert, seul le chapitre en cours ouvert ---------- */
+ /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et replié (02/12/2026), seul le chapitre en cours ouvert ---------- */
  const OUV=new Set(),FERM=new Set();
  function toc(){const c=S(cur()).part,RPP=PARC.rp.part,ORD=PARTS.slice().sort((x,y)=>(y===RPP)-(x===RPP));let h='';
-  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===PARTS.find(p=>!steps.find(s=>s.part===p).hp)&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
+  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===PARTS.find(p=>!steps.find(s=>s.part===p).hp)&&!FERM.has(part))||OUV.has(part);
    h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
    if(o)l.forEach((s,j)=>{h+=`<li><a href="#apprendre" data-id="${s.id}" class="${cur()===s.id?'on':''}"><span class="n">${hp?'':j+1}</span><span>${s.t}</span><span class="tick">${store.done[s.id]?'✓':''}</span></a></li>`})});
   $('#toc').innerHTML=h;

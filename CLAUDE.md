@@ -279,6 +279,12 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Écart 1 du plan fait (« Comment suivre ce tutoriel »). Une question des chapitres renvoyait à la précédente (« la même carte ») : contexte ajouté par `PARC.qsit`.
   02/12/2026 (Paul) : quiz `['bases',0]` (« 4 Matériaux, 2 Matériaux et 1 Progrès ») retiré de l'étape `ressources`, redondant avec la situation `decouvrir:0` ; réponses enregistrées décalées une fois (`store.vRes`).
 - **« Mini-quiz avant d'y rejouer » (EN « Mini-quiz before you play again »)** : nouveau nom de l'entrée « Avant de jouer » (`avant-de-jouer`, adresse inchangée) dans les quatre tutoriels, demande de Paul du 02/12/2026 (`PARC…av.t` et, pour Mage Knight, `PARC.e['avant-de-jouer'].t`).
+- **« Vous avez déjà joué à ce jeu ? » replié et jamais rouvert au chargement (demande de Paul, 02/12/2026 ; remplace « ouvert par défaut » partout ci-dessus)** : dans les quatre
+  tutoriels, la section reste en tête du sommaire mais repliée ; si la dernière étape ouverte était `reprise` ou `avant-de-jouer`, le chargement reprend à la
+  première étape non terminée du parcours (la sauvegarde n'est pas modifiée avant la première navigation ; aucune clé ni format changé). Une adresse `#reprise` /
+  `#avant-de-jouer` (Nemesis, Puerto Rico) et l'encart de la première étape y mènent toujours. Mage Knight : test sur `hp===4` (les étapes de `COURSE` n'ont pas de champ `libre`).
+- **Ligne de durée d'« Expliquer le jeu » (02/12/2026, demande de Paul)** : elle dit aussi que le jeu doit être installé avant d'expliquer :
+  « Durée estimée de l'explication : environ N minutes, une fois le jeu entièrement mis en place. » (EN « …, once the game is fully set up. »), dans les quatre jeux.
 - **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
