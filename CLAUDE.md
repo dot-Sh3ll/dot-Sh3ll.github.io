@@ -114,8 +114,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Imperium en ligne depuis le 01/12/2026 (FR, EN)**, réécrit au format commun : 11 écrans (le jeu en une phrase, votre nation devant vous, trois ressources,
   un seul ordre, Activation, le Marché, les Instabilités, le Nettoyage, votre nation évolue (révélation annoncée à l'écran 2), Gloire et Renommée, la fin de la
   partie (l'Effondrement, annoncé aux écrans 1 et 7)), 15 entrées « Pour plus tard ». Pièges tirés de `PARC.e[…].p`. Retirés de l'ancien brouillon faute de source
-  dans le tutoriel : « −2 points par Instabilité » et l'usage de chaque ressource. Poussé avant relecture à la demande de Paul : **restent ses corrections, la durée
-  (`ex_duree` + `<p class="lrmp-ex-duree">`) et l'accueil (« Quoi de neuf », « À venir »), à ne mettre à jour qu'après sa validation.**
+  dans le tutoriel : « −2 points par Instabilité » et l'usage de chaque ressource. Corrigé par Paul le 02/12/2026 (écran 2 « Devant vous, votre nation » et « coin de table » ;
+  écran 5 refait « Activation : 3 Actions, 5 jetons Épuisé » (Épuiser ne coûte pas d'Action) ; écran 6 : ce sont les cartes ou l'ordre Recherche qui font prendre au Marché ;
+  écran 9 : on mélange seulement quand le deck est épuisé, Développements une fois la pioche Nation vide) puis **validé (« nickel »)** ; accueil à jour le 02/12/2026.
+  **Reste : la durée** (`ex_duree` + `<p class="lrmp-ex-duree">` dans `page.html`, comme Mage Knight et Puerto Rico), que Paul donnera.
   Dans `outils/imperium/page.html`, `.ex-corps ol.steps li{display:block;border-bottom:0}` empêche la liste à cocher de la mise en place de déteindre sur `ol.steps`.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
@@ -275,6 +277,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   (`labGuided`, `PARC.ps`). Sauvegarde `imperium-tuto` gardée : reprise une fois (`store.v2`, ancien contenu dans `store.v1`), anciennes étapes →
   `ALIAS`, situations réussies recopiées ; ajouts `q`, `fin`, `rate`, `connu`, `vu`. Schémas : `OU` d'Imperium cherche le titre `h1` de l'étape.
   Écart 1 du plan fait (« Comment suivre ce tutoriel »). Une question des chapitres renvoyait à la précédente (« la même carte ») : contexte ajouté par `PARC.qsit`.
+  02/12/2026 (Paul) : quiz `['bases',0]` (« 4 Matériaux, 2 Matériaux et 1 Progrès ») retiré de l'étape `ressources`, redondant avec la situation `decouvrir:0` ; réponses enregistrées décalées une fois (`store.vRes`).
 - **« Mini-quiz avant d'y rejouer » (EN « Mini-quiz before you play again »)** : nouveau nom de l'entrée « Avant de jouer » (`avant-de-jouer`, adresse inchangée) dans les quatre tutoriels, demande de Paul du 02/12/2026 (`PARC…av.t` et, pour Mage Knight, `PARC.e['avant-de-jouer'].t`).
 - **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
@@ -428,8 +431,8 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
-   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight et Puerto Rico en ligne et corrigés par Paul. **Imperium en ligne le 01/12/2026,
-   avant relecture : attendre les corrections de Paul, puis sa durée, puis mettre l'accueil à jour** (« Quoi de neuf » avec le lien `imperium/#expliquer`, « À venir » sans « Expliquer le jeu »).
+   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight, Puerto Rico et Imperium en ligne et validés (Imperium le 02/12/2026, accueil à jour).
+   **Reste : la durée d'Imperium** (donnée par Paul), puis les publications Reddit et BGG d'Imperium et de Puerto Rico, qu'il collera (ligne « 🗣️ Teach the game », ligne datée en bas, coquilles corrigées, ses mots gardés, émojis).
    Aeon's End : pas concerné.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).

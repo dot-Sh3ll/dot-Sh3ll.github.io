@@ -1204,7 +1204,7 @@ const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
    Ne pas déplacer un marqueur sans mettre STEPS à jour ; garder les mêmes marqueurs en français et en anglais. */
 const STEPS=[
 {id:'but',b:0,pos:0,src:[['depart','but']],quiz:[['depart',1]]},
-{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay','act']],quiz:[['bases',0],['bases',1]],sc:[['decouvrir',0]]},
+{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay','act']],quiz:[['bases',1]],sc:[['decouvrir',0]]},
 {id:'ordres',b:1,pos:1,src:[['tour','intro','lab-ordres']],quiz:[['tour',0],['tour',1]],sc:[['tour',0]]},
 {id:'tour-montre',b:1,pos:9,src:[],lab:'tm'},
 {id:'jouer',b:1,pos:2,src:[['tour','action','jouer','perm'],['bases','lab-zones']],n:['jouer']},
@@ -1275,6 +1275,9 @@ IMP=(()=>{
    (s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${s.id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
   ['installer','plus'].forEach(id=>{const s=S(id);(s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
   Object.keys(OLD).forEach(k=>delete store.done[k]);if(ALIAS[store.step])store.step=ALIAS[store.step];store.v2=1;save()}
+ /* 02/12/2026 (demande de Paul) : question « 4 Matériaux » retirée de l'étape ressources, redondante avec la situation qui la précède ;
+    les réponses suivent leur question (q2 → q1), une seule fois */
+ if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;
  /* ---------- questions : situation éventuelle, choix, explication après chaque réponse, juste ou fausse ---------- */
  function qHtml(list,sid,kind){return `<div class="qs">${list.map((x,i)=>{const k=`${sid}:${kind}${i}`,st=store.q[k];return `<div class="q" data-k="${k}" data-a="${x.a}"${x.de?` data-de="${x.de}"`:''}>${x.sit?`<div class="sit">${x.sit}</div>`:''}<p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why">${st&&st.ok?(x.ws?x.ws[x.a]:x.w):''}</div></div>`}).join('')}</div>`}

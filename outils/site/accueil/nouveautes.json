@@ -2,6 +2,12 @@
  "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 2 premiers sont affichés (choix de Paul, 01/12/2026 : 2 entrées dans chaque carte). Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
   {
+   "date": "2026-12-02",
+   "lien": "imperium/#expliquer",
+   "fr": "<b>Imperium Antique</b> : le mode « Expliquer le jeu » est en ligne. Présentez le jeu à la table en 11 écrans : ce qu'il faut dire, les pièges à signaler, et ce qui peut attendre la partie.",
+   "en": "<b>Imperium: Classics</b>: the \"Teach the game\" mode is live. Present the game at the table in 11 screens: what to say, the pitfalls to flag, and what can wait until the game is under way."
+  },
+  {
    "date": "2026-12-01",
    "lien": "puerto-rico/#expliquer",
    "fr": "<b>Puerto Rico 1897</b> : le mode « Expliquer le jeu » est en ligne. Présentez le jeu à la table en 10 écrans : ce qu'il faut dire, les pièges à signaler, et ce qui peut attendre la partie.",
@@ -42,10 +48,6 @@
   }
  ],
  "avenir": [
-  {
-   "fr": "Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, pour Imperium.",
-   "en": "The <b>\"Teach the game\"</b> mode, for presenting the rules at the table, for Imperium."
-  },
   {
    "fr": "<b>Recherche dans l'aide-mémoire</b>, comme dans les tutoriels (Nemesis, Puerto Rico, Imperium, Mage Knight).",
    "en": "<b>Search in the reference tabs</b>, as in the tutorials (Nemesis, Puerto Rico, Imperium, Mage Knight)."
