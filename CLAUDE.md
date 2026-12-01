@@ -104,6 +104,12 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   « Section en chantier » ; les brouillons sont dans leurs `expliquer.js` (Mage Knight et Puerto Rico : FR seulement, l'`en`
   est une copie du français à traduire ; Imperium : ses anciens écrans, sans `dire`). Brouillons relus dans le doc
   « Expliquer le jeu · écrans à relire » (https://claude.ai/artifact/9Q1c8epAcy8n7Ut9qMpj6S). Retirer `EXPL.chantier` une fois validé.
+- **Mage Knight validé et en ligne le 01/12/2026 (FR, EN)**, Mission de Reconnaissance (EN « First Reconnaissance »), 11 écrans : le jeu en une phrase, vos cartes,
+  le mana, votre tour, se déplacer et explorer, interagir et recruter, les ennemis sur la carte, le combat en quatre phases, Blessures / Repos / Soin,
+  la Manche (révélation : le Deck ne se remélange pas), la fin de la partie (la tuile Cité, annoncée à l'écran 1). Niveaux et Nuit sont dans « Pour plus tard » (12 entrées).
+  Validé par Paul au premier jet (« c'est bon pour moi »). **Ligne de durée : pas encore posée**, Paul donnera la durée après lecture en ligne
+  (clé `ex_duree` à ajouter aux `i18n` de Mage Knight + `<p class="lrmp-ex-duree">{{ex_duree}}</p>` dans son `page.html`, comme Nemesis).
+  Restent en chantier : Puerto Rico, puis Imperium.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
 
@@ -414,7 +420,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
-   à régler d'abord). Nemesis fait. Suite, un jeu à la fois avec Paul, écran par écran : Mage Knight (Mission de Reconnaissance), Puerto Rico, Imperium.
+   réglé le 01/12/2026). Nemesis et Mage Knight faits (Mage Knight le 01/12/2026, durée à poser). Suite, un jeu à la fois avec Paul, écran par écran : Puerto Rico, puis Imperium.
    Aeon's End : pas concerné. Annoncé dans « À venir » de l'accueil.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).

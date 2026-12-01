@@ -86,5 +86,3 @@ aide:`<div><h3>Votre tour</h3><ul><li>Se déplacer (facultatif), puis une seule 
 <div><h3>Fin de Manche</h3><ul><li>Deck vide au début de votre tour : vous pouvez l'annoncer.</li><li>Les autres jouent un dernier tour.</li></ul></div>
 <div><h3>Fin de partie</h3><ul><li>3 Manches, ou tuile Cité révélée : un dernier tour pour chacun.</li><li>Gloire + Hauts Faits.</li></ul></div>`
 };
-
-EXPL.chantier={k:'En cours de rédaction',t:'Section en chantier',p:'Ce mode est en cours de rédaction. Revenez bientôt !'};

@@ -32,7 +32,7 @@ mais affiche « Section en chantier » (`EXPL.chantier`, en fin de `expliquer.js
 
 | Appli | Fichier | État |
 |---|---|---|
-| Mage Knight | `outils/mage-knight/contenu/<langue>/expliquer.js` | 10 écrans au format Nemesis, avec `dire` (Mission de Reconnaissance, vos cartes font tout, le mana, votre tour, se déplacer et explorer, le combat en quatre phases, Blessures/Repos/Soin, interagir et recruter, monter de Niveau…). **FR seulement : l'`en` est une copie du français à traduire.** Écrit avant les consignes de ton et avant la refonte du tutoriel : à reprendre. |
+| Mage Knight | `outils/mage-knight/contenu/<langue>/expliquer.js` | **Validé par Paul et en ligne le 01/12/2026 (FR, EN)** : 11 écrans, 12 entrées « Pour plus tard », `EXPL.chantier` retiré. Reste la ligne de durée (Paul la donnera après lecture en ligne). Sert de deuxième modèle, avec Nemesis : promesse à l'écran 1 payée au dernier écran, Repos promis à l'écran 4 et expliqué à l'écran 9, pièges repris de `PARC.e[…].p`. |
 | Puerto Rico | `outils/puerto-rico/contenu/<langue>/expliquer.js` | 10 écrans au format Nemesis, avec `dire` (Puerto Rico en une phrase, votre domaine, cinq marchandises, choisir un personnage, Paysan et Recruteur, Bâtisseur, Producteur et Marchand, Capitaine…). **FR seulement, `en` = copie du français.** À reprendre avec le ton et le vocabulaire du tutoriel refait. |
 | Imperium | `outils/imperium/contenu/<langue>/expliquer.js` | **Ancien format** (tableau `SL` de couples [titre, html], sans `dire`), FR et EN. À réécrire au format `{t, dire, html, piege, pl}` ; les anciens écrans servent de matière, pas de modèle. |
 
