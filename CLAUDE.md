@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** (méthode pédagogique du site, condensé du
+**Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
 ## Règles de travail (à respecter sans exception)
@@ -191,7 +191,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   hasard ; textes communs dans `PARC.ren`). Les pièges qui n'avaient pas de question y sont : feu en fin de tour, touches perdues dans un couloir,
   jet de bruit pour embarquer, hibernation et complexe détruit. Simulateur de bruit (`ateliers.js`, bouton « Lancer le dé ») : prédiction avant le
   résultat (`PARC.ui.pred*`).
-  **Reste à faire sur Nemesis** : relecture de Paul sur les consolidations et sur le lot 4.
+  Relecture de Paul sur les consolidations et le lot 4 : « c'est bon pour moi » (01/12/2026).
 - **Lot 4, Nemesis (30/11/2026, en ligne ; EXP-1, DUR-2, DUR-3, DUR-5, MET-4)**, 46 étapes :
   - *Épreuve finale* `epreuve` (`PARC.ep`) : dix moments d'une manche, cas neufs, aide-mémoire autorisé ; bilan règle par règle, chaque ligne
     manquée ouvre l'étape à revoir ; terminée après une manche sans faute. Moteur `suiteLab(id, X, dessin, états, {libre})`.
@@ -262,7 +262,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   (`labGuided`, `PARC.ps`). Sauvegarde `imperium-tuto` gardée : reprise une fois (`store.v2`, ancien contenu dans `store.v1`), anciennes étapes →
   `ALIAS`, situations réussies recopiées ; ajouts `q`, `fin`, `rate`, `connu`, `vu`. Schémas : `OU` d'Imperium cherche le titre `h1` de l'étape.
   Écart 1 du plan fait (« Comment suivre ce tutoriel »). Une question des chapitres renvoyait à la précédente (« la même carte ») : contexte ajouté par `PARC.qsit`.
-- **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight (et Imperium à venir) : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
+- **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
@@ -398,12 +398,12 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 ## À faire (par ordre d'intérêt)
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
-   lots 3 et 4 faits sur les quatre jeux : **Nemesis**, **Mage Knight**, **Puerto Rico** et **Imperium** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture
-   de Paul sur les consolidations et l'épreuve finale ; Imperium : en attente de sa relecture sur captures). Reste : « Quoi de neuf » de l'accueil (texte à soumettre
-   à Paul) et « À venir » à mettre à jour (la refonte de Puerto Rico et d'Imperium y est encore annoncée).
+   lots 3 et 4 faits sur les quatre jeux : **Nemesis**, **Mage Knight**, **Puerto Rico** et **Imperium** (01/12/2026). Relectures de Nemesis (consolidations,
+   épreuve finale) et d'Imperium (captures, trois écarts au plan) : Paul, 01/12/2026 : « c'est bon pour moi ». Accueil à jour (« Quoi de neuf » du 01/12/2026).
+   Messages de première publication Reddit et BGG préparés pour Puerto Rico et Imperium (modèle : celui de Nemesis, émojis, « coming soon » pour « Expliquer le jeu »).
 
 0 bis. **« Quoi de neuf » et « À venir » sur l'accueil (demande de Paul, 30/11/2026, en ligne ; but : montrer que le site est actif)** :
-   deux cartes côte à côte **sous l'accroche**, à la place de la liste des quatre atouts : « Quoi de neuf » (3 entrées datées) et « À venir ».
+   deux cartes côte à côte **sous l'accroche**, à la place de la liste des quatre atouts : « Quoi de neuf » et « À venir », **2 entrées chacune** (choix de Paul, 01/12/2026 ; `nouveautes.py` n'affiche que les 2 premières).
    Choix de Paul : il a préféré ces deux cartes en haut à la pastille d'une ligne que j'avais proposée (ne pas la remettre). Masquées pendant
    une recherche ou un filtre. Source : `outils/site/accueil/nouveautes.json`, puis `python3 outils/site/nouveautes.py` et `seo.py`
    (bloc `<!--neuf-->` d'`index.html`, à ne pas écrire à la main ; `<!--actu-->` reste vide). **À chaque mise en ligne notable : ajouter l'entrée
@@ -413,15 +413,18 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    ajoutés le 26/11 : mana, tour, Niveaux ; Marché, zones des cartes, fin de partie ; actions, phase Intrus ; Carrières).
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
 
-2. **« Expliquer le jeu »** : Nemesis fait. Suite, un jeu à la fois avec Paul, écran par écran (voir la section dédiée et le ton) :
-   Mage Knight (Mission de Reconnaissance), Puerto Rico, Imperium. Aeon's End : pas concerné. Les brouillons existants ont été écrits
-   avant les directives de ton : les reprendre avec elles avant de les montrer à Paul.
+2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
+   à régler d'abord). Nemesis fait. Suite, un jeu à la fois avec Paul, écran par écran : Mage Knight (Mission de Reconnaissance), Puerto Rico, Imperium.
+   Aeon's End : pas concerné. Annoncé dans « À venir » de l'accueil.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).
    Constat du 26/11 : en plein écran 1366×768, Nemesis déborde sur les écrans 3, 5, 6, l'aide-mémoire et « Pour plus tard »
    (jusqu'à 122 px, boutons hors de l'écran) ; Mage Knight sur l'aide-mémoire et « Pour plus tard » ; Imperium sur l'aide-mémoire (9 px). Rien en 1920×1080 ni sur téléphone.
    À montrer à Paul avant de toucher au moteur commun.
-4. Search Console : fait (changement d'adresse vers lessrulesmoreplay.com et sitemap envoyés, 26/11/2026).
+4. **Recherche dans l'aide-mémoire** (demande de Paul, 01/12/2026) : étendre `commun/recherche.js` aux onglets Aide-mémoire des quatre jeux à tutoriel
+   (annoncé dans « À venir » de l'accueil).
+5. **Schémas interactifs** (demande de Paul, 01/12/2026) : ajouter aux dessins des tutoriels des versions interactives des schémas.
+6. Search Console : fait (changement d'adresse vers lessrulesmoreplay.com et sitemap envoyés, 26/11/2026).
 
 Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.
 

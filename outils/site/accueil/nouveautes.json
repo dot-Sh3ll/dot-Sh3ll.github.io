@@ -1,6 +1,11 @@
 {
- "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 3 premiers sont affichés. Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
+ "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 2 premiers sont affichés (choix de Paul, 01/12/2026 : 2 entrées dans chaque carte). Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
+  {
+   "date": "2026-12-01",
+   "fr": "<b><a href=\"puerto-rico/\">Puerto Rico 1897</a></b> et <b><a href=\"imperium/\">Imperium Antique</a></b> : tutoriels refaits en 7 chapitres, avec un tour montré pas à pas, un exercice sans aide à la fin de chaque chapitre, une épreuve finale, et une section pour ceux qui ont déjà joué.",
+   "en": "<b><a href=\"puerto-rico/en.html\">Puerto Rico 1897</a></b> and <b><a href=\"imperium/en.html\">Imperium: Classics</a></b>: tutorials rebuilt in 7 chapters, with a turn shown step by step, an unaided exercise at the end of each chapter, a final test, and a section for those who have played before."
+  },
   {
    "date": "2026-12-01",
    "lien": "mage-knight/",
@@ -26,12 +31,12 @@
  ],
  "avenir": [
   {
-   "fr": "<b>Refonte 2.0 de la pédagogie</b> pour Puerto Rico et Imperium.",
-   "en": "<b>Teaching overhaul 2.0</b> for Puerto Rico and Imperium."
-  },
-  {
    "fr": "Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, pour Puerto Rico, Mage Knight et Imperium.",
    "en": "The <b>\"Teach the game\"</b> mode, for presenting the rules at the table, for Puerto Rico, Mage Knight and Imperium."
+  },
+  {
+   "fr": "<b>Recherche dans l'aide-mémoire</b>, comme dans les tutoriels (Nemesis, Puerto Rico, Imperium, Mage Knight).",
+   "en": "<b>Search in the reference tabs</b>, as in the tutorials (Nemesis, Puerto Rico, Imperium, Mage Knight)."
   }
  ]
 }
