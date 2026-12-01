@@ -2,6 +2,12 @@
  "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 3 premiers sont affichés. Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
   {
+   "date": "2026-12-01",
+   "lien": "mage-knight/",
+   "fr": "<b>Mage Knight</b> : tutoriel refait en 8 chapitres, avec un tour et un combat montrés, un exercice sans aide à la fin de chaque chapitre, une épreuve finale, et une section pour ceux qui ont déjà joué.",
+   "en": "<b>Mage Knight</b>: tutorial rebuilt in 8 chapters, with a turn and a combat shown step by step, an unaided exercise at the end of each chapter, a final test, and a section for those who have played before."
+  },
+  {
    "date": "2026-11-30",
    "lien": "nemesis/",
    "fr": "<b>Nemesis: Retaliation</b> : refonte 2.0 de la pédagogie. Le tutoriel passe en 8 chapitres courts, avec un tour montré pas à pas, un exercice sans guidage à la fin de chaque chapitre et une épreuve finale.",
@@ -20,8 +26,8 @@
  ],
  "avenir": [
   {
-   "fr": "<b>Refonte 2.0 de la pédagogie</b> pour Puerto Rico, Mage Knight et Imperium.",
-   "en": "<b>Teaching overhaul 2.0</b> for Puerto Rico, Mage Knight and Imperium."
+   "fr": "<b>Refonte 2.0 de la pédagogie</b> pour Puerto Rico et Imperium.",
+   "en": "<b>Teaching overhaul 2.0</b> for Puerto Rico and Imperium."
   },
   {
    "fr": "Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, pour Puerto Rico, Mage Knight et Imperium.",
