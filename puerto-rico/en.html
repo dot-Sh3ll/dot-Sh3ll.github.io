@@ -130,6 +130,14 @@ section.ch.on{display:block}
 .piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
 details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
 details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}details.plus .note{margin:8px 0}
+.fig{margin:14px 0;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.fig svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;font-family:var(--body)}
+.f-room{fill:var(--sunk);stroke:var(--line);stroke-width:1}.f-renf{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:var(--accent);stroke-width:1.5}
+.f-pris{fill:var(--surface);stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.f-box{fill:var(--terra-soft);stroke:var(--terra);stroke-width:1}
+.f-coin{fill:#e6bf4a;stroke:#a7801c;stroke-width:1}.f-ouv{fill:#5b3a24;stroke:var(--surface);stroke-width:1.5}.f-bat{fill:var(--surface);stroke:var(--ink);stroke-width:1}
+.fth{fill:var(--ink);font-size:15px;font-weight:600}.ftm{fill:var(--ink);font-size:12px;font-weight:700}.fts{fill:var(--muted);font-size:12.5px}.f-warn{fill:var(--terra);font-weight:600}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}ul.bilan li .revoir{margin-left:8px}
+.row.choix button{text-align:left}@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -1264,7 +1272,32 @@ const PARC={
 blocs:['The frame','Your first round','Building','Trading','Shipping','Commercial Buildings','Large Buildings and the end'],
 pos:['Whole game','When you choose a role','Planting phase','Recruitment phase','Recruitment phase, at the end','Production phase','End of the round','Build phase','Trade phase','Trade phase, at the end','Shipment phase, each time you load','Shipment phase, at the end','Game end','Whole round','Planting and Build phases','Production and Shipment phases'],
 ui:{pos:'In the round',piege:'Pitfall',ref:'For reference',nonRegle:'Not quite.'},
+tb:{roles:{pla:'Planter',bat:'Builder',rec:'Recruiter',art:'Craftsman',neg:'Trader',cap:'Captain'},reg:'Work Register',vis:'Face-up Estates',gov:'Governor',parc:'Countryside',ville:'City',portrait:'Portrait',
+ abr:{c:'Co',f:'Fr',s:'Su',t:'To',k:'Cf',q:'Qu'},leg:'Co Corn · Fr Fruit · Su Sugar · To Tobacco · Cf Coffee · Qu Quarry · brown dot: a worker · yellow coin: a coin · small barrel: a barrel. The current role and the acting player are outlined.',
+ alt:'The table: the six role cards and their coins, the Work Register, the face-up Estates, then the Islands of Ana, Bruno and Carla with their coins, barrels, Countryside and City'},
+tm:{t:'A full round, step by step',h:'You decide nothing: move the round forward and watch what each role triggers. Ana\'s, Bruno\'s and Carla\'s choices are allowed, not necessarily the best.',n:'Step {n} of {t}',prec:'Previous',suiv:'Next',fini:'Round shown in full. The following steps go through each role.',
+ pas:[['The start of the round','Three players. Ana is Governor, Bruno sits to her left, then Carla. Each has 2 coins and their starting Estate, without a worker. Four Estates are face up, the Work Register holds 3 workers. Ana chooses first.'],
+  ['Ana chooses the Planter','She takes the card and acts first, with the advantage: instead of an Estate, she takes a Quarry. She places it on an empty Countryside space, without a worker.'],
+  ['Everyone takes an Estate','Clockwise, without the advantage: Bruno takes a Corn, Carla a Sugar, from the face-up Estates. Then Ana, who chose the Planter, discards the remaining Estates and flips four: one more than the number of players.'],
+  ['Bruno chooses the Recruiter','Advantage: he first takes 1 worker from the supply. Then the Work Register is shared out one worker at a time, starting with him: Bruno, Carla, Ana.'],
+  ['Everyone places their workers','Bruno occupies his Fruit and his Corn, Carla her Corn, Ana her Fruit. Carla\'s Sugar and Ana\'s Quarry stay empty: there were no workers left for them.'],
+  ['The Work Register is refilled','The Recruiter counts the empty semicircles on all players\' Buildings: none, since nobody has a Building. So he puts back the minimum, as many workers as players: 3.'],
+  ['Carla chooses the Craftsman','She produces first: her occupied Corn gives 1 barrel, with no Building. Ana: her Fruit is occupied, but without a Fruit Warehouse, nothing. Bruno: 1 Corn, and nothing for his Fruit.'],
+  ['The Craftsman\'s advantage','Once everyone has produced, Carla takes 1 extra barrel of a Good she produced: a second Corn.'],
+  ['The end of the round','Everyone has chosen a role. The Builder, the Trader and the Captain were not taken: Ana places 1 coin from the Bank on each. The cards come back and the Governor card passes to Bruno, who will choose first next round.']]},
+sc:{pas:'Moment {n} of {t}',non:'No.',suite:'Continue',voir:'See the summary',re:'Start again',revoir:'Review "{t}"',revoir2:'Look at the lines marked ✗, then start again: one run without a mistake completes this step.'},
+ps:{t:'Your turn: the next round, without guidance',h:'Round 2: Bruno is Governor. Six moments of the round; each time, say what happens. Nobody whispers the rule.',
+ bravo:'Round played without a mistake. You can run a game: what follows adds building, trading and shipping.',
+ b:{recrut:['The Recruiter\'s advantage comes from the supply; the Work Register is shared out starting with them','recruteur'],portrait:['A worker goes onto the Portrait only if no semicircle is free','recruteur'],registre:['The Work Register: empty semicircles on Buildings, at least the number of players','registre'],carriere:['Only the Planter takes a Quarry; the tile arrives without a worker','paysan'],prod:['Producing: occupied Estate and Building, except for Corn','producteur'],fin:['End of the round: 1 coin per role not chosen, the Governor card passes to the left','fin-du-tour']},
+ pas:[{k:'recrut',q:'Bruno, the Governor, chooses the Recruiter. How do the workers arrive?',o:['Bruno takes 1 worker from the supply, then the Work Register is shared out: Bruno, Carla, Ana','The Work Register is shared out starting with Bruno, and he takes 1 extra worker from the Work Register','Everyone takes 1 worker from the supply, Bruno takes 2'],a:0,w:'The advantage comes from the supply. Then the 3 workers of the Work Register go one by one from the Recruiter: Bruno gets 2, Carla 1, Ana 1.'},
+  {k:'portrait',q:'Carla has 1 worker to place. Her Corn is occupied, her Sugar is empty. Where does the worker go?',o:['On the Sugar','On the Portrait, until she gets a Sugar Mill','On the Corn, next to the first one'],a:0,w:'A semicircle is free: the worker goes there. The Portrait is only used when nothing is free, which is Bruno\'s case: his 2 workers wait there. Ana occupies her Quarry.'},
+  {k:'registre',q:'End of the phase. Nobody has a Building. How many workers does Bruno put back on the Work Register?',o:['3','0','4'],a:0,w:'Count the empty semicircles on Buildings: none. The minimum applies: as many workers as players, 3.'},
+  {k:'carriere',q:'Carla chooses the Planter and takes a Quarry. Now it is Ana\'s turn; she has no Builders Yard. What may she take?',o:['A face-up Estate, placed without a worker','A Quarry, placed without a worker','A face-up Estate, with a worker from the supply'],a:0,w:'Without a Builders Yard, only the Planter takes a Quarry. Ana takes a Coffee, Bruno a Sugar; both tiles arrive without a worker. Carla then renews the face-up Estates.'},
+  {k:'prod',q:'Ana chooses the Craftsman. Carla has her Corn and her Sugar occupied, without a Sugar Mill. What does she produce?',o:['1 Corn','1 Corn and 1 Sugar','Nothing: Ana chose the Craftsman'],a:0,w:'Corn is produced without a Building; Sugar needs an occupied Sugar Mill. Carla: 1 Corn, Bruno: 1 Corn. Ana produced nothing: she gets no bonus barrel.'},
+  {k:'fin',q:'All three roles have been chosen. What happens at the end of the round?',o:['1 more coin on the Builder, the Trader and the Captain, which then carry 2 each; the Governor card passes to Carla','1 coin only on the roles that carry none yet; the Governor card passes to Carla','1 coin on the Builder, the Trader and the Captain; Bruno stays Governor'],a:0,w:'The Governor places 1 coin on each role not chosen, even if it already carries some: they pile up. Then the Governor card passes to the left, to Carla.'}]},
 e:{
+'tour-montre':{t:'A full round, shown',l:'Before the details of each role, here is a first round with three players, from the first choice to the end of the round. Every step will come back in the following steps.'},
+'premier-tour':{t:'Your first round, on your own',l:'The next round, without guidance: at each moment, say what happens. No new rule, only those of this chapter.'},
 but:{t:'Object of the game',l:'You run a farm: you plant, recruit and produce, then sell and ship. Whoever has the most Victory Points (VP) at the end wins. The game ends at the end of a round, once the Work Register can no longer be refilled, a player has filled all 12 City spaces, or the last VP chip is taken.'},
 domaine:{t:'Your Island',l:'Your Island board has two areas: the Countryside at the top, the City at the bottom. What matters are the semicircles: a tile only works if a worker stands on it.'},
 tour:{t:'Choosing a role',l:'In each phase, one player chooses a role. Everyone performs that role\'s action, but the player who chose it acts first, and only they get the advantage.',
@@ -1351,11 +1384,13 @@ const STEPS=[
 {id:'but',b:0,pos:0,src:[['but',[0,1,2]]],quiz:[['but',0],['n','but']]},
 {id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]],quiz:[['but',1]]},
 {id:'tour',b:1,pos:1,src:[['tour',[0,1,2,3,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
+{id:'tour-montre',b:1,pos:13,src:[],lab:'tm'},
 {id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['paysan',2]],quiz:[['paysan',0],['paysan',1]]},
 {id:'recruteur',b:1,pos:3,src:[['recruteur',[0,1,2,3]]],ref:[['recruteur',[4]]],html:['recruteur'],cas:[['recruteur',0],['recruteur',1],['n','portrait']],quiz:[['recruteur',0]]},
 {id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],lab:'recruit',cas:[['recruteur',2]],quiz:[['recruteur',1]]},
 {id:'producteur',b:1,pos:5,src:[['producteur',[0,1,2,3,4]]],ref:[['producteur',[5,6]]],html:['but','producteur'],lab:'prod',cas:[['producteur',0],['producteur',1],['producteur',2]],quiz:[['producteur',0],['producteur',1],['but',2]]},
 {id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
+{id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
 {id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
@@ -1387,6 +1422,83 @@ const HPIDS=['mep','deux','ext1','ext2','ext3','ext4'];
    hors de la progression (les chapitres déjà terminés le restent). ---------- */
 const HORS={mep:0,deux:1,ext1:1,ext2:1,ext3:1,ext4:1},HPN=['Extras · Setup','Extras · Variant and expansions'];
 CH.forEach(c=>{if(c.id in HORS){c.hp=1+HORS[c.id];c.part=HPN[HORS[c.id]]}});
+/* ---------- la table dessinée : cartes Personnage et leurs Pesos, Registre, plantations visibles, domaines des joueurs ----------
+   e = {roles:{pla:{c:Pesos,p:joueur}…}, act:personnage en cours, gov, reg, vis:[types], hl:joueur mis en avant,
+        P:[{pes, parc:[{g,w}], ville:[{n,w}], port:ouvriers sur le Portrait, bar:[types]}]} ; g = c f s t k (marchandises) ou q (Carrière). */
+const GCOL={c:'var(--corn)',f:'var(--fruit)',s:'var(--sugar)',t:'var(--tob)',k:'var(--cof)',q:'var(--muted)'},GINK={c:'#2a2118',f:'#fff',s:'#2a2118',t:'#fff',k:'#fff',q:'var(--surface)'};
+const RL=['pla','bat','rec','art','neg','cap'];
+const tuileT=(x,y,g,w,n)=>{const U=PARC.tb;return `<rect x="${x}" y="${y}" width="28" height="28" rx="4" style="fill:${GCOL[g]};stroke:rgba(0,0,0,.4)"/><text x="${x+14}" y="${y+18}" text-anchor="middle" style="fill:${GINK[g]};font-size:11px;font-weight:700">${U.abr[g]}</text>${w?`<circle cx="${x+24}" cy="${y+4}" r="5.5" class="f-ouv"/>`:''}`};
+function table(e){const U=PARC.tb,N=window.matchMedia&&matchMedia('(max-width:600px)').matches,W=N?340:520;let g='';
+ /* cartes Personnage : une rangée de 6 (écran large) ou deux rangées de 3 (téléphone) */
+ RL.forEach((k,i)=>{const r=(e.roles||{})[k]||{},w=N?108:80,x=N?2+(i%3)*114:4+i*86,y=N?4+Math.floor(i/3)*58:4,pris=r.p!=null;
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="52" rx="7" class="${e.act===k?'f-renf':pris?'f-pris':'f-room'}"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" class="ftm">${U.roles[k]}</text>`;
+  if(pris)g+=`<text x="${x+w/2}" y="${y+34}" text-anchor="middle" class="fts">${NAMES[r.p]}</text>`;
+  for(let j=0;j<(r.c||0);j++)g+=`<circle cx="${x+14+j*14}" cy="${y+(pris?44:40)}" r="6" class="f-coin"/>`});
+ const y0=N?132:84,vx=N?2:150;
+ g+=`<text x="${N?2:4}" y="${y0}" class="fts">${U.reg}${e.reg?'':' : 0'}</text>`;for(let j=0;j<e.reg;j++)g+=`<circle cx="${70+j*14}" cy="${y0-5}" r="5.5" class="f-ouv"/>`;
+ const vy=N?y0+24:y0;g+=`<text x="${vx}" y="${vy}" class="fts">${U.vis}</text>`;(e.vis||[]).forEach((v,j)=>{const x=vx+128+j*26;g+=`<rect x="${x}" y="${vy-16}" width="22" height="22" rx="3" style="fill:${GCOL[v]};stroke:rgba(0,0,0,.4)"/><text x="${x+11}" y="${vy-1}" text-anchor="middle" style="fill:${GINK[v]};font-size:9.5px;font-weight:700">${U.abr[v]}</text>`});
+ /* domaines : côte à côte (écran large) ou l'un sous l'autre (téléphone) */
+ const dom=(q,i,x,y,w,h,px,vx2,vy2,pl)=>{let d=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" class="${e.hl===i?'f-renf':'f-room'}"/><text x="${x+10}" y="${y+20}" class="fth">${NAMES[i]}</text>${e.gov===i?`<rect x="${x+66}" y="${y+7}" width="82" height="18" rx="9" class="f-box"/><text x="${x+107}" y="${y+20}" text-anchor="middle" class="fts f-warn">${U.gov}</text>`:''}`;
+  d+=`<circle cx="${x+px}" cy="${y+(N?15:38)}" r="6" class="f-coin"/><text x="${x+px+11}" y="${y+(N?20:43)}" class="fts">× ${q.pes}</text>`;
+  (q.bar||[]).forEach((b,j)=>{d+=`<rect x="${x+px+50+j*15}" y="${y+(N?7:30)}" width="11" height="16" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
+  d+=`<text x="${x+10}" y="${y+pl}" class="fts">${U.parc}</text>`;(q.parc||[]).forEach((t,j)=>{d+=tuileT(x+10+j*31,y+pl+6,t.g,t.w)});
+  d+=`<text x="${x+vx2}" y="${y+vy2}" class="fts">${U.ville}</text>`;(q.ville||[]).forEach((t,j)=>{d+=`<rect x="${x+vx2+j*50}" y="${y+vy2+6}" width="46" height="24" rx="4" class="f-bat"/><text x="${x+vx2+23+j*50}" y="${y+vy2+22}" text-anchor="middle" style="font-size:10px" class="fts">${t.n}</text>${t.w?`<circle cx="${x+vx2+40+j*50}" cy="${y+vy2+10}" r="5" class="f-ouv"/>`:''}`});
+  if(!(q.ville||[]).length)d+=`<text x="${x+vx2}" y="${y+vy2+22}" class="fts">—</text>`;
+  if(q.port){const px2=N?x+150:x+92,py2=N?y+pl:y+118;d+=`<text x="${px2}" y="${py2}" class="fts">${U.portrait}</text>`+Array.from({length:q.port},(_,j)=>`<circle cx="${px2+6+j*14}" cy="${py2+18}" r="5.5" class="f-ouv"/>`).join('')}
+  return d};
+ const yd=N?vy+16:100;e.P.forEach((q,i)=>{g+=N?dom(q,i,2,yd+i*106,336,98,180,236,44,44):dom(q,i,4+i*172,yd,164,168,16,10,118,64)});
+ const H=N?yd+3*106:274;
+ return `<figure class="fig planfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${U.alt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.leg}</p>`}
+/* états de la table : copie profonde et modification */
+const tabl=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
+const T0={roles:{},act:null,gov:0,reg:3,vis:['c','s','t','k'],hl:null,P:[{pes:2,parc:[{g:'f'}]},{pes:2,parc:[{g:'f'}]},{pes:2,parc:[{g:'c'}]}]};
+/* le tour montré (étape « tour-montre ») : partie à 3, Ana Gouverneur ; l'appli joue, l'apprenant fait avancer */
+const TM=[];{let e=tabl(T0,e=>e.hl=0);TM.push(e);
+ e=tabl(e,e=>{e.act='pla';e.roles.pla={p:0};e.P[0].parc.push({g:'q'})});TM.push(e);
+ e=tabl(e,e=>{e.hl=null;e.P[1].parc.push({g:'c'});e.P[2].parc.push({g:'s'});e.vis=['f','s','k','c']});TM.push(e);
+ e=tabl(e,e=>{e.act='rec';e.roles.rec={p:1};e.hl=1;e.P[1].port=1});TM.push(e);
+ e=tabl(e,e=>{e.hl=null;e.reg=0;e.P[1].port=0;e.P[1].parc.forEach(t=>t.w=1);e.P[2].parc[0].w=1;e.P[0].parc[0].w=1});TM.push(e);
+ e=tabl(e,e=>{e.reg=3});TM.push(e);
+ e=tabl(e,e=>{e.act='art';e.roles.art={p:2};e.hl=2;e.P[2].bar=['c'];e.P[1].bar=['c']});TM.push(e);
+ e=tabl(e,e=>{e.P[2].bar=['c','c']});TM.push(e);
+ e=tabl(e,e=>{e.act=null;e.hl=null;e.roles={bat:{c:1},neg:{c:1},cap:{c:1}};e.gov=1});TM.push(e)}
+LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div id="tm"></div></div>`,
+ init:h=>{let k=0;const X=PARC.tm,d=()=>{const f=X.pas[k];
+  $('#tm',h).innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${table(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" id="tm-s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab('tour-montre')};d()}};
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function finLab(id){ST.fin=ST.fin||{};const c=CH.find(x=>x.id===id);if(!ST.fin[id]){ST.fin[id]=1;saveST();if(c)check(c)}else saveST();toc();progress()}
+function rate(id){ST.rate=ST.rate||{};ST.rate[id]=1;saveST()}
+/* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
+   X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
+   Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+ init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';
+   if(fin)b=`<button type="button" data-r="re">${G.re}</button>`;
+   else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
+   else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   const K=[...new Set(X.pas.map(q=>q.k))];
+   R.innerHTML=`${dessin&&E?dessin(E[fin?2*n-1:2*k+(fait?1:0)]):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=L[1]&&(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
+   $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'ok':'';if(!opt.libre)(tout?finLab:rate)(id)}else ordre=mel();d()})};
+  neuf();d()}}}
+/* « Votre premier tour, seul » (fin du chapitre 2) : tour 2, Bruno Gouverneur, six moments sans guidage sur la table */
+const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec={p:1};e.hl=1});PS.push(e);
+ e=tabl(e,e=>{e.hl=null;e.reg=0;e.P[1].port=2;e.P[2].port=1;e.P[0].port=1});PS.push(e);
+ e=tabl(e,e=>{e.hl=2});PS.push(e);
+ e=tabl(e,e=>{e.hl=null;e.P[2].port=0;e.P[2].parc[1].w=1;e.P[0].port=0;e.P[0].parc[1].w=1});PS.push(e);
+ PS.push(e);e=tabl(e,e=>{e.reg=3});PS.push(e);
+ e=tabl(e,e=>{e.act='pla';e.roles.pla={p:2};e.hl=0;e.P[2].parc.push({g:'q'})});PS.push(e);
+ e=tabl(e,e=>{e.hl=null;e.P[0].parc.push({g:'k'});e.P[1].parc.push({g:'s'});e.vis=['t','c','f','s']});PS.push(e);
+ e=tabl(e,e=>{e.act='art';e.roles.art={p:0};e.hl=2});PS.push(e);
+ e=tabl(e,e=>{e.hl=null;e.P[2].bar=['c','c','c'];e.P[1].bar=['c','c']});PS.push(e);
+ e=tabl(e,e=>{e.act=null});PS.push(e);
+ e=tabl(e,e=>{e.roles={bat:{c:2},neg:{c:2},cap:{c:2}};e.gov=2});PS.push(e)}
+LABS.ps=suite('premier-tour',()=>PARC.ps,table,PS);
 const NP=CH.filter(c=>!c.hp).length;
 /* rappel à l'ouverture d'un chapitre : une question tirée du chapitre lu 3 étapes plus tôt, une autre 5 étapes plus tôt (texte hors de vue) */
 function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
@@ -1427,7 +1539,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST
  check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?`${ok} of ${all.length} question${all.length>1?'s':''} solved, ${first} at the first try.`:'';
- if(ok===all.length&&all.length&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
+ if(((ok===all.length&&all.length)||(!all.length&&ST.fin&&ST.fin[c.id]))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
  $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Step completed.</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?'Hide contents':'Show contents'};
 window.addEventListener('hashchange',()=>{const id=ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
