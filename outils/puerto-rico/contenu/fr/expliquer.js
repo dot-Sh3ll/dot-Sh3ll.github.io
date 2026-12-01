@@ -72,5 +72,3 @@ aide:`<div><h3>Un tour</h3><ul><li>Chacun choisit un personnage, le Gouverneur e
 <div><h3>Capitaine</h3><ul><li>Charger est obligatoire : 1 PV par baril, 1 PV de plus pour lui.</li><li>Puis chacun garde 1 baril, plus ceux de ses Entrepôts.</li></ul></div>
 <div><h3>Fin de partie</h3><ul><li>Registre impossible à remplir, Ville pleine ou dernier jeton PV : on termine le tour.</li><li>Jetons PV + PV des bâtiments + bonus des grands bâtiments occupés.</li></ul></div>`
 };
-
-EXPL.chantier={k:'En cours de rédaction',t:'Section en chantier',p:'Ce mode est en cours de rédaction. Revenez bientôt !'};

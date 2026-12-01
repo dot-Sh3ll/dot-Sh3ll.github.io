@@ -1,67 +1,74 @@
 const EXPL={
-ui:{ecran:'Écran {n} sur {t}',precedent:'Précédent',suivant:'Suivant',voirPlus:'Pour plus tard',voirAide:'Afficher l\'aide-mémoire',debut:'Revenir au début',
-  aide:'Aide-mémoire',aideTitre:'Votre tour, en un coup d\'œil',plus:'Pour plus tard',plusTitre:'Gardez-le pour plus tard',
-  plusIntro:'Inutile d\'en parler avant le premier tour. Expliquez chaque point quand la partie le rencontre.',
-  pleinEcran:'Plein écran',fleches:'Flèches du clavier pour avancer.',dire:'À dire',piege:'Piège à signaler'},
+ui:{ecran:'Screen {n} of {t}',precedent:'Previous',suivant:'Next',voirPlus:'For later',voirAide:'Show the cheat sheet',debut:'Back to the start',
+  aide:'Cheat sheet',aideTitre:'What each role does, at a glance',plus:'For later',plusTitre:'Keep it for later',
+  plusIntro:'No need to mention these before the first round. Explain each point when the game reaches it.',
+  pleinEcran:'Full screen',fleches:'Use the arrow keys to move on.',dire:'Say it',piege:'Pitfall to flag'},
 ecrans:[
-{t:'Puerto Rico en une phrase',
- html:`<p class="big1">Vous dirigez une exploitation : vous plantez, recrutez, produisez, vendez et expédiez. Le plus de points de victoire (PV) à la fin l'emporte.</p>
- <div class="trio"><div><h3>Expédier</h3><p>Des jetons PV pour chaque baril chargé sur un navire.</p></div><div><h3>Construire</h3><p>Les PV imprimés sur vos bâtiments.</p></div><div><h3>Grands bâtiments</h3><p>Un bonus s'ils sont occupés à la fin.</p></div></div>`,
- dire:'« On joue une quinzaine de tours. À chaque tour, on choisit un personnage, et tout le monde fait son action. »'},
-{t:'Votre domaine',
- html:`<div class="duo"><div><h3>12 cases Parcelles</h3><p>En haut : plantations et Carrières.</p></div><div><h3>12 cases Ville</h3><p>En bas : bâtiments.</p></div></div>
- <p class="big1">Le Portrait garde vos Pesos, vos barils et les ouvriers sans place. Chaque demi-cercle accueille 1 ouvrier : une tuile avec au moins 1 ouvrier est <b>occupée</b>, et seules les tuiles occupées fonctionnent.</p>`,
- dire:'« Une tuile sans ouvrier ne sert à rien. Tout le jeu consiste à remplir vos demi-cercles. »'},
-{t:'Cinq marchandises',
- html:`<div class="flow"><div>Maïs<small>vente 0</small></div><div>Fruits<small>vente 1</small></div><div>Sucre<small>vente 2</small></div><div>Tabac<small>vente 3</small></div><div>Café<small>vente 4</small></div></div>
- <div class="duo"><div><h3>Maïs</h3><p>Une plantation occupée suffit, sans bâtiment.</p></div><div><h3>Les quatre autres</h3><p>La plantation occupée <b>et</b> une place occupée dans le bâtiment du même type.</p></div></div>`,
- dire:'« Plus une marchandise rapporte, plus elle demande de bâtiments. »'},
-{t:'Choisir un personnage',
- html:`<p class="big1">Le Gouverneur choisit un personnage et agit en premier, avec le <b>privilège</b>. Puis chacun, dans le sens horaire, fait la même action sans le privilège.</p>
- <div class="duo"><div><h3>Un personnage chacun</h3><p>Le joueur suivant choisit parmi ceux qui restent. Choisir est obligatoire, agir est facultatif (sauf pour le Capitaine).</p></div><div><h3>Fin du tour</h3><p>1 Peso sur chaque personnage non choisi. La carte Gouverneur passe à gauche.</p></div></div>
- <p>L'Aventurier rapporte 1 Peso à celui qui le prend. Les autres ne font rien.</p>`,
- dire:'« Quand vous choisissez un personnage, tout le monde joue la phase. Vous seul en profitez davantage. »',
- piege:'Prendre un personnage qui avantage les autres plus que vous. Prendre l\'Aventurier sert aussi à leur refuser une phase.'},
-{t:'Paysan et Recruteur',
- html:`<div class="duo"><div><h3>Paysan</h3><p>Chacun prend une plantation visible. Le Paysan peut prendre une Carrière à la place.</p></div><div><h3>Recruteur</h3><p>Il prend 1 ouvrier de la réserve, puis le Registre se distribue à tour de rôle. Chacun pose ou déplace librement ses ouvriers.</p></div></div>
- <p class="big1">C'est le seul moment où les ouvriers bougent.</p>`,
- dire:'« Une nouvelle tuile arrive vide. Elle ne travaillera qu\'après le prochain Recruteur. »'},
-{t:'Bâtisseur',
- html:`<p class="big1">Chacun peut acheter 1 bâtiment à la Banque et le pose sur une case Ville.</p>
- <div class="trio"><div><h3>−1 Peso</h3><p>Pour le Bâtisseur (privilège).</p></div><div><h3>−1 par Carrière</h3><p>Chaque Carrière occupée fait encore baisser le prix.</p></div><div><h3>Un seul exemplaire</h3><p>Jamais deux fois le même bâtiment. Il arrive sans ouvrier.</p></div></div>`,
- dire:'« Les bâtiments beiges tordent les règles à votre avantage : lisez la tuile avant d\'acheter. »'},
-{t:'Producteur et Marchand',
- html:`<div class="duo"><div><h3>Producteur</h3><p>Tout le monde produit. Pour chaque marchandise : le plus petit des deux nombres, plantations occupées ou places occupées dans le bâtiment. Le Producteur reçoit 1 baril de plus.</p></div><div><h3>Marchand</h3><p>Chacun peut vendre 1 baril à la Maison de Commerce. Le Marchand gagne 1 Peso de plus. 4 places, jamais deux barils du même type.</p></div></div>`,
- dire:'« Le Producteur fait produire tout le monde. Choisissez-le quand vous en profitez plus que les autres. »'},
-{t:'Capitaine : charger',
- html:`<p class="big1">À tour de rôle, plusieurs fois, jusqu'à ce que plus personne ne puisse charger.</p>
- <ol class="steps"><li>Si vous pouvez charger, vous <b>devez</b> charger.</li><li>Un seul type de marchandise par tour, et le maximum possible.</li><li>Un navire ne porte qu'un type, et deux navires jamais le même.</li></ol>
- <p>1 PV par baril. Le Capitaine gagne 1 PV de plus, une fois.</p>`,
- dire:'« Au Capitaine, on n\'a pas le choix : si un baril peut monter, il monte. »',
- piege:'Charger est obligatoire. Personne ne garde ses barils « pour plus tard » s\'il reste de la place.'},
-{t:'Capitaine : ce qu\'on garde',
- html:`<p class="big1">Quand plus personne ne peut charger, chacun ne garde qu'<b>1 baril</b> sur son Portrait. Les autres retournent à la réserve.</p>
- <div class="duo"><div><h3>Entrepôts</h3><p>Ils permettent de garder en plus tous les barils d'un ou plusieurs types.</p></div><div><h3>Navires</h3><p>Les navires pleins sont vidés. Les autres gardent leur cargaison.</p></div></div>`,
- dire:'« Après le Capitaine, vous perdez presque tout ce qui n\'est pas parti. »',
- piege:'C\'est la règle que les débutants découvrent trop tard. Le stockage n\'est vérifié qu\'à ce moment-là.'},
-{t:'Fin de partie',
- html:`<p class="big1">La partie s'arrête à la fin du tour où l'un de ces trois cas arrive :</p>
- <div class="trio"><div><h3>Ouvriers</h3><p>Pas assez d'ouvriers pour remplir le Registre.</p></div><div><h3>Ville pleine</h3><p>Un joueur remplit ses 12 cases Ville.</p></div><div><h3>Jetons PV</h3><p>Le dernier jeton PV est pris.</p></div></div>
- <p>Score : jetons PV + PV imprimés des bâtiments + bonus des grands bâtiments occupés. Égalité : le plus de Pesos et de barils.</p>`}],
+{t:'Puerto Rico in a nutshell',
+ dire:'“You are in charge of a farm: you plant, you recruit, you produce, then you sell and ship your Goods. Whoever has the most Victory Points at the end wins. There are three ways to earn them: shipping your Goods on the ships; or constructing Buildings; or else cashing in the bonus of Large Buildings, at the end of the game. And know this: at some point in the game, the Goods you haven’t managed to ship, you will lose almost all of them… I’ll tell you when.”',
+ html:`<h3>How do you win?</h3><div class="trio"><div><h3>Ship</h3><p>1 VP per barrel loaded onto a ship.</p></div><div><h3>Build</h3><p>The VP printed on your Buildings.</p></div><div><h3>Large Buildings</h3><p>A bonus if they are occupied at the end of the game.</p></div></div>`},
+{t:'Your Island',
+ dire:'“In front of you, your Island board. At the top, the Countryside: that’s where you will place your Estates and Quarries. At the bottom, the City: that’s where you will place your Buildings. The Portrait holds your coins, your barrels and the workers who have no room. Now look at the semicircles on the tiles: each one holds one worker. And remember this: a tile without a worker doesn’t work. Well yes, an Estate doesn’t harvest itself.”',
+ html:`<div class="trio"><div><h3>Countryside</h3><p>12 spaces, at the top: Estates and Quarries.</p></div><div><h3>City</h3><p>12 spaces, at the bottom: Buildings.</p></div><div><h3>Portrait</h3><p>Your coins, your barrels, your workers with no room.</p></div></div>
+ <p class="big1">A tile with at least 1 worker is occupied. Only occupied tiles work.</p>`},
+{t:'A round: choosing a role',
+ dire:'“The heart of the game fits in one rule: on your turn, you choose a role, and everyone performs its action. But only you get its advantage, a small perk reserved for the player who chose it. Whoever holds the Governor card chooses first, then the player to their left chooses among the roles that remain, and so on: one role each. Once everyone has chosen, the round is over: 1 coin is placed on each role nobody took… and whoever chooses it later will pocket those coins. Then the Governor card passes to the player on the left.”',
+ html:`<div class="flow ligne"><div>Choose a role<small>mandatory</small></div><span aria-hidden="true">→</span><div>You act first<small>with the advantage</small></div><span aria-hidden="true">→</span><div>The others act<small>clockwise, without the advantage</small></div></div>
+ <div class="duo"><div><h3>Acting is optional</h3><p>Except for the Captain.</p></div><div><h3>End of the round</h3><p>1 coin on each role not chosen. The Governor card passes to the left.</p></div></div>`,
+ pl:'A small pitfall to flag',
+ piege:'Each phase starts with the player who chose the role, not with the Governor. The Governor only chooses first.'},
+{t:'Planting and recruiting',
+ dire:'“Let’s start with the two roles that grow your Island. With the Planter, everyone can take one of the face-up Estates and place it on one of their Countryside spaces. The Planter’s advantage: they may take a Quarry instead. Quarries, as you’ll see, lower the price of Buildings. With the Recruiter, the workers arrive: the Recruiter first takes one from the supply, that’s the advantage, then you share out those on the Work Register, one at a time, starting with the Recruiter. Note that it is also the only time you can move your workers from one tile to another.”',
+ html:`<div class="duo"><div><h3>Planter</h3><p>One face-up Estate each. Advantage: a Quarry instead.</p></div><div><h3>Recruiter</h3><p>Advantage: 1 worker from the supply. Then the Work Register, one worker at a time. Everyone places and moves their workers.</p></div></div>`,
+ pl:'Watch out',
+ piege:'A new tile arrives without a worker: it will only work once occupied, during a Recruitment phase.'},
+{t:'Producing',
+ dire:'“With the Craftsman, everyone produces. There are five Goods: Corn, Fruit, Sugar, Tobacco and Coffee. Corn is simple: an occupied Estate, and you get a barrel. For the other four, you will also need the Building that processes the crop, with a worker inside. Well yes, Coffee doesn’t roast itself. The Craftsman’s advantage: one more barrel. But beware: it is the riskiest role, because it often helps the others more than the player who takes it.”',
+ html:`<div class="duo"><div><h3>Corn</h3><p>An occupied Estate is enough: 1 barrel.</p></div><div><h3>Fruit, Sugar, Tobacco, Coffee</h3><p>An occupied Estate and an occupied space in the Building of the same type.</p></div></div>
+ <p>Advantage: 1 more barrel, of a Good the Craftsman produced.</p>`,
+ pl:'A small pitfall to flag',
+ piege:'A Building that is built but has no worker produces nothing. And without its Building, an Estate of Fruit, Sugar, Tobacco or Coffee gives nothing either.'},
+{t:'Building',
+ dire:'“With the Builder, everyone can buy a Building from the Bank and place it in their City. The Builder’s advantage: they pay 1 coin less. Remember the Planter’s Quarries? Well, each occupied Quarry lowers the price further. There are two families of Buildings: the ones that process your crops, which we just talked about, and Commercial Buildings, which change a rule in your favour. Those, we’ll read their tile together at the first purchase. And note that every Building will earn you Victory Points at the end of the game.”',
+ html:`<div class="trio"><div><h3>Advantage</h3><p>The Builder pays 1 coin less.</p></div><div><h3>Quarries</h3><p>Each occupied Quarry lowers the price further.</p></div><div><h3>Victory Points</h3><p>Printed at the top right of the tile.</p></div></div>`,
+ pl:'Watch out',
+ piege:'A Building arrives without a worker, and you can never own the same one twice. Its VP, however, count at the end even if it stayed empty.'},
+{t:'Selling',
+ dire:'“To buy all that, you will need coins. With the Trader, everyone can sell one barrel, just one, to the Trading House. Each Good has its price: Corn brings in nothing, Coffee brings in 4 coins. The Trader’s advantage: 1 coin more on their sale. The sneaky part: the Trading House has only four spaces, and it never takes two barrels of the same type. If your neighbour sells Tobacco there before you, you’re stuck with yours. And if you just want coins without helping anyone, there is the Adventurer: 1 coin for you, and nothing for the others.”',
+ html:`<ul class="tags"><li>Selling price, in coins:</li><li>Corn <b>0</b></li><li>Fruit <b>1</b></li><li>Sugar <b>2</b></li><li>Tobacco <b>3</b></li><li>Coffee <b>4</b></li></ul>
+ <div class="trio"><div><h3>Trading House</h3><p>4 spaces. Never two barrels of the same type.</p></div><div><h3>Advantage</h3><p>The Trader earns 1 coin more.</p></div><div><h3>Adventurer</h3><p>1 coin for the player who takes it, nothing for the others. Not used with 3 players.</p></div></div>`,
+ pl:'A quick reminder',
+ piege:'The Trading House is only emptied when it is full. Otherwise its barrels stay, and block their type for next time.'},
+{t:'Shipping',
+ dire:'“And now, the role that earns Victory Points: the Captain. Everyone, in turn, loads their barrels onto the ships: 1 Victory Point per barrel loaded. And it goes around the table, as long as someone can still load. The Captain’s advantage: 1 more Victory Point, only once. But careful, here nothing is optional: if you can load, you must load. Even if you were planning to sell that Coffee at the next Trader. Well yes, the Captain doesn’t wait.”',
+ html:`<ol class="steps"><li>If you can load, you <b>must</b> load.</li><li>One type of Good each time, and as many barrels as possible.</li><li>A ship carries only one type, and no two ships the same.</li></ol>
+ <p>1 VP per barrel loaded. Advantage: 1 extra VP, only once in the phase.</p>`,
+ pl:'A small pitfall to flag',
+ piege:'The Tobacco ship is full? You don’t start another ship for Tobacco: no two ships ever carry the same type.'},
+{t:'What you keep',
+ dire:'“Something I haven’t told you yet… Remember, I warned you that you would lose almost all the Goods you hadn’t shipped? Well, this is it. When nobody can load anymore, everyone keeps only one barrel, the one of their choice. All the rest goes back to the supply. Don’t worry, there are Warehouses to keep more, and the rest of the time you may hold as many barrels as you like. But remember this: if a neighbour chooses the Captain at the wrong time for you, almost your whole harvest is gone.”',
+ html:`<div class="trio"><div><h3>Only 1 barrel</h3><p>Everyone keeps 1 barrel of their choice. The rest goes back to the supply.</p></div><div><h3>Warehouses</h3><p>They let you also keep all the barrels of one or more types.</p></div><div><h3>Ships</h3><p>Full ships are emptied. The others keep their cargo and their type.</p></div></div>`,
+ pl:'Watch out',
+ piege:'A Warehouse never exempts you from loading: load first, store afterwards.'},
+{t:'The end of the game',
+ dire:'“A game lasts about fifteen rounds, and three events can announce its end: there are no longer enough workers to refill the Work Register; or a player has filled all 12 spaces of their City; or else the last Victory Point chip has been taken. But the game doesn’t stop on the spot: the current round is always finished. Then you score: your chips, the points printed on your Buildings, and the bonus of your Large Buildings… provided they are occupied.”',
+ html:`<div class="trio"><div><h3>Workers</h3><p>Not enough workers left to refill the Work Register.</p></div><div><h3>Full City</h3><p>A player has filled all 12 City spaces.</p></div><div><h3>VP chips</h3><p>The last VP chip is taken.</p></div></div>
+ <p>The current round is always finished. Your score equals your VP chips, plus the VP of your Buildings, plus the bonus of your occupied Large Buildings. Tie: the most coins and barrels.</p>`}],
 plus:[
-['Les petits bâtiments beiges','Au premier achat : on lit la tuile ensemble.'],
-['Les grands bâtiments','Quand un joueur approche des 10 Pesos.'],
-['Le plafond des Carrières par rangée','Au premier Bâtisseur.'],
-['Le navire vide qui prend le plus de barils','Au premier Capitaine.'],
-['Le remplissage du Registre','À la fin du premier Recruteur.'],
-['Une marchandise épuisée','Quand la réserve d\'un type se vide.'],
-['La partie à deux et les extensions','Seulement si vous y jouez.']],
-aide:`<div><h3>Votre tour</h3><ul><li>Choisissez un personnage.</li><li>Tout le monde fait l'action, vous avez le privilège.</li></ul></div>
-<div><h3>Paysan · Recruteur</h3><ul><li><b>Paysan</b> : 1 plantation chacun ; Carrière possible pour lui.</li><li><b>Recruteur</b> : +1 ouvrier de la réserve pour lui, puis le Registre à tour de rôle ; déplacements libres.</li></ul></div>
-<div><h3>Bâtisseur</h3><ul><li>1 bâtiment chacun.</li><li>−1 pour lui, −1 par Carrière occupée (plafond selon la rangée).</li></ul></div>
-<div><h3>Producteur · Marchand</h3><ul><li><b>Producteur</b> : tout le monde produit ; +1 baril pour lui.</li><li><b>Marchand</b> : 1 vente chacun, +1 Peso pour lui ; 4 places, pas de doublon.</li></ul></div>
-<div><h3>Capitaine</h3><ul><li>Charger est obligatoire, 1 PV par baril, +1 PV pour lui.</li><li>Puis 1 baril gardé, plus les entrepôts.</li></ul></div>
-<div><h3>Aventurier · Fin</h3><ul><li><b>Aventurier</b> : 1 Peso pour lui, rien pour les autres.</li><li><b>Fin</b> : Registre impossible à remplir, Ville pleine ou dernier jeton PV ; on finit le tour.</li></ul></div>`
+['Estates discarded, then flipped','At the end of the first Planting phase.'],
+['Refilling the Work Register','At the end of the first Recruitment phase.'],
+['How many barrels you produce (the smaller of the two numbers)','At the first Craftsman where someone has a Production Building.'],
+['Commercial Buildings','At the first purchase: read the tile together.'],
+['The Quarry cap by board section','At the first purchase with an occupied Quarry.'],
+['Which empty ship to choose','At the first Captain.'],
+['Large Buildings and their bonuses','When a player gets close to 10 coins.'],
+['A Good that runs out','When the supply of a type runs out.'],
+['The two-player game and the expansions','Only if you play them.']],
+aide:`<div><h3>A round</h3><ul><li>Everyone chooses a role, the Governor first.</li><li>Everyone performs the action; the player who chose acts first, with the advantage.</li><li>End of the round: 1 coin on each role not chosen, the Governor card passes to the left.</li></ul></div>
+<div><h3>Planter · Recruiter</h3><ul><li><b>Planter</b>: 1 Estate each; a Quarry instead for the Planter.</li><li><b>Recruiter</b>: 1 worker from the supply for the Recruiter, then the Work Register in turn; everyone places and moves their workers.</li></ul></div>
+<div><h3>Craftsman</h3><ul><li>Corn: occupied Estate. The others: occupied Estate and Building.</li><li>1 more barrel for the Craftsman.</li></ul></div>
+<div><h3>Builder</h3><ul><li>1 Building each, never the same one twice.</li><li>1 coin less for the Builder, and 1 less per occupied Quarry (capped by section).</li></ul></div>
+<div><h3>Trader · Adventurer</h3><ul><li><b>Trader</b>: 1 sale each, 1 coin more for the Trader; 4 spaces, no duplicates.</li><li><b>Adventurer</b>: 1 coin for the player who takes it, nothing for the others.</li></ul></div>
+<div><h3>Captain</h3><ul><li>Loading is mandatory: 1 VP per barrel, 1 extra VP for the Captain.</li><li>Then everyone keeps 1 barrel, plus those in their Warehouses.</li></ul></div>
+<div><h3>End of the game</h3><ul><li>Work Register cannot be refilled, full City or last VP chip: finish the round.</li><li>VP chips + VP of Buildings + bonus of occupied Large Buildings.</li></ul></div>`
 };
-
-EXPL.chantier={k:'Work in progress',t:'Under construction',p:'This mode is still being written. Check back soon!'};

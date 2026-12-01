@@ -108,7 +108,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   le mana, votre tour, se déplacer et explorer, interagir et recruter, les ennemis sur la carte, le combat en quatre phases, Blessures / Repos / Soin,
   la fin d'une Manche, la fin de la partie selon le scénario), 15 entrées « Pour plus tard », durée « environ 10 minutes » (`ex_duree`). Accueil et
   publications Reddit / BGG mis à jour. **Modèle le plus récent du ton de Paul : ses corrections sont résumées dans `outils/EXPLIQUER.md`, à lire avant d'écrire.**
-  Puerto Rico : brouillon repris le 01/12/2026, en relecture chez Paul (derrière `EXPL.chantier`). Imperium : à réécrire ensuite.
+- **Puerto Rico en ligne depuis le 01/12/2026 (FR, EN)** : 10 écrans (le jeu en une phrase, votre domaine, choisir un personnage, planter et recruter,
+  produire, construire, vendre, expédier, ce que vous gardez (révélation annoncée à l'écran 1), la fin de la partie), 9 entrées « Pour plus tard ».
+  Poussé sur demande de Paul avant relecture (« pousse, je vais corriger une fois en ligne ») : **attendre ses corrections, puis sa durée**
+  (`ex_duree` et `<p class="lrmp-ex-duree">` à poser comme Mage Knight), puis l'accueil et ses publications. Imperium : à réécrire ensuite.
 - Ordre des onglets partout : Apprendre · Expliquer le jeu · … · Aide-mémoire en dernier ; dans Mage Knight : Apprendre · S'entraîner · Expliquer le jeu · Compagnon de partie · Aide-mémoire. Imperium : le compagnon « À plusieurs »
   (feuille de score, Effondrement) a été supprimé ; `#plusieurs` ouvre « Expliquer le jeu ». Mage Knight : « Partie libre » s'appelle « S'entraîner ».
 
@@ -419,7 +422,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    Écartés par Paul : « plusieurs ennemis » de Mage Knight (`mk_groupe` reste dans schemas.py, non utilisé). Piste : versions interactives.
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
-   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis et Mage Knight faits. Suite, un jeu à la fois avec Paul, écran par écran : Puerto Rico (brouillon en relecture), puis Imperium.
+   réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight et Puerto Rico en ligne (Puerto Rico : corrections et durée de Paul attendues). Reste Imperium, à réécrire.
    Aeon's End : pas concerné. Annoncé dans « À venir » de l'accueil.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).
