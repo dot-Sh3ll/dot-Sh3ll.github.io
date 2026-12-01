@@ -658,7 +658,7 @@ IMP=(()=>{
  /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et ouvert, seul le chapitre en cours ouvert ---------- */
  const OUV=new Set(),FERM=new Set();
  function toc(){const c=S(cur()).part,RPP=PARC.rp.part,ORD=PARTS.slice().sort((x,y)=>(y===RPP)-(x===RPP));let h='';
-  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===c&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
+  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===PARTS.find(p=>!steps.find(s=>s.part===p).hp)&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
    h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
    if(o)l.forEach((s,j)=>{h+=`<li><a href="#apprendre" data-id="${s.id}" class="${cur()===s.id?'on':''}"><span class="n">${hp?'':j+1}</span><span>${s.t}</span><span class="tick">${store.done[s.id]?'✓':''}</span></a></li>`})});
   $('#toc').innerHTML=h;

@@ -210,7 +210,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   - *Retour après 18 h et plus* (`ST.vu`, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer (`RV`).
   - *Points d'arrêt* : une ligne en fin de chapitre (« bon endroit pour s'arrêter »), et l'invitation à jouer après l'épreuve.
 - **Sommaire par chapitres (choix délégué par Paul, 30/11/2026 : « 45 étapes » fait peur)** : Nemesis affiche 8 chapitres repliables (seul le
-  chapitre en cours est ouvert, compteur « 3/8 » ou ✓), étapes numérotées dans leur chapitre, « n chapitres terminés sur 8 », la barre avance
+  chapitre en cours est ouvert, compteur « 3/8 » ou ✓ ; depuis le 01/12/2026, demande de Paul : au chargement seuls « Vous avez déjà joué à ce jeu ? » et le chapitre 1 sont ouverts, dans les quatre jeux), étapes numérotées dans leur chapitre, « n chapitres terminés sur 8 », la barre avance
   toujours étape par étape ; en-tête d'étape « Chapitre 2 sur 8 · … · étape 5 sur 8 ». Dans les textes : « chapitre » pour un bloc, « étape »
   pour une page. Les variables `b`, `blocs` gardent leur nom dans le code. À reprendre tel quel pour le lot 3 des autres jeux.
   **Étendu le 30/11/2026 (demande de Paul)** : Puerto Rico (4 chapitres : Découvrir, Les personnages, Les bâtiments, Fin de partie ; `toc()` et
