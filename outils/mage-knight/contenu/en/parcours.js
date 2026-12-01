@@ -179,11 +179,11 @@ PARC.hors.push("Have you played this game before?");
 Object.assign(PARC.e,{
 "epreuve":{t:"Final test: a Round, unaided",pos:"A whole Round"},
 "reprise":{t:"Yes, and I need a refresher",pos:""},
-"avant-de-jouer":{t:"Before you play",pos:""}});
+"avant-de-jouer":{t:"Mini-quiz before you play again",pos:""}});
 PARC.l4={
  entreeT:"Have you played this game before?",entreeP:"Two shortcuts, without redoing the whole path.",
  rep:{t:"Yes, and I need a refresher",i:"Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.",lt:"Refresher course",h:"Answer from memory, without rereading. Nothing is saved in your progress.",bravo:"No mistake: you are ready to play."},
- av:{t:"Before you play",i:"How the turn runs and the most costly pitfalls, in six questions. Do it just before opening the box.",lt:"Six questions before the game",h:"Two minutes, from memory. Nothing is saved in your progress.",bravo:"Everything is in place: enjoy the game."},
+ av:{t:"Mini-quiz before you play again",i:"How the turn runs and the most costly pitfalls, in six questions. Do it just before opening the box.",lt:"Six questions before the game",h:"Two minutes, from memory. Nothing is saved in your progress.",bravo:"Everything is in place: enjoy the game."},
  defiT:"Already know this?",defiP:"Try \"{t}\". Solved at the first attempt, this chapter counts as known: only its pitfalls will be left to read.",defiB:"Try it",
  connuT:"Chapter counted as known. Its pitfalls, worth reading anyway:",
  pause:"End of the chapter \"{c}\". This is a good place to stop: coming back tomorrow helps it stick better than doing everything at once.",

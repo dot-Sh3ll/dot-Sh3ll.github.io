@@ -275,6 +275,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   (`labGuided`, `PARC.ps`). Sauvegarde `imperium-tuto` gardée : reprise une fois (`store.v2`, ancien contenu dans `store.v1`), anciennes étapes →
   `ALIAS`, situations réussies recopiées ; ajouts `q`, `fin`, `rate`, `connu`, `vu`. Schémas : `OU` d'Imperium cherche le titre `h1` de l'étape.
   Écart 1 du plan fait (« Comment suivre ce tutoriel »). Une question des chapitres renvoyait à la précédente (« la même carte ») : contexte ajouté par `PARC.qsit`.
+- **« Mini-quiz avant d'y rejouer » (EN « Mini-quiz before you play again »)** : nouveau nom de l'entrée « Avant de jouer » (`avant-de-jouer`, adresse inchangée) dans les quatre tutoriels, demande de Paul du 02/12/2026 (`PARC…av.t` et, pour Mage Knight, `PARC.e['avant-de-jouer'].t`).
 - **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
