@@ -109,6 +109,10 @@ details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.p
 .fth{fill:var(--ink);font-size:15px;font-weight:600}.ftm{fill:var(--ink);font-size:12px;font-weight:700}.fts{fill:var(--muted);font-size:12.5px}.f-warn{fill:var(--terra);font-weight:600}
 ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}ul.bilan li .revoir{margin-left:8px}
 .row.choix button{text-align:left}@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
+.f-vide2{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.f-ship{fill:color-mix(in srgb,var(--accent) 10%,var(--surface));stroke:var(--accent);stroke-width:1}.ftb{fill:var(--ink);font-weight:600}
+.sc-note{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));padding:8px 12px;border-radius:0 7px 7px 0;margin:0 0 10px;font-size:15.5px}.sc-note p{margin:0}
+.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
+.pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 .eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
@@ -287,21 +291,26 @@ const STEPS=[
 {id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
 {id:'tuile',b:2,pos:0,src:[['bat',[1,2,3,4,6]]],ref:[['bat',[0]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',0],['bat',1]]},
+{id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
 {id:'marchand',b:3,pos:8,src:[['marchand',[0,1,5]]],ref:[['marchand',[6]]],cas:[['n','rien']],quiz:[['marchand',0]]},
 {id:'maison',b:3,pos:9,src:[['marchand',[2,3,4]]],lab:'trade',cas:[['marchand',0],['marchand',2]]},
 {id:'aventurier',b:3,pos:1,src:[['aventurier',[0,1,3]]],ref:[['aventurier',[2]]],cas:[['aventurier',0]],quiz:[['aventurier',0]]},
+{id:'marchand-seul',b:3,pos:13,src:[],lab:'c4'},
 {id:'capitaine',b:4,pos:10,src:[['capitaine',[0,1,4,6]]],ref:[['capitaine',[7]]],cas:[['capitaine',3],['n','maximum']],quiz:[['capitaine',0],['capitaine',1]]},
 {id:'navires',b:4,pos:10,src:[['capitaine',[2,3,5]]],lab:'ship',cas:[['capitaine',0],['capitaine',1],['capitaine',2]]},
 {id:'stocker',b:4,pos:11,src:[['stockage',[0,2,4]]],cas:[['stockage',0],['stockage',2]]},
 {id:'entrepots',b:4,pos:11,src:[['stockage',[1,3]]],ref:[['stockage',[5]]],lab:'store',cas:[['stockage',1],['n','entrepot']],quiz:[['stockage',0]]},
+{id:'capitaine-seul',b:4,pos:13,src:[],lab:'c5'},
 {id:'hacienda',b:5,pos:2,src:[['petits',[1,2]]],cas:[['petits',0]]},
 {id:'ouvrier-offert',b:5,pos:14,src:[['petits',[4,9]]],cas:[['petits',2]],quiz:[['petits',0]]},
 {id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['petits',3],['marchand',1]],quiz:[['marchand',1]]},
 {id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],lab:'cards',cas:[['petits',1]],quiz:[['petits',1],['stockage',1]]},
+{id:'domaine-seul',b:5,pos:13,src:[],lab:'c6'},
 {id:'fin',b:6,pos:12,src:[['fin',[0,1,2,3]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
 {id:'grands',b:6,pos:12,src:[['grands',[0,1,2,3]]],cas:[['grands',0]],quiz:[['grands',1]]},
 {id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],lab:'large',cas:[['grands',1]],quiz:[['grands',0],['fin',1]]},
-{id:'decompte',b:6,pos:12,src:[['fin',[4,5]]],cas:[['fin',1],['n','score']]}];
+{id:'decompte',b:6,pos:12,src:[['fin',[4,5]]],cas:[['fin',1],['n','score']]},
+{id:'decompte-seul',b:6,pos:12,src:[],lab:'c7'}];
 /* anciennes adresses dont le chapitre a changé de nom : elles ouvrent la première étape qui le reprend */
 const ALIAS={stockage:'stocker',bat:'tuile',petits:'hacienda'};
 const HPIDS=['mep','deux','ext1','ext2','ext3','ext4'];
@@ -391,6 +400,87 @@ const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec=
  e=tabl(e,e=>{e.act=null});PS.push(e);
  e=tabl(e,e=>{e.roles={bat:{c:2},neg:{c:2},cap:{c:2}};e.gov=2});PS.push(e)}
 LABS.ps=suite('premier-tour',()=>PARC.ps,table,PS);
+/* ---------- domaine seul, navires, Maison de Commerce : dessins des consolidations 3 à 7 (largeur 340, lisibles sur téléphone) ---------- */
+/* e = {pes, pv:jetons PV, ouv:ouvriers, bar:[types], parc:[{g,w}], ville:[{id,w}] (grand bâtiment = 2 cases), note:[lignes HTML sous le dessin]} */
+function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${80}" cy="13" r="6" class="f-coin"/><text x="90" y="18" class="fts">× ${e.pes}</text>`;
+ if(e.pv!=null)g+=`<text x="140" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${250+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
+ g+=`<text x="4" y="42" class="fts">${U.parc}</text>`;for(let j=0;j<12;j++){const x=4+(j%6)*33,y=48+Math.floor(j/6)*32,t=(e.parc||[])[j];g+=t?tuileT(x,y,t.g,t.w):`<rect x="${x}" y="${y}" width="28" height="28" rx="4" class="f-vide2"/>`}
+ if(e.ouv!=null)g+=`<text x="210" y="${68}" class="fts">${U.ouvTot} : ${e.ouv}</text>`;
+ g+=`<text x="4" y="130" class="fts">${U.ville}</text>`;let c=0;
+ (e.ville||[]).forEach(t=>{const big=BI[t.id].kind==='large';if(big&&c%4===3)c++;const x=4+(c%4)*84,y=136+Math.floor(c/4)*34,w=big?162:78;
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+6}" y="${y+18}" style="font-size:11px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+w-14}" y="${y+18}" text-anchor="middle" style="font-size:10px" class="fts">${BI[t.id].vp}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
+ for(;c<12;c++){const x=4+(c%4)*84,y=136+Math.floor(c/4)*34;g+=`<rect x="${x}" y="${y}" width="78" height="28" rx="4" class="f-vide2"/>`}
+ return `<figure class="fig planfig"><svg viewBox="0 0 340 242" role="img" aria-label="${U.domAlt}">${g}</svg></figure>${(e.note||[]).length?`<div class="sc-note">${e.note.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="small muted" style="margin:0 0 8px">${U.domLeg}</p>`}
+/* e = {ships:[[cales,type,barils]], pl:[{n:joueur, g:{type:n}, pv, cap}], act:joueur} */
+function flotteD(e){const U=PARC.tb;let g='';
+ e.ships.forEach(([cap,t,n],i)=>{const y=4+i*38;g+=`<rect x="2" y="${y}" width="336" height="32" rx="14" class="${n>=cap?'f-room':'f-ship'}"/><text x="12" y="${y+21}" class="ftm">${U.cales.replace('{n}',cap)}</text>`;
+  for(let k=0;k<cap;k++)g+=k<n?`<rect x="${86+k*22}" y="${y+7}" width="16" height="19" rx="4" style="fill:${GCOL[t]};stroke:rgba(0,0,0,.45)"/>`:`<rect x="${86+k*22}" y="${y+7}" width="16" height="19" rx="4" class="f-vide2"/>`;
+  g+=`<text x="330" y="${y+21}" text-anchor="end" class="fts">${n>=cap?U.plein:t?U.gm[t]:U.vide}</text>`});
+ const y0=4+e.ships.length*38+8;
+ e.pl.forEach((q,i)=>{const y=y0+i*34;g+=`<rect x="2" y="${y}" width="336" height="28" rx="6" class="${e.act===i?'f-renf':'f-room'}"/><text x="10" y="${y+19}" class="ftm">${NAMES[q.n]}${q.cap?' · '+U.roles.cap:''}</text>`;
+  let x=150;GOODS.forEach(t=>{for(let k=0;k<(q.g[t]||0);k++){g+=`<rect x="${x}" y="${y+6}" width="10" height="16" rx="3" style="fill:${GCOL[t]};stroke:rgba(0,0,0,.45)"/>`;x+=13}});
+  g+=`<text x="330" y="${y+19}" text-anchor="end" class="fts">${q.pv} ${U.pv}</text>`});
+ return `<figure class="fig planfig"><svg viewBox="0 0 340 ${y0+e.pl.length*34+4}" role="img" aria-label="${U.flotteAlt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.flotteLeg}</p>`}
+/* e = {m:[types dans la Maison], pl:[{n, g:[types], pes, b:[bâtiments], mar:1 (Marchand)}], act} */
+function maisonD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="ftm">${U.maison}</text>`;
+ for(let k=0;k<4;k++){const t=e.m[k];g+=t?`<rect x="${120+k*52}" y="2" width="44" height="34" rx="6" style="fill:${GCOL[t]};stroke:rgba(0,0,0,.45)"/><text x="${142+k*52}" y="24" text-anchor="middle" style="fill:${GINK[t]};font-size:11px;font-weight:700">${U.abr[t]}</text>`:`<rect x="${120+k*52}" y="2" width="44" height="34" rx="6" class="f-vide2"/>`}
+ e.pl.forEach((q,i)=>{const y=48+i*34;g+=`<rect x="2" y="${y}" width="336" height="28" rx="6" class="${e.act===i?'f-renf':'f-room'}"/><text x="10" y="${y+19}" class="ftm">${NAMES[q.n]}${q.mar?' · '+U.roles.neg:''}</text>`;
+  (q.g||[]).forEach((t,j)=>{g+=`<rect x="${130+j*14}" y="${y+6}" width="10" height="16" rx="3" style="fill:${GCOL[t]};stroke:rgba(0,0,0,.45)"/>`});
+  g+=`<text x="${200}" y="${y+19}" class="fts">${(q.b||[]).map(b=>U.bat[b]).join(', ')}</text><circle cx="${300}" cy="${y+14}" r="6" class="f-coin"/><text x="310" y="${y+19}" class="fts">${q.pes}</text>`});
+ return `<figure class="fig planfig"><svg viewBox="0 0 340 ${48+e.pl.length*34+4}" role="img" aria-label="${U.maisonAlt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.maisonLeg}</p>`}
+const dup=(a,f)=>{const o=[];a.forEach(e=>{o.push(e);o.push(f?f(e):e)});return o};
+/* consolidation du chapitre 3 : cinq achats ; votre domaine a 3 Carrières occupées */
+const DOM3={pes:7,parc:[{g:'q',w:1},{g:'q',w:1},{g:'q',w:1},{g:'c',w:1},{g:'s',w:1}],ville:[{id:'smk',w:1},{id:'ssm',w:1}]};
+const C3=[0,1,2,3,4].map(k=>tabl(DOM3,e=>{e.note=[PARC.cs.c3.n[k]];if(k===3){e.ville=[{id:'smk',w:1},{id:'ssm',w:1},{id:'swh'},{id:'lsm'},{id:'hac'},{id:'byd'},{id:'lmk'},{id:'off'},{id:'tob'},{id:'har'},{id:'fac'}]}}));
+LABS.c3=suite('construire-seul',()=>PARC.cs.c3,domaineD,dup(C3));
+/* consolidation du chapitre 4 : une phase du Marchand à 4 joueurs */
+const C4=[];{let e={m:['s'],act:0,pl:[{n:0,mar:1,g:['t','c'],pes:1},{n:1,g:['s','c'],pes:2},{n:2,g:['t'],b:['off'],pes:0},{n:3,g:['k'],pes:3}]};
+ C4.push(e,tabl(e,e=>{e.m.push('t');e.pl[0].g=['c'];e.pl[0].pes=5}));e=tabl(C4[1],e=>{e.act=1});C4.push(e,e);
+ e=tabl(e,e=>{});C4.push(e,tabl(e,e=>{e.m.push('c');e.pl[1].g=['s'];}));e=tabl(C4[5],e=>{e.act=2});C4.push(e,tabl(e,e=>{e.m.push('t');e.pl[2].g=[];e.pl[2].pes=3}));
+ e=tabl(C4[7],e=>{e.act=3});C4.push(e,e);e=tabl(e,e=>{e.act=null});C4.push(e,tabl(e,e=>{e.m=[]}))}
+LABS.c4=suite('marchand-seul',()=>PARC.cs.c4,maisonD,C4);
+/* consolidation du chapitre 5 : une phase du Capitaine à 3 joueurs */
+const C5=[];{let e={ships:[[4,null,0],[5,'c',2],[6,null,0]],act:0,pl:[{n:0,cap:1,g:{k:5,c:2},pv:0},{n:1,g:{s:4},pv:0},{n:2,g:{s:3,k:2},pv:0}]};
+ C5.push(e);e=tabl(e,e=>{e.ships[2]=[6,'k',5];e.pl[0].g.k=0;e.pl[0].pv=6});C5.push(e);
+ e=tabl(e,e=>{e.act=1});C5.push(e);e=tabl(e,e=>{e.ships[0]=[4,'s',4];e.pl[1].g.s=0;e.pl[1].pv=4});C5.push(e);
+ e=tabl(e,e=>{e.act=2});C5.push(e);e=tabl(e,e=>{e.ships[2]=[6,'k',6];e.pl[2].g.k=1;e.pl[2].pv=1});C5.push(e);
+ e=tabl(e,e=>{e.act=0});C5.push(e);e=tabl(e,e=>{e.ships[1]=[5,'c',4];e.pl[0].g.c=0;e.pl[0].pv=8});C5.push(e);
+ e=tabl(e,e=>{e.act=2});C5.push(e);e=tabl(e,e=>{e.pl[2].g={k:1}});C5.push(e);
+ e=tabl(e,e=>{e.act=null});C5.push(e);e=tabl(e,e=>{e.ships[0]=[4,null,0];e.ships[2]=[6,null,0]});C5.push(e)}
+LABS.c5=suite('capitaine-seul',()=>PARC.cs.c5,flotteD,C5);
+/* consolidation du chapitre 6 : un domaine aux bâtiments beiges, une décision par phase */
+const DOM6={pes:4,parc:[{g:'q',w:1},{g:'c',w:1},{g:'c',w:1},{g:'s',w:1},{g:'t',w:1},{g:'f'}],ville:[{id:'hac',w:1},{id:'byd',w:1},{id:'ssm',w:1},{id:'tob',w:1},{id:'off',w:1},{id:'sch',w:1},{id:'fac',w:1},{id:'wha',w:1}]};
+const C6=[];[0,1,2,3,4].forEach(k=>{const e=tabl(DOM6,e=>{e.note=[PARC.cs.c6.n[k]];e.ville.forEach(t=>{if(t.id===['hac','sch','fac','off','wha'][k])t.vise=1});if(k===4)e.bar=['c','c','c','c']});C6.push(e,e)});
+LABS.c6=suite('domaine-seul',()=>PARC.cs.c6,domaineD,C6);
+/* consolidation du chapitre 7 : compter un domaine en fin de partie */
+const DOM7={pes:3,pv:25,ouv:15,parc:[{g:'q',w:1},{g:'q',w:1},{g:'c',w:1},{g:'c',w:1},{g:'s',w:1},{g:'s',w:1},{g:'t',w:1},{g:'t',w:1},{g:'k',w:1},{g:'f',w:1},{g:'f'}],ville:[{id:'smk',w:1},{id:'lmk',w:1},{id:'har',w:1},{id:'tob',w:1},{id:'res',w:1},{id:'frt'},{id:'cth',w:1}]};
+const C7=[];[0,1,2,3,4].forEach(k=>{const e=tabl(DOM7,e=>{e.note=[PARC.cs.c7.n[k]];if(k===1)e.ville[5].vise=1;if(k===2)e.ville[4].vise=1;if(k===3)e.ville[6].vise=1});C7.push(e,e)});
+LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,domaineD,C7);
+/* ---------- lot 4 : épreuve finale, reprise, « Avant de jouer », défi d'entrée, retour après une absence, points d'arrêt ---------- */
+CH.splice(CH.findIndex(c=>c.id==='decompte-seul')+1,0,{id:'epreuve',b:6,part:PARC.blocs[6],t:PARC.e.epreuve.t,lead:PARC.e.epreuve.l,pos:PARC.pos[13],rules:[],lab:'epreuve'});
+CH.push({id:'reprise',hp:3,libre:1,part:PARC.rp.part,t:PARC.rp.rep.t,lead:PARC.rp.rep.l,rules:[],lab:'reprise'},{id:'avant-de-jouer',hp:3,libre:1,part:PARC.rp.part,t:PARC.rp.av.t,lead:PARC.rp.av.l,rules:[],lab:'avant'});
+/* la consolidation qui clôt chaque chapitre sert aussi de défi d'entrée du chapitre */
+const DEFI={1:'premier-tour',2:'construire-seul',3:'marchand-seul',4:'capitaine-seul',5:'domaine-seul',6:'decompte-seul'};
+LABS.epreuve=suite('epreuve',()=>PARC.ep,null,null);
+/* situations de reprise : ['c', étape, rang] = un cas de l'étape ; ['q', clé de PARC.q, étape] = une question neuve */
+const situations=(l,X)=>{const pas=[],b={};l.forEach((x,i)=>{const st=CH.find(c=>c.id===(x[0]==='c'?x[1]:x[2])),q=x[0]==='c'?st.cas[x[2]]:PARC.q[x[1]];pas.push({k:'s'+i,q:q.q,o:q.o,a:q.a,w:q.w});b['s'+i]=[st.t,st.id]});return Object.assign({},X,{pas,b})};
+LABS.reprise=suite('reprise',()=>situations([['q','reste','fin-du-tour'],['c','tour',0],['c','paysan',0],['c','recruteur',1],['c','registre',0],['c','producteur',0],['c','carrieres',0],['c','tuile',0],['c','maison',0],['c','capitaine',0],['c','navires',0],['c','stocker',0],['c','ouvrier-offert',0],['c','fin',0]],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
+LABS.avant=suite('avant-de-jouer',()=>situations([['q','reste','fin-du-tour'],['c','tour',0],['c','registre',0],['c','capitaine',0],['c','navires',0],['c','stocker',0]],Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt})),null,null,{libre:1});
+const finLab0=finLab;
+finLab=function(id){const c=CH.find(x=>x.id===id);
+ /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
+ if(c&&DEFI[c.b]===id&&!(ST.rate&&ST.rate[id])){const ch=CH.filter(x=>x.b===c.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!ST.done[x.id])){ST.connu=ST.connu||{};ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
+ finLab0(id);if(c)connu(c)};
+function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>(x.pieges||[]).map(y=>`<div class="piege"><b>${P.piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+/* encarts placés sous l'introduction : raccourcis sur la première étape, défi d'entrée du chapitre, questions de retour */
+function encarts(c,i){const P=PARC.ui;let h='';
+ if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
+  if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${P.retT}</p><p class="rappel-p">${P.retP} <button type="button" class="ghost" data-passer>${P.retPasser}</button></p>${qBlock(RV.list,'v',c.id)}</div>`}
+ if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b> ${P.entreeP}</span><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div>`;
+ const d=!c.hp&&DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
+ if(d&&i>0&&CH[i-1].b!==c.b&&CH.some(x=>x.b===c.b&&!x.hp&&!ST.done[x.id]))h+=`<div class="defi"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${P.defiB}</button></div>`;
+ return h}
+function pause(c){const P=PARC.ui;return c.id==='epreuve'?`<p class="pause">${P.jouer}</p>`:!c.hp&&DEFI[c.b]===c.id&&c.b<6?`<p class="pause">${P.pause.replace('{b}',c.part)}</p>`:''}
 const NP=CH.filter(c=>!c.hp).length;
 /* rappel à l'ouverture d'un chapitre : une question tirée du chapitre lu 3 étapes plus tôt, une autre 5 étapes plus tôt (texte hors de vue) */
 function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
@@ -404,31 +494,36 @@ if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q),nd={},nq
  STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))nd[s.id]=1;
   ['cas','quiz'].forEach(t=>(s[t]||[]).forEach(([id,i],j)=>{const v=id!=='n'&&oq[id+':'+t[0]+i];if(v)nq[s.id+':'+t[0]+j]=v}))});
  ST.done=nd;ST.q=nq;if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;ST.v2=1;saveST()}
+/* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
+const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
+ if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
 function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=[...new Set(CH.filter(c=>!c.hp).map(c=>c.part))].filter(p=>CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length,NBC=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent={{chapitre_valide_sur}}}
 /* sommaire par chapitres (comme Nemesis) : chapitres repliables, seul le chapitre en cours est ouvert, étapes numérotées dans leur chapitre */
-const OUV=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
+const OUV=new Set(),FERM=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
 const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
-function toc(){const cur=(CH.find(c=>c.id===ST.cur)||CH[0]).part;let h='';PARTS.forEach((part,k)=>{const l=CH.filter(c=>c.part===part),hp=l[0].hp,dn=l.filter(c=>ST.done[c.id]).length,o=part===cur||OUV.has(part);
+/* « Vous avez déjà joué à ce jeu ? » s'affiche en tête du sommaire, ouvert par défaut ; numéros des chapitres et progression inchangés */
+function toc(){const cur=(CH.find(c=>c.id===ST.cur)||CH[0]).part;let h='';const RPP=PARC.rp.part,ORD=PARTS.map((p,k)=>k).sort((x,y)=>(PARTS[y]===RPP)-(PARTS[x]===RPP));ORD.forEach(k=>{const part=PARTS[k];const l=CH.filter(c=>c.part===part),hp=l[0].hp,dn=l.filter(c=>ST.done[c.id]).length,o=(part===cur&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
   h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${hp?part:(k+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
   if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':j+1}</span><span>${c.t}</span>${ST.done[c.id]?{{valide_aria}}:''}</a></li>`})});$('#toclist').innerHTML=h;
- $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const part=PARTS[+b.dataset.part];OUV.has(part)?OUV.delete(part):OUV.add(part);toc()});
+ $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const part=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(part);FERM.add(part)}else{FERM.delete(part);OUV.add(part)}toc()});
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');{{tocbtn_textcontent_afficher_le}}
 function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const key=`${cid}:${kind}${i}`,st=ST.q[key];return `<div class="q${kind==='c'?' case':''}" data-k="${key}" data-a="${x.a}"${x.de?` data-de="${x.de.id}"`:''}>${kind==='c'?{{que_faites_vous}}:''}<div class="qt">${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why" ${st&&st.ok?'':'hidden'}>${x.w}</div></div>`}).join('')}</div>`}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0];ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
  let h=`<section class="ch on" id="ch-${c.id}">{{etape_sur}}<h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
- ${c.hp?`<p class="hpnote">{{hp_note}}</p>`:''}${RP.length?`<div class="rappel"><p class="rappel-t">{{rappel_titre}}</p><p class="rappel-p">{{rappel_pourquoi}}</p>${qBlock(RP,'r',c.id)}</div>`:''}
+ ${c.hp&&!c.libre?`<p class="hpnote">{{hp_note}}</p>`:''}${encarts(c,i)}${RP.length?`<div class="rappel"><p class="rappel-t">{{rappel_titre}}</p><p class="rappel-p">{{rappel_pourquoi}}</p>${qBlock(RP,'r',c.id)}</div>`:''}
  ${c.rules.length?`{{les_points_de_regle}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length){{h_cas_pratiques}}${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length){{h_verifiez_que_c}}${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
- h+=`<div id="donebox"></div><div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" {{data_tab_aide_ouvrir}}`}</div></section>`;
+ h+=`<div id="donebox"></div><div id="connubox"></div>${pause(c)}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" {{data_tab_aide_ouvrir}}`}</div></section>`;
  const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
  $$('.q',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,a=+q.dataset.a,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
   b.classList.add(j===a?'right':'wrong');if(j===a){st.ok=true;if(st.picked.length===1)st.first=true}$('.why',q).hidden=false;
-  const kd=k.split(':')[1],src={c:c.cas,q:c.quiz,r:RP}[kd[0]],de=q.dataset.de&&CH.find(x=>x.id===q.dataset.de);
+  const kd=k.split(':')[1],src={c:c.cas,q:c.quiz,r:RP,v:RV.list}[kd[0]],de=q.dataset.de&&CH.find(x=>x.id===q.dataset.de);
   if(j!==a){$('.why',q).innerHTML=`<b>${PARC.ui.nonRegle}</b> `+src[+kd.slice(1)].w+(de?` <button type="button" class="ghost revoir" data-go="${de.id}">{{rappel_revoir}}</button>`:'');$('.why',q).hidden=false;$$('[data-go]',q).forEach(b=>b.onclick=()=>show(b.dataset.go,true))}else $('.why',q).innerHTML=src[+kd.slice(1)].w;
   saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
- check(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
+ $$('[data-passer]',R).forEach(b=>b.onclick=()=>{RV.off=1;$('#retour').remove()});
+ check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?{{question_sur_resolue_dont}}:'';
  if(((ok===all.length&&all.length)||(!all.length&&ST.fin&&ST.fin[c.id]))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
