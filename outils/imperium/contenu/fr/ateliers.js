@@ -81,11 +81,6 @@ const GLO=[['Abandonner','Mettez une Région en jeu dans votre défausse. Les re
 
 /* ---------- rendu général ---------- */
 const CHM=Object.fromEntries(CH.map(c=>[c.id,c]));
-const STEPS=[{id:'decouvrir',t:'Découvrir le jeu',ch:['depart','bases','cartes']},{id:'installer',t:'Installer une partie',ch:['mise-en-place']},
- {id:'tour',t:'Jouer son tour',ch:['tour','resoudre'],guided:true},{id:'marche',t:'Le Marché et votre deck',ch:['marche','deck']},
- {id:'manche',t:'Manche, Gloire et fin de partie',ch:['solstice','gloire','fin']},{id:'plus',t:'Variantes et solo',ch:['variantes','solo']}];
-/* hors parcours : l'installation et les variantes passent après le parcours, hors de la progression (mêmes identifiants) */
-STEPS.forEach(s=>{if(s.id==='installer'||s.id==='plus')s.hp=1});STEPS.sort((a,b)=>(a.hp||0)-(b.hp||0));const NP=STEPS.filter(s=>!s.hp).length;
 const SC={
 decouvrir:[
  {s:'Vous devez Payer 4 Matériaux. Votre réserve : 2 Matériaux, 3 Population, 1 Progrès.',q:'Comment réglez-vous ce coût ?',a:1,o:[
@@ -159,45 +154,13 @@ plus:[
  {s:'Partie solo. Il reste une Instabilité dans la pile. Une carte du Marché vous ferait gagner beaucoup de points, avec une Instabilité dessous.',q:'L\'acquérez-vous ?',a:1,o:[
   ['Oui, les points d\'abord','La carte de remplacement prendrait la dernière Instabilité : Effondrement, et en solo c\'est une défaite automatique.'],
   ['Non','Contre la C.I.V., un Effondrement vous fait perdre quelle que soit la répartition des Instabilités. Renvoyez d\'abord des Instabilités, ou Innovez.']]}]};
-function scen(box,list,ok){list.forEach((q,n)=>{const d=document.createElement('div');d.className='q';
-  d.innerHTML=`<div class="sit">${q.s}</div><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="why"></div>`;box.append(d);
-  $$('button',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('button',d).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(i===q.a?'right':'wrong');
-    $('.why',d).innerHTML=(i===q.a?'<b>Bon choix.</b> ':'<b>Pas le meilleur choix.</b> ')+q.o[i][1];if(i===q.a&&ok)ok(n)})})}
-function build(){
-  const toc=$('#toc'),main=$('#main');
-  STEPS.forEach((s,i)=>{
-    const li=document.createElement('li');li.innerHTML=`<a href="#apprendre" data-id="${s.id}"><span class="n">${s.hp?'':i+1}</span><span>${s.t}</span><span class="tick"></span></a>`;if(s.hp&&!STEPS[i-1].hp){const h=document.createElement('li');h.className='hp';h.textContent='Hors parcours';toc.append(h)}toc.append(li);
-    const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;
-    el.innerHTML=`<div class="eyebrow">${s.hp?'Hors parcours':`Étape ${i+1} sur ${NP}`}</div><h1>${s.t}</h1>${s.hp?`<p class="hpnote">Hors parcours : cette étape se lit le moment venu, boîte ouverte. Elle ne compte pas dans la progression.</p>`:''}${!s.hp&&i?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux situations tirées des étapes précédentes. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p><div class="qs"></div></div>`:''}`+s.ch.map(id=>(s.ch.length>1?`<h2 class="chh">${CHM[id].t}</h2>`:'')+CHM[id].html).join('')
-      +(s.guided?'<h2 class="chh">Un tour complet, guidé</h2><div class="lab" id="guided"></div>':'')
-      +`<div class="quiz"><h2>Que faites-vous ?</h2><div class="qs"></div>${s.hp?'':`<p class="regle-fin">Une étape est terminée quand chaque situation ci-dessus a reçu sa bonne réponse. Vous pouvez aussi passer.</p>`}</div><div class="endnav">${i?`<button type="button" data-go="${STEPS[i-1].id}">Étape précédente</button>`:'<span></span>'}
-      ${i<STEPS.length-1?`<button type="button" class="pri"${i===NP-1?' data-fin':''} data-go="${STEPS[i+1].id}">${i===NP-1?'Hors parcours : installer une partie':'Étape suivante'}</button>`:'<span></span>'}</div>`;
-    main.append(el);store.ok=store.ok||{};const fait=store.ok[s.id]=store.ok[s.id]||{};
-    scen($('.quiz .qs',el),SC[s.id],n=>{fait[n]=1;if(SC[s.id].every((_,k)=>fait[k]))store.done[s.id]=1;save();progress()});
-    /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
-    if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
+/* aide-mémoire (onglet Aide-mémoire) : posé par le moteur du parcours (page.html) */
+function aideMem(){
   const b=CHM.bilan.html;
   /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
   const iA=b.indexOf('<h2>Aide-mémoire</h2>'),iT=b.indexOf('<h2>Le tour en une ligne</h2>');
   $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser ; les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
     +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html+'<h2>Mise en place</h2><p>Une liste à suivre boîte ouverte, rien à retenir : <a href="#apprendre" data-go="installer">Installer une partie</a> (onglet Apprendre, hors parcours).</p>';
-  toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
-    if(b.dataset.go)go(b.dataset.go)});
-  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};
-}
-function go(id){store.step=id;save();show();window.scrollTo(0,0)}
-function show(){
-  let id=store.step;if(!STEPS.some(s=>s.id===id))id=STEPS[0].id;
-  $$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  $$('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
-  $('#nav').classList.remove('open');
-}
-function progress(){
-  const n=STEPS.filter(s=>!s.hp&&store.done[s.id]).length;
-  $('#bar').style.width=(100*n/NP)+'%';
-  $('#barlabel').textContent=n+' étape'+(n>1?'s':'')+' sur '+NP+' terminée'+(n>1?'s':'');
-  $$('#toc a').forEach(a=>$('.tick',a).textContent=store.done[a.dataset.id]?'fait':'');
 }
 function labGuided(){
   const box=$('#guided');let G;
@@ -205,10 +168,11 @@ function labGuided(){
    ['Conquête','Choisir : payez 2 Population pour acquérir une Région ou un Vassal, OU payez 3 Population pour innover en Région ou Vassal.'],
    ['Progrès','Choisir : payez 3 Matériaux pour acquérir une Tradition ou un Civilisé, OU payez 5 Matériaux pour innover en Tradition ou Civilisé.'],
    ['Instabilités','Choisir : payez 1 Population OU défaussez 2 cartes OU payez 3 Matériaux. Si vous le faites, renvoyez cette carte dans la pile Instabilités.']];
-  const init=()=>{G={ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tentes'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
+  const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tentes'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
     hand:[{n:'Carpates',k:'reg'},{n:'Conquête',k:'conq'},{n:'Progrès',k:'prog'},{n:'Instabilités',k:'ins'},{n:'Instabilités',k:'ins'}],
     msg:'Vous jouez les Scythes, encore Barbares. Les Tentes sont déjà en jeu. Commencez par annoncer votre ordre.'};draw()};
-  const ok=t=>{G.good++;G.msg=t;G.cls='good'},ko=t=>{G.bad++;G.msg=t;G.cls='warn'},info=t=>{G.msg=t;G.cls=''};
+  /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
+  const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
   const payPop=n=>{if(G.pop+G.prog<n)return false;const u=Math.min(G.pop,n);G.pop-=u;G.prog-=n-u;return true};
   const payMat=n=>{if(G.mat+2*G.prog<n)return false;const u=Math.min(G.mat,n);G.mat-=u;G.prog-=Math.ceil((n-u)/2);return true};
   const drop=k=>{const i=G.hand.findIndex(c=>c.k===k);if(i>=0)G.hand.splice(i,1)};
@@ -239,7 +203,7 @@ function labGuided(){
     else if(!G.win)ko('Les Tentes répondent à un événement : « quand vous jouez une Région ». Elles s\'épuisent juste après avoir joué une Région, pas avant, ni après avoir fait autre chose.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('Vous posez un jeton Épuisé sur les Tentes : 1 Population de plus. La capacité répondait à la Région que vous venez de jouer.')}}
   function draw(){
-    box.innerHTML=`<p class="hint">Un vrai tour avec des cartes de départ des Scythes. Chaque geste est validé ou corrigé.</p>
+    box.innerHTML=`
     <div class="row gstat"><span>Actions : <b>${G.a}</b></span><span>Jetons Épuisé : <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck : <b>${G.deck}</b> cartes</span></div>
     <p><b>En jeu :</b> ${G.play.join(', ')}${G.tent?' (Tentes épuisées)':''}<br><b>En main :</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'aucune carte'}<br>
     <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la Région.</p>
@@ -268,8 +232,9 @@ function labGuided(){
       add('La première carte de ma pioche Nation rejoint ma défausse, je pose un jeton Épuisé en témoin, je mélange, puis je finis de piocher',()=>{G.ph='done';ok('Exactement. Vous piochez d\'abord les '+G.deck+' cartes restantes, puis la carte Nation entre dans votre défausse, vous mélangez et vous complétez votre main à 5.')},'pri');
       add('Je mélange ma défausse telle quelle',()=>ko('Vous oubliez la carte Nation : vous venez de récupérer vos jetons Épuisé, donc vous pouvez et dois en ajouter une avant de mélanger.'));
       add('Je pioche ce qui reste et je m\'arrête',()=>ko('Seul un effet « si possible » s\'arrête à un deck vide. Au Nettoyage, vous mélangez et vous continuez jusqu\'à 5 cartes.'))}
-    else{$('#gbtn').insertAdjacentHTML('beforebegin',`<p style="margin-top:10px"><b>Tour terminé.</b> ${G.good} geste${G.good>1?'s':''} validé${G.good>1?'s':''}, ${G.bad} corrigé${G.bad>1?'s':''}. Le joueur suivant commence, puis viendra le Solstice, où les Tentes vous laisseront rappeler une Région.</p>`);
-      add('Rejouer ce tour autrement',init,'pri')}}
+    else{const P=PARC.ps,E=G.err||[];$('#gbtn').insertAdjacentHTML('beforebegin',E.length?`<div class="out"><b>${P.bilanT}</b><ul class="bilan">${E.map(t=>`<li class="ko">✗ ${t}</li>`).join('')}</ul><p style="margin:8px 0 0">${P.revoir}</p></div>`:`<div class="out good">${P.bravo}</div>`);
+      if(!G.fini){G.fini=1;(E.length?IMP.rate:IMP.fin)('premier-tour')}
+      add(P.re,()=>{init()},'pri')}}
   init();
 }
 
@@ -400,7 +365,7 @@ function labNations(){
   $('#nats').innerHTML=NATS.map(n=>`<div class="nat"><h3>${n[0]}</h3><div class="meta"><span class="stars" aria-label="Complexité ${n[1]} sur 5">${'★'.repeat(n[1])}${'☆'.repeat(5-n[1])}</span> · ${n[2]}</div><p>${n[3]}</p>${n[4]?`<p><b>${n[4]}</b></p>`:''}</div>`).join('');
 }
 
-build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;window.IMP_TUTO={STEPS,go,cur:()=>STEPS.some(s=>s.id===store.step)?store.step:STEPS[0].id};
+lancerParcours();
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
  const EXTRA={'Décompte':'Fin de partie normale. Déclenché quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand Roi des rois est retournée face cachée ou par un effet de carte. En solo, aussi quand la pioche Dynastie de la C.I.V. est épuisée ou qu\'elle gagne Roi des rois. On termine la manche, on en joue une dernière, puis on compte les points.',

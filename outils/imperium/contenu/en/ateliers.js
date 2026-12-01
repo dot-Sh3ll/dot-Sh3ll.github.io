@@ -81,11 +81,6 @@ const GLO=[['Abandon','Put a Region in play into your discard pile. Resources on
 
 /* ---------- rendu général ---------- */
 const CHM=Object.fromEntries(CH.map(c=>[c.id,c]));
-const STEPS=[{id:'decouvrir',t:'Discover the game',ch:['depart','bases','cartes']},{id:'installer',t:'Set up a game',ch:['mise-en-place']},
- {id:'tour',t:'Playing your turn',ch:['tour','resoudre'],guided:true},{id:'marche',t:'The Market and your deck',ch:['marche','deck']},
- {id:'manche',t:'Round, Glory and end of the game',ch:['solstice','gloire','fin']},{id:'plus',t:'Variants and solo',ch:['variantes','solo']}];
-/* hors parcours : l'installation et les variantes passent après le parcours, hors de la progression (mêmes identifiants) */
-STEPS.forEach(s=>{if(s.id==='installer'||s.id==='plus')s.hp=1});STEPS.sort((a,b)=>(a.hp||0)-(b.hp||0));const NP=STEPS.filter(s=>!s.hp).length;
 const SC={
 decouvrir:[
  {s:'You must Pay 4 Materials. Your reserve: 2 Materials, 3 Population, 1 Progress.',q:'How do you pay this cost?',a:1,o:[
@@ -159,45 +154,13 @@ plus:[
  {s:'Solo game. There is one Unrest left in the pile. A Market card would earn you lots of points, with an Unrest under it.',q:'Do you acquire it?',a:1,o:[
   ['Yes, points first','The replacement card would take the last Unrest: Collapse, and in solo that is an automatic loss.'],
   ['No','Against the Bot, a Collapse makes you lose whatever the Unrest split. Return some Unrest first, or Innovate.']]}]};
-function scen(box,list,ok){list.forEach((q,n)=>{const d=document.createElement('div');d.className='q';
-  d.innerHTML=`<div class="sit">${q.s}</div><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="why"></div>`;box.append(d);
-  $$('button',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('button',d).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(i===q.a?'right':'wrong');
-    $('.why',d).innerHTML=(i===q.a?'<b>Good choice.</b> ':'<b>Not the best choice.</b> ')+q.o[i][1];if(i===q.a&&ok)ok(n)})})}
-function build(){
-  const toc=$('#toc'),main=$('#main');
-  STEPS.forEach((s,i)=>{
-    const li=document.createElement('li');li.innerHTML=`<a href="#apprendre" data-id="${s.id}"><span class="n">${s.hp?'':i+1}</span><span>${s.t}</span><span class="tick"></span></a>`;if(s.hp&&!STEPS[i-1].hp){const h=document.createElement('li');h.className='hp';h.textContent='Extras';toc.append(h)}toc.append(li);
-    const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;
-    el.innerHTML=`<div class="eyebrow">${s.hp?'Extras':`Step ${i+1} of ${NP}`}</div><h1>${s.t}</h1>${s.hp?`<p class="hpnote">Extra: read this step when you need it, with the box open. It does not count towards your progress.</p>`:''}${!s.hp&&i?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One or two situations taken from the previous steps. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p><div class="qs"></div></div>`:''}`+s.ch.map(id=>(s.ch.length>1?`<h2 class="chh">${CHM[id].t}</h2>`:'')+CHM[id].html).join('')
-      +(s.guided?'<h2 class="chh">A full guided turn</h2><div class="lab" id="guided"></div>':'')
-      +`<div class="quiz"><h2>What do you do?</h2><div class="qs"></div>${s.hp?'':`<p class="regle-fin">A step is completed once each situation above has received its right answer. You can also skip ahead.</p>`}</div><div class="endnav">${i?`<button type="button" data-go="${STEPS[i-1].id}">Previous step</button>`:'<span></span>'}
-      ${i<STEPS.length-1?`<button type="button" class="pri"${i===NP-1?' data-fin':''} data-go="${STEPS[i+1].id}">${i===NP-1?'Extras: set up a game':'Next step'}</button>`:'<span></span>'}</div>`;
-    main.append(el);store.ok=store.ok||{};const fait=store.ok[s.id]=store.ok[s.id]||{};
-    scen($('.quiz .qs',el),SC[s.id],n=>{fait[n]=1;if(SC[s.id].every((_,k)=>fait[k]))store.done[s.id]=1;save();progress()});
-    /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
-    if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
+/* aide-mémoire (onglet Aide-mémoire) : posé par le moteur du parcours (page.html) */
+function aideMem(){
   const b=CHM.bilan.html;
   /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
   const iA=b.indexOf('<h2>Reference</h2>'),iT=b.indexOf('<h2>The turn in one line</h2>');
   $('#aide').innerHTML='<h1>Reference</h1><h2>Your turn</h2>'+b.slice(iT+29)+'<h2>Don\'t forget</h2><ul class="quand"><li><b>When your turn ends (Cleanup)</b>: place 1 Progress from the supply on a Market card, take your tokens back, discard what you like, draw to 5.</li><li><b>When a card leaves the Market</b>: refill it at once: it always holds 5 cards.</li><li><b>When you Acquire a card other than a Region from the Exile pile</b>: you must also Recover an Unrest.</li><li><b>When all players have played (Solstice)</b>: no Action and no Exhaust ability; Solstice effects resolve simultaneously.</li></ul><h2>The twelve reminders</h2>'+b.slice(iA+18,iT)
     +'<h2>All keywords</h2>'+CHM['mots-cles'].html+'<h2>The eight Classics nations</h2>'+CHM.nations.html+'<h2>Setup</h2><p>A list to follow with the box open, nothing to memorise: <a href="#apprendre" data-go="installer">Set up a game</a> (Learn tab, extras).</p>';
-  toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
-    if(b.dataset.go)go(b.dataset.go)});
-  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?'Hide contents':'Show contents'};
-}
-function go(id){store.step=id;save();show();window.scrollTo(0,0)}
-function show(){
-  let id=store.step;if(!STEPS.some(s=>s.id===id))id=STEPS[0].id;
-  $$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  $$('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
-  $('#nav').classList.remove('open');
-}
-function progress(){
-  const n=STEPS.filter(s=>!s.hp&&store.done[s.id]).length;
-  $('#bar').style.width=(100*n/NP)+'%';
-  $('#barlabel').textContent=n+' step'+(n===1?'':'s')+' of '+NP+' completed';
-  $$('#toc a').forEach(a=>$('.tick',a).textContent=store.done[a.dataset.id]?'done':'');
 }
 function labGuided(){
   const box=$('#guided');let G;
@@ -205,10 +168,11 @@ function labGuided(){
    ['Conquer','Choose: pay 2 Population to acquire a Region or a Tributary, OR pay 3 Population to innovate a Region or Tributary.'],
    ['Progress','Choose: pay 3 Materials to acquire a Tradition or a Civilised, OR pay 5 Materials to innovate a Tradition or Civilised.'],
    ['Unrest','Choose: pay 1 Population OR discard 2 cards OR pay 3 Materials. If you do, return this card to the Unrest pile.']];
-  const init=()=>{G={ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tents'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
+  const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tents'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
     hand:[{n:'Carpathians',k:'reg'},{n:'Conquer',k:'conq'},{n:'Progress',k:'prog'},{n:'Unrest',k:'ins'},{n:'Unrest',k:'ins'}],
     msg:'You play the Scythians, still Barbarians. The Tents are already in play. Start by announcing your order.'};draw()};
-  const ok=t=>{G.good++;G.msg=t;G.cls='good'},ko=t=>{G.bad++;G.msg=t;G.cls='warn'},info=t=>{G.msg=t;G.cls=''};
+  /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
+  const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
   const payPop=n=>{if(G.pop+G.prog<n)return false;const u=Math.min(G.pop,n);G.pop-=u;G.prog-=n-u;return true};
   const payMat=n=>{if(G.mat+2*G.prog<n)return false;const u=Math.min(G.mat,n);G.mat-=u;G.prog-=Math.ceil((n-u)/2);return true};
   const drop=k=>{const i=G.hand.findIndex(c=>c.k===k);if(i>=0)G.hand.splice(i,1)};
@@ -239,7 +203,7 @@ function labGuided(){
     else if(!G.win)ko('The Tents respond to an event: "when you play a Region". They are exhausted right after playing a Region, not before, nor after doing something else.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('You place an Exhaust token on the Tents: 1 more Population. The ability responded to the Region you just played.')}}
   function draw(){
-    box.innerHTML=`<p class="hint">A real turn with the Scythians' starting cards. Each move is approved or corrected.</p>
+    box.innerHTML=`
     <div class="row gstat"><span>Actions: <b>${G.a}</b></span><span>Exhaust tokens: <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck: <b>${G.deck}</b> cards</span></div>
     <p><b>In play:</b> ${G.play.join(', ')}${G.tent?' (Tents exhausted)':''}<br><b>In hand:</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'no cards'}<br>
     <b>Market:</b> Tributary, Tradition, Civilised (${G.civ} Progress on it), Tradition, Region. An Unrest under each card except the Region.</p>
@@ -268,8 +232,9 @@ function labGuided(){
       add('The top card of my Nation deck joins my discard pile, I place an Exhaust token as a marker, I shuffle, then I finish drawing',()=>{G.ph='done';ok('Exactly. You first draw the '+G.deck+' remaining cards, then the Nation card enters your discard pile, you shuffle and fill your hand up to 5.')},'pri');
       add('I shuffle my discard pile as it is',()=>ko('You forget the Nation card: you just took back your Exhaust tokens, so you can and must add one before shuffling.'));
       add('I draw what is left and stop',()=>ko('Only an "if possible" effect stops at an empty deck. At Cleanup, you shuffle and keep going up to 5 cards.'))}
-    else{$('#gbtn').insertAdjacentHTML('beforebegin',`<p style="margin-top:10px"><b>Turn over.</b> ${G.good} geste${G.good>1?'s':''} approved${G.good>1?'s':''}, ${G.bad} corrected${G.bad>1?'s':''}. The next player starts, then comes the Solstice, where the Tents will let you recall a Region.</p>`);
-      add('Replay this turn differently',init,'pri')}}
+    else{const P=PARC.ps,E=G.err||[];$('#gbtn').insertAdjacentHTML('beforebegin',E.length?`<div class="out"><b>${P.bilanT}</b><ul class="bilan">${E.map(t=>`<li class="ko">✗ ${t}</li>`).join('')}</ul><p style="margin:8px 0 0">${P.revoir}</p></div>`:`<div class="out good">${P.bravo}</div>`);
+      if(!G.fini){G.fini=1;(E.length?IMP.rate:IMP.fin)('premier-tour')}
+      add(P.re,()=>{init()},'pri')}}
   init();
 }
 
@@ -400,7 +365,7 @@ function labNations(){
   $('#nats').innerHTML=NATS.map(n=>`<div class="nat"><h3>${n[0]}</h3><div class="meta"><span class="stars" aria-label="Complexity ${n[1]} of 5">${'★'.repeat(n[1])}${'☆'.repeat(5-n[1])}</span> · ${n[2]}</div><p>${n[3]}</p>${n[4]?`<p><b>${n[4]}</b></p>`:''}</div>`).join('');
 }
 
-build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;window.IMP_TUTO={STEPS,go,cur:()=>STEPS.some(s=>s.id===store.step)?store.step:STEPS[0].id};
+lancerParcours();
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
  const EXTRA={'Countdown':'Normal end of the game. Triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by a card effect. In solo, also when the Bot\'s Dynasty deck runs out or it gains King of Kings. Finish the round, play one last round, then count the points.',

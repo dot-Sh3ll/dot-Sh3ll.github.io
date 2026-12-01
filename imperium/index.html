@@ -77,6 +77,7 @@ nav a:hover{background:var(--sunk)}
 nav a.on{background:var(--accent);color:var(--accent-ink)}
 nav a .n{font-variant-numeric:tabular-nums;font-size:12px;width:20px;color:var(--muted);flex:none}
 nav a.on .n{color:inherit}
+nav a .n:empty{visibility:hidden}
 nav a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
 nav a.on .tick{color:inherit}
 .part{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 8px 4px}
@@ -149,6 +150,51 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .q .opts button.right{background:var(--ok-soft);border-color:var(--ok)}
 .q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .q .why{font-size:15px;margin-top:6px;color:var(--muted)}
+.pos{font-size:14px;color:var(--muted);margin:-4px 0 6px}.pos b{color:var(--ink)}
+.piege{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:16px}
+.piege b{color:var(--bad)}.piege span{display:block;margin-top:4px}
+details.plus{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:16px 0;background:var(--surface)}
+details.plus summary{cursor:pointer;font-weight:700}
+.rappel{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;margin:14px 0;background:var(--surface)}
+.rappel-t{font-weight:700;margin:0}.rappel-p{font-size:14px;color:var(--muted);margin:2px 0 0}
+.sit{background:var(--sunk);border-radius:6px;padding:8px 12px;margin:0 0 6px;font-size:15px}
+.defi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--gold);border-radius:8px;padding:10px 14px;margin:14px 0;background:var(--gold-soft);font-size:15px}
+.defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
+.pause{font-size:15px;color:var(--muted);font-style:italic;margin-top:24px}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0}ul.bilan li{padding:5px 0;border-bottom:1px solid var(--line)}
+ul.bilan li.ok{color:var(--ok)}ul.bilan li.ko{color:var(--ink)}
+.row.choix{flex-direction:column;align-items:stretch}.row.choix button{text-align:left}
+button.ghost{background:none;border:1px solid var(--line);font-size:13px;padding:2px 8px}
+.small{font-size:13px}.muted{color:var(--muted)}
+nav li.tpart button{width:100%;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:8px;margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700}
+nav li.tpart button:hover{background:var(--sunk)}nav li.tpart .pn{text-transform:none;letter-spacing:0}
+.nd{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:0 0 10px;font-size:13px}
+.nd .hl{outline:3px solid var(--gold);outline-offset:1px;border-radius:6px}
+.nd-r1{display:flex;flex-wrap:wrap;gap:8px}
+.nd-etat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;gap:3px;min-width:170px}
+.nd-bar{font-size:12px;color:var(--muted)}.nd-row{display:flex;gap:6px;align-items:center}
+.nd-tk{display:inline-flex;gap:3px}.nd-tk i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.nd-tk.a i{background:var(--gold)}.nd-tk.e i{background:var(--vas);border-radius:50%}
+.nd-res{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.nd-r{color:#fff;border-radius:6px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;font-size:12px}.nd-r b{font-size:20px;line-height:1}
+.nd-z{display:flex;gap:8px;align-items:flex-start}.nd-l{flex:none;width:72px;font-size:12px;color:var(--muted);padding-top:6px}
+.nd-cs{display:flex;flex-wrap:wrap;gap:6px}
+.nd-c{position:relative;color:#fff;border-radius:6px;padding:5px 8px;min-width:74px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.nd-c small{font-weight:400;font-size:11px;opacity:.95}.nd-c .nd-sous{background:rgba(0,0,0,.25);border-radius:3px;padding:0 4px}
+.nd-ep::after{content:"";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--vas);border:2px solid var(--surface)}
+.c-reg-b{background:var(--reg)}.c-tra-b{background:var(--tra)}.c-civ-b{background:var(--civ)}.c-vas-b{background:var(--vas)}.c-ren-b{background:var(--ren)}.c-ins-b{background:var(--ins)}.c-x-b{background:var(--muted)}
+.nd-v{color:var(--muted);padding-top:6px}
+.nd-piles{display:flex;flex-wrap:wrap;gap:14px;padding:4px 6px}.nd-piles b{font-size:16px}
+.nd-mkz{flex-wrap:wrap}.nd-mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1;min-width:0}
+.nd-m{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;font-size:12px;min-height:66px}
+.nd-m i{font-style:normal;color:#fff;font-size:11px;padding:2px 5px}.nd-m b{padding:3px 5px;font-size:12px}.nd-m em{font-style:normal;color:var(--prog);padding:0 5px;letter-spacing:1px}
+.nd-m u{text-decoration:none;background:var(--ins);color:#fff;font-size:11px;padding:1px 5px;margin-top:auto}
+.nd-mv{align-items:center;justify-content:center;color:var(--muted)}
+.nd-slots{flex-basis:100%;font-size:11px;color:var(--muted);padding-left:80px}
+.nd-leg{font-size:12px;color:var(--muted);margin:0}
+.mini-carte{border:2px solid var(--ink);border-radius:10px;background:var(--surface);max-width:330px;margin:0 0 10px;overflow:hidden}
+.mini-carte .mc-t{padding:14px;font-size:16px;border-bottom:1px solid var(--line)}.mini-carte .mc-r{padding:8px 14px;font-size:14px;color:var(--muted);background:var(--sunk)}
+@media (max-width:640px){.nd-l{width:auto;flex-basis:100%;padding:0}.nd-z{flex-wrap:wrap}.nd-mk{grid-template-columns:repeat(3,minmax(0,1fr))}.nd-slots{padding-left:0}.defi{flex-direction:column;align-items:flex-start}}
 .endnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:34px}
 input[type=number],input[type=search],select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 input[type=number]{width:74px}
@@ -643,12 +689,12 @@ const save=()=>{try{localStorage.setItem('imperium-tuto',JSON.stringify(store))}
 /* ---------- contenu des chapitres ---------- */
 const CH=[
 {id:'depart',part:'Découvrir',t:'Avant de jouer',html:`
-<p class="lead">Votre livret est celui d'Imperium Horizons, votre boîte est Imperium Antique. Bonne nouvelle : les règles de base sont les mêmes, et le livret Horizons est la version la plus claire et la plus à jour. Ce tutoriel vous apprend tout ce qui sert avec Antique et vous dit quoi laisser de côté.</p>
-<h2>Le but du jeu</h2>
-<p>Vous dirigez une nation antique représentée par un paquet de cartes qui grossit et se transforme au fil de la partie. La partie se termine de deux façons :</p>
+<!--f:livret--><p class="lead">Votre livret est celui d'Imperium Horizons, votre boîte est Imperium Antique. Bonne nouvelle : les règles de base sont les mêmes, et le livret Horizons est la version la plus claire et la plus à jour. Ce tutoriel vous apprend tout ce qui sert avec Antique et vous dit quoi laisser de côté.</p>
+<!--f:h-but--><h2>Le but du jeu</h2>
+<!--f:but--><p>Vous dirigez une nation antique représentée par un paquet de cartes qui grossit et se transforme au fil de la partie. La partie se termine de deux façons :</p>
 <ul><li><b>Décompte</b> (le cas normal) : le joueur qui totalise le plus de points de victoire gagne.</li>
 <li><b>Effondrement</b> (plus rare) : la pile ${R.ins} est vide, la partie s'arrête net et le joueur qui possède le moins de cartes ${R.ins} gagne.</li></ul>
-<h2>Ce qui s'applique à votre boîte</h2>
+<!--f:boite--><h2>Ce qui s'applique à votre boîte</h2>
 <div class="tw"><table>
 <tr><th>Vous utilisez</th><th>Vous ignorez avec Antique seul</th></tr>
 <tr><td>Tout le déroulement du jeu : les trois ordres, le Nettoyage, le mélange de la défausse, le Solstice, la fin de partie.</td><td>Les encadrés bleus du livret : extension Routes commerciales, ressource Biens, mots-clés Marchander, Commercer et Profit.</td></tr>
@@ -656,18 +702,18 @@ const CH=[
 <tr><td>Le mode Solo contre la C.I.V. et les variantes (encadrés roses et pages dédiées).</td><td>Les 49 cartes de remplacement : elles se trouvent dans la boîte Horizons. Vos cartes d'origine restent jouables.</td></tr>
 <tr><td>Les 8 nations d'Antique : Carthaginois, Celtes, Grecs, Macédoniens, Perses, Romains, Scythes, Vikings.</td><td>Les cartes marquées des icônes d'extension, les plateaux et jetons propres à Horizons si votre boîte n'en contient pas.</td></tr>
 </table></div>
-<h2>Comment suivre ce tutoriel</h2>
-<p>Six étapes, du plus fondamental au plus pointu. Chacune contient des mini-jeux et se termine par des mises en situation. Votre progression est gardée dans ce navigateur. Après l'étape 5, vous savez jouer.</p>`,
+<!--f:suivre--><h2>Comment suivre ce tutoriel</h2>
+<p>Sept chapitres, du plus fondamental au plus pointu. Chaque étape se termine par des questions, chaque chapitre par un exercice sans aide. Votre progression est gardée dans ce navigateur. Après le chapitre 2, vous savez jouer un tour ; après le chapitre 7, une partie entière.</p>`,
 quiz:[{q:'Avec la boîte Antique seule, que faites-vous des encadrés bleus du livret Horizons ?',o:['Je les applique tous','Je les ignore : ils concernent l\'extension Routes commerciales','Je les applique seulement à deux joueurs'],a:1,w:'Les encadrés bleus ne concernent que l\'extension Routes commerciales, dont le matériel est dans la boîte Horizons.'},
 {q:'Une partie se termine par un Effondrement. Qui gagne ?',o:['Le joueur qui a le plus de points','Le joueur qui a le moins de cartes Instabilités','Le joueur qui a déclenché l\'Effondrement'],a:1,w:'On compte les Instabilités de chacun ; le plus petit total l\'emporte. Les points ne servent qu\'à départager une égalité.'}]},
 
 {id:'bases',part:'Découvrir',t:'Les cinq idées du jeu',html:`
-<p class="lead">Imperium repose sur cinq idées simples. Si vous les avez en tête, le reste des règles se déduit presque tout seul.</p>
-<h2>1. Votre deck tourne, et il grandit</h2>
-<p>Vous commencez avec une dizaine de cartes. À la fin de chaque tour vous refaites votre main. Quand votre deck est vide, vous mélangez votre défausse pour en refaire un, et à ce moment-là une nouvelle carte de votre nation s'y ajoute : d'abord les cartes de votre <b>pioche Nation</b>, puis votre carte <b>Avènement</b> (qui vous fait passer de Barbare à Empire ; chez les Vikings, c'est le Zénith, qui déclenche la fin de partie), puis vos cartes <b>Développement</b>, que vous devez payer. Faire tourner votre deck vite, c'est faire évoluer votre nation.</p>
-<h2>2. Trois ressources</h2>
-<p>${R.mat}, ${R.pop} et ${R.prog}. Elles viennent surtout de vos cartes ${R.reg} en jeu. Elles sont soit dans le stock commun, soit dans votre réserve, soit posées sur des cartes. Une ressource posée sur une carte ne peut ni être dépensée ni être déplacée, et ne compte pas au score, sauf si une carte dit le contraire. Les jetons ne sont pas limités.</p>
-<div class="lab"><h3>Mini-jeu : puis-je payer ?</h3>
+<!--f:intro--><p class="lead">Imperium repose sur cinq idées simples. Si vous les avez en tête, le reste des règles se déduit presque tout seul.</p>
+<!--f:h-deck--><h2>1. Votre deck tourne, et il grandit</h2>
+<!--f:deck--><p>Vous commencez avec une dizaine de cartes. À la fin de chaque tour vous refaites votre main. Quand votre deck est vide, vous mélangez votre défausse pour en refaire un, et à ce moment-là une nouvelle carte de votre nation s'y ajoute : d'abord les cartes de votre <b>pioche Nation</b>, puis votre carte <b>Avènement</b> (qui vous fait passer de Barbare à Empire ; chez les Vikings, c'est le Zénith, qui déclenche la fin de partie), puis vos cartes <b>Développement</b>, que vous devez payer. Faire tourner votre deck vite, c'est faire évoluer votre nation.</p>
+<!--f:h-res--><h2>2. Trois ressources</h2>
+<!--f:res--><p>${R.mat}, ${R.pop} et ${R.prog}. Elles viennent surtout de vos cartes ${R.reg} en jeu. Elles sont soit dans le stock commun, soit dans votre réserve, soit posées sur des cartes. Une ressource posée sur une carte ne peut ni être dépensée ni être déplacée, et ne compte pas au score, sauf si une carte dit le contraire. Les jetons ne sont pas limités.</p>
+<!--f:lab-pay--><div class="lab"><h3>Mini-jeu : puis-je payer ?</h3>
 <p class="hint">Quand un effet dit Payer, le Progrès peut remplacer d'autres ressources : 1 Progrès vaut 1 Population, ou 2 Matériaux (sans rendu de monnaie). L'inverse n'existe pas. Réglez votre réserve et le coût.</p>
 <div class="row">
 <label class="f" for="pm">Mes Matériaux<input type="number" id="pm" min="0" value="3"></label>
@@ -676,28 +722,28 @@ quiz:[{q:'Avec la boîte Antique seule, que faites-vous des encadrés bleus du l
 <label class="f" for="pc">Coût à payer<input type="number" id="pc" min="1" value="5"></label>
 <label class="f" for="pt">en<select id="pt"><option value="m">Matériaux</option><option value="p">Population</option><option value="g">Progrès</option></select></label>
 </div><div class="out" id="payout"></div></div>
-<h2>3. Actions et jetons Épuisé</h2>
-<p>À votre tour vous disposez en général de <b>3 jetons Action</b> et de <b>5 jetons Épuisé</b>, posés sur votre carte État. Une Action sert le plus souvent à jouer une carte de votre main. Un jeton Épuisé se pose sur une carte restée en jeu pour activer sa capacité Épuiser, une fois par tour et par carte. Tout revient sur votre carte État pendant votre Nettoyage.</p>
-<h2>4. Gagner de nouvelles cartes</h2>
-<p>Les nouvelles cartes arrivent presque toujours dans votre main. <b>Acquérir</b> une carte du Marché vous donne aussi la carte ${R.ins} glissée dessous. <b>Innover</b> vous donne la carte sans l'Instabilité. D'autres effets (Récupérer, Trouver) vont chercher des cartes ailleurs.</p>
-<h2>5. Renommée et Gloire</h2>
-<p>Les cartes ${R.ren} sont les plus riches en points. On les obtient surtout avec la carte <b>Gloire</b>, qui oblige à Abandonner trois Régions en jeu. Rejouer ces Régions coûte des Actions : chaque Gloire se paie en tempo.</p>
-<h2>Les zones d'un joueur</h2>
-<div class="lab"><h3>Mini-jeu : à quoi sert chaque zone ?</h3><p class="hint">Cliquez sur une zone.</p>
+<!--f:h-act--><h2>3. Actions et jetons Épuisé</h2>
+<!--f:act--><p>À votre tour vous disposez en général de <b>3 jetons Action</b> et de <b>5 jetons Épuisé</b>, posés sur votre carte État. Une Action sert le plus souvent à jouer une carte de votre main. Un jeton Épuisé se pose sur une carte restée en jeu pour activer sa capacité Épuiser, une fois par tour et par carte. Tout revient sur votre carte État pendant votre Nettoyage.</p>
+<!--f:h-gagner--><h2>4. Gagner de nouvelles cartes</h2>
+<!--f:gagner--><p>Les nouvelles cartes arrivent presque toujours dans votre main. <b>Acquérir</b> une carte du Marché vous donne aussi la carte ${R.ins} glissée dessous. <b>Innover</b> vous donne la carte sans l'Instabilité. D'autres effets (Récupérer, Trouver) vont chercher des cartes ailleurs.</p>
+<!--f:h-ren--><h2>5. Renommée et Gloire</h2>
+<!--f:ren--><p>Les cartes ${R.ren} sont les plus riches en points. On les obtient surtout avec la carte <b>Gloire</b>, qui oblige à Abandonner trois Régions en jeu. Rejouer ces Régions coûte des Actions : chaque Gloire se paie en tempo.</p>
+<!--f:h-zones--><h2>Les zones d'un joueur</h2>
+<!--f:lab-zones--><div class="lab"><h3>Mini-jeu : à quoi sert chaque zone ?</h3><p class="hint">Cliquez sur une zone.</p>
 <div class="zones" id="zones"></div><div class="out" id="zout">Choisissez une zone pour lire son rôle.</div></div>`,
 quiz:[{q:'Vous devez Payer 4 Matériaux. Vous avez 2 Matériaux et 1 Progrès. Pouvez-vous payer ?',o:['Non, il manque 2 Matériaux','Oui : 2 Matériaux + 1 Progrès qui vaut 2 Matériaux','Oui, mais seulement si j\'ai aussi de la Population'],a:1,w:'Pour un coût en Matériaux, chaque Progrès dépensé compte comme 2 Matériaux.'},
 {q:'Deux jetons Progrès sont posés sur une de vos cartes en jeu. Pouvez-vous les dépenser ?',o:['Oui, librement','Non : les ressources posées sur des cartes ne servent pas à payer','Oui, mais uniquement pendant le Solstice'],a:1,w:'Seules les ressources de votre réserve servent à Payer ou à être Déplacées.'},
 {q:'Quand une carte de votre nation s\'ajoute-t-elle à votre deck ?',o:['À chaque début de tour','Quand je mélange ma défausse pour refaire mon deck','Quand j\'achète une carte au Marché'],a:1,w:'C\'est le mélange de la défausse qui fait entrer une carte Nation, puis l\'Avènement, puis les Développements.'}]},
 
 {id:'cartes',part:'Découvrir',t:'Lire une carte',html:`
-<p class="lead">Tout ce qu'une carte fait est écrit dessus. Encore faut-il savoir où regarder. Cliquez sur les pastilles numérotées.</p>
-<div class="lab"><h3>Mini-jeu : anatomie d'une carte</h3>
+<!--f:lab-intro--><p class="lead">Tout ce qu'une carte fait est écrit dessus. Encore faut-il savoir où regarder. Cliquez sur les pastilles numérotées.</p>
+<!--f:lab-anat--><div class="lab"><h3>Mini-jeu : anatomie d'une carte</h3>
 <div class="anat"><div class="card" id="card">
 <div class="band">Nom de la carte</div><div class="art"></div>
 <div class="txt"><b>Épuiser :</b> Payez 1 Population pour gagner 2 Matériaux.<br><i>Coût de Développement : 3 Matériaux</i></div>
 </div>
 <div><div class="out" id="cout">Treize éléments à découvrir.</div></div></div></div>
-<h2>Les catégories</h2>
+<!--f:cat--><h2>Les catégories</h2>
 <div class="tw"><table>
 <tr><td>${R.reg}</td><td>Les territoires de votre nation. Une Région ne produit que lorsqu'elle est en jeu devant vous.</td></tr>
 <tr><td>${R.tra}</td><td>Coutumes et savoir-faire anciens.</td></tr>
@@ -707,12 +753,12 @@ quiz:[{q:'Vous devez Payer 4 Matériaux. Vous avez 2 Matériaux et 1 Progrès. P
 <tr><td>${R.ins}</td><td>Désordre intérieur. Aucune utilité : elles encombrent votre deck.</td></tr>
 <tr><td><b>Puissance</b></td><td>La carte unique qui définit votre nation. L'Histoire s'archive dessous.</td></tr>
 </table></div>
-<h2>Les quatre sortes de points de victoire</h2>
+<!--f:points--><h2>Les quatre sortes de points de victoire</h2>
 <ul><li><b>Valeur fixe</b> : la carte vaut le nombre indiqué.</li>
 <li><b>Valeur conditionnelle</b> (icône avec un point d'interrogation) : le nombre indiqué si la condition est remplie, sinon zéro.</li>
 <li><b>Valeur variable</b> (icône avec une étoile) : dépend de ce que vous possédez, avec un <b>plafond de 10 points par carte</b>, y compris pour votre carte Puissance.</li>
 <li><b>Valeur négative</b> : la carte vous retire des points.</li></ul>
-<div class="note"><b>Icônes d'État.</b> Une carte marquée Barbare ne se joue de votre main que si votre carte État montre la face Barbare ; même logique pour Empire. Mais vous pouvez l'Acquérir ou l'Innover quel que soit votre État, et si elle est déjà en jeu vous pouvez toujours utiliser sa capacité Épuiser.</div>`,
+<!--f:etat--><div class="note"><b>Icônes d'État.</b> Une carte marquée Barbare ne se joue de votre main que si votre carte État montre la face Barbare ; même logique pour Empire. Mais vous pouvez l'Acquérir ou l'Innover quel que soit votre État, et si elle est déjà en jeu vous pouvez toujours utiliser sa capacité Épuiser.</div>`,
 quiz:[{q:'Une carte à valeur variable devrait vous rapporter 14 points d\'après son texte. Combien marquez-vous ?',o:['14','10','7'],a:1,w:'Une carte à points variables ne rapporte jamais plus de 10 points.'},
 {q:'Vous êtes Empire et une carte Barbare est restée dans votre zone de jeu. Sa capacité Épuiser est-elle utilisable ?',o:['Oui','Non, elle est bloquée','Seulement une fois dans la partie'],a:0,w:'L\'icône d\'État limite le fait de jouer la carte depuis votre main, pas l\'usage d\'une carte déjà en jeu.'}]},
 
@@ -727,17 +773,17 @@ quiz:[{q:'Sous quelles cartes du Marché glisse-t-on une carte Instabilités ?',
 {q:'Où se place votre carte Avènement ?',o:['Dans votre main de départ','Tout en bas de votre pioche Nation, face visible','Dans la zone de Développement'],a:1,w:'La pioche Nation est posée en travers sur l\'Avènement, qui sera donc la dernière carte à en sortir.'}]},
 
 {id:'tour',part:'Jouer',t:'Votre tour : trois ordres',html:`
-<p class="lead">À votre tour vous annoncez un seul ordre parmi trois, vous le résolvez, puis vous faites votre Nettoyage. Le joueur à gauche du jeton Solstice ouvre la manche et on tourne dans le sens horaire.</p>
-<div class="lab"><h3>Mini-jeu : les trois ordres</h3><div class="tabs" id="ordtabs"></div><div id="ordout"></div></div>
-<h2>Actions et capacités Épuiser en pratique</h2>
-<ul><li><b>Faire une Action</b> : retirez un jeton Action de votre carte État. Plus de jeton, plus d'Action, sauf Action gratuite.</li>
-<li><b>Jouer une carte</b> : résolvez son texte autant que possible, puis mettez-la dans votre défausse, sauf si elle dit d'aller ailleurs. Les cartes permanentes (icône en entête) restent en jeu devant vous.</li>
-<li>Une carte dont le texte commence par <b>Épuiser</b>, <b>Passif</b> ou <b>Solstice</b> ne fait rien au moment où vous la posez : c'est une carte permanente dont l'effet servira plus tard.</li>
-<li><b>Épuiser</b> : déplacez un jeton Épuisé de votre carte État sur une carte en jeu (ou sur votre carte Puissance) qui n'en porte pas encore, puis résolvez le texte qui suit le mot Épuiser. Si la capacité a un coût que vous ne pouvez pas payer, vous ne pouvez pas l'utiliser.</li>
-<li>Certaines capacités Épuiser répondent à un événement (« lorsque… »). Elles se résolvent juste après la phrase qui les a déclenchées, avant la phrase suivante.</li>
-<li><b>Action gratuite</b> : la carte se joue sans jeton Action, même s'il ne vous en reste plus. Une même carte ne peut être jouée ainsi qu'une fois par tour. Gratuit ne veut pas dire sans coût : les coûts écrits sur la carte restent dus.</li>
-<li><b>Gagner une Action</b> : prenez un jeton Action du stock, même si vous dépassez trois. Vous revenez à trois au Nettoyage.</li></ul>
-<div class="lab"><h3>Simulateur : compteur de jetons</h3><p class="hint">Simulez un tour d'Activation et regardez ce que chaque geste consomme.</p>
+<!--f:intro--><p class="lead">À votre tour vous annoncez un seul ordre parmi trois, vous le résolvez, puis vous faites votre Nettoyage. Le joueur à gauche du jeton Solstice ouvre la manche et on tourne dans le sens horaire.</p>
+<!--f:lab-ordres--><div class="lab"><h3>Mini-jeu : les trois ordres</h3><div class="tabs" id="ordtabs"></div><div id="ordout"></div></div>
+<!--f:h-pratique--><h2>Actions et capacités Épuiser en pratique</h2>
+<!--f:action|ul--><ul><li><b>Faire une Action</b> : retirez un jeton Action de votre carte État. Plus de jeton, plus d'Action, sauf Action gratuite.</li>
+<!--f:jouer|ul--><li><b>Jouer une carte</b> : résolvez son texte autant que possible, puis mettez-la dans votre défausse, sauf si elle dit d'aller ailleurs. Les cartes permanentes (icône en entête) restent en jeu devant vous.</li>
+<!--f:perm|ul--><li>Une carte dont le texte commence par <b>Épuiser</b>, <b>Passif</b> ou <b>Solstice</b> ne fait rien au moment où vous la posez : c'est une carte permanente dont l'effet servira plus tard.</li>
+<!--f:epuiser|ul--><li><b>Épuiser</b> : déplacez un jeton Épuisé de votre carte État sur une carte en jeu (ou sur votre carte Puissance) qui n'en porte pas encore, puis résolvez le texte qui suit le mot Épuiser. Si la capacité a un coût que vous ne pouvez pas payer, vous ne pouvez pas l'utiliser.</li>
+<!--f:lorsque|ul--><li>Certaines capacités Épuiser répondent à un événement (« lorsque… »). Elles se résolvent juste après la phrase qui les a déclenchées, avant la phrase suivante.</li>
+<!--f:gratuite|ul--><li><b>Action gratuite</b> : la carte se joue sans jeton Action, même s'il ne vous en reste plus. Une même carte ne peut être jouée ainsi qu'une fois par tour. Gratuit ne veut pas dire sans coût : les coûts écrits sur la carte restent dus.</li>
+<!--f:gagner|ul--><li><b>Gagner une Action</b> : prenez un jeton Action du stock, même si vous dépassez trois. Vous revenez à trois au Nettoyage.</li></ul>
+<!--f:lab-jetons--><div class="lab"><h3>Simulateur : compteur de jetons</h3><p class="hint">Simulez un tour d'Activation et regardez ce que chaque geste consomme.</p>
 <p>Actions : <span class="tok" id="tkA"></span> &nbsp; Épuisé : <span class="tok" id="tkE"></span></p>
 <div class="row" id="tkbtn"></div><div class="out" id="tkout">Vous commencez avec 3 Actions et 5 jetons Épuisé.</div></div>`,
 quiz:[{q:'Votre main ne contient que des Instabilités et des cartes injouables. Vous voulez une bonne carte Tradition visible au Marché, sans prendre l\'Instabilité dessous. Quel ordre ?',o:['Activation','Recherche','Pacification'],a:1,w:'Recherche : vous défaussez votre main et vous Innovez une carte, sans l\'Instabilité.'},
@@ -745,46 +791,46 @@ quiz:[{q:'Votre main ne contient que des Instabilités et des cartes injouables.
 {q:'Vous avez utilisé vos 3 Actions. Une carte vous permet d\'en jouer une autre « en tant qu\'Action gratuite ». Est-ce possible ?',o:['Non, il faut un jeton','Oui, sans jeton Action','Oui, en dépensant un jeton Épuisé'],a:1,w:'Une Action gratuite ne consomme aucun jeton et reste possible sans jeton Action disponible.'}]},
 
 {id:'resoudre',part:'Jouer',t:'Résoudre une carte',html:`
-<p class="lead">Les cartes se lisent au pied de la lettre. Neuf principes suffisent à trancher presque tous les cas.</p>
-<ol>
+<!--f:intro--><p class="lead">Les cartes se lisent au pied de la lettre. Neuf principes suffisent à trancher presque tous les cas.</p>
+<!--f:p1|ol1--><ol>
 <li>Chaque phrase se résout séparément, dans l'ordre.</li>
-<li>Chaque phrase se résout <b>autant que possible</b>. Ce qui suit le verbe « pouvoir » est facultatif ; tout le reste est obligatoire.</li>
-<li>Si vous ne pouvez résoudre aucune partie de l'effet, vous ne pouvez pas jouer la carte.</li>
-<li>Si le texte ne dit pas où va la carte ensuite, elle va dans votre défausse (sauf carte permanente).</li>
-<li>Ce qui précède le mot « pour » est un <b>coût</b> : « Faites X pour gagner Y ». Vous avez le droit de payer un coût même si le résultat est incertain ou impossible.</li>
-<li>Payer ou Déplacer des ressources est toujours un coût, même sans « pour ».</li>
-<li>Si un coût obligatoire ne peut pas être réglé en entier, vous ne pouvez ni jouer la carte ni déclencher l'effet.</li>
-<li>Le coût se règle entièrement avant le reste de l'effet.</li>
-<li>Si vous payez un coût, vous devez résoudre le résultat, autant que possible.</li>
+<!--f:p2|ol2--><li>Chaque phrase se résout <b>autant que possible</b>. Ce qui suit le verbe « pouvoir » est facultatif ; tout le reste est obligatoire.</li>
+<!--f:p3|ol3--><li>Si vous ne pouvez résoudre aucune partie de l'effet, vous ne pouvez pas jouer la carte.</li>
+<!--f:p4|ol4--><li>Si le texte ne dit pas où va la carte ensuite, elle va dans votre défausse (sauf carte permanente).</li>
+<!--f:p5|ol5--><li>Ce qui précède le mot « pour » est un <b>coût</b> : « Faites X pour gagner Y ». Vous avez le droit de payer un coût même si le résultat est incertain ou impossible.</li>
+<!--f:p6|ol6--><li>Payer ou Déplacer des ressources est toujours un coût, même sans « pour ».</li>
+<!--f:p7|ol7--><li>Si un coût obligatoire ne peut pas être réglé en entier, vous ne pouvez ni jouer la carte ni déclencher l'effet.</li>
+<!--f:p8|ol8--><li>Le coût se règle entièrement avant le reste de l'effet.</li>
+<!--f:p9|ol9--><li>Si vous payez un coût, vous devez résoudre le résultat, autant que possible.</li>
 </ol>
-<div class="note"><b>Choisir.</b> Quand une carte propose des options séparées par OU, vous en résolvez une seule. Une phrase complète placée après la liste s'applique quel que soit votre choix. Si l'option retenue exige un paiement que vous ne pouvez pas faire, vous devez en choisir une autre.</div>
-<div class="note"><b>Tous les joueurs.</b> « Tous les joueurs » ou « chaque joueur » vous inclut. « Tous les autres joueurs » ne vous inclut pas.</div>
-<h2>Attaques</h2>
+<!--f:choisir--><div class="note"><b>Choisir.</b> Quand une carte propose des options séparées par OU, vous en résolvez une seule. Une phrase complète placée après la liste s'applique quel que soit votre choix. Si l'option retenue exige un paiement que vous ne pouvez pas faire, vous devez en choisir une autre.</div>
+<!--f:tous--><div class="note"><b>Tous les joueurs.</b> « Tous les joueurs » ou « chaque joueur » vous inclut. « Tous les autres joueurs » ne vous inclut pas.</div>
+<!--f:attaques--><h2>Attaques</h2>
 <p>Une carte marquée de l'icône d'Attaque touche tous les autres joueurs, autant que possible. Certaines cartes permettent à un joueur d'ignorer tout ou partie d'une Attaque qui le vise.</p>`,
 quiz:[{q:'« Payez 2 Matériaux pour Piocher 2 cartes. » Vous n\'avez qu\'1 Matériau et aucun Progrès. Pouvez-vous jouer la carte ?',o:['Oui, je paie 1 et je pioche 1','Non : un coût obligatoire doit pouvoir être réglé en entier','Oui, le coût est facultatif'],a:1,w:'Un coût ne se paie jamais à moitié. S\'il est obligatoire et impayable, la carte est injouable.'},
 {q:'« Gagnez 2 Population. Vous pouvez Défausser une carte pour Piocher une carte. » Qu\'est-ce qui est obligatoire ?',o:['Tout','Seulement gagner 2 Population','Seulement la défausse'],a:1,w:'Le texte qui suit « pouvez » est facultatif ; la première phrase est obligatoire.'},
 {q:'Une carte dit « Tous les autres joueurs Récupèrent une carte Instabilités ». Êtes-vous concerné ?',o:['Oui','Non'],a:1,w:'« Tous les autres joueurs » vous exclut.'}]},
 
 {id:'marche',part:'Jouer',t:'Le Marché : Acquérir et Innover',html:`
-<p class="lead">Deux verbes pour prendre une carte, et une différence de taille : l'Instabilité.</p>
-<div class="grid2">
-<div class="nat"><h3>Acquérir</h3><p>Choisissez une carte visible du Marché de la catégorie autorisée. Gagnez les ressources posées dessus. Prenez la carte en main, <b>avec la carte Instabilités glissée dessous</b>. Le Marché est complété aussitôt, et une Instabilité de la pile se glisse sous la nouvelle carte, sauf si c'est une Région.</p></div>
-<div class="nat"><h3>Innover</h3><p>Annoncez une catégorie, puis choisissez : soit une carte visible du Marché (vous gagnez ses ressources, l'Instabilité dessous <b>retourne dans la pile</b>), soit la première carte face cachée de la pioche Région, Tradition ou Civilisé. Les effets « lorsque vous Acquérez » ne se déclenchent pas.</p></div>
-</div>
-<h3>Cas particuliers d'Innover</h3>
-<ul><li>Les Vassaux n'ont pas de pioche à eux. Pour en Innover un à l'aveugle, révélez les cartes de la pioche Principale une à une jusqu'au premier Vassal, prenez-le, puis mélangez les autres cartes révélées dans la pioche Principale.</li>
-<li>Même procédure pour une catégorie dont la pioche est vide. Tant que la pioche Région, Tradition ou Civilisé contient des cartes, vous n'avez pas le droit de fouiller la pioche Principale pour cette catégorie.</li>
-<li>Si la fouille ne trouve rien, vous gagnez 2 Progrès à la place.</li>
-<li>Avec l'ordre Recherche, vous Innovez une Région, une Tradition, un Civilisé ou un Vassal, jamais une Renommée.</li></ul>
-<h3>Remplacer une carte prise</h3>
+<!--f:intro--><p class="lead">Deux verbes pour prendre une carte, et une différence de taille : l'Instabilité.</p>
+<!--f:x-grid--><div class="grid2">
+<!--f:acq--><div class="nat"><h3>Acquérir</h3><p>Choisissez une carte visible du Marché de la catégorie autorisée. Gagnez les ressources posées dessus. Prenez la carte en main, <b>avec la carte Instabilités glissée dessous</b>. Le Marché est complété aussitôt, et une Instabilité de la pile se glisse sous la nouvelle carte, sauf si c'est une Région.</p></div>
+<!--f:inn--><div class="nat"><h3>Innover</h3><p>Annoncez une catégorie, puis choisissez : soit une carte visible du Marché (vous gagnez ses ressources, l'Instabilité dessous <b>retourne dans la pile</b>), soit la première carte face cachée de la pioche Région, Tradition ou Civilisé. Les effets « lorsque vous Acquérez » ne se déclenchent pas.</p></div>
+<!--f:x-grid2--></div>
+<!--f:h-cas--><h3>Cas particuliers d'Innover</h3>
+<!--f:vassaux|ul--><ul><li>Les Vassaux n'ont pas de pioche à eux. Pour en Innover un à l'aveugle, révélez les cartes de la pioche Principale une à une jusqu'au premier Vassal, prenez-le, puis mélangez les autres cartes révélées dans la pioche Principale.</li>
+<!--f:vide|ul--><li>Même procédure pour une catégorie dont la pioche est vide. Tant que la pioche Région, Tradition ou Civilisé contient des cartes, vous n'avez pas le droit de fouiller la pioche Principale pour cette catégorie.</li>
+<!--f:rien|ul--><li>Si la fouille ne trouve rien, vous gagnez 2 Progrès à la place.</li>
+<!--f:recherche|ul--><li>Avec l'ordre Recherche, vous Innovez une Région, une Tradition, un Civilisé ou un Vassal, jamais une Renommée.</li></ul>
+<!--f:remplacer--><h3>Remplacer une carte prise</h3>
 <p>Une carte prise dans l'un des deux premiers emplacements est remplacée depuis la pioche Principale. Les autres le sont depuis la pioche de leur emplacement, ou depuis la pioche Principale si celle-là est vide. Il arrive donc qu'une carte se retrouve dans un emplacement qui ne correspond pas à sa catégorie. Si un effet vous fait Acquérir plusieurs cartes, terminez chaque acquisition, remplacement compris, avant la suivante : vous pouvez prendre la carte qui vient d'arriver.</p>
-<div class="lab"><h3>Mini-jeu : un petit Marché</h3><p class="hint">Sélectionnez une carte puis choisissez un verbe. Surveillez la pile Instabilités : volontairement petite ici pour que vous voyiez arriver l'Effondrement.</p>
+<!--f:lab-marche--><div class="lab"><h3>Mini-jeu : un petit Marché</h3><p class="hint">Sélectionnez une carte puis choisissez un verbe. Surveillez la pile Instabilités : volontairement petite ici pour que vous voyiez arriver l'Effondrement.</p>
 <div class="mk" id="mk"></div>
 <div class="row" style="margin-top:10px">
 <button type="button" id="mAcq" class="pri">Acquérir</button><button type="button" id="mInn">Innover cette carte</button><button type="button" id="mBlind">Innover à l'aveugle (même catégorie)</button><button type="button" id="mProg">Poser 1 Progrès (Nettoyage)</button><button type="button" id="mReset">Recommencer</button></div>
 <div class="row" style="margin-top:10px"><div class="pile"><b id="mPile">0</b><span>Pile Instabilités</span></div><div class="pile"><b id="mHandU">0</b><span>Instabilités prises</span></div><div class="pile"><b id="mHandC">0</b><span>Cartes gagnées</span></div><div class="pile"><b id="mRes">0</b><span>Progrès gagnés</span></div></div>
 <div class="out" id="mout">Sélectionnez une carte du Marché.</div></div>
-<h2>Exiler et Échanger</h2>
+<!--f:exil--><h2>Exiler et Échanger</h2>
 <p><b>Exiler</b> une carte du Marché l'envoie dans la pile Exil, à côté du Marché. L'Instabilité dessous retourne dans sa pile, et la carte est remplacée normalement. Une carte qui porte des jetons ne peut pas être Exilée. Certaines cartes permettent d'Acquérir ou d'Innover dans la pile Exil : si vous y Acquérez une carte autre qu'une Région, vous devez aussi Récupérer une Instabilité.</p>
 <p><b>Échanger</b> remplace une carte du Marché par une autre venue d'ailleurs (votre main par exemple). Les jetons restent sur l'emplacement, l'ancienne Instabilité retourne dans la pile et une nouvelle se glisse sous la carte arrivante, sauf Région. Si l'échange exige « la même catégorie », les deux cartes doivent partager une icône de catégorie.</p>`,
 quiz:[{q:'Vous Acquérez une Tradition qui porte 2 Progrès et une Instabilité dessous. Que recevez-vous ?',o:['La carte seulement','La carte et les 2 Progrès','La carte, les 2 Progrès et l\'Instabilité'],a:2,w:'Acquérir vous donne tout : ressources en réserve, carte et Instabilité en main.'},
@@ -792,24 +838,24 @@ quiz:[{q:'Vous Acquérez une Tradition qui porte 2 Progrès et une Instabilité 
 {q:'La pioche Civilisé contient encore des cartes. Pouvez-vous fouiller la pioche Principale pour Innover un Civilisé ?',o:['Oui','Non, pas tant que la pioche Civilisé n\'est pas vide'],a:1,w:'La fouille de la pioche Principale n\'est permise que pour les Vassaux ou pour une catégorie dont la pioche est vide.'}]},
 
 {id:'deck',part:'Jouer',t:'Nettoyage et mélange du deck',html:`
-<p class="lead">C'est le moteur du jeu, et la partie des règles sur laquelle on revient le plus souvent au début.</p>
-<h2>Le Nettoyage, en quatre étapes</h2>
-<ol><li><b>Ajoutez 1 Progrès du stock sur une carte du Marché</b> de votre choix. Du stock, pas de votre réserve. C'est l'oubli le plus courant.</li>
-<li><b>Récupérez vos jetons</b> : 3 Actions et 5 Épuisé de retour sur votre carte État.</li>
-<li><b>Vous pouvez Défausser</b> autant de cartes de votre main que vous voulez.</li>
-<li><b>Piochez</b> jusqu'à votre limite de main (5 par défaut). Si vous avez déjà 5 cartes ou plus, vous ne piochez pas, et vous n'êtes pas obligé de redescendre à 5.</li></ol>
-<p>Dès que vous avez fini l'étape 1, le joueur suivant peut commencer son tour pendant que vous terminez.</p>
-<div class="note"><b>Conseil du livret.</b> Défaussez largement. Plus votre deck tourne vite, plus vite arrivent vos cartes Nation, votre Avènement et vos Développements.</div>
-<h2>Mélanger votre défausse</h2>
-<p>Quand vous devez Piocher et que votre deck est vide, vous mélangez tout de suite, même pendant le tour d'un autre. Avant de mélanger, vous pouvez ajouter <b>une carte, une seule fois par tour</b>, et il vous faut pour cela un jeton Épuisé disponible, qui sert de témoin :</p>
-<ol><li><b>Il reste une carte dans votre pioche Nation</b> (Avènement compris) : mettez la première dans votre défausse et posez un jeton Épuisé sur la pioche Nation. Si c'est l'Avènement, retournez votre carte État : vous voilà Empire. Vikings : leur Zénith ne retourne rien, il déclenche la fin de partie.</li>
-<li><b>La pioche Nation est vide</b> : vous pouvez Payer le coût d'une carte de votre zone de Développement, celle que vous voulez, pour la mettre dans votre défausse. Posez alors un jeton Épuisé sur la zone. Si vous ne pouvez payer aucune carte, vous ne Développez pas.</li>
-<li>Mélangez votre défausse : c'est votre nouveau deck.</li>
-<li>Résolvez les éventuels effets « lorsque vous mélangez ».</li>
-<li>Continuez à Piocher jusqu'à votre limite de main.</li></ol>
-<p>Pendant le Nettoyage vous avez toujours un jeton disponible, puisque vous venez de les récupérer. En plein tour en revanche, si tous vos jetons Épuisé sont utilisés ou qu'un témoin est déjà posé, vous mélangez sans rien ajouter.</p>
-<p><b>« Piochez, si possible »</b> : ce type d'effet ne provoque jamais de mélange. Deck vide, vous ne piochez pas.<br><b>« Piochez jusqu'à X »</b> est au contraire une pioche normale : deck vide, vous mélangez et vous continuez jusqu'à X cartes en main. Les deux réunis (« Piochez jusqu'à 3 cartes si possible ») : vous vous arrêtez au deck vide.</p>
-<div class="lab"><h3>Mini-jeu : faites tourner votre deck</h3><p class="hint">Exemple illustratif : les quantités varient selon la nation. Chaque clic joue un tour complet où vous défaussez toute votre main.</p>
+<!--f:intro--><p class="lead">C'est le moteur du jeu, et la partie des règles sur laquelle on revient le plus souvent au début.</p>
+<!--f:h-nett--><h2>Le Nettoyage, en quatre étapes</h2>
+<!--f:n1|ol1--><ol><li><b>Ajoutez 1 Progrès du stock sur une carte du Marché</b> de votre choix. Du stock, pas de votre réserve. C'est l'oubli le plus courant.</li>
+<!--f:n2|ol2--><li><b>Récupérez vos jetons</b> : 3 Actions et 5 Épuisé de retour sur votre carte État.</li>
+<!--f:n3|ol3--><li><b>Vous pouvez Défausser</b> autant de cartes de votre main que vous voulez.</li>
+<!--f:n4|ol4--><li><b>Piochez</b> jusqu'à votre limite de main (5 par défaut). Si vous avez déjà 5 cartes ou plus, vous ne piochez pas, et vous n'êtes pas obligé de redescendre à 5.</li></ol>
+<!--f:suivant--><p>Dès que vous avez fini l'étape 1, le joueur suivant peut commencer son tour pendant que vous terminez.</p>
+<!--f:conseil--><div class="note"><b>Conseil du livret.</b> Défaussez largement. Plus votre deck tourne vite, plus vite arrivent vos cartes Nation, votre Avènement et vos Développements.</div>
+<!--f:h-mel--><h2>Mélanger votre défausse</h2>
+<!--f:mel--><p>Quand vous devez Piocher et que votre deck est vide, vous mélangez tout de suite, même pendant le tour d'un autre. Avant de mélanger, vous pouvez ajouter <b>une carte, une seule fois par tour</b>, et il vous faut pour cela un jeton Épuisé disponible, qui sert de témoin :</p>
+<!--f:m1|ol1--><ol><li><b>Il reste une carte dans votre pioche Nation</b> (Avènement compris) : mettez la première dans votre défausse et posez un jeton Épuisé sur la pioche Nation. Si c'est l'Avènement, retournez votre carte État : vous voilà Empire. Vikings : leur Zénith ne retourne rien, il déclenche la fin de partie.</li>
+<!--f:m2|ol2--><li><b>La pioche Nation est vide</b> : vous pouvez Payer le coût d'une carte de votre zone de Développement, celle que vous voulez, pour la mettre dans votre défausse. Posez alors un jeton Épuisé sur la zone. Si vous ne pouvez payer aucune carte, vous ne Développez pas.</li>
+<!--f:m3|ol3--><li>Mélangez votre défausse : c'est votre nouveau deck.</li>
+<!--f:m4|ol4--><li>Résolvez les éventuels effets « lorsque vous mélangez ».</li>
+<!--f:m5|ol5--><li>Continuez à Piocher jusqu'à votre limite de main.</li></ol>
+<!--f:temoin--><p>Pendant le Nettoyage vous avez toujours un jeton disponible, puisque vous venez de les récupérer. En plein tour en revanche, si tous vos jetons Épuisé sont utilisés ou qu'un témoin est déjà posé, vous mélangez sans rien ajouter.</p>
+<!--f:sipossible--><p><b>« Piochez, si possible »</b> : ce type d'effet ne provoque jamais de mélange. Deck vide, vous ne piochez pas.<br><b>« Piochez jusqu'à X »</b> est au contraire une pioche normale : deck vide, vous mélangez et vous continuez jusqu'à X cartes en main. Les deux réunis (« Piochez jusqu'à 3 cartes si possible ») : vous vous arrêtez au deck vide.</p>
+<!--f:lab-deck--><div class="lab"><h3>Mini-jeu : faites tourner votre deck</h3><p class="hint">Exemple illustratif : les quantités varient selon la nation. Chaque clic joue un tour complet où vous défaussez toute votre main.</p>
 <div class="row"><div class="pile"><b id="dDeck"></b><span>Deck</span></div><div class="pile"><b id="dHand"></b><span>Main</span></div><div class="pile"><b id="dDisc"></b><span>Défausse</span></div><div class="pile"><b id="dNat"></b><span>Pioche Nation</span></div><div class="pile"><b id="dDev"></b><span>Développements</span></div><div class="pile"><b id="dState" style="font-size:18px;line-height:38px"></b><span>État</span></div></div>
 <div class="row" style="margin-top:10px"><button type="button" class="pri" id="dTurn">Jouer un tour</button><button type="button" id="dAcq">Jouer un tour en acquérant une carte</button><label><input type="checkbox" id="dPay" checked> J'ai de quoi payer mes Développements</label><button type="button" id="dReset">Recommencer</button></div>
 <ol class="log" id="dLog"></ol></div>
@@ -819,37 +865,37 @@ quiz:[{q:'D\'où vient le jeton Progrès que vous ajoutez au Marché pendant vot
 {q:'Votre carte Avènement rejoint votre défausse. Quelle conséquence immédiate ?',o:['La partie se termine','Je retourne ma carte État : je deviens Empire','Je pioche une carte Renommée'],a:1,w:'L\'Avènement fait basculer votre carte État de Barbare à Empire (les Vikings font exception, voir le chapitre Nations).'}]},
 
 {id:'solstice',part:'Jouer',t:'Le Solstice',html:`
-<p class="lead">Le Solstice ferme chaque manche. Quand le dernier joueur a fini son tour, tout le monde résout ses effets Solstice.</p>
-<ul><li>Chaque joueur résout <b>tous</b> les effets Solstice de sa zone de jeu, de sa carte Puissance et, le cas échéant, de sa carte État.</li>
-<li>Ils sont obligatoires, à résoudre autant que possible, sauf mention « pouvez ».</li>
-<li>Tout le monde résout en même temps. Si l'ordre compte (souvent quand un Effondrement menace), on résout dans l'ordre du tour.</li>
-<li>Quand vous avez plusieurs effets, c'est vous qui décidez de leur ordre.</li>
-<li>Un effet Solstice qui concerne « chaque autre joueur » est résolu par chacun pendant son propre Solstice, au moment qu'il choisit parmi ses effets.</li>
-<li>Un effet marqué <b>Fin du Solstice</b> (mot-clé apparu avec Horizons) se résout après tous vos autres effets Solstice.</li>
-<li><b>Pendant le Solstice, ni Action ni capacité Épuiser.</b> Les capacités Passif restent actives.</li></ul>
-<p>Ensuite une nouvelle manche commence par le joueur à gauche du jeton Solstice.</p>
-<div class="note"><b>Les trois familles d'effets durables.</b> <b>Épuiser</b> : vous décidez, pendant votre ordre Activation, en posant un jeton. <b>Passif</b> : toujours actif tant que la carte est en jeu, y compris pendant une Recherche, une Pacification, le Solstice et le Décompte. <b>Solstice</b> : automatique en fin de manche.</div>`,
+<!--f:intro--><p class="lead">Le Solstice ferme chaque manche. Quand le dernier joueur a fini son tour, tout le monde résout ses effets Solstice.</p>
+<!--f:s1|ul--><ul><li>Chaque joueur résout <b>tous</b> les effets Solstice de sa zone de jeu, de sa carte Puissance et, le cas échéant, de sa carte État.</li>
+<!--f:s2|ul--><li>Ils sont obligatoires, à résoudre autant que possible, sauf mention « pouvez ».</li>
+<!--f:s3|ul--><li>Tout le monde résout en même temps. Si l'ordre compte (souvent quand un Effondrement menace), on résout dans l'ordre du tour.</li>
+<!--f:s4|ul--><li>Quand vous avez plusieurs effets, c'est vous qui décidez de leur ordre.</li>
+<!--f:s5|ul--><li>Un effet Solstice qui concerne « chaque autre joueur » est résolu par chacun pendant son propre Solstice, au moment qu'il choisit parmi ses effets.</li>
+<!--f:s6|ul--><li>Un effet marqué <b>Fin du Solstice</b> (mot-clé apparu avec Horizons) se résout après tous vos autres effets Solstice.</li>
+<!--f:s7|ul--><li><b>Pendant le Solstice, ni Action ni capacité Épuiser.</b> Les capacités Passif restent actives.</li></ul>
+<!--f:ensuite--><p>Ensuite une nouvelle manche commence par le joueur à gauche du jeton Solstice.</p>
+<!--f:familles--><div class="note"><b>Les trois familles d'effets durables.</b> <b>Épuiser</b> : vous décidez, pendant votre ordre Activation, en posant un jeton. <b>Passif</b> : toujours actif tant que la carte est en jeu, y compris pendant une Recherche, une Pacification, le Solstice et le Décompte. <b>Solstice</b> : automatique en fin de manche.</div>`,
 quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une Région pour gagner des Matériaux. Possible ?',o:['Oui','Non'],a:1,w:'Aucune Action ni capacité Épuiser pendant le Solstice.'},
 {q:'Vous avez trois effets Solstice. Qui décide de l\'ordre ?',o:['Le premier joueur','Moi','L\'ordre de pose des cartes'],a:1,w:'Quand plusieurs de vos effets se résolvent en même temps, vous choisissez leur ordre.'}]},
 
 {id:'gloire',part:'Jouer',t:'Instabilités, Régions, Histoire et Gloire',html:`
-<p class="lead">Quatre mécaniques qui donnent au jeu sa tension : ce qui vous encombre, ce qui produit, ce que vous archivez, et ce qui rapporte gros.</p>
-<h2>Les Instabilités</h2>
-<p>Elles n'ont aucun effet utile et diluent votre deck. Si la pile commune se vide, c'est l'Effondrement. Trois façons de vous en défaire :</p>
-<ul><li><b>La jouer comme une Action</b> : dépensez un jeton Action puis payez 3 ${R.mat}, ou 1 ${R.pop}, ou défaussez 2 cartes. Elle retourne dans la pile.</li>
-<li><b>L'ordre Pacification</b> : tout votre tour y passe, mais vous renvoyez sans rien payer toutes les Instabilités que vous avez en main.</li>
-<li><b>Un effet de carte</b> qui dit « Renvoyez une carte Instabilités » : vous ignorez alors le texte de l'Instabilité, donc pas de coût.</li></ul>
-<p>Récupérer une Instabilité, c'est la prendre dans la pile commune. Prendre la dernière déclenche l'Effondrement.</p>
-<h2>Les Régions et les cartes en jeu</h2>
-<ul><li>Une carte permanente reste dans votre zone de jeu jusqu'à ce qu'un effet la retire.</li>
-<li><b>Abandonner</b> une Région : elle va dans votre défausse. <b>Rappeler</b> une Région : elle revient dans votre main. Seules les Régions peuvent être Abandonnées ou Rappelées.</li>
-<li>Dans les deux cas, les ressources posées dessus reviennent dans votre réserve, et les cartes Réservées dessous suivent la Région. Un jeton Épuisé posé dessus ne retourne pas sur votre carte État avant la fin du tour.</li>
-<li><b>Réserver</b> : glissez une carte de votre main, face visible, sous la carte en jeu qui porte ce mot-clé. Une carte Réservée n'est plus en jeu : vous ne pouvez ni la jouer, ni la défausser, ni utiliser ses capacités. Elle compte pourtant au score. C'est un bon moyen d'alléger votre deck.</li></ul>
-<h2>L'Histoire</h2>
-<p>Archiver une carte dans votre Histoire, c'est la glisser sous votre carte Puissance. Elle sort du jeu pour de bon, mais ses points comptent toujours. Vous pouvez consulter votre Histoire, pas celle des autres. Beaucoup de cartes fortes sont à usage unique et s'archivent après avoir été jouées.</p>
-<h2>Gloire et Renommée</h2>
-<p>La carte <b>Gloire</b> vous fait Abandonner trois Régions en jeu pour gagner une carte ${R.ren}. Il vous faut donc trois Régions devant vous, et les rejouer vous coûtera des Actions.</p>
-<h3>La pioche Renommée et le Roi des rois</h3>
+<!--f:intro--><p class="lead">Quatre mécaniques qui donnent au jeu sa tension : ce qui vous encombre, ce qui produit, ce que vous archivez, et ce qui rapporte gros.</p>
+<!--f:h-ins--><h2>Les Instabilités</h2>
+<!--f:ins--><p>Elles n'ont aucun effet utile et diluent votre deck. Si la pile commune se vide, c'est l'Effondrement. Trois façons de vous en défaire :</p>
+<!--f:ins1|ul--><ul><li><b>La jouer comme une Action</b> : dépensez un jeton Action puis payez 3 ${R.mat}, ou 1 ${R.pop}, ou défaussez 2 cartes. Elle retourne dans la pile.</li>
+<!--f:ins2|ul--><li><b>L'ordre Pacification</b> : tout votre tour y passe, mais vous renvoyez sans rien payer toutes les Instabilités que vous avez en main.</li>
+<!--f:ins3|ul--><li><b>Un effet de carte</b> qui dit « Renvoyez une carte Instabilités » : vous ignorez alors le texte de l'Instabilité, donc pas de coût.</li></ul>
+<!--f:recup--><p>Récupérer une Instabilité, c'est la prendre dans la pile commune. Prendre la dernière déclenche l'Effondrement.</p>
+<!--f:h-reg--><h2>Les Régions et les cartes en jeu</h2>
+<!--f:perm|ul--><ul><li>Une carte permanente reste dans votre zone de jeu jusqu'à ce qu'un effet la retire.</li>
+<!--f:aband|ul--><li><b>Abandonner</b> une Région : elle va dans votre défausse. <b>Rappeler</b> une Région : elle revient dans votre main. Seules les Régions peuvent être Abandonnées ou Rappelées.</li>
+<!--f:deuxcas|ul--><li>Dans les deux cas, les ressources posées dessus reviennent dans votre réserve, et les cartes Réservées dessous suivent la Région. Un jeton Épuisé posé dessus ne retourne pas sur votre carte État avant la fin du tour.</li>
+<!--f:reserver|ul--><li><b>Réserver</b> : glissez une carte de votre main, face visible, sous la carte en jeu qui porte ce mot-clé. Une carte Réservée n'est plus en jeu : vous ne pouvez ni la jouer, ni la défausser, ni utiliser ses capacités. Elle compte pourtant au score. C'est un bon moyen d'alléger votre deck.</li></ul>
+<!--f:h-hist--><h2>L'Histoire</h2>
+<!--f:hist--><p>Archiver une carte dans votre Histoire, c'est la glisser sous votre carte Puissance. Elle sort du jeu pour de bon, mais ses points comptent toujours. Vous pouvez consulter votre Histoire, pas celle des autres. Beaucoup de cartes fortes sont à usage unique et s'archivent après avoir été jouées.</p>
+<!--f:h-gloire--><h2>Gloire et Renommée</h2>
+<!--f:gloire--><p>La carte <b>Gloire</b> vous fait Abandonner trois Régions en jeu pour gagner une carte ${R.ren}. Il vous faut donc trois Régions devant vous, et les rejouer vous coûtera des Actions.</p>
+<!--f:rdr--><h3>La pioche Renommée et le Roi des rois</h3>
 <ul><li>La carte Roi des rois reste toujours tout en bas de la pioche Renommée. Tant qu'il reste des cartes face cachée, Regarder, gagner ou Piocher une Renommée ne concerne que celles-là.</li>
 <li>Une carte remise dans cette pioche se replace dessus, sans mélanger.</li>
 <li>Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou Piocher une Renommée vous fait <b>résoudre Roi des rois</b> à la place. La première fois dans la partie, on la retourne sur sa face B.</li>
@@ -860,16 +906,16 @@ quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Q
 {q:'Une carte archivée dans votre Histoire compte-t-elle au score ?',o:['Oui','Non'],a:0,w:'Elle n\'est plus en jeu, mais ses points de victoire comptent.'}]},
 
 {id:'fin',part:'Jouer',t:'Fin de partie et score',html:`
-<p class="lead">Deux fins possibles, avec deux façons de désigner le vainqueur.</p>
-<div class="grid2">
-<div class="nat"><h3>Décompte</h3><p>Déclenché quand :</p><ul><li>la pioche Principale est vide ;</li><li>un joueur Développe la dernière carte de sa zone de Développement, ou remplit la condition propre à sa nation ;</li><li>la carte Roi des rois est retournée face cachée ;</li><li>un effet dit qu'il déclenche la fin de partie.</li></ul><p>On termine la manche en cours, Solstice compris, puis on joue <b>une dernière manche complète</b>, Solstice compris. Ensuite on compte.</p></div>
-<div class="nat"><h3>Effondrement</h3><p>Déclenché à l'instant où <b>la pile Instabilités est vide</b>, même si un Décompte était déjà lancé.</p><p>La partie s'arrête immédiatement, l'Action en cours est interrompue. Chacun compte ses Instabilités dans sa main, sa zone de jeu, son deck, sa défausse et son Histoire. Le plus petit total gagne. Égalité : on départage aux points du Décompte.</p></div>
-</div>
-<h2>Compter ses points</h2>
-<p>Laissez les cartes où elles sont : certaines valent des points différents selon leur emplacement. Une même icône ou un même jeton peut servir au calcul de plusieurs cartes. Chaque jeton ${R.prog} de votre réserve vaut 1 point. Le plus grand total gagne ; en cas d'égalité, la victoire est partagée.</p>
-<div class="lab"><h3>Mini-jeu : ça compte ou pas ?</h3><p class="hint">Pour chaque ligne, décidez si cela entre dans votre score au Décompte, puis vérifiez.</p>
+<!--f:intro--><p class="lead">Deux fins possibles, avec deux façons de désigner le vainqueur.</p>
+<!--f:x-grid--><div class="grid2">
+<!--f:dec--><div class="nat"><h3>Décompte</h3><p>Déclenché quand :</p><ul><li>la pioche Principale est vide ;</li><li>un joueur Développe la dernière carte de sa zone de Développement, ou remplit la condition propre à sa nation ;</li><li>la carte Roi des rois est retournée face cachée ;</li><li>un effet dit qu'il déclenche la fin de partie.</li></ul><p>On termine la manche en cours, Solstice compris, puis on joue <b>une dernière manche complète</b>, Solstice compris. Ensuite on compte.</p></div>
+<!--f:eff--><div class="nat"><h3>Effondrement</h3><p>Déclenché à l'instant où <b>la pile Instabilités est vide</b>, même si un Décompte était déjà lancé.</p><p>La partie s'arrête immédiatement, l'Action en cours est interrompue. Chacun compte ses Instabilités dans sa main, sa zone de jeu, son deck, sa défausse et son Histoire. Le plus petit total gagne. Égalité : on départage aux points du Décompte.</p></div>
+<!--f:x-grid2--></div>
+<!--f:h-compter--><h2>Compter ses points</h2>
+<!--f:compter--><p>Laissez les cartes où elles sont : certaines valent des points différents selon leur emplacement. Une même icône ou un même jeton peut servir au calcul de plusieurs cartes. Chaque jeton ${R.prog} de votre réserve vaut 1 point. Le plus grand total gagne ; en cas d'égalité, la victoire est partagée.</p>
+<!--f:lab-cnt--><div class="lab"><h3>Mini-jeu : ça compte ou pas ?</h3><p class="hint">Pour chaque ligne, décidez si cela entre dans votre score au Décompte, puis vérifiez.</p>
 <div id="cnt"></div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="cntCheck">Vérifier</button></div><div class="out" id="cntOut"></div></div>
-<div class="lab"><h3>Mini-jeu : feuille de score</h3>
+<!--f:lab-score--><div class="lab"><h3>Mini-jeu : feuille de score</h3>
 <div class="row"><label class="f" for="s1">Points des cartes à valeur fixe<input type="number" id="s1" value="24"></label><label class="f" for="s2">Points des cartes variables (10 max chacune)<input type="number" id="s2" value="13"></label><label class="f" for="s3">Points négatifs<input type="number" id="s3" value="2" min="0"></label><label class="f" for="s4">Progrès en réserve<input type="number" id="s4" value="6" min="0"></label></div>
 <div class="out" id="sOut"></div></div>`,
 quiz:[{q:'Le Décompte vient d\'être déclenché au milieu d\'une manche. Combien de tours vous reste-t-il au maximum ?',o:['Aucun','La fin de cette manche, puis une manche complète','Trois manches'],a:1,w:'On finit la manche en cours avec son Solstice, puis une ultime manche avec son Solstice.'},
@@ -970,6 +1016,387 @@ quiz:[
 {q:'Combien vaut un jeton Progrès de votre réserve au Décompte ?',o:['0 point','1 point','2 points'],a:1,w:'1 point par Progrès en réserve. Ceux posés sur des cartes ne comptent pas.'}]}
 ];
 
+/* ---------- parcours (lots 3 et 4, 01/12/2026) : titres, introductions, positions, pièges, questions neuves et exercices des étapes.
+   La prose vient des chapitres d'origine (CH, dans chapitres.js), découpée par les marqueurs <!--f:nom--> et assemblée par STEPS dans page.html. ---------- */
+const PARC={
+blocs:['Le cadre','Votre premier tour','Lire et résoudre une carte','Le Marché','Instabilités et Régions','La manche et la Gloire','La fin de partie'],
+pos:['Toute la partie','Au début de votre tour : l\'ordre','Ordre Activation, à tout moment','Fin de votre tour : le Nettoyage','Quand vous devez piocher','Quand vous jouez une carte','Ordre Activation ou Recherche','Fin de la manche : le Solstice','Fin de partie','Tout le tour','Toute la manche'],
+ui:{pos:'Dans le tour',piege:'Piège',ref:'Pour référence',non:'Pas tout à fait.',oui:'Exact.',revoir:'Revoir « {t} »',sit:'Que faites-vous ?',verif:'Vérifiez que vous avez compris',rappelT:'Avant de continuer : vous vous souvenez ?',rappelP:'Une ou deux questions sur des étapes déjà lues. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.',
+ fait:'✓ Étape terminée.',etape:'Chapitre {c} sur {nc} · {p} · étape {e} sur {ne}',hp:'Hors parcours',hpNote:'Hors parcours : cette étape se lit le moment venu, boîte ouverte. Elle ne compte pas dans la progression.',
+ prog:'{n} chapitre{s} terminé{s} sur {t}',prec:'Étape précédente',suiv:'Étape suivante',finP:'Hors parcours : installer une partie',aideB:'Ouvrir l\'aide-mémoire',menuO:'Afficher le sommaire',menuF:'Masquer le sommaire',
+ defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses pièges à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses pièges, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',
+ hpIt:'Installer une partie',hpI:'La mise en place, à suivre boîte ouverte, et ce qu\'il faut savoir du livret.',hpPt:'Variantes et solo',hpP:'Les variantes et la partie solo contre la C.I.V., à lire le moment venu.'},
+e:{
+but:{t:'Le but du jeu et les deux fins',l:'Vous dirigez une nation : un paquet de cartes qui grossit et se transforme. Deux fins possibles, à garder en tête dès maintenant ; leur détail viendra au dernier chapitre.'},
+ressources:{t:'Vos ressources et vos jetons',l:'Deux choses à connaître avant votre premier tour : vos trois ressources, et les jetons posés sur votre carte État.',
+ p:[['On paie des Matériaux avec de la Population.','C\'est faux : seul le Progrès remplace une autre ressource, 1 Progrès pour 1 Population ou pour 2 Matériaux, sans rendu de monnaie.'],
+    ['On dépense les ressources posées sur une carte.','C\'est faux : posée sur une carte, une ressource ne se dépense pas, ne se déplace pas et ne compte pas au score, sauf si une carte dit le contraire.']]},
+ordres:{t:'Trois ordres',l:'Chaque tour commence par un choix : un seul ordre parmi trois. Presque toujours, ce sera Activation.',
+ p:[['On fait des Actions pendant une Recherche ou une Pacification.','C\'est faux : ces deux ordres prennent tout le tour, sans Action ni capacité Épuiser. Seules les capacités Passif restent actives.']]},
+'tour-montre':{t:'Un tour complet, montré',l:'Avant le détail des règles, voici un tour entier des Scythes, de l\'ordre au Nettoyage. Chaque geste reviendra dans les étapes suivantes.'},
+jouer:{t:'Faire une Action, jouer une carte',l:'Une Action, c\'est le plus souvent jouer une carte de votre main. Certaines cartes restent ensuite devant vous.'},
+epuiser:{t:'Épuiser',l:'Vos cartes restées en jeu ont souvent une capacité Épuiser. Un jeton par carte et par tour.',
+ p:[['On garde pour plus tard une capacité « lorsque… ».','C\'est faux : elle répond à un événement et se résout juste après la phrase qui l\'a déclenchée, pas plus tard.'],
+    ['On Épuise deux fois la même carte dans le tour.','C\'est faux : un seul jeton Épuisé par carte, et seulement si un jeton vous reste sur votre carte État.']]},
+gagner:{t:'Gagner des cartes',l:'Votre nation grandit par les cartes que vous gagnez. Deux verbes reviennent sans cesse : Acquérir et Innover.'},
+nettoyage:{t:'Le Nettoyage',l:'Chaque tour finit par un Nettoyage en quatre étapes. Rien sur la table ne vous le rappelle.',
+ p:[['On prend le Progrès du Nettoyage dans sa réserve, ou on l\'oublie.','C\'est faux : il vient du stock, et vous le posez sur une carte du Marché à chaque Nettoyage.'],
+    ['Comme dans d\'autres jeux, on redescend à 5 cartes.','Pas ici : si vous avez 5 cartes ou plus, vous ne piochez pas, et rien ne vous oblige à défausser.']]},
+melanger:{t:'Mélanger et faire évoluer sa nation',l:'Quand votre deck est vide et que vous devez piocher, vous mélangez votre défausse. C\'est à ce moment que votre nation évolue.',
+ p:[['On mélange sa défausse sans rien y ajouter, ou on ajoute deux cartes.','Avant de mélanger, vous pouvez ajouter une seule carte par tour, et il faut un jeton Épuisé disponible, posé comme témoin.'],
+    ['Un effet « Piochez, si possible » déclenche un mélange.','C\'est faux : deck vide, vous ne piochez pas, tout simplement.'],
+    ['On oublie de retourner sa carte État quand l\'Avènement arrive.','L\'Avènement dans votre défausse : retournez votre carte État, vous voilà Empire.']]},
+'premier-tour':{t:'Votre premier tour, seul',l:'Le tour des Scythes, à vous de le jouer, sans guidage : aucun message ne vous dit si un geste est juste avant le bilan.'},
+lire:{t:'Lire une carte',l:'Tout ce qu\'une carte fait est écrit dessus. Encore faut-il savoir où regarder.',
+ p:[['On joue une carte Empire en étant encore Barbare.','C\'est faux : l\'icône d\'État limite le jeu depuis votre main. Vous pouvez quand même l\'Acquérir ou l\'Innover.'],
+    ['Devenu Empire, on n\'utilise plus ses cartes Barbares en jeu.','C\'est faux : déjà en jeu, une carte Barbare garde sa capacité Épuiser.']]},
+phrases:{t:'Phrase par phrase, autant que possible',l:'Les cartes se lisent au pied de la lettre. Quatre principes pour savoir ce que vous devez faire.',
+ p:[['On traite tout le texte comme facultatif, ou tout comme obligatoire.','Seul ce qui suit le verbe « pouvoir » est facultatif ; tout le reste est obligatoire, autant que possible.']]},
+couts:{t:'Les coûts',l:'Ce qui précède « pour » est un coût, et un coût ne se paie jamais à moitié.',
+ p:[['On joue une carte en ne payant qu\'une partie de son coût.','C\'est faux : un coût obligatoire se règle en entier, sinon vous ne jouez pas la carte.']]},
+choisir:{t:'Choisir, tous les joueurs, Attaques',l:'Trois façons pour une carte de vous laisser choisir, ou de toucher les autres.',
+ p:[['On se croit exclu de « tous les joueurs ».','C\'est faux : « tous les joueurs » vous inclut ; seul « tous les autres joueurs » vous exclut.'],
+    ['On résout deux options d\'un Choisir.','C\'est faux : vous en résolvez une seule ; si elle demande un paiement impossible, vous devez en choisir une autre.']]},
+gratuite:{t:'Action gratuite, gagner une Action',l:'Deux exceptions au compte de vos 3 jetons Action.',
+ p:[['Une Action gratuite ne coûte rien.','C\'est faux : elle ne coûte pas de jeton Action, mais les coûts écrits sur la carte restent dus.']]},
+'resoudre-seul':{t:'Résoudre, seul',l:'Six textes de carte, sans guidage. Pour chacun, dites ce que la règle impose.'},
+acquerir:{t:'Acquérir',l:'Acquérir, c\'est prendre une carte visible du Marché, avec tout ce qui va avec.',
+ p:[['On Acquiert une carte sans prendre l\'Instabilité glissée dessous.','C\'est faux : Acquérir donne la carte, ses ressources et son Instabilité. Pour l\'éviter, il faut Innover.']]},
+innover:{t:'Innover',l:'Innover évite l\'Instabilité, et permet de piocher une carte face cachée.',
+ p:[['On Innove une Renommée avec l\'ordre Recherche.','C\'est faux : la Recherche Innove une Région, une Tradition, un Civilisé ou un Vassal, jamais une Renommée.']]},
+'pioche-vide':{t:'Quand la pioche est vide',l:'Les Vassaux n\'ont pas de pioche, et une pioche peut s\'épuiser. La règle de la fouille.',
+ p:[['On fouille la pioche Principale dès qu\'aucune carte visible ne convient.','C\'est faux : seulement si la pioche de la catégorie est vide, ou pour un Vassal.']]},
+remplacer:{t:'Le Marché se complète',l:'Le Marché compte toujours cinq cartes. Tout emplacement vidé est rempli aussitôt.'},
+'marche-seul':{t:'Le Marché, seul',l:'Six décisions sur un Marché dessiné, sans guidage.'},
+instabilites:{t:'Se défaire des Instabilités',l:'Les Instabilités encombrent votre deck. Trois façons de vous en débarrasser.',
+ p:[['On joue une Instabilité gratuitement.','C\'est faux : il faut une Action, puis 3 Matériaux, ou 1 Population, ou 2 cartes défaussées.'],
+    ['On prend la dernière Instabilité de la pile sans y penser.','La prendre déclenche l\'Effondrement : la partie s\'arrête aussitôt.']]},
+abandonner:{t:'Abandonner et Rappeler',l:'Vos Régions restent en jeu. Deux verbes les en font sortir.',
+ p:[['On perd les ressources et la carte Réservée d\'une Région Abandonnée.','C\'est faux : les ressources reviennent dans votre réserve, et la carte Réservée suit la Région.']]},
+reserver:{t:'Réserver',l:'Une façon d\'alléger votre deck : glisser une carte sous une autre.',
+ p:[['On oublie de compter une carte Réservée, ou on la joue.','Une carte Réservée n\'est plus en jeu : on ne la joue pas. Mais elle compte au score.']]},
+histoire:{t:'L\'Histoire',l:'Certaines cartes quittent le jeu pour de bon, sans perdre leurs points.'},
+'zone-seul':{t:'Instabilités et Régions, seul',l:'Six décisions sur votre zone de jeu, sans guidage.'},
+solstice:{t:'Le Solstice',l:'Le Solstice ferme chaque manche, quand le dernier joueur a fini son tour.',
+ p:[['On Épuise pendant le Solstice.','C\'est faux : pendant le Solstice, ni Action ni capacité Épuiser. Seules les capacités Passif restent actives.'],
+    ['On résout ses effets Solstice dans l\'ordre où ils sont posés.','C\'est faux : quand vous avez plusieurs effets Solstice, vous décidez de leur ordre.']]},
+familles:{t:'Épuiser, Passif, Solstice',l:'Trois sortes d\'effets durables, qui se distinguent par le moment où ils agissent.'},
+gloire:{t:'Gloire et Renommée',l:'Les cartes Renommée rapportent le plus de points. La carte Gloire en est le chemin le plus court, mais elle se paie.'},
+roi:{t:'Le Roi des rois',l:'La dernière carte de la pioche Renommée, avec ses règles propres.'},
+'manche-seule':{t:'Une manche, seul',l:'Du dernier tour de la manche au Solstice, puis la Gloire : six décisions sans guidage.'},
+decompte:{t:'Le Décompte',l:'La fin normale : quatre déclencheurs, puis encore un peu de jeu.',
+ p:[['On arrête la partie dès que le Décompte est déclenché.','C\'est faux : on termine la manche en cours, Solstice compris, puis on joue une manche complète, Solstice compris.']]},
+effondrement:{t:'L\'Effondrement',l:'La fin brutale : quand la pile Instabilités est vide.',
+ p:[['On finit la manche après un Effondrement.','C\'est faux : la partie s\'arrête à l\'instant, même si un Décompte était déjà lancé.']]},
+compter:{t:'Compter ses points',l:'Quatre sortes de points, et quelques règles de compte.',
+ p:[['Une carte à étoile rapporte tout ce que dit son texte.','C\'est faux : une valeur variable est plafonnée à 10 points par carte, Puissance comprise.'],
+    ['On oublie le Progrès de sa réserve, ou on compte celui posé sur des cartes.','Chaque Progrès de votre réserve vaut 1 point. Posé sur une carte, il ne compte pas.']]},
+'decompte-seul':{t:'La fin de partie, seul',l:'Six moments de fin de partie, sans guidage.'},
+epreuve:{t:'Dernière épreuve : une manche, sans aide',l:'Dix moments d\'une manche à deux joueurs, avec des cas que vous n\'avez pas encore vus. L\'aide-mémoire est autorisé, comme à la table.'}
+},
+/* questions neuves, désignées dans STEPS par ['n', clé] */
+/* contexte ajouté à une question des chapitres d'origine qui renvoyait à la question précédente (« la même carte ») */
+qsit:{'marche:1':'Une Tradition visible au Marché porte 2 Progrès et une Instabilité dessous.'},
+q:{
+jouer:{q:'Vous jouez Carpates, une Région, avec une Action. Où va la carte une fois son texte résolu ?',o:['Elle reste en jeu devant vous','Dans votre défausse','Sous votre carte Puissance'],a:0,w:'Une carte permanente, comme une Région, reste dans votre zone de jeu. Une carte qui ne dit pas où aller part en défausse.'},
+deuxfois:{q:'Vous avez Épuisé les Tentes ce tour-ci. Vous jouez une deuxième Région. Pouvez-vous les Épuiser encore ?',o:['Non : une fois par tour et par carte','Oui : la capacité répond à chaque Région','Oui, en payant 1 Population'],a:0,w:'Un jeton Épuisé par carte : les Tentes en portent déjà un, jusqu\'à votre Nettoyage.'},
+cinq:{q:'Nettoyage. Vous avez 6 cartes en main et rien à défausser. Que faites-vous à l\'étape 4 ?',o:['Rien : vous ne piochez pas, et vous gardez vos 6 cartes','Je défausse 1 carte pour revenir à 5','Je pioche quand même 1 carte'],a:0,w:'Vous piochez jusqu\'à votre limite de main. Si vous l\'avez déjà, vous ne piochez pas, et vous n\'êtes pas obligé de redescendre à 5.'},
+sipossible:{q:'Un effet dit « Piochez 2 cartes, si possible ». Votre deck est vide. Que se passe-t-il ?',o:['Vous ne piochez rien','Vous mélangez votre défausse et vous piochez 2 cartes','Vous ajoutez une carte Nation, puis vous piochez'],a:0,w:'« Si possible » ne provoque jamais de mélange : deck vide, vous ne piochez pas.'},
+choisir:{q:'« Choisissez : gagnez 2 Matériaux OU payez 1 Progrès pour gagner 2 Population. » Vous n\'avez pas de Progrès. Que faites-vous ?',o:['Je gagne 2 Matériaux','Je choisis la Population et je ne gagne rien','Je résous les deux options'],a:0,w:'Une seule option. Si celle que vous visez exige un paiement impossible, vous devez en choisir une autre.'},
+renommee:{q:'Vous annoncez l\'ordre Recherche. Une Renommée vous fait envie au Marché. Pouvez-vous l\'Innover ?',o:['Non : la Recherche Innove une Région, une Tradition, un Civilisé ou un Vassal','Oui, sans l\'Instabilité','Oui, si vous défaussez toute votre main'],a:0,w:'Avec la Recherche, jamais de Renommée.'},
+reservee:{q:'Une Tradition est Réservée sous une de vos Régions. Que pouvez-vous en faire ?',o:['Rien pendant la partie, mais elle compte au score','La jouer avec une Action','La défausser au Nettoyage'],a:0,w:'Une carte Réservée n\'est plus en jeu : ni jouée, ni défaussée, ni utilisée. Elle compte pourtant au score.'},
+familles:{q:'Une carte en jeu porte un effet Passif. Pendant une Pacification, agit-il ?',o:['Oui : un Passif est toujours actif tant que la carte est en jeu','Non : la Pacification interdit tout effet','Seulement si vous l\'Épuisez'],a:0,w:'Passif : toujours actif tant que la carte est en jeu, y compris pendant une Recherche, une Pacification, le Solstice et le Décompte.'},
+roi:{q:'Il ne reste que Roi des rois dans la pioche Renommée, et un effet vous fait gagner une Renommée. Que se passe-t-il ?',o:['Vous résolvez Roi des rois','Vous ne gagnez rien','Vous prenez une Renommée de la pile Exil'],a:0,w:'Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou piocher une Renommée vous la fait résoudre, une fois par joueur et par partie.'},
+progres:{q:'Fin de partie : 3 Progrès dans votre réserve, 2 posés sur une de vos cartes. Combien de points ces Progrès rapportent-ils ?',o:['3','5','0'],a:0,w:'Chaque Progrès de votre réserve vaut 1 point. Ceux posés sur une carte ne comptent pas, sauf si la carte dit le contraire.'}
+},
+/* le tour montré : [titre, texte] par pas ; le dessin de chaque pas est dans page.html (TM) */
+tm:{t:'Un tour complet, pas à pas',h:'Vous ne décidez rien : faites avancer le tour et regardez ce que coûte chaque geste. Les choix sont permis, pas forcément les meilleurs.',n:'Pas {n} sur {t}',prec:'Précédent',suiv:'Suivant',fini:'Tour montré en entier. Les étapes suivantes reprennent chaque geste.',
+ pas:[['Le début du tour','Vous jouez les Scythes, encore Barbares. Les Tentes sont en jeu. Réserve : 3 Matériaux, 2 Population, 1 Progrès. Main : Carpates, Conquête, Progrès et deux Instabilités. 3 jetons Action et 5 jetons Épuisé sur votre carte État.'],
+  ['L\'ordre','Vous annoncez Activation : vous avez des cartes à jouer et une capacité Épuiser en jeu.'],
+  ['Action 1 : Carpates','Vous retirez un jeton Action et jouez Carpates. C\'est une Région : elle reste en jeu et vous donne 1 Population. Son texte vous permet de Réserver une carte : vous glissez une Instabilité dessous.'],
+  ['Épuiser les Tentes','Les Tentes répondent à la Région que vous venez de jouer. Vous déplacez un jeton Épuisé sur elles : 1 Population de plus.'],
+  ['Action 2 : Conquête','Vous payez 2 Population pour Acquérir la Région du Marché. Elle arrive dans votre main, sans Instabilité : il n\'y en a jamais sous une Région. Conquête part dans votre défausse et le Marché se complète.'],
+  ['Action 3 : l\'Instabilité','Vous jouez l\'autre Instabilité en payant 3 Matériaux. Elle retourne dans la pile commune. Plus de jeton Action.'],
+  ['Nettoyage, étape 1','Vous posez 1 Progrès du stock sur une carte du Marché : ici, le Civilisé.'],
+  ['Nettoyage, étapes 2 et 3','Vos 3 jetons Action et vos 5 jetons Épuisé reviennent sur votre carte État. Vous gardez vos deux cartes en main.'],
+  ['Nettoyage, étape 4, et le mélange','Vous piochez les 2 cartes de votre deck ; il en faut 3. Deck vide : la première carte de votre pioche Nation va dans votre défausse, un jeton Épuisé sur la pioche Nation en témoin. Vous mélangez votre défausse et piochez la dernière carte. Au joueur suivant.']]},
+tb:{etat:'Carte État',barbare:'Barbare',action:'Actions',epuise:'Épuisé',res:['Mat.','Pop.','Prog.'],jeu:'En jeu',main:'Main',deck:'Deck',def:'Défausse',nat:'Pioche Nation',marche:'Marché',ins:'Instab.',vide:'—',
+ alt:'Votre nation : la carte État et ses jetons, votre réserve, vos cartes en jeu et en main, vos piles, puis le Marché',leg:'Jeton doré : un jeton Action ; jeton bleu : un jeton Épuisé ; une carte en jeu marquée d\'un jeton bleu est Épuisée. Au Marché, « Instab. » : une Instabilité dessous ; les pastilles : les Progrès posés.',
+ cat:{reg:'Région',tra:'Tradition',civ:'Civilisé',vas:'Vassal',ren:'Renommée'},sous:'Dessous :',unMat:'1 Matériau posé',slots:'Deux emplacements de la pioche Principale, puis Civilisé, Tradition, Région.',
+ n:{tentes:'Tentes',carpates:'Carpates',conquete:'Conquête',progres:'Progrès',ins:'Instabilités',region:'Région',vassal:'Vassal',tradition:'Tradition',civilise:'Civilisé',carte:'?'},
+ cc:{conquete:'tra',progres:'tra',ins:'ins',region:'reg',carpates:'reg',carte:'x'}},
+sc:{pas:'Moment {n} sur {t}',non:'Non.',suite:'Continuer',voir:'Voir le bilan',re:'Recommencer',revoir:'Revoir « {t} »',revoir2:'Regardez les lignes marquées ✗, puis recommencez : un passage sans erreur termine cette étape.'},
+cs:{
+ c3:{t:'À vous : six textes de carte, sans guidage',h:'Pour chaque carte, dites ce que la règle impose. Votre réserve est indiquée sous la carte.',bravo:'Six cartes lues sans erreur : vous savez résoudre un texte.',
+  b:{payer:['Le Progrès remplace : 1 pour 1 Population ou 2 Matériaux','ressources'],pouvoir:['Seul « pouvoir » rend facultatif','phrases'],cout:['Un coût se paie en entier, ou la carte ne se joue pas','couts'],choisir:['Choisir : une seule option, payable','choisir'],tous:['« Tous les autres joueurs » ne vous inclut pas','choisir'],gratuite:['Action gratuite : sans jeton, pas sans coût','gratuite']},
+  pas:[{k:'payer',c:'Payez 2 Matériaux pour gagner 3 Population.',r:'Réserve : 1 Matériau, 0 Population, 1 Progrès.',q:'Pouvez-vous jouer cette carte ?',o:['Oui : 1 Matériau et 1 Progrès suffisent','Non : il manque 1 Matériau','Oui : 1 Matériau et 1 Population'],a:0,w:'1 Progrès vaut 2 Matériaux, sans rendu de monnaie : avec votre Matériau, le compte y est.'},
+   {k:'pouvoir',c:'Gagnez 1 Progrès. Vous pouvez Payer 3 Matériaux pour Acquérir une Région.',r:'Réserve : 0 Matériau, 0 Population, 0 Progrès.',q:'Pouvez-vous jouer cette carte ?',o:['Oui : vous gagnez 1 Progrès, le reste est facultatif','Non : vous ne pouvez pas payer les 3 Matériaux','Oui, et vous Acquérez la Région sans payer'],a:0,w:'Ce qui suit « pouvez » est facultatif. La première phrase se résout : 1 Progrès.'},
+   {k:'cout',c:'Payez 2 Population pour Piocher 2 cartes.',r:'Réserve : 0 Matériau, 1 Population, 0 Progrès.',q:'Pouvez-vous jouer cette carte ?',o:['Non : le coût ne peut pas être réglé en entier','Oui : vous payez 1 Population et piochez 1 carte','Oui : vous payez 1 Population et piochez 2 cartes'],a:0,w:'Un coût obligatoire qui ne peut pas être réglé en entier empêche de jouer la carte.'},
+   {k:'choisir',c:'Choisissez : gagnez 2 Matériaux OU payez 1 Progrès pour gagner 3 Population.',r:'Réserve : 2 Matériaux, 0 Population, 0 Progrès.',q:'Que pouvez-vous faire ?',o:['Gagner 2 Matériaux','Choisir la Population et ne rien gagner','Résoudre les deux options'],a:0,w:'Une seule option. Celle qui demande un Progrès que vous n\'avez pas ne peut pas être choisie : vous prenez l\'autre.'},
+   {k:'tous',c:'Attaque. Tous les autres joueurs Récupèrent une carte Instabilités.',r:'Partie à trois joueurs.',q:'Qui est touché ?',o:['Vos deux adversaires, pas vous','Les trois joueurs, vous compris','Un adversaire de votre choix'],a:0,w:'Une Attaque touche tous les autres joueurs, autant que possible. « Tous les autres » ne vous inclut pas.'},
+   {k:'gratuite',c:'Payez 1 Population pour gagner 2 Matériaux.',r:'Plus de jeton Action. Une autre carte vous laisse jouer celle-ci en tant qu\'Action gratuite. Réserve : 0 Population, 1 Progrès.',q:'Pouvez-vous la jouer ?',o:['Oui : sans jeton Action, en payant 1 Progrès à la place de la Population','Oui, sans rien payer : c\'est gratuit','Non : il ne vous reste aucun jeton Action'],a:0,w:'Gratuit veut dire sans jeton Action. Le coût écrit reste dû, et 1 Progrès vaut 1 Population.'}]},
+ c4:{t:'À vous : le Marché, sans guidage',h:'Répondez sans relire. Le dessin montre le Marché à chaque moment.',bravo:'Six décisions sans erreur : le Marché n\'a plus de secret.',
+  b:{acq:['Acquérir : la carte, ses ressources et son Instabilité','acquerir'],complete:['Le Marché se complète, avec une Instabilité sauf sous une Région','remplacer'],inn:['Innover : l\'Instabilité retourne dans la pile','innover'],fouille:['On ne fouille que si la pioche de la catégorie est vide','pioche-vide'],renommee:['La Recherche n\'Innove jamais une Renommée','innover'],remplacer:['Deux premiers emplacements : remplacés par la pioche Principale','remplacer']},
+  pas:[{k:'acq',q:'Vous Acquérez le Civilisé, qui porte 2 Progrès et une Instabilité dessous. Que recevez-vous ?',o:['La carte, les 2 Progrès et l\'Instabilité','La carte et les 2 Progrès','La carte seulement'],a:0,w:'Acquérir : vous gagnez les ressources posées et la carte, avec l\'Instabilité glissée dessous.'},
+   {k:'complete',q:'L\'emplacement Civilisé se remplit avec un nouveau Civilisé. Que fait-on ensuite ?',o:['On glisse une Instabilité de la pile dessous','Rien','On pose 1 Progrès dessus'],a:0,w:'Une Instabilité se glisse sous la nouvelle carte, sauf si c\'est une Région.'},
+   {k:'inn',q:'Avec une carte, vous Innovez la Tradition visible, qui porte 1 Progrès et une Instabilité. Que devient l\'Instabilité ?',o:['Elle retourne dans la pile ; vous gagnez la carte et le Progrès','Elle vient avec la carte','Elle reste sur l\'emplacement'],a:0,w:'Innover une carte visible : vous gagnez ses ressources, et l\'Instabilité dessous retourne dans la pile.'},
+   {k:'fouille',q:'Tour suivant, ordre Recherche. Vous voulez un Civilisé, mais pas celui du Marché. La pioche Civilisé a encore des cartes. Que faites-vous ?',o:['Je prends la première carte de la pioche Civilisé','Je fouille la pioche Principale','Rien : il faut qu\'il soit visible'],a:0,w:'Innover permet de prendre la première carte face cachée de la pioche Civilisé. Tant qu\'elle contient des cartes, pas de fouille dans la pioche Principale.'},
+   {k:'renommee',q:'Toujours en Recherche : et si vous preniez plutôt une Renommée ?',o:['Impossible avec la Recherche','Possible, sans Instabilité','Possible, en payant 2 Progrès'],a:0,w:'La Recherche Innove une Région, une Tradition, un Civilisé ou un Vassal, jamais une Renommée.'},
+   {k:'remplacer',q:'Un adversaire prend la carte du premier emplacement. D\'où vient la remplaçante ?',o:['De la pioche Principale','De la pioche de sa catégorie','De la pile Exil'],a:0,w:'Les deux premiers emplacements sont remplis depuis la pioche Principale ; les autres, depuis la pioche de leur emplacement.'}]},
+ c5:{t:'À vous : votre zone de jeu, sans guidage',h:'Six moments avec vos Régions et vos Instabilités.',bravo:'Six décisions sans erreur : vos Régions et vos Instabilités n\'ont plus de piège.',
+  b:{ins:['Jouer une Instabilité : une Action, puis un paiement','instabilites'],pacif:['La Pacification renvoie toutes les Instabilités de la main, sans payer','instabilites'],aband:['Abandonner : ressources dans la réserve, la carte Réservée suit','abandonner'],rappel:['Rappeler : la Région revient en main','abandonner'],reserve:['Une carte Réservée compte au score','reserver'],hist:['L\'Histoire sort du jeu, ses points comptent','histoire']},
+  pas:[{k:'ins',q:'Il vous reste 1 Action, 2 Matériaux, 0 Population, 0 Progrès et 3 autres cartes en main. Vous jouez une Instabilité pour vous en défaire. Comment payez-vous ?',o:['Une Action, et 2 cartes défaussées','Une Action et 2 Matériaux','L\'Action suffit'],a:0,w:'Il faut 3 Matériaux, ou 1 Population, ou 2 cartes défaussées. Ici, seules les 2 cartes sont possibles.'},
+   {k:'pacif',q:'Tour suivant : votre main compte 4 Instabilités. Quel ordre les renvoie toutes sans rien payer ?',o:['Pacification','Recherche','Activation'],a:0,w:'La Pacification renvoie dans la pile autant d\'Instabilités de votre main que vous voulez, sans rien payer ; elle prend tout le tour.'},
+   {k:'aband',q:'Vous Abandonnez Carpates, qui porte 1 Matériau et abrite une Instabilité Réservée. Que deviennent-ils ?',o:['Le Matériau va dans votre réserve, l\'Instabilité suit Carpates dans votre défausse','Ils restent en jeu','Ils retournent dans le stock et la pile'],a:0,w:'Les ressources posées reviennent dans votre réserve ; la carte Réservée suit la Région.'},
+   {k:'rappel',q:'Une carte vous fait Rappeler une Région. Où va-t-elle ?',o:['Dans votre main','Dans votre défausse','Dans votre Histoire'],a:0,w:'Rappeler : la Région revient dans votre main. Abandonner : elle va dans votre défausse.'},
+   {k:'reserve',q:'Fin de partie : une Tradition de 2 points est Réservée sous une Région. Compte-t-elle ?',o:['Oui, ses 2 points comptent','Non : elle n\'est plus en jeu','Seulement si la Région est occupée'],a:0,w:'Une carte Réservée n\'est plus en jeu, mais elle compte au score.'},
+   {k:'hist',q:'Une carte vous fait archiver une Tradition dans votre Histoire. La reverrez-vous ?',o:['Non, mais ses points comptent','Oui, au prochain mélange','Oui, en la Rappelant'],a:0,w:'Archivée sous votre carte Puissance, elle sort du jeu pour de bon. Ses points comptent toujours.'}]},
+ c6:{t:'À vous : une manche, sans guidage',h:'Du dernier tour de la manche au Solstice, puis la Gloire à la manche suivante.',bravo:'Six décisions sans erreur : vous savez finir une manche.',
+  b:{solstice:['Après le dernier tour : le Solstice','solstice'],epuiser:['Ni Action ni Épuiser pendant le Solstice','solstice'],ordre:['Vous décidez de l\'ordre de vos effets Solstice','solstice'],passif:['Passif : toujours actif','familles'],gloire:['Gloire : trois Régions à Abandonner','gloire'],roi:['Roi des rois, dernière Renommée','roi']},
+  pas:[{k:'solstice',q:'Vous êtes le dernier joueur de la manche et vous finissez votre Nettoyage. Que se passe-t-il ?',o:['Le Solstice : chacun résout ses effets Solstice','Une nouvelle manche commence','Le premier joueur rejoue aussitôt'],a:0,w:'Quand le dernier joueur a fini son tour, tout le monde résout ses effets Solstice. Puis une nouvelle manche commence.'},
+   {k:'epuiser',q:'Pendant le Solstice, une de vos Régions porte « Épuiser : gagnez 2 Matériaux ». Pouvez-vous l\'utiliser ?',o:['Non','Oui, si elle ne porte pas de jeton','Oui, en payant une Action'],a:0,w:'Pendant le Solstice, ni Action ni capacité Épuiser.'},
+   {k:'ordre',q:'Deux effets Solstice : l\'un vous fait payer 1 Population, l\'autre vous en donne 1. Vous n\'en avez aucune. Que faites-vous ?',o:['Je résous d\'abord celui qui donne, puis je paie','Je dois résoudre d\'abord le premier posé','Je ne résous aucun des deux'],a:0,w:'Quand vous avez plusieurs effets, c\'est vous qui décidez de leur ordre.'},
+   {k:'passif',q:'Une de vos cartes porte un effet Passif. Agit-il pendant le Solstice ?',o:['Oui','Non','Seulement si vous l\'Épuisez'],a:0,w:'Les capacités Passif restent actives, y compris pendant le Solstice.'},
+   {k:'gloire',q:'Manche suivante. Vous avez deux Régions en jeu et la carte Gloire en main. Pouvez-vous la jouer pour une Renommée ?',o:['Non : il faut Abandonner trois Régions','Oui, en Abandonnant les deux','Oui, en payant la troisième en Matériaux'],a:0,w:'La carte Gloire fait Abandonner trois Régions en jeu : il vous en faut trois devant vous.'},
+   {k:'roi',q:'Plus tard, il ne reste que Roi des rois dans la pioche Renommée, et vous gagnez une Renommée. Que se passe-t-il ?',o:['Vous résolvez Roi des rois','Vous ne gagnez rien','Vous mélangez la pile Exil pour en piocher une'],a:0,w:'Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner une Renommée vous la fait résoudre. Une fois par joueur et par partie.'}]},
+ c7:{t:'À vous : la fin de partie, sans guidage',h:'Six moments de fin de partie, dans deux parties différentes.',bravo:'Six décisions sans erreur : vous savez finir et compter une partie.',
+  b:{dec:['Décompte : finir la manche, puis une manche complète','decompte'],eff:['Effondrement : arrêt immédiat, le moins d\'Instabilités gagne','effondrement'],plafond:['Une carte variable est plafonnée à 10','compter'],progres:['Le Progrès de la réserve compte, pas celui des cartes','compter'],hist:['L\'Histoire compte au score','histoire'],egal:['Effondrement à égalité : on départage aux points','effondrement']},
+  pas:[{k:'dec',q:'Première partie. Un joueur Développe la dernière carte de sa zone de Développement, en plein milieu de la manche. Que se passe-t-il ?',o:['On finit la manche, Solstice compris, puis on joue une manche complète, puis on compte','On compte aussitôt','On finit la manche, puis on compte'],a:0,w:'Le Décompte se déclenche : fin de la manche en cours, Solstice compris, puis une dernière manche complète, Solstice compris. Ensuite on compte.'},
+   {k:'plafond',q:'On compte. Votre carte à étoile dit « 1 point par Région » ; vous avez 12 Régions. Combien vaut-elle ?',o:['10','12','0'],a:0,w:'Une valeur variable est plafonnée à 10 points par carte.'},
+   {k:'progres',q:'Vous avez 4 Progrès dans votre réserve et 2 posés sur une carte. Combien de points ?',o:['4','6','0'],a:0,w:'Chaque Progrès de votre réserve vaut 1 point ; ceux posés sur une carte ne comptent pas.'},
+   {k:'hist',q:'Une Renommée de 12 points est archivée dans votre Histoire. Compte-t-elle ?',o:['Oui, 12 points','Non : elle est hors jeu','Seulement 10 points'],a:0,w:'Une carte archivée sort du jeu, mais ses points comptent. La valeur fixe n\'a pas de plafond.'},
+   {k:'eff',q:'Seconde partie. Un Décompte est en cours ; une Acquisition prend la dernière Instabilité de la pile. Que se passe-t-il ?',o:['Effondrement : la partie s\'arrête tout de suite','On finit la manche, puis on compte','On finit le Décompte normalement'],a:0,w:'L\'Effondrement se déclenche à l\'instant où la pile est vide, même si un Décompte était lancé. L\'Action en cours est interrompue.'},
+   {k:'egal',q:'Après cet Effondrement, vous et votre adversaire avez chacun 3 Instabilités. Qui gagne ?',o:['Celui qui a le plus de points au Décompte','Celui qui a pris la dernière Instabilité perd','Égalité, sans départage'],a:0,w:'Le plus petit total d\'Instabilités gagne ; à égalité, on départage aux points du Décompte.'}]}},
+ps:{t:'À vous : un tour des Scythes, sans guidage',h:'Faites votre ordre, vos Actions, vos capacités, puis votre Nettoyage. Aucun message ne vous dit si un geste est juste avant le bilan.',neutre:'C\'est noté.',refus:'Ce geste n\'est pas retenu.',bilanT:'Tour terminé. Ce qui a glissé :',bravo:'Tour joué sans erreur. Vous savez jouer un tour d\'Imperium.',revoir:'Recommencez le tour : un tour sans erreur termine cette étape.',re:'Recommencer'},
+rp:{part:'Vous avez déjà joué à ce jeu ?',rep:{t:'Oui, et j\'ai besoin de me rafraîchir la mémoire',l:'Quatorze situations qui couvrent le cœur du jeu et ses pièges. Chaque erreur vous montre la seule étape à revoir.',lt:'Parcours de reprise',h:'Répondez de tête, sans relire. Rien n\'est enregistré dans votre progression.',bravo:'Aucune erreur : vous pouvez jouer.',revoir:'Voici ce qui a glissé. Chaque ligne marquée ✗ ouvre l\'étape à revoir.'},
+ av:{t:'Avant de jouer',l:'Le Nettoyage et cinq pièges, en six questions. À faire juste avant d\'ouvrir la boîte.',lt:'Six questions avant la partie',h:'Deux minutes, de tête. Rien n\'est enregistré dans votre progression.',bravo:'Aucune erreur : bonne partie.',revoir:'Chaque ligne marquée ✗ ouvre l\'étape à revoir avant de jouer.'}},
+ep:{t:'Dernière épreuve : une manche, sans aide',h:'Partie à deux : vous jouez les Romains, encore Barbares, contre les Grecs. Aucun guidage ; l\'aide-mémoire est autorisé.',bravo:'Manche jouée sans erreur. Vous savez jouer : il ne manque que la boîte.',revoir:'Épreuve terminée. Chaque ligne marquée ✗ ouvre l\'étape à revoir ; refaites ensuite l\'épreuve : un passage sans erreur termine le parcours.',
+ b:{m1:['L\'ordre selon votre main','ordres'],m2:['Une carte Empire ne se joue pas en Barbare','lire'],m3:['Payer : le Progrès remplace','ressources'],m4:['Épuiser : un jeton par carte et par tour','epuiser'],m5:['Acquérir : l\'Instabilité suit','acquerir'],m6:['Innover visible : l\'Instabilité retourne dans la pile','innover'],m7:['Nettoyage : Progrès du stock sur le Marché','nettoyage'],m8:['Deck vide : une carte Nation, un témoin, puis mélanger','melanger'],m9:['Solstice : ni Action ni Épuiser','solstice'],m10:['Décompte : la manche, puis une manche complète','decompte']},
+ pas:[{k:'m1',q:'Votre main : trois Instabilités, une Région, une carte Gloire injouable. Quel ordre annoncez-vous si vous voulez vider votre main d\'Instabilités sans rien payer ?',o:['Pacification','Activation','Recherche'],a:0,w:'La Pacification renvoie toutes les Instabilités de votre main, sans rien payer ; elle prend tout le tour.'},
+  {k:'m2',q:'Tour suivant, Activation. Vous avez en main une carte marquée Empire. Pouvez-vous la jouer ?',o:['Non : votre carte État montre Barbare','Oui, avec une Action','Oui, en payant 1 Progrès de plus'],a:0,w:'Une carte Empire ne se joue de votre main que si votre carte État montre Empire.'},
+  {k:'m3',q:'Une carte dit « Payez 3 Matériaux pour Acquérir une Tradition ». Réserve : 1 Matériau, 2 Population, 1 Progrès. Pouvez-vous payer ?',o:['Oui : 1 Matériau et 1 Progrès','Oui : 1 Matériau et 2 Population','Non'],a:0,w:'1 Progrès vaut 2 Matériaux : 1 + 2 = 3. La Population ne remplace jamais des Matériaux.'},
+  {k:'m4',q:'Une Région en jeu porte « Épuiser : gagnez 1 Matériau » et déjà un jeton Épuisé ce tour-ci. Pouvez-vous l\'Épuiser de nouveau ?',o:['Non : une fois par tour et par carte','Oui, avec un autre jeton','Oui, en dépensant une Action'],a:0,w:'Un seul jeton Épuisé par carte et par tour.'},
+  {k:'m5',q:'Vous Acquérez la Tradition, qui porte 1 Progrès et une Instabilité dessous. Que recevez-vous ?',o:['La carte, le Progrès et l\'Instabilité','La carte et le Progrès','La carte seulement'],a:0,w:'Acquérir donne la carte, les ressources posées et l\'Instabilité glissée dessous.'},
+  {k:'m6',q:'Votre adversaire, lui, Innove le Civilisé visible. Que devient l\'Instabilité dessous ?',o:['Elle retourne dans la pile','Il la prend avec la carte','Elle reste sur l\'emplacement'],a:0,w:'Innover une carte visible : l\'Instabilité retourne dans la pile.'},
+  {k:'m7',q:'Votre Nettoyage commence. Que faites-vous d\'abord ?',o:['Je pose 1 Progrès du stock sur une carte du Marché','Je pose 1 Progrès de ma réserve sur une carte du Marché','Je récupère mes jetons'],a:0,w:'Étape 1 : 1 Progrès du stock, pas de votre réserve, sur une carte du Marché. Puis les jetons, la défausse, la pioche.'},
+  {k:'m8',q:'Étape 4 : il vous faut 3 cartes, votre deck en contient 1. Votre pioche Nation n\'est pas vide. Que se passe-t-il ?',o:['Je pioche 1 carte ; la carte Nation va dans ma défausse avec un jeton témoin ; je mélange et je finis de piocher','Je mélange ma défausse telle quelle et je finis de piocher','Je pioche 1 carte et je m\'arrête'],a:0,w:'Deck vide en devant piocher : la première carte de la pioche Nation rejoint votre défausse, un jeton Épuisé en témoin, puis vous mélangez et continuez.'},
+  {k:'m9',q:'Votre adversaire finit la manche. Solstice : une de vos Régions a une capacité Épuiser. L\'utilisez-vous ?',o:['Non : ni Action ni Épuiser pendant le Solstice','Oui, une dernière fois','Oui, si l\'adversaire est d\'accord'],a:0,w:'Pendant le Solstice, ni Action ni capacité Épuiser ; seuls les effets Solstice se résolvent.'},
+  {k:'m10',q:'Pendant ce Solstice, un effet déclenche le Décompte. Combien de manches reste-t-il ?',o:['Une manche complète, Solstice compris','Aucune : on compte','Deux manches'],a:0,w:'On termine la manche en cours, ici son Solstice, puis on joue une dernière manche complète, Solstice compris. Ensuite on compte.'}]}
+};
+
+/* le parcours est lancé par ateliers.js, une fois toutes ses données posées (lancerParcours) */
+let IMP;
+function lancerParcours(){
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- parcours d'« Apprendre » (lots 3 et 4, 01/12/2026) ----------
+   La prose des chapitres d'origine (CH, chapitres.js) est découpée par les marqueurs <!--f:nom--> ou <!--f:nom|ul--> / <!--f:nom|olN--> (puce
+   d'une liste, numéro N d'une liste ordonnée). STEPS assemble ces fragments sans changer un mot : src = [chapitre, fragments…] affichés,
+   ref = fragments repliés « Pour référence », quiz = [chapitre, rang] (questions des chapitres), sc = [ancienne étape, rang] (situations SC
+   d'ateliers.js), n = clés de PARC.q (questions neuves), pos = PARC.pos, lab = exercice. Textes : contenu/<langue>/parcours.js.
+   Ne pas déplacer un marqueur sans mettre STEPS à jour ; garder les mêmes marqueurs en français et en anglais. */
+const STEPS=[
+{id:'but',b:0,pos:0,src:[['depart','but']],quiz:[['depart',1]]},
+{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay','act']],quiz:[['bases',0],['bases',1]],sc:[['decouvrir',0]]},
+{id:'ordres',b:1,pos:1,src:[['tour','intro','lab-ordres']],quiz:[['tour',0],['tour',1]],sc:[['tour',0]]},
+{id:'tour-montre',b:1,pos:9,src:[],lab:'tm'},
+{id:'jouer',b:1,pos:2,src:[['tour','action','jouer','perm'],['bases','lab-zones']],n:['jouer']},
+{id:'epuiser',b:1,pos:2,src:[['tour','epuiser','lorsque','lab-jetons']],sc:[['tour',1]],n:['deuxfois']},
+{id:'gagner',b:1,pos:6,src:[['bases','gagner']],quiz:[['marche',0]]},
+{id:'nettoyage',b:1,pos:3,src:[['deck','intro','n1','n2','n3','n4','conseil']],ref:[['deck','suivant']],quiz:[['deck',0]],sc:[['marche',1]],n:['cinq']},
+{id:'melanger',b:1,pos:4,src:[['bases','deck'],['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible','lab-deck']],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
+{id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
+{id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
+{id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3','p4']],quiz:[['resoudre',1]]},
+{id:'couts',b:2,pos:5,src:[['resoudre','p5','p6','p7','p8','p9']],quiz:[['resoudre',0]],sc:[['tour',2]]},
+{id:'choisir',b:2,pos:5,src:[['resoudre','choisir','tous','attaques']],quiz:[['resoudre',2]],n:['choisir']},
+{id:'gratuite',b:2,pos:2,src:[['tour','gratuite','gagner']],quiz:[['tour',2]]},
+{id:'resoudre-seul',b:2,pos:5,src:[],lab:'c3'},
+{id:'acquerir',b:3,pos:6,src:[['marche','intro','acq','lab-marche']],sc:[['marche',0]]},
+{id:'innover',b:3,pos:6,src:[['marche','inn','recherche']],quiz:[['marche',1]],n:['renommee']},
+{id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
+{id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
+{id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],quiz:[['gloire',0]]},
+{id:'abandonner',b:4,pos:2,src:[['gloire','perm','aband','deuxcas']],quiz:[['gloire',1]]},
+{id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
+{id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
+{id:'zone-seul',b:4,pos:2,src:[],lab:'c5'},
+{id:'solstice',b:5,pos:7,src:[['solstice','intro','s1','s2','s3','s4','s7','ensuite']],ref:[['solstice','s5','s6']],quiz:[['solstice',0],['solstice',1]],sc:[['manche',2]]},
+{id:'familles',b:5,pos:10,src:[['solstice','familles']],n:['familles']},
+{id:'gloire',b:5,pos:2,src:[['bases','ren'],['gloire','gloire']],sc:[['manche',0]]},
+{id:'roi',b:5,pos:2,src:[],ref:[['gloire','rdr']],n:['roi']},
+{id:'manche-seule',b:5,pos:10,src:[],lab:'c6'},
+{id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],quiz:[['fin',0]],sc:[['manche',1]]},
+{id:'effondrement',b:6,pos:8,src:[['fin','eff']],quiz:[['fin',1]]},
+{id:'compter',b:6,pos:8,src:[['cartes','points'],['fin','compter','lab-cnt','lab-score']],quiz:[['cartes',0]],sc:[['decouvrir',2]],n:['progres']},
+{id:'decompte-seul',b:6,pos:8,src:[],lab:'c7'},
+{id:'epreuve',b:6,pos:10,src:[],lab:'epreuve'},
+{id:'installer',hp:1,src:[['depart','livret','boite','suivre'],['mise-en-place','_']],quiz:[['depart',0],['mise-en-place',1]],sc:[['installer',0],['installer',1],['installer',2]]},
+{id:'plus',hp:1,src:[['variantes','_'],['solo','_']],sc:[['plus',0],['plus',1]]},
+{id:'reprise',hp:2,libre:1,src:[],lab:'reprise'},
+{id:'avant-de-jouer',hp:2,libre:1,src:[],lab:'avant'}];
+/* le Roi des rois s'affiche dans le fil : ses règles sont tout le contenu de l'étape */
+STEPS.find(s=>s.id==='roi').src=[['gloire','rdr']];STEPS.find(s=>s.id==='roi').ref=[];
+/* la consolidation qui clôt chaque chapitre sert aussi de défi d'entrée du chapitre */
+const DEFI={1:'premier-tour',2:'resoudre-seul',3:'marche-seul',4:'zone-seul',5:'manche-seule',6:'decompte-seul'};
+/* anciennes étapes → nouvelles (ouverture et reprise des sauvegardes) */
+const ALIAS={decouvrir:'but',tour:'ordres',marche:'acquerir',manche:'solstice'};
+const OLD={decouvrir:['depart','bases','cartes'],tour:['tour','resoudre'],marche:['marche','deck'],manche:['solstice','gloire','fin']};
+IMP=(()=>{
+ const U=()=>PARC.ui,F={};
+ CH.forEach(c=>{const p=c.html.split(/<!--f:([^>]*?)-->/);F[c.id]={_:{h:p[0]}};for(let i=1;i<p.length;i+=2){const [n,l]=p[i].split('|');F[c.id][n]={h:p[i+1],l}}});
+ /* assemble des fragments : les puces consécutives d'une même liste sont regroupées, avec le bon numéro de départ */
+ const frags=l=>{let h='',grp=null;const flush=()=>{if(grp){h+=grp.t==='ul'?`<ul>${grp.h}</ul>`:`<ol start="${grp.n}">${grp.h}</ol>`;grp=null}};
+  (l||[]).forEach(([c,...ns])=>ns.forEach(n=>{const f=F[c][n];if(!f)return;if(f.l){const t=f.l==='ul'?'ul':'ol',num=+f.l.slice(2)||1,body=f.h.replace(/<\/?(ul|ol)>/g,'');
+    if(grp&&grp.t===t&&grp.c===c)grp.h+=body;else{flush();grp={t,c,n:num,h:body}}}else{flush();h+=f.h}}));flush();return h};
+ /* questions neuves : toutes écrites avec la bonne réponse en premier ; l'ordre affiché est tourné d'un cran fixe par clé (les réponses enregistrées restent valables) */
+ const rot=k=>{const x=PARC.q[k],L=x.o.length,r=[...k].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
+ const scq=(k,i)=>{const x=SC[k][i];return {sit:x.s,q:x.q,o:x.o.map(o=>o[0]),ws:x.o.map(o=>o[1]),a:x.a}};
+ const steps=STEPS.map(s=>{const e=s.hp?null:PARC.e[s.id];const hp=s.hp===1?{installer:U().hpI,plus:U().hpP}[s.id]:null;
+  const t=s.hp===2?(s.id==='reprise'?PARC.rp.rep.t:PARC.rp.av.t):s.hp?{installer:U().hpIt,plus:U().hpPt}[s.id]:e.t;
+  return Object.assign({},s,{t,lead:s.hp===2?(s.id==='reprise'?PARC.rp.rep.l:PARC.rp.av.l):s.hp?hp:e.l,pieges:(e&&e.p)||[],posT:s.hp?'':PARC.pos[s.pos],
+   part:s.hp===2?PARC.rp.part:s.hp?U().hp:PARC.blocs[s.b],html:frags(s.src),ref:frags(s.ref),
+   qs:[...(s.sc||[]).map(([k,i])=>scq(k,i)),...(s.quiz||[]).map(([c,i])=>{const x=CH.find(y=>y.id===c).quiz[i],t=PARC.qsit[c+':'+i];return t?Object.assign({},x,{sit:t}):x}),...(s.n||[]).map(rot)]})});
+ const NP=steps.filter(s=>!s.hp).length,PARTS=[...new Set(steps.map(s=>s.part))],NB=PARC.blocs.length;
+ const S=id=>steps.find(s=>s.id===id);
+ /* ---------- sauvegarde : imperium-tuto garde son nom ; reprise une seule fois (v2), l'ancien contenu reste dans v1 ---------- */
+ store.done=store.done||{};store.q=store.q||{};
+ if(!store.v2){const od=Object.assign({},store.done),ook=JSON.parse(JSON.stringify(store.ok||{}));store.v1={done:od,ok:ook,step:store.step};
+  const chOld=c=>Object.keys(OLD).find(k=>OLD[k].includes(c));
+  steps.forEach(s=>{if(s.hp){return}const ch=[...new Set([...(s.src||[]),...(s.ref||[])].map(x=>x[0]))];if(ch.length&&ch.every(c=>od[chOld(c)]))store.done[s.id]=1;
+   (s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${s.id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
+  ['installer','plus'].forEach(id=>{const s=S(id);(s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
+  Object.keys(OLD).forEach(k=>delete store.done[k]);if(ALIAS[store.step])store.step=ALIAS[store.step];store.v2=1;save()}
+ const cur=()=>S(store.step)?store.step:steps[0].id;
+ /* ---------- questions : situation éventuelle, choix, explication après chaque réponse, juste ou fausse ---------- */
+ function qHtml(list,sid,kind){return `<div class="qs">${list.map((x,i)=>{const k=`${sid}:${kind}${i}`,st=store.q[k];return `<div class="q" data-k="${k}" data-a="${x.a}"${x.de?` data-de="${x.de}"`:''}>${x.sit?`<div class="sit">${x.sit}</div>`:''}<p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why">${st&&st.ok?(x.ws?x.ws[x.a]:x.w):''}</div></div>`}).join('')}</div>`}
+ function wireQs(el,list,sid,kind){$$(`.q[data-k^="${sid}:${kind}"]`,el).forEach((q,i)=>{const x=list[i];$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=store.q[k]||(store.q[k]={picked:[]});
+  if(!st.picked.includes(j))st.picked.push(j);$$('.opts button',q).forEach(y=>y.classList.remove('right','wrong'));b.classList.add(j===x.a?'right':'wrong');
+  const w=x.ws?x.ws[j]:x.w,de=q.dataset.de&&S(q.dataset.de);$('.why',q).innerHTML=`<b>${j===x.a?U().oui:U().non}</b> ${w}`+(j!==x.a&&de?` <button type="button" class="ghost revoir" data-go="${de.id}">${U().revoir.replace('{t}',de.t)}</button>`:'');
+  if(j===x.a){st.ok=true;if(st.picked.length===1)st.first=true}save();if(kind==='q')check(S(sid))})})}
+ function check(s){if(!s||s.hp)return;const all=s.qs.map((_,i)=>`${s.id}:q${i}`),ok=all.every(k=>store.q[k]&&store.q[k].ok);
+  if(((all.length&&ok)||(!all.length&&store.fin&&store.fin[s.id]))&&!store.done[s.id]){store.done[s.id]=1;save()}
+  const d=$('#s-'+s.id+' .donebox');if(d)d.innerHTML=store.done[s.id]?`<div class="out good">${U().fait}</div>`:'';progress();toc()}
+ function fin(id){store.fin=store.fin||{};const s=S(id);
+  /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
+  if(s&&DEFI[s.b]===id&&!(store.rate&&store.rate[id])){const ch=steps.filter(x=>x.b===s.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!store.done[x.id])){store.connu=store.connu||{};store.connu[s.b]=1;ch.forEach(x=>store.done[x.id]=1)}}
+  store.fin[id]=1;save();check(s);connu(s)}
+ function rate(id){store.rate=store.rate||{};store.rate[id]=1;save()}
+ function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges.map(y=>`<div class="piege"><b>${U().piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+ /* ---------- rappel à l'ouverture d'une étape : une question de l'étape lue 3 étapes plus tôt, une autre 5 plus tôt ---------- */
+ const rappel=(s,i)=>s.hp?[]:[i-3,i-5].filter(k=>k>=0&&steps[k].qs.length).map(k=>Object.assign({},steps[k].qs[i%steps[k].qs.length],{de:steps[k].id}));
+ /* ---------- retour après une absence (18 h et plus, 3 étapes terminées au moins) ---------- */
+ const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.done[s.id]&&s.qs.length);if(store.vu&&now-store.vu>18*36e5&&f.length>=3)RV.list=melange(f).slice(0,3).map(s=>Object.assign({},s.qs[0],{de:s.id}));store.vu=now;save()}
+ function pause(s){return s.id==='epreuve'?`<p class="pause">${U().jouer}</p>`:!s.hp&&DEFI[s.b]===s.id&&s.b<6?`<p class="pause">${U().pause.replace('{b}',s.part)}</p>`:''}
+ function encarts(s,i){let h='';const P=U();
+  if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
+  const d=!s.hp&&DEFI[s.b]&&S(DEFI[s.b]);if(d&&i>0&&steps[i-1].b!==s.b)h+=`<div class="defi" data-defi="${s.b}"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><div class="defi-b"><button type="button" data-go="${d.id}">${P.defiB}</button></div></div>`;
+  return h}
+ /* ---------- construction de toutes les étapes (elles restent dans la page, comme avant : les mini-jeux s'y accrochent par leurs identifiants) ---------- */
+ function build(){const main=$('#main'),P=U();
+  steps.forEach((s,i)=>{const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;const RP=rappel(s,i),ip=steps.filter(x=>x.part===s.part).indexOf(s);
+   const eb=s.hp?s.part:P.etape.replace('{c}',PARC.blocs.indexOf(s.part)+1).replace('{nc}',NB).replace('{p}',s.part).replace('{e}',ip+1).replace('{ne}',steps.filter(x=>x.part===s.part).length);
+   let h=`<div class="eyebrow">${eb}</div><h1>${s.t}</h1>${s.posT?`<p class="pos"><b>${P.pos}</b> ${s.posT}</p>`:''}<p class="lead">${s.lead}</p>${s.hp===1?`<p class="hpnote">${P.hpNote}</p>`:''}${encarts(s,i)}<div class="retourbox"></div>`;
+   if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'r')}</div>`;
+   h+=`<div class="frags">${s.html}</div>${s.pieges.map(x=>`<div class="piege"><b>${P.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}`;
+   if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
+   if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
+   if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;
+   h+=`<div class="donebox"></div><div class="connubox"></div>${pause(s)}<div class="endnav">${i?`<button type="button" data-go="${steps[i-1].id}">← ${steps[i-1].t}</button>`:'<span></span>'}${i<steps.length-1&&!steps[i+1].hp?`<button type="button" class="pri" data-go="${steps[i+1].id}">${steps[i+1].t} →</button>`:i===NP-1?`<button type="button" class="pri" data-tabgo="aide">${P.aideB}</button>`:'<span></span>'}</div>`;
+   el.innerHTML=h;main.append(el);wireQs(el,s.qs,s.id,'q');wireQs(el,RP,s.id,'r');
+   $$('.labhost',el).forEach(x=>{const L=LABS[x.dataset.lab];x.innerHTML=L.html();L.init(x)});check(s);connu(s)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&S(b.dataset.go)){e.preventDefault();go(b.dataset.go)}
+   const t=e.target.closest('[data-tabgo]');if(t){const o=document.querySelector(`.lrmp-onglets [data-tab="${t.dataset.tabgo}"]`);if(o)o.click()}
+   if(e.target.closest('[data-passer]')){RV.off=1;$$('.retourbox').forEach(z=>z.innerHTML='')}});
+  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?P.menuF:P.menuO}}
+ /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et ouvert, seul le chapitre en cours ouvert ---------- */
+ const OUV=new Set(),FERM=new Set();
+ function toc(){const c=S(cur()).part,RPP=PARC.rp.part,ORD=PARTS.slice().sort((x,y)=>(y===RPP)-(x===RPP));let h='';
+  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===c&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
+   h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+   if(o)l.forEach((s,j)=>{h+=`<li><a href="#apprendre" data-id="${s.id}" class="${cur()===s.id?'on':''}"><span class="n">${hp?'':j+1}</span><span>${s.t}</span><span class="tick">${store.done[s.id]?'✓':''}</span></a></li>`})});
+  $('#toc').innerHTML=h;
+  $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
+  $$('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.id)})}
+ function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
+  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB)}
+ function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
+  $('#nav').classList.remove('open');toc()}
+ function go(id){store.step=id;save();show();window.scrollTo(0,0)}
+ function start(){progress();show();window.IMP_TUTO={STEPS:steps,go,cur}}
+ return {build,start,fin,rate,S,steps}})();
+/* ---------- dessins : votre nation (carte État et jetons, réserve, cartes en jeu et en main, piles) et le Marché ----------
+   e = {etat, a, ep, res:[Mat, Pop, Prog], jeu:[{n, ep, r, s}], main:[noms], deck, def, nat, tem, mk:[{c, n, i, p}], hl} ; hl : 'etat', 'res', 'jeu', 'main', 'piles' ou 'mk2' (emplacement 2 du Marché) */
+function nationD(e){const T=PARC.tb,N=k=>T.n[k]||k,hl=k=>e.hl===k?' hl':'',tok=(n,c)=>`<span class="nd-tk ${c}">${'<i></i>'.repeat(n)}</span>`;
+ const card=c=>`<span class="nd-c c-${c.c||'reg'}-b${c.ep?' nd-ep':''}">${N(c.n)}${c.r?`<small>${c.r}</small>`:''}${c.s?`<small class="nd-sous">${T.sous} ${N(c.s)}</small>`:''}</span>`;
+ const zone=(k,l,h)=>`<div class="nd-z${hl(k)}"><span class="nd-l">${l}</span><div class="nd-cs">${h||`<span class="nd-v">${T.vide}</span>`}</div></div>`;
+ let h=`<div class="nd" role="img" aria-label="${T.alt}">`;
+ if(e.jeu||e.main){h+=`<div class="nd-r1"><div class="nd-etat${hl('etat')}"><b>${T.etat}</b><span class="nd-bar">${T.barbare}</span><span class="nd-row">${T.action} ${tok(e.a,'a')}</span><span class="nd-row">${T.epuise} ${tok(e.ep,'e')}</span></div>`
+  +`<div class="nd-res${hl('res')}">${['mat','pop','prog'].map((k,i)=>`<span class="nd-r c-${k}"><b>${e.res[i]}</b>${T.res[i]}</span>`).join('')}</div></div>`;
+  h+=zone('jeu',T.jeu,(e.jeu||[]).map(card).join(''))+zone('main',T.main,(e.main||[]).map(n=>card(typeof n==='string'?{n,c:T.cc[n]||'tra'}:n)).join(''));
+  h+=`<div class="nd-piles${hl('piles')}"><span>${T.deck} <b>${e.deck}</b></span><span>${T.def} <b>${e.def}</b></span><span>${T.nat} <b>${e.nat}</b>${e.tem?` ${tok(e.tem,'e')}`:''}</span></div>`}
+ if(e.mk)h+=`<div class="nd-z nd-mkz"><span class="nd-l">${T.marche}</span><div class="nd-mk">${e.mk.map((m,i)=>`<span class="nd-m${e.hl==='mk'+i?' hl':''}${m?'':' nd-mv'}">${m?`<i class="c-${m.c}">${T.cat[m.c]}</i><b>${N(m.n)}</b>${m.p?`<em>${'●'.repeat(m.p)}</em>`:''}${m.i?`<u>${T.ins}</u>`:''}`:T.vide}</span>`).join('')}</div><span class="nd-slots">${T.slots}</span></div>`;
+ return h+`<p class="nd-leg">${T.leg}</p></div>`}
+const cp=(e,f)=>{const x=JSON.parse(JSON.stringify(e));f(x);return x};
+const MK0=[{c:'vas',n:'vassal',i:1},{c:'tra',n:'tradition',i:1},{c:'civ',n:'civilise',i:1,p:1},{c:'tra',n:'tradition',i:1},{c:'reg',n:'region'}];
+/* le tour montré (2.2) : un état par pas de PARC.tm */
+const TM=[];{let e={a:3,ep:5,res:[3,2,1],jeu:[{n:'tentes',c:'reg'}],main:['carpates','conquete','progres','ins','ins'],deck:2,def:0,nat:4,mk:MK0};TM.push(e);
+ e=cp(e,e=>{e.hl='etat'});TM.push(e);
+ e=cp(e,e=>{e.hl='jeu';e.a=2;e.res[1]=3;e.main=['conquete','progres','ins'];e.jeu.push({n:'carpates',c:'reg',s:'ins'})});TM.push(e);
+ e=cp(e,e=>{e.ep=4;e.jeu[0].ep=1;e.res[1]=4});TM.push(e);
+ e=cp(e,e=>{e.hl='mk4';e.a=1;e.res[1]=2;e.main=['progres','ins','region'];e.def=1});TM.push(e);
+ e=cp(e,e=>{e.hl='main';e.a=0;e.res[0]=0;e.main=['progres','region']});TM.push(e);
+ e=cp(e,e=>{e.hl='mk2';e.mk[2].p=2});TM.push(e);
+ e=cp(e,e=>{e.hl='etat';e.a=3;e.ep=5;e.jeu[0].ep=0});TM.push(e);
+ e=cp(e,e=>{e.hl='piles';e.main=['progres','region','carte','carte','carte'];e.deck=1;e.def=0;e.nat=3;e.tem=1;e.ep=4});TM.push(e)}
+const LABS={};
+LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div class="tmz"></div></div>`,
+ init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
+  z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
+/* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
+   X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
+   Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+ init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';
+   if(fin)b=`<button type="button" data-r="re">${G.re}</button>`;
+   else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
+   else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   const K=[...new Set(X.pas.map(q=>q.k))];
+   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'good':'';if(!opt.libre)(tout?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
+  neuf();d()}}}
+/* chapitre 3 : la carte à lire, et la réserve sous la carte */
+const carteD=(p,f)=>`<div class="mini-carte"><div class="mc-t">${p.c}</div><div class="mc-r">${p.r}</div></div>`;
+/* chapitre 4 : le Marché, une décision après l'autre */
+const C4=[];{let m=cp({mk:MK0},e=>{e.mk[2].p=2;e.hl='mk2'});C4.push(m);
+ m=cp(m,e=>{e.mk[2]=null});C4.push(m);m=cp(m,e=>{e.mk[2]={c:'civ',n:'civilise'}});C4.push(m);m=cp(m,e=>{e.mk[2].i=1});C4.push(m);
+ m=cp(m,e=>{e.hl='mk3';e.mk[3].p=1});C4.push(m);m=cp(m,e=>{e.mk[3]={c:'tra',n:'tradition',i:1}});C4.push(m);
+ m=cp(m,e=>{e.hl='mk2'});C4.push(m);C4.push(m);C4.push(cp(m,e=>{e.hl=null}));C4.push(cp(m,e=>{e.hl=null}));
+ m=cp(m,e=>{e.hl='mk0'});C4.push(m);C4.push(cp(m,e=>{e.mk[0]={c:'tra',n:'tradition',i:1}}))}
+/* chapitre 5 : votre zone de jeu */
+const C5=[];{let e={a:1,ep:5,res:[2,0,0],jeu:[{n:'carpates',c:'reg',r:PARC.tb.unMat,s:'ins'}],main:['ins','carte','carte','carte'],deck:6,def:3,nat:3,hl:'main'};C5.push(e);
+ C5.push(cp(e,e=>{e.main=['carte'];e.def=5;e.a=0}));e=cp(e,e=>{e.a=3;e.main=['ins','ins','ins','ins','carte']});C5.push(e);C5.push(cp(e,e=>{e.main=['carte']}));
+ e=cp(e,e=>{e.main=['carte'];e.hl='jeu'});C5.push(e);C5.push(cp(e,e=>{e.jeu=[];e.res[0]=3;e.def=5;e.hl='piles'}));
+ e=cp(e,e=>{e.jeu=[{n:'region',c:'reg'}];e.hl='jeu'});C5.push(e);C5.push(cp(e,e=>{e.jeu=[];e.main=['carte','region'];e.hl='main'}));
+ e=cp(e,e=>{e.jeu=[{n:'region',c:'reg',s:'tradition'}];e.hl='jeu'});C5.push(e);C5.push(e);C5.push(e);C5.push(cp(e,e=>{e.hl='piles'}))}
+LABS.c3=suite('resoudre-seul',()=>PARC.cs.c3,carteD,null);
+LABS.c4=suite('marche-seul',()=>PARC.cs.c4,nationD,C4);
+LABS.c5=suite('zone-seul',()=>PARC.cs.c5,nationD,C5);
+LABS.c6=suite('manche-seule',()=>PARC.cs.c6,null,null);
+LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,null,null);
+LABS.epreuve=suite('epreuve',()=>PARC.ep,null,null);
+/* reprise : la première question de chaque étape citée, situation comprise */
+const situations=(l,X)=>{const pas=[],b={};l.forEach((id,i)=>{const s=IMP.S(id),q=s.qs[0];pas.push({k:'s'+i,sit:q.sit,q:q.q,o:q.o,a:q.a,w:q.ws?q.ws[q.a]:q.w});b['s'+i]=[s.t,s.id]});return Object.assign({},X,{pas,b})};
+LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','instabilites','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
+LABS.avant=suite('avant-de-jouer',()=>situations(['nettoyage','melanger','acquerir','couts','solstice','ressources'],Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt})),null,null,{libre:1});
+IMP.build();aideMem();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();IMP.start();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
+}
 /* ---------- données des ateliers ---------- */
 const ZONES=[['Deck','Votre pioche personnelle, face cachée. Vous y piochez votre main. Videz au moment de piocher : vous mélangez votre défausse.'],
 ['Main','5 cartes par défaut. Les cartes gagnées y arrivent presque toujours.'],
@@ -1053,11 +1480,6 @@ const GLO=[['Abandonner','Mettez une Région en jeu dans votre défausse. Les re
 
 /* ---------- rendu général ---------- */
 const CHM=Object.fromEntries(CH.map(c=>[c.id,c]));
-const STEPS=[{id:'decouvrir',t:'Découvrir le jeu',ch:['depart','bases','cartes']},{id:'installer',t:'Installer une partie',ch:['mise-en-place']},
- {id:'tour',t:'Jouer son tour',ch:['tour','resoudre'],guided:true},{id:'marche',t:'Le Marché et votre deck',ch:['marche','deck']},
- {id:'manche',t:'Manche, Gloire et fin de partie',ch:['solstice','gloire','fin']},{id:'plus',t:'Variantes et solo',ch:['variantes','solo']}];
-/* hors parcours : l'installation et les variantes passent après le parcours, hors de la progression (mêmes identifiants) */
-STEPS.forEach(s=>{if(s.id==='installer'||s.id==='plus')s.hp=1});STEPS.sort((a,b)=>(a.hp||0)-(b.hp||0));const NP=STEPS.filter(s=>!s.hp).length;
 const SC={
 decouvrir:[
  {s:'Vous devez Payer 4 Matériaux. Votre réserve : 2 Matériaux, 3 Population, 1 Progrès.',q:'Comment réglez-vous ce coût ?',a:1,o:[
@@ -1131,45 +1553,13 @@ plus:[
  {s:'Partie solo. Il reste une Instabilité dans la pile. Une carte du Marché vous ferait gagner beaucoup de points, avec une Instabilité dessous.',q:'L\'acquérez-vous ?',a:1,o:[
   ['Oui, les points d\'abord','La carte de remplacement prendrait la dernière Instabilité : Effondrement, et en solo c\'est une défaite automatique.'],
   ['Non','Contre la C.I.V., un Effondrement vous fait perdre quelle que soit la répartition des Instabilités. Renvoyez d\'abord des Instabilités, ou Innovez.']]}]};
-function scen(box,list,ok){list.forEach((q,n)=>{const d=document.createElement('div');d.className='q';
-  d.innerHTML=`<div class="sit">${q.s}</div><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="why"></div>`;box.append(d);
-  $$('button',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('button',d).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(i===q.a?'right':'wrong');
-    $('.why',d).innerHTML=(i===q.a?'<b>Bon choix.</b> ':'<b>Pas le meilleur choix.</b> ')+q.o[i][1];if(i===q.a&&ok)ok(n)})})}
-function build(){
-  const toc=$('#toc'),main=$('#main');
-  STEPS.forEach((s,i)=>{
-    const li=document.createElement('li');li.innerHTML=`<a href="#apprendre" data-id="${s.id}"><span class="n">${s.hp?'':i+1}</span><span>${s.t}</span><span class="tick"></span></a>`;if(s.hp&&!STEPS[i-1].hp){const h=document.createElement('li');h.className='hp';h.textContent='Hors parcours';toc.append(h)}toc.append(li);
-    const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;
-    el.innerHTML=`<div class="eyebrow">${s.hp?'Hors parcours':`Étape ${i+1} sur ${NP}`}</div><h1>${s.t}</h1>${s.hp?`<p class="hpnote">Hors parcours : cette étape se lit le moment venu, boîte ouverte. Elle ne compte pas dans la progression.</p>`:''}${!s.hp&&i?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une ou deux situations tirées des étapes précédentes. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p><div class="qs"></div></div>`:''}`+s.ch.map(id=>(s.ch.length>1?`<h2 class="chh">${CHM[id].t}</h2>`:'')+CHM[id].html).join('')
-      +(s.guided?'<h2 class="chh">Un tour complet, guidé</h2><div class="lab" id="guided"></div>':'')
-      +`<div class="quiz"><h2>Que faites-vous ?</h2><div class="qs"></div>${s.hp?'':`<p class="regle-fin">Une étape est terminée quand chaque situation ci-dessus a reçu sa bonne réponse. Vous pouvez aussi passer.</p>`}</div><div class="endnav">${i?`<button type="button" data-go="${STEPS[i-1].id}">Étape précédente</button>`:'<span></span>'}
-      ${i<STEPS.length-1?`<button type="button" class="pri"${i===NP-1?' data-fin':''} data-go="${STEPS[i+1].id}">${i===NP-1?'Hors parcours : installer une partie':'Étape suivante'}</button>`:'<span></span>'}</div>`;
-    main.append(el);store.ok=store.ok||{};const fait=store.ok[s.id]=store.ok[s.id]||{};
-    scen($('.quiz .qs',el),SC[s.id],n=>{fait[n]=1;if(SC[s.id].every((_,k)=>fait[k]))store.done[s.id]=1;save();progress()});
-    /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
-    if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
+/* aide-mémoire (onglet Aide-mémoire) : posé par le moteur du parcours (page.html) */
+function aideMem(){
   const b=CHM.bilan.html;
   /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
   const iA=b.indexOf('<h2>Aide-mémoire</h2>'),iT=b.indexOf('<h2>Le tour en une ligne</h2>');
   $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser ; les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
     +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html+'<h2>Mise en place</h2><p>Une liste à suivre boîte ouverte, rien à retenir : <a href="#apprendre" data-go="installer">Installer une partie</a> (onglet Apprendre, hors parcours).</p>';
-  toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
-    if(b.dataset.go)go(b.dataset.go)});
-  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};
-}
-function go(id){store.step=id;save();show();window.scrollTo(0,0)}
-function show(){
-  let id=store.step;if(!STEPS.some(s=>s.id===id))id=STEPS[0].id;
-  $$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  $$('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
-  $('#nav').classList.remove('open');
-}
-function progress(){
-  const n=STEPS.filter(s=>!s.hp&&store.done[s.id]).length;
-  $('#bar').style.width=(100*n/NP)+'%';
-  $('#barlabel').textContent=n+' étape'+(n>1?'s':'')+' sur '+NP+' terminée'+(n>1?'s':'');
-  $$('#toc a').forEach(a=>$('.tick',a).textContent=store.done[a.dataset.id]?'fait':'');
 }
 function labGuided(){
   const box=$('#guided');let G;
@@ -1177,10 +1567,11 @@ function labGuided(){
    ['Conquête','Choisir : payez 2 Population pour acquérir une Région ou un Vassal, OU payez 3 Population pour innover en Région ou Vassal.'],
    ['Progrès','Choisir : payez 3 Matériaux pour acquérir une Tradition ou un Civilisé, OU payez 5 Matériaux pour innover en Tradition ou Civilisé.'],
    ['Instabilités','Choisir : payez 1 Population OU défaussez 2 cartes OU payez 3 Matériaux. Si vous le faites, renvoyez cette carte dans la pile Instabilités.']];
-  const init=()=>{G={ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tentes'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
+  const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tentes'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
     hand:[{n:'Carpates',k:'reg'},{n:'Conquête',k:'conq'},{n:'Progrès',k:'prog'},{n:'Instabilités',k:'ins'},{n:'Instabilités',k:'ins'}],
     msg:'Vous jouez les Scythes, encore Barbares. Les Tentes sont déjà en jeu. Commencez par annoncer votre ordre.'};draw()};
-  const ok=t=>{G.good++;G.msg=t;G.cls='good'},ko=t=>{G.bad++;G.msg=t;G.cls='warn'},info=t=>{G.msg=t;G.cls=''};
+  /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
+  const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
   const payPop=n=>{if(G.pop+G.prog<n)return false;const u=Math.min(G.pop,n);G.pop-=u;G.prog-=n-u;return true};
   const payMat=n=>{if(G.mat+2*G.prog<n)return false;const u=Math.min(G.mat,n);G.mat-=u;G.prog-=Math.ceil((n-u)/2);return true};
   const drop=k=>{const i=G.hand.findIndex(c=>c.k===k);if(i>=0)G.hand.splice(i,1)};
@@ -1211,7 +1602,7 @@ function labGuided(){
     else if(!G.win)ko('Les Tentes répondent à un événement : « quand vous jouez une Région ». Elles s\'épuisent juste après avoir joué une Région, pas avant, ni après avoir fait autre chose.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('Vous posez un jeton Épuisé sur les Tentes : 1 Population de plus. La capacité répondait à la Région que vous venez de jouer.')}}
   function draw(){
-    box.innerHTML=`<p class="hint">Un vrai tour avec des cartes de départ des Scythes. Chaque geste est validé ou corrigé.</p>
+    box.innerHTML=`
     <div class="row gstat"><span>Actions : <b>${G.a}</b></span><span>Jetons Épuisé : <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck : <b>${G.deck}</b> cartes</span></div>
     <p><b>En jeu :</b> ${G.play.join(', ')}${G.tent?' (Tentes épuisées)':''}<br><b>En main :</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'aucune carte'}<br>
     <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la Région.</p>
@@ -1240,8 +1631,9 @@ function labGuided(){
       add('La première carte de ma pioche Nation rejoint ma défausse, je pose un jeton Épuisé en témoin, je mélange, puis je finis de piocher',()=>{G.ph='done';ok('Exactement. Vous piochez d\'abord les '+G.deck+' cartes restantes, puis la carte Nation entre dans votre défausse, vous mélangez et vous complétez votre main à 5.')},'pri');
       add('Je mélange ma défausse telle quelle',()=>ko('Vous oubliez la carte Nation : vous venez de récupérer vos jetons Épuisé, donc vous pouvez et dois en ajouter une avant de mélanger.'));
       add('Je pioche ce qui reste et je m\'arrête',()=>ko('Seul un effet « si possible » s\'arrête à un deck vide. Au Nettoyage, vous mélangez et vous continuez jusqu\'à 5 cartes.'))}
-    else{$('#gbtn').insertAdjacentHTML('beforebegin',`<p style="margin-top:10px"><b>Tour terminé.</b> ${G.good} geste${G.good>1?'s':''} validé${G.good>1?'s':''}, ${G.bad} corrigé${G.bad>1?'s':''}. Le joueur suivant commence, puis viendra le Solstice, où les Tentes vous laisseront rappeler une Région.</p>`);
-      add('Rejouer ce tour autrement',init,'pri')}}
+    else{const P=PARC.ps,E=G.err||[];$('#gbtn').insertAdjacentHTML('beforebegin',E.length?`<div class="out"><b>${P.bilanT}</b><ul class="bilan">${E.map(t=>`<li class="ko">✗ ${t}</li>`).join('')}</ul><p style="margin:8px 0 0">${P.revoir}</p></div>`:`<div class="out good">${P.bravo}</div>`);
+      if(!G.fini){G.fini=1;(E.length?IMP.rate:IMP.fin)('premier-tour')}
+      add(P.re,()=>{init()},'pri')}}
   init();
 }
 
@@ -1372,7 +1764,7 @@ function labNations(){
   $('#nats').innerHTML=NATS.map(n=>`<div class="nat"><h3>${n[0]}</h3><div class="meta"><span class="stars" aria-label="Complexité ${n[1]} sur 5">${'★'.repeat(n[1])}${'☆'.repeat(5-n[1])}</span> · ${n[2]}</div><p>${n[3]}</p>${n[4]?`<p><b>${n[4]}</b></p>`:''}</div>`).join('');
 }
 
-build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;window.IMP_TUTO={STEPS,go,cur:()=>STEPS.some(s=>s.id===store.step)?store.step:STEPS[0].id};
+lancerParcours();
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
  const EXTRA={'Décompte':'Fin de partie normale. Déclenché quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand Roi des rois est retournée face cachée ou par un effet de carte. En solo, aussi quand la pioche Dynastie de la C.I.V. est épuisée ou qu\'elle gagne Roi des rois. On termine la manche, on en joue une dernière, puis on compte les points.',
@@ -1396,6 +1788,7 @@ build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMark
  document.querySelectorAll('header.top .lrmp-onglets button').forEach(b=>b.onclick=()=>{show(b.dataset.tab);try{location.hash=b.dataset.tab}catch(e){}window.scrollTo(0,0)});
  window.addEventListener('hashchange',route);route();
 })();
+
 
 (function(){
 const $=(s,r=document)=>r.querySelector(s);
@@ -2660,7 +3053,7 @@ run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(docum
 <!--/fiches-->
 <!--schemas-->
 <style id="schemas-css">.lrmp-fig{margin:18px 0 6px;padding:12px 12px 10px;border:1px solid var(--muted);border-color:color-mix(in srgb,var(--muted) 35%,transparent);border-radius:12px}.lrmp-fig svg{display:block;width:100%;height:auto}.lrmp-fig figcaption{margin-top:8px;font-size:.92em;color:var(--muted);line-height:1.45}.s-phase{fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:var(--accent);stroke-width:1}.s-warn{fill:color-mix(in srgb,var(--bad) 12%,var(--surface));stroke:var(--bad);stroke-width:1}.s-ok{fill:var(--accent)}.s-half{fill:color-mix(in srgb,var(--accent) 40%,var(--surface));stroke:var(--accent);stroke-width:1;stroke-dasharray:4 3}.s-no{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.s-t{fill:var(--ink);font-size:15px;font-weight:600}.s-s{fill:var(--muted);font-size:13px}.s-em{fill:var(--bad);font-weight:600}.s-in{fill:var(--surface);font-size:13px;font-weight:700}.s-dmg{fill:var(--bad)}.s-card{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}.s-brace{fill:none;stroke:var(--muted);stroke-width:1.5}.s-arr{stroke:var(--muted);stroke-width:1.5}.s-mk{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.s-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}.s-limit{stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4}</style>
-<script id="schemas-js">(function(){var F=[{"a": "Mélanger votre défausse", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 222\" role=\"img\" aria-label=\"Deck vide quand vous devez piocher : avec un jeton Épuisé libre, une fois par tour, ajoutez d'abord une carte à votre défausse, la première de la pioche Nation, l'Avènement en dernier, puis un Développement payé quand la pioche Nation est vide ; ensuite mélangez et continuez à piocher.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"20\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck vide</text><text class=\"s-s\" x=\"120.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">vous devez Piocher</text><line class=\"s-arr\" x1=\"221\" y1=\"47\" x2=\"243\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"245\" y=\"20\" width=\"190\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">1 jeton Épuisé libre ?</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">une fois par tour</text><line class=\"s-arr\" x1=\"436\" y1=\"47\" x2=\"458\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"460\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Mélangez</text><text class=\"s-s\" x=\"560.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">puis continuez à Piocher</text><line class=\"s-arr\" x1=\"340\" y1=\"76\" x2=\"340\" y2=\"82\" marker-end=\"url(#s-fl)\"/><text class=\"s-t\" x=\"340\" y=\"94\" text-anchor=\"middle\" dominant-baseline=\"central\">Avant de mélanger, ajoutez 1 carte à votre défausse :</text><rect class=\"s-phase\" x=\"20\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Pioche Nation</text><text class=\"s-s\" x=\"120.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">sa première carte</text><text class=\"s-t\" x=\"230\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"240\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Avènement</text><text class=\"s-s\" x=\"340.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">en dernier : Empire</text><text class=\"s-t\" x=\"450\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"460\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Développement</text><text class=\"s-s\" x=\"560.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">pioche vide : payez-en un</text><path class=\"s-path\" d=\"M340 163 L340 184 L672 184 L672 47 L664 47\" marker-end=\"url(#s-fl)\"/><text class=\"s-s s-em\" x=\"340\" y=\"206\" text-anchor=\"middle\" dominant-baseline=\"central\">Vikings : leur Zénith ne retourne rien, il déclenche la fin de partie.</text></svg><figcaption>Une carte entre dans votre deck à chaque mélange : d'abord vos cartes Nation, puis l'Avènement, puis les Développements que vous payez.</figcaption></figure>"}, {"a": "Le Marché : Acquérir", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 254\" role=\"img\" aria-label=\"Acquérir : la carte du Marché arrive dans votre main avec la carte Instabilités glissée dessous, et la carte qui la remplace en reçoit une nouvelle. Innover : la carte arrive dans votre main seule, l'Instabilité retourne dans la pile ; vous pouvez aussi prendre la première carte d'une pioche.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"170\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Acquérir</text><text class=\"s-t\" x=\"510\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Innover</text><line class=\"s-limit\" x1=\"340\" y1=\"6\" x2=\"340\" y2=\"212\"/><rect class=\"s-dmg\" x=\"48\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"40\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"68\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Marché</text><line class=\"s-arr\" x1=\"104\" y1=\"70\" x2=\"196\" y2=\"70\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"150\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">vous prenez</text><rect class=\"s-dmg\" x=\"218\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"210\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"238\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Main</text><rect class=\"s-dmg\" x=\"388\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"380\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"408\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Marché</text><line class=\"s-arr\" x1=\"444\" y1=\"58\" x2=\"556\" y2=\"44\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"500\" y=\"36\" text-anchor=\"middle\" dominant-baseline=\"central\">vous prenez</text><rect class=\"s-card\" x=\"570\" y=\"12\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"598\" y=\"88\" text-anchor=\"middle\" dominant-baseline=\"central\">Main</text><line class=\"s-arr\" x1=\"444\" y1=\"100\" x2=\"556\" y2=\"132\" marker-end=\"url(#s-fl)\"/><rect class=\"s-dmg\" x=\"570\" y=\"124\" width=\"40\" height=\"18\" rx=\"3\"/><text class=\"s-s\" x=\"590\" y=\"154\" text-anchor=\"middle\" dominant-baseline=\"central\">pile Instabilités</text><text class=\"s-s\" x=\"170\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">La carte arrive en main avec son Instabilité.</text><text class=\"s-s\" x=\"170\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Sa remplaçante reçoit une Instabilité.</text><text class=\"s-s\" x=\"510\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">L'Instabilité retourne dans la pile.</text><text class=\"s-s\" x=\"510\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Ou : la première carte d'une pioche.</text><text class=\"s-s s-em\" x=\"340\" y=\"238\" text-anchor=\"middle\" dominant-baseline=\"central\">Avec Innover, les effets « lorsque vous Acquérez » ne se déclenchent pas.</text></svg><figcaption>En rouge : la carte Instabilités glissée sous la carte. Dans les deux cas, vous gagnez les ressources posées sur la carte. La carte qui en remplace une Acquise reçoit une Instabilité, sauf si c'est une Région.</figcaption></figure>"}, {"a": "Instabilités, Régions", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 384\" role=\"img\" aria-label=\"Où vont vos cartes. Du Marché à la main : Acquérir ou Innover. Du deck à la main : Piocher. De la main à la défausse : jouer ou défausser. De la défausse au deck : mélanger. De la main à la zone de jeu : jouer une carte permanente ; retour en main : Rappeler. De la main à une carte en jeu : Réserver. Vers l'Histoire, sous votre carte Puissance : Archiver. De la zone de jeu à la défausse : Abandonner une Région.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"275\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Marché</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">cartes à prendre</text><rect class=\"s-phase\" x=\"275\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Main</text><text class=\"s-s\" x=\"340.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">vos cartes</text><rect class=\"s-phase\" x=\"20\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck</text><text class=\"s-s\" x=\"85.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">face cachée</text><rect class=\"s-phase\" x=\"20\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">Défausse</text><text class=\"s-s\" x=\"85.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">face visible</text><rect class=\"s-phase\" x=\"530\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Zone de jeu</text><text class=\"s-s\" x=\"595.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">cartes permanentes</text><rect class=\"s-phase\" x=\"530\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Réservée</text><text class=\"s-s\" x=\"595.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">sous une carte en jeu</text><rect class=\"s-phase\" x=\"530\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">Histoire</text><text class=\"s-s\" x=\"595.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">sous votre Puissance</text><line class=\"s-arr\" x1=\"340\" y1=\"75\" x2=\"340\" y2=\"138\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"330\" y=\"106\" text-anchor=\"end\" dominant-baseline=\"central\">Acquérir · Innover</text><line class=\"s-arr\" x1=\"151\" y1=\"167\" x2=\"273\" y2=\"167\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"212\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"central\">Piocher</text><line class=\"s-arr\" x1=\"285\" y1=\"195\" x2=\"120\" y2=\"268\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"205\" y=\"244\" text-anchor=\"start\" dominant-baseline=\"central\">Jouer · Défausser</text><line class=\"s-arr\" x1=\"85\" y1=\"269\" x2=\"85\" y2=\"196\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"77\" y=\"232\" text-anchor=\"end\" dominant-baseline=\"central\">Mélanger</text><line class=\"s-arr\" x1=\"406\" y1=\"158\" x2=\"528\" y2=\"158\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">Jouer</text><line class=\"s-arr\" x1=\"528\" y1=\"180\" x2=\"406\" y2=\"180\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"194\" text-anchor=\"middle\" dominant-baseline=\"central\">Rappeler</text><line class=\"s-arr\" x1=\"385\" y1=\"139\" x2=\"528\" y2=\"64\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"440\" y=\"88\" text-anchor=\"end\" dominant-baseline=\"central\">Réserver</text><line class=\"s-arr\" x1=\"406\" y1=\"192\" x2=\"528\" y2=\"272\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"468\" y=\"250\" text-anchor=\"end\" dominant-baseline=\"central\">Archiver</text><path class=\"s-path\" d=\"M660 167 L672 167 L672 344 L8 344 L8 297 L18 297\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"340\" y=\"334\" text-anchor=\"middle\" dominant-baseline=\"central\">Abandonner (une Région) : elle part dans la défausse</text><text class=\"s-s s-em\" x=\"340\" y=\"368\" text-anchor=\"middle\" dominant-baseline=\"central\">Au score, vos cartes comptent partout, Réservées et Histoire comprises.</text></svg><figcaption>Seules les Régions peuvent être Abandonnées ou Rappelées. Une carte Réservée ou archivée dans votre Histoire n'est plus en jeu, mais ses points comptent.</figcaption></figure>"}, {"a": "Fin de partie", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 224\" role=\"img\" aria-label=\"Deux fins. Décompte : une fois déclenché, on finit la manche, Solstice compris, on joue une manche entière de plus, puis on compte ; le plus de points gagne. Effondrement : dès que la pile Instabilités est vide, la partie s'arrête, l'action en cours est interrompue, et le joueur qui a le moins d'Instabilités gagne.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"20\" y=\"14\" text-anchor=\"start\" dominant-baseline=\"central\">Décompte</text><rect class=\"s-phase\" x=\"20\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"96.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Déclenché</text><text class=\"s-s\" x=\"96.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">en cours de manche</text><line class=\"s-arr\" x1=\"173\" y1=\"55\" x2=\"180\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"182\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"258.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Finir la manche</text><text class=\"s-s\" x=\"258.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">Solstice compris</text><line class=\"s-arr\" x1=\"335\" y1=\"55\" x2=\"342\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"344\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"420.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Une manche de plus</text><text class=\"s-s\" x=\"420.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">entière, avec Solstice</text><line class=\"s-arr\" x1=\"497\" y1=\"55\" x2=\"504\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"506\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"582.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">On compte</text><text class=\"s-s\" x=\"582.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">plus de points gagne</text><text class=\"s-t\" x=\"20\" y=\"112\" text-anchor=\"start\" dominant-baseline=\"central\">Effondrement</text><rect class=\"s-warn\" x=\"20\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Pile Instabilités vide</text><text class=\"s-s\" x=\"120.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">à l'instant même</text><line class=\"s-arr\" x1=\"221\" y1=\"153\" x2=\"238\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"240\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Arrêt immédiat</text><text class=\"s-s\" x=\"340.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">l'action en cours s'arrête</text><line class=\"s-arr\" x1=\"441\" y1=\"153\" x2=\"458\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"460\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">On compte</text><text class=\"s-s\" x=\"560.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">le moins d'Instabilités gagne</text><text class=\"s-s s-em\" x=\"340\" y=\"208\" text-anchor=\"middle\" dominant-baseline=\"central\">L'Effondrement l'emporte, même si un Décompte est déjà lancé.</text></svg><figcaption>Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné face cachée, ou par un effet. Égalité à l'Effondrement : on départage aux points du Décompte.</figcaption></figure>"}],OU=function(a){var h=[].find.call(document.querySelectorAll('#main h3, #main h2'),function(e){return e.textContent.trim().indexOf(a)===0});if(!h)return null;var n=h.nextElementSibling,p=null;while(n&&n.tagName!=='OL'&&n.tagName!=='H2'){if(!p&&n.tagName==='P')p=n;n=n.nextElementSibling}return n&&n.tagName==='OL'?n:(p||h)};function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;fig.dataset.fig=String(i);e.insertAdjacentElement('afterend',fig)})}var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true})})();</script>
+<script id="schemas-js">(function(){var F=[{"a": "Mélanger et faire évoluer sa nation", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 222\" role=\"img\" aria-label=\"Deck vide quand vous devez piocher : avec un jeton Épuisé libre, une fois par tour, ajoutez d'abord une carte à votre défausse, la première de la pioche Nation, l'Avènement en dernier, puis un Développement payé quand la pioche Nation est vide ; ensuite mélangez et continuez à piocher.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"20\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck vide</text><text class=\"s-s\" x=\"120.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">vous devez Piocher</text><line class=\"s-arr\" x1=\"221\" y1=\"47\" x2=\"243\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"245\" y=\"20\" width=\"190\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">1 jeton Épuisé libre ?</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">une fois par tour</text><line class=\"s-arr\" x1=\"436\" y1=\"47\" x2=\"458\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"460\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Mélangez</text><text class=\"s-s\" x=\"560.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">puis continuez à Piocher</text><line class=\"s-arr\" x1=\"340\" y1=\"76\" x2=\"340\" y2=\"82\" marker-end=\"url(#s-fl)\"/><text class=\"s-t\" x=\"340\" y=\"94\" text-anchor=\"middle\" dominant-baseline=\"central\">Avant de mélanger, ajoutez 1 carte à votre défausse :</text><rect class=\"s-phase\" x=\"20\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Pioche Nation</text><text class=\"s-s\" x=\"120.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">sa première carte</text><text class=\"s-t\" x=\"230\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"240\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Avènement</text><text class=\"s-s\" x=\"340.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">en dernier : Empire</text><text class=\"s-t\" x=\"450\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"460\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Développement</text><text class=\"s-s\" x=\"560.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">pioche vide : payez-en un</text><path class=\"s-path\" d=\"M340 163 L340 184 L672 184 L672 47 L664 47\" marker-end=\"url(#s-fl)\"/><text class=\"s-s s-em\" x=\"340\" y=\"206\" text-anchor=\"middle\" dominant-baseline=\"central\">Vikings : leur Zénith ne retourne rien, il déclenche la fin de partie.</text></svg><figcaption>Une carte entre dans votre deck à chaque mélange : d'abord vos cartes Nation, puis l'Avènement, puis les Développements que vous payez.</figcaption></figure>"}, {"a": "Acquérir", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 254\" role=\"img\" aria-label=\"Acquérir : la carte du Marché arrive dans votre main avec la carte Instabilités glissée dessous, et la carte qui la remplace en reçoit une nouvelle. Innover : la carte arrive dans votre main seule, l'Instabilité retourne dans la pile ; vous pouvez aussi prendre la première carte d'une pioche.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"170\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Acquérir</text><text class=\"s-t\" x=\"510\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Innover</text><line class=\"s-limit\" x1=\"340\" y1=\"6\" x2=\"340\" y2=\"212\"/><rect class=\"s-dmg\" x=\"48\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"40\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"68\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Marché</text><line class=\"s-arr\" x1=\"104\" y1=\"70\" x2=\"196\" y2=\"70\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"150\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">vous prenez</text><rect class=\"s-dmg\" x=\"218\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"210\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"238\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Main</text><rect class=\"s-dmg\" x=\"388\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"380\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"408\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Marché</text><line class=\"s-arr\" x1=\"444\" y1=\"58\" x2=\"556\" y2=\"44\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"500\" y=\"36\" text-anchor=\"middle\" dominant-baseline=\"central\">vous prenez</text><rect class=\"s-card\" x=\"570\" y=\"12\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"598\" y=\"88\" text-anchor=\"middle\" dominant-baseline=\"central\">Main</text><line class=\"s-arr\" x1=\"444\" y1=\"100\" x2=\"556\" y2=\"132\" marker-end=\"url(#s-fl)\"/><rect class=\"s-dmg\" x=\"570\" y=\"124\" width=\"40\" height=\"18\" rx=\"3\"/><text class=\"s-s\" x=\"590\" y=\"154\" text-anchor=\"middle\" dominant-baseline=\"central\">pile Instabilités</text><text class=\"s-s\" x=\"170\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">La carte arrive en main avec son Instabilité.</text><text class=\"s-s\" x=\"170\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Sa remplaçante reçoit une Instabilité.</text><text class=\"s-s\" x=\"510\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">L'Instabilité retourne dans la pile.</text><text class=\"s-s\" x=\"510\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Ou : la première carte d'une pioche.</text><text class=\"s-s s-em\" x=\"340\" y=\"238\" text-anchor=\"middle\" dominant-baseline=\"central\">Avec Innover, les effets « lorsque vous Acquérez » ne se déclenchent pas.</text></svg><figcaption>En rouge : la carte Instabilités glissée sous la carte. Dans les deux cas, vous gagnez les ressources posées sur la carte. La carte qui en remplace une Acquise reçoit une Instabilité, sauf si c'est une Région.</figcaption></figure>"}, {"a": "Faire une Action, jouer une carte", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 384\" role=\"img\" aria-label=\"Où vont vos cartes. Du Marché à la main : Acquérir ou Innover. Du deck à la main : Piocher. De la main à la défausse : jouer ou défausser. De la défausse au deck : mélanger. De la main à la zone de jeu : jouer une carte permanente ; retour en main : Rappeler. De la main à une carte en jeu : Réserver. Vers l'Histoire, sous votre carte Puissance : Archiver. De la zone de jeu à la défausse : Abandonner une Région.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"275\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Marché</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">cartes à prendre</text><rect class=\"s-phase\" x=\"275\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Main</text><text class=\"s-s\" x=\"340.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">vos cartes</text><rect class=\"s-phase\" x=\"20\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck</text><text class=\"s-s\" x=\"85.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">face cachée</text><rect class=\"s-phase\" x=\"20\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">Défausse</text><text class=\"s-s\" x=\"85.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">face visible</text><rect class=\"s-phase\" x=\"530\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Zone de jeu</text><text class=\"s-s\" x=\"595.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">cartes permanentes</text><rect class=\"s-phase\" x=\"530\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Réservée</text><text class=\"s-s\" x=\"595.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">sous une carte en jeu</text><rect class=\"s-phase\" x=\"530\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">Histoire</text><text class=\"s-s\" x=\"595.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">sous votre Puissance</text><line class=\"s-arr\" x1=\"340\" y1=\"75\" x2=\"340\" y2=\"138\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"330\" y=\"106\" text-anchor=\"end\" dominant-baseline=\"central\">Acquérir · Innover</text><line class=\"s-arr\" x1=\"151\" y1=\"167\" x2=\"273\" y2=\"167\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"212\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"central\">Piocher</text><line class=\"s-arr\" x1=\"285\" y1=\"195\" x2=\"120\" y2=\"268\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"205\" y=\"244\" text-anchor=\"start\" dominant-baseline=\"central\">Jouer · Défausser</text><line class=\"s-arr\" x1=\"85\" y1=\"269\" x2=\"85\" y2=\"196\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"77\" y=\"232\" text-anchor=\"end\" dominant-baseline=\"central\">Mélanger</text><line class=\"s-arr\" x1=\"406\" y1=\"158\" x2=\"528\" y2=\"158\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">Jouer</text><line class=\"s-arr\" x1=\"528\" y1=\"180\" x2=\"406\" y2=\"180\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"194\" text-anchor=\"middle\" dominant-baseline=\"central\">Rappeler</text><line class=\"s-arr\" x1=\"385\" y1=\"139\" x2=\"528\" y2=\"64\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"440\" y=\"88\" text-anchor=\"end\" dominant-baseline=\"central\">Réserver</text><line class=\"s-arr\" x1=\"406\" y1=\"192\" x2=\"528\" y2=\"272\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"468\" y=\"250\" text-anchor=\"end\" dominant-baseline=\"central\">Archiver</text><path class=\"s-path\" d=\"M660 167 L672 167 L672 344 L8 344 L8 297 L18 297\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"340\" y=\"334\" text-anchor=\"middle\" dominant-baseline=\"central\">Abandonner (une Région) : elle part dans la défausse</text><text class=\"s-s s-em\" x=\"340\" y=\"368\" text-anchor=\"middle\" dominant-baseline=\"central\">Au score, vos cartes comptent partout, Réservées et Histoire comprises.</text></svg><figcaption>Seules les Régions peuvent être Abandonnées ou Rappelées. Une carte Réservée ou archivée dans votre Histoire n'est plus en jeu, mais ses points comptent.</figcaption></figure>"}, {"a": "Le Décompte", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 224\" role=\"img\" aria-label=\"Deux fins. Décompte : une fois déclenché, on finit la manche, Solstice compris, on joue une manche entière de plus, puis on compte ; le plus de points gagne. Effondrement : dès que la pile Instabilités est vide, la partie s'arrête, l'action en cours est interrompue, et le joueur qui a le moins d'Instabilités gagne.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"20\" y=\"14\" text-anchor=\"start\" dominant-baseline=\"central\">Décompte</text><rect class=\"s-phase\" x=\"20\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"96.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Déclenché</text><text class=\"s-s\" x=\"96.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">en cours de manche</text><line class=\"s-arr\" x1=\"173\" y1=\"55\" x2=\"180\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"182\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"258.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Finir la manche</text><text class=\"s-s\" x=\"258.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">Solstice compris</text><line class=\"s-arr\" x1=\"335\" y1=\"55\" x2=\"342\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"344\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"420.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Une manche de plus</text><text class=\"s-s\" x=\"420.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">entière, avec Solstice</text><line class=\"s-arr\" x1=\"497\" y1=\"55\" x2=\"504\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"506\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"582.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">On compte</text><text class=\"s-s\" x=\"582.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">plus de points gagne</text><text class=\"s-t\" x=\"20\" y=\"112\" text-anchor=\"start\" dominant-baseline=\"central\">Effondrement</text><rect class=\"s-warn\" x=\"20\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Pile Instabilités vide</text><text class=\"s-s\" x=\"120.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">à l'instant même</text><line class=\"s-arr\" x1=\"221\" y1=\"153\" x2=\"238\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"240\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Arrêt immédiat</text><text class=\"s-s\" x=\"340.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">l'action en cours s'arrête</text><line class=\"s-arr\" x1=\"441\" y1=\"153\" x2=\"458\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"460\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">On compte</text><text class=\"s-s\" x=\"560.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">le moins d'Instabilités gagne</text><text class=\"s-s s-em\" x=\"340\" y=\"208\" text-anchor=\"middle\" dominant-baseline=\"central\">L'Effondrement l'emporte, même si un Décompte est déjà lancé.</text></svg><figcaption>Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné face cachée, ou par un effet. Égalité à l'Effondrement : on départage aux points du Décompte.</figcaption></figure>"}],OU=function(a){var h=[].find.call(document.querySelectorAll('#main section.ch > h1'),function(e){return e.textContent.trim()===a});return h?h.parentNode.querySelector('.frags'):null};function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;fig.dataset.fig=String(i);e.insertAdjacentElement('afterend',fig)})}var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true})})();</script>
 <!--/schemas-->
 <script id="theme-js">(function(){var M=['auto','dark','light'],K='imp-theme',N={auto:'automatique',dark:'sombre',light:'clair'},b=document.getElementById('lrmp-theme'),d=document.documentElement,t;try{t=localStorage.getItem(K)}catch(e){}if(M.indexOf(t)<0)t=M[0];function a(){if(t==='auto'||(t==='dark'&&M[0]==='dark'))d.removeAttribute('data-theme');else d.setAttribute('data-theme',t);b.title='Thème : '+N[t]}b.addEventListener('click',function(){t=M[(M.indexOf(t)+1)%M.length];try{localStorage.setItem(K,t)}catch(e){}a()});a()})();</script>
 </body>

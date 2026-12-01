@@ -52,6 +52,7 @@ nav a:hover{background:var(--sunk)}
 nav a.on{background:var(--accent);color:var(--accent-ink)}
 nav a .n{font-variant-numeric:tabular-nums;font-size:12px;width:20px;color:var(--muted);flex:none}
 nav a.on .n{color:inherit}
+nav a .n:empty{visibility:hidden}
 nav a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
 nav a.on .tick{color:inherit}
 .part{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 8px 4px}
@@ -124,6 +125,51 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .q .opts button.right{background:var(--ok-soft);border-color:var(--ok)}
 .q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .q .why{font-size:15px;margin-top:6px;color:var(--muted)}
+.pos{font-size:14px;color:var(--muted);margin:-4px 0 6px}.pos b{color:var(--ink)}
+.piege{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:16px}
+.piege b{color:var(--bad)}.piege span{display:block;margin-top:4px}
+details.plus{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:16px 0;background:var(--surface)}
+details.plus summary{cursor:pointer;font-weight:700}
+.rappel{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;margin:14px 0;background:var(--surface)}
+.rappel-t{font-weight:700;margin:0}.rappel-p{font-size:14px;color:var(--muted);margin:2px 0 0}
+.sit{background:var(--sunk);border-radius:6px;padding:8px 12px;margin:0 0 6px;font-size:15px}
+.defi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--gold);border-radius:8px;padding:10px 14px;margin:14px 0;background:var(--gold-soft);font-size:15px}
+.defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
+.pause{font-size:15px;color:var(--muted);font-style:italic;margin-top:24px}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0}ul.bilan li{padding:5px 0;border-bottom:1px solid var(--line)}
+ul.bilan li.ok{color:var(--ok)}ul.bilan li.ko{color:var(--ink)}
+.row.choix{flex-direction:column;align-items:stretch}.row.choix button{text-align:left}
+button.ghost{background:none;border:1px solid var(--line);font-size:13px;padding:2px 8px}
+.small{font-size:13px}.muted{color:var(--muted)}
+nav li.tpart button{width:100%;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:8px;margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700}
+nav li.tpart button:hover{background:var(--sunk)}nav li.tpart .pn{text-transform:none;letter-spacing:0}
+.nd{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:0 0 10px;font-size:13px}
+.nd .hl{outline:3px solid var(--gold);outline-offset:1px;border-radius:6px}
+.nd-r1{display:flex;flex-wrap:wrap;gap:8px}
+.nd-etat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;gap:3px;min-width:170px}
+.nd-bar{font-size:12px;color:var(--muted)}.nd-row{display:flex;gap:6px;align-items:center}
+.nd-tk{display:inline-flex;gap:3px}.nd-tk i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.nd-tk.a i{background:var(--gold)}.nd-tk.e i{background:var(--vas);border-radius:50%}
+.nd-res{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.nd-r{color:#fff;border-radius:6px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;font-size:12px}.nd-r b{font-size:20px;line-height:1}
+.nd-z{display:flex;gap:8px;align-items:flex-start}.nd-l{flex:none;width:72px;font-size:12px;color:var(--muted);padding-top:6px}
+.nd-cs{display:flex;flex-wrap:wrap;gap:6px}
+.nd-c{position:relative;color:#fff;border-radius:6px;padding:5px 8px;min-width:74px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.nd-c small{font-weight:400;font-size:11px;opacity:.95}.nd-c .nd-sous{background:rgba(0,0,0,.25);border-radius:3px;padding:0 4px}
+.nd-ep::after{content:"";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--vas);border:2px solid var(--surface)}
+.c-reg-b{background:var(--reg)}.c-tra-b{background:var(--tra)}.c-civ-b{background:var(--civ)}.c-vas-b{background:var(--vas)}.c-ren-b{background:var(--ren)}.c-ins-b{background:var(--ins)}.c-x-b{background:var(--muted)}
+.nd-v{color:var(--muted);padding-top:6px}
+.nd-piles{display:flex;flex-wrap:wrap;gap:14px;padding:4px 6px}.nd-piles b{font-size:16px}
+.nd-mkz{flex-wrap:wrap}.nd-mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1;min-width:0}
+.nd-m{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;font-size:12px;min-height:66px}
+.nd-m i{font-style:normal;color:#fff;font-size:11px;padding:2px 5px}.nd-m b{padding:3px 5px;font-size:12px}.nd-m em{font-style:normal;color:var(--prog);padding:0 5px;letter-spacing:1px}
+.nd-m u{text-decoration:none;background:var(--ins);color:#fff;font-size:11px;padding:1px 5px;margin-top:auto}
+.nd-mv{align-items:center;justify-content:center;color:var(--muted)}
+.nd-slots{flex-basis:100%;font-size:11px;color:var(--muted);padding-left:80px}
+.nd-leg{font-size:12px;color:var(--muted);margin:0}
+.mini-carte{border:2px solid var(--ink);border-radius:10px;background:var(--surface);max-width:330px;margin:0 0 10px;overflow:hidden}
+.mini-carte .mc-t{padding:14px;font-size:16px;border-bottom:1px solid var(--line)}.mini-carte .mc-r{padding:8px 14px;font-size:14px;color:var(--muted);background:var(--sunk)}
+@media (max-width:640px){.nd-l{width:auto;flex-basis:100%;padding:0}.nd-z{flex-wrap:wrap}.nd-mk{grid-template-columns:repeat(3,minmax(0,1fr))}.nd-slots{padding-left:0}.defi{flex-direction:column;align-items:flex-start}}
 .endnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:34px}
 input[type=number],input[type=search],select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 input[type=number]{width:74px}
@@ -483,7 +529,222 @@ button.natb.sel small{color:inherit}
 /* ---------- petits utilitaires ---------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 <!--CONTENU:chapitres-->
+<!--CONTENU:parcours-->
+/* le parcours est lancé par ateliers.js, une fois toutes ses données posées (lancerParcours) */
+let IMP;
+function lancerParcours(){
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- parcours d'« Apprendre » (lots 3 et 4, 01/12/2026) ----------
+   La prose des chapitres d'origine (CH, chapitres.js) est découpée par les marqueurs <!--f:nom--> ou <!--f:nom|ul--> / <!--f:nom|olN--> (puce
+   d'une liste, numéro N d'une liste ordonnée). STEPS assemble ces fragments sans changer un mot : src = [chapitre, fragments…] affichés,
+   ref = fragments repliés « Pour référence », quiz = [chapitre, rang] (questions des chapitres), sc = [ancienne étape, rang] (situations SC
+   d'ateliers.js), n = clés de PARC.q (questions neuves), pos = PARC.pos, lab = exercice. Textes : contenu/<langue>/parcours.js.
+   Ne pas déplacer un marqueur sans mettre STEPS à jour ; garder les mêmes marqueurs en français et en anglais. */
+const STEPS=[
+{id:'but',b:0,pos:0,src:[['depart','but']],quiz:[['depart',1]]},
+{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay','act']],quiz:[['bases',0],['bases',1]],sc:[['decouvrir',0]]},
+{id:'ordres',b:1,pos:1,src:[['tour','intro','lab-ordres']],quiz:[['tour',0],['tour',1]],sc:[['tour',0]]},
+{id:'tour-montre',b:1,pos:9,src:[],lab:'tm'},
+{id:'jouer',b:1,pos:2,src:[['tour','action','jouer','perm'],['bases','lab-zones']],n:['jouer']},
+{id:'epuiser',b:1,pos:2,src:[['tour','epuiser','lorsque','lab-jetons']],sc:[['tour',1]],n:['deuxfois']},
+{id:'gagner',b:1,pos:6,src:[['bases','gagner']],quiz:[['marche',0]]},
+{id:'nettoyage',b:1,pos:3,src:[['deck','intro','n1','n2','n3','n4','conseil']],ref:[['deck','suivant']],quiz:[['deck',0]],sc:[['marche',1]],n:['cinq']},
+{id:'melanger',b:1,pos:4,src:[['bases','deck'],['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible','lab-deck']],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
+{id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
+{id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
+{id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3','p4']],quiz:[['resoudre',1]]},
+{id:'couts',b:2,pos:5,src:[['resoudre','p5','p6','p7','p8','p9']],quiz:[['resoudre',0]],sc:[['tour',2]]},
+{id:'choisir',b:2,pos:5,src:[['resoudre','choisir','tous','attaques']],quiz:[['resoudre',2]],n:['choisir']},
+{id:'gratuite',b:2,pos:2,src:[['tour','gratuite','gagner']],quiz:[['tour',2]]},
+{id:'resoudre-seul',b:2,pos:5,src:[],lab:'c3'},
+{id:'acquerir',b:3,pos:6,src:[['marche','intro','acq','lab-marche']],sc:[['marche',0]]},
+{id:'innover',b:3,pos:6,src:[['marche','inn','recherche']],quiz:[['marche',1]],n:['renommee']},
+{id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
+{id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
+{id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],quiz:[['gloire',0]]},
+{id:'abandonner',b:4,pos:2,src:[['gloire','perm','aband','deuxcas']],quiz:[['gloire',1]]},
+{id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
+{id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
+{id:'zone-seul',b:4,pos:2,src:[],lab:'c5'},
+{id:'solstice',b:5,pos:7,src:[['solstice','intro','s1','s2','s3','s4','s7','ensuite']],ref:[['solstice','s5','s6']],quiz:[['solstice',0],['solstice',1]],sc:[['manche',2]]},
+{id:'familles',b:5,pos:10,src:[['solstice','familles']],n:['familles']},
+{id:'gloire',b:5,pos:2,src:[['bases','ren'],['gloire','gloire']],sc:[['manche',0]]},
+{id:'roi',b:5,pos:2,src:[],ref:[['gloire','rdr']],n:['roi']},
+{id:'manche-seule',b:5,pos:10,src:[],lab:'c6'},
+{id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],quiz:[['fin',0]],sc:[['manche',1]]},
+{id:'effondrement',b:6,pos:8,src:[['fin','eff']],quiz:[['fin',1]]},
+{id:'compter',b:6,pos:8,src:[['cartes','points'],['fin','compter','lab-cnt','lab-score']],quiz:[['cartes',0]],sc:[['decouvrir',2]],n:['progres']},
+{id:'decompte-seul',b:6,pos:8,src:[],lab:'c7'},
+{id:'epreuve',b:6,pos:10,src:[],lab:'epreuve'},
+{id:'installer',hp:1,src:[['depart','livret','boite','suivre'],['mise-en-place','_']],quiz:[['depart',0],['mise-en-place',1]],sc:[['installer',0],['installer',1],['installer',2]]},
+{id:'plus',hp:1,src:[['variantes','_'],['solo','_']],sc:[['plus',0],['plus',1]]},
+{id:'reprise',hp:2,libre:1,src:[],lab:'reprise'},
+{id:'avant-de-jouer',hp:2,libre:1,src:[],lab:'avant'}];
+/* le Roi des rois s'affiche dans le fil : ses règles sont tout le contenu de l'étape */
+STEPS.find(s=>s.id==='roi').src=[['gloire','rdr']];STEPS.find(s=>s.id==='roi').ref=[];
+/* la consolidation qui clôt chaque chapitre sert aussi de défi d'entrée du chapitre */
+const DEFI={1:'premier-tour',2:'resoudre-seul',3:'marche-seul',4:'zone-seul',5:'manche-seule',6:'decompte-seul'};
+/* anciennes étapes → nouvelles (ouverture et reprise des sauvegardes) */
+const ALIAS={decouvrir:'but',tour:'ordres',marche:'acquerir',manche:'solstice'};
+const OLD={decouvrir:['depart','bases','cartes'],tour:['tour','resoudre'],marche:['marche','deck'],manche:['solstice','gloire','fin']};
+IMP=(()=>{
+ const U=()=>PARC.ui,F={};
+ CH.forEach(c=>{const p=c.html.split(/<!--f:([^>]*?)-->/);F[c.id]={_:{h:p[0]}};for(let i=1;i<p.length;i+=2){const [n,l]=p[i].split('|');F[c.id][n]={h:p[i+1],l}}});
+ /* assemble des fragments : les puces consécutives d'une même liste sont regroupées, avec le bon numéro de départ */
+ const frags=l=>{let h='',grp=null;const flush=()=>{if(grp){h+=grp.t==='ul'?`<ul>${grp.h}</ul>`:`<ol start="${grp.n}">${grp.h}</ol>`;grp=null}};
+  (l||[]).forEach(([c,...ns])=>ns.forEach(n=>{const f=F[c][n];if(!f)return;if(f.l){const t=f.l==='ul'?'ul':'ol',num=+f.l.slice(2)||1,body=f.h.replace(/<\/?(ul|ol)>/g,'');
+    if(grp&&grp.t===t&&grp.c===c)grp.h+=body;else{flush();grp={t,c,n:num,h:body}}}else{flush();h+=f.h}}));flush();return h};
+ /* questions neuves : toutes écrites avec la bonne réponse en premier ; l'ordre affiché est tourné d'un cran fixe par clé (les réponses enregistrées restent valables) */
+ const rot=k=>{const x=PARC.q[k],L=x.o.length,r=[...k].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
+ const scq=(k,i)=>{const x=SC[k][i];return {sit:x.s,q:x.q,o:x.o.map(o=>o[0]),ws:x.o.map(o=>o[1]),a:x.a}};
+ const steps=STEPS.map(s=>{const e=s.hp?null:PARC.e[s.id];const hp=s.hp===1?{installer:U().hpI,plus:U().hpP}[s.id]:null;
+  const t=s.hp===2?(s.id==='reprise'?PARC.rp.rep.t:PARC.rp.av.t):s.hp?{installer:U().hpIt,plus:U().hpPt}[s.id]:e.t;
+  return Object.assign({},s,{t,lead:s.hp===2?(s.id==='reprise'?PARC.rp.rep.l:PARC.rp.av.l):s.hp?hp:e.l,pieges:(e&&e.p)||[],posT:s.hp?'':PARC.pos[s.pos],
+   part:s.hp===2?PARC.rp.part:s.hp?U().hp:PARC.blocs[s.b],html:frags(s.src),ref:frags(s.ref),
+   qs:[...(s.sc||[]).map(([k,i])=>scq(k,i)),...(s.quiz||[]).map(([c,i])=>{const x=CH.find(y=>y.id===c).quiz[i],t=PARC.qsit[c+':'+i];return t?Object.assign({},x,{sit:t}):x}),...(s.n||[]).map(rot)]})});
+ const NP=steps.filter(s=>!s.hp).length,PARTS=[...new Set(steps.map(s=>s.part))],NB=PARC.blocs.length;
+ const S=id=>steps.find(s=>s.id===id);
+ /* ---------- sauvegarde : imperium-tuto garde son nom ; reprise une seule fois (v2), l'ancien contenu reste dans v1 ---------- */
+ store.done=store.done||{};store.q=store.q||{};
+ if(!store.v2){const od=Object.assign({},store.done),ook=JSON.parse(JSON.stringify(store.ok||{}));store.v1={done:od,ok:ook,step:store.step};
+  const chOld=c=>Object.keys(OLD).find(k=>OLD[k].includes(c));
+  steps.forEach(s=>{if(s.hp){return}const ch=[...new Set([...(s.src||[]),...(s.ref||[])].map(x=>x[0]))];if(ch.length&&ch.every(c=>od[chOld(c)]))store.done[s.id]=1;
+   (s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${s.id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
+  ['installer','plus'].forEach(id=>{const s=S(id);(s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
+  Object.keys(OLD).forEach(k=>delete store.done[k]);if(ALIAS[store.step])store.step=ALIAS[store.step];store.v2=1;save()}
+ const cur=()=>S(store.step)?store.step:steps[0].id;
+ /* ---------- questions : situation éventuelle, choix, explication après chaque réponse, juste ou fausse ---------- */
+ function qHtml(list,sid,kind){return `<div class="qs">${list.map((x,i)=>{const k=`${sid}:${kind}${i}`,st=store.q[k];return `<div class="q" data-k="${k}" data-a="${x.a}"${x.de?` data-de="${x.de}"`:''}>${x.sit?`<div class="sit">${x.sit}</div>`:''}<p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why">${st&&st.ok?(x.ws?x.ws[x.a]:x.w):''}</div></div>`}).join('')}</div>`}
+ function wireQs(el,list,sid,kind){$$(`.q[data-k^="${sid}:${kind}"]`,el).forEach((q,i)=>{const x=list[i];$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=store.q[k]||(store.q[k]={picked:[]});
+  if(!st.picked.includes(j))st.picked.push(j);$$('.opts button',q).forEach(y=>y.classList.remove('right','wrong'));b.classList.add(j===x.a?'right':'wrong');
+  const w=x.ws?x.ws[j]:x.w,de=q.dataset.de&&S(q.dataset.de);$('.why',q).innerHTML=`<b>${j===x.a?U().oui:U().non}</b> ${w}`+(j!==x.a&&de?` <button type="button" class="ghost revoir" data-go="${de.id}">${U().revoir.replace('{t}',de.t)}</button>`:'');
+  if(j===x.a){st.ok=true;if(st.picked.length===1)st.first=true}save();if(kind==='q')check(S(sid))})})}
+ function check(s){if(!s||s.hp)return;const all=s.qs.map((_,i)=>`${s.id}:q${i}`),ok=all.every(k=>store.q[k]&&store.q[k].ok);
+  if(((all.length&&ok)||(!all.length&&store.fin&&store.fin[s.id]))&&!store.done[s.id]){store.done[s.id]=1;save()}
+  const d=$('#s-'+s.id+' .donebox');if(d)d.innerHTML=store.done[s.id]?`<div class="out good">${U().fait}</div>`:'';progress();toc()}
+ function fin(id){store.fin=store.fin||{};const s=S(id);
+  /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
+  if(s&&DEFI[s.b]===id&&!(store.rate&&store.rate[id])){const ch=steps.filter(x=>x.b===s.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!store.done[x.id])){store.connu=store.connu||{};store.connu[s.b]=1;ch.forEach(x=>store.done[x.id]=1)}}
+  store.fin[id]=1;save();check(s);connu(s)}
+ function rate(id){store.rate=store.rate||{};store.rate[id]=1;save()}
+ function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges.map(y=>`<div class="piege"><b>${U().piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+ /* ---------- rappel à l'ouverture d'une étape : une question de l'étape lue 3 étapes plus tôt, une autre 5 plus tôt ---------- */
+ const rappel=(s,i)=>s.hp?[]:[i-3,i-5].filter(k=>k>=0&&steps[k].qs.length).map(k=>Object.assign({},steps[k].qs[i%steps[k].qs.length],{de:steps[k].id}));
+ /* ---------- retour après une absence (18 h et plus, 3 étapes terminées au moins) ---------- */
+ const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.done[s.id]&&s.qs.length);if(store.vu&&now-store.vu>18*36e5&&f.length>=3)RV.list=melange(f).slice(0,3).map(s=>Object.assign({},s.qs[0],{de:s.id}));store.vu=now;save()}
+ function pause(s){return s.id==='epreuve'?`<p class="pause">${U().jouer}</p>`:!s.hp&&DEFI[s.b]===s.id&&s.b<6?`<p class="pause">${U().pause.replace('{b}',s.part)}</p>`:''}
+ function encarts(s,i){let h='';const P=U();
+  if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
+  const d=!s.hp&&DEFI[s.b]&&S(DEFI[s.b]);if(d&&i>0&&steps[i-1].b!==s.b)h+=`<div class="defi" data-defi="${s.b}"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><div class="defi-b"><button type="button" data-go="${d.id}">${P.defiB}</button></div></div>`;
+  return h}
+ /* ---------- construction de toutes les étapes (elles restent dans la page, comme avant : les mini-jeux s'y accrochent par leurs identifiants) ---------- */
+ function build(){const main=$('#main'),P=U();
+  steps.forEach((s,i)=>{const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;const RP=rappel(s,i),ip=steps.filter(x=>x.part===s.part).indexOf(s);
+   const eb=s.hp?s.part:P.etape.replace('{c}',PARC.blocs.indexOf(s.part)+1).replace('{nc}',NB).replace('{p}',s.part).replace('{e}',ip+1).replace('{ne}',steps.filter(x=>x.part===s.part).length);
+   let h=`<div class="eyebrow">${eb}</div><h1>${s.t}</h1>${s.posT?`<p class="pos"><b>${P.pos}</b> ${s.posT}</p>`:''}<p class="lead">${s.lead}</p>${s.hp===1?`<p class="hpnote">${P.hpNote}</p>`:''}${encarts(s,i)}<div class="retourbox"></div>`;
+   if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'r')}</div>`;
+   h+=`<div class="frags">${s.html}</div>${s.pieges.map(x=>`<div class="piege"><b>${P.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}`;
+   if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
+   if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
+   if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;
+   h+=`<div class="donebox"></div><div class="connubox"></div>${pause(s)}<div class="endnav">${i?`<button type="button" data-go="${steps[i-1].id}">← ${steps[i-1].t}</button>`:'<span></span>'}${i<steps.length-1&&!steps[i+1].hp?`<button type="button" class="pri" data-go="${steps[i+1].id}">${steps[i+1].t} →</button>`:i===NP-1?`<button type="button" class="pri" data-tabgo="aide">${P.aideB}</button>`:'<span></span>'}</div>`;
+   el.innerHTML=h;main.append(el);wireQs(el,s.qs,s.id,'q');wireQs(el,RP,s.id,'r');
+   $$('.labhost',el).forEach(x=>{const L=LABS[x.dataset.lab];x.innerHTML=L.html();L.init(x)});check(s);connu(s)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&S(b.dataset.go)){e.preventDefault();go(b.dataset.go)}
+   const t=e.target.closest('[data-tabgo]');if(t){const o=document.querySelector(`.lrmp-onglets [data-tab="${t.dataset.tabgo}"]`);if(o)o.click()}
+   if(e.target.closest('[data-passer]')){RV.off=1;$$('.retourbox').forEach(z=>z.innerHTML='')}});
+  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?P.menuF:P.menuO}}
+ /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et ouvert, seul le chapitre en cours ouvert ---------- */
+ const OUV=new Set(),FERM=new Set();
+ function toc(){const c=S(cur()).part,RPP=PARC.rp.part,ORD=PARTS.slice().sort((x,y)=>(y===RPP)-(x===RPP));let h='';
+  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===c&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
+   h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+   if(o)l.forEach((s,j)=>{h+=`<li><a href="#apprendre" data-id="${s.id}" class="${cur()===s.id?'on':''}"><span class="n">${hp?'':j+1}</span><span>${s.t}</span><span class="tick">${store.done[s.id]?'✓':''}</span></a></li>`})});
+  $('#toc').innerHTML=h;
+  $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
+  $$('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.id)})}
+ function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
+  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB)}
+ function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
+  $('#nav').classList.remove('open');toc()}
+ function go(id){store.step=id;save();show();window.scrollTo(0,0)}
+ function start(){progress();show();window.IMP_TUTO={STEPS:steps,go,cur}}
+ return {build,start,fin,rate,S,steps}})();
+/* ---------- dessins : votre nation (carte État et jetons, réserve, cartes en jeu et en main, piles) et le Marché ----------
+   e = {etat, a, ep, res:[Mat, Pop, Prog], jeu:[{n, ep, r, s}], main:[noms], deck, def, nat, tem, mk:[{c, n, i, p}], hl} ; hl : 'etat', 'res', 'jeu', 'main', 'piles' ou 'mk2' (emplacement 2 du Marché) */
+function nationD(e){const T=PARC.tb,N=k=>T.n[k]||k,hl=k=>e.hl===k?' hl':'',tok=(n,c)=>`<span class="nd-tk ${c}">${'<i></i>'.repeat(n)}</span>`;
+ const card=c=>`<span class="nd-c c-${c.c||'reg'}-b${c.ep?' nd-ep':''}">${N(c.n)}${c.r?`<small>${c.r}</small>`:''}${c.s?`<small class="nd-sous">${T.sous} ${N(c.s)}</small>`:''}</span>`;
+ const zone=(k,l,h)=>`<div class="nd-z${hl(k)}"><span class="nd-l">${l}</span><div class="nd-cs">${h||`<span class="nd-v">${T.vide}</span>`}</div></div>`;
+ let h=`<div class="nd" role="img" aria-label="${T.alt}">`;
+ if(e.jeu||e.main){h+=`<div class="nd-r1"><div class="nd-etat${hl('etat')}"><b>${T.etat}</b><span class="nd-bar">${T.barbare}</span><span class="nd-row">${T.action} ${tok(e.a,'a')}</span><span class="nd-row">${T.epuise} ${tok(e.ep,'e')}</span></div>`
+  +`<div class="nd-res${hl('res')}">${['mat','pop','prog'].map((k,i)=>`<span class="nd-r c-${k}"><b>${e.res[i]}</b>${T.res[i]}</span>`).join('')}</div></div>`;
+  h+=zone('jeu',T.jeu,(e.jeu||[]).map(card).join(''))+zone('main',T.main,(e.main||[]).map(n=>card(typeof n==='string'?{n,c:T.cc[n]||'tra'}:n)).join(''));
+  h+=`<div class="nd-piles${hl('piles')}"><span>${T.deck} <b>${e.deck}</b></span><span>${T.def} <b>${e.def}</b></span><span>${T.nat} <b>${e.nat}</b>${e.tem?` ${tok(e.tem,'e')}`:''}</span></div>`}
+ if(e.mk)h+=`<div class="nd-z nd-mkz"><span class="nd-l">${T.marche}</span><div class="nd-mk">${e.mk.map((m,i)=>`<span class="nd-m${e.hl==='mk'+i?' hl':''}${m?'':' nd-mv'}">${m?`<i class="c-${m.c}">${T.cat[m.c]}</i><b>${N(m.n)}</b>${m.p?`<em>${'●'.repeat(m.p)}</em>`:''}${m.i?`<u>${T.ins}</u>`:''}`:T.vide}</span>`).join('')}</div><span class="nd-slots">${T.slots}</span></div>`;
+ return h+`<p class="nd-leg">${T.leg}</p></div>`}
+const cp=(e,f)=>{const x=JSON.parse(JSON.stringify(e));f(x);return x};
+const MK0=[{c:'vas',n:'vassal',i:1},{c:'tra',n:'tradition',i:1},{c:'civ',n:'civilise',i:1,p:1},{c:'tra',n:'tradition',i:1},{c:'reg',n:'region'}];
+/* le tour montré (2.2) : un état par pas de PARC.tm */
+const TM=[];{let e={a:3,ep:5,res:[3,2,1],jeu:[{n:'tentes',c:'reg'}],main:['carpates','conquete','progres','ins','ins'],deck:2,def:0,nat:4,mk:MK0};TM.push(e);
+ e=cp(e,e=>{e.hl='etat'});TM.push(e);
+ e=cp(e,e=>{e.hl='jeu';e.a=2;e.res[1]=3;e.main=['conquete','progres','ins'];e.jeu.push({n:'carpates',c:'reg',s:'ins'})});TM.push(e);
+ e=cp(e,e=>{e.ep=4;e.jeu[0].ep=1;e.res[1]=4});TM.push(e);
+ e=cp(e,e=>{e.hl='mk4';e.a=1;e.res[1]=2;e.main=['progres','ins','region'];e.def=1});TM.push(e);
+ e=cp(e,e=>{e.hl='main';e.a=0;e.res[0]=0;e.main=['progres','region']});TM.push(e);
+ e=cp(e,e=>{e.hl='mk2';e.mk[2].p=2});TM.push(e);
+ e=cp(e,e=>{e.hl='etat';e.a=3;e.ep=5;e.jeu[0].ep=0});TM.push(e);
+ e=cp(e,e=>{e.hl='piles';e.main=['progres','region','carte','carte','carte'];e.deck=1;e.def=0;e.nat=3;e.tem=1;e.ep=4});TM.push(e)}
+const LABS={};
+LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div class="tmz"></div></div>`,
+ init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
+  z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
+/* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
+   X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
+   Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+ init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';
+   if(fin)b=`<button type="button" data-r="re">${G.re}</button>`;
+   else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
+   else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   const K=[...new Set(X.pas.map(q=>q.k))];
+   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'good':'';if(!opt.libre)(tout?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
+  neuf();d()}}}
+/* chapitre 3 : la carte à lire, et la réserve sous la carte */
+const carteD=(p,f)=>`<div class="mini-carte"><div class="mc-t">${p.c}</div><div class="mc-r">${p.r}</div></div>`;
+/* chapitre 4 : le Marché, une décision après l'autre */
+const C4=[];{let m=cp({mk:MK0},e=>{e.mk[2].p=2;e.hl='mk2'});C4.push(m);
+ m=cp(m,e=>{e.mk[2]=null});C4.push(m);m=cp(m,e=>{e.mk[2]={c:'civ',n:'civilise'}});C4.push(m);m=cp(m,e=>{e.mk[2].i=1});C4.push(m);
+ m=cp(m,e=>{e.hl='mk3';e.mk[3].p=1});C4.push(m);m=cp(m,e=>{e.mk[3]={c:'tra',n:'tradition',i:1}});C4.push(m);
+ m=cp(m,e=>{e.hl='mk2'});C4.push(m);C4.push(m);C4.push(cp(m,e=>{e.hl=null}));C4.push(cp(m,e=>{e.hl=null}));
+ m=cp(m,e=>{e.hl='mk0'});C4.push(m);C4.push(cp(m,e=>{e.mk[0]={c:'tra',n:'tradition',i:1}}))}
+/* chapitre 5 : votre zone de jeu */
+const C5=[];{let e={a:1,ep:5,res:[2,0,0],jeu:[{n:'carpates',c:'reg',r:PARC.tb.unMat,s:'ins'}],main:['ins','carte','carte','carte'],deck:6,def:3,nat:3,hl:'main'};C5.push(e);
+ C5.push(cp(e,e=>{e.main=['carte'];e.def=5;e.a=0}));e=cp(e,e=>{e.a=3;e.main=['ins','ins','ins','ins','carte']});C5.push(e);C5.push(cp(e,e=>{e.main=['carte']}));
+ e=cp(e,e=>{e.main=['carte'];e.hl='jeu'});C5.push(e);C5.push(cp(e,e=>{e.jeu=[];e.res[0]=3;e.def=5;e.hl='piles'}));
+ e=cp(e,e=>{e.jeu=[{n:'region',c:'reg'}];e.hl='jeu'});C5.push(e);C5.push(cp(e,e=>{e.jeu=[];e.main=['carte','region'];e.hl='main'}));
+ e=cp(e,e=>{e.jeu=[{n:'region',c:'reg',s:'tradition'}];e.hl='jeu'});C5.push(e);C5.push(e);C5.push(e);C5.push(cp(e,e=>{e.hl='piles'}))}
+LABS.c3=suite('resoudre-seul',()=>PARC.cs.c3,carteD,null);
+LABS.c4=suite('marche-seul',()=>PARC.cs.c4,nationD,C4);
+LABS.c5=suite('zone-seul',()=>PARC.cs.c5,nationD,C5);
+LABS.c6=suite('manche-seule',()=>PARC.cs.c6,null,null);
+LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,null,null);
+LABS.epreuve=suite('epreuve',()=>PARC.ep,null,null);
+/* reprise : la première question de chaque étape citée, situation comprise */
+const situations=(l,X)=>{const pas=[],b={};l.forEach((id,i)=>{const s=IMP.S(id),q=s.qs[0];pas.push({k:'s'+i,sit:q.sit,q:q.q,o:q.o,a:q.a,w:q.ws?q.ws[q.a]:q.w});b['s'+i]=[s.t,s.id]});return Object.assign({},X,{pas,b})};
+LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','instabilites','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
+LABS.avant=suite('avant-de-jouer',()=>situations(['nettoyage','melanger','acquerir','couts','solstice','ressources'],Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt})),null,null,{libre:1});
+IMP.build();aideMem();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();IMP.start();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
+}
 <!--CONTENU:ateliers-->
+
 
 (function(){
 const $=(s,r=document)=>r.querySelector(s);

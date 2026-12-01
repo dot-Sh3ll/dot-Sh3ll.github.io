@@ -349,7 +349,7 @@ FIGS = {
  },
  "imperium": {
   "fr": [
-   {"anchor": "Mélanger votre défausse", "svg": imp_melange({"vide": "Deck vide", "vides": "vous devez Piocher", "jeton": "1 jeton Épuisé libre ?", "jetons": "une fois par tour",
+   {"anchor": "Mélanger et faire évoluer sa nation", "svg": imp_melange({"vide": "Deck vide", "vides": "vous devez Piocher", "jeton": "1 jeton Épuisé libre ?", "jetons": "une fois par tour",
       "melange": "Mélangez", "melanges": "puis continuez à Piocher", "ajout": "Avant de mélanger, ajoutez 1 carte à votre défausse :",
       "sources": [("Pioche Nation", "sa première carte", "s-phase"), ("Avènement", "en dernier : Empire", "s-phase"), ("Développement", "pioche vide : payez-en un", "s-phase")],
       "note": "Vikings : leur Zénith ne retourne rien, il déclenche la fin de partie.",
@@ -357,7 +357,7 @@ FIGS = {
     "cap": "Une carte entre dans votre deck à chaque mélange : d'abord vos cartes Nation, puis l'Avènement, puis les Développements que vous payez."},
   ],
   "en": [
-   {"anchor": "Shuffling your discard pile", "svg": imp_melange({"vide": "Deck empty", "vides": "you must Draw", "jeton": "1 free Exhaust token?", "jetons": "once per turn",
+   {"anchor": "Shuffle and grow your nation", "svg": imp_melange({"vide": "Deck empty", "vides": "you must Draw", "jeton": "1 free Exhaust token?", "jetons": "once per turn",
       "melange": "Shuffle", "melanges": "then keep Drawing", "ajout": "Before shuffling, add 1 card to your discard pile:",
       "sources": [("Nation deck", "its top card", "s-phase"), ("Accession", "last: Empire", "s-phase"), ("Development", "deck empty: pay for one", "s-phase")],
       "note": "Vikings: their Zenith flips nothing, it triggers the end of the game.",
@@ -429,40 +429,40 @@ FIGS["mage-knight"]["en"] += [
   "cap": "Even Level: reveal two Skills from your stack, keep one and place the other in the common Offer, then choose an Advanced Action from the Offer. Any new card goes on top of your Deck."},
 ]
 FIGS["imperium"]["fr"] += [
- {"anchor": "Le Marché : Acquérir", "svg": imp_marche({"acq": "Acquérir", "inn": "Innover", "marche": "Marché", "prend": "vous prenez", "main": "Main", "pile": "pile Instabilités",
+ {"anchor": "Acquérir", "svg": imp_marche({"acq": "Acquérir", "inn": "Innover", "marche": "Marché", "prend": "vous prenez", "main": "Main", "pile": "pile Instabilités",
     "acq1": "La carte arrive en main avec son Instabilité.", "acq2": "Sa remplaçante reçoit une Instabilité.",
     "inn1": "L'Instabilité retourne dans la pile.", "inn2": "Ou : la première carte d'une pioche.",
     "note": "Avec Innover, les effets « lorsque vous Acquérez » ne se déclenchent pas.",
     "alt": "Acquérir : la carte du Marché arrive dans votre main avec la carte Instabilités glissée dessous, et la carte qui la remplace en reçoit une nouvelle. Innover : la carte arrive dans votre main seule, l'Instabilité retourne dans la pile ; vous pouvez aussi prendre la première carte d'une pioche."}),
   "cap": "En rouge : la carte Instabilités glissée sous la carte. Dans les deux cas, vous gagnez les ressources posées sur la carte. La carte qui en remplace une Acquise reçoit une Instabilité, sauf si c'est une Région."},
- {"anchor": "Instabilités, Régions", "svg": imp_zones({"zones": {"marche": ("Marché", "cartes à prendre"), "main": ("Main", "vos cartes"), "deck": ("Deck", "face cachée"), "defausse": ("Défausse", "face visible"),
+ {"anchor": "Faire une Action, jouer une carte", "svg": imp_zones({"zones": {"marche": ("Marché", "cartes à prendre"), "main": ("Main", "vos cartes"), "deck": ("Deck", "face cachée"), "defausse": ("Défausse", "face visible"),
         "jeu": ("Zone de jeu", "cartes permanentes"), "reserve": ("Réservée", "sous une carte en jeu"), "histoire": ("Histoire", "sous votre Puissance")},
     "fleches": {"acq": "Acquérir · Innover", "pioche": "Piocher", "jouer": "Jouer · Défausser", "melange": "Mélanger", "perm": "Jouer", "rappel": "Rappeler",
         "reserver": "Réserver", "archiver": "Archiver", "abandon": "Abandonner (une Région) : elle part dans la défausse"},
     "note": "Au score, vos cartes comptent partout, Réservées et Histoire comprises.",
     "alt": "Où vont vos cartes. Du Marché à la main : Acquérir ou Innover. Du deck à la main : Piocher. De la main à la défausse : jouer ou défausser. De la défausse au deck : mélanger. De la main à la zone de jeu : jouer une carte permanente ; retour en main : Rappeler. De la main à une carte en jeu : Réserver. Vers l'Histoire, sous votre carte Puissance : Archiver. De la zone de jeu à la défausse : Abandonner une Région."}),
   "cap": "Seules les Régions peuvent être Abandonnées ou Rappelées. Une carte Réservée ou archivée dans votre Histoire n'est plus en jeu, mais ses points comptent."},
- {"anchor": "Fin de partie", "svg": imp_fin({"dec": "Décompte", "decs": [("Déclenché", "en cours de manche"), ("Finir la manche", "Solstice compris"), ("Une manche de plus", "entière, avec Solstice"), ("On compte", "plus de points gagne")],
+ {"anchor": "Le Décompte", "svg": imp_fin({"dec": "Décompte", "decs": [("Déclenché", "en cours de manche"), ("Finir la manche", "Solstice compris"), ("Une manche de plus", "entière, avec Solstice"), ("On compte", "plus de points gagne")],
     "eff": "Effondrement", "effs": [("Pile Instabilités vide", "à l'instant même"), ("Arrêt immédiat", "l'action en cours s'arrête"), ("On compte", "le moins d'Instabilités gagne")],
     "note": "L'Effondrement l'emporte, même si un Décompte est déjà lancé.",
     "alt": "Deux fins. Décompte : une fois déclenché, on finit la manche, Solstice compris, on joue une manche entière de plus, puis on compte ; le plus de points gagne. Effondrement : dès que la pile Instabilités est vide, la partie s'arrête, l'action en cours est interrompue, et le joueur qui a le moins d'Instabilités gagne."}),
   "cap": "Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné face cachée, ou par un effet. Égalité à l'Effondrement : on départage aux points du Décompte."},
 ]
 FIGS["imperium"]["en"] += [
- {"anchor": "The Market: Acquire", "svg": imp_marche({"acq": "Acquire", "inn": "Innovate", "marche": "Market", "prend": "you take", "main": "Hand", "pile": "Unrest pile",
+ {"anchor": "Acquire", "svg": imp_marche({"acq": "Acquire", "inn": "Innovate", "marche": "Market", "prend": "you take", "main": "Hand", "pile": "Unrest pile",
     "acq1": "The card comes to your hand with its Unrest.", "acq2": "Its replacement gets a new Unrest.",
     "inn1": "The Unrest goes back to the pile.", "inn2": "Or: the top card of a deck.",
     "note": "With Innovate, “when you Acquire” effects do not trigger.",
     "alt": "Acquire: the Market card comes to your hand with the Unrest card tucked under it, and the card replacing it gets a new one. Innovate: the card comes to your hand alone, the Unrest goes back to the pile; you may also take the top card of a deck."}),
   "cap": "In red: the Unrest card tucked under the card. Either way, you gain the resources placed on the card. The card replacing an Acquired one gets an Unrest, unless it is a Region."},
- {"anchor": "Unrest, Regions", "svg": imp_zones({"zones": {"marche": ("Market", "cards to take"), "main": ("Hand", "your cards"), "deck": ("Deck", "face down"), "defausse": ("Discard pile", "face up"),
+ {"anchor": "Take an Action, play a card", "svg": imp_zones({"zones": {"marche": ("Market", "cards to take"), "main": ("Hand", "your cards"), "deck": ("Deck", "face down"), "defausse": ("Discard pile", "face up"),
         "jeu": ("Play area", "permanent cards"), "reserve": ("Reserved", "under a card in play"), "histoire": ("History", "under your Power card")},
     "fleches": {"acq": "Acquire · Innovate", "pioche": "Draw", "jouer": "Play · Discard", "melange": "Shuffle", "perm": "Play", "rappel": "Recall",
         "reserver": "Reserve", "archiver": "To History", "abandon": "Abandon (a Region): it goes to the discard pile"},
     "note": "At scoring, your cards count wherever they are, Reserved and History included.",
     "alt": "Where your cards go. From the Market to your hand: Acquire or Innovate. From the deck to your hand: Draw. From your hand to the discard pile: play or discard. From the discard pile to the deck: shuffle. From your hand to the play area: play a permanent card; back to your hand: Recall. From your hand under a card in play: Reserve. Into your History, under your Power card. From the play area to the discard pile: Abandon a Region."}),
   "cap": "Only Regions can be Abandoned or Recalled. A card Reserved or put into your History is no longer in play, but its points count."},
- {"anchor": "End of the game", "svg": imp_fin({"dec": "Countdown", "decs": [("Triggered", "mid-round"), ("Finish the round", "Solstice included"), ("One more round", "full, with Solstice"), ("Count", "most points wins")],
+ {"anchor": "The Countdown", "svg": imp_fin({"dec": "Countdown", "decs": [("Triggered", "mid-round"), ("Finish the round", "Solstice included"), ("One more round", "full, with Solstice"), ("Count", "most points wins")],
     "eff": "Collapse", "effs": [("Unrest pile empty", "at that very moment"), ("Immediate stop", "the Action in progress ends"), ("Count", "fewest Unrest wins")],
     "note": "Collapse wins out, even if a Countdown is already under way.",
     "alt": "Two endings. Countdown: once triggered, finish the round, Solstice included, play one more full round, then count; most points wins. Collapse: as soon as the Unrest pile is empty, the game stops, the Action in progress is interrupted, and the player with the fewest Unrest wins."}),
@@ -491,7 +491,7 @@ FIGS["puerto-rico"]["en"] += [
 OU = {
  "mage-knight": "function(a){var h=[].find.call(document.querySelectorAll('.app-tuto .chtitle'),function(e){return e.textContent.trim()===a});if(!h)return null;var p=h.parentNode;return p.querySelector('ul.rules')||h}",
  "puerto-rico": "function(a){var s=document.getElementById('ch-'+a);return s&&s.querySelector('ol.rules')}",
- "imperium": "function(a){var h=[].find.call(document.querySelectorAll('#main h3, #main h2'),function(e){return e.textContent.trim().indexOf(a)===0});if(!h)return null;var n=h.nextElementSibling,p=null;while(n&&n.tagName!=='OL'&&n.tagName!=='H2'){if(!p&&n.tagName==='P')p=n;n=n.nextElementSibling}return n&&n.tagName==='OL'?n:(p||h)}",
+ "imperium": "function(a){var h=[].find.call(document.querySelectorAll('#main section.ch > h1'),function(e){return e.textContent.trim()===a});return h?h.parentNode.querySelector('.frags'):null}",
 }
 
 # Couleurs : variables de chaque appli (fond, trait, texte), donc justes dans les deux thèmes.

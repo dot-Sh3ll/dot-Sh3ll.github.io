@@ -77,6 +77,7 @@ nav a:hover{background:var(--sunk)}
 nav a.on{background:var(--accent);color:var(--accent-ink)}
 nav a .n{font-variant-numeric:tabular-nums;font-size:12px;width:20px;color:var(--muted);flex:none}
 nav a.on .n{color:inherit}
+nav a .n:empty{visibility:hidden}
 nav a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
 nav a.on .tick{color:inherit}
 .part{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 8px 4px}
@@ -149,6 +150,51 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .q .opts button.right{background:var(--ok-soft);border-color:var(--ok)}
 .q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .q .why{font-size:15px;margin-top:6px;color:var(--muted)}
+.pos{font-size:14px;color:var(--muted);margin:-4px 0 6px}.pos b{color:var(--ink)}
+.piege{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:16px}
+.piege b{color:var(--bad)}.piege span{display:block;margin-top:4px}
+details.plus{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:16px 0;background:var(--surface)}
+details.plus summary{cursor:pointer;font-weight:700}
+.rappel{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;margin:14px 0;background:var(--surface)}
+.rappel-t{font-weight:700;margin:0}.rappel-p{font-size:14px;color:var(--muted);margin:2px 0 0}
+.sit{background:var(--sunk);border-radius:6px;padding:8px 12px;margin:0 0 6px;font-size:15px}
+.defi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--gold);border-radius:8px;padding:10px 14px;margin:14px 0;background:var(--gold-soft);font-size:15px}
+.defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
+.pause{font-size:15px;color:var(--muted);font-style:italic;margin-top:24px}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0}ul.bilan li{padding:5px 0;border-bottom:1px solid var(--line)}
+ul.bilan li.ok{color:var(--ok)}ul.bilan li.ko{color:var(--ink)}
+.row.choix{flex-direction:column;align-items:stretch}.row.choix button{text-align:left}
+button.ghost{background:none;border:1px solid var(--line);font-size:13px;padding:2px 8px}
+.small{font-size:13px}.muted{color:var(--muted)}
+nav li.tpart button{width:100%;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:8px;margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700}
+nav li.tpart button:hover{background:var(--sunk)}nav li.tpart .pn{text-transform:none;letter-spacing:0}
+.nd{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:0 0 10px;font-size:13px}
+.nd .hl{outline:3px solid var(--gold);outline-offset:1px;border-radius:6px}
+.nd-r1{display:flex;flex-wrap:wrap;gap:8px}
+.nd-etat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;gap:3px;min-width:170px}
+.nd-bar{font-size:12px;color:var(--muted)}.nd-row{display:flex;gap:6px;align-items:center}
+.nd-tk{display:inline-flex;gap:3px}.nd-tk i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.nd-tk.a i{background:var(--gold)}.nd-tk.e i{background:var(--vas);border-radius:50%}
+.nd-res{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.nd-r{color:#fff;border-radius:6px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;font-size:12px}.nd-r b{font-size:20px;line-height:1}
+.nd-z{display:flex;gap:8px;align-items:flex-start}.nd-l{flex:none;width:72px;font-size:12px;color:var(--muted);padding-top:6px}
+.nd-cs{display:flex;flex-wrap:wrap;gap:6px}
+.nd-c{position:relative;color:#fff;border-radius:6px;padding:5px 8px;min-width:74px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.nd-c small{font-weight:400;font-size:11px;opacity:.95}.nd-c .nd-sous{background:rgba(0,0,0,.25);border-radius:3px;padding:0 4px}
+.nd-ep::after{content:"";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--vas);border:2px solid var(--surface)}
+.c-reg-b{background:var(--reg)}.c-tra-b{background:var(--tra)}.c-civ-b{background:var(--civ)}.c-vas-b{background:var(--vas)}.c-ren-b{background:var(--ren)}.c-ins-b{background:var(--ins)}.c-x-b{background:var(--muted)}
+.nd-v{color:var(--muted);padding-top:6px}
+.nd-piles{display:flex;flex-wrap:wrap;gap:14px;padding:4px 6px}.nd-piles b{font-size:16px}
+.nd-mkz{flex-wrap:wrap}.nd-mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1;min-width:0}
+.nd-m{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;font-size:12px;min-height:66px}
+.nd-m i{font-style:normal;color:#fff;font-size:11px;padding:2px 5px}.nd-m b{padding:3px 5px;font-size:12px}.nd-m em{font-style:normal;color:var(--prog);padding:0 5px;letter-spacing:1px}
+.nd-m u{text-decoration:none;background:var(--ins);color:#fff;font-size:11px;padding:1px 5px;margin-top:auto}
+.nd-mv{align-items:center;justify-content:center;color:var(--muted)}
+.nd-slots{flex-basis:100%;font-size:11px;color:var(--muted);padding-left:80px}
+.nd-leg{font-size:12px;color:var(--muted);margin:0}
+.mini-carte{border:2px solid var(--ink);border-radius:10px;background:var(--surface);max-width:330px;margin:0 0 10px;overflow:hidden}
+.mini-carte .mc-t{padding:14px;font-size:16px;border-bottom:1px solid var(--line)}.mini-carte .mc-r{padding:8px 14px;font-size:14px;color:var(--muted);background:var(--sunk)}
+@media (max-width:640px){.nd-l{width:auto;flex-basis:100%;padding:0}.nd-z{flex-wrap:wrap}.nd-mk{grid-template-columns:repeat(3,minmax(0,1fr))}.nd-slots{padding-left:0}.defi{flex-direction:column;align-items:flex-start}}
 .endnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:34px}
 input[type=number],input[type=search],select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 input[type=number]{width:74px}
@@ -643,12 +689,12 @@ const save=()=>{try{localStorage.setItem('imperium-tuto',JSON.stringify(store))}
 /* ---------- contenu des chapitres ---------- */
 const CH=[
 {id:'depart',part:'Discover',t:'Before you play',html:`
-<p class="lead">Your rulebook is the Imperium: Horizons one, your box is Imperium: Classics. Good news: the core rules are the same, and the Horizons rulebook is the clearest and most up to date. This tutorial teaches you everything that matters with Classics and tells you what to leave aside.</p>
-<h2>The goal of the game</h2>
-<p>You lead an ancient nation, represented by a deck of cards that grows and transforms over the game. The game ends in one of two ways:</p>
+<!--f:livret--><p class="lead">Your rulebook is the Imperium: Horizons one, your box is Imperium: Classics. Good news: the core rules are the same, and the Horizons rulebook is the clearest and most up to date. This tutorial teaches you everything that matters with Classics and tells you what to leave aside.</p>
+<!--f:h-but--><h2>The goal of the game</h2>
+<!--f:but--><p>You lead an ancient nation, represented by a deck of cards that grows and transforms over the game. The game ends in one of two ways:</p>
 <ul><li><b>Countdown</b> (the normal case): the player with the most victory points wins.</li>
 <li><b>Collapse</b> (rarer): the ${R.ins} pile is empty, the game stops at once and the player with the fewest ${R.ins} gagne.</li></ul>
-<h2>What applies to your box</h2>
+<!--f:boite--><h2>What applies to your box</h2>
 <div class="tw"><table>
 <tr><th>You use</th><th>You ignore with Classics alone</th></tr>
 <tr><td>The whole flow of play: the three orders, Cleanup, shuffling the discard pile, the Solstice, the end of the game.</td><td>The blue boxes in the rulebook: the Trade Routes expansion, the Goods resource, and the Haggle, Trade and Profit keywords.</td></tr>
@@ -656,18 +702,18 @@ const CH=[
 <tr><td>The Solo mode against the Bot and the variants (pink boxes and dedicated pages).</td><td>The 49 replacement cards: they are in the Horizons box. Your original cards remain playable.</td></tr>
 <tr><td>The 8 Classics nations: Carthaginians, Celts, Greeks, Macedonians, Persians, Romans, Scythians, Vikings.</td><td>Cards marked with expansion icons, and boards and tokens specific to Horizons if your box doesn't contain them.</td></tr>
 </table></div>
-<h2>How to follow this tutorial</h2>
-<p>Six steps, from the most basic to the most advanced. Each one has mini-games and ends with practice scenarios. Your progress is saved in this browser. After step 5, you know how to play.</p>`,
+<!--f:suivre--><h2>How to follow this tutorial</h2>
+<p>Seven chapters, from the most basic to the most advanced. Each step ends with questions, each chapter with an exercise without help. Your progress is saved in this browser. After chapter 2, you can play a turn; after chapter 7, a whole game.</p>`,
 quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the Horizons rulebook?',o:['I apply all of them','I ignore them: they are for the Trade Routes expansion','I apply them only with two players'],a:1,w:'The blue boxes only concern the Trade Routes expansion, whose components are in the Horizons box.'},
 {q:'A game ends with a Collapse. Who wins?',o:['The player with the most points','The player with the fewest Unrest cards','The player who triggered the Collapse'],a:1,w:'Count each player\'s Unrest; the lowest total wins. Points only break a tie.'}]},
 
 {id:'bases',part:'Discover',t:'The five ideas of the game',html:`
-<p class="lead">Imperium rests on five simple ideas. Keep them in mind and the rest of the rules almost follows by itself.</p>
-<h2>1. Your deck cycles, and it grows</h2>
-<p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b>cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
-<h2>2. Three resources</h2>
-<p>${R.mat}, ${R.pop} and ${R.prog}. They come mostly from your ${R.reg} cards in play. They are either in the common supply, in your reserve, or placed on cards. A resource placed on a card can be neither spent nor moved, and does not count for scoring, unless a card says otherwise. Tokens are unlimited.</p>
-<div class="lab"><h3>Mini-game: can I pay?</h3>
+<!--f:intro--><p class="lead">Imperium rests on five simple ideas. Keep them in mind and the rest of the rules almost follows by itself.</p>
+<!--f:h-deck--><h2>1. Your deck cycles, and it grows</h2>
+<!--f:deck--><p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b>cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
+<!--f:h-res--><h2>2. Three resources</h2>
+<!--f:res--><p>${R.mat}, ${R.pop} and ${R.prog}. They come mostly from your ${R.reg} cards in play. They are either in the common supply, in your reserve, or placed on cards. A resource placed on a card can be neither spent nor moved, and does not count for scoring, unless a card says otherwise. Tokens are unlimited.</p>
+<!--f:lab-pay--><div class="lab"><h3>Mini-game: can I pay?</h3>
 <p class="hint">When an effect says Pay, Progress can replace other resources: 1 Progress is worth 1 Population or 2 Materials (no change given). The reverse does not exist. Set your reserve and the cost.</p>
 <div class="row">
 <label class="f" for="pm">My Materials<input type="number" id="pm" min="0" value="3"></label>
@@ -676,28 +722,28 @@ quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the
 <label class="f" for="pc">Cost to pay<input type="number" id="pc" min="1" value="5"></label>
 <label class="f" for="pt">en<select id="pt"><option value="m">Materials</option><option value="p">Population</option><option value="g">Progress</option></select></label>
 </div><div class="out" id="payout"></div></div>
-<h2>3. Actions and Exhaust tokens</h2>
-<p>On your turn you usually have <b>3 Action tokens</b> and <b>5 Exhaust tokens</b>, placed on your State card. An Action is most often used to play a card from your hand. An Exhaust token is placed on a card that stayed in play to use its Exhaust ability, once per turn per card. Everything returns to your State card during your Cleanup.</p>
-<h2>4. Gaining new cards</h2>
-<p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Innovate</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
-<h2>5. Fame and Glory</h2>
-<p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b>card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
-<h2>A player's areas</h2>
-<div class="lab"><h3>Mini-game: what is each area for?</h3><p class="hint">Click an area.</p>
+<!--f:h-act--><h2>3. Actions and Exhaust tokens</h2>
+<!--f:act--><p>On your turn you usually have <b>3 Action tokens</b> and <b>5 Exhaust tokens</b>, placed on your State card. An Action is most often used to play a card from your hand. An Exhaust token is placed on a card that stayed in play to use its Exhaust ability, once per turn per card. Everything returns to your State card during your Cleanup.</p>
+<!--f:h-gagner--><h2>4. Gaining new cards</h2>
+<!--f:gagner--><p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Innovate</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
+<!--f:h-ren--><h2>5. Fame and Glory</h2>
+<!--f:ren--><p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b>card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
+<!--f:h-zones--><h2>A player's areas</h2>
+<!--f:lab-zones--><div class="lab"><h3>Mini-game: what is each area for?</h3><p class="hint">Click an area.</p>
 <div class="zones" id="zones"></div><div class="out" id="zout">Choose an area to read its role.</div></div>`,
 quiz:[{q:'You must Pay 4 Materials. You have 2 Materials and 1 Progress. Can you pay?',o:['No, 2 Materials are missing','Yes: 2 Materials + 1 Progress worth 2 Materials','Yes, but only if I also have Population'],a:1,w:'For a Materials cost, each Progress spent counts as 2 Materials.'},
 {q:'Two Progress tokens are placed on one of your cards in play. Can you spend them?',o:['Yes, freely','No: resources placed on cards can\'t be used to pay','Yes, but only during the Solstice'],a:1,w:'Only resources in your reserve can be used to Pay or be Moved.'},
 {q:'When is a card from your nation added to your deck?',o:['At the start of each turn','When I shuffle my discard pile to rebuild my deck','When I buy a card from the Market'],a:1,w:'Shuffling the discard pile brings in a Nation card, then the Accession, then the Developments.'}]},
 
 {id:'cartes',part:'Discover',t:'Reading a card',html:`
-<p class="lead">Everything a card does is written on it. You just need to know where to look. Click the numbered dots.</p>
-<div class="lab"><h3>Mini-game: anatomy of a card</h3>
+<!--f:lab-intro--><p class="lead">Everything a card does is written on it. You just need to know where to look. Click the numbered dots.</p>
+<!--f:lab-anat--><div class="lab"><h3>Mini-game: anatomy of a card</h3>
 <div class="anat"><div class="card" id="card">
 <div class="band">Card name</div><div class="art"></div>
 <div class="txt"><b>Exhaust:</b> Pay 1 Population to gain 2 Materials.<br><i>Development cost: 3 Materials</i></div>
 </div>
 <div><div class="out" id="cout">Thirteen elements to discover.</div></div></div></div>
-<h2>The categories</h2>
+<!--f:cat--><h2>The categories</h2>
 <div class="tw"><table>
 <tr><td>${R.reg}</td><td>Your nation's territories. A Region only produces while it is in play in front of you.</td></tr>
 <tr><td>${R.tra}</td><td>Ancient customs and know-how.</td></tr>
@@ -707,12 +753,12 @@ quiz:[{q:'You must Pay 4 Materials. You have 2 Materials and 1 Progress. Can you
 <tr><td>${R.ins}</td><td>Internal disorder. Useless: they clog your deck.</td></tr>
 <tr><td><b>Power</b></td><td>The single card that defines your nation. History is stored under it.</td></tr>
 </table></div>
-<h2>The four kinds of victory points</h2>
+<!--f:points--><h2>The four kinds of victory points</h2>
 <ul><li><b>Fixed value</b>: the card is worth the number shown.</li>
 <li><b>Conditional value</b> (icon with a question mark): the number shown if the condition is met, otherwise zero.</li>
 <li><b>Variable value</b> (icon with a star): depends on what you own, with a <b>cap of 10 points per card</b>, including your Power card.</li>
 <li><b>Negative value</b>: the card takes points away from you.</li></ul>
-<div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Innovate it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
+<!--f:etat--><div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Innovate it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
 quiz:[{q:'According to its text, a variable-value card should earn you 14 points. How many do you score?',o:['14','10','7'],a:1,w:'A variable-points card never scores more than 10 points.'},
 {q:'You are an Empire and a Barbarian card stayed in your play area. Can you use its Exhaust ability?',o:['Yes','No, it is blocked','Only once per game'],a:0,w:'The State icon limits playing the card from your hand, not using a card already in play.'}]},
 
@@ -727,17 +773,17 @@ quiz:[{q:'Under which Market cards is an Unrest card tucked?',o:['Under all of t
 {q:'Where does your Accession card go?',o:['In your starting hand','At the very bottom of your Nation deck, face up','In the Development area'],a:1,w:'The Nation deck is placed crosswise on top of the Accession, which will therefore be the last card to come out.'}]},
 
 {id:'tour',part:'Play',t:'Your turn: three orders',html:`
-<p class="lead">On your turn you announce a single order out of three, resolve it, then do your Cleanup. The player to the left of the Solstice token starts the round and play goes clockwise.</p>
-<div class="lab"><h3>Mini-game: the three orders</h3><div class="tabs" id="ordtabs"></div><div id="ordout"></div></div>
-<h2>Actions and Exhaust abilities in practice</h2>
-<ul><li><b>Take an Action</b>: remove an Action token from your State card. No token left, no Action, except a Free action.</li>
-<li><b>Play a card</b>: resolve its text as much as possible, then put it in your discard pile, unless it says to go elsewhere. Permanent cards (icon in the header) stay in play in front of you.</li>
-<li>A card whose text starts with <b>Exhaust</b>, <b>Passive</b> or <b>Solstice</b> does nothing when you put it down: it is a permanent card whose effect will be used later.</li>
-<li><b>Exhaust</b>: move an Exhaust token from your State card onto a card in play (or onto your Power card) that doesn't have one yet, then resolve the text after the word Exhaust. If the ability has a cost you can't pay, you can't use it.</li>
-<li>Some Exhaust abilities respond to an event ("when…"). They resolve right after the sentence that triggered them, before the next sentence.</li>
-<li><b>Free action</b>: the card is played without an Action token, even if you have none left. The same card can only be played this way once per turn. Free does not mean without cost: costs written on the card are still due.</li>
-<li><b>Gain an Action</b>: take an Action token from the supply, even if you go above three. You go back to three at Cleanup.</li></ul>
-<div class="lab"><h3>Simulator: token counter</h3><p class="hint">Simulate an Activation turn and see what each move uses up.</p>
+<!--f:intro--><p class="lead">On your turn you announce a single order out of three, resolve it, then do your Cleanup. The player to the left of the Solstice token starts the round and play goes clockwise.</p>
+<!--f:lab-ordres--><div class="lab"><h3>Mini-game: the three orders</h3><div class="tabs" id="ordtabs"></div><div id="ordout"></div></div>
+<!--f:h-pratique--><h2>Actions and Exhaust abilities in practice</h2>
+<!--f:action|ul--><ul><li><b>Take an Action</b>: remove an Action token from your State card. No token left, no Action, except a Free action.</li>
+<!--f:jouer|ul--><li><b>Play a card</b>: resolve its text as much as possible, then put it in your discard pile, unless it says to go elsewhere. Permanent cards (icon in the header) stay in play in front of you.</li>
+<!--f:perm|ul--><li>A card whose text starts with <b>Exhaust</b>, <b>Passive</b> or <b>Solstice</b> does nothing when you put it down: it is a permanent card whose effect will be used later.</li>
+<!--f:epuiser|ul--><li><b>Exhaust</b>: move an Exhaust token from your State card onto a card in play (or onto your Power card) that doesn't have one yet, then resolve the text after the word Exhaust. If the ability has a cost you can't pay, you can't use it.</li>
+<!--f:lorsque|ul--><li>Some Exhaust abilities respond to an event ("when…"). They resolve right after the sentence that triggered them, before the next sentence.</li>
+<!--f:gratuite|ul--><li><b>Free action</b>: the card is played without an Action token, even if you have none left. The same card can only be played this way once per turn. Free does not mean without cost: costs written on the card are still due.</li>
+<!--f:gagner|ul--><li><b>Gain an Action</b>: take an Action token from the supply, even if you go above three. You go back to three at Cleanup.</li></ul>
+<!--f:lab-jetons--><div class="lab"><h3>Simulator: token counter</h3><p class="hint">Simulate an Activation turn and see what each move uses up.</p>
 <p>Actions: <span class="tok" id="tkA"></span> &nbsp; Exhausted: <span class="tok" id="tkE"></span></p>
 <div class="row" id="tkbtn"></div><div class="out" id="tkout">You start with 3 Actions and 5 Exhaust tokens.</div></div>`,
 quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Tradition card visible in the Market, without taking the Unrest under it. Which order?',o:['Activation','Research','Pacify'],a:1,w:'Research: you discard your hand and Innovate a card, without the Unrest.'},
@@ -745,46 +791,46 @@ quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Trad
 {q:'You have used your 3 Actions. A card lets you play another one "as a Free action". Is that possible?',o:['No, you need a token','Yes, without an Action token','Yes, by spending an Exhaust token'],a:1,w:'A Free action uses no token and remains possible with no Action token available.'}]},
 
 {id:'resoudre',part:'Play',t:'Resolving a card',html:`
-<p class="lead">Cards are read literally. Nine principles settle almost every case.</p>
-<ol>
+<!--f:intro--><p class="lead">Cards are read literally. Nine principles settle almost every case.</p>
+<!--f:p1|ol1--><ol>
 <li>Each sentence resolves separately, in order.</li>
-<li>Each sentence resolves <b>as much as possible</b>. Whatever follows the word "may" is optional; everything else is mandatory.</li>
-<li>If you can't resolve any part of the effect, you can't play the card.</li>
-<li>If the text doesn't say where the card goes next, it goes to your discard pile (except permanent cards).</li>
-<li>Whatever comes before the word "to" is a <b>cost</b>: "Do X to gain Y". You may pay a cost even if the result is uncertain or impossible.</li>
-<li>Paying or Moving resources is always a cost, even without "to".</li>
-<li>If a mandatory cost can't be paid in full, you can neither play the card nor trigger the effect.</li>
-<li>The cost is paid in full before the rest of the effect.</li>
-<li>If you pay a cost, you must resolve the result, as much as possible.</li>
+<!--f:p2|ol2--><li>Each sentence resolves <b>as much as possible</b>. Whatever follows the word "may" is optional; everything else is mandatory.</li>
+<!--f:p3|ol3--><li>If you can't resolve any part of the effect, you can't play the card.</li>
+<!--f:p4|ol4--><li>If the text doesn't say where the card goes next, it goes to your discard pile (except permanent cards).</li>
+<!--f:p5|ol5--><li>Whatever comes before the word "to" is a <b>cost</b>: "Do X to gain Y". You may pay a cost even if the result is uncertain or impossible.</li>
+<!--f:p6|ol6--><li>Paying or Moving resources is always a cost, even without "to".</li>
+<!--f:p7|ol7--><li>If a mandatory cost can't be paid in full, you can neither play the card nor trigger the effect.</li>
+<!--f:p8|ol8--><li>The cost is paid in full before the rest of the effect.</li>
+<!--f:p9|ol9--><li>If you pay a cost, you must resolve the result, as much as possible.</li>
 </ol>
-<div class="note"><b>Choisir.</b> When a card offers options separated by OR, you resolve only one. A full sentence placed after the list applies whatever you chose. If the chosen option requires a payment you can't make, you must choose another.</div>
-<div class="note"><b>All players.</b> "All players" or "each player" includes you. "All other players" does not.</div>
-<h2>Attacks</h2>
+<!--f:choisir--><div class="note"><b>Choisir.</b> When a card offers options separated by OR, you resolve only one. A full sentence placed after the list applies whatever you chose. If the chosen option requires a payment you can't make, you must choose another.</div>
+<!--f:tous--><div class="note"><b>All players.</b> "All players" or "each player" includes you. "All other players" does not.</div>
+<!--f:attaques--><h2>Attacks</h2>
 <p>A card marked with the Attack icon hits all other players, as much as possible. Some cards let a player ignore all or part of an Attack aimed at them.</p>`,
 quiz:[{q:'"Pay 2 Materials to Draw 2 cards." You only have 1 Material and no Progress. Can you play the card?',o:['Yes, I pay 1 and draw 1','No: a mandatory cost must be payable in full','Yes, the cost is optional'],a:1,w:'A cost is never half-paid. If it is mandatory and unpayable, the card is unplayable.'},
 {q:'"Gain 2 Population. You may Discard a card to Draw a card." What is mandatory?',o:['Everything','Only gaining 2 Population','Only the discard'],a:1,w:'The text after "may" is optional; the first sentence is mandatory.'},
 {q:'A card says "All other players Recover an Unrest card". Are you affected?',o:['Yes','No'],a:1,w:'"All other players" excludes you.'}]},
 
 {id:'marche',part:'Play',t:'The Market: Acquire and Innovate',html:`
-<p class="lead">Two verbs to take a card, and one big difference: the Unrest.</p>
-<div class="grid2">
-<div class="nat"><h3>Acquiring</h3><p>Choose a visible Market card of the allowed category. Gain the resources placed on it. Take the card into your hand, <b>with the Unrest card tucked under it</b>. The Market is refilled at once, and an Unrest from the pile is tucked under the new card, unless it is a Region.</p></div>
-<div class="nat"><h3>Innovate</h3><p>Announce a category, then choose: either a visible Market card (you gain its resources, the Unrest under it <b>goes back to the pile</b>), or the top face-down card of the Region, Tradition or Civilised deck. "When you Acquire" effects do not trigger.</p></div>
-</div>
-<h3>Special cases of Innovate</h3>
-<ul><li>Tributaries have no deck of their own. To Innovate one blind, reveal cards from the Main deck one by one until the first Tributary, take it, then shuffle the other revealed cards back into the Main deck.</li>
-<li>Same procedure for a category whose deck is empty. As long as the Region, Tradition or Civilised deck has cards, you may not search the Main deck for that category.</li>
-<li>If the search finds nothing, you gain 2 Progress instead.</li>
-<li>With the Research order, you Innovate a Region, a Tradition, a Civilised or a Tributary, never a Fame card.</li></ul>
-<h3>Replacing a taken card</h3>
+<!--f:intro--><p class="lead">Two verbs to take a card, and one big difference: the Unrest.</p>
+<!--f:x-grid--><div class="grid2">
+<!--f:acq--><div class="nat"><h3>Acquiring</h3><p>Choose a visible Market card of the allowed category. Gain the resources placed on it. Take the card into your hand, <b>with the Unrest card tucked under it</b>. The Market is refilled at once, and an Unrest from the pile is tucked under the new card, unless it is a Region.</p></div>
+<!--f:inn--><div class="nat"><h3>Innovate</h3><p>Announce a category, then choose: either a visible Market card (you gain its resources, the Unrest under it <b>goes back to the pile</b>), or the top face-down card of the Region, Tradition or Civilised deck. "When you Acquire" effects do not trigger.</p></div>
+<!--f:x-grid2--></div>
+<!--f:h-cas--><h3>Special cases of Innovate</h3>
+<!--f:vassaux|ul--><ul><li>Tributaries have no deck of their own. To Innovate one blind, reveal cards from the Main deck one by one until the first Tributary, take it, then shuffle the other revealed cards back into the Main deck.</li>
+<!--f:vide|ul--><li>Same procedure for a category whose deck is empty. As long as the Region, Tradition or Civilised deck has cards, you may not search the Main deck for that category.</li>
+<!--f:rien|ul--><li>If the search finds nothing, you gain 2 Progress instead.</li>
+<!--f:recherche|ul--><li>With the Research order, you Innovate a Region, a Tradition, a Civilised or a Tributary, never a Fame card.</li></ul>
+<!--f:remplacer--><h3>Replacing a taken card</h3>
 <p>A card taken from one of the first two slots is replaced from the Main deck. The others are replaced from their slot's deck, or from the Main deck if that one is empty. So a card sometimes ends up in a slot that doesn't match its category. If an effect makes you Acquire several cards, finish each acquisition, replacement included, before the next: you may take the card that just arrived.</p>
-<div class="lab"><h3>Mini-game: a small Market</h3><p class="hint">Select a card, then choose a verb. Watch the Unrest pile: it is deliberately small here so you can see the Collapse coming.</p>
+<!--f:lab-marche--><div class="lab"><h3>Mini-game: a small Market</h3><p class="hint">Select a card, then choose a verb. Watch the Unrest pile: it is deliberately small here so you can see the Collapse coming.</p>
 <div class="mk" id="mk"></div>
 <div class="row" style="margin-top:10px">
 <button type="button" id="mAcq" class="pri">Acquiring</button><button type="button" id="mInn">Innovate this card</button><button type="button" id="mBlind">Innovate blind (same category)</button><button type="button" id="mProg">Place 1 Progress (Cleanup)</button><button type="button" id="mReset">Restart</button></div>
 <div class="row" style="margin-top:10px"><div class="pile"><b id="mPile">0</b><span>Unrest pile</span></div><div class="pile"><b id="mHandU">0</b><span>Unrest taken</span></div><div class="pile"><b id="mHandC">0</b><span>Cards gained</span></div><div class="pile"><b id="mRes">0</b><span>Progress gained</span></div></div>
 <div class="out" id="mout">Select a Market card.</div></div>
-<h2>Exile and Exchange</h2>
+<!--f:exil--><h2>Exile and Exchange</h2>
 <p><b>Exile</b> a Market card sends it to the Exile pile, next to the Market. The Unrest under it goes back to its pile, and the card is replaced normally. A card carrying tokens can't be Exiled. Some cards let you Acquire or Innovate from the Exile pile: if you Acquire a card other than a Region there, you must also Recover an Unrest.</p>
 <p><b>Exchange</b> replaces a Market card with another one from elsewhere (your hand, for example). Tokens stay on the slot, the old Unrest goes back to the pile and a new one is tucked under the incoming card, except a Region. If the exchange requires "the same category", both cards must share a category icon.</p>`,
 quiz:[{q:'You Acquire a Tradition carrying 2 Progress with an Unrest under it. What do you get?',o:['Only the card','The card and the 2 Progress','The card, the 2 Progress and the Unrest'],a:2,w:'Acquiring gives you everything: resources to your reserve, card and Unrest to your hand.'},
@@ -792,24 +838,24 @@ quiz:[{q:'You Acquire a Tradition carrying 2 Progress with an Unrest under it. W
 {q:'The Civilised deck still has cards. Can you search the Main deck to Innovate a Civilised card?',o:['Yes','No, not until the Civilised deck is empty'],a:1,w:'Searching the Main deck is only allowed for Tributaries or for a category whose deck is empty.'}]},
 
 {id:'deck',part:'Play',t:'Cleanup and reshuffling the deck',html:`
-<p class="lead">It is the engine of the game, and the part of the rules people come back to most often at first.</p>
-<h2>Cleanup, in four steps</h2>
-<ol><li><b>Add 1 Progress from the supply onto a Market card</b> of your choice. From the supply, not from your reserve. It is the most common thing to forget.</li>
-<li><b>Take back your tokens</b>: 3 Actions and 5 Exhaust tokens back on your State card.</li>
-<li><b>You may Discard</b> as many cards from your hand as you like.</li>
-<li><b>Draw</b> up to your hand limit (5 by default). If you already have 5 or more cards, you don't draw, and you don't have to go back down to 5.</li></ol>
-<p>As soon as you have finished step 1, the next player can start their turn while you finish.</p>
-<div class="note"><b>Rulebook tip.</b> Discard generously. The faster your deck cycles, the sooner your Nation cards, your Accession and your Developments arrive.</div>
-<h2>Shuffling your discard pile</h2>
-<p>When you must Draw and your deck is empty, you shuffle immediately, even during someone else's turn. Before shuffling, you may add <b>one card, only once per turn</b>, and you need an available Exhaust token for this, which serves as a marker:</p>
-<ol><li><b>There is a card left in your Nation deck</b> (Accession included): put the top one into your discard pile and place an Exhaust token on the Nation deck. If it is the Accession, flip your State card: you are now an Empire. Vikings: their Zenith flips nothing, it triggers the end of the game.</li>
-<li><b>The Nation deck is empty</b>: you may Pay the cost of a card in your Development area, whichever you want, to put it into your discard pile. Then place an Exhaust token on the area. If you can't pay for any card, you don't Develop.</li>
-<li>Shuffle your discard pile: it is your new deck.</li>
-<li>Resolve any "when you shuffle" effects.</li>
-<li>Keep Drawing up to your hand limit.</li></ol>
-<p>During Cleanup you always have a token available, since you just took them back. Mid-turn however, if all your Exhaust tokens are used or a marker is already placed, you shuffle without adding anything.</p>
-<p><b>"Draw, if possible"</b>: this kind of effect never causes a shuffle. Empty deck, no draw.<br><b>"Draw up to X"</b>, on the other hand, is a normal draw: empty deck, you shuffle and keep going until you have X cards in hand. Both together ("Draw up to 3 cards if possible"): you stop when the deck is empty.</p>
-<div class="lab"><h3>Mini-game: cycle your deck</h3><p class="hint">Illustrative example: the quantities vary by nation. Each click plays a full turn where you discard your whole hand.</p>
+<!--f:intro--><p class="lead">It is the engine of the game, and the part of the rules people come back to most often at first.</p>
+<!--f:h-nett--><h2>Cleanup, in four steps</h2>
+<!--f:n1|ol1--><ol><li><b>Add 1 Progress from the supply onto a Market card</b> of your choice. From the supply, not from your reserve. It is the most common thing to forget.</li>
+<!--f:n2|ol2--><li><b>Take back your tokens</b>: 3 Actions and 5 Exhaust tokens back on your State card.</li>
+<!--f:n3|ol3--><li><b>You may Discard</b> as many cards from your hand as you like.</li>
+<!--f:n4|ol4--><li><b>Draw</b> up to your hand limit (5 by default). If you already have 5 or more cards, you don't draw, and you don't have to go back down to 5.</li></ol>
+<!--f:suivant--><p>As soon as you have finished step 1, the next player can start their turn while you finish.</p>
+<!--f:conseil--><div class="note"><b>Rulebook tip.</b> Discard generously. The faster your deck cycles, the sooner your Nation cards, your Accession and your Developments arrive.</div>
+<!--f:h-mel--><h2>Shuffling your discard pile</h2>
+<!--f:mel--><p>When you must Draw and your deck is empty, you shuffle immediately, even during someone else's turn. Before shuffling, you may add <b>one card, only once per turn</b>, and you need an available Exhaust token for this, which serves as a marker:</p>
+<!--f:m1|ol1--><ol><li><b>There is a card left in your Nation deck</b> (Accession included): put the top one into your discard pile and place an Exhaust token on the Nation deck. If it is the Accession, flip your State card: you are now an Empire. Vikings: their Zenith flips nothing, it triggers the end of the game.</li>
+<!--f:m2|ol2--><li><b>The Nation deck is empty</b>: you may Pay the cost of a card in your Development area, whichever you want, to put it into your discard pile. Then place an Exhaust token on the area. If you can't pay for any card, you don't Develop.</li>
+<!--f:m3|ol3--><li>Shuffle your discard pile: it is your new deck.</li>
+<!--f:m4|ol4--><li>Resolve any "when you shuffle" effects.</li>
+<!--f:m5|ol5--><li>Keep Drawing up to your hand limit.</li></ol>
+<!--f:temoin--><p>During Cleanup you always have a token available, since you just took them back. Mid-turn however, if all your Exhaust tokens are used or a marker is already placed, you shuffle without adding anything.</p>
+<!--f:sipossible--><p><b>"Draw, if possible"</b>: this kind of effect never causes a shuffle. Empty deck, no draw.<br><b>"Draw up to X"</b>, on the other hand, is a normal draw: empty deck, you shuffle and keep going until you have X cards in hand. Both together ("Draw up to 3 cards if possible"): you stop when the deck is empty.</p>
+<!--f:lab-deck--><div class="lab"><h3>Mini-game: cycle your deck</h3><p class="hint">Illustrative example: the quantities vary by nation. Each click plays a full turn where you discard your whole hand.</p>
 <div class="row"><div class="pile"><b id="dDeck"></b><span>Deck</span></div><div class="pile"><b id="dHand"></b><span>Hand</span></div><div class="pile"><b id="dDisc"></b><span>Discard</span></div><div class="pile"><b id="dNat"></b><span>Nation deck</span></div><div class="pile"><b id="dDev"></b><span>Developments</span></div><div class="pile"><b id="dState" style="font-size:18px;line-height:38px"></b><span>State</span></div></div>
 <div class="row" style="margin-top:10px"><button type="button" class="pri" id="dTurn">Play a turn</button><button type="button" id="dAcq">Play a turn acquiring a card</button><label><input type="checkbox" id="dPay" checked> I can pay for my Developments</label><button type="button" id="dReset">Restart</button></div>
 <ol class="log" id="dLog"></ol></div>
@@ -819,37 +865,37 @@ quiz:[{q:'Where does the Progress token you add to the Market during Cleanup com
 {q:'Your Accession card joins your discard pile. What is the immediate consequence?',o:['The game ends','I flip my State card: I become an Empire','I draw a Fame card'],a:1,w:'The Accession flips your State card from Barbarian to Empire (the Vikings are an exception, see the Nations chapter).'}]},
 
 {id:'solstice',part:'Play',t:'The Solstice',html:`
-<p class="lead">The Solstice closes each round. When the last player has finished their turn, everyone resolves their Solstice effects.</p>
-<ul><li>Each player resolves <b>all</b> the Solstice effects in their play area, on their Power card and, if relevant, on their State card.</li>
-<li>They are mandatory, resolved as much as possible, unless they say "may".</li>
-<li>Everyone resolves at the same time. If order matters (often when a Collapse looms), resolve in turn order.</li>
-<li>When you have several effects, you decide their order.</li>
-<li>A Solstice effect that concerns "each other player" is resolved by each of them during their own Solstice, at the moment they choose among their effects.</li>
-<li>An effect marked <b>End of Solstice</b> (a keyword introduced with Horizons) resolves after all your other Solstice effects.</li>
-<li><b>During the Solstice, no Action and no Exhaust ability.</b> Passive abilities stay active.</li></ul>
-<p>Then a new round starts with the player to the left of the Solstice token.</p>
-<div class="note"><b>The three kinds of lasting effects.</b> <b>Exhaust</b>: you decide, during your Activation order, by placing a token. <b>Passive</b>: always active while the card is in play, including during Research, Pacify, the Solstice and the Countdown. <b>Solstice</b>: automatic at the end of the round.</div>`,
+<!--f:intro--><p class="lead">The Solstice closes each round. When the last player has finished their turn, everyone resolves their Solstice effects.</p>
+<!--f:s1|ul--><ul><li>Each player resolves <b>all</b> the Solstice effects in their play area, on their Power card and, if relevant, on their State card.</li>
+<!--f:s2|ul--><li>They are mandatory, resolved as much as possible, unless they say "may".</li>
+<!--f:s3|ul--><li>Everyone resolves at the same time. If order matters (often when a Collapse looms), resolve in turn order.</li>
+<!--f:s4|ul--><li>When you have several effects, you decide their order.</li>
+<!--f:s5|ul--><li>A Solstice effect that concerns "each other player" is resolved by each of them during their own Solstice, at the moment they choose among their effects.</li>
+<!--f:s6|ul--><li>An effect marked <b>End of Solstice</b> (a keyword introduced with Horizons) resolves after all your other Solstice effects.</li>
+<!--f:s7|ul--><li><b>During the Solstice, no Action and no Exhaust ability.</b> Passive abilities stay active.</li></ul>
+<!--f:ensuite--><p>Then a new round starts with the player to the left of the Solstice token.</p>
+<!--f:familles--><div class="note"><b>The three kinds of lasting effects.</b> <b>Exhaust</b>: you decide, during your Activation order, by placing a token. <b>Passive</b>: always active while the card is in play, including during Research, Pacify, the Solstice and the Countdown. <b>Solstice</b>: automatic at the end of the round.</div>`,
 quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region to gain Materials. Possible?',o:['Yes','No'],a:1,w:'No Action and no Exhaust ability during the Solstice.'},
 {q:'You have three Solstice effects. Who decides their order?',o:['The first player','Me','The order the cards were played in'],a:1,w:'When several of your effects resolve at the same time, you choose their order.'}]},
 
 {id:'gloire',part:'Play',t:'Unrest, Regions, History and Glory',html:`
-<p class="lead">Four mechanics that give the game its tension: what clogs you, what produces, what you put into History, and what scores big.</p>
-<h2>Unrest</h2>
-<p>They have no useful effect and dilute your deck. If the common pile runs out, it is a Collapse. Three ways to get rid of them:</p>
-<ul><li><b>Play it as an Action</b>: spend an Action token, then pay 3 ${R.mat}, or 1 ${R.pop}, or discard 2 cards. It goes back to the pile.</li>
-<li><b>The Pacify order</b>: it takes your whole turn, but you return all the Unrest in your hand without paying anything.</li>
-<li><b>A card effect</b> that says "Return an Unrest card": you then ignore the Unrest text, so no cost.</li></ul>
-<p>Recovering an Unrest means taking it from the common pile. Taking the last one triggers the Collapse.</p>
-<h2>Regions and cards in play</h2>
-<ul><li>A permanent card stays in your play area until an effect removes it.</li>
-<li><b>Abandon</b> a Region: it goes to your discard pile. <b>Recall</b> a Region: it returns to your hand. Only Regions can be Abandoned or Recalled.</li>
-<li>In both cases, resources placed on it return to your reserve, and cards Reserved under it follow the Region. An Exhaust token placed on it doesn't return to your State card before the end of the turn.</li>
-<li><b>Reserve</b>: slide a card from your hand, face up, under the card in play that carries this keyword. A Reserved card is no longer in play: you can't play it, discard it or use its abilities. It still counts for scoring. It is a good way to slim down your deck.</li></ul>
-<h2>History</h2>
-<p>Putting a card into your History means sliding it under your Power card. It leaves play for good, but its points still count. You may look at your own History, not other players'. Many strong cards are single-use and go into History after being played.</p>
-<h2>Glory and Fame</h2>
-<p>The <b>Glory</b> card makes you Abandon three Regions in play to gain a ${R.ren}card. So you need three Regions in front of you, and replaying them will cost you Actions.</p>
-<h3>The Fame deck and King of Kings</h3>
+<!--f:intro--><p class="lead">Four mechanics that give the game its tension: what clogs you, what produces, what you put into History, and what scores big.</p>
+<!--f:h-ins--><h2>Unrest</h2>
+<!--f:ins--><p>They have no useful effect and dilute your deck. If the common pile runs out, it is a Collapse. Three ways to get rid of them:</p>
+<!--f:ins1|ul--><ul><li><b>Play it as an Action</b>: spend an Action token, then pay 3 ${R.mat}, or 1 ${R.pop}, or discard 2 cards. It goes back to the pile.</li>
+<!--f:ins2|ul--><li><b>The Pacify order</b>: it takes your whole turn, but you return all the Unrest in your hand without paying anything.</li>
+<!--f:ins3|ul--><li><b>A card effect</b> that says "Return an Unrest card": you then ignore the Unrest text, so no cost.</li></ul>
+<!--f:recup--><p>Recovering an Unrest means taking it from the common pile. Taking the last one triggers the Collapse.</p>
+<!--f:h-reg--><h2>Regions and cards in play</h2>
+<!--f:perm|ul--><ul><li>A permanent card stays in your play area until an effect removes it.</li>
+<!--f:aband|ul--><li><b>Abandon</b> a Region: it goes to your discard pile. <b>Recall</b> a Region: it returns to your hand. Only Regions can be Abandoned or Recalled.</li>
+<!--f:deuxcas|ul--><li>In both cases, resources placed on it return to your reserve, and cards Reserved under it follow the Region. An Exhaust token placed on it doesn't return to your State card before the end of the turn.</li>
+<!--f:reserver|ul--><li><b>Reserve</b>: slide a card from your hand, face up, under the card in play that carries this keyword. A Reserved card is no longer in play: you can't play it, discard it or use its abilities. It still counts for scoring. It is a good way to slim down your deck.</li></ul>
+<!--f:h-hist--><h2>History</h2>
+<!--f:hist--><p>Putting a card into your History means sliding it under your Power card. It leaves play for good, but its points still count. You may look at your own History, not other players'. Many strong cards are single-use and go into History after being played.</p>
+<!--f:h-gloire--><h2>Glory and Fame</h2>
+<!--f:gloire--><p>The <b>Glory</b> card makes you Abandon three Regions in play to gain a ${R.ren}card. So you need three Regions in front of you, and replaying them will cost you Actions.</p>
+<!--f:rdr--><h3>The Fame deck and King of Kings</h3>
 <ul><li>The King of Kings card always stays at the very bottom of the Fame deck. While face-down cards remain, Looking at, gaining or Drawing a Fame card only concerns those.</li>
 <li>A card put back into this deck goes on top, without shuffling.</li>
 <li>When King of Kings is the only card left, any effect that makes you gain or Draw a Fame card makes you <b>resolve King of Kings</b> instead. The first time in the game, it is flipped to side B.</li>
@@ -860,16 +906,16 @@ quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost 
 {q:'Does a card in your History count for scoring?',o:['Yes','No'],a:0,w:'It is no longer in play, but its victory points count.'}]},
 
 {id:'fin',part:'Play',t:'End of the game and scoring',html:`
-<p class="lead">Two possible endings, with two ways of naming the winner.</p>
-<div class="grid2">
-<div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped face down;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
-<div class="nat"><h3>Collapse</h3><p>Triggered the moment <b>the Unrest pile is empty</b>, even if a Countdown was already under way.</p><p>The game stops immediately, the Action in progress is interrupted. Everyone counts their Unrest in hand, play area, deck, discard pile and History. The lowest total wins. Tie: break it with Countdown points.</p></div>
-</div>
-<h2>Counting points</h2>
-<p>Leave the cards where they are: some are worth different points depending on where they are. The same icon or token can count for several cards. Each ${R.prog} token in your reserve is worth 1 point. The highest total wins; in case of a tie, the victory is shared.</p>
-<div class="lab"><h3>Mini-game: does it count or not?</h3><p class="hint">For each line, decide whether it counts towards your Countdown score, then check.</p>
+<!--f:intro--><p class="lead">Two possible endings, with two ways of naming the winner.</p>
+<!--f:x-grid--><div class="grid2">
+<!--f:dec--><div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped face down;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
+<!--f:eff--><div class="nat"><h3>Collapse</h3><p>Triggered the moment <b>the Unrest pile is empty</b>, even if a Countdown was already under way.</p><p>The game stops immediately, the Action in progress is interrupted. Everyone counts their Unrest in hand, play area, deck, discard pile and History. The lowest total wins. Tie: break it with Countdown points.</p></div>
+<!--f:x-grid2--></div>
+<!--f:h-compter--><h2>Counting points</h2>
+<!--f:compter--><p>Leave the cards where they are: some are worth different points depending on where they are. The same icon or token can count for several cards. Each ${R.prog} token in your reserve is worth 1 point. The highest total wins; in case of a tie, the victory is shared.</p>
+<!--f:lab-cnt--><div class="lab"><h3>Mini-game: does it count or not?</h3><p class="hint">For each line, decide whether it counts towards your Countdown score, then check.</p>
 <div id="cnt"></div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="cntCheck">Check</button></div><div class="out" id="cntOut"></div></div>
-<div class="lab"><h3>Mini-game: score sheet</h3>
+<!--f:lab-score--><div class="lab"><h3>Mini-game: score sheet</h3>
 <div class="row"><label class="f" for="s1">Points from fixed-value cards<input type="number" id="s1" value="24"></label><label class="f" for="s2">Points from variable cards (10 max each)<input type="number" id="s2" value="13"></label><label class="f" for="s3">Negative points<input type="number" id="s3" value="2" min="0"></label><label class="f" for="s4">Progress in reserve<input type="number" id="s4" value="6" min="0"></label></div>
 <div class="out" id="sOut"></div></div>`,
 quiz:[{q:'The Countdown has just been triggered in the middle of a round. How many turns do you have left at most?',o:['None','The end of this round, then one full round','Three rounds'],a:1,w:'Finish the current round with its Solstice, then one final round with its Solstice.'},
@@ -970,6 +1016,387 @@ quiz:[
 {q:'How much is a Progress token in your reserve worth at the Countdown?',o:['0 points','1 point','2 points'],a:1,w:'1 point per Progress in reserve. Those placed on cards don\'t count.'}]}
 ];
 
+/* ---------- learning path (batches 3 and 4, 01/12/2026): titles, introductions, positions, pitfalls, new questions and exercises of the steps.
+   The prose comes from the original chapters (CH, in chapitres.js), cut by the <!--f:name--> markers and assembled by STEPS in page.html. ---------- */
+const PARC={
+blocs:['The basics','Your first turn','Reading and resolving a card','The Market','Unrest and Regions','The round and Glory','The end of the game'],
+pos:['The whole game','At the start of your turn: the order','Activation order, at any time','End of your turn: Cleanup','When you must draw','When you play a card','Activation or Research order','End of the round: the Solstice','End of the game','The whole turn','The whole round'],
+ui:{pos:'In the turn',piege:'Pitfall',ref:'For reference',non:'Not quite.',oui:'Right.',revoir:'Review “{t}”',sit:'What do you do?',verif:'Check that you understood',rappelT:'Before you go on: do you remember?',rappelP:'One or two questions on steps you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.',
+ fait:'✓ Step completed.',etape:'Chapter {c} of {nc} · {p} · step {e} of {ne}',hp:'Outside the path',hpNote:'Outside the path: read this step when the time comes, box open. It does not count towards your progress.',
+ prog:'{n} chapter{s} completed out of {t}',prec:'Previous step',suiv:'Next step',finP:'Outside the path: set up a game',aideB:'Open the reference sheet',menuO:'Show contents',menuF:'Hide contents',
+ defiT:'Already know this?',defiP:'Try “{t}”. Pass it on the first attempt and this chapter counts as known: only its pitfalls will be left to read.',defiB:'Try',connuT:'Chapter counted as known. Its pitfalls, worth reading anyway:',pause:'End of the chapter “{b}”. This is a good place to stop: picking up again tomorrow fixes things better than rushing on.',jouer:'You have reached the end of the path. Play a first game in the coming days: that is what will fix the rest.',retT:'Welcome back: three questions before you go on',retP:'They are about steps you have completed. A wrong answer offers to review the step.',retPasser:'Skip',entreeT:'Have you played this game before?',entreeP:'Two shortcuts, without redoing the whole path.',
+ hpIt:'Set up a game',hpI:'Setup, to follow with the box open, and what you need to know about the rulebook.',hpPt:'Variants and solo',hpP:'The variants and the solo game against the Bot, to read when the time comes.'},
+e:{
+but:{t:'The goal and the two endings',l:'You lead a nation: a deck of cards that grows and changes. Two possible endings, worth keeping in mind from now on; the details come in the last chapter.'},
+ressources:{t:'Your resources and your tokens',l:'Two things to know before your first turn: your three resources, and the tokens on your State card.',
+ p:[['You pay Materials with Population.','Wrong: only Progress replaces another resource, 1 Progress for 1 Population or for 2 Materials, with no change given.'],
+    ['You spend the resources placed on a card.','Wrong: placed on a card, a resource cannot be spent, cannot be moved and does not score, unless a card says otherwise.']]},
+ordres:{t:'Three orders',l:'Every turn starts with a choice: one order out of three. Nearly always, it will be Activation.',
+ p:[['You take Actions during Research or Pacify.','Wrong: these two orders take the whole turn, with no Action and no Exhaust ability. Only Passive abilities stay active.']]},
+'tour-montre':{t:'A full turn, shown',l:'Before the detailed rules, here is a whole turn of the Scythians, from the order to Cleanup. Every move will come back in the following steps.'},
+jouer:{t:'Take an Action, play a card',l:'An Action is most often playing a card from your hand. Some cards then stay in front of you.'},
+epuiser:{t:'Exhaust',l:'Your cards left in play often have an Exhaust ability. One token per card and per turn.',
+ p:[['You keep a “when…” ability for later.','Wrong: it answers an event and resolves right after the sentence that triggered it, not later.'],
+    ['You Exhaust the same card twice in a turn.','Wrong: one Exhaust token per card, and only if you still have a token on your State card.']]},
+gagner:{t:'Gaining cards',l:'Your nation grows through the cards you gain. Two verbs keep coming back: Acquire and Innovate.'},
+nettoyage:{t:'Cleanup',l:'Every turn ends with a four-step Cleanup. Nothing on the table reminds you of it.',
+ p:[['You take the Cleanup Progress from your reserve, or forget it.','Wrong: it comes from the supply, and you place it on a Market card at every Cleanup.'],
+    ['As in other games, you go back down to 5 cards.','Not here: if you have 5 cards or more, you do not draw, and nothing forces you to discard.']]},
+melanger:{t:'Shuffle and grow your nation',l:'When your deck is empty and you must draw, you shuffle your discard pile. That is when your nation evolves.',
+ p:[['You shuffle your discard pile without adding anything, or you add two cards.','Before shuffling, you may add a single card per turn, and you need an available Exhaust token, placed as a marker.'],
+    ['A “Draw, if possible” effect triggers a shuffle.','Wrong: with an empty deck, you simply do not draw.'],
+    ['You forget to flip your State card when the Accession arrives.','The Accession in your discard pile: flip your State card, you are now Empire.']]},
+'premier-tour':{t:'Your first turn, on your own',l:'The Scythians’ turn, yours to play, without guidance: no message tells you whether a move is right before the review.'},
+lire:{t:'Reading a card',l:'Everything a card does is written on it. You still need to know where to look.',
+ p:[['You play an Empire card while still Barbarian.','Wrong: the State icon limits playing it from your hand. You can still Acquire or Innovate it.'],
+    ['Once Empire, you stop using your Barbarian cards in play.','Wrong: already in play, a Barbarian card keeps its Exhaust ability.']]},
+phrases:{t:'Sentence by sentence, as much as possible',l:'Cards are read literally. Four principles to know what you must do.',
+ p:[['You treat the whole text as optional, or all of it as mandatory.','Only what follows “may” is optional; everything else is mandatory, as much as possible.']]},
+couts:{t:'Costs',l:'Whatever comes before “to” is a cost, and a cost is never paid by half.',
+ p:[['You play a card paying only part of its cost.','Wrong: a mandatory cost is paid in full, otherwise you do not play the card.']]},
+choisir:{t:'Choose, all players, Attacks',l:'Three ways for a card to let you choose, or to affect the others.',
+ p:[['You think you are left out of “all players”.','Wrong: “all players” includes you; only “all other players” leaves you out.'],
+    ['You resolve two options of a Choose.','Wrong: you resolve only one; if it asks for a payment you cannot make, you must choose another.']]},
+gratuite:{t:'Free Action, gaining an Action',l:'Two exceptions to the count of your 3 Action tokens.',
+ p:[['A free Action costs nothing.','Wrong: it costs no Action token, but the costs written on the card are still due.']]},
+'resoudre-seul':{t:'Resolving, on your own',l:'Six card texts, without guidance. For each one, say what the rules require.'},
+acquerir:{t:'Acquire',l:'To Acquire is to take a visible card from the Market, with everything that comes with it.',
+ p:[['You Acquire a card without taking the Unrest tucked under it.','Wrong: Acquiring gives you the card, its resources and its Unrest. To avoid it, you must Innovate.']]},
+innover:{t:'Innovate',l:'Innovating avoids the Unrest, and lets you take a face-down card.',
+ p:[['You Innovate a Fame card with the Research order.','Wrong: Research Innovates a Region, a Tradition, a Civilised or a Tributary, never a Fame card.']]},
+'pioche-vide':{t:'When the deck is empty',l:'Tributaries have no deck of their own, and a deck can run out. The search rule.',
+ p:[['You search the Main deck as soon as no visible card suits you.','Wrong: only if the deck of that category is empty, or for a Tributary.']]},
+remplacer:{t:'The Market refills',l:'The Market always holds five cards. Any emptied slot is refilled at once.'},
+'marche-seul':{t:'The Market, on your own',l:'Six decisions on a drawn Market, without guidance.'},
+instabilites:{t:'Getting rid of Unrest',l:'Unrest clogs your deck. Three ways to get rid of it.',
+ p:[['You play an Unrest card for free.','Wrong: it takes an Action, then 3 Materials, or 1 Population, or 2 discarded cards.'],
+    ['You take the last Unrest from the pile without thinking.','Taking it triggers the Collapse: the game stops at once.']]},
+abandonner:{t:'Abandon and Recall',l:'Your Regions stay in play. Two verbs take them out.',
+ p:[['You lose the resources and the Reserved card of an Abandoned Region.','Wrong: the resources go back to your reserve, and the Reserved card follows the Region.']]},
+reserver:{t:'Reserve',l:'A way to slim down your deck: tuck a card under another.',
+ p:[['You forget to count a Reserved card, or you play it.','A Reserved card is no longer in play: you do not play it. But it scores.']]},
+histoire:{t:'History',l:'Some cards leave the game for good, without losing their points.'},
+'zone-seul':{t:'Unrest and Regions, on your own',l:'Six decisions about your play area, without guidance.'},
+solstice:{t:'The Solstice',l:'The Solstice closes every round, when the last player has finished their turn.',
+ p:[['You Exhaust during the Solstice.','Wrong: during the Solstice, no Action and no Exhaust ability. Only Passive abilities stay active.'],
+    ['You resolve your Solstice effects in the order they were placed.','Wrong: when you have several Solstice effects, you decide their order.']]},
+familles:{t:'Exhaust, Passive, Solstice',l:'Three kinds of lasting effects, told apart by when they act.'},
+gloire:{t:'Glory and Fame',l:'Fame cards score the most points. The Glory card is the shortest way to them, but it comes at a price.'},
+roi:{t:'King of Kings',l:'The last card of the Fame deck, with its own rules.'},
+'manche-seule':{t:'A round, on your own',l:'From the last turn of the round to the Solstice, then Glory: six decisions without guidance.'},
+decompte:{t:'The Countdown',l:'The normal ending: four triggers, then a little more play.',
+ p:[['You stop the game as soon as the Countdown is triggered.','Wrong: you finish the current round, Solstice included, then play one full round, Solstice included.']]},
+effondrement:{t:'The Collapse',l:'The sudden ending: when the Unrest pile is empty.',
+ p:[['You finish the round after a Collapse.','Wrong: the game stops instantly, even if a Countdown had already started.']]},
+compter:{t:'Counting points',l:'Four kinds of points, and a few counting rules.',
+ p:[['A star card scores everything its text says.','Wrong: a variable value is capped at 10 points per card, Power card included.'],
+    ['You forget the Progress in your reserve, or count the Progress placed on cards.','Each Progress in your reserve is worth 1 point. Placed on a card, it does not count.']]},
+'decompte-seul':{t:'The end of the game, on your own',l:'Six end-of-game moments, without guidance.'},
+epreuve:{t:'Final test: a round, without help',l:'Ten moments of a two-player round, with cases you have not seen yet. The reference sheet is allowed, as at the table.'}
+},
+/* context added to a question of the original chapters that referred to the previous question (“the same card”) */
+qsit:{'marche:1':'A visible Tradition in the Market has 2 Progress on it and an Unrest under it.'},
+/* new questions, named in STEPS by their key */
+q:{
+jouer:{q:'You play Carpathians, a Region, with an Action. Where does the card go once its text is resolved?',o:['It stays in play in front of you','Into your discard pile','Into your History'],a:0,w:'Regions are permanent cards: they stay in your play area until an effect takes them out.'},
+deuxfois:{q:'You have Exhausted the Tents this turn. You play a second Region. Can you Exhaust them again?',o:['No: once per turn and per card','Yes, with another Exhaust token','Yes, by spending an Action'],a:0,w:'A card that already carries an Exhaust token cannot be Exhausted again this turn.'},
+cinq:{q:'Cleanup. You have 6 cards in hand and nothing to discard. What do you do at step 4?',o:['Nothing: you do not draw, and you keep your 6 cards','You discard down to 5','You draw 1 card anyway'],a:0,w:'Step 4: draw up to 5 cards. With 5 or more, you do not draw, and nothing forces you to discard.'},
+sipossible:{q:'An effect says “Draw 2 cards, if possible”. Your deck is empty. What happens?',o:['You draw nothing','You shuffle your discard pile and draw 2','You draw from the Nation deck'],a:0,w:'“If possible”: with an empty deck, you simply do not draw, and you do not shuffle.'},
+choisir:{q:'“Choose: gain 2 Materials OR pay 1 Progress to gain 2 Population.” You have no Progress. What do you do?',o:['I gain 2 Materials','I choose the Population and gain nothing','I resolve nothing'],a:0,w:'An option whose payment you cannot make cannot be chosen: you take the other one.'},
+renommee:{q:'You declare the Research order. A Fame card in the Market tempts you. Can you Innovate it?',o:['No: Research Innovates a Region, a Tradition, a Civilised or a Tributary','Yes, without the Unrest','Yes, if it is visible'],a:0,w:'Research never Innovates a Fame card.'},
+reservee:{q:'A Tradition is Reserved under one of your Regions. What can you do with it?',o:['Nothing during the game, but it scores','Play it with an Action','Spend it like a resource'],a:0,w:'A Reserved card is no longer in play: you do not play it. But it counts in your score.'},
+familles:{q:'A card in play has a Passive effect. During Pacify, does it act?',o:['Yes: a Passive is always active while the card is in play','No: Pacify blocks everything','Only if you Exhaust it'],a:0,w:'Passive abilities stay active at all times, Solstice and the Research and Pacify orders included.'},
+roi:{q:'Only King of Kings is left in the Fame deck, and an effect makes you gain a Fame card. What happens?',o:['You resolve King of Kings','You gain nothing','You gain King of Kings into your hand'],a:0,w:'When King of Kings is the only card left, any effect that makes you gain a Fame card makes you resolve it instead. Once per player and per game.'},
+progres:{q:'End of the game: 3 Progress in your reserve, 2 placed on one of your cards. How many points do these Progress score?',o:['3','5','0'],a:0,w:'Each Progress in your reserve is worth 1 point. Those placed on a card do not count, unless the card says otherwise.'}
+},
+/* the turn shown: [title, text] per step; the drawing of each step is in page.html (TM) */
+tm:{t:'A full turn, step by step',h:'You decide nothing: move the turn forward and watch what each move costs. The choices are legal, not necessarily the best.',n:'Step {n} of {t}',prec:'Previous',suiv:'Next',fini:'The whole turn has been shown. The following steps go through each move.',
+ pas:[['The start of the turn','You play the Scythians, still Barbarian. The Tents are in play. Reserve: 3 Materials, 2 Population, 1 Progress. Hand: Carpathians, Conquer, Progress and two Unrest. 3 Action tokens and 5 Exhaust tokens on your State card.'],
+  ['The order','You declare Activation: you have cards to play and an Exhaust ability in play.'],
+  ['Action 1: Carpathians','You remove an Action token and play Carpathians. It is a Region: it stays in play and gives you 1 Population. Its text lets you Reserve a card: you tuck an Unrest under it.'],
+  ['Exhausting the Tents','The Tents answer the Region you have just played. You move an Exhaust token onto them: 1 more Population.'],
+  ['Action 2: Conquer','You pay 2 Population to Acquire the Region in the Market. It goes to your hand, with no Unrest: there is never one under a Region. Conquer goes to your discard pile and the Market refills.'],
+  ['Action 3: the Unrest','You play the other Unrest by paying 3 Materials. It goes back to the common pile. No Action token left.'],
+  ['Cleanup, step 1','You place 1 Progress from the supply on a Market card: here, the Civilised.'],
+  ['Cleanup, steps 2 and 3','Your 3 Action tokens and your 5 Exhaust tokens go back to your State card. You keep your two cards in hand.'],
+  ['Cleanup, step 4, and the shuffle','You draw the 2 cards of your deck; you need 3. Deck empty: the top card of your Nation deck goes to your discard pile, with an Exhaust token on the Nation deck as a marker. You shuffle your discard pile and draw the last card. Next player.']]},
+tb:{etat:'State card',barbare:'Barbarian',action:'Actions',epuise:'Exhaust',res:['Mat.','Pop.','Prog.'],jeu:'In play',main:'Hand',deck:'Deck',def:'Discard',nat:'Nation deck',marche:'Market',ins:'Unrest',vide:'—',
+ alt:'Your nation: the State card and its tokens, your reserve, your cards in play and in hand, your decks, then the Market',leg:'Gold token: an Action token; blue token: an Exhaust token; a card in play marked with a blue token is Exhausted. In the Market, “Unrest”: an Unrest under the card; the dots: the Progress placed on it.',
+ cat:{reg:'Region',tra:'Tradition',civ:'Civilised',vas:'Tributary',ren:'Fame'},sous:'Under it:',unMat:'1 Material on it',slots:'Two slots from the Main deck, then Civilised, Tradition, Region.',
+ n:{tentes:'Tents',carpates:'Carpathians',conquete:'Conquer',progres:'Progress',ins:'Unrest',region:'Region',vassal:'Tributary',tradition:'Tradition',civilise:'Civilised',carte:'?'},
+ cc:{conquete:'tra',progres:'tra',ins:'ins',region:'reg',carpates:'reg',carte:'x'}},
+sc:{pas:'Moment {n} of {t}',non:'No.',suite:'Continue',voir:'See the review',re:'Start again',revoir:'Review “{t}”',revoir2:'Look at the lines marked ✗, then start again: one run without mistakes completes this step.'},
+cs:{
+ c3:{t:'Your turn: six card texts, without guidance',h:'For each card, say what the rules require. Your reserve is shown under the card.',bravo:'Six cards read without a mistake: you know how to resolve a text.',
+  b:{payer:['Progress replaces: 1 for 1 Population or 2 Materials','ressources'],pouvoir:['Only “may” makes something optional','phrases'],cout:['A cost is paid in full, or the card is not played','couts'],choisir:['Choose: one option only, one you can pay','choisir'],tous:['“All other players” does not include you','choisir'],gratuite:['Free Action: no token, but not free of cost','gratuite']},
+  pas:[{k:'payer',c:'Pay 2 Materials to gain 3 Population.',r:'Reserve: 1 Material, 0 Population, 1 Progress.',q:'Can you play this card?',o:['Yes: 1 Material and 1 Progress are enough','No: 1 Material is missing','Yes: 1 Material and 1 Population'],a:0,w:'1 Progress is worth 2 Materials, with no change given: with your Material, the total is there.'},
+   {k:'pouvoir',c:'Gain 1 Progress. You may Pay 3 Materials to Acquire a Region.',r:'Reserve: 0 Materials, 0 Population, 0 Progress.',q:'Can you play this card?',o:['Yes: you gain 1 Progress, the rest is optional','No: you cannot pay the 3 Materials','Yes, and you Acquire the Region without paying'],a:0,w:'What follows “may” is optional. The first sentence resolves: 1 Progress.'},
+   {k:'cout',c:'Pay 2 Population to Draw 2 cards.',r:'Reserve: 0 Materials, 1 Population, 0 Progress.',q:'Can you play this card?',o:['No: the cost cannot be paid in full','Yes: you pay 1 Population and draw 1 card','Yes: you pay 1 Population and draw 2 cards'],a:0,w:'A mandatory cost that cannot be paid in full prevents you from playing the card.'},
+   {k:'choisir',c:'Choose: gain 2 Materials OR pay 1 Progress to gain 3 Population.',r:'Reserve: 2 Materials, 0 Population, 0 Progress.',q:'What can you do?',o:['Gain 2 Materials','Choose the Population and gain nothing','Resolve both options'],a:0,w:'One option only. The one that asks for a Progress you do not have cannot be chosen: you take the other.'},
+   {k:'tous',c:'Attack. All other players Recover an Unrest card.',r:'Three-player game.',q:'Who is affected?',o:['Your two opponents, not you','All three players, you included','One opponent of your choice'],a:0,w:'An Attack affects all other players, as much as possible. “All other” does not include you.'},
+   {k:'gratuite',c:'Pay 1 Population to gain 2 Materials.',r:'No Action token left. Another card lets you play this one as a free Action. Reserve: 0 Population, 1 Progress.',q:'Can you play it?',o:['Yes: without an Action token, paying 1 Progress instead of the Population','Yes, without paying anything: it is free','No: you have no Action token left'],a:0,w:'Free means without an Action token. The written cost is still due, and 1 Progress is worth 1 Population.'}]},
+ c4:{t:'Your turn: the Market, without guidance',h:'Answer without rereading. The drawing shows the Market at each moment.',bravo:'Six decisions without a mistake: the Market holds no more secrets.',
+  b:{acq:['Acquire: the card, its resources and its Unrest','acquerir'],complete:['The Market refills, with an Unrest except under a Region','remplacer'],inn:['Innovate: the Unrest goes back to the pile','innover'],fouille:['You search only if the deck of the category is empty','pioche-vide'],renommee:['Research never Innovates a Fame card','innover'],remplacer:['First two slots: refilled from the Main deck','remplacer']},
+  pas:[{k:'acq',q:'You Acquire the Civilised, which has 2 Progress on it and an Unrest under it. What do you get?',o:['The card, the 2 Progress and the Unrest','The card and the 2 Progress','The card only'],a:0,w:'Acquire: you gain the resources placed on it and the card, with the Unrest tucked under it.'},
+   {k:'complete',q:'The Civilised slot is refilled with a new Civilised. What happens next?',o:['An Unrest from the pile is tucked under it','Nothing','1 Progress is placed on it'],a:0,w:'An Unrest is tucked under the new card, unless it is a Region.'},
+   {k:'inn',q:'With a card, you Innovate the visible Tradition, which has 1 Progress on it and an Unrest under it. What happens to the Unrest?',o:['It goes back to the pile; you gain the card and the Progress','It comes with the card','It stays on the slot'],a:0,w:'Innovating a visible card: you gain its resources, and the Unrest under it goes back to the pile.'},
+   {k:'fouille',q:'Next turn, Research order. You want a Civilised, but not the one in the Market. The Civilised deck still has cards. What do you do?',o:['I take the top card of the Civilised deck','I search the Main deck','Nothing: it has to be visible'],a:0,w:'Innovating lets you take the top face-down card of the Civilised deck. As long as it has cards, no searching the Main deck.'},
+   {k:'renommee',q:'Still in Research: what if you took a Fame card instead?',o:['Impossible with Research','Possible, without the Unrest','Possible, by paying 2 Progress'],a:0,w:'Research Innovates a Region, a Tradition, a Civilised or a Tributary, never a Fame card.'},
+   {k:'remplacer',q:'An opponent takes the card in the first slot. Where does the replacement come from?',o:['From the Main deck','From the deck of its category','From the Exile pile'],a:0,w:'The first two slots are refilled from the Main deck; the others from the deck of their slot.'}]},
+ c5:{t:'Your turn: your play area, without guidance',h:'Six moments with your Regions and your Unrest.',bravo:'Six decisions without a mistake: your Regions and your Unrest hold no more pitfalls.',
+  b:{ins:['Playing an Unrest: an Action, then a payment','instabilites'],pacif:['Pacify returns all the Unrest in your hand, without paying','instabilites'],aband:['Abandon: resources to your reserve, the Reserved card follows','abandonner'],rappel:['Recall: the Region goes back to your hand','abandonner'],reserve:['A Reserved card scores','reserver'],hist:['History leaves the game, its points count','histoire']},
+  pas:[{k:'ins',q:'You have 1 Action left, 2 Materials, 0 Population, 0 Progress and 3 other cards in hand. You play an Unrest to get rid of it. How do you pay?',o:['An Action, and 2 discarded cards','An Action and 2 Materials','The Action is enough'],a:0,w:'It takes 3 Materials, or 1 Population, or 2 discarded cards. Here, only the 2 cards are possible.'},
+   {k:'pacif',q:'Next turn: your hand holds 4 Unrest. Which order returns them all without paying anything?',o:['Pacify','Research','Activation'],a:0,w:'Pacify returns to the pile as many Unrest from your hand as you want, without paying anything; it takes your whole turn.'},
+   {k:'aband',q:'You Abandon Carpathians, which has 1 Material on it and a Reserved Unrest under it. What happens to them?',o:['The Material goes to your reserve, the Unrest follows Carpathians to your discard pile','They stay in play','They go back to the supply and the pile'],a:0,w:'The resources placed on it go back to your reserve; the Reserved card follows the Region.'},
+   {k:'rappel',q:'A card makes you Recall a Region. Where does it go?',o:['To your hand','To your discard pile','To your History'],a:0,w:'Recall: the Region goes back to your hand. Abandon: it goes to your discard pile.'},
+   {k:'reserve',q:'End of the game: a 2-point Tradition is Reserved under a Region. Does it count?',o:['Yes, its 2 points count','No: it is no longer in play','Only if the Region is occupied'],a:0,w:'A Reserved card is no longer in play, but it counts in your score.'},
+   {k:'hist',q:'A card makes you archive a Tradition in your History. Will you see it again?',o:['No, but its points count','Yes, at the next shuffle','Yes, by Recalling it'],a:0,w:'Archived under your Power card, it leaves the game for good. Its points still count.'}]},
+ c6:{t:'Your turn: a round, without guidance',h:'From the last turn of the round to the Solstice, then Glory in the next round.',bravo:'Six decisions without a mistake: you know how to end a round.',
+  b:{solstice:['After the last turn: the Solstice','solstice'],epuiser:['No Action and no Exhaust during the Solstice','solstice'],ordre:['You decide the order of your Solstice effects','solstice'],passif:['Passive: always active','familles'],gloire:['Glory: three Regions to Abandon','gloire'],roi:['King of Kings, the last Fame card','roi']},
+  pas:[{k:'solstice',q:'You are the last player of the round and you finish your Cleanup. What happens?',o:['The Solstice: everyone resolves their Solstice effects','A new round begins','The first player plays again at once'],a:0,w:'When the last player has finished their turn, everyone resolves their Solstice effects. Then a new round begins.'},
+   {k:'epuiser',q:'During the Solstice, one of your Regions reads “Exhaust: gain 2 Materials”. Can you use it?',o:['No','Yes, if it has no token on it','Yes, by paying an Action'],a:0,w:'During the Solstice, no Action and no Exhaust ability.'},
+   {k:'ordre',q:'Two Solstice effects: one makes you pay 1 Population, the other gives you 1. You have none. What do you do?',o:['I resolve the one that gives first, then I pay','I must resolve the first one placed first','I resolve neither'],a:0,w:'When you have several effects, you decide their order.'},
+   {k:'passif',q:'One of your cards has a Passive effect. Does it act during the Solstice?',o:['Yes','No','Only if you Exhaust it'],a:0,w:'Passive abilities stay active, the Solstice included.'},
+   {k:'gloire',q:'Next round. You have two Regions in play and the Glory card in hand. Can you play it for a Fame card?',o:['No: you must Abandon three Regions','Yes, by Abandoning the two','Yes, by paying for the third in Materials'],a:0,w:'The Glory card makes you Abandon three Regions in play: you need three in front of you.'},
+   {k:'roi',q:'Later, only King of Kings is left in the Fame deck, and you gain a Fame card. What happens?',o:['You resolve King of Kings','You gain nothing','You shuffle the Exile pile to draw one'],a:0,w:'When King of Kings is the only card left, any effect that makes you gain a Fame card makes you resolve it. Once per player and per game.'}]},
+ c7:{t:'Your turn: the end of the game, without guidance',h:'Six end-of-game moments, in two different games.',bravo:'Six decisions without a mistake: you know how to end and score a game.',
+  b:{dec:['Countdown: finish the round, then one full round','decompte'],eff:['Collapse: immediate stop, the fewest Unrest wins','effondrement'],plafond:['A variable card is capped at 10','compter'],progres:['Progress in your reserve counts, not on cards','compter'],hist:['History counts in your score','histoire'],egal:['Collapse with a tie: broken by points','effondrement']},
+  pas:[{k:'dec',q:'First game. A player Develops the last card of their Development area, in the middle of the round. What happens?',o:['You finish the round, Solstice included, then play a full round, then score','You score at once','You finish the round, then score'],a:0,w:'The Countdown is triggered: end of the current round, Solstice included, then a last full round, Solstice included. Then you score.'},
+   {k:'plafond',q:'Scoring. Your star card says “1 point per Region”; you have 12 Regions. What is it worth?',o:['10','12','0'],a:0,w:'A variable value is capped at 10 points per card.'},
+   {k:'progres',q:'You have 4 Progress in your reserve and 2 placed on a card. How many points?',o:['4','6','0'],a:0,w:'Each Progress in your reserve is worth 1 point; those placed on a card do not count.'},
+   {k:'hist',q:'A 12-point Fame card is archived in your History. Does it count?',o:['Yes, 12 points','No: it is out of the game','Only 10 points'],a:0,w:'An archived card leaves the game, but its points count. A fixed value has no cap.'},
+   {k:'eff',q:'Second game. A Countdown is under way; an Acquire takes the last Unrest from the pile. What happens?',o:['Collapse: the game stops immediately','You finish the round, then score','The Countdown ends normally'],a:0,w:'The Collapse is triggered the instant the pile is empty, even if a Countdown had started. The current Action is interrupted.'},
+   {k:'egal',q:'After this Collapse, you and your opponent each have 3 Unrest. Who wins?',o:['Whoever has the most points in the scoring','Whoever took the last Unrest loses','A tie, with no tie-break'],a:0,w:'The lowest total of Unrest wins; in a tie, it is broken by the points scored.'}]}},
+ps:{t:'Your turn: a Scythian turn, without guidance',h:'Make your order, your Actions, your abilities, then your Cleanup. No message tells you whether a move is right before the review.',neutre:'Noted.',refus:'This move is not accepted.',bilanT:'Turn over. What slipped:',bravo:'Turn played without a mistake. You know how to play a turn of Imperium.',revoir:'Start the turn again: a turn without mistakes completes this step.',re:'Start again'},
+rp:{part:'Have you played this game before?',rep:{t:'Yes, and I need a refresher',l:'Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the only step to review.',lt:'Refresher path',h:'Answer from memory, without rereading. Nothing is saved in your progress.',bravo:'No mistakes: you can play.',revoir:'Here is what slipped. Each line marked ✗ opens the step to review.'},
+ av:{t:'Before you play',l:'Cleanup and five pitfalls, in six questions. To do just before opening the box.',lt:'Six questions before the game',h:'Two minutes, from memory. Nothing is saved in your progress.',bravo:'No mistakes: enjoy your game.',revoir:'Each line marked ✗ opens the step to review before you play.'}},
+ep:{t:'Final test: a round, without help',h:'Two-player game: you play the Romans, still Barbarian, against the Greeks. No guidance; the reference sheet is allowed.',bravo:'Round played without a mistake. You know how to play: all that is missing is the box.',revoir:'Test over. Each line marked ✗ opens the step to review; then take the test again: one run without mistakes completes the path.',
+ b:{m1:['The order depends on your hand','ordres'],m2:['An Empire card is not played while Barbarian','lire'],m3:['Paying: Progress replaces','ressources'],m4:['Exhaust: one token per card and per turn','epuiser'],m5:['Acquire: the Unrest comes along','acquerir'],m6:['Innovating a visible card: the Unrest goes back to the pile','innover'],m7:['Cleanup: Progress from the supply onto the Market','nettoyage'],m8:['Empty deck: a Nation card, a marker, then shuffle','melanger'],m9:['Solstice: no Action and no Exhaust','solstice'],m10:['Countdown: the round, then one full round','decompte']},
+ pas:[{k:'m1',q:'Your hand: three Unrest, a Region, a Glory card you cannot play. Which order do you declare if you want to clear your hand of Unrest without paying anything?',o:['Pacify','Activation','Research'],a:0,w:'Pacify returns all the Unrest in your hand, without paying anything; it takes the whole turn.'},
+  {k:'m2',q:'Next turn, Activation. You have a card marked Empire in hand. Can you play it?',o:['No: your State card shows Barbarian','Yes, with an Action','Yes, by paying 1 more Progress'],a:0,w:'An Empire card is played from your hand only if your State card shows Empire.'},
+  {k:'m3',q:'A card says “Pay 3 Materials to Acquire a Tradition”. Reserve: 1 Material, 2 Population, 1 Progress. Can you pay?',o:['Yes: 1 Material and 1 Progress','Yes: 1 Material and 2 Population','No'],a:0,w:'1 Progress is worth 2 Materials: 1 + 2 = 3. Population never replaces Materials.'},
+  {k:'m4',q:'A Region in play reads “Exhaust: gain 1 Material” and already has an Exhaust token this turn. Can you Exhaust it again?',o:['No: once per turn and per card','Yes, with another token','Yes, by spending an Action'],a:0,w:'One Exhaust token per card and per turn.'},
+  {k:'m5',q:'You Acquire the Tradition, which has 1 Progress on it and an Unrest under it. What do you get?',o:['The card, the Progress and the Unrest','The card and the Progress','The card only'],a:0,w:'Acquiring gives you the card, the resources placed on it and the Unrest tucked under it.'},
+  {k:'m6',q:'Your opponent, for their part, Innovates the visible Civilised. What happens to the Unrest under it?',o:['It goes back to the pile','They take it with the card','It stays on the slot'],a:0,w:'Innovating a visible card: the Unrest goes back to the pile.'},
+  {k:'m7',q:'Your Cleanup begins. What do you do first?',o:['I place 1 Progress from the supply on a Market card','I place 1 Progress from my reserve on a Market card','I take back my tokens'],a:0,w:'Step 1: 1 Progress from the supply, not from your reserve, onto a Market card. Then the tokens, the discard, the draw.'},
+  {k:'m8',q:'Step 4: you need 3 cards, your deck holds 1. Your Nation deck is not empty. What happens?',o:['I draw 1 card; the Nation card goes to my discard pile with a marker token; I shuffle and finish drawing','I shuffle my discard pile as it is and finish drawing','I draw 1 card and stop'],a:0,w:'Empty deck while you must draw: the top card of the Nation deck joins your discard pile, with an Exhaust token as a marker, then you shuffle and go on.'},
+  {k:'m9',q:'Your opponent ends the round. Solstice: one of your Regions has an Exhaust ability. Do you use it?',o:['No: no Action and no Exhaust during the Solstice','Yes, one last time','Yes, if the opponent agrees'],a:0,w:'During the Solstice, no Action and no Exhaust ability; only Solstice effects resolve.'},
+  {k:'m10',q:'During this Solstice, an effect triggers the Countdown. How many rounds are left?',o:['One full round, Solstice included','None: you score','Two rounds'],a:0,w:'You finish the current round, here its Solstice, then play a last full round, Solstice included. Then you score.'}]}
+};
+
+/* le parcours est lancé par ateliers.js, une fois toutes ses données posées (lancerParcours) */
+let IMP;
+function lancerParcours(){
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- parcours d'« Apprendre » (lots 3 et 4, 01/12/2026) ----------
+   La prose des chapitres d'origine (CH, chapitres.js) est découpée par les marqueurs <!--f:nom--> ou <!--f:nom|ul--> / <!--f:nom|olN--> (puce
+   d'une liste, numéro N d'une liste ordonnée). STEPS assemble ces fragments sans changer un mot : src = [chapitre, fragments…] affichés,
+   ref = fragments repliés « Pour référence », quiz = [chapitre, rang] (questions des chapitres), sc = [ancienne étape, rang] (situations SC
+   d'ateliers.js), n = clés de PARC.q (questions neuves), pos = PARC.pos, lab = exercice. Textes : contenu/<langue>/parcours.js.
+   Ne pas déplacer un marqueur sans mettre STEPS à jour ; garder les mêmes marqueurs en français et en anglais. */
+const STEPS=[
+{id:'but',b:0,pos:0,src:[['depart','but']],quiz:[['depart',1]]},
+{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay','act']],quiz:[['bases',0],['bases',1]],sc:[['decouvrir',0]]},
+{id:'ordres',b:1,pos:1,src:[['tour','intro','lab-ordres']],quiz:[['tour',0],['tour',1]],sc:[['tour',0]]},
+{id:'tour-montre',b:1,pos:9,src:[],lab:'tm'},
+{id:'jouer',b:1,pos:2,src:[['tour','action','jouer','perm'],['bases','lab-zones']],n:['jouer']},
+{id:'epuiser',b:1,pos:2,src:[['tour','epuiser','lorsque','lab-jetons']],sc:[['tour',1]],n:['deuxfois']},
+{id:'gagner',b:1,pos:6,src:[['bases','gagner']],quiz:[['marche',0]]},
+{id:'nettoyage',b:1,pos:3,src:[['deck','intro','n1','n2','n3','n4','conseil']],ref:[['deck','suivant']],quiz:[['deck',0]],sc:[['marche',1]],n:['cinq']},
+{id:'melanger',b:1,pos:4,src:[['bases','deck'],['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible','lab-deck']],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
+{id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
+{id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
+{id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3','p4']],quiz:[['resoudre',1]]},
+{id:'couts',b:2,pos:5,src:[['resoudre','p5','p6','p7','p8','p9']],quiz:[['resoudre',0]],sc:[['tour',2]]},
+{id:'choisir',b:2,pos:5,src:[['resoudre','choisir','tous','attaques']],quiz:[['resoudre',2]],n:['choisir']},
+{id:'gratuite',b:2,pos:2,src:[['tour','gratuite','gagner']],quiz:[['tour',2]]},
+{id:'resoudre-seul',b:2,pos:5,src:[],lab:'c3'},
+{id:'acquerir',b:3,pos:6,src:[['marche','intro','acq','lab-marche']],sc:[['marche',0]]},
+{id:'innover',b:3,pos:6,src:[['marche','inn','recherche']],quiz:[['marche',1]],n:['renommee']},
+{id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
+{id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
+{id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],quiz:[['gloire',0]]},
+{id:'abandonner',b:4,pos:2,src:[['gloire','perm','aband','deuxcas']],quiz:[['gloire',1]]},
+{id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
+{id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
+{id:'zone-seul',b:4,pos:2,src:[],lab:'c5'},
+{id:'solstice',b:5,pos:7,src:[['solstice','intro','s1','s2','s3','s4','s7','ensuite']],ref:[['solstice','s5','s6']],quiz:[['solstice',0],['solstice',1]],sc:[['manche',2]]},
+{id:'familles',b:5,pos:10,src:[['solstice','familles']],n:['familles']},
+{id:'gloire',b:5,pos:2,src:[['bases','ren'],['gloire','gloire']],sc:[['manche',0]]},
+{id:'roi',b:5,pos:2,src:[],ref:[['gloire','rdr']],n:['roi']},
+{id:'manche-seule',b:5,pos:10,src:[],lab:'c6'},
+{id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],quiz:[['fin',0]],sc:[['manche',1]]},
+{id:'effondrement',b:6,pos:8,src:[['fin','eff']],quiz:[['fin',1]]},
+{id:'compter',b:6,pos:8,src:[['cartes','points'],['fin','compter','lab-cnt','lab-score']],quiz:[['cartes',0]],sc:[['decouvrir',2]],n:['progres']},
+{id:'decompte-seul',b:6,pos:8,src:[],lab:'c7'},
+{id:'epreuve',b:6,pos:10,src:[],lab:'epreuve'},
+{id:'installer',hp:1,src:[['depart','livret','boite','suivre'],['mise-en-place','_']],quiz:[['depart',0],['mise-en-place',1]],sc:[['installer',0],['installer',1],['installer',2]]},
+{id:'plus',hp:1,src:[['variantes','_'],['solo','_']],sc:[['plus',0],['plus',1]]},
+{id:'reprise',hp:2,libre:1,src:[],lab:'reprise'},
+{id:'avant-de-jouer',hp:2,libre:1,src:[],lab:'avant'}];
+/* le Roi des rois s'affiche dans le fil : ses règles sont tout le contenu de l'étape */
+STEPS.find(s=>s.id==='roi').src=[['gloire','rdr']];STEPS.find(s=>s.id==='roi').ref=[];
+/* la consolidation qui clôt chaque chapitre sert aussi de défi d'entrée du chapitre */
+const DEFI={1:'premier-tour',2:'resoudre-seul',3:'marche-seul',4:'zone-seul',5:'manche-seule',6:'decompte-seul'};
+/* anciennes étapes → nouvelles (ouverture et reprise des sauvegardes) */
+const ALIAS={decouvrir:'but',tour:'ordres',marche:'acquerir',manche:'solstice'};
+const OLD={decouvrir:['depart','bases','cartes'],tour:['tour','resoudre'],marche:['marche','deck'],manche:['solstice','gloire','fin']};
+IMP=(()=>{
+ const U=()=>PARC.ui,F={};
+ CH.forEach(c=>{const p=c.html.split(/<!--f:([^>]*?)-->/);F[c.id]={_:{h:p[0]}};for(let i=1;i<p.length;i+=2){const [n,l]=p[i].split('|');F[c.id][n]={h:p[i+1],l}}});
+ /* assemble des fragments : les puces consécutives d'une même liste sont regroupées, avec le bon numéro de départ */
+ const frags=l=>{let h='',grp=null;const flush=()=>{if(grp){h+=grp.t==='ul'?`<ul>${grp.h}</ul>`:`<ol start="${grp.n}">${grp.h}</ol>`;grp=null}};
+  (l||[]).forEach(([c,...ns])=>ns.forEach(n=>{const f=F[c][n];if(!f)return;if(f.l){const t=f.l==='ul'?'ul':'ol',num=+f.l.slice(2)||1,body=f.h.replace(/<\/?(ul|ol)>/g,'');
+    if(grp&&grp.t===t&&grp.c===c)grp.h+=body;else{flush();grp={t,c,n:num,h:body}}}else{flush();h+=f.h}}));flush();return h};
+ /* questions neuves : toutes écrites avec la bonne réponse en premier ; l'ordre affiché est tourné d'un cran fixe par clé (les réponses enregistrées restent valables) */
+ const rot=k=>{const x=PARC.q[k],L=x.o.length,r=[...k].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
+ const scq=(k,i)=>{const x=SC[k][i];return {sit:x.s,q:x.q,o:x.o.map(o=>o[0]),ws:x.o.map(o=>o[1]),a:x.a}};
+ const steps=STEPS.map(s=>{const e=s.hp?null:PARC.e[s.id];const hp=s.hp===1?{installer:U().hpI,plus:U().hpP}[s.id]:null;
+  const t=s.hp===2?(s.id==='reprise'?PARC.rp.rep.t:PARC.rp.av.t):s.hp?{installer:U().hpIt,plus:U().hpPt}[s.id]:e.t;
+  return Object.assign({},s,{t,lead:s.hp===2?(s.id==='reprise'?PARC.rp.rep.l:PARC.rp.av.l):s.hp?hp:e.l,pieges:(e&&e.p)||[],posT:s.hp?'':PARC.pos[s.pos],
+   part:s.hp===2?PARC.rp.part:s.hp?U().hp:PARC.blocs[s.b],html:frags(s.src),ref:frags(s.ref),
+   qs:[...(s.sc||[]).map(([k,i])=>scq(k,i)),...(s.quiz||[]).map(([c,i])=>{const x=CH.find(y=>y.id===c).quiz[i],t=PARC.qsit[c+':'+i];return t?Object.assign({},x,{sit:t}):x}),...(s.n||[]).map(rot)]})});
+ const NP=steps.filter(s=>!s.hp).length,PARTS=[...new Set(steps.map(s=>s.part))],NB=PARC.blocs.length;
+ const S=id=>steps.find(s=>s.id===id);
+ /* ---------- sauvegarde : imperium-tuto garde son nom ; reprise une seule fois (v2), l'ancien contenu reste dans v1 ---------- */
+ store.done=store.done||{};store.q=store.q||{};
+ if(!store.v2){const od=Object.assign({},store.done),ook=JSON.parse(JSON.stringify(store.ok||{}));store.v1={done:od,ok:ook,step:store.step};
+  const chOld=c=>Object.keys(OLD).find(k=>OLD[k].includes(c));
+  steps.forEach(s=>{if(s.hp){return}const ch=[...new Set([...(s.src||[]),...(s.ref||[])].map(x=>x[0]))];if(ch.length&&ch.every(c=>od[chOld(c)]))store.done[s.id]=1;
+   (s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${s.id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
+  ['installer','plus'].forEach(id=>{const s=S(id);(s.sc||[]).forEach(([k,i],j)=>{if(ook[k]&&ook[k][i])store.q[`${id}:q${j}`]={picked:[SC[k][i].a],ok:true}})});
+  Object.keys(OLD).forEach(k=>delete store.done[k]);if(ALIAS[store.step])store.step=ALIAS[store.step];store.v2=1;save()}
+ const cur=()=>S(store.step)?store.step:steps[0].id;
+ /* ---------- questions : situation éventuelle, choix, explication après chaque réponse, juste ou fausse ---------- */
+ function qHtml(list,sid,kind){return `<div class="qs">${list.map((x,i)=>{const k=`${sid}:${kind}${i}`,st=store.q[k];return `<div class="q" data-k="${k}" data-a="${x.a}"${x.de?` data-de="${x.de}"`:''}>${x.sit?`<div class="sit">${x.sit}</div>`:''}<p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===x.a?'right':'wrong'):''}">${o}</button>`).join('')}</div><div class="why">${st&&st.ok?(x.ws?x.ws[x.a]:x.w):''}</div></div>`}).join('')}</div>`}
+ function wireQs(el,list,sid,kind){$$(`.q[data-k^="${sid}:${kind}"]`,el).forEach((q,i)=>{const x=list[i];$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=store.q[k]||(store.q[k]={picked:[]});
+  if(!st.picked.includes(j))st.picked.push(j);$$('.opts button',q).forEach(y=>y.classList.remove('right','wrong'));b.classList.add(j===x.a?'right':'wrong');
+  const w=x.ws?x.ws[j]:x.w,de=q.dataset.de&&S(q.dataset.de);$('.why',q).innerHTML=`<b>${j===x.a?U().oui:U().non}</b> ${w}`+(j!==x.a&&de?` <button type="button" class="ghost revoir" data-go="${de.id}">${U().revoir.replace('{t}',de.t)}</button>`:'');
+  if(j===x.a){st.ok=true;if(st.picked.length===1)st.first=true}save();if(kind==='q')check(S(sid))})})}
+ function check(s){if(!s||s.hp)return;const all=s.qs.map((_,i)=>`${s.id}:q${i}`),ok=all.every(k=>store.q[k]&&store.q[k].ok);
+  if(((all.length&&ok)||(!all.length&&store.fin&&store.fin[s.id]))&&!store.done[s.id]){store.done[s.id]=1;save()}
+  const d=$('#s-'+s.id+' .donebox');if(d)d.innerHTML=store.done[s.id]?`<div class="out good">${U().fait}</div>`:'';progress();toc()}
+ function fin(id){store.fin=store.fin||{};const s=S(id);
+  /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
+  if(s&&DEFI[s.b]===id&&!(store.rate&&store.rate[id])){const ch=steps.filter(x=>x.b===s.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!store.done[x.id])){store.connu=store.connu||{};store.connu[s.b]=1;ch.forEach(x=>store.done[x.id]=1)}}
+  store.fin[id]=1;save();check(s);connu(s)}
+ function rate(id){store.rate=store.rate||{};store.rate[id]=1;save()}
+ function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges.map(y=>`<div class="piege"><b>${U().piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+ /* ---------- rappel à l'ouverture d'une étape : une question de l'étape lue 3 étapes plus tôt, une autre 5 plus tôt ---------- */
+ const rappel=(s,i)=>s.hp?[]:[i-3,i-5].filter(k=>k>=0&&steps[k].qs.length).map(k=>Object.assign({},steps[k].qs[i%steps[k].qs.length],{de:steps[k].id}));
+ /* ---------- retour après une absence (18 h et plus, 3 étapes terminées au moins) ---------- */
+ const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.done[s.id]&&s.qs.length);if(store.vu&&now-store.vu>18*36e5&&f.length>=3)RV.list=melange(f).slice(0,3).map(s=>Object.assign({},s.qs[0],{de:s.id}));store.vu=now;save()}
+ function pause(s){return s.id==='epreuve'?`<p class="pause">${U().jouer}</p>`:!s.hp&&DEFI[s.b]===s.id&&s.b<6?`<p class="pause">${U().pause.replace('{b}',s.part)}</p>`:''}
+ function encarts(s,i){let h='';const P=U();
+  if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
+  const d=!s.hp&&DEFI[s.b]&&S(DEFI[s.b]);if(d&&i>0&&steps[i-1].b!==s.b)h+=`<div class="defi" data-defi="${s.b}"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><div class="defi-b"><button type="button" data-go="${d.id}">${P.defiB}</button></div></div>`;
+  return h}
+ /* ---------- construction de toutes les étapes (elles restent dans la page, comme avant : les mini-jeux s'y accrochent par leurs identifiants) ---------- */
+ function build(){const main=$('#main'),P=U();
+  steps.forEach((s,i)=>{const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;const RP=rappel(s,i),ip=steps.filter(x=>x.part===s.part).indexOf(s);
+   const eb=s.hp?s.part:P.etape.replace('{c}',PARC.blocs.indexOf(s.part)+1).replace('{nc}',NB).replace('{p}',s.part).replace('{e}',ip+1).replace('{ne}',steps.filter(x=>x.part===s.part).length);
+   let h=`<div class="eyebrow">${eb}</div><h1>${s.t}</h1>${s.posT?`<p class="pos"><b>${P.pos}</b> ${s.posT}</p>`:''}<p class="lead">${s.lead}</p>${s.hp===1?`<p class="hpnote">${P.hpNote}</p>`:''}${encarts(s,i)}<div class="retourbox"></div>`;
+   if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'r')}</div>`;
+   h+=`<div class="frags">${s.html}</div>${s.pieges.map(x=>`<div class="piege"><b>${P.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}`;
+   if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
+   if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
+   if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;
+   h+=`<div class="donebox"></div><div class="connubox"></div>${pause(s)}<div class="endnav">${i?`<button type="button" data-go="${steps[i-1].id}">← ${steps[i-1].t}</button>`:'<span></span>'}${i<steps.length-1&&!steps[i+1].hp?`<button type="button" class="pri" data-go="${steps[i+1].id}">${steps[i+1].t} →</button>`:i===NP-1?`<button type="button" class="pri" data-tabgo="aide">${P.aideB}</button>`:'<span></span>'}</div>`;
+   el.innerHTML=h;main.append(el);wireQs(el,s.qs,s.id,'q');wireQs(el,RP,s.id,'r');
+   $$('.labhost',el).forEach(x=>{const L=LABS[x.dataset.lab];x.innerHTML=L.html();L.init(x)});check(s);connu(s)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&S(b.dataset.go)){e.preventDefault();go(b.dataset.go)}
+   const t=e.target.closest('[data-tabgo]');if(t){const o=document.querySelector(`.lrmp-onglets [data-tab="${t.dataset.tabgo}"]`);if(o)o.click()}
+   if(e.target.closest('[data-passer]')){RV.off=1;$$('.retourbox').forEach(z=>z.innerHTML='')}});
+  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?P.menuF:P.menuO}}
+ /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et ouvert, seul le chapitre en cours ouvert ---------- */
+ const OUV=new Set(),FERM=new Set();
+ function toc(){const c=S(cur()).part,RPP=PARC.rp.part,ORD=PARTS.slice().sort((x,y)=>(y===RPP)-(x===RPP));let h='';
+  ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===c&&!FERM.has(part))||OUV.has(part)||(part===RPP&&!FERM.has(part));
+   h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+   if(o)l.forEach((s,j)=>{h+=`<li><a href="#apprendre" data-id="${s.id}" class="${cur()===s.id?'on':''}"><span class="n">${hp?'':j+1}</span><span>${s.t}</span><span class="tick">${store.done[s.id]?'✓':''}</span></a></li>`})});
+  $('#toc').innerHTML=h;
+  $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
+  $$('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.id)})}
+ function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
+  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB)}
+ function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
+  $('#nav').classList.remove('open');toc()}
+ function go(id){store.step=id;save();show();window.scrollTo(0,0)}
+ function start(){progress();show();window.IMP_TUTO={STEPS:steps,go,cur}}
+ return {build,start,fin,rate,S,steps}})();
+/* ---------- dessins : votre nation (carte État et jetons, réserve, cartes en jeu et en main, piles) et le Marché ----------
+   e = {etat, a, ep, res:[Mat, Pop, Prog], jeu:[{n, ep, r, s}], main:[noms], deck, def, nat, tem, mk:[{c, n, i, p}], hl} ; hl : 'etat', 'res', 'jeu', 'main', 'piles' ou 'mk2' (emplacement 2 du Marché) */
+function nationD(e){const T=PARC.tb,N=k=>T.n[k]||k,hl=k=>e.hl===k?' hl':'',tok=(n,c)=>`<span class="nd-tk ${c}">${'<i></i>'.repeat(n)}</span>`;
+ const card=c=>`<span class="nd-c c-${c.c||'reg'}-b${c.ep?' nd-ep':''}">${N(c.n)}${c.r?`<small>${c.r}</small>`:''}${c.s?`<small class="nd-sous">${T.sous} ${N(c.s)}</small>`:''}</span>`;
+ const zone=(k,l,h)=>`<div class="nd-z${hl(k)}"><span class="nd-l">${l}</span><div class="nd-cs">${h||`<span class="nd-v">${T.vide}</span>`}</div></div>`;
+ let h=`<div class="nd" role="img" aria-label="${T.alt}">`;
+ if(e.jeu||e.main){h+=`<div class="nd-r1"><div class="nd-etat${hl('etat')}"><b>${T.etat}</b><span class="nd-bar">${T.barbare}</span><span class="nd-row">${T.action} ${tok(e.a,'a')}</span><span class="nd-row">${T.epuise} ${tok(e.ep,'e')}</span></div>`
+  +`<div class="nd-res${hl('res')}">${['mat','pop','prog'].map((k,i)=>`<span class="nd-r c-${k}"><b>${e.res[i]}</b>${T.res[i]}</span>`).join('')}</div></div>`;
+  h+=zone('jeu',T.jeu,(e.jeu||[]).map(card).join(''))+zone('main',T.main,(e.main||[]).map(n=>card(typeof n==='string'?{n,c:T.cc[n]||'tra'}:n)).join(''));
+  h+=`<div class="nd-piles${hl('piles')}"><span>${T.deck} <b>${e.deck}</b></span><span>${T.def} <b>${e.def}</b></span><span>${T.nat} <b>${e.nat}</b>${e.tem?` ${tok(e.tem,'e')}`:''}</span></div>`}
+ if(e.mk)h+=`<div class="nd-z nd-mkz"><span class="nd-l">${T.marche}</span><div class="nd-mk">${e.mk.map((m,i)=>`<span class="nd-m${e.hl==='mk'+i?' hl':''}${m?'':' nd-mv'}">${m?`<i class="c-${m.c}">${T.cat[m.c]}</i><b>${N(m.n)}</b>${m.p?`<em>${'●'.repeat(m.p)}</em>`:''}${m.i?`<u>${T.ins}</u>`:''}`:T.vide}</span>`).join('')}</div><span class="nd-slots">${T.slots}</span></div>`;
+ return h+`<p class="nd-leg">${T.leg}</p></div>`}
+const cp=(e,f)=>{const x=JSON.parse(JSON.stringify(e));f(x);return x};
+const MK0=[{c:'vas',n:'vassal',i:1},{c:'tra',n:'tradition',i:1},{c:'civ',n:'civilise',i:1,p:1},{c:'tra',n:'tradition',i:1},{c:'reg',n:'region'}];
+/* le tour montré (2.2) : un état par pas de PARC.tm */
+const TM=[];{let e={a:3,ep:5,res:[3,2,1],jeu:[{n:'tentes',c:'reg'}],main:['carpates','conquete','progres','ins','ins'],deck:2,def:0,nat:4,mk:MK0};TM.push(e);
+ e=cp(e,e=>{e.hl='etat'});TM.push(e);
+ e=cp(e,e=>{e.hl='jeu';e.a=2;e.res[1]=3;e.main=['conquete','progres','ins'];e.jeu.push({n:'carpates',c:'reg',s:'ins'})});TM.push(e);
+ e=cp(e,e=>{e.ep=4;e.jeu[0].ep=1;e.res[1]=4});TM.push(e);
+ e=cp(e,e=>{e.hl='mk4';e.a=1;e.res[1]=2;e.main=['progres','ins','region'];e.def=1});TM.push(e);
+ e=cp(e,e=>{e.hl='main';e.a=0;e.res[0]=0;e.main=['progres','region']});TM.push(e);
+ e=cp(e,e=>{e.hl='mk2';e.mk[2].p=2});TM.push(e);
+ e=cp(e,e=>{e.hl='etat';e.a=3;e.ep=5;e.jeu[0].ep=0});TM.push(e);
+ e=cp(e,e=>{e.hl='piles';e.main=['progres','region','carte','carte','carte'];e.deck=1;e.def=0;e.nat=3;e.tem=1;e.ep=4});TM.push(e)}
+const LABS={};
+LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div class="tmz"></div></div>`,
+ init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
+  z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
+/* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
+   X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
+   Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+ init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';
+   if(fin)b=`<button type="button" data-r="re">${G.re}</button>`;
+   else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
+   else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   const K=[...new Set(X.pas.map(q=>q.k))];
+   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'good':'';if(!opt.libre)(tout?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
+  neuf();d()}}}
+/* chapitre 3 : la carte à lire, et la réserve sous la carte */
+const carteD=(p,f)=>`<div class="mini-carte"><div class="mc-t">${p.c}</div><div class="mc-r">${p.r}</div></div>`;
+/* chapitre 4 : le Marché, une décision après l'autre */
+const C4=[];{let m=cp({mk:MK0},e=>{e.mk[2].p=2;e.hl='mk2'});C4.push(m);
+ m=cp(m,e=>{e.mk[2]=null});C4.push(m);m=cp(m,e=>{e.mk[2]={c:'civ',n:'civilise'}});C4.push(m);m=cp(m,e=>{e.mk[2].i=1});C4.push(m);
+ m=cp(m,e=>{e.hl='mk3';e.mk[3].p=1});C4.push(m);m=cp(m,e=>{e.mk[3]={c:'tra',n:'tradition',i:1}});C4.push(m);
+ m=cp(m,e=>{e.hl='mk2'});C4.push(m);C4.push(m);C4.push(cp(m,e=>{e.hl=null}));C4.push(cp(m,e=>{e.hl=null}));
+ m=cp(m,e=>{e.hl='mk0'});C4.push(m);C4.push(cp(m,e=>{e.mk[0]={c:'tra',n:'tradition',i:1}}))}
+/* chapitre 5 : votre zone de jeu */
+const C5=[];{let e={a:1,ep:5,res:[2,0,0],jeu:[{n:'carpates',c:'reg',r:PARC.tb.unMat,s:'ins'}],main:['ins','carte','carte','carte'],deck:6,def:3,nat:3,hl:'main'};C5.push(e);
+ C5.push(cp(e,e=>{e.main=['carte'];e.def=5;e.a=0}));e=cp(e,e=>{e.a=3;e.main=['ins','ins','ins','ins','carte']});C5.push(e);C5.push(cp(e,e=>{e.main=['carte']}));
+ e=cp(e,e=>{e.main=['carte'];e.hl='jeu'});C5.push(e);C5.push(cp(e,e=>{e.jeu=[];e.res[0]=3;e.def=5;e.hl='piles'}));
+ e=cp(e,e=>{e.jeu=[{n:'region',c:'reg'}];e.hl='jeu'});C5.push(e);C5.push(cp(e,e=>{e.jeu=[];e.main=['carte','region'];e.hl='main'}));
+ e=cp(e,e=>{e.jeu=[{n:'region',c:'reg',s:'tradition'}];e.hl='jeu'});C5.push(e);C5.push(e);C5.push(e);C5.push(cp(e,e=>{e.hl='piles'}))}
+LABS.c3=suite('resoudre-seul',()=>PARC.cs.c3,carteD,null);
+LABS.c4=suite('marche-seul',()=>PARC.cs.c4,nationD,C4);
+LABS.c5=suite('zone-seul',()=>PARC.cs.c5,nationD,C5);
+LABS.c6=suite('manche-seule',()=>PARC.cs.c6,null,null);
+LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,null,null);
+LABS.epreuve=suite('epreuve',()=>PARC.ep,null,null);
+/* reprise : la première question de chaque étape citée, situation comprise */
+const situations=(l,X)=>{const pas=[],b={};l.forEach((id,i)=>{const s=IMP.S(id),q=s.qs[0];pas.push({k:'s'+i,sit:q.sit,q:q.q,o:q.o,a:q.a,w:q.ws?q.ws[q.a]:q.w});b['s'+i]=[s.t,s.id]});return Object.assign({},X,{pas,b})};
+LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','instabilites','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
+LABS.avant=suite('avant-de-jouer',()=>situations(['nettoyage','melanger','acquerir','couts','solstice','ressources'],Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt})),null,null,{libre:1});
+IMP.build();aideMem();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();IMP.start();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
+}
 /* ---------- données des ateliers ---------- */
 const ZONES=[['Deck','Your personal draw pile, face down. You draw your hand from it. Empty when you need to draw: you shuffle your discard pile.'],
 ['Hand','5 cards by default. Gained cards almost always arrive here.'],
@@ -1053,11 +1480,6 @@ const GLO=[['Abandon','Put a Region in play into your discard pile. Resources on
 
 /* ---------- rendu général ---------- */
 const CHM=Object.fromEntries(CH.map(c=>[c.id,c]));
-const STEPS=[{id:'decouvrir',t:'Discover the game',ch:['depart','bases','cartes']},{id:'installer',t:'Set up a game',ch:['mise-en-place']},
- {id:'tour',t:'Playing your turn',ch:['tour','resoudre'],guided:true},{id:'marche',t:'The Market and your deck',ch:['marche','deck']},
- {id:'manche',t:'Round, Glory and end of the game',ch:['solstice','gloire','fin']},{id:'plus',t:'Variants and solo',ch:['variantes','solo']}];
-/* hors parcours : l'installation et les variantes passent après le parcours, hors de la progression (mêmes identifiants) */
-STEPS.forEach(s=>{if(s.id==='installer'||s.id==='plus')s.hp=1});STEPS.sort((a,b)=>(a.hp||0)-(b.hp||0));const NP=STEPS.filter(s=>!s.hp).length;
 const SC={
 decouvrir:[
  {s:'You must Pay 4 Materials. Your reserve: 2 Materials, 3 Population, 1 Progress.',q:'How do you pay this cost?',a:1,o:[
@@ -1131,45 +1553,13 @@ plus:[
  {s:'Solo game. There is one Unrest left in the pile. A Market card would earn you lots of points, with an Unrest under it.',q:'Do you acquire it?',a:1,o:[
   ['Yes, points first','The replacement card would take the last Unrest: Collapse, and in solo that is an automatic loss.'],
   ['No','Against the Bot, a Collapse makes you lose whatever the Unrest split. Return some Unrest first, or Innovate.']]}]};
-function scen(box,list,ok){list.forEach((q,n)=>{const d=document.createElement('div');d.className='q';
-  d.innerHTML=`<div class="sit">${q.s}</div><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="why"></div>`;box.append(d);
-  $$('button',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('button',d).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(i===q.a?'right':'wrong');
-    $('.why',d).innerHTML=(i===q.a?'<b>Good choice.</b> ':'<b>Not the best choice.</b> ')+q.o[i][1];if(i===q.a&&ok)ok(n)})})}
-function build(){
-  const toc=$('#toc'),main=$('#main');
-  STEPS.forEach((s,i)=>{
-    const li=document.createElement('li');li.innerHTML=`<a href="#apprendre" data-id="${s.id}"><span class="n">${s.hp?'':i+1}</span><span>${s.t}</span><span class="tick"></span></a>`;if(s.hp&&!STEPS[i-1].hp){const h=document.createElement('li');h.className='hp';h.textContent='Extras';toc.append(h)}toc.append(li);
-    const el=document.createElement('section');el.className='ch';el.id='s-'+s.id;
-    el.innerHTML=`<div class="eyebrow">${s.hp?'Extras':`Step ${i+1} of ${NP}`}</div><h1>${s.t}</h1>${s.hp?`<p class="hpnote">Extra: read this step when you need it, with the box open. It does not count towards your progress.</p>`:''}${!s.hp&&i?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One or two situations taken from the previous steps. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p><div class="qs"></div></div>`:''}`+s.ch.map(id=>(s.ch.length>1?`<h2 class="chh">${CHM[id].t}</h2>`:'')+CHM[id].html).join('')
-      +(s.guided?'<h2 class="chh">A full guided turn</h2><div class="lab" id="guided"></div>':'')
-      +`<div class="quiz"><h2>What do you do?</h2><div class="qs"></div>${s.hp?'':`<p class="regle-fin">A step is completed once each situation above has received its right answer. You can also skip ahead.</p>`}</div><div class="endnav">${i?`<button type="button" data-go="${STEPS[i-1].id}">Previous step</button>`:'<span></span>'}
-      ${i<STEPS.length-1?`<button type="button" class="pri"${i===NP-1?' data-fin':''} data-go="${STEPS[i+1].id}">${i===NP-1?'Extras: set up a game':'Next step'}</button>`:'<span></span>'}</div>`;
-    main.append(el);store.ok=store.ok||{};const fait=store.ok[s.id]=store.ok[s.id]||{};
-    scen($('.quiz .qs',el),SC[s.id],n=>{fait[n]=1;if(SC[s.id].every((_,k)=>fait[k]))store.done[s.id]=1;save();progress()});
-    /* rappel : une situation de l'étape précédente du parcours, une autre de celle d'avant */
-    if(!s.hp&&i)scen($('.rappel .qs',el),[i-1,i-2].filter(k=>k>=0).map(k=>SC[STEPS[k].id][i%SC[STEPS[k].id].length]))});
+/* aide-mémoire (onglet Aide-mémoire) : posé par le moteur du parcours (page.html) */
+function aideMem(){
   const b=CHM.bilan.html;
   /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
   const iA=b.indexOf('<h2>Reference</h2>'),iT=b.indexOf('<h2>The turn in one line</h2>');
   $('#aide').innerHTML='<h1>Reference</h1><h2>Your turn</h2>'+b.slice(iT+29)+'<h2>Don\'t forget</h2><ul class="quand"><li><b>When your turn ends (Cleanup)</b>: place 1 Progress from the supply on a Market card, take your tokens back, discard what you like, draw to 5.</li><li><b>When a card leaves the Market</b>: refill it at once: it always holds 5 cards.</li><li><b>When you Acquire a card other than a Region from the Exile pile</b>: you must also Recover an Unrest.</li><li><b>When all players have played (Solstice)</b>: no Action and no Exhaust ability; Solstice effects resolve simultaneously.</li></ul><h2>The twelve reminders</h2>'+b.slice(iA+18,iT)
     +'<h2>All keywords</h2>'+CHM['mots-cles'].html+'<h2>The eight Classics nations</h2>'+CHM.nations.html+'<h2>Setup</h2><p>A list to follow with the box open, nothing to memorise: <a href="#apprendre" data-go="installer">Set up a game</a> (Learn tab, extras).</p>';
-  toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
-    if(b.dataset.go)go(b.dataset.go)});
-  $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?'Hide contents':'Show contents'};
-}
-function go(id){store.step=id;save();show();window.scrollTo(0,0)}
-function show(){
-  let id=store.step;if(!STEPS.some(s=>s.id===id))id=STEPS[0].id;
-  $$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  $$('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
-  $('#nav').classList.remove('open');
-}
-function progress(){
-  const n=STEPS.filter(s=>!s.hp&&store.done[s.id]).length;
-  $('#bar').style.width=(100*n/NP)+'%';
-  $('#barlabel').textContent=n+' step'+(n===1?'':'s')+' of '+NP+' completed';
-  $$('#toc a').forEach(a=>$('.tick',a).textContent=store.done[a.dataset.id]?'done':'');
 }
 function labGuided(){
   const box=$('#guided');let G;
@@ -1177,10 +1567,11 @@ function labGuided(){
    ['Conquer','Choose: pay 2 Population to acquire a Region or a Tributary, OR pay 3 Population to innovate a Region or Tributary.'],
    ['Progress','Choose: pay 3 Materials to acquire a Tradition or a Civilised, OR pay 5 Materials to innovate a Tradition or Civilised.'],
    ['Unrest','Choose: pay 1 Population OR discard 2 cards OR pay 3 Materials. If you do, return this card to the Unrest pile.']];
-  const init=()=>{G={ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tents'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
+  const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tents'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
     hand:[{n:'Carpathians',k:'reg'},{n:'Conquer',k:'conq'},{n:'Progress',k:'prog'},{n:'Unrest',k:'ins'},{n:'Unrest',k:'ins'}],
     msg:'You play the Scythians, still Barbarians. The Tents are already in play. Start by announcing your order.'};draw()};
-  const ok=t=>{G.good++;G.msg=t;G.cls='good'},ko=t=>{G.bad++;G.msg=t;G.cls='warn'},info=t=>{G.msg=t;G.cls=''};
+  /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
+  const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
   const payPop=n=>{if(G.pop+G.prog<n)return false;const u=Math.min(G.pop,n);G.pop-=u;G.prog-=n-u;return true};
   const payMat=n=>{if(G.mat+2*G.prog<n)return false;const u=Math.min(G.mat,n);G.mat-=u;G.prog-=Math.ceil((n-u)/2);return true};
   const drop=k=>{const i=G.hand.findIndex(c=>c.k===k);if(i>=0)G.hand.splice(i,1)};
@@ -1211,7 +1602,7 @@ function labGuided(){
     else if(!G.win)ko('The Tents respond to an event: "when you play a Region". They are exhausted right after playing a Region, not before, nor after doing something else.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('You place an Exhaust token on the Tents: 1 more Population. The ability responded to the Region you just played.')}}
   function draw(){
-    box.innerHTML=`<p class="hint">A real turn with the Scythians' starting cards. Each move is approved or corrected.</p>
+    box.innerHTML=`
     <div class="row gstat"><span>Actions: <b>${G.a}</b></span><span>Exhaust tokens: <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck: <b>${G.deck}</b> cards</span></div>
     <p><b>In play:</b> ${G.play.join(', ')}${G.tent?' (Tents exhausted)':''}<br><b>In hand:</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'no cards'}<br>
     <b>Market:</b> Tributary, Tradition, Civilised (${G.civ} Progress on it), Tradition, Region. An Unrest under each card except the Region.</p>
@@ -1240,8 +1631,9 @@ function labGuided(){
       add('The top card of my Nation deck joins my discard pile, I place an Exhaust token as a marker, I shuffle, then I finish drawing',()=>{G.ph='done';ok('Exactly. You first draw the '+G.deck+' remaining cards, then the Nation card enters your discard pile, you shuffle and fill your hand up to 5.')},'pri');
       add('I shuffle my discard pile as it is',()=>ko('You forget the Nation card: you just took back your Exhaust tokens, so you can and must add one before shuffling.'));
       add('I draw what is left and stop',()=>ko('Only an "if possible" effect stops at an empty deck. At Cleanup, you shuffle and keep going up to 5 cards.'))}
-    else{$('#gbtn').insertAdjacentHTML('beforebegin',`<p style="margin-top:10px"><b>Turn over.</b> ${G.good} geste${G.good>1?'s':''} approved${G.good>1?'s':''}, ${G.bad} corrected${G.bad>1?'s':''}. The next player starts, then comes the Solstice, where the Tents will let you recall a Region.</p>`);
-      add('Replay this turn differently',init,'pri')}}
+    else{const P=PARC.ps,E=G.err||[];$('#gbtn').insertAdjacentHTML('beforebegin',E.length?`<div class="out"><b>${P.bilanT}</b><ul class="bilan">${E.map(t=>`<li class="ko">✗ ${t}</li>`).join('')}</ul><p style="margin:8px 0 0">${P.revoir}</p></div>`:`<div class="out good">${P.bravo}</div>`);
+      if(!G.fini){G.fini=1;(E.length?IMP.rate:IMP.fin)('premier-tour')}
+      add(P.re,()=>{init()},'pri')}}
   init();
 }
 
@@ -1372,7 +1764,7 @@ function labNations(){
   $('#nats').innerHTML=NATS.map(n=>`<div class="nat"><h3>${n[0]}</h3><div class="meta"><span class="stars" aria-label="Complexity ${n[1]} of 5">${'★'.repeat(n[1])}${'☆'.repeat(5-n[1])}</span> · ${n[2]}</div><p>${n[3]}</p>${n[4]?`<p><b>${n[4]}</b></p>`:''}</div>`).join('');
 }
 
-build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();progress();show();window.IMP_GLO=GLO;window.IMP_NATS=NATS;window.IMP_TUTO={STEPS,go,cur:()=>STEPS.some(s=>s.id===store.step)?store.step:STEPS[0].id};
+lancerParcours();
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
  const EXTRA={'Countdown':'Normal end of the game. Triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by a card effect. In solo, also when the Bot\'s Dynasty deck runs out or it gains King of Kings. Finish the round, play one last round, then count the points.',
@@ -1396,6 +1788,7 @@ build();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMark
  document.querySelectorAll('header.top .lrmp-onglets button').forEach(b=>b.onclick=()=>{show(b.dataset.tab);try{location.hash=b.dataset.tab}catch(e){}window.scrollTo(0,0)});
  window.addEventListener('hashchange',route);route();
 })();
+
 
 (function(){
 const $=(s,r=document)=>r.querySelector(s);
@@ -2660,7 +3053,7 @@ run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(docum
 <!--/fiches-->
 <!--schemas-->
 <style id="schemas-css">.lrmp-fig{margin:18px 0 6px;padding:12px 12px 10px;border:1px solid var(--muted);border-color:color-mix(in srgb,var(--muted) 35%,transparent);border-radius:12px}.lrmp-fig svg{display:block;width:100%;height:auto}.lrmp-fig figcaption{margin-top:8px;font-size:.92em;color:var(--muted);line-height:1.45}.s-phase{fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:var(--accent);stroke-width:1}.s-warn{fill:color-mix(in srgb,var(--bad) 12%,var(--surface));stroke:var(--bad);stroke-width:1}.s-ok{fill:var(--accent)}.s-half{fill:color-mix(in srgb,var(--accent) 40%,var(--surface));stroke:var(--accent);stroke-width:1;stroke-dasharray:4 3}.s-no{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.s-t{fill:var(--ink);font-size:15px;font-weight:600}.s-s{fill:var(--muted);font-size:13px}.s-em{fill:var(--bad);font-weight:600}.s-in{fill:var(--surface);font-size:13px;font-weight:700}.s-dmg{fill:var(--bad)}.s-card{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}.s-brace{fill:none;stroke:var(--muted);stroke-width:1.5}.s-arr{stroke:var(--muted);stroke-width:1.5}.s-mk{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.s-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}.s-limit{stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4}</style>
-<script id="schemas-js">(function(){var F=[{"a": "Shuffling your discard pile", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 222\" role=\"img\" aria-label=\"Deck empty when you must draw: with a free Exhaust token, once per turn, first add a card to your discard pile, the top card of the Nation deck, the Accession last, then a Development you pay for once the Nation deck is empty; then shuffle and keep drawing.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"20\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck empty</text><text class=\"s-s\" x=\"120.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">you must Draw</text><line class=\"s-arr\" x1=\"221\" y1=\"47\" x2=\"243\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"245\" y=\"20\" width=\"190\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">1 free Exhaust token?</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">once per turn</text><line class=\"s-arr\" x1=\"436\" y1=\"47\" x2=\"458\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"460\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Shuffle</text><text class=\"s-s\" x=\"560.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">then keep Drawing</text><line class=\"s-arr\" x1=\"340\" y1=\"76\" x2=\"340\" y2=\"82\" marker-end=\"url(#s-fl)\"/><text class=\"s-t\" x=\"340\" y=\"94\" text-anchor=\"middle\" dominant-baseline=\"central\">Before shuffling, add 1 card to your discard pile:</text><rect class=\"s-phase\" x=\"20\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Nation deck</text><text class=\"s-s\" x=\"120.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">its top card</text><text class=\"s-t\" x=\"230\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"240\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Accession</text><text class=\"s-s\" x=\"340.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">last: Empire</text><text class=\"s-t\" x=\"450\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"460\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Development</text><text class=\"s-s\" x=\"560.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">deck empty: pay for one</text><path class=\"s-path\" d=\"M340 163 L340 184 L672 184 L672 47 L664 47\" marker-end=\"url(#s-fl)\"/><text class=\"s-s s-em\" x=\"340\" y=\"206\" text-anchor=\"middle\" dominant-baseline=\"central\">Vikings: their Zenith flips nothing, it triggers the end of the game.</text></svg><figcaption>One card joins your deck at each shuffle: first your Nation cards, then the Accession, then the Developments you pay for.</figcaption></figure>"}, {"a": "The Market: Acquire", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 254\" role=\"img\" aria-label=\"Acquire: the Market card comes to your hand with the Unrest card tucked under it, and the card replacing it gets a new one. Innovate: the card comes to your hand alone, the Unrest goes back to the pile; you may also take the top card of a deck.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"170\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Acquire</text><text class=\"s-t\" x=\"510\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Innovate</text><line class=\"s-limit\" x1=\"340\" y1=\"6\" x2=\"340\" y2=\"212\"/><rect class=\"s-dmg\" x=\"48\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"40\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"68\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Market</text><line class=\"s-arr\" x1=\"104\" y1=\"70\" x2=\"196\" y2=\"70\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"150\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">you take</text><rect class=\"s-dmg\" x=\"218\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"210\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"238\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Hand</text><rect class=\"s-dmg\" x=\"388\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"380\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"408\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Market</text><line class=\"s-arr\" x1=\"444\" y1=\"58\" x2=\"556\" y2=\"44\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"500\" y=\"36\" text-anchor=\"middle\" dominant-baseline=\"central\">you take</text><rect class=\"s-card\" x=\"570\" y=\"12\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"598\" y=\"88\" text-anchor=\"middle\" dominant-baseline=\"central\">Hand</text><line class=\"s-arr\" x1=\"444\" y1=\"100\" x2=\"556\" y2=\"132\" marker-end=\"url(#s-fl)\"/><rect class=\"s-dmg\" x=\"570\" y=\"124\" width=\"40\" height=\"18\" rx=\"3\"/><text class=\"s-s\" x=\"590\" y=\"154\" text-anchor=\"middle\" dominant-baseline=\"central\">Unrest pile</text><text class=\"s-s\" x=\"170\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">The card comes to your hand with its Unrest.</text><text class=\"s-s\" x=\"170\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Its replacement gets a new Unrest.</text><text class=\"s-s\" x=\"510\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">The Unrest goes back to the pile.</text><text class=\"s-s\" x=\"510\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Or: the top card of a deck.</text><text class=\"s-s s-em\" x=\"340\" y=\"238\" text-anchor=\"middle\" dominant-baseline=\"central\">With Innovate, “when you Acquire” effects do not trigger.</text></svg><figcaption>In red: the Unrest card tucked under the card. Either way, you gain the resources placed on the card. The card replacing an Acquired one gets an Unrest, unless it is a Region.</figcaption></figure>"}, {"a": "Unrest, Regions", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 384\" role=\"img\" aria-label=\"Where your cards go. From the Market to your hand: Acquire or Innovate. From the deck to your hand: Draw. From your hand to the discard pile: play or discard. From the discard pile to the deck: shuffle. From your hand to the play area: play a permanent card; back to your hand: Recall. From your hand under a card in play: Reserve. Into your History, under your Power card. From the play area to the discard pile: Abandon a Region.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"275\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Market</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">cards to take</text><rect class=\"s-phase\" x=\"275\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Hand</text><text class=\"s-s\" x=\"340.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">your cards</text><rect class=\"s-phase\" x=\"20\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck</text><text class=\"s-s\" x=\"85.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">face down</text><rect class=\"s-phase\" x=\"20\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">Discard pile</text><text class=\"s-s\" x=\"85.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">face up</text><rect class=\"s-phase\" x=\"530\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Play area</text><text class=\"s-s\" x=\"595.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">permanent cards</text><rect class=\"s-phase\" x=\"530\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Reserved</text><text class=\"s-s\" x=\"595.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">under a card in play</text><rect class=\"s-phase\" x=\"530\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">History</text><text class=\"s-s\" x=\"595.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">under your Power card</text><line class=\"s-arr\" x1=\"340\" y1=\"75\" x2=\"340\" y2=\"138\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"330\" y=\"106\" text-anchor=\"end\" dominant-baseline=\"central\">Acquire · Innovate</text><line class=\"s-arr\" x1=\"151\" y1=\"167\" x2=\"273\" y2=\"167\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"212\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"central\">Draw</text><line class=\"s-arr\" x1=\"285\" y1=\"195\" x2=\"120\" y2=\"268\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"205\" y=\"244\" text-anchor=\"start\" dominant-baseline=\"central\">Play · Discard</text><line class=\"s-arr\" x1=\"85\" y1=\"269\" x2=\"85\" y2=\"196\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"77\" y=\"232\" text-anchor=\"end\" dominant-baseline=\"central\">Shuffle</text><line class=\"s-arr\" x1=\"406\" y1=\"158\" x2=\"528\" y2=\"158\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">Play</text><line class=\"s-arr\" x1=\"528\" y1=\"180\" x2=\"406\" y2=\"180\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"194\" text-anchor=\"middle\" dominant-baseline=\"central\">Recall</text><line class=\"s-arr\" x1=\"385\" y1=\"139\" x2=\"528\" y2=\"64\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"440\" y=\"88\" text-anchor=\"end\" dominant-baseline=\"central\">Reserve</text><line class=\"s-arr\" x1=\"406\" y1=\"192\" x2=\"528\" y2=\"272\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"468\" y=\"250\" text-anchor=\"end\" dominant-baseline=\"central\">To History</text><path class=\"s-path\" d=\"M660 167 L672 167 L672 344 L8 344 L8 297 L18 297\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"340\" y=\"334\" text-anchor=\"middle\" dominant-baseline=\"central\">Abandon (a Region): it goes to the discard pile</text><text class=\"s-s s-em\" x=\"340\" y=\"368\" text-anchor=\"middle\" dominant-baseline=\"central\">At scoring, your cards count wherever they are, Reserved and History included.</text></svg><figcaption>Only Regions can be Abandoned or Recalled. A card Reserved or put into your History is no longer in play, but its points count.</figcaption></figure>"}, {"a": "End of the game", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 224\" role=\"img\" aria-label=\"Two endings. Countdown: once triggered, finish the round, Solstice included, play one more full round, then count; most points wins. Collapse: as soon as the Unrest pile is empty, the game stops, the Action in progress is interrupted, and the player with the fewest Unrest wins.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"20\" y=\"14\" text-anchor=\"start\" dominant-baseline=\"central\">Countdown</text><rect class=\"s-phase\" x=\"20\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"96.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Triggered</text><text class=\"s-s\" x=\"96.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">mid-round</text><line class=\"s-arr\" x1=\"173\" y1=\"55\" x2=\"180\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"182\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"258.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Finish the round</text><text class=\"s-s\" x=\"258.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">Solstice included</text><line class=\"s-arr\" x1=\"335\" y1=\"55\" x2=\"342\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"344\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"420.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">One more round</text><text class=\"s-s\" x=\"420.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">full, with Solstice</text><line class=\"s-arr\" x1=\"497\" y1=\"55\" x2=\"504\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"506\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"582.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Count</text><text class=\"s-s\" x=\"582.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">most points wins</text><text class=\"s-t\" x=\"20\" y=\"112\" text-anchor=\"start\" dominant-baseline=\"central\">Collapse</text><rect class=\"s-warn\" x=\"20\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Unrest pile empty</text><text class=\"s-s\" x=\"120.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">at that very moment</text><line class=\"s-arr\" x1=\"221\" y1=\"153\" x2=\"238\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"240\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Immediate stop</text><text class=\"s-s\" x=\"340.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">the Action in progress ends</text><line class=\"s-arr\" x1=\"441\" y1=\"153\" x2=\"458\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"460\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Count</text><text class=\"s-s\" x=\"560.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">fewest Unrest wins</text><text class=\"s-s s-em\" x=\"340\" y=\"208\" text-anchor=\"middle\" dominant-baseline=\"central\">Collapse wins out, even if a Countdown is already under way.</text></svg><figcaption>The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by an effect. Tie at Collapse: break it with Countdown points.</figcaption></figure>"}],OU=function(a){var h=[].find.call(document.querySelectorAll('#main h3, #main h2'),function(e){return e.textContent.trim().indexOf(a)===0});if(!h)return null;var n=h.nextElementSibling,p=null;while(n&&n.tagName!=='OL'&&n.tagName!=='H2'){if(!p&&n.tagName==='P')p=n;n=n.nextElementSibling}return n&&n.tagName==='OL'?n:(p||h)};function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;fig.dataset.fig=String(i);e.insertAdjacentElement('afterend',fig)})}var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true})})();</script>
+<script id="schemas-js">(function(){var F=[{"a": "Shuffle and grow your nation", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 222\" role=\"img\" aria-label=\"Deck empty when you must draw: with a free Exhaust token, once per turn, first add a card to your discard pile, the top card of the Nation deck, the Accession last, then a Development you pay for once the Nation deck is empty; then shuffle and keep drawing.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"20\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck empty</text><text class=\"s-s\" x=\"120.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">you must Draw</text><line class=\"s-arr\" x1=\"221\" y1=\"47\" x2=\"243\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"245\" y=\"20\" width=\"190\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">1 free Exhaust token?</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">once per turn</text><line class=\"s-arr\" x1=\"436\" y1=\"47\" x2=\"458\" y2=\"47\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"460\" y=\"20\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Shuffle</text><text class=\"s-s\" x=\"560.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">then keep Drawing</text><line class=\"s-arr\" x1=\"340\" y1=\"76\" x2=\"340\" y2=\"82\" marker-end=\"url(#s-fl)\"/><text class=\"s-t\" x=\"340\" y=\"94\" text-anchor=\"middle\" dominant-baseline=\"central\">Before shuffling, add 1 card to your discard pile:</text><rect class=\"s-phase\" x=\"20\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Nation deck</text><text class=\"s-s\" x=\"120.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">its top card</text><text class=\"s-t\" x=\"230\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"240\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Accession</text><text class=\"s-s\" x=\"340.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">last: Empire</text><text class=\"s-t\" x=\"450\" y=\"135\" text-anchor=\"middle\" dominant-baseline=\"central\">→</text><rect class=\"s-phase\" x=\"460\" y=\"108\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"127\" text-anchor=\"middle\" dominant-baseline=\"central\">Development</text><text class=\"s-s\" x=\"560.0\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">deck empty: pay for one</text><path class=\"s-path\" d=\"M340 163 L340 184 L672 184 L672 47 L664 47\" marker-end=\"url(#s-fl)\"/><text class=\"s-s s-em\" x=\"340\" y=\"206\" text-anchor=\"middle\" dominant-baseline=\"central\">Vikings: their Zenith flips nothing, it triggers the end of the game.</text></svg><figcaption>One card joins your deck at each shuffle: first your Nation cards, then the Accession, then the Developments you pay for.</figcaption></figure>"}, {"a": "Acquire", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 254\" role=\"img\" aria-label=\"Acquire: the Market card comes to your hand with the Unrest card tucked under it, and the card replacing it gets a new one. Innovate: the card comes to your hand alone, the Unrest goes back to the pile; you may also take the top card of a deck.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"170\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Acquire</text><text class=\"s-t\" x=\"510\" y=\"14\" text-anchor=\"middle\" dominant-baseline=\"central\">Innovate</text><line class=\"s-limit\" x1=\"340\" y1=\"6\" x2=\"340\" y2=\"212\"/><rect class=\"s-dmg\" x=\"48\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"40\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"68\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Market</text><line class=\"s-arr\" x1=\"104\" y1=\"70\" x2=\"196\" y2=\"70\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"150\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">you take</text><rect class=\"s-dmg\" x=\"218\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"210\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"238\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Hand</text><rect class=\"s-dmg\" x=\"388\" y=\"88\" width=\"40\" height=\"18\" rx=\"3\"/><rect class=\"s-card\" x=\"380\" y=\"36\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"408\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"central\">Market</text><line class=\"s-arr\" x1=\"444\" y1=\"58\" x2=\"556\" y2=\"44\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"500\" y=\"36\" text-anchor=\"middle\" dominant-baseline=\"central\">you take</text><rect class=\"s-card\" x=\"570\" y=\"12\" width=\"56\" height=\"62\" rx=\"5\"/><text class=\"s-s\" x=\"598\" y=\"88\" text-anchor=\"middle\" dominant-baseline=\"central\">Hand</text><line class=\"s-arr\" x1=\"444\" y1=\"100\" x2=\"556\" y2=\"132\" marker-end=\"url(#s-fl)\"/><rect class=\"s-dmg\" x=\"570\" y=\"124\" width=\"40\" height=\"18\" rx=\"3\"/><text class=\"s-s\" x=\"590\" y=\"154\" text-anchor=\"middle\" dominant-baseline=\"central\">Unrest pile</text><text class=\"s-s\" x=\"170\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">The card comes to your hand with its Unrest.</text><text class=\"s-s\" x=\"170\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Its replacement gets a new Unrest.</text><text class=\"s-s\" x=\"510\" y=\"180\" text-anchor=\"middle\" dominant-baseline=\"central\">The Unrest goes back to the pile.</text><text class=\"s-s\" x=\"510\" y=\"200\" text-anchor=\"middle\" dominant-baseline=\"central\">Or: the top card of a deck.</text><text class=\"s-s s-em\" x=\"340\" y=\"238\" text-anchor=\"middle\" dominant-baseline=\"central\">With Innovate, “when you Acquire” effects do not trigger.</text></svg><figcaption>In red: the Unrest card tucked under the card. Either way, you gain the resources placed on the card. The card replacing an Acquired one gets an Unrest, unless it is a Region.</figcaption></figure>"}, {"a": "Take an Action, play a card", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 384\" role=\"img\" aria-label=\"Where your cards go. From the Market to your hand: Acquire or Innovate. From the deck to your hand: Draw. From your hand to the discard pile: play or discard. From the discard pile to the deck: shuffle. From your hand to the play area: play a permanent card; back to your hand: Recall. From your hand under a card in play: Reserve. Into your History, under your Power card. From the play area to the discard pile: Abandon a Region.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><rect class=\"s-phase\" x=\"275\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Market</text><text class=\"s-s\" x=\"340.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">cards to take</text><rect class=\"s-phase\" x=\"275\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Hand</text><text class=\"s-s\" x=\"340.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">your cards</text><rect class=\"s-phase\" x=\"20\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Deck</text><text class=\"s-s\" x=\"85.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">face down</text><rect class=\"s-phase\" x=\"20\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"85.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">Discard pile</text><text class=\"s-s\" x=\"85.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">face up</text><rect class=\"s-phase\" x=\"530\" y=\"140\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"159\" text-anchor=\"middle\" dominant-baseline=\"central\">Play area</text><text class=\"s-s\" x=\"595.0\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"central\">permanent cards</text><rect class=\"s-phase\" x=\"530\" y=\"20\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"39\" text-anchor=\"middle\" dominant-baseline=\"central\">Reserved</text><text class=\"s-s\" x=\"595.0\" y=\"58\" text-anchor=\"middle\" dominant-baseline=\"central\">under a card in play</text><rect class=\"s-phase\" x=\"530\" y=\"270\" width=\"130\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"595.0\" y=\"289\" text-anchor=\"middle\" dominant-baseline=\"central\">History</text><text class=\"s-s\" x=\"595.0\" y=\"308\" text-anchor=\"middle\" dominant-baseline=\"central\">under your Power card</text><line class=\"s-arr\" x1=\"340\" y1=\"75\" x2=\"340\" y2=\"138\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"330\" y=\"106\" text-anchor=\"end\" dominant-baseline=\"central\">Acquire · Innovate</text><line class=\"s-arr\" x1=\"151\" y1=\"167\" x2=\"273\" y2=\"167\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"212\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"central\">Draw</text><line class=\"s-arr\" x1=\"285\" y1=\"195\" x2=\"120\" y2=\"268\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"205\" y=\"244\" text-anchor=\"start\" dominant-baseline=\"central\">Play · Discard</text><line class=\"s-arr\" x1=\"85\" y1=\"269\" x2=\"85\" y2=\"196\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"77\" y=\"232\" text-anchor=\"end\" dominant-baseline=\"central\">Shuffle</text><line class=\"s-arr\" x1=\"406\" y1=\"158\" x2=\"528\" y2=\"158\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"146\" text-anchor=\"middle\" dominant-baseline=\"central\">Play</text><line class=\"s-arr\" x1=\"528\" y1=\"180\" x2=\"406\" y2=\"180\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"467\" y=\"194\" text-anchor=\"middle\" dominant-baseline=\"central\">Recall</text><line class=\"s-arr\" x1=\"385\" y1=\"139\" x2=\"528\" y2=\"64\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"440\" y=\"88\" text-anchor=\"end\" dominant-baseline=\"central\">Reserve</text><line class=\"s-arr\" x1=\"406\" y1=\"192\" x2=\"528\" y2=\"272\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"468\" y=\"250\" text-anchor=\"end\" dominant-baseline=\"central\">To History</text><path class=\"s-path\" d=\"M660 167 L672 167 L672 344 L8 344 L8 297 L18 297\" marker-end=\"url(#s-fl)\"/><text class=\"s-s\" x=\"340\" y=\"334\" text-anchor=\"middle\" dominant-baseline=\"central\">Abandon (a Region): it goes to the discard pile</text><text class=\"s-s s-em\" x=\"340\" y=\"368\" text-anchor=\"middle\" dominant-baseline=\"central\">At scoring, your cards count wherever they are, Reserved and History included.</text></svg><figcaption>Only Regions can be Abandoned or Recalled. A card Reserved or put into your History is no longer in play, but its points count.</figcaption></figure>"}, {"a": "The Countdown", "h": "<figure class=\"lrmp-fig\"><svg viewBox=\"0 0 680 224\" role=\"img\" aria-label=\"Two endings. Countdown: once triggered, finish the round, Solstice included, play one more full round, then count; most points wins. Collapse: as soon as the Unrest pile is empty, the game stops, the Action in progress is interrupted, and the player with the fewest Unrest wins.\"><defs><marker id=\"s-fl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path class=\"s-mk\" d=\"M2 1L8 5L2 9\"/></marker></defs><text class=\"s-t\" x=\"20\" y=\"14\" text-anchor=\"start\" dominant-baseline=\"central\">Countdown</text><rect class=\"s-phase\" x=\"20\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"96.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Triggered</text><text class=\"s-s\" x=\"96.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">mid-round</text><line class=\"s-arr\" x1=\"173\" y1=\"55\" x2=\"180\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"182\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"258.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Finish the round</text><text class=\"s-s\" x=\"258.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">Solstice included</text><line class=\"s-arr\" x1=\"335\" y1=\"55\" x2=\"342\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"344\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"420.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">One more round</text><text class=\"s-s\" x=\"420.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">full, with Solstice</text><line class=\"s-arr\" x1=\"497\" y1=\"55\" x2=\"504\" y2=\"55\" marker-end=\"url(#s-fl)\"/><rect class=\"s-phase\" x=\"506\" y=\"28\" width=\"152\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"582.0\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"central\">Count</text><text class=\"s-s\" x=\"582.0\" y=\"66\" text-anchor=\"middle\" dominant-baseline=\"central\">most points wins</text><text class=\"s-t\" x=\"20\" y=\"112\" text-anchor=\"start\" dominant-baseline=\"central\">Collapse</text><rect class=\"s-warn\" x=\"20\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"120.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Unrest pile empty</text><text class=\"s-s\" x=\"120.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">at that very moment</text><line class=\"s-arr\" x1=\"221\" y1=\"153\" x2=\"238\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"240\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"340.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Immediate stop</text><text class=\"s-s\" x=\"340.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">the Action in progress ends</text><line class=\"s-arr\" x1=\"441\" y1=\"153\" x2=\"458\" y2=\"153\" marker-end=\"url(#s-fl)\"/><rect class=\"s-warn\" x=\"460\" y=\"126\" width=\"200\" height=\"54\" rx=\"8\"/><text class=\"s-t\" x=\"560.0\" y=\"145\" text-anchor=\"middle\" dominant-baseline=\"central\">Count</text><text class=\"s-s\" x=\"560.0\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"central\">fewest Unrest wins</text><text class=\"s-s s-em\" x=\"340\" y=\"208\" text-anchor=\"middle\" dominant-baseline=\"central\">Collapse wins out, even if a Countdown is already under way.</text></svg><figcaption>The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by an effect. Tie at Collapse: break it with Countdown points.</figcaption></figure>"}],OU=function(a){var h=[].find.call(document.querySelectorAll('#main section.ch > h1'),function(e){return e.textContent.trim()===a});return h?h.parentNode.querySelector('.frags'):null};function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;fig.dataset.fig=String(i);e.insertAdjacentElement('afterend',fig)})}var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true})})();</script>
 <!--/schemas-->
 <script id="theme-js">(function(){var M=['auto','dark','light'],K='imp-theme',N={auto:'automatic',dark:'dark',light:'light'},b=document.getElementById('lrmp-theme'),d=document.documentElement,t;try{t=localStorage.getItem(K)}catch(e){}if(M.indexOf(t)<0)t=M[0];function a(){if(t==='auto'||(t==='dark'&&M[0]==='dark'))d.removeAttribute('data-theme');else d.setAttribute('data-theme',t);b.title='Theme: '+N[t]}b.addEventListener('click',function(){t=M[(M.indexOf(t)+1)%M.length];try{localStorage.setItem(K,t)}catch(e){}a()});a()})();</script>
 </body>

@@ -24,9 +24,9 @@ toute déduction se signale à Paul.
 |---|---|---|---|
 | 1 | Vocabulaire (« terminé », « Vérifiez que vous avez compris »), rappels différés à l'ouverture d'une étape, mise en place et variantes hors parcours | MET-1, MET-2, DUR-1, MFT-4, ORD-7 | Fait : Nemesis, Puerto Rico, Mage Knight, Imperium |
 | 2 | Aide-mémoire : bloc « À ne pas oublier » en entrées « Quand… : … », mise en place en fin de page | FIC-1, FIC-2, CIB-3 | Fait : les quatre jeux |
-| 3 | Tour montré avant les actions, une idée par étape (5 points de règle au plus), pièges réfutés dans le fil, position dans le tour, consolidation sans guidage en fin de chapitre, exercices visuels | ORD-2, DEC-1, DEC-3, DEC-5, EXC-3, MFT-3, MED-5 | Fait : Nemesis, Mage Knight, Puerto Rico. **Reste : Imperium** |
-| 4 | Défi d'entrée par chapitre, parcours de reprise, « Avant de jouer », questions de retour, points d'arrêt, épreuve finale | EXP-1, DUR-2, DUR-3, DUR-5, MET-4 | Fait : Nemesis, Mage Knight, Puerto Rico. **Reste : Imperium** |
-| + | Sommaire en chapitres repliables, progression « n chapitres terminés sur N » | MOT-4 | Fait : Nemesis, Puerto Rico, Mage Knight (Imperium n'a que 4 étapes) |
+| 3 | Tour montré avant les actions, une idée par étape (5 points de règle au plus), pièges réfutés dans le fil, position dans le tour, consolidation sans guidage en fin de chapitre, exercices visuels | ORD-2, DEC-1, DEC-3, DEC-5, EXC-3, MFT-3, MED-5 | Fait : les quatre jeux (Imperium le 01/12/2026) |
+| 4 | Défi d'entrée par chapitre, parcours de reprise, « Avant de jouer », questions de retour, points d'arrêt, épreuve finale | EXP-1, DUR-2, DUR-3, DUR-5, MET-4 | Fait : les quatre jeux (Imperium le 01/12/2026) |
+| + | Sommaire en chapitres repliables, progression « n chapitres terminés sur N » | MOT-4 | Fait : les quatre jeux |
 
 Aeon's End n'a pas de partie « Apprendre » : pas concerné.
 
@@ -99,7 +99,9 @@ clé de sauvegarde renommée.
 
 La seule vraie mesure reste une première partie : recueillir les règles manquées à la table et les verser dans la liste des pièges du jeu.
 
-## 8. Puerto Rico 1897 : fait le 01/12/2026 (point de départ conservé ci-dessous) ; prochain jeu : Imperium
+## 8. Puerto Rico 1897 et Imperium : faits le 01/12/2026 (point de départ conservé ci-dessous)
+
+**Imperium (01/12/2026)** : 36 étapes en 7 chapitres, détail dans CLAUDE.md. Recette nouvelle : quand la prose d'origine est longue et juste, la découper par marqueurs (`<!--f:nom-->`) plutôt que la réécrire ; les étapes l'assemblent.
 
 **Fait (01/12/2026)** : plan validé (https://claude.ai/artifact/7YqmVGqh9JVMrsvqBL9Bv7), 35 étapes en 7 chapitres, détail dans CLAUDE.md. Recettes nouvelles : dessin de table (`table(e)`, deux mises en page selon la largeur, lisible à 390 px), moteur de décisions `suite()` avec un dessin par état, `situations()` pour la reprise. Pour Imperium : même méthode (tri, pièges, plan dans un Claude Doc avant de construire).
 

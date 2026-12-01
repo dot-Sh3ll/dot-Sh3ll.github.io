@@ -8,12 +8,12 @@ const save=()=>{try{localStorage.setItem('imperium-tuto',JSON.stringify(store))}
 /* ---------- contenu des chapitres ---------- */
 const CH=[
 {id:'depart',part:'Discover',t:'Before you play',html:`
-<p class="lead">Your rulebook is the Imperium: Horizons one, your box is Imperium: Classics. Good news: the core rules are the same, and the Horizons rulebook is the clearest and most up to date. This tutorial teaches you everything that matters with Classics and tells you what to leave aside.</p>
-<h2>The goal of the game</h2>
-<p>You lead an ancient nation, represented by a deck of cards that grows and transforms over the game. The game ends in one of two ways:</p>
+<!--f:livret--><p class="lead">Your rulebook is the Imperium: Horizons one, your box is Imperium: Classics. Good news: the core rules are the same, and the Horizons rulebook is the clearest and most up to date. This tutorial teaches you everything that matters with Classics and tells you what to leave aside.</p>
+<!--f:h-but--><h2>The goal of the game</h2>
+<!--f:but--><p>You lead an ancient nation, represented by a deck of cards that grows and transforms over the game. The game ends in one of two ways:</p>
 <ul><li><b>Countdown</b> (the normal case): the player with the most victory points wins.</li>
 <li><b>Collapse</b> (rarer): the ${R.ins} pile is empty, the game stops at once and the player with the fewest ${R.ins} gagne.</li></ul>
-<h2>What applies to your box</h2>
+<!--f:boite--><h2>What applies to your box</h2>
 <div class="tw"><table>
 <tr><th>You use</th><th>You ignore with Classics alone</th></tr>
 <tr><td>The whole flow of play: the three orders, Cleanup, shuffling the discard pile, the Solstice, the end of the game.</td><td>The blue boxes in the rulebook: the Trade Routes expansion, the Goods resource, and the Haggle, Trade and Profit keywords.</td></tr>
@@ -21,18 +21,18 @@ const CH=[
 <tr><td>The Solo mode against the Bot and the variants (pink boxes and dedicated pages).</td><td>The 49 replacement cards: they are in the Horizons box. Your original cards remain playable.</td></tr>
 <tr><td>The 8 Classics nations: Carthaginians, Celts, Greeks, Macedonians, Persians, Romans, Scythians, Vikings.</td><td>Cards marked with expansion icons, and boards and tokens specific to Horizons if your box doesn't contain them.</td></tr>
 </table></div>
-<h2>How to follow this tutorial</h2>
-<p>Six steps, from the most basic to the most advanced. Each one has mini-games and ends with practice scenarios. Your progress is saved in this browser. After step 5, you know how to play.</p>`,
+<!--f:suivre--><h2>How to follow this tutorial</h2>
+<p>Seven chapters, from the most basic to the most advanced. Each step ends with questions, each chapter with an exercise without help. Your progress is saved in this browser. After chapter 2, you can play a turn; after chapter 7, a whole game.</p>`,
 quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the Horizons rulebook?',o:['I apply all of them','I ignore them: they are for the Trade Routes expansion','I apply them only with two players'],a:1,w:'The blue boxes only concern the Trade Routes expansion, whose components are in the Horizons box.'},
 {q:'A game ends with a Collapse. Who wins?',o:['The player with the most points','The player with the fewest Unrest cards','The player who triggered the Collapse'],a:1,w:'Count each player\'s Unrest; the lowest total wins. Points only break a tie.'}]},
 
 {id:'bases',part:'Discover',t:'The five ideas of the game',html:`
-<p class="lead">Imperium rests on five simple ideas. Keep them in mind and the rest of the rules almost follows by itself.</p>
-<h2>1. Your deck cycles, and it grows</h2>
-<p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b>cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
-<h2>2. Three resources</h2>
-<p>${R.mat}, ${R.pop} and ${R.prog}. They come mostly from your ${R.reg} cards in play. They are either in the common supply, in your reserve, or placed on cards. A resource placed on a card can be neither spent nor moved, and does not count for scoring, unless a card says otherwise. Tokens are unlimited.</p>
-<div class="lab"><h3>Mini-game: can I pay?</h3>
+<!--f:intro--><p class="lead">Imperium rests on five simple ideas. Keep them in mind and the rest of the rules almost follows by itself.</p>
+<!--f:h-deck--><h2>1. Your deck cycles, and it grows</h2>
+<!--f:deck--><p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b>cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
+<!--f:h-res--><h2>2. Three resources</h2>
+<!--f:res--><p>${R.mat}, ${R.pop} and ${R.prog}. They come mostly from your ${R.reg} cards in play. They are either in the common supply, in your reserve, or placed on cards. A resource placed on a card can be neither spent nor moved, and does not count for scoring, unless a card says otherwise. Tokens are unlimited.</p>
+<!--f:lab-pay--><div class="lab"><h3>Mini-game: can I pay?</h3>
 <p class="hint">When an effect says Pay, Progress can replace other resources: 1 Progress is worth 1 Population or 2 Materials (no change given). The reverse does not exist. Set your reserve and the cost.</p>
 <div class="row">
 <label class="f" for="pm">My Materials<input type="number" id="pm" min="0" value="3"></label>
@@ -41,28 +41,28 @@ quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the
 <label class="f" for="pc">Cost to pay<input type="number" id="pc" min="1" value="5"></label>
 <label class="f" for="pt">en<select id="pt"><option value="m">Materials</option><option value="p">Population</option><option value="g">Progress</option></select></label>
 </div><div class="out" id="payout"></div></div>
-<h2>3. Actions and Exhaust tokens</h2>
-<p>On your turn you usually have <b>3 Action tokens</b> and <b>5 Exhaust tokens</b>, placed on your State card. An Action is most often used to play a card from your hand. An Exhaust token is placed on a card that stayed in play to use its Exhaust ability, once per turn per card. Everything returns to your State card during your Cleanup.</p>
-<h2>4. Gaining new cards</h2>
-<p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Innovate</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
-<h2>5. Fame and Glory</h2>
-<p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b>card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
-<h2>A player's areas</h2>
-<div class="lab"><h3>Mini-game: what is each area for?</h3><p class="hint">Click an area.</p>
+<!--f:h-act--><h2>3. Actions and Exhaust tokens</h2>
+<!--f:act--><p>On your turn you usually have <b>3 Action tokens</b> and <b>5 Exhaust tokens</b>, placed on your State card. An Action is most often used to play a card from your hand. An Exhaust token is placed on a card that stayed in play to use its Exhaust ability, once per turn per card. Everything returns to your State card during your Cleanup.</p>
+<!--f:h-gagner--><h2>4. Gaining new cards</h2>
+<!--f:gagner--><p>New cards almost always go into your hand. <b>Acquiring</b> a Market card also gives you the ${R.ins} card tucked under it. <b>Innovate</b> gives you the card without the Unrest. Other effects (Recover, Find) fetch cards from elsewhere.</p>
+<!--f:h-ren--><h2>5. Fame and Glory</h2>
+<!--f:ren--><p>The ${R.ren} cards are worth the most points. You mostly get them with the <b>Glory</b>card, which forces you to Abandon three Regions in play. Replaying those Regions costs Actions: each Glory is paid for in tempo.</p>
+<!--f:h-zones--><h2>A player's areas</h2>
+<!--f:lab-zones--><div class="lab"><h3>Mini-game: what is each area for?</h3><p class="hint">Click an area.</p>
 <div class="zones" id="zones"></div><div class="out" id="zout">Choose an area to read its role.</div></div>`,
 quiz:[{q:'You must Pay 4 Materials. You have 2 Materials and 1 Progress. Can you pay?',o:['No, 2 Materials are missing','Yes: 2 Materials + 1 Progress worth 2 Materials','Yes, but only if I also have Population'],a:1,w:'For a Materials cost, each Progress spent counts as 2 Materials.'},
 {q:'Two Progress tokens are placed on one of your cards in play. Can you spend them?',o:['Yes, freely','No: resources placed on cards can\'t be used to pay','Yes, but only during the Solstice'],a:1,w:'Only resources in your reserve can be used to Pay or be Moved.'},
 {q:'When is a card from your nation added to your deck?',o:['At the start of each turn','When I shuffle my discard pile to rebuild my deck','When I buy a card from the Market'],a:1,w:'Shuffling the discard pile brings in a Nation card, then the Accession, then the Developments.'}]},
 
 {id:'cartes',part:'Discover',t:'Reading a card',html:`
-<p class="lead">Everything a card does is written on it. You just need to know where to look. Click the numbered dots.</p>
-<div class="lab"><h3>Mini-game: anatomy of a card</h3>
+<!--f:lab-intro--><p class="lead">Everything a card does is written on it. You just need to know where to look. Click the numbered dots.</p>
+<!--f:lab-anat--><div class="lab"><h3>Mini-game: anatomy of a card</h3>
 <div class="anat"><div class="card" id="card">
 <div class="band">Card name</div><div class="art"></div>
 <div class="txt"><b>Exhaust:</b> Pay 1 Population to gain 2 Materials.<br><i>Development cost: 3 Materials</i></div>
 </div>
 <div><div class="out" id="cout">Thirteen elements to discover.</div></div></div></div>
-<h2>The categories</h2>
+<!--f:cat--><h2>The categories</h2>
 <div class="tw"><table>
 <tr><td>${R.reg}</td><td>Your nation's territories. A Region only produces while it is in play in front of you.</td></tr>
 <tr><td>${R.tra}</td><td>Ancient customs and know-how.</td></tr>
@@ -72,12 +72,12 @@ quiz:[{q:'You must Pay 4 Materials. You have 2 Materials and 1 Progress. Can you
 <tr><td>${R.ins}</td><td>Internal disorder. Useless: they clog your deck.</td></tr>
 <tr><td><b>Power</b></td><td>The single card that defines your nation. History is stored under it.</td></tr>
 </table></div>
-<h2>The four kinds of victory points</h2>
+<!--f:points--><h2>The four kinds of victory points</h2>
 <ul><li><b>Fixed value</b>: the card is worth the number shown.</li>
 <li><b>Conditional value</b> (icon with a question mark): the number shown if the condition is met, otherwise zero.</li>
 <li><b>Variable value</b> (icon with a star): depends on what you own, with a <b>cap of 10 points per card</b>, including your Power card.</li>
 <li><b>Negative value</b>: the card takes points away from you.</li></ul>
-<div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Innovate it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
+<!--f:etat--><div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Innovate it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
 quiz:[{q:'According to its text, a variable-value card should earn you 14 points. How many do you score?',o:['14','10','7'],a:1,w:'A variable-points card never scores more than 10 points.'},
 {q:'You are an Empire and a Barbarian card stayed in your play area. Can you use its Exhaust ability?',o:['Yes','No, it is blocked','Only once per game'],a:0,w:'The State icon limits playing the card from your hand, not using a card already in play.'}]},
 
@@ -92,17 +92,17 @@ quiz:[{q:'Under which Market cards is an Unrest card tucked?',o:['Under all of t
 {q:'Where does your Accession card go?',o:['In your starting hand','At the very bottom of your Nation deck, face up','In the Development area'],a:1,w:'The Nation deck is placed crosswise on top of the Accession, which will therefore be the last card to come out.'}]},
 
 {id:'tour',part:'Play',t:'Your turn: three orders',html:`
-<p class="lead">On your turn you announce a single order out of three, resolve it, then do your Cleanup. The player to the left of the Solstice token starts the round and play goes clockwise.</p>
-<div class="lab"><h3>Mini-game: the three orders</h3><div class="tabs" id="ordtabs"></div><div id="ordout"></div></div>
-<h2>Actions and Exhaust abilities in practice</h2>
-<ul><li><b>Take an Action</b>: remove an Action token from your State card. No token left, no Action, except a Free action.</li>
-<li><b>Play a card</b>: resolve its text as much as possible, then put it in your discard pile, unless it says to go elsewhere. Permanent cards (icon in the header) stay in play in front of you.</li>
-<li>A card whose text starts with <b>Exhaust</b>, <b>Passive</b> or <b>Solstice</b> does nothing when you put it down: it is a permanent card whose effect will be used later.</li>
-<li><b>Exhaust</b>: move an Exhaust token from your State card onto a card in play (or onto your Power card) that doesn't have one yet, then resolve the text after the word Exhaust. If the ability has a cost you can't pay, you can't use it.</li>
-<li>Some Exhaust abilities respond to an event ("when…"). They resolve right after the sentence that triggered them, before the next sentence.</li>
-<li><b>Free action</b>: the card is played without an Action token, even if you have none left. The same card can only be played this way once per turn. Free does not mean without cost: costs written on the card are still due.</li>
-<li><b>Gain an Action</b>: take an Action token from the supply, even if you go above three. You go back to three at Cleanup.</li></ul>
-<div class="lab"><h3>Simulator: token counter</h3><p class="hint">Simulate an Activation turn and see what each move uses up.</p>
+<!--f:intro--><p class="lead">On your turn you announce a single order out of three, resolve it, then do your Cleanup. The player to the left of the Solstice token starts the round and play goes clockwise.</p>
+<!--f:lab-ordres--><div class="lab"><h3>Mini-game: the three orders</h3><div class="tabs" id="ordtabs"></div><div id="ordout"></div></div>
+<!--f:h-pratique--><h2>Actions and Exhaust abilities in practice</h2>
+<!--f:action|ul--><ul><li><b>Take an Action</b>: remove an Action token from your State card. No token left, no Action, except a Free action.</li>
+<!--f:jouer|ul--><li><b>Play a card</b>: resolve its text as much as possible, then put it in your discard pile, unless it says to go elsewhere. Permanent cards (icon in the header) stay in play in front of you.</li>
+<!--f:perm|ul--><li>A card whose text starts with <b>Exhaust</b>, <b>Passive</b> or <b>Solstice</b> does nothing when you put it down: it is a permanent card whose effect will be used later.</li>
+<!--f:epuiser|ul--><li><b>Exhaust</b>: move an Exhaust token from your State card onto a card in play (or onto your Power card) that doesn't have one yet, then resolve the text after the word Exhaust. If the ability has a cost you can't pay, you can't use it.</li>
+<!--f:lorsque|ul--><li>Some Exhaust abilities respond to an event ("when…"). They resolve right after the sentence that triggered them, before the next sentence.</li>
+<!--f:gratuite|ul--><li><b>Free action</b>: the card is played without an Action token, even if you have none left. The same card can only be played this way once per turn. Free does not mean without cost: costs written on the card are still due.</li>
+<!--f:gagner|ul--><li><b>Gain an Action</b>: take an Action token from the supply, even if you go above three. You go back to three at Cleanup.</li></ul>
+<!--f:lab-jetons--><div class="lab"><h3>Simulator: token counter</h3><p class="hint">Simulate an Activation turn and see what each move uses up.</p>
 <p>Actions: <span class="tok" id="tkA"></span> &nbsp; Exhausted: <span class="tok" id="tkE"></span></p>
 <div class="row" id="tkbtn"></div><div class="out" id="tkout">You start with 3 Actions and 5 Exhaust tokens.</div></div>`,
 quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Tradition card visible in the Market, without taking the Unrest under it. Which order?',o:['Activation','Research','Pacify'],a:1,w:'Research: you discard your hand and Innovate a card, without the Unrest.'},
@@ -110,46 +110,46 @@ quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Trad
 {q:'You have used your 3 Actions. A card lets you play another one "as a Free action". Is that possible?',o:['No, you need a token','Yes, without an Action token','Yes, by spending an Exhaust token'],a:1,w:'A Free action uses no token and remains possible with no Action token available.'}]},
 
 {id:'resoudre',part:'Play',t:'Resolving a card',html:`
-<p class="lead">Cards are read literally. Nine principles settle almost every case.</p>
-<ol>
+<!--f:intro--><p class="lead">Cards are read literally. Nine principles settle almost every case.</p>
+<!--f:p1|ol1--><ol>
 <li>Each sentence resolves separately, in order.</li>
-<li>Each sentence resolves <b>as much as possible</b>. Whatever follows the word "may" is optional; everything else is mandatory.</li>
-<li>If you can't resolve any part of the effect, you can't play the card.</li>
-<li>If the text doesn't say where the card goes next, it goes to your discard pile (except permanent cards).</li>
-<li>Whatever comes before the word "to" is a <b>cost</b>: "Do X to gain Y". You may pay a cost even if the result is uncertain or impossible.</li>
-<li>Paying or Moving resources is always a cost, even without "to".</li>
-<li>If a mandatory cost can't be paid in full, you can neither play the card nor trigger the effect.</li>
-<li>The cost is paid in full before the rest of the effect.</li>
-<li>If you pay a cost, you must resolve the result, as much as possible.</li>
+<!--f:p2|ol2--><li>Each sentence resolves <b>as much as possible</b>. Whatever follows the word "may" is optional; everything else is mandatory.</li>
+<!--f:p3|ol3--><li>If you can't resolve any part of the effect, you can't play the card.</li>
+<!--f:p4|ol4--><li>If the text doesn't say where the card goes next, it goes to your discard pile (except permanent cards).</li>
+<!--f:p5|ol5--><li>Whatever comes before the word "to" is a <b>cost</b>: "Do X to gain Y". You may pay a cost even if the result is uncertain or impossible.</li>
+<!--f:p6|ol6--><li>Paying or Moving resources is always a cost, even without "to".</li>
+<!--f:p7|ol7--><li>If a mandatory cost can't be paid in full, you can neither play the card nor trigger the effect.</li>
+<!--f:p8|ol8--><li>The cost is paid in full before the rest of the effect.</li>
+<!--f:p9|ol9--><li>If you pay a cost, you must resolve the result, as much as possible.</li>
 </ol>
-<div class="note"><b>Choisir.</b> When a card offers options separated by OR, you resolve only one. A full sentence placed after the list applies whatever you chose. If the chosen option requires a payment you can't make, you must choose another.</div>
-<div class="note"><b>All players.</b> "All players" or "each player" includes you. "All other players" does not.</div>
-<h2>Attacks</h2>
+<!--f:choisir--><div class="note"><b>Choisir.</b> When a card offers options separated by OR, you resolve only one. A full sentence placed after the list applies whatever you chose. If the chosen option requires a payment you can't make, you must choose another.</div>
+<!--f:tous--><div class="note"><b>All players.</b> "All players" or "each player" includes you. "All other players" does not.</div>
+<!--f:attaques--><h2>Attacks</h2>
 <p>A card marked with the Attack icon hits all other players, as much as possible. Some cards let a player ignore all or part of an Attack aimed at them.</p>`,
 quiz:[{q:'"Pay 2 Materials to Draw 2 cards." You only have 1 Material and no Progress. Can you play the card?',o:['Yes, I pay 1 and draw 1','No: a mandatory cost must be payable in full','Yes, the cost is optional'],a:1,w:'A cost is never half-paid. If it is mandatory and unpayable, the card is unplayable.'},
 {q:'"Gain 2 Population. You may Discard a card to Draw a card." What is mandatory?',o:['Everything','Only gaining 2 Population','Only the discard'],a:1,w:'The text after "may" is optional; the first sentence is mandatory.'},
 {q:'A card says "All other players Recover an Unrest card". Are you affected?',o:['Yes','No'],a:1,w:'"All other players" excludes you.'}]},
 
 {id:'marche',part:'Play',t:'The Market: Acquire and Innovate',html:`
-<p class="lead">Two verbs to take a card, and one big difference: the Unrest.</p>
-<div class="grid2">
-<div class="nat"><h3>Acquiring</h3><p>Choose a visible Market card of the allowed category. Gain the resources placed on it. Take the card into your hand, <b>with the Unrest card tucked under it</b>. The Market is refilled at once, and an Unrest from the pile is tucked under the new card, unless it is a Region.</p></div>
-<div class="nat"><h3>Innovate</h3><p>Announce a category, then choose: either a visible Market card (you gain its resources, the Unrest under it <b>goes back to the pile</b>), or the top face-down card of the Region, Tradition or Civilised deck. "When you Acquire" effects do not trigger.</p></div>
-</div>
-<h3>Special cases of Innovate</h3>
-<ul><li>Tributaries have no deck of their own. To Innovate one blind, reveal cards from the Main deck one by one until the first Tributary, take it, then shuffle the other revealed cards back into the Main deck.</li>
-<li>Same procedure for a category whose deck is empty. As long as the Region, Tradition or Civilised deck has cards, you may not search the Main deck for that category.</li>
-<li>If the search finds nothing, you gain 2 Progress instead.</li>
-<li>With the Research order, you Innovate a Region, a Tradition, a Civilised or a Tributary, never a Fame card.</li></ul>
-<h3>Replacing a taken card</h3>
+<!--f:intro--><p class="lead">Two verbs to take a card, and one big difference: the Unrest.</p>
+<!--f:x-grid--><div class="grid2">
+<!--f:acq--><div class="nat"><h3>Acquiring</h3><p>Choose a visible Market card of the allowed category. Gain the resources placed on it. Take the card into your hand, <b>with the Unrest card tucked under it</b>. The Market is refilled at once, and an Unrest from the pile is tucked under the new card, unless it is a Region.</p></div>
+<!--f:inn--><div class="nat"><h3>Innovate</h3><p>Announce a category, then choose: either a visible Market card (you gain its resources, the Unrest under it <b>goes back to the pile</b>), or the top face-down card of the Region, Tradition or Civilised deck. "When you Acquire" effects do not trigger.</p></div>
+<!--f:x-grid2--></div>
+<!--f:h-cas--><h3>Special cases of Innovate</h3>
+<!--f:vassaux|ul--><ul><li>Tributaries have no deck of their own. To Innovate one blind, reveal cards from the Main deck one by one until the first Tributary, take it, then shuffle the other revealed cards back into the Main deck.</li>
+<!--f:vide|ul--><li>Same procedure for a category whose deck is empty. As long as the Region, Tradition or Civilised deck has cards, you may not search the Main deck for that category.</li>
+<!--f:rien|ul--><li>If the search finds nothing, you gain 2 Progress instead.</li>
+<!--f:recherche|ul--><li>With the Research order, you Innovate a Region, a Tradition, a Civilised or a Tributary, never a Fame card.</li></ul>
+<!--f:remplacer--><h3>Replacing a taken card</h3>
 <p>A card taken from one of the first two slots is replaced from the Main deck. The others are replaced from their slot's deck, or from the Main deck if that one is empty. So a card sometimes ends up in a slot that doesn't match its category. If an effect makes you Acquire several cards, finish each acquisition, replacement included, before the next: you may take the card that just arrived.</p>
-<div class="lab"><h3>Mini-game: a small Market</h3><p class="hint">Select a card, then choose a verb. Watch the Unrest pile: it is deliberately small here so you can see the Collapse coming.</p>
+<!--f:lab-marche--><div class="lab"><h3>Mini-game: a small Market</h3><p class="hint">Select a card, then choose a verb. Watch the Unrest pile: it is deliberately small here so you can see the Collapse coming.</p>
 <div class="mk" id="mk"></div>
 <div class="row" style="margin-top:10px">
 <button type="button" id="mAcq" class="pri">Acquiring</button><button type="button" id="mInn">Innovate this card</button><button type="button" id="mBlind">Innovate blind (same category)</button><button type="button" id="mProg">Place 1 Progress (Cleanup)</button><button type="button" id="mReset">Restart</button></div>
 <div class="row" style="margin-top:10px"><div class="pile"><b id="mPile">0</b><span>Unrest pile</span></div><div class="pile"><b id="mHandU">0</b><span>Unrest taken</span></div><div class="pile"><b id="mHandC">0</b><span>Cards gained</span></div><div class="pile"><b id="mRes">0</b><span>Progress gained</span></div></div>
 <div class="out" id="mout">Select a Market card.</div></div>
-<h2>Exile and Exchange</h2>
+<!--f:exil--><h2>Exile and Exchange</h2>
 <p><b>Exile</b> a Market card sends it to the Exile pile, next to the Market. The Unrest under it goes back to its pile, and the card is replaced normally. A card carrying tokens can't be Exiled. Some cards let you Acquire or Innovate from the Exile pile: if you Acquire a card other than a Region there, you must also Recover an Unrest.</p>
 <p><b>Exchange</b> replaces a Market card with another one from elsewhere (your hand, for example). Tokens stay on the slot, the old Unrest goes back to the pile and a new one is tucked under the incoming card, except a Region. If the exchange requires "the same category", both cards must share a category icon.</p>`,
 quiz:[{q:'You Acquire a Tradition carrying 2 Progress with an Unrest under it. What do you get?',o:['Only the card','The card and the 2 Progress','The card, the 2 Progress and the Unrest'],a:2,w:'Acquiring gives you everything: resources to your reserve, card and Unrest to your hand.'},
@@ -157,24 +157,24 @@ quiz:[{q:'You Acquire a Tradition carrying 2 Progress with an Unrest under it. W
 {q:'The Civilised deck still has cards. Can you search the Main deck to Innovate a Civilised card?',o:['Yes','No, not until the Civilised deck is empty'],a:1,w:'Searching the Main deck is only allowed for Tributaries or for a category whose deck is empty.'}]},
 
 {id:'deck',part:'Play',t:'Cleanup and reshuffling the deck',html:`
-<p class="lead">It is the engine of the game, and the part of the rules people come back to most often at first.</p>
-<h2>Cleanup, in four steps</h2>
-<ol><li><b>Add 1 Progress from the supply onto a Market card</b> of your choice. From the supply, not from your reserve. It is the most common thing to forget.</li>
-<li><b>Take back your tokens</b>: 3 Actions and 5 Exhaust tokens back on your State card.</li>
-<li><b>You may Discard</b> as many cards from your hand as you like.</li>
-<li><b>Draw</b> up to your hand limit (5 by default). If you already have 5 or more cards, you don't draw, and you don't have to go back down to 5.</li></ol>
-<p>As soon as you have finished step 1, the next player can start their turn while you finish.</p>
-<div class="note"><b>Rulebook tip.</b> Discard generously. The faster your deck cycles, the sooner your Nation cards, your Accession and your Developments arrive.</div>
-<h2>Shuffling your discard pile</h2>
-<p>When you must Draw and your deck is empty, you shuffle immediately, even during someone else's turn. Before shuffling, you may add <b>one card, only once per turn</b>, and you need an available Exhaust token for this, which serves as a marker:</p>
-<ol><li><b>There is a card left in your Nation deck</b> (Accession included): put the top one into your discard pile and place an Exhaust token on the Nation deck. If it is the Accession, flip your State card: you are now an Empire. Vikings: their Zenith flips nothing, it triggers the end of the game.</li>
-<li><b>The Nation deck is empty</b>: you may Pay the cost of a card in your Development area, whichever you want, to put it into your discard pile. Then place an Exhaust token on the area. If you can't pay for any card, you don't Develop.</li>
-<li>Shuffle your discard pile: it is your new deck.</li>
-<li>Resolve any "when you shuffle" effects.</li>
-<li>Keep Drawing up to your hand limit.</li></ol>
-<p>During Cleanup you always have a token available, since you just took them back. Mid-turn however, if all your Exhaust tokens are used or a marker is already placed, you shuffle without adding anything.</p>
-<p><b>"Draw, if possible"</b>: this kind of effect never causes a shuffle. Empty deck, no draw.<br><b>"Draw up to X"</b>, on the other hand, is a normal draw: empty deck, you shuffle and keep going until you have X cards in hand. Both together ("Draw up to 3 cards if possible"): you stop when the deck is empty.</p>
-<div class="lab"><h3>Mini-game: cycle your deck</h3><p class="hint">Illustrative example: the quantities vary by nation. Each click plays a full turn where you discard your whole hand.</p>
+<!--f:intro--><p class="lead">It is the engine of the game, and the part of the rules people come back to most often at first.</p>
+<!--f:h-nett--><h2>Cleanup, in four steps</h2>
+<!--f:n1|ol1--><ol><li><b>Add 1 Progress from the supply onto a Market card</b> of your choice. From the supply, not from your reserve. It is the most common thing to forget.</li>
+<!--f:n2|ol2--><li><b>Take back your tokens</b>: 3 Actions and 5 Exhaust tokens back on your State card.</li>
+<!--f:n3|ol3--><li><b>You may Discard</b> as many cards from your hand as you like.</li>
+<!--f:n4|ol4--><li><b>Draw</b> up to your hand limit (5 by default). If you already have 5 or more cards, you don't draw, and you don't have to go back down to 5.</li></ol>
+<!--f:suivant--><p>As soon as you have finished step 1, the next player can start their turn while you finish.</p>
+<!--f:conseil--><div class="note"><b>Rulebook tip.</b> Discard generously. The faster your deck cycles, the sooner your Nation cards, your Accession and your Developments arrive.</div>
+<!--f:h-mel--><h2>Shuffling your discard pile</h2>
+<!--f:mel--><p>When you must Draw and your deck is empty, you shuffle immediately, even during someone else's turn. Before shuffling, you may add <b>one card, only once per turn</b>, and you need an available Exhaust token for this, which serves as a marker:</p>
+<!--f:m1|ol1--><ol><li><b>There is a card left in your Nation deck</b> (Accession included): put the top one into your discard pile and place an Exhaust token on the Nation deck. If it is the Accession, flip your State card: you are now an Empire. Vikings: their Zenith flips nothing, it triggers the end of the game.</li>
+<!--f:m2|ol2--><li><b>The Nation deck is empty</b>: you may Pay the cost of a card in your Development area, whichever you want, to put it into your discard pile. Then place an Exhaust token on the area. If you can't pay for any card, you don't Develop.</li>
+<!--f:m3|ol3--><li>Shuffle your discard pile: it is your new deck.</li>
+<!--f:m4|ol4--><li>Resolve any "when you shuffle" effects.</li>
+<!--f:m5|ol5--><li>Keep Drawing up to your hand limit.</li></ol>
+<!--f:temoin--><p>During Cleanup you always have a token available, since you just took them back. Mid-turn however, if all your Exhaust tokens are used or a marker is already placed, you shuffle without adding anything.</p>
+<!--f:sipossible--><p><b>"Draw, if possible"</b>: this kind of effect never causes a shuffle. Empty deck, no draw.<br><b>"Draw up to X"</b>, on the other hand, is a normal draw: empty deck, you shuffle and keep going until you have X cards in hand. Both together ("Draw up to 3 cards if possible"): you stop when the deck is empty.</p>
+<!--f:lab-deck--><div class="lab"><h3>Mini-game: cycle your deck</h3><p class="hint">Illustrative example: the quantities vary by nation. Each click plays a full turn where you discard your whole hand.</p>
 <div class="row"><div class="pile"><b id="dDeck"></b><span>Deck</span></div><div class="pile"><b id="dHand"></b><span>Hand</span></div><div class="pile"><b id="dDisc"></b><span>Discard</span></div><div class="pile"><b id="dNat"></b><span>Nation deck</span></div><div class="pile"><b id="dDev"></b><span>Developments</span></div><div class="pile"><b id="dState" style="font-size:18px;line-height:38px"></b><span>State</span></div></div>
 <div class="row" style="margin-top:10px"><button type="button" class="pri" id="dTurn">Play a turn</button><button type="button" id="dAcq">Play a turn acquiring a card</button><label><input type="checkbox" id="dPay" checked> I can pay for my Developments</label><button type="button" id="dReset">Restart</button></div>
 <ol class="log" id="dLog"></ol></div>
@@ -184,37 +184,37 @@ quiz:[{q:'Where does the Progress token you add to the Market during Cleanup com
 {q:'Your Accession card joins your discard pile. What is the immediate consequence?',o:['The game ends','I flip my State card: I become an Empire','I draw a Fame card'],a:1,w:'The Accession flips your State card from Barbarian to Empire (the Vikings are an exception, see the Nations chapter).'}]},
 
 {id:'solstice',part:'Play',t:'The Solstice',html:`
-<p class="lead">The Solstice closes each round. When the last player has finished their turn, everyone resolves their Solstice effects.</p>
-<ul><li>Each player resolves <b>all</b> the Solstice effects in their play area, on their Power card and, if relevant, on their State card.</li>
-<li>They are mandatory, resolved as much as possible, unless they say "may".</li>
-<li>Everyone resolves at the same time. If order matters (often when a Collapse looms), resolve in turn order.</li>
-<li>When you have several effects, you decide their order.</li>
-<li>A Solstice effect that concerns "each other player" is resolved by each of them during their own Solstice, at the moment they choose among their effects.</li>
-<li>An effect marked <b>End of Solstice</b> (a keyword introduced with Horizons) resolves after all your other Solstice effects.</li>
-<li><b>During the Solstice, no Action and no Exhaust ability.</b> Passive abilities stay active.</li></ul>
-<p>Then a new round starts with the player to the left of the Solstice token.</p>
-<div class="note"><b>The three kinds of lasting effects.</b> <b>Exhaust</b>: you decide, during your Activation order, by placing a token. <b>Passive</b>: always active while the card is in play, including during Research, Pacify, the Solstice and the Countdown. <b>Solstice</b>: automatic at the end of the round.</div>`,
+<!--f:intro--><p class="lead">The Solstice closes each round. When the last player has finished their turn, everyone resolves their Solstice effects.</p>
+<!--f:s1|ul--><ul><li>Each player resolves <b>all</b> the Solstice effects in their play area, on their Power card and, if relevant, on their State card.</li>
+<!--f:s2|ul--><li>They are mandatory, resolved as much as possible, unless they say "may".</li>
+<!--f:s3|ul--><li>Everyone resolves at the same time. If order matters (often when a Collapse looms), resolve in turn order.</li>
+<!--f:s4|ul--><li>When you have several effects, you decide their order.</li>
+<!--f:s5|ul--><li>A Solstice effect that concerns "each other player" is resolved by each of them during their own Solstice, at the moment they choose among their effects.</li>
+<!--f:s6|ul--><li>An effect marked <b>End of Solstice</b> (a keyword introduced with Horizons) resolves after all your other Solstice effects.</li>
+<!--f:s7|ul--><li><b>During the Solstice, no Action and no Exhaust ability.</b> Passive abilities stay active.</li></ul>
+<!--f:ensuite--><p>Then a new round starts with the player to the left of the Solstice token.</p>
+<!--f:familles--><div class="note"><b>The three kinds of lasting effects.</b> <b>Exhaust</b>: you decide, during your Activation order, by placing a token. <b>Passive</b>: always active while the card is in play, including during Research, Pacify, the Solstice and the Countdown. <b>Solstice</b>: automatic at the end of the round.</div>`,
 quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region to gain Materials. Possible?',o:['Yes','No'],a:1,w:'No Action and no Exhaust ability during the Solstice.'},
 {q:'You have three Solstice effects. Who decides their order?',o:['The first player','Me','The order the cards were played in'],a:1,w:'When several of your effects resolve at the same time, you choose their order.'}]},
 
 {id:'gloire',part:'Play',t:'Unrest, Regions, History and Glory',html:`
-<p class="lead">Four mechanics that give the game its tension: what clogs you, what produces, what you put into History, and what scores big.</p>
-<h2>Unrest</h2>
-<p>They have no useful effect and dilute your deck. If the common pile runs out, it is a Collapse. Three ways to get rid of them:</p>
-<ul><li><b>Play it as an Action</b>: spend an Action token, then pay 3 ${R.mat}, or 1 ${R.pop}, or discard 2 cards. It goes back to the pile.</li>
-<li><b>The Pacify order</b>: it takes your whole turn, but you return all the Unrest in your hand without paying anything.</li>
-<li><b>A card effect</b> that says "Return an Unrest card": you then ignore the Unrest text, so no cost.</li></ul>
-<p>Recovering an Unrest means taking it from the common pile. Taking the last one triggers the Collapse.</p>
-<h2>Regions and cards in play</h2>
-<ul><li>A permanent card stays in your play area until an effect removes it.</li>
-<li><b>Abandon</b> a Region: it goes to your discard pile. <b>Recall</b> a Region: it returns to your hand. Only Regions can be Abandoned or Recalled.</li>
-<li>In both cases, resources placed on it return to your reserve, and cards Reserved under it follow the Region. An Exhaust token placed on it doesn't return to your State card before the end of the turn.</li>
-<li><b>Reserve</b>: slide a card from your hand, face up, under the card in play that carries this keyword. A Reserved card is no longer in play: you can't play it, discard it or use its abilities. It still counts for scoring. It is a good way to slim down your deck.</li></ul>
-<h2>History</h2>
-<p>Putting a card into your History means sliding it under your Power card. It leaves play for good, but its points still count. You may look at your own History, not other players'. Many strong cards are single-use and go into History after being played.</p>
-<h2>Glory and Fame</h2>
-<p>The <b>Glory</b> card makes you Abandon three Regions in play to gain a ${R.ren}card. So you need three Regions in front of you, and replaying them will cost you Actions.</p>
-<h3>The Fame deck and King of Kings</h3>
+<!--f:intro--><p class="lead">Four mechanics that give the game its tension: what clogs you, what produces, what you put into History, and what scores big.</p>
+<!--f:h-ins--><h2>Unrest</h2>
+<!--f:ins--><p>They have no useful effect and dilute your deck. If the common pile runs out, it is a Collapse. Three ways to get rid of them:</p>
+<!--f:ins1|ul--><ul><li><b>Play it as an Action</b>: spend an Action token, then pay 3 ${R.mat}, or 1 ${R.pop}, or discard 2 cards. It goes back to the pile.</li>
+<!--f:ins2|ul--><li><b>The Pacify order</b>: it takes your whole turn, but you return all the Unrest in your hand without paying anything.</li>
+<!--f:ins3|ul--><li><b>A card effect</b> that says "Return an Unrest card": you then ignore the Unrest text, so no cost.</li></ul>
+<!--f:recup--><p>Recovering an Unrest means taking it from the common pile. Taking the last one triggers the Collapse.</p>
+<!--f:h-reg--><h2>Regions and cards in play</h2>
+<!--f:perm|ul--><ul><li>A permanent card stays in your play area until an effect removes it.</li>
+<!--f:aband|ul--><li><b>Abandon</b> a Region: it goes to your discard pile. <b>Recall</b> a Region: it returns to your hand. Only Regions can be Abandoned or Recalled.</li>
+<!--f:deuxcas|ul--><li>In both cases, resources placed on it return to your reserve, and cards Reserved under it follow the Region. An Exhaust token placed on it doesn't return to your State card before the end of the turn.</li>
+<!--f:reserver|ul--><li><b>Reserve</b>: slide a card from your hand, face up, under the card in play that carries this keyword. A Reserved card is no longer in play: you can't play it, discard it or use its abilities. It still counts for scoring. It is a good way to slim down your deck.</li></ul>
+<!--f:h-hist--><h2>History</h2>
+<!--f:hist--><p>Putting a card into your History means sliding it under your Power card. It leaves play for good, but its points still count. You may look at your own History, not other players'. Many strong cards are single-use and go into History after being played.</p>
+<!--f:h-gloire--><h2>Glory and Fame</h2>
+<!--f:gloire--><p>The <b>Glory</b> card makes you Abandon three Regions in play to gain a ${R.ren}card. So you need three Regions in front of you, and replaying them will cost you Actions.</p>
+<!--f:rdr--><h3>The Fame deck and King of Kings</h3>
 <ul><li>The King of Kings card always stays at the very bottom of the Fame deck. While face-down cards remain, Looking at, gaining or Drawing a Fame card only concerns those.</li>
 <li>A card put back into this deck goes on top, without shuffling.</li>
 <li>When King of Kings is the only card left, any effect that makes you gain or Draw a Fame card makes you <b>resolve King of Kings</b> instead. The first time in the game, it is flipped to side B.</li>
@@ -225,16 +225,16 @@ quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost 
 {q:'Does a card in your History count for scoring?',o:['Yes','No'],a:0,w:'It is no longer in play, but its victory points count.'}]},
 
 {id:'fin',part:'Play',t:'End of the game and scoring',html:`
-<p class="lead">Two possible endings, with two ways of naming the winner.</p>
-<div class="grid2">
-<div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped face down;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
-<div class="nat"><h3>Collapse</h3><p>Triggered the moment <b>the Unrest pile is empty</b>, even if a Countdown was already under way.</p><p>The game stops immediately, the Action in progress is interrupted. Everyone counts their Unrest in hand, play area, deck, discard pile and History. The lowest total wins. Tie: break it with Countdown points.</p></div>
-</div>
-<h2>Counting points</h2>
-<p>Leave the cards where they are: some are worth different points depending on where they are. The same icon or token can count for several cards. Each ${R.prog} token in your reserve is worth 1 point. The highest total wins; in case of a tie, the victory is shared.</p>
-<div class="lab"><h3>Mini-game: does it count or not?</h3><p class="hint">For each line, decide whether it counts towards your Countdown score, then check.</p>
+<!--f:intro--><p class="lead">Two possible endings, with two ways of naming the winner.</p>
+<!--f:x-grid--><div class="grid2">
+<!--f:dec--><div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped face down;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
+<!--f:eff--><div class="nat"><h3>Collapse</h3><p>Triggered the moment <b>the Unrest pile is empty</b>, even if a Countdown was already under way.</p><p>The game stops immediately, the Action in progress is interrupted. Everyone counts their Unrest in hand, play area, deck, discard pile and History. The lowest total wins. Tie: break it with Countdown points.</p></div>
+<!--f:x-grid2--></div>
+<!--f:h-compter--><h2>Counting points</h2>
+<!--f:compter--><p>Leave the cards where they are: some are worth different points depending on where they are. The same icon or token can count for several cards. Each ${R.prog} token in your reserve is worth 1 point. The highest total wins; in case of a tie, the victory is shared.</p>
+<!--f:lab-cnt--><div class="lab"><h3>Mini-game: does it count or not?</h3><p class="hint">For each line, decide whether it counts towards your Countdown score, then check.</p>
 <div id="cnt"></div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="cntCheck">Check</button></div><div class="out" id="cntOut"></div></div>
-<div class="lab"><h3>Mini-game: score sheet</h3>
+<!--f:lab-score--><div class="lab"><h3>Mini-game: score sheet</h3>
 <div class="row"><label class="f" for="s1">Points from fixed-value cards<input type="number" id="s1" value="24"></label><label class="f" for="s2">Points from variable cards (10 max each)<input type="number" id="s2" value="13"></label><label class="f" for="s3">Negative points<input type="number" id="s3" value="2" min="0"></label><label class="f" for="s4">Progress in reserve<input type="number" id="s4" value="6" min="0"></label></div>
 <div class="out" id="sOut"></div></div>`,
 quiz:[{q:'The Countdown has just been triggered in the middle of a round. How many turns do you have left at most?',o:['None','The end of this round, then one full round','Three rounds'],a:1,w:'Finish the current round with its Solstice, then one final round with its Solstice.'},

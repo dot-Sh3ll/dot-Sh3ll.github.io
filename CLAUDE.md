@@ -208,7 +208,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   **Étendu le 30/11/2026 (demande de Paul)** : Puerto Rico (4 chapitres : Découvrir, Les personnages, Les bâtiments, Fin de partie ; `toc()` et
   `progress()` de `page.html`, clés `chapitre_valide_sur`, `etape_sur` des `i18n`) et Mage Knight (7 chapitres + « Pour aller plus loin » ;
   depuis son lot 3, `renderNav()` et `mkParts()` sont dans `page.html`, communs aux deux langues, textes dans `PARC.ui`). Dans ces deux jeux, une page s'appelle désormais « étape » (« Étape suivante », « Voir l'étape « … » »).
-  Imperium : 4 étapes, rien à regrouper.
+  Imperium : depuis son lot 3, 7 chapitres (`toc()` et `progress()` du moteur de `page.html`).
 - Constat (à ne pas « corriger ») : la clé de sauvegarde anglaise de Nemesis est `en:en:nemr-tuto` (préfixe de l'i18n + préfixe de `lang.py`) ;
   la renommer ferait perdre les progressions.
 - **Lot 3, Mage Knight, première mise en ligne (30/11/2026, plan validé par Paul : Claude Doc « Mage Knight · plan des lots 3 et 4 »,
@@ -249,12 +249,24 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   explication du Recruteur, entrée « tuile sans ouvrier » dans « À ne pas oublier », fins de partie nommées à l'étape 1 ; la phrase sur le livret
   français (« le plus grand navire ») est gardée. Écart au plan : la consolidation du Capitaine est une suite de six décisions dessinées ; le
   simulateur de navires reste guidé à l'étape « Quel navire ? ». La règle s'affiche aussi après une mauvaise réponse. **Puerto Rico : lots 3 et 4 terminés.**
+- **Lots 3 et 4, Imperium (01/12/2026, en ligne ; plan validé par Paul : Claude Doc « Imperium · plan des lots 3 et 4 »,
+  https://claude.ai/artifact/5HGhcZeuJn3442KNig7Zqp)** : 36 étapes en 7 chapitres (Le cadre, Votre premier tour, Lire et résoudre une carte, Le Marché,
+  Instabilités et Régions, La manche et la Gloire, La fin de partie) + hors parcours (`installer`, `plus`) + « Vous avez déjà joué à ce jeu ? » (`reprise`
+  14 situations, `avant-de-jouer` 6). La prose des chapitres d'origine n'est pas réécrite : `chapitres.js` (FR et EN) porte des marqueurs `<!--f:nom-->`
+  (`|ul`, `|olN` pour une puce de liste) et `STEPS` (moteur dans `outils/imperium/page.html`, fonction `lancerParcours()`, appelée à la fin
+  d'`ateliers.js`) assemble les fragments : **ne pas déplacer un marqueur sans mettre `STEPS` à jour, mêmes marqueurs en FR et en EN**. Questions :
+  quiz des chapitres (enfin affichés), situations `SC` d'`ateliers.js`, questions neuves `PARC.q` (écrites bonne réponse en premier, ordre tourné par clé).
+  Textes : `contenu/<langue>/parcours.js` (`PARC` : titres, positions, pièges, `tm`, `cs.c3` à `c7`, `ps`, `ep`, `rp`, `tb`, `qsit`). Dessins `nationD(e)`
+  (carte État et jetons, réserve, en jeu, main, piles, Marché) pour le tour montré et les consolidations du Marché et de la zone de jeu ; carte dessinée
+  pour « Résoudre, seul ». Consolidations par `suite()` (reprise de Puerto Rico), « Votre premier tour, seul » = mini-jeu guidé d'origine sans messages
+  (`labGuided`, `PARC.ps`). Sauvegarde `imperium-tuto` gardée : reprise une fois (`store.v2`, ancien contenu dans `store.v1`), anciennes étapes →
+  `ALIAS`, situations réussies recopiées ; ajouts `q`, `fin`, `rate`, `connu`, `vu`. Schémas : `OU` d'Imperium cherche le titre `h1` de l'étape.
+  Écart 1 du plan fait (« Comment suivre ce tutoriel »). Une question des chapitres renvoyait à la précédente (« la même carte ») : contexte ajouté par `PARC.qsit`.
 - **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight (et Imperium à venir) : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`).
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
-  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight, Puerto Rico. À faire : Imperium.
-- Suite : lot 3 pour Puerto Rico et Imperium (même méthode : tri, pièges, plan soumis à Paul), lot 4.
+  (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight, Puerto Rico, Imperium.
 
 ## Langues
 
@@ -386,10 +398,9 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 ## À faire (par ordre d'intérêt)
 
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
-   lots 3 et 4 faits sur **Nemesis**, **Mage Knight** et **Puerto Rico** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture de Paul sur les consolidations et l'épreuve finale).
-   **Prochaine étape : lot 3 puis lot 4 pour Imperium** (plan soumis le 01/12/2026, en attente de validation : Claude Doc « Imperium · plan des lots 3 et 4 », https://claude.ai/artifact/5HGhcZeuJn3442KNig7Zqp ; 29 étapes et 6 consolidations en 7 chapitres, prose découpée en fragments sans changer un mot, moteur d'« Apprendre » repris de Puerto Rico) (recettes reprises de Mage Knight et Puerto Rico : `outils/PEDAGOGIE.md`, section 8) : tri des points de règle, liste des pièges et plan soumis à Paul dans un Claude Doc **avant**
-   de construire ; ensuite construire, vérifier chaque texte contre les règles, montrer des captures, pousser. « À venir » de l'accueil annonce
-   cette refonte pour Puerto Rico et Imperium, et « Expliquer le jeu » pour Puerto Rico, Mage Knight et Imperium.
+   lots 3 et 4 faits sur les quatre jeux : **Nemesis**, **Mage Knight**, **Puerto Rico** et **Imperium** (01/12/2026) (Nemesis : jeu modèle, en attente de la relecture
+   de Paul sur les consolidations et l'épreuve finale ; Imperium : en attente de sa relecture sur captures). Reste : « Quoi de neuf » de l'accueil (texte à soumettre
+   à Paul) et « À venir » à mettre à jour (la refonte de Puerto Rico et d'Imperium y est encore annoncée).
 
 0 bis. **« Quoi de neuf » et « À venir » sur l'accueil (demande de Paul, 30/11/2026, en ligne ; but : montrer que le site est actif)** :
    deux cartes côte à côte **sous l'accroche**, à la place de la liste des quatre atouts : « Quoi de neuf » (3 entrées datées) et « À venir ».
