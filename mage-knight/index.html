@@ -768,7 +768,7 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
       <p>À la place, vous pouvez vous Reposer : défaussez une carte normale et autant de Blessures que vous voulez (Repos Standard), ou une seule Blessure si vous n'avez que cela en main (Repos Prolongé). Chaque tour, il faut jouer ou défausser au moins une carte.</p>
       <p>Le deck n'est remélangé qu'à la fin de la Manche. Quand il est vide au début de votre tour, vous pouvez annoncer la fin de la Manche ; deck et main vides, l'annonce est obligatoire. Le jour devient nuit, et inversement.</p></div>
     <div class="panel oubli"><h3>À ne pas oublier</h3>
-      <ul class="quand"><li><b>Quand votre tour se termine</b> : relancez le dé pris à la Source, vos jetons de mana disparaissent, défaussez les cartes jouées, puis piochez jusqu'à votre Limite de cartes en main. Déjà autant de cartes ou plus : vous ne piochez pas, et vous ne défaussez rien.</li><li><b>Quand votre deck est vide au début de votre tour</b> : vous pouvez annoncer la fin de la Manche ; deck et main vides, c'est obligatoire. L'annonce remplace tout votre tour.</li><li><b>Quand vous commencez ou finissez votre tour sur une Clairière Magique</b> : au début, un jeton de mana or (noir la nuit) ; à la fin, une Blessure retirée de la main ou de la défausse. Sur une Mine : un cristal à la fin du tour.</li><li><b>Quand vous longez la case d'Orques Maraudeurs</b> : vous les provoquez.</li><li><b>Quand vous vainquez un ennemi errant</b> : vous restez où vous êtes : vous n'entrez pas sur sa case.</li><li><b>Quand vous venez de conquérir un site</b> : pas d'interaction ce tour-ci : votre action du tour était le combat.</li></ul></div>
+      <ul class="quand"><li><b>Quand votre tour se termine</b> : relancez le dé pris à la Source, vos jetons de mana disparaissent, défaussez les cartes jouées, puis piochez jusqu'à votre Limite de cartes en main. Déjà autant de cartes ou plus : vous ne piochez pas, et vous ne défaussez rien.</li><li><b>Quand votre deck est vide au début de votre tour</b> : vous pouvez annoncer la fin de la Manche ; deck et main vides, c'est obligatoire. L'annonce remplace tout votre tour.</li><li><b>Quand vous commencez ou finissez votre tour sur une Clairière Magique</b> : au début, un jeton de mana or (noir la nuit) ; à la fin, une Blessure retirée de la main ou de la défausse. Sur une Mine : un cristal à la fin du tour.</li><li><b>Quand vous longez la case d'Orques Maraudeurs</b> : vous les provoquez.</li><li><b>Quand vous vainquez un ennemi errant</b> : vous restez où vous êtes : vous n'entrez pas sur sa case.</li><li><b>Quand vous finissez votre tour dans ou à côté d'une Forteresse à vous</b> : votre Limite de cartes en main augmente de 1 par Forteresse que vous possédez. Près d'une Cité où vous avez un Bouclier : +1, +2 pour le Seigneur. Les deux bonus ne s'ajoutent pas : on garde le meilleur.</li><li><b>Quand vous venez de conquérir un site</b> : pas d'interaction ce tour-ci : votre action du tour était le combat.</li></ul></div>
     <div class="panel"><h3>Jouer une carte</h3>
       <ul><li><b>Effet de base</b> : gratuit.</li><li><b>Effet amélioré</b> : payez un mana de la couleur de la carte.</li>
       <li><b>Inclinée</b> (à l'horizontale) : n'importe quelle carte vaut Mouvement 1, Influence 1, Attaque 1 ou Parade 1.</li>
@@ -777,7 +777,12 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
       <ul><li><b>Source</b> : un dé par tour, relancé à la fin de votre tour.</li>
       <li><b>Jetons</b> : disparaissent à la fin du tour.</li><li><b>Cristaux</b> : se conservent, trois par couleur au plus.</li>
       <li><b>Or</b> : remplace n'importe quelle couleur de base, le jour seulement.</li>
-      <li><b>Noir</b> : la nuit seulement, pour l'effet amélioré des Sorts.</li></ul></div>
+      <li><b>Noir</b> : la Nuit seulement (et dans un Donjon). Ce n'est pas un joker : il sert surtout à l'effet amélioré des Sorts.</li></ul></div>
+    <div class="panel"><h3>Nouvelle Manche</h3>
+      <ol><li>Retournez le plateau Jour/Nuit et relancez tous les dés de la Source (au moins la moitié en couleurs fondamentales).</li>
+      <li>Nouvelle Offre des Unités ; les Offres de Sorts et d'Actions Avancées glissent d'une carte.</li>
+      <li>Chacun remélange toutes ses cartes, Blessures comprises, et pioche jusqu'à sa Limite. Unités Épuisées et Compétences redeviennent Disponibles ; les Unités Blessées le restent.</li>
+      <li>Cartes Tactique : le joueur le moins Glorieux choisit le premier ; le plus petit numéro joue d'abord.</li></ol></div>
     <div class="panel"><h3>Coût des terrains</h3>
       <table><thead><tr><th>Terrain</th><th class="n">Jour</th><th class="n">Nuit</th></tr></thead><tbody>
       <tr><td>Plaine</td><td class="n">2</td><td class="n">2</td></tr><tr><td>Collines</td><td class="n">3</td><td class="n">3</td></tr>
@@ -1763,7 +1768,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Votre premier tour, seul",pos:"Votre tour, du début à la fin"},
 "combat-montre":{t:"Un combat complet, montré",pos:"Combat : les quatre phases"}});
 PARC.q.ordre={q:"Dans quel ordre se joue un Tour Normal ?",o:["Le Mouvement, puis une seule action, puis la fin du tour","Une action, puis le Mouvement, puis la fin du tour","Mouvements et actions, dans l'ordre que vous voulez"],a:0,why:"Tout le Mouvement se fait avant l'action, et il n'y a qu'une action par tour."};
-PARC.tm={ex:"Exemple",titre:"Un tour complet, montré",etape:"Moment {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
+PARC.tm={ex:"Exemple",titre:"Un tour complet, montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
  lieux:["Portail","Plaine","Village"],alt:"Une rangée de quatre cases : le Portail, deux Plaines, le Village.",
  pas:[{t:"Première Manche, de Jour. Vous êtes sur le Portail avec 5 cartes en main. Un Village est à trois cases de Plaine. Votre but ce tour-ci : y recruter des Villageois. Faites avancer l'exemple avec « Suivant »."},
  {t:"Vous jouez Marche, Endurance et Rapidité pour leur effet de base : Mouvement 2 chacune, soit 6 points.",r:"Les effets de même nature s'additionnent : jouez autant de cartes que vous voulez."},
@@ -1842,8 +1847,8 @@ Object.assign(PARC.e,{
 "avant-de-jouer":{t:"Avant de jouer",pos:""}});
 PARC.l4={
  entreeT:"Vous avez déjà joué à ce jeu ?",entreeP:"Deux raccourcis, sans refaire tout le parcours.",
- rep:{t:"Oui, et j'ai besoin de me rafraîchir la mémoire",i:"Quatorze situations qui couvrent le cœur du jeu et ses pièges. Répondez de tête, sans relire : chaque erreur vous montre la seule étape à revoir. Rien n'est enregistré dans votre progression.",bravo:"Aucune erreur : vous pouvez jouer."},
- av:{t:"Avant de jouer",i:"Le déroulé du tour et les pièges qui coûtent le plus cher, en six questions. Rien n'est enregistré dans votre progression.",bravo:"Tout est en place : bonne partie."},
+ rep:{t:"Oui, et j'ai besoin de me rafraîchir la mémoire",i:"Quatorze situations qui couvrent le cœur du jeu et ses pièges. Chaque erreur vous montre la seule étape à revoir.",lt:"Parcours de reprise",h:"Répondez de tête, sans relire. Rien n'est enregistré dans votre progression.",bravo:"Aucune erreur : vous pouvez jouer."},
+ av:{t:"Avant de jouer",i:"Le déroulé du tour et les pièges qui coûtent le plus cher, en six questions. À faire juste avant d'ouvrir la boîte.",lt:"Six questions avant la partie",h:"Deux minutes, de tête. Rien n'est enregistré dans votre progression.",bravo:"Tout est en place : bonne partie."},
  defiT:"Vous connaissez déjà ?",defiP:"Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses pièges à lire.",defiB:"Essayer",
  connuT:"Chapitre tenu pour connu. Ses pièges, à lire quand même :",
  pause:"Fin du chapitre « {c} ». C'est un bon endroit pour s'arrêter : reprendre demain fixe mieux que tout enchaîner.",
@@ -2174,7 +2179,7 @@ const STEPS=[
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
 {id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
-{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]],['plusieurs',[3]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
+{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
 {id:'carte-seule',c:6,src:[],cases:['c7']},
 {id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite'],quiz:['cites:0']},
@@ -2188,7 +2193,7 @@ const STEPS=[
 {id:'fantome',hp:1,src:[['solo',[2,3,4]]],faq:[['manche',[0]],['solo',[0]]],cases:['t-fantome'],quiz:['solo:0']},
 {id:'coop',hp:1,all:'coop',ref:[['cites',[6]]]},
 {id:'jcj',hp:1,all:'jcj',ref:[['mouvement',[5]],['habites',[5]],['cites',[5]]],faq:[['habites',[2]]]},
-{id:'legion-sites',hp:2,all:'legion-sites'},
+{id:'legion-sites',hp:2,all:'legion-sites',faq:[['plusieurs',[3]]]},
 {id:'legion-ennemis',hp:2,all:'legion-ennemis',faq:[['capacites',[1,2]]],quiz:['epineux:4']},
 {id:'legion-unites',hp:2,all:'legion-unites'},
 {id:'volkare',hp:2,all:'volkare'},
@@ -2301,7 +2306,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div></div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
- return `<div class="mkd"><p class="mkd-t">${X.i}</p><div class="mkd-etape">${PARC.tm.etape.replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
+ return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${(X.rp?PARC.tm.etapeR:PARC.tm.etape).replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
@@ -2350,8 +2355,8 @@ PARC.cs.ep=PARC.l4.ep;CASES.ep={type:'dec',title:PARC.l4.ep.t};
 {const pasDe=(X,ix)=>ix.map(i=>{const p=X.pas[i];return {k:X.b[p.k][1],q:p.q,o:p.o}}),
   deQ=id=>{const q=QS[id],s=COURSE.find(x=>x.quiz.includes(q));return {k:s.id,q:q.q,o:q.o.map((t,j)=>[t,j===q.a?1:0,q.why])}},
   avecB=(o,l)=>{o.pas=l;o.b={};l.forEach(p=>{o.b[p.k]=[(COURSE.find(x=>x.id===p.k)||{}).t,p.k]});return o};
- PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:PARC.l4.rep.i,bravo:PARC.l4.rep.bravo},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3,4]),deQ('n:parade-seuil'),deQ('epineux:8')]);
- PARC.cs.av=avecB({t:PARC.l4.av.t,i:PARC.l4.av.i,bravo:PARC.l4.av.bravo},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
+ PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:'',bravo:PARC.l4.rep.bravo,rp:1},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3,4]),deQ('n:parade-seuil'),deQ('epineux:8')]);
+ PARC.cs.av=avecB({t:PARC.l4.av.t,i:'',bravo:PARC.l4.av.bravo,rp:1},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
  CASES.rp={type:'dec',title:PARC.l4.rep.t};CASES.av={type:'dec',title:PARC.l4.av.t}}
 const RATE=new Set(),CONNU=new Set();let VU=0,RV=null;const RVA={};
 try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.rate||[]).forEach(x=>RATE.add(x));(v.connu||[]).forEach(x=>CONNU.add(x));VU=v.vu||0}catch(e){}
@@ -2390,9 +2395,9 @@ function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b
 function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;suiviDefis();if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
   const fr=COURSE.filter(t=>t.part===T.part),nref=T.ref.length+T.faq.length+T.qref.length,
    eye=T.hp?T.part:U.eye.replace('{n}',T.c+1).replace('{N}',PARC.chap.length).replace('{c}',T.part).replace('{k}',fr.indexOf(T)+1).replace('{m}',fr.length);
-  $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}
+  $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}${T.cases[0]==='rp'||T.cases[0]==='av'?`<p class="mkd-t">${(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av).i}</p>`:''}
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
-   ${T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
+   ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
     ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];

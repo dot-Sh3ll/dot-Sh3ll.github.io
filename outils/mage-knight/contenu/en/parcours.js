@@ -103,7 +103,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
 "combat-montre":{t:"A full combat, shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
-PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
  lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
  pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
  {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
@@ -182,8 +182,8 @@ Object.assign(PARC.e,{
 "avant-de-jouer":{t:"Before you play",pos:""}});
 PARC.l4={
  entreeT:"Have you played this game before?",entreeP:"Two shortcuts, without redoing the whole path.",
- rep:{t:"Yes, and I need a refresher",i:"Fourteen situations covering the core of the game and its pitfalls. Answer from memory, without rereading: each mistake shows you the one step to review. Nothing is saved to your progress.",bravo:"No mistake: you are ready to play."},
- av:{t:"Before you play",i:"How the turn runs and the most costly pitfalls, in six questions. Nothing is saved to your progress.",bravo:"Everything is in place: enjoy the game."},
+ rep:{t:"Yes, and I need a refresher",i:"Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.",lt:"Refresher course",h:"Answer from memory, without rereading. Nothing is saved in your progress.",bravo:"No mistake: you are ready to play."},
+ av:{t:"Before you play",i:"How the turn runs and the most costly pitfalls, in six questions. Do it just before opening the box.",lt:"Six questions before the game",h:"Two minutes, from memory. Nothing is saved in your progress.",bravo:"Everything is in place: enjoy the game."},
  defiT:"Already know this?",defiP:"Try \"{t}\". Solved at the first attempt, this chapter counts as known: only its pitfalls will be left to read.",defiB:"Try it",
  connuT:"Chapter counted as known. Its pitfalls, worth reading anyway:",
  pause:"End of the chapter \"{c}\". This is a good place to stop: coming back tomorrow helps it stick better than doing everything at once.",

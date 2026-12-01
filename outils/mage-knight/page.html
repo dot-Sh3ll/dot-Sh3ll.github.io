@@ -542,7 +542,7 @@ const STEPS=[
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
 {id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
-{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]],['plusieurs',[3]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
+{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
 {id:'carte-seule',c:6,src:[],cases:['c7']},
 {id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite'],quiz:['cites:0']},
@@ -556,7 +556,7 @@ const STEPS=[
 {id:'fantome',hp:1,src:[['solo',[2,3,4]]],faq:[['manche',[0]],['solo',[0]]],cases:['t-fantome'],quiz:['solo:0']},
 {id:'coop',hp:1,all:'coop',ref:[['cites',[6]]]},
 {id:'jcj',hp:1,all:'jcj',ref:[['mouvement',[5]],['habites',[5]],['cites',[5]]],faq:[['habites',[2]]]},
-{id:'legion-sites',hp:2,all:'legion-sites'},
+{id:'legion-sites',hp:2,all:'legion-sites',faq:[['plusieurs',[3]]]},
 {id:'legion-ennemis',hp:2,all:'legion-ennemis',faq:[['capacites',[1,2]]],quiz:['epineux:4']},
 {id:'legion-unites',hp:2,all:'legion-unites'},
 {id:'volkare',hp:2,all:'volkare'},
@@ -669,7 +669,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div></div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
- return `<div class="mkd"><p class="mkd-t">${X.i}</p><div class="mkd-etape">${PARC.tm.etape.replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
+ return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${(X.rp?PARC.tm.etapeR:PARC.tm.etape).replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
@@ -718,8 +718,8 @@ PARC.cs.ep=PARC.l4.ep;CASES.ep={type:'dec',title:PARC.l4.ep.t};
 {const pasDe=(X,ix)=>ix.map(i=>{const p=X.pas[i];return {k:X.b[p.k][1],q:p.q,o:p.o}}),
   deQ=id=>{const q=QS[id],s=COURSE.find(x=>x.quiz.includes(q));return {k:s.id,q:q.q,o:q.o.map((t,j)=>[t,j===q.a?1:0,q.why])}},
   avecB=(o,l)=>{o.pas=l;o.b={};l.forEach(p=>{o.b[p.k]=[(COURSE.find(x=>x.id===p.k)||{}).t,p.k]});return o};
- PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:PARC.l4.rep.i,bravo:PARC.l4.rep.bravo},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3,4]),deQ('n:parade-seuil'),deQ('epineux:8')]);
- PARC.cs.av=avecB({t:PARC.l4.av.t,i:PARC.l4.av.i,bravo:PARC.l4.av.bravo},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
+ PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:'',bravo:PARC.l4.rep.bravo,rp:1},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3,4]),deQ('n:parade-seuil'),deQ('epineux:8')]);
+ PARC.cs.av=avecB({t:PARC.l4.av.t,i:'',bravo:PARC.l4.av.bravo,rp:1},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
  CASES.rp={type:'dec',title:PARC.l4.rep.t};CASES.av={type:'dec',title:PARC.l4.av.t}}
 const RATE=new Set(),CONNU=new Set();let VU=0,RV=null;const RVA={};
 try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.rate||[]).forEach(x=>RATE.add(x));(v.connu||[]).forEach(x=>CONNU.add(x));VU=v.vu||0}catch(e){}
@@ -758,9 +758,9 @@ function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b
 function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;suiviDefis();if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
   const fr=COURSE.filter(t=>t.part===T.part),nref=T.ref.length+T.faq.length+T.qref.length,
    eye=T.hp?T.part:U.eye.replace('{n}',T.c+1).replace('{N}',PARC.chap.length).replace('{c}',T.part).replace('{k}',fr.indexOf(T)+1).replace('{m}',fr.length);
-  $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}
+  $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}${T.cases[0]==='rp'||T.cases[0]==='av'?`<p class="mkd-t">${(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av).i}</p>`:''}
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
-   ${T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
+   ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
     ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];

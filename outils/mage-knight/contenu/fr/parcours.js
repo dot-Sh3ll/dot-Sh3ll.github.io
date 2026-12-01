@@ -103,7 +103,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Votre premier tour, seul",pos:"Votre tour, du début à la fin"},
 "combat-montre":{t:"Un combat complet, montré",pos:"Combat : les quatre phases"}});
 PARC.q.ordre={q:"Dans quel ordre se joue un Tour Normal ?",o:["Le Mouvement, puis une seule action, puis la fin du tour","Une action, puis le Mouvement, puis la fin du tour","Mouvements et actions, dans l'ordre que vous voulez"],a:0,why:"Tout le Mouvement se fait avant l'action, et il n'y a qu'une action par tour."};
-PARC.tm={ex:"Exemple",titre:"Un tour complet, montré",etape:"Moment {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
+PARC.tm={ex:"Exemple",titre:"Un tour complet, montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
  lieux:["Portail","Plaine","Village"],alt:"Une rangée de quatre cases : le Portail, deux Plaines, le Village.",
  pas:[{t:"Première Manche, de Jour. Vous êtes sur le Portail avec 5 cartes en main. Un Village est à trois cases de Plaine. Votre but ce tour-ci : y recruter des Villageois. Faites avancer l'exemple avec « Suivant »."},
  {t:"Vous jouez Marche, Endurance et Rapidité pour leur effet de base : Mouvement 2 chacune, soit 6 points.",r:"Les effets de même nature s'additionnent : jouez autant de cartes que vous voulez."},
@@ -182,8 +182,8 @@ Object.assign(PARC.e,{
 "avant-de-jouer":{t:"Avant de jouer",pos:""}});
 PARC.l4={
  entreeT:"Vous avez déjà joué à ce jeu ?",entreeP:"Deux raccourcis, sans refaire tout le parcours.",
- rep:{t:"Oui, et j'ai besoin de me rafraîchir la mémoire",i:"Quatorze situations qui couvrent le cœur du jeu et ses pièges. Répondez de tête, sans relire : chaque erreur vous montre la seule étape à revoir. Rien n'est enregistré dans votre progression.",bravo:"Aucune erreur : vous pouvez jouer."},
- av:{t:"Avant de jouer",i:"Le déroulé du tour et les pièges qui coûtent le plus cher, en six questions. Rien n'est enregistré dans votre progression.",bravo:"Tout est en place : bonne partie."},
+ rep:{t:"Oui, et j'ai besoin de me rafraîchir la mémoire",i:"Quatorze situations qui couvrent le cœur du jeu et ses pièges. Chaque erreur vous montre la seule étape à revoir.",lt:"Parcours de reprise",h:"Répondez de tête, sans relire. Rien n'est enregistré dans votre progression.",bravo:"Aucune erreur : vous pouvez jouer."},
+ av:{t:"Avant de jouer",i:"Le déroulé du tour et les pièges qui coûtent le plus cher, en six questions. À faire juste avant d'ouvrir la boîte.",lt:"Six questions avant la partie",h:"Deux minutes, de tête. Rien n'est enregistré dans votre progression.",bravo:"Tout est en place : bonne partie."},
  defiT:"Vous connaissez déjà ?",defiP:"Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses pièges à lire.",defiB:"Essayer",
  connuT:"Chapitre tenu pour connu. Ses pièges, à lire quand même :",
  pause:"Fin du chapitre « {c} ». C'est un bon endroit pour s'arrêter : reprendre demain fixe mieux que tout enchaîner.",

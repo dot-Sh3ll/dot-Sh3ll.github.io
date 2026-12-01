@@ -232,7 +232,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   sommaire, ouverte par défaut) : `reprise` (14 situations tirées des consolidations et des questions) et `avant-de-jouer` (6 questions), rien
   d'enregistré ; retour après 18 h et plus (`VU`, `RV`) : trois questions sur des étapes terminées, « Passer » ; points d'arrêt en fin de chapitre et
   invitation à jouer après l'épreuve. `rate`, `connu`, `vu` ajoutés à `mk-course` (format 2 inchangé).
-  **Reste** : écarts 5, 6 et 8 du plan (aide-mémoire, phrases d'extension dans des étapes de base).
+  **Retouches (01/12/2026, en ligne)** : écarts 5, 6 et 8 du plan faits (aide-mémoire : mana noir aligné, panneau « Nouvelle Manche », entrée Limite près d'une Forteresse ; précision des Draconiens passée dans « Légion : sites »). Écrans de reprise et « Avant de jouer » présentés comme Nemesis (choix de Paul) : titre, introduction, panneau « Parcours de reprise » / « Six questions avant la partie », « Étape n sur m », sans carte « Mini-jeu » (`PARC.l4.rep/av` : `i`, `lt`, `h`). **Mage Knight : lots 3 et 4 terminés.**
   Accueil : entrée « Quoi de neuf » du 01/12/2026 (texte validé par Paul). Récapitulatifs préparés pour Reddit (Nemesis, Mage Knight), dans le style de Paul : « Few news from the … Tutorial! », une puce par nouveauté, « Happy learning ».
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
   (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight. À faire : Puerto Rico, Imperium.

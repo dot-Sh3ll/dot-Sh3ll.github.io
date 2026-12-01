@@ -134,9 +134,9 @@ de règle, pièges, plan en chapitres avec un schéma, consolidations, hors parc
 - Lot 4 : épreuve finale, défis d'entrée, chapitre « Vous avez déjà joué à ce jeu ? » en tête du sommaire (demande de Paul pour chaque jeu),
   retour après une absence, points d'arrêt.
 
-**Ce qui reste sur Mage Knight (écarts 5, 6 et 8 du plan, non faits, à proposer à Paul quand il le voudra)** : aide-mémoire (mana noir aligné sur
-le tutoriel, liste « Nouvelle Manche », Limite augmentée près d'une Forteresse à vous) ; phrases d'extension encore dans des étapes de base
-(« À ne pas oublier » devenu piège de « Légion : ennemis », précisions de Capacités, Unités, Plusieurs ennemis, Cités, Solo et score).
+**Mage Knight : lots 3 et 4 terminés (01/12/2026)**, écarts du plan compris. Pour le chapitre « Vous avez déjà joué à ce jeu ? », reprendre
+la présentation de Nemesis (titre, introduction, panneau titré avec sous-titre « Répondez de tête… », « Étape n sur m », pas de carte « Mini-jeu ») :
+c'est celle que Paul préfère.
 
 **Recettes réutilisables tirées de Mage Knight** (`outils/mage-knight/page.html`) : `STEPS` par rang avec phrase partielle (`[i, k]`), questions
 neuves `n:clé` dans `PARC.q` ; moteur d'exemple montré pas à pas (`TM`/`tmHtml`, une liste d'états + `PARC.tm.pas`) ; tour seul vérifié geste par
