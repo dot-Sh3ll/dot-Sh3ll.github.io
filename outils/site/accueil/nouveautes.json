@@ -3,6 +3,12 @@
  "neuf": [
   {
    "date": "2026-12-01",
+   "lien": "puerto-rico/#expliquer",
+   "fr": "<b>Puerto Rico 1897</b> : le mode « Expliquer le jeu » est en ligne. Présentez le jeu à la table en 10 écrans : ce qu'il faut dire, les pièges à signaler, et ce qui peut attendre la partie.",
+   "en": "<b>Puerto Rico 1897</b>: the \"Teach the game\" mode is live. Present the game at the table in 10 screens: what to say, the pitfalls to flag, and what can wait until the game is under way."
+  },
+  {
+   "date": "2026-12-01",
    "lien": "mage-knight/#expliquer",
    "fr": "<b>Mage Knight</b> : le mode « Expliquer le jeu » est en ligne. Présentez le jeu à la table en 11 écrans : ce qu'il faut dire, les pièges à signaler, et ce qui peut attendre la partie.",
    "en": "<b>Mage Knight</b>: the \"Teach the game\" mode is live. Present the game at the table in 11 screens: what to say, the pitfalls to flag, and what can wait until the game is under way."
@@ -37,8 +43,8 @@
  ],
  "avenir": [
   {
-   "fr": "Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, pour Puerto Rico et Imperium.",
-   "en": "The <b>\"Teach the game\"</b> mode, for presenting the rules at the table, for Puerto Rico and Imperium."
+   "fr": "Le mode <b>« Expliquer le jeu »</b>, pour présenter les règles à la table, pour Imperium.",
+   "en": "The <b>\"Teach the game\"</b> mode, for presenting the rules at the table, for Imperium."
   },
   {
    "fr": "<b>Recherche dans l'aide-mémoire</b>, comme dans les tutoriels (Nemesis, Puerto Rico, Imperium, Mage Knight).",
