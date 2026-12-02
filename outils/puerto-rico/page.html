@@ -404,7 +404,7 @@ function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();ret
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'ok':'';if(!opt.libre)(tout?finLab:rate)(id)}else ordre=mel();d()})};
+    if(k>=n){const tout=K.every(q=>bil[q]),ep=id==='epreuve';msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'ok':'';if(!opt.libre)(tout||ep?finLab:rate)(id)}else ordre=mel();d()})};
   neuf();d()}}}
 /* « Votre premier tour, seul » (fin du chapitre 2) : tour 2, Bruno Gouverneur, six moments sans guidage sur la table */
 const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec={p:1};e.hl=1});PS.push(e);

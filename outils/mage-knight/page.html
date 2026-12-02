@@ -732,7 +732,7 @@ Object.assign(CASES,{
 let DC=null;
 function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
- if(DC.fin){const ok=!DC.ko.size;return `<div class="mkd"><div class="goal ${ok?'done':''}"><div class="lab">${ok?PARC.ps.reussi:PARC.ps.aRefaire}</div>${ok?X.bravo:U.revoir}</div>
+ if(DC.fin){const ok=!DC.ko.size,ep=id==='ep';return `<div class="mkd"><div class="goal ${ok||ep?'done':''}"><div class="lab">${ok?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
@@ -740,7 +740,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
- else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if(!DC.ko.size&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if((!DC.ko.size||DC.id==='ep')&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
  else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
  render()}
 const LEG=COURSE.slice(),O={},QS={};

@@ -506,7 +506,7 @@ function suiteLab(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;bil[k]=ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const tout=bil.every(Boolean);msg=tout?X.bravo:X.revoir;cls=tout?'ok':'';if(tout&&!opt.libre)finLab(id)}else ordre=mel();d()})};
+    if(k>=n){const tout=bil.every(Boolean),ep=id==='epreuve';msg=tout?X.bravo:X.revoir;cls=tout||ep?'ok':'';if((tout||ep)&&!opt.libre)finLab(id)}else ordre=mel();d()})};
   neuf();d()}}}
 const bandeau=e=>{const X=PARC.mn;let g='';X.ph.forEach((t,i)=>{g+=`<rect x="${6+i*129}" y="8" width="121" height="46" rx="8" class="${i===e.ph?'f-renf':'f-room'}"/><text x="${66+i*129}" y="36" text-anchor="middle" class="fth">${t}</text>`});
  return `<figure class="fig planfig"><svg viewBox="0 0 520 108" role="img" aria-label="${X.alt}">${g}${piste(e.ct,86)}</svg></figure><p class="small muted" style="margin:0 0 8px">${X.leg}</p>`};
