@@ -250,15 +250,26 @@ h1{font-weight:700;text-transform:uppercase}
 .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:8px 0;font-size:14px}
 .counts div{background:var(--sunk);border-radius:7px;padding:6px 9px}
 .counts b{font-size:18px}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px;margin:10px auto}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;max-width:460px;margin:10px auto;align-items:center}
 .cor{border:2px solid var(--line);border-radius:8px;padding:6px;min-height:64px;text-align:center;font-size:13px;background:var(--surface)}
 .cor .num{font-family:var(--display);font-size:22px;font-weight:700;line-height:1}
 .cor.hit{border-color:var(--terra);box-shadow:0 0 0 2px var(--terra)}
 .cor.reinf{opacity:.6;border-style:dashed}
-.room{border:2px solid var(--accent);border-radius:12px;display:grid;place-items:center;font-weight:700;min-height:64px;text-align:center;font-size:13px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+/* couloirs du simulateur de bruit : étroits, en long, pour ne pas les confondre avec la salle (demande de Paul, 02/12/2026) */
+.map .cor{border-style:dashed;border-radius:4px;background:color-mix(in srgb,var(--line) 18%,var(--surface))}
+.map .cor.cv{justify-self:center;width:62%;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.map .cor.ch{min-height:58px;padding:4px}
+.map .cor .clab{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.map .cor.hit{border-style:solid}
+.room{border:3px solid var(--accent);border-radius:14px;display:grid;place-items:center;font-weight:700;min-height:140px;font-size:15px!important;text-align:center;font-size:13px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .empty{visibility:hidden}
 .dice{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .dice button{min-width:52px;font-weight:700}
+/* simulateurs (demande de Paul, 02/12/2026) : on choisit la face du dé ; « Nouvelle situation » à part, à droite ; légende des faces */
+.dice .dice-new{margin-left:28px;font-weight:600}
+.dice-l{align-self:center;font-size:14px;color:var(--muted);margin-right:4px}
+.dice-res{align-self:center;margin-left:8px}
+@media(max-width:560px){.dice .dice-new{margin-left:0;flex-basis:100%}}
 .foes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .foe{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface);min-width:118px;text-align:center}
 .foe.dead{opacity:.4;text-decoration:line-through}
@@ -342,7 +353,7 @@ const STEPS=[
 {id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
 {id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
-{id:'evenement',b:2,pos:5,lab:'sac',src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',0],['sac',2]]},
+{id:'evenement',b:2,pos:5,src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
 {id:'compte-tours',b:2,pos:6,src:[['manche',[4]],['fin',[0]]],quiz:[['mep-complexe',1]]},
 {id:'manche-seule',b:2,pos:3,src:[],lab:'manche'},
 {id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[3,4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
@@ -356,8 +367,8 @@ const STEPS=[
 {id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
 {id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
 {id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]],quiz:[['rafale',0]]},
-{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]],['ceinture',[5]]],ref:[['rafale',[5]]],cas:[['ceinture',1]]},
-{id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0],['reine',1],['sac',1]]},
+{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]]]/* ['ceinture',[5]] (les trois jetons de la ceinture) retiré, passé en référence de « ceinture-tactique » (Paul, 02/12/2026) */,ref:[['rafale',[5]]],cas:[['ceinture',1]]},
+{id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0]]},/* ['reine',1] et ['sac',1] retirés (Paul, 02/12/2026 : contenu du sac à ne pas apprendre par cœur) */
 {id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
 {id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]],['bruit',[5]]],ref:[['plateau',[7]]],faq:['plateau'],quiz:[['plateau',2]]},
@@ -367,7 +378,7 @@ const STEPS=[
 {id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2]]],quiz:[['contamination',0]]},
 {id:'infection-eclosion',de:'contaminations',b:6,pos:8,src:[['contamination',[3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',1]]},
 {id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]]],ref:[['objets',[3,4,5]]],faq:['objets'],quiz:[['objets',1]]},
-{id:'ceinture-tactique',de:'equipement',b:6,pos:1,src:[['ceinture',[1,2,3]]],ref:[['ceinture',[6]]],faq:['ceinture'],quiz:[['ceinture',0]]},
+{id:'ceinture-tactique',de:'equipement',b:6,pos:1,src:[['ceinture',[1,2,3]]],ref:[['ceinture',[5,6]]],faq:['ceinture'],quiz:[['ceinture',0]]},
 {id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],cas:[['cartes',0]],quiz:[['cartes',0]]},
 {id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
 {id:'tenir-seul',b:6,pos:8,src:[],lab:'tenir'},
@@ -412,6 +423,8 @@ if(!ST.v3){const V2={'deux-actions':{c:[['actions',0]],q:[['actions',0],['objets
  Object.keys(V2).forEach(P=>{const val={};for(const k of ['c','q'])V2[P][k].forEach(([id,i],j)=>{const key=P+':'+k+j;if(ST.q[key]){val[k+id+i]=ST.q[key];delete ST.q[key]}});
   STEPS.filter(s=>s.id===P||s.de===P).forEach(s=>{if(s.de&&ST.done[P])ST.done[s.id]=1;(s.cas||[]).forEach(([id,i],j)=>{if(val['c'+id+i])ST.q[s.id+':c'+j]=val['c'+id+i]});(s.quiz||[]).forEach(([id,i],j)=>{if(val['q'+id+i])ST.q[s.id+':q'+j]=val['q'+id+i]})})});
  ST.v3=1;saveST()}
+/* quiz du sac retirés le 02/12/2026 : réponses recopiées une seule fois sur les nouveaux rangs (evenement q2 → q1 ; la-reine q1 et q2 supprimées) */
+if(!ST.vSac){const q=ST.q;delete q['evenement:q1'];if(q['evenement:q2']){q['evenement:q1']=q['evenement:q2'];delete q['evenement:q2']}delete q['la-reine:q1'];delete q['la-reine:q2'];ST.vSac=1;saveST()}
 /* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
    e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}
    Couloirs 0, 1, 2 : ceux de la zone d'atterrissage (numéros 1, 2, 4). Couloirs 3, 4 : ceux de la salle découverte (numéros 3, 2). */

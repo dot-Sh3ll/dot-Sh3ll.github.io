@@ -55,15 +55,15 @@ init(r){const TOT={reine:9,guerrier:8,adulte:16,larve:6,vierge:1};let S;
 /* ===== jet de bruit ===== */
 bruit:{html:()=>`<div class="lab"><h3>Simulateur : le jet de bruit</h3><p class="hint">Votre personnage vient d'entrer dans la salle du centre. Choisissez la face obtenue au dé Bruit : l'appli applique la règle à chaque couloir adjacent.</p>
 <div class="map" id="br-map"></div>
-<div class="dice" id="br-dice">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}<button type="button" data-v="D">Danger</button></div>
-<div class="row"><button type="button" class="pri" id="br-roll">Lancer le dé</button><button type="button" id="br-new">Nouvelle situation</button></div><p class="small muted" id="br-p"></p><div class="out" id="br-out">Choisissez une face du dé.</div></div>`,
+<div class="dice" id="br-dice">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}<button type="button" data-v="D">Danger</button><button type="button" class="dice-new" id="br-new">Nouvelle situation</button></div>
+<p class="small muted" id="br-p"></p><div class="out" id="br-out">Choisissez une face du dé.</div></div>`,
 init(r){let S;const POS=[1,3,5,7];
  const neu=()=>{const cors=[];const k=2+rnd(3);const pos=[...POS].sort(()=>Math.random()-.5).slice(0,k);
   pos.forEach((p,i)=>{const num=i===0&&Math.random()<.35?0:1+rnd(4);const c={p,num,bruit:false,app:false,intrus:[]};if(num){const x=rnd(3);if(x===1)c.bruit=true;else if(x===2){const n=1+rnd(3);for(let j=0;j<n;j++)c.intrus.push(['adulte','adulte','larve','guerrier'][rnd(4)])}}cors.push(c)});
   if(!cors.some(c=>c.num))cors[0].num=2;S={cors,room:[],hit:[]};draw();$('#br-out',r).textContent='Choisissez une face du dé.';$('#br-out',r).className='out'};
  const draw=()=>{let h='';for(let i=0;i<9;i++){const c=S.cors.find(x=>x.p===i);
   if(i===4)h+=`<div class="room">Votre salle${S.room.length?`<div>${S.room.map(tok).join(' ')}</div>`:''}</div>`;
-  else if(c)h+=`<div class="cor${c.num===0?' reinf':''}${S.hit&&S.hit.includes&&S.hit.includes(c.p)?' hit':''}"><div class="num">${c.num}</div>${c.num===0?'renforcé':c.intrus.length?c.intrus.map(tok).join(' '):c.app?'Intrus apparus (selon le jeton)':c.bruit?'⚠ marqueur Bruit':'vide'}</div>`;
+  else if(c)h+=`<div class="cor ${c.p===1||c.p===7?'cv':'ch'}${c.num===0?' reinf':''}${S.hit&&S.hit.includes&&S.hit.includes(c.p)?' hit':''}"><div class="clab">Couloir</div><div class="num">${c.num}</div>${c.num===0?'renforcé':c.intrus.length?c.intrus.map(tok).join(' '):c.app?'Intrus apparus (selon le jeton)':c.bruit?'⚠ marqueur Bruit':'vide'}</div>`;
   else h+='<div class="empty"></div>'}$('#br-map',r).innerHTML=h;
   const nums=new Set(S.cors.filter(c=>c.num).map(c=>c.num+'')),rien=DE_BRUIT.filter(f=>f!=='D'&&!nums.has(f)).length,ent=DE_BRUIT.filter(f=>f!=='D'&&S.cors.some(c=>c.num+''===f&&(c.intrus.length||c.app))).length,dg=DE_BRUIT.filter(f=>f==='D').length;
   $('#br-p',r).innerHTML=`Dé Bruit (10 faces : un 1, deux 2, deux 3, trois 4, deux Danger). Sur ce plan : <b>${pct(rien,10)}</b> rien ne se passe, <b>${pct(ent,10)}</b> un Intrus d'un couloir entre dans votre salle, <b>${pct(dg,10)}</b> Danger.`};
@@ -76,21 +76,18 @@ init(r){let S;const POS=[1,3,5,7];
    c.bruit=true;return `Couloir ${n} : vide et sans marqueur, <b>posez un marqueur Bruit</b>.`});
   draw();
   $('#br-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 6px">${x}</p>`).join('')+'<p class="small muted" style="margin:0">Faites un autre jet sur la même situation pour voir les marqueurs se transformer.</p>';$('#br-out',r).className=S.room.length?'out bad':'out'};
- $$('#br-dice button',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-roll',r).onclick=()=>{const v=DE_BRUIT[rnd(10)],U=PARC.ui,tete=`<p style="margin:0 0 6px"><b>${U.predDe.replace('{v}',v==='D'?'Danger':v)}</b></p>`;
-  if(v==='D'){roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete);return}
-  const cs=S.cors.filter(c=>c.num===+v),cat=cs.length?cs.map(c=>c.intrus.length||c.app?'entre':c.bruit?'resout':'pose'):['rien'];
-  $('#br-out',r).className='out';$('#br-out',r).innerHTML=tete+`<p style="margin:0 0 6px">${U.predQ}</p><div class="row choix">${['rien','pose','resout','entre'].map(k=>`<button type="button" data-p="${k}">${U.pred[k]}</button>`).join('')}</div>`;
-  $$('#br-out [data-p]',r).forEach(b=>b.onclick=()=>{const ok=cat.includes(b.dataset.p);roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete+`<p style="margin:0 0 6px"><b>${ok?U.predOk:U.predKo}</b></p>`)})};$('#br-new',r).onclick=neu;neu()}},
+ /* plus de lancer de dé ni de prédiction (demande de Paul, 02/12/2026) : on choisit la face */
+ $$('#br-dice button[data-v]',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-new',r).onclick=neu;neu()}},
 
 /* ===== tir et mêlée ===== */
 tir:{html:()=>`<div class="lab"><h3>Simulateur : tir et mêlée dans une salle</h3><p class="hint">Choisissez la cible et le type d'attaque, puis la face obtenue au dé Tir. La touche est toujours posée <b>avant</b> le jet.</p>
 <div class="row">Cible ${seg('ti-t',['adulte','guerrier','larve'],'adulte',['Adulte','Guerrier','Larve'])} Attaque ${seg('ti-m',['tir','melee'],'tir',['Tir','Mêlée'])}</div>
 <div class="foes" id="ti-foe"></div>
 <div class="dice" id="ti-dice"></div>
-<p class="small muted" id="ti-p"></p><div class="row"><button type="button" class="pri" id="ti-roll">Lancer le dé</button><button type="button" id="ti-reset">Nouvelle cible</button></div><div class="out" id="ti-out">Choisissez une face du dé Tir.</div></div>`,
+<p class="small muted" id="ti-p"></p><div class="row"><button type="button" id="ti-reset">Nouvelle situation</button></div><div class="out" id="ti-out">Choisissez une face du dé Tir.</div></div>`,
 init(r){let S;
  const reset=()=>{S={t:segVal(r,'ti-t'),m:segVal(r,'ti-m'),cubes:0,dead:false,cont:0};faces();draw();$('#ti-out',r).textContent='Choisissez une face du dé Tir.';$('#ti-out',r).className='out'};
- const faces=()=>{const last=segVal(r,'ti-m')==='tir'?'Munitions':'Vide';$('#ti-dice',r).innerHTML=['Critique','2','3','4','5',last].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');$$('#ti-dice button',r).forEach(b=>b.onclick=()=>shoot(b.dataset.v))};
+ const faces=()=>{const last=segVal(r,'ti-m')==='tir'?'Munitions':'Vide';$('#ti-dice',r).innerHTML=`<span class="dice-l">Choisissez la face du dé :</span>`+['Critique','2','3','4','5',last].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');$$('#ti-dice button[data-v]',r).forEach(b=>b.onclick=()=>shoot(b.dataset.v))};
  const draw=()=>{const h=S.cubes+1,k=S.t==='larve'?8:1+DE_TIR.filter(x=>/\d/.test(x)&&+x<=h).length;$('#ti-p',r).innerHTML=S.dead?'':`Dé Tir (8 faces : critique, 2, 3, deux 4, deux 5, munitions). Avec la touche de ce tir, la cible aura ${h} touche${h>1?'s':''} : <b>${pct(k,8)}</b> de chances de la tuer.`;$('#ti-foe',r).innerHTML=`<div class="foe${S.dead?' dead':''}">${tok(S.t)}<div><b>${TY[S.t]}</b></div><div class="h">Touches : <span class="cubes">${'■'.repeat(S.cubes)||'aucune'}</span></div></div>${S.m==='melee'?`<div class="foe"><div class="h">Cartes Contamination reçues</div><b>${S.cont}</b></div>`:''}`};
  const shoot=v=>{if(S.dead){$('#ti-out',r).textContent='Cette cible est déjà morte : prenez-en une nouvelle.';return}
   const lines=[];if(S.m==='melee'){S.cont++;lines.push('Mêlée : vous recevez d\'abord <b>1 carte Contamination</b>.')}
@@ -102,26 +99,27 @@ init(r){let S;
   else{const n=+v;if(n<=S.cubes){S.dead=true;lines.push(`${n} est inférieur ou égal à ${S.cubes} touche${S.cubes>1?'s':''} : <b>la cible meurt</b>.`)}else lines.push(`${n} est plus grand que ${S.cubes} : <b>la cible survit</b>, avec ses touches.`)}
   if(!S.dead&&S.m==='melee')lines.push('Elle <b>riposte</b> aussitôt : résolvez une attaque d\'Intrus, sauf si vous placez un marqueur Panne sur l\'une de vos armes pour la parer.');
   draw();$('#ti-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 5px">${x}</p>`).join('');$('#ti-out',r).className=S.dead?'out ok':'out'};
- $('#ti-roll',r).onclick=()=>{const v=DE_TIR[rnd(8)],m=segVal(r,'ti-m');shoot(v==='C'?'Critique':v==='M'?(m==='tir'?'Munitions':'Vide'):v)};wireSeg(r,'ti-t',reset);wireSeg(r,'ti-m',reset);$('#ti-reset',r).onclick=reset;reset()}},
+ wireSeg(r,'ti-t',reset);wireSeg(r,'ti-m',reset);$('#ti-reset',r).onclick=reset;reset()}},
 
 /* ===== rafale ===== */
-rafale:{html:()=>`<div class="lab"><h3>Simulateur : répartir une rafale</h3><p class="hint">Choisissez la face du dé Rafale, puis répartissez les touches : 1 au plus par Adulte ou Larve, exactement 2 par Guerrier.</p>
+rafale:{html:()=>`<div class="lab"><h3>Simulateur : répartir une rafale</h3><p class="hint">Lancez le dé Rafale, puis répartissez les touches : 1 au plus par Adulte ou Larve, exactement 2 par Guerrier.</p>
 <div class="foes" id="ra-foes"></div>
-<div class="dice" id="ra-dice">${[1,2,3].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}<button type="button" data-v="4">4 ✦</button><button type="button" class="pri" id="ra-roll">Lancer le dé</button></div>
+<div class="dice" id="ra-dice"><button type="button" class="pri" id="ra-roll">Lancer le dé Rafale</button><span class="dice-res" id="ra-face"></span></div>
 <p class="small muted">Dé Rafale (6 faces) : trois 1, un 2, un 3, un 4. Une chance sur deux de ne faire qu'une touche ; 2 touches en moyenne.</p>
-<div class="out" id="ra-left">Choisissez une face du dé Rafale.</div>
+<div class="out" id="ra-left">Lancez le dé Rafale.</div>
 <div class="row" style="margin-top:8px"><button type="button" class="pri" id="ra-go" disabled>Résoudre</button><button type="button" id="ra-new">Nouveau couloir</button></div><div class="out" id="ra-out" hidden></div></div>`,
 init(r){let S;
- const neu=()=>{const n=2+rnd(4),f=[];for(let i=0;i<n;i++)f.push({k:['adulte','adulte','guerrier','larve'][rnd(4)],h:0,dead:false});f.sort((a,b)=>SIZE[b.k]-SIZE[a.k]);S={f,res:0,done:false};$('#ra-go',r).disabled=true;$('#ra-out',r).hidden=true;$$('#ra-dice button',r).forEach(b=>b.classList.remove('sel'));draw()};
+ const neu=()=>{const n=2+rnd(4),f=[];for(let i=0;i<n;i++)f.push({k:['adulte','adulte','guerrier','larve'][rnd(4)],h:0,dead:false});f.sort((a,b)=>SIZE[b.k]-SIZE[a.k]);S={f,res:0,done:false};$('#ra-go',r).disabled=true;$('#ra-roll',r).disabled=false;$('#ra-face',r).textContent='';$('#ra-left',r).textContent='Lancez le dé Rafale.';$('#ra-out',r).hidden=true;$$('#ra-dice button',r).forEach(b=>b.classList.remove('sel'));draw()};
  const used=()=>S.f.reduce((a,x)=>a+x.h,0);
  const draw=()=>{$('#ra-foes',r).innerHTML=S.f.map((x,i)=>`<div class="foe${x.dead?' dead':''}">${tok(x.k)}<div><b>${TY[x.k]}</b></div><div class="h">Touches : <span class="cubes">${'■'.repeat(x.h)||'0'}</span></div>${S.res&&!S.done?`<div class="row"><button type="button" data-i="${i}" data-d="-1" aria-label="Retirer une touche">−</button><button type="button" data-i="${i}" data-d="1" aria-label="Ajouter une touche">+</button></div>`:''}</div>`).join('');
   $$('#ra-foes [data-i]',r).forEach(b=>b.onclick=()=>{const x=S.f[+b.dataset.i],d=+b.dataset.d,step=x.k==='guerrier'?2:1,max=x.k==='guerrier'?2:1;const nh=x.h+d*step;if(nh<0||nh>max)return;if(d>0&&used()+step>S.res)return;x.h=nh;draw()});
   if(S.res&&!S.done){const l=S.res-used();$('#ra-left',r).innerHTML=`${S.res} touche${S.res>1?'s':''} à répartir : <b>${l}</b> restante${l>1?'s':''}.${l&&S.f.some(x=>x.k==='guerrier'&&!x.h)&&l<2?' Une seule touche ne peut pas aller sur un Guerrier : elle sera perdue.':''}`}};
- $$('#ra-dice button[data-v]',r).forEach(b=>b.onclick=()=>{if(S.done)neu();$$('#ra-dice button',r).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.res=+b.dataset.v;S.f.forEach(x=>x.h=0);$('#ra-go',r).disabled=false;$('#ra-out',r).hidden=true;draw()});
- $('#ra-go',r).onclick=()=>{let k=0;S.f.forEach(x=>{if(x.h&&(x.k!=='guerrier'||x.h===2)){x.dead=true;k++}});const lost=S.res-used();S.done=true;draw();
+ /* le dé est lancé par l'appli, la personne répartit (demande de Paul, 02/12/2026) ; un seul lancer par couloir */
+ const lancer=()=>{if(S.done)neu();if(S.res)return;const v=DE_RAFALE[rnd(6)];S.res=v;S.f.forEach(x=>x.h=0);$('#ra-face',r).innerHTML=`Le dé Rafale donne <b>${v===4?'4 ✦':v}</b>`;$('#ra-roll',r).disabled=true;$('#ra-go',r).disabled=false;$('#ra-out',r).hidden=true;draw()};
+ $('#ra-go',r).onclick=()=>{let k=0;S.f.forEach(x=>{if(x.h&&(x.k!=='guerrier'||x.h===2)){x.dead=true;k++}});const lost=S.res-used();S.done=true;draw();$('#ra-roll',r).disabled=false;
   $('#ra-left',r).textContent='';$('#ra-out',r).hidden=false;$('#ra-out',r).className=k?'out ok':'out';
   $('#ra-out',r).innerHTML=`<b>${k} Intrus tué${k>1?'s':''}.</b>${lost?` ${plural(lost,'touche perdue','touches perdues')}.`:''}${S.res===4?' Le 4 porte aussi l\'icône spéciale : appliquez l\'effet de votre arme s\'il y en a un.':''} Les survivants ne gardent aucune blessure dans un couloir.`};
- $('#ra-roll',r).onclick=()=>{const v=DE_RAFALE[rnd(6)];$(`#ra-dice button[data-v="${v}"]`,r).click()};$('#ra-new',r).onclick=neu;neu()}},
+ $('#ra-roll',r).onclick=lancer;$('#ra-new',r).onclick=neu;neu()}},
 
 /* ===== fin de partie ===== */
 fin:{html:()=>`<div class="lab"><h3>Simulateur : survivre à l'éclosion</h3><p class="hint">Avec une Larve sur votre plateau à la fin, vous ajoutez 1 Contamination, mélangez toutes vos cartes et en tirez 4 : une seule Contamination vous tue. Ajustez votre paquet pour voir le risque.</p>

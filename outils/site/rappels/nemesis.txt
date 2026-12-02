@@ -121,17 +121,17 @@ q: A rule must break a tie between two players, and the Starting Player is neith
 - The one with less Health
 w: Priority goes to the holder of the Starting Player token or, failing that, to the closest player to them clockwise.
 
-@ intrus-arrive | evenement
-Q: Phase Événement, la Reine est en vie. Vous piochez un jeton Guerrier dans le sac. Qu'ajoutez-vous au sac ?
-+ 2 jetons Reine
-- 2 jetons Guerrier
-- 2 jetons Larve
-W: Guerrier ou Adulte : ajoutez 2 Reines. Le jeton pioché retourne sous sa pile, hors du sac.
-q: Event Phase, the Queen is alive. You draw a Drone token from the bag. What do you add to the bag?
-+ 2 Queen tokens
-- 2 Drone tokens
-- 2 Larva tokens
-w: Drone or Adult: add 2 Queens. The drawn token goes back under its pile, out of the bag.
+@ intrus-arrive | phases
+Q: Phase Intrus. Le nid est en feu et contient encore des œufs. Que se passe-t-il ?
++ Le nid perd 1 œuf
+- Rien : le feu ne touche que les Intrus
+- Tous les œufs du nid sont détruits
+W: En phase Intrus, chaque Intrus d'une salle en feu subit 1 touche, et le nid en feu perd 1 œuf.
+q: Intruder Phase. The Nest is on Fire and still has Eggs. What happens?
++ The Nest loses 1 Egg
+- Nothing: Fire only affects Intruders
+- All the Eggs in the Nest are destroyed
+w: In the Intruder Phase, each Intruder in a Room with Fire takes 1 Hit, and a Nest on Fire loses 1 Egg.
 
 @ encaisser | compte-tours
 Q: Le jeton Autodestruction a été posé sur la piste. Au Nettoyage, le compte-tours avance sur sa case. Que se passe-t-il ?

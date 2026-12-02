@@ -174,14 +174,21 @@ def fig_reine(t):
           f'<text class="fts" x="40" y="60" dominant-baseline="central">{t["rafale"]}</text>'
           f'<text class="fts" x="40" y="78" dominant-baseline="central">{t["ignore"]}</text>')
     etapes = t['etapes']
+    # boîtes à plusieurs lignes (demande de Paul, 02/12/2026 : textes explicites plutôt qu'abrégés)
+    nl = max(len(b) if isinstance(b, list) else 1 for _, b in etapes)
+    hb = 34 + 16 * nl
     for i, (a, b) in enumerate(etapes):
         x = 40 + i * 205
-        c += boite(x, 128, 190, a, b).replace('class="f-box"', 'class="f-phase"')
+        lignes = b if isinstance(b, list) else [b]
+        c += (f'<rect class="f-phase" x="{x}" y="128" width="190" height="{hb}" rx="8"/>'
+              f'<text class="fth" x="{x+95}" y="147" text-anchor="middle" dominant-baseline="central">{a}</text>'
+              + ''.join(f'<text class="fts" x="{x+95}" y="{168+16*j}" text-anchor="middle" dominant-baseline="central">{l}</text>' for j, l in enumerate(lignes)))
         if i < 2:
-            c += f'<line class="f-arr" x1="{x+192}" y1="155" x2="{x+203}" y2="155" marker-end="url(#f-fl3)"/>'
+            c += f'<line class="f-arr" x1="{x+192}" y1="{128+hb/2}" x2="{x+203}" y2="{128+hb/2}" marker-end="url(#f-fl3)"/>'
+    yn = 128 + hb + 22
     c += (f'<line class="f-arr" x1="{x0+5*56+25}" y1="102" x2="{x0+5*56+25}" y2="120" marker-end="url(#f-fl3)"/>'
-          f'<text class="fts" x="340" y="212" text-anchor="middle" dominant-baseline="central">{t["note"]}</text>')
-    return svg(230, c, t['alt'])
+          f'<text class="fts" x="340" y="{yn}" text-anchor="middle" dominant-baseline="central">{t["note"]}</text>')
+    return svg(yn + 18, c, t['alt'])
 
 FR = {
  'deplacement': {
@@ -238,9 +245,9 @@ FR.update({
   'cap': "Exemple : vous perdez 2 points de santé. Le cube entre en État critique : l'armure est détruite au lieu du 1er point, puis le cube avance d'une case pour le 2e."},
  'reine': {
   'svg': fig_reine({'piste': 'Piste des touches portées à la Reine (le cube part de 0)', 'bout': '5 · crâne', 'rafale': 'Rafale : 3 touches', 'ignore': '1 suffit, 2 ignorées',
-        'etapes': [('Carte Santé', 'révélez la 1re carte'), ('Défaussez', 'autant que son numéro'), ('Effet, cube à 0', 'puis défaussez-la')],
+        'etapes': [('Carte Santé', ['révélez la 1re carte', 'de sa pioche Santé']), ('Défaussez', ['autant de cartes Santé', "qu'indiqué sur la", 'carte révélée']), ('Effet, cube à 0', ["Une fois l'effet de la carte", 'révélée appliqué, remettez', 'le cube à 0, puis', 'défaussez la carte'])],
         'note': 'Plus de carte Santé : la Reine meurt.',
-        'alt': "La Reine : le cube de sa piste des touches est sur l'avant-dernière case. Une rafale de 3 touches l'amène sur le crâne : les 2 autres touches sont ignorées. On révèle une carte Santé, on défausse autant de cartes que son numéro, on applique l'effet et le cube revient à 0."}),
+        'alt': "La Reine : le cube de sa piste des touches est sur l'avant-dernière case. Une rafale de 3 touches l'amène sur le crâne : les 2 autres touches sont ignorées. On révèle une carte Santé, on défausse autant de cartes Santé qu'indiqué sur la carte révélée ; une fois l'effet de la carte révélée appliqué, on remet le cube à 0, puis on défausse la carte."}),
   'cap': "Exemple : le cube est sur l'avant-dernière case et votre rafale donne 3 touches. La 1re l'amène sur le crâne, au bout de la piste ; les 2 autres sont ignorées : vous résolvez une carte Santé."},
 })
 EN.update({
@@ -258,9 +265,9 @@ EN.update({
   'cap': 'Example: you lose 2 Health. The marker enters Heavily Injured: the Armor is destroyed instead of the 1st point, then the marker moves one space for the 2nd.'},
  'reine': {
   'svg': fig_reine({'piste': "Queen's Hit track (the marker starts on 0)", 'bout': '5 · skull', 'rafale': 'Burst: 3 Hits', 'ignore': '1 is enough, 2 ignored',
-        'etapes': [('Health card', 'reveal the top card'), ('Discard', 'as many as its number'), ('Effect, marker to 0', 'then discard it')],
+        'etapes': [('Health card', ['reveal the top card', 'of her Health deck']), ('Discard', ['as many Health cards', 'as shown on the', 'revealed card']), ('Effect, marker to 0', ["Once the revealed card's", 'effect is applied, reset', 'the marker to 0, then', 'discard the card'])],
         'note': 'No Health card left: the Queen dies.',
-        'alt': "The Queen: the marker on her Hit track is on the second-to-last space. A 3-Hit Burst brings it to the skull: the other 2 Hits are ignored. Reveal a Health card, discard as many cards as its number, apply the effect and reset the marker to 0."}),
+        'alt': "The Queen: the marker on her Hit track is on the second-to-last space. A 3-Hit Burst brings it to the skull: the other 2 Hits are ignored. Reveal a Health card, discard as many Health cards as shown on the revealed card; once the revealed card's effect is applied, reset the marker to 0, then discard the card."}),
   'cap': 'Example: the marker is on the second-to-last space and your Burst deals 3 Hits. The 1st brings it to the skull, at the end of the track; the other 2 are ignored: you resolve a Health card.'},
 })
 

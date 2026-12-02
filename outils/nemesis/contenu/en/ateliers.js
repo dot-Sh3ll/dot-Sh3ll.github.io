@@ -55,15 +55,15 @@ init(r){const TOT={reine:9,guerrier:8,adulte:16,larve:6,vierge:1};let S;
 /* ===== jet de bruit ===== */
 bruit:{html:()=>`<div class="lab"><h3>Simulator: the Noise roll</h3><p class="hint">Your Character has just entered the middle Room. Pick the face rolled on the Noise die: the app applies the rule to each adjacent Corridor.</p>
 <div class="map" id="br-map"></div>
-<div class="dice" id="br-dice">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}<button type="button" data-v="D">Hazard</button></div>
-<div class="row"><button type="button" class="pri" id="br-roll">Roll the die</button><button type="button" id="br-new">New situation</button></div><p class="small muted" id="br-p"></p><div class="out" id="br-out">Pick a die face.</div></div>`,
+<div class="dice" id="br-dice">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}<button type="button" data-v="D">Hazard</button><button type="button" class="dice-new" id="br-new">New situation</button></div>
+<p class="small muted" id="br-p"></p><div class="out" id="br-out">Pick a die face.</div></div>`,
 init(r){let S;const POS=[1,3,5,7];
  const neu=()=>{const cors=[];const k=2+rnd(3);const pos=[...POS].sort(()=>Math.random()-.5).slice(0,k);
   pos.forEach((p,i)=>{const num=i===0&&Math.random()<.35?0:1+rnd(4);const c={p,num,bruit:false,app:false,intrus:[]};if(num){const x=rnd(3);if(x===1)c.bruit=true;else if(x===2){const n=1+rnd(3);for(let j=0;j<n;j++)c.intrus.push(['adulte','adulte','larve','guerrier'][rnd(4)])}}cors.push(c)});
   if(!cors.some(c=>c.num))cors[0].num=2;S={cors,room:[],hit:[]};draw();$('#br-out',r).textContent='Pick a die face.';$('#br-out',r).className='out'};
  const draw=()=>{let h='';for(let i=0;i<9;i++){const c=S.cors.find(x=>x.p===i);
   if(i===4)h+=`<div class="room">Your Room${S.room.length?`<div>${S.room.map(tok).join(' ')}</div>`:''}</div>`;
-  else if(c)h+=`<div class="cor${c.num===0?' reinf':''}${S.hit&&S.hit.includes&&S.hit.includes(c.p)?' hit':''}"><div class="num">${c.num}</div>${c.num===0?'Reinforced':c.intrus.length?c.intrus.map(tok).join(' '):c.app?'Intruders appeared (per the token)':c.bruit?'⚠ Noise marker':'empty'}</div>`;
+  else if(c)h+=`<div class="cor ${c.p===1||c.p===7?'cv':'ch'}${c.num===0?' reinf':''}${S.hit&&S.hit.includes&&S.hit.includes(c.p)?' hit':''}"><div class="clab">Corridor</div><div class="num">${c.num}</div>${c.num===0?'Reinforced':c.intrus.length?c.intrus.map(tok).join(' '):c.app?'Intruders appeared (per the token)':c.bruit?'⚠ Noise marker':'empty'}</div>`;
   else h+='<div class="empty"></div>'}$('#br-map',r).innerHTML=h;
   const nums=new Set(S.cors.filter(c=>c.num).map(c=>c.num+'')),rien=DE_BRUIT.filter(f=>f!=='D'&&!nums.has(f)).length,ent=DE_BRUIT.filter(f=>f!=='D'&&S.cors.some(c=>c.num+''===f&&(c.intrus.length||c.app))).length,dg=DE_BRUIT.filter(f=>f==='D').length;
   $('#br-p',r).innerHTML=`Noise die (10 faces: one 1, two 2s, two 3s, three 4s, two Hazards). On this map: <b>${pct(rien,10)}</b> nothing happens, <b>${pct(ent,10)}</b> an Intruder from a Corridor enters your Room, <b>${pct(dg,10)}</b> Hazard.`};
@@ -76,21 +76,18 @@ init(r){let S;const POS=[1,3,5,7];
    c.bruit=true;return `Corridor ${n}: empty and unmarked, <b>place a Noise marker</b>.`});
   draw();
   $('#br-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 6px">${x}</p>`).join('')+'<p class="small muted" style="margin:0">Roll again on the same situation to watch the markers turn into Intruders.</p>';$('#br-out',r).className=S.room.length?'out bad':'out'};
- $$('#br-dice button',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-roll',r).onclick=()=>{const v=DE_BRUIT[rnd(10)],U=PARC.ui,tete=`<p style="margin:0 0 6px"><b>${U.predDe.replace('{v}',v==='D'?'Hazard':v)}</b></p>`;
-  if(v==='D'){roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete);return}
-  const cs=S.cors.filter(c=>c.num===+v),cat=cs.length?cs.map(c=>c.intrus.length||c.app?'entre':c.bruit?'resout':'pose'):['rien'];
-  $('#br-out',r).className='out';$('#br-out',r).innerHTML=tete+`<p style="margin:0 0 6px">${U.predQ}</p><div class="row choix">${['rien','pose','resout','entre'].map(k=>`<button type="button" data-p="${k}">${U.pred[k]}</button>`).join('')}</div>`;
-  $$('#br-out [data-p]',r).forEach(b=>b.onclick=()=>{const ok=cat.includes(b.dataset.p);roll(v);$('#br-out',r).insertAdjacentHTML('afterbegin',tete+`<p style="margin:0 0 6px"><b>${ok?U.predOk:U.predKo}</b></p>`)})};$('#br-new',r).onclick=neu;neu()}},
+ /* plus de lancer de dé ni de prédiction (demande de Paul, 02/12/2026) : on choisit la face */
+ $$('#br-dice button[data-v]',r).forEach(b=>b.onclick=()=>roll(b.dataset.v));$('#br-new',r).onclick=neu;neu()}},
 
 /* ===== shooting and melee ===== */
 tir:{html:()=>`<div class="lab"><h3>Simulator: Shooting and Melee in a Room</h3><p class="hint">Pick the target and the type of attack, then the face rolled on the Shoot die. The Hit is always placed <b>before</b> the roll.</p>
 <div class="row">Target ${seg('ti-t',['adulte','guerrier','larve'],'adulte',['Adult','Drone','Larva'])} Attack ${seg('ti-m',['tir','melee'],'tir',['Shoot','Melee'])}</div>
 <div class="foes" id="ti-foe"></div>
 <div class="dice" id="ti-dice"></div>
-<p class="small muted" id="ti-p"></p><div class="row"><button type="button" class="pri" id="ti-roll">Roll the die</button><button type="button" id="ti-reset">New target</button></div><div class="out" id="ti-out">Pick a face of the Shoot die.</div></div>`,
+<p class="small muted" id="ti-p"></p><div class="row"><button type="button" id="ti-reset">New situation</button></div><div class="out" id="ti-out">Pick a face of the Shoot die.</div></div>`,
 init(r){let S;
  const reset=()=>{S={t:segVal(r,'ti-t'),m:segVal(r,'ti-m'),cubes:0,dead:false,cont:0};faces();draw();$('#ti-out',r).textContent='Pick a face of the Shoot die.';$('#ti-out',r).className='out'};
- const faces=()=>{const last=segVal(r,'ti-m')==='tir'?'Ammo':'Blank';$('#ti-dice',r).innerHTML=['Critical','2','3','4','5',last].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');$$('#ti-dice button',r).forEach(b=>b.onclick=()=>shoot(b.dataset.v))};
+ const faces=()=>{const last=segVal(r,'ti-m')==='tir'?'Ammo':'Blank';$('#ti-dice',r).innerHTML=`<span class="dice-l">Pick the die face:</span>`+['Critical','2','3','4','5',last].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');$$('#ti-dice button[data-v]',r).forEach(b=>b.onclick=()=>shoot(b.dataset.v))};
  const draw=()=>{const h=S.cubes+1,k=S.t==='larve'?8:1+DE_TIR.filter(x=>/\d/.test(x)&&+x<=h).length;$('#ti-p',r).innerHTML=S.dead?'':`Shoot die (8 faces: critical, 2, 3, two 4s, two 5s, Ammo). With this attack's Hit, the target will have ${h} Hit${h>1?'s':''}: <b>${pct(k,8)}</b> chance to kill it.`;$('#ti-foe',r).innerHTML=`<div class="foe${S.dead?' dead':''}">${tok(S.t)}<div><b>${TY[S.t]}</b></div><div class="h">Hits: <span class="cubes">${'■'.repeat(S.cubes)||'none'}</span></div></div>${S.m==='melee'?`<div class="foe"><div class="h">Contamination cards received</div><b>${S.cont}</b></div>`:''}`};
  const shoot=v=>{if(S.dead){$('#ti-out',r).textContent='This target is already dead: take a new one.';return}
   const lines=[];if(S.m==='melee'){S.cont++;lines.push('Melee: you first get <b>1 Contamination card</b>.')}
@@ -102,26 +99,27 @@ init(r){let S;
   else{const n=+v;if(n<=S.cubes){S.dead=true;lines.push(`${n} is lower than or equal to ${S.cubes} Hit${S.cubes>1?'s':''}: <b>the target dies</b>.`)}else lines.push(`${n} is higher than ${S.cubes}: <b>the target survives</b>, keeping its Hits.`)}
   if(!S.dead&&S.m==='melee')lines.push('It <b>strikes back</b> at once: resolve an Intruder Attack, unless you place a Malfunction marker on one of your Weapons to block it.');
   draw();$('#ti-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 5px">${x}</p>`).join('');$('#ti-out',r).className=S.dead?'out ok':'out'};
- $('#ti-roll',r).onclick=()=>{const v=DE_TIR[rnd(8)],m=segVal(r,'ti-m');shoot(v==='C'?'Critical':v==='M'?(m==='tir'?'Ammo':'Blank'):v)};wireSeg(r,'ti-t',reset);wireSeg(r,'ti-m',reset);$('#ti-reset',r).onclick=reset;reset()}},
+ wireSeg(r,'ti-t',reset);wireSeg(r,'ti-m',reset);$('#ti-reset',r).onclick=reset;reset()}},
 
 /* ===== rafale ===== */
-rafale:{html:()=>`<div class="lab"><h3>Simulator: assigning a Burst</h3><p class="hint">Pick the face of the Burst die, then assign the Hits: at most 1 per Adult or Larva, exactly 2 per Drone.</p>
+rafale:{html:()=>`<div class="lab"><h3>Simulator: assigning a Burst</h3><p class="hint">Roll the Burst die, then assign the Hits: at most 1 per Adult or Larva, exactly 2 per Drone.</p>
 <div class="foes" id="ra-foes"></div>
-<div class="dice" id="ra-dice">${[1,2,3].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}<button type="button" data-v="4">4 ✦</button><button type="button" class="pri" id="ra-roll">Roll the die</button></div>
+<div class="dice" id="ra-dice"><button type="button" class="pri" id="ra-roll">Roll the Burst die</button><span class="dice-res" id="ra-face"></span></div>
 <p class="small muted">Burst die (6 faces): three 1s, one 2, one 3, one 4. Half the time you get a single Hit; 2 Hits on average.</p>
-<div class="out" id="ra-left">Pick a face of the Burst die.</div>
+<div class="out" id="ra-left">Roll the Burst die.</div>
 <div class="row" style="margin-top:8px"><button type="button" class="pri" id="ra-go" disabled>Resolve</button><button type="button" id="ra-new">New Corridor</button></div><div class="out" id="ra-out" hidden></div></div>`,
 init(r){let S;
- const neu=()=>{const n=2+rnd(4),f=[];for(let i=0;i<n;i++)f.push({k:['adulte','adulte','guerrier','larve'][rnd(4)],h:0,dead:false});f.sort((a,b)=>SIZE[b.k]-SIZE[a.k]);S={f,res:0,done:false};$('#ra-go',r).disabled=true;$('#ra-out',r).hidden=true;$$('#ra-dice button',r).forEach(b=>b.classList.remove('sel'));draw()};
+ const neu=()=>{const n=2+rnd(4),f=[];for(let i=0;i<n;i++)f.push({k:['adulte','adulte','guerrier','larve'][rnd(4)],h:0,dead:false});f.sort((a,b)=>SIZE[b.k]-SIZE[a.k]);S={f,res:0,done:false};$('#ra-go',r).disabled=true;$('#ra-roll',r).disabled=false;$('#ra-face',r).textContent='';$('#ra-left',r).textContent='Roll the Burst die.';$('#ra-out',r).hidden=true;$$('#ra-dice button',r).forEach(b=>b.classList.remove('sel'));draw()};
  const used=()=>S.f.reduce((a,x)=>a+x.h,0);
  const draw=()=>{$('#ra-foes',r).innerHTML=S.f.map((x,i)=>`<div class="foe${x.dead?' dead':''}">${tok(x.k)}<div><b>${TY[x.k]}</b></div><div class="h">Hits: <span class="cubes">${'■'.repeat(x.h)||'0'}</span></div>${S.res&&!S.done?`<div class="row"><button type="button" data-i="${i}" data-d="-1" aria-label="Remove a Hit">−</button><button type="button" data-i="${i}" data-d="1" aria-label="Add a Hit">+</button></div>`:''}</div>`).join('');
   $$('#ra-foes [data-i]',r).forEach(b=>b.onclick=()=>{const x=S.f[+b.dataset.i],d=+b.dataset.d,step=x.k==='guerrier'?2:1,max=x.k==='guerrier'?2:1;const nh=x.h+d*step;if(nh<0||nh>max)return;if(d>0&&used()+step>S.res)return;x.h=nh;draw()});
   if(S.res&&!S.done){const l=S.res-used();$('#ra-left',r).innerHTML=`${S.res} Hit${S.res>1?'s':''} to assign: <b>${l}</b> left.${l&&S.f.some(x=>x.k==='guerrier'&&!x.h)&&l<2?' A single Hit cannot go on a Drone: it will be lost.':''}`}};
- $$('#ra-dice button[data-v]',r).forEach(b=>b.onclick=()=>{if(S.done)neu();$$('#ra-dice button',r).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.res=+b.dataset.v;S.f.forEach(x=>x.h=0);$('#ra-go',r).disabled=false;$('#ra-out',r).hidden=true;draw()});
- $('#ra-go',r).onclick=()=>{let k=0;S.f.forEach(x=>{if(x.h&&(x.k!=='guerrier'||x.h===2)){x.dead=true;k++}});const lost=S.res-used();S.done=true;draw();
+ /* le dé est lancé par l'appli, la personne répartit (demande de Paul, 02/12/2026) ; un seul lancer par couloir */
+ const lancer=()=>{if(S.done)neu();if(S.res)return;const v=DE_RAFALE[rnd(6)];S.res=v;S.f.forEach(x=>x.h=0);$('#ra-face',r).innerHTML=`The Burst die shows <b>${v===4?'4 ✦':v}</b>`;$('#ra-roll',r).disabled=true;$('#ra-go',r).disabled=false;$('#ra-out',r).hidden=true;draw()};
+ $('#ra-go',r).onclick=()=>{let k=0;S.f.forEach(x=>{if(x.h&&(x.k!=='guerrier'||x.h===2)){x.dead=true;k++}});const lost=S.res-used();S.done=true;draw();$('#ra-roll',r).disabled=false;
   $('#ra-left',r).textContent='';$('#ra-out',r).hidden=false;$('#ra-out',r).className=k?'out ok':'out';
   $('#ra-out',r).innerHTML=`<b>${k} Intruder${k>1?'s':''} killed.</b>${lost?` ${plural(lost,'Hit lost','Hits lost')}.`:''}${S.res===4?' The 4 also shows the special icon: apply your Weapon\'s effect, if any.':''} Survivors keep no wounds in a Corridor.`};
- $('#ra-roll',r).onclick=()=>{const v=DE_RAFALE[rnd(6)];$(`#ra-dice button[data-v="${v}"]`,r).click()};$('#ra-new',r).onclick=neu;neu()}},
+ $('#ra-roll',r).onclick=lancer;$('#ra-new',r).onclick=neu;neu()}},
 
 /* ===== fin de partie ===== */
 fin:{html:()=>`<div class="lab"><h3>Simulator: surviving the hatching</h3><p class="hint">With a Larva on your board at the end, you add 1 Contamination, shuffle all your cards and draw 4: a single Contamination kills you. Adjust your deck to see the risk.</p>
