@@ -465,7 +465,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    **Réglé le 01/12/2026 (accord de Paul sur captures avant / après)** : en plein écran, `ajuster()` (`partage/expliquer.js`) resserre le contenu de la carte
    par pas de 4 % (`--ex-z`, `zoom`, jusqu'à 76 %) tant que la boîte dépasse l'écran ; les boutons gardent leur taille. Un écran qui tient n'est pas touché.
    Rapport sans débordement sur Nemesis, Mage Knight, Puerto Rico, Imperium (FR, EN, 1366×768, 1920×1080, téléphone). Écran le plus serré : Nemesis 3 (76 %).
-4. **Recherche dans l'aide-mémoire** : faite le 02/12/2026 sur les quatre jeux (voir « Recherche dans les tutoriels »). **Accueil pas encore mis à jour** : texte de « Quoi de neuf » à soumettre à Paul, et « À venir » à revoir avec lui.
+4. **Recherche dans l'aide-mémoire** : faite le 02/12/2026 sur les quatre jeux (voir « Recherche dans les tutoriels »). Accueil mis à jour le 02/12/2026 à la demande de Paul : entrée « Quoi de neuf », et « À venir » = schémas interactifs + « Prochain jeu : Spirit Island » (cette seconde ligne est mon choix d'après sa liste, à lui faire confirmer).
 5. **Schémas interactifs** (demande de Paul, 01/12/2026) : **pilote de trois en ligne le 02/12/2026**, un par famille (plan validé par Paul), à faire valider avant de généraliser :
    *pas à pas* = la manche de Nemesis (`'inter': 'pas'`, `'pas'` dans `figures.py` : les textes sont les points de règle de l'étape et la légende) ;
    *valeurs à régler* = « Des Dégâts aux Blessures » de Mage Knight (`"inter": "tranches"` + `"l"` dans `schemas.py` : prédiction, puis tranches dessinées ; Héros seulement, Armure 2 à 5) ;
@@ -484,5 +484,5 @@ Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.
 3. **Kingdom Come** : à voir s'il y a besoin d'un tutoriel, selon le livre de règles.
 4. **Brass Birmingham**.
 
-Rien de cela n'est annoncé sur l'accueil tant que Paul ne le demande pas.
+Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À venir » (02/12/2026, à confirmer par Paul) ; ne pas annoncer les autres sans sa demande.
 **Pax Pamir** (automatiser le Wakhan) : Paul le relancera lui-même ; ne pas en parler.

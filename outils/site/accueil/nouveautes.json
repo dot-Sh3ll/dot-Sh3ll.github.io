@@ -3,6 +3,11 @@
  "neuf": [
   {
    "date": "2026-12-02",
+   "fr": "<b>Recherche dans l'aide-mémoire</b> de Nemesis, Mage Knight, Puerto Rico et Imperium : tapez un mot, il ne reste que les règles qui en parlent.",
+   "en": "<b>Search in the reference tabs</b> of Nemesis, Mage Knight, Puerto Rico and Imperium: type a word, and only the rules that mention it remain."
+  },
+  {
+   "date": "2026-12-02",
    "lien": "imperium/#expliquer",
    "fr": "<b>Imperium Antique</b> : le mode « Expliquer le jeu » est en ligne. Présentez le jeu à la table en 11 écrans : ce qu'il faut dire, les pièges à signaler, et ce qui peut attendre la partie.",
    "en": "<b>Imperium: Classics</b>: the \"Teach the game\" mode is live. Present the game at the table in 11 screens: what to say, the pitfalls to flag, and what can wait until the game is under way."
@@ -49,8 +54,12 @@
  ],
  "avenir": [
   {
-   "fr": "<b>Recherche dans l'aide-mémoire</b>, comme dans les tutoriels (Nemesis, Puerto Rico, Imperium, Mage Knight).",
-   "en": "<b>Search in the reference tabs</b>, as in the tutorials (Nemesis, Puerto Rico, Imperium, Mage Knight)."
+   "fr": "<b>Schémas interactifs</b> dans les tutoriels : pas à pas, valeurs à régler, zones à toucher. Trois sont déjà à l'essai (Nemesis, Mage Knight, Imperium).",
+   "en": "<b>Interactive diagrams</b> in the tutorials: step by step, values to adjust, areas to tap. Three are already being tried out (Nemesis, Mage Knight, Imperium)."
+  },
+  {
+   "fr": "<b>Prochain jeu : Spirit Island.</b>",
+   "en": "<b>Next game: Spirit Island.</b>"
   }
  ]
 }
