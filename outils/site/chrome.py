@@ -58,7 +58,7 @@ TASSE = ('<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><g 
 css = ""  # styles de la barre : commun/composants.css (lien posé par commun.py)
 bar = f"""<header class="sitehead">
 <div class="sh-in">
-<a class="sh-brand" href="../" aria-label="{home_aria}"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"><img class="sh-icone" src="../img/logo/icone.svg" alt="" width="42" height="42"><span class="sh-text" aria-hidden="true">Less Rules,<br>More Play</span></a>
+<a class="sh-brand" href="../" aria-label="{home_aria}"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
 <div class="sh-act">
 <div class="sh-lang" role="group" aria-label="Langue / Language">{lang_items}</div>
 <span class="sh-sep" aria-hidden="true"></span>

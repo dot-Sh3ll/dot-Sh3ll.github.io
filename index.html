@@ -63,9 +63,6 @@ a{color:inherit}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:80px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
 .brand .logo{display:block;width:62px;height:62px;border-radius:12px}
-.brand .icone,.brand-text{display:none}
-.brand .icone{width:42px;height:42px;border-radius:10px}
-.brand-text{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.12;white-space:normal}
 .top-actions{display:flex;align-items:center;gap:22px}
 .lang{display:inline-flex;gap:18px}
 .lang a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;font:600 15px/18px var(--body);letter-spacing:.02em;color:var(--ink);border-bottom:2px solid transparent}
@@ -194,7 +191,7 @@ footer p{margin:0 0 6px}
 
 @media (max-width:640px){
   .topbar .wrap{height:64px}
-  .brand .logo{display:none}.brand .icone,.brand-text{display:block}
+  .brand .logo{width:50px;height:50px;border-radius:10px}
   .top-actions{gap:14px}.lang{gap:14px}.sep{height:24px}
   .kofi .kofi-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .kofi{width:44px;justify-content:center;margin:0 -8px 0 -6px}.kofi svg{display:block}
@@ -203,7 +200,6 @@ footer p{margin:0 0 6px}
   .pdf{grid-template-columns:1fr}.pdf .dl{justify-content:center}
   .sec-head{flex-direction:column;gap:2px}
 }
-@media (max-width:360px){.brand-text{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <!--pwa-->
@@ -223,7 +219,7 @@ footer p{margin:0 0 6px}
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Less Rules, More Play"><img class="logo" src="img/logo/logo.svg" alt="" width="62" height="62"><img class="icone" src="img/logo/icone.svg" alt="" width="42" height="42"><span class="brand-text" aria-hidden="true">Less Rules,<br>More Play</span></a>
+    <a class="brand" href="./" aria-label="Less Rules, More Play"><img class="logo" src="img/logo/logo.svg" alt="" width="62" height="62"></a>
     <div class="top-actions">
       <div class="lang" role="group" aria-label="Language">
 <!--langs-->

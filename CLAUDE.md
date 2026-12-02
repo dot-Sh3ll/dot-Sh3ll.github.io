@@ -63,7 +63,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Logo** : `img/logo/logo.svg` (carré jaune « Less Rules, More Play ») et `img/logo/icone.svg` (monogramme « mp ») ; icônes PWA et favicon
   (`icons/`) tirées de `icone.svg`. Jaune du logo `#ffbe04` = `--site-gold` (`commun/tokens.css`) et `--gold` de l'accueil.
 - **Barre du haut** (accueil : `index.html` ; applis : `chrome.py` + `commun/composants.css`, même dessin) : logo complet à gauche (62 px, barre 80 px) ;
-  sur téléphone (≤ 640 px) icône « mp » + « Less Rules, More Play » sur deux lignes en Fraunces (masqué ≤ 360 px). À droite : FR · EN soulignés en jaune,
+  sur téléphone (≤ 640 px) le même logo complet en 50 px (demande de Paul, 02/12/2026 : le monogramme « mp » est réservé aux icônes, favicon et PWA ; plus d'icône ni de texte dans la barre). À droite : FR · EN soulignés en jaune,
   trait de 2 px, « Offrir un café » + tasse SVG à droite (tasse seule sur téléphone, `TASSE` dans `chrome.py`). `--sitehead-h` : 81 px, 65 px sur téléphone.
 - **Polices hors applis** : titres en Fraunces 600 (italique dans `commun/polices/fraunces-italic-*`), texte Figtree. Les applis gardent leurs polices et thèmes.
 - **Accueil** : titre « Apprenez le jeu *en jouant*. » ; sous l'accroche, les cartes « Quoi de neuf » et « À venir » (30/11/2026, à la place des quatre atouts) ; recherche + menu « Tous les jeux » (`<select id="jeu">`, remplace les boutons par jeu ; `?jeu=` marche
