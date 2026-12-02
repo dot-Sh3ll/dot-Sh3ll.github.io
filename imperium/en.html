@@ -1615,12 +1615,12 @@ const STEPS=[
 {id:'epuiser',b:1,pos:2,src:[['tour','epuiser','lorsque','lab-jetons']],sc:[['tour',1]],n:['deuxfois']},
 {id:'gagner',b:1,pos:6,src:[['bases','gagner']],quiz:[['marche',0]]},
 {id:'nettoyage',b:1,pos:3,src:[['deck','intro','n1','n2','n3','n4','conseil']],ref:[['deck','suivant']],quiz:[['deck',0]],sc:[['marche',1]],n:['cinq']},
-{id:'melanger',b:1,pos:4,src:[/* fragment ['bases','deck'] retiré le 02/12/2026 (Paul : texte trop long, redondant avec l'introduction et la liste) */['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible'/* 'lab-deck' retiré le 02/12/2026 (Paul) */]],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
+{id:'melanger',b:1,pos:4,src:[/* fragment ['bases','deck'] retiré le 02/12/2026 (Paul : texte trop long, redondant avec l'introduction et la liste) */['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible'/* 'lab-deck' retiré le 02/12/2026 (Paul) */]],quiz:[['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
 {id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
 {id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
 {id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3']],ref:[['resoudre','p4']],quiz:[['resoudre',1]]},
 {id:'couts',b:2,pos:5,src:[['resoudre','p5','p6','p7','p8','p9']],quiz:[['resoudre',0]],sc:[['tour',2]]},
-{id:'choisir',b:2,pos:5,src:[['resoudre','choisir','tous','attaques']],quiz:[['resoudre',2]],n:['choisir']},
+{id:'choisir',b:2,pos:5,src:[['resoudre','choisir','tous','attaques']],n:['choisir']},
 {id:'gratuite',b:2,pos:2,src:[['tour','gratuite','gagner']],quiz:[['tour',2]]},
 {id:'resoudre-seul',b:2,pos:5,src:[],lab:'c3'},
 {id:'acquerir',b:3,pos:6,src:[['marche','intro','acq','lab-marche']],sc:[['marche',0]]},
@@ -1633,12 +1633,12 @@ const STEPS=[
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
 {id:'zone-seul',b:4,pos:2,src:[],lab:'c5'},
-{id:'solstice',b:5,pos:7,src:[['solstice','intro','s1','s2','s3','s4','s7','ensuite']],ref:[['solstice','s5','s6']],quiz:[['solstice',0],['solstice',1]],sc:[['manche',2]]},
+{id:'solstice',b:5,pos:7,src:[['solstice','intro','s1','s2','s3','s4','s7','ensuite']],ref:[['solstice','s5','s6']],quiz:[['solstice',1]],sc:[['manche',2]]},
 {id:'familles',b:5,pos:10,src:[['solstice','familles']],n:['familles']},
 {id:'gloire',b:5,pos:2,src:[['bases','ren']],ref:[['gloire','gloire']],sc:[['manche',0]]},
 {id:'roi',b:5,pos:2,src:[],ref:[['gloire','rdr']],n:['roi']},
 {id:'manche-seule',b:5,pos:10,src:[],lab:'c6'},
-{id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],quiz:[['fin',0]],sc:[['manche',1]]},
+{id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],sc:[['manche',1]]},
 {id:'effondrement',b:6,pos:8,src:[['fin','eff']],quiz:[['fin',1]]},
 {id:'compter',b:6,pos:8,src:[['cartes','points'],['fin','compter','lab-cnt'/* 'lab-score' retiré */]],sc:[['decouvrir',2]],n:['progres']},
 {id:'decompte-seul',b:6,pos:8,src:[],lab:'c7'},
@@ -1686,6 +1686,8 @@ IMP=(()=>{
  if(!store.vIns){delete store.q['instabilites:q0'];store.vIns=1;save()}
  /* 02/12/2026, 22 h (Paul : question trop évidente) : question neuve `jouee` retirée de l'étape instabilites, qui se termine de nouveau à la lecture ; réponse effacée une fois (store.vSimple). */
  if(!store.vSimple){delete store.q['instabilites:q0'];store.vSimple=1;save()}
+ /* 02/12/2026, 22 h 13 (Paul : retirer les questions qui vont de soi ou qui se répètent ; « le but, c'est de voir si la personne a compris une fois ») : melanger (deck vide en plein tour : même question que la situation), decompte (tours restants : idem), solstice (Épuiser pendant le Solstice : idem), choisir (« tous les autres joueurs » : va de soi). Réponses des questions restantes recopiées à leur nouveau rang, une fois (store.vAlleg). */
+ if(!store.vAlleg){const q=store.q,mv=(a,b)=>{if(q[a]!==undefined)q[b]=q[a];else delete q[b];delete q[a]};mv('melanger:q2','melanger:q1');mv('melanger:q3','melanger:q2');mv('melanger:q4','melanger:q3');delete q['decompte:q1'];mv('solstice:q2','solstice:q1');mv('choisir:q1','choisir:q0');store.vAlleg=1;save()}
  if(!store.vCalc){delete store.q['compter:q0'];store.vCalc=1;save()}
  if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;

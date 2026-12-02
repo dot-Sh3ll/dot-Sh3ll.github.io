@@ -1796,23 +1796,23 @@ PARC.rap={
    Titres, introductions et pièges : contenu/<langue>/parcours.js. Ne pas réordonner les points de règle ni les questions de chapitres.js sans mettre STEPS à jour. */
 const STEPS=[
 {id:'but',b:0,pos:0,src:[['but',[1,2]]],quiz:[['but',0],['n','but']]},
-{id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]],quiz:[['but',1]]},
-{id:'tour',b:1,pos:1,src:[['tour',[0,1,2,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
+{id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]]},
+{id:'tour',b:1,pos:1,src:[['tour',[0,1,2,4]]],cas:[['tour',0]]},
 {id:'tour-montre',b:1,pos:13,src:[],lab:'tm'},
-{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['n','cafe']],quiz:[['paysan',0],['paysan',1]]},
+{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['n','cafe']],quiz:[['paysan',0]]},
 {id:'recruteur',b:1,pos:3,src:[['recruteur',[0,1,2,3]]],ref:[['recruteur',[4]]],html:['recruteur'],cas:[['recruteur',0],['recruteur',1],['n','portrait']],quiz:[['recruteur',0]]},
 {id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],cas:[['recruteur',2]],quiz:[['recruteur',1]]},
-{id:'producteur',b:1,pos:5,src:[['producteur',[0,1,2,3,4]]],ref:[['producteur',[5,6]]],html:['but','producteur'],lab:'prod',cas:[['producteur',0],['producteur',1],['producteur',2]],quiz:[['producteur',0],['producteur',1],['but',2]]},
-{id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
+{id:'producteur',b:1,pos:5,src:[['producteur',[0,1,2,3,4]]],ref:[['producteur',[5,6]]],html:['but','producteur'],lab:'prod',cas:[['producteur',0],['producteur',1],['producteur',2]],quiz:[['but',2]]},
+{id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['n','reste']]},
 {id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
 {id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],cas:[['batisseur',0]],quiz:[['batisseur',0]]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
-{id:'tuile',b:2,pos:0,src:[['bat',[2,3,4]]],ref:[['bat',[0,1,6]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
+{id:'tuile',b:2,pos:0,src:[['bat',[2,3,4]]],ref:[['bat',[0,1,6]]],html:['bat'],cas:[['bat',1]],quiz:[['bat',1]]},
 {id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
 {id:'marchand',b:3,pos:8,src:[['marchand',[0,1,5]]],ref:[['marchand',[6]]],cas:[['n','rien']],quiz:[['marchand',0]]},
 {id:'maison',b:3,pos:9,src:[['marchand',[2,3,4]]],lab:'trade',cas:[['marchand',0],['marchand',2]]},
-{id:'aventurier',b:3,pos:1,src:[['aventurier',[0,1,3]]],ref:[['aventurier',[2]]],cas:[['aventurier',0]],quiz:[['aventurier',0]]},
+{id:'aventurier',b:3,pos:1,src:[['aventurier',[0,1,3]]],ref:[['aventurier',[2]]],cas:[['aventurier',0]]},
 {id:'marchand-seul',b:3,pos:13,src:[],lab:'c4'},
 {id:'capitaine',b:4,pos:10,src:[['capitaine',[0,1,4,6]]],ref:[['capitaine',[7]]],cas:[['capitaine',3],['n','maximum']],quiz:[['capitaine',0],['capitaine',1]]},
 {id:'navires',b:4,pos:10,src:[['capitaine',[2,3,5]]],lab:'ship',cas:[['capitaine',0],['capitaine',1],['capitaine',2]]},
@@ -1824,7 +1824,7 @@ const STEPS=[
 {id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['marchand',1]],quiz:[['marchand',1]]},
 {id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],quiz:[['petits',1],['stockage',1]]},
 {id:'domaine-seul',b:5,pos:13,src:[],lab:'c6'},
-{id:'fin',b:6,pos:12,src:[['fin',[0,3]]],ref:[['fin',[1,2]]],cas:[['fin',0]],quiz:[['fin',0]]},
+{id:'fin',b:6,pos:12,src:[['fin',[0,3]]],ref:[['fin',[1,2]]],cas:[['fin',0]]},
 {id:'grands',b:6,pos:12,src:[['grands',[1,2,3]]],ref:[['grands',[0]]],cas:[['grands',0]]},
 {id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],quiz:[['fin',1]]},
 {id:'decompte',b:6,pos:12,src:[['fin',[5]]],ref:[['fin',[4]]],cas:[['fin',1]]},
@@ -2042,6 +2042,8 @@ if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
 /* 02/12/2026 (Paul : « Quelle même situation ? ») : cas « Même situation avec un Petit Entrepôt occupé » de l'étape entrepots réécrit en situation complète (PARC.q['petit-ent']) ; ancienne réponse effacée une fois (ST.vEnt). */
 if(!ST.vEnt){delete ST.q['entrepots:c0'];ST.vEnt=1;saveST()}
 if(!ST.vCalc){delete ST.q['carrieres:q1'];delete ST.q['carrieres:q2'];ST.vCalc=1;saveST()}
+/* 02/12/2026, 22 h 13 (Paul : retirer les questions qui vont de soi ou qui se répètent ; « le but, c'est de voir si la personne a compris une fois ») : domaine (1 ouvrier par demi-cercle), tour (personnage déjà pris), paysan (qui renouvelle), producteur (Raffinerie et moment du bonus : redites des cas), fin-du-tour (Pesos et Gouverneur : repris par la question « reste »), tuile (Port sans ouvrier : dit à l'étape grands), aventurier (les autres ne font rien), fin (jetons PV : même règle que le cas). Réponses des questions restantes recopiées à leur nouveau rang, une fois (ST.vAlleg). */
+if(!ST.vAlleg){const q=ST.q,mv=(a,b)=>{if(q[a]!==undefined)q[b]=q[a];else delete q[b];delete q[a]};['domaine:q0','tour:q0','paysan:q1','aventurier:q0','fin:q0'].forEach(k=>delete q[k]);mv('producteur:q2','producteur:q0');delete q['producteur:q1'];mv('fin-du-tour:q2','fin-du-tour:q0');delete q['fin-du-tour:q1'];mv('tuile:c1','tuile:c0');ST.vAlleg=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}

@@ -105,7 +105,6 @@ e:{
 }};
 PARC.q={
 couloir:{q:`An Adult has 1 Hit in your Room. It goes into a Corridor. What happens to its Hit?`,o:[`It keeps it until it comes back into a Room`,`It is discarded: in a Corridor, an Intruder does not keep its wounds`,`It is doubled: the next Hit kills it`],a:1,w:`Intruders in Corridors do not keep their wounds: a wounded Intruder that goes into a Corridor discards its Hit markers.`},
-effet:{q:`You are in a discovered Room, with no Intruder. What does it take to get its effect?`,o:[`Nothing: the effect applies as soon as you enter`,`Performing the Use the Room Action: it is what resolves the effect`,`Waiting for the Event Phase`],a:1,w:`Using a Room is an Action: the Use the Room Action is what resolves its effect.`},
 deux:{q:`You have performed a first Action and no other tempts you. Can you end your Turn after a single Action?`,o:[`Yes, the second Action is optional`,`No: you must perform 2 Actions; the second may be Pass`,`Yes, by discarding 1 card`],a:1,w:`You must perform 2 Actions. If you want or can perform no other, you perform the Pass Action.`}};
 /*rap*/
 /* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */

@@ -359,14 +359,14 @@ const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd
    src = points de règle affichés, ref = points gardés en référence (repliés), faq = précisions (repliées), cas / quiz = [chapitre, rang],
    pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
 const STEPS=[
-{id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
+{id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1]]},
 {id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]]},
 {id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
 {id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['n','deux']]},
 {id:'payer-jouer',de:'deux-actions',b:1,pos:1,src:[['actions',[5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['objets',0]]},
 {id:'explorer',b:1,pos:1,src:[['deplacement',[0,2,3,4]]],ref:[['deplacement',[5,6]]],faq:['deplacement'],cas:[['deplacement',1]],quiz:[['deplacement',0]]},
 {id:'jet-de-bruit',b:1,pos:1,lab:'bruit',src:[['bruit',[0,1,2]]],faq:['bruit'],quiz:[['bruit',1]]},
-{id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
+{id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],quiz:[['manche',0],['actions',1]]},
 {id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
 {id:'evenement',b:2,pos:5,src:[['sac',[0,1,2]]],ref:[['sac',[3,4]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
@@ -382,13 +382,13 @@ const STEPS=[
 {id:'rencontre',b:3,pos:3,src:[],lab:'rencontre'},
 {id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
 {id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
-{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]],quiz:[['rafale',0]]},
+{id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]]},
 {id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]]]/* ['ceinture',[5]] (les trois jetons de la ceinture) retiré, passé en référence de « ceinture-tactique » (Paul, 02/12/2026) */,ref:[['rafale',[5]]],quiz:[['n','couloir']]},
 {id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0]]},/* ['reine',1] et ['sac',1] retirés (Paul, 02/12/2026 : contenu du sac à ne pas apprendre par cœur) */
 {id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
 {id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]]],ref:[['plateau',[7]],['bruit',[5]]],faq:['plateau'],quiz:[['plateau',2]]},
-{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles'],quiz:[['n','effet']]},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles']},
 {id:'feu-panne',b:5,pos:8,src:[['marqueurs',[[0,1],2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
 {id:'complexe-seul',b:5,pos:8,src:[],lab:'complexe'},
 {id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2]]],quiz:[['contamination',0]]},
@@ -451,6 +451,8 @@ if(!ST.vObj){delete ST.q['objectif:c0'];ST.vObj=1;saveST()}
 if(!ST.vMat3){['devant-vous:q0','devant-vous:q1','compte-tours:q0','reactions:q1','grenade:c0'].forEach(k=>delete ST.q[k]);ST.vMat3=1;saveST()}
 /* 02/12/2026, 22 h (Paul : questions trop évidentes) : questions neuves `droite` (devant-vous) et `avance` (compte-tours) retirées, ces deux étapes se terminent de nouveau à la lecture ; réponses effacées une fois (ST.vSimple). */
 if(!ST.vSimple){['devant-vous:q0','compte-tours:q0'].forEach(k=>delete ST.q[k]);ST.vSimple=1;saveST()}
+/* 02/12/2026, 22 h 13 (Paul : retirer les questions qui vont de soi ou qui se répètent ; « le but, c'est de voir si la personne a compris une fois ») : cadre (les trois sorties), fin-de-tour (recycleur actif), la-rafale (1 touche par Adulte, déjà dans le cas), utiliser-salle (question neuve `effet`) ; réponses effacées une fois (ST.vAlleg). */
+if(!ST.vAlleg){['cadre:q2','fin-de-tour:c0','la-rafale:q0','utiliser-salle:q0'].forEach(k=>delete ST.q[k]);ST.vAlleg=1;saveST()}
 if(!ST.vMat2){['deux-actions:q0','utiliser-salle:q0','utiliser-salle:q1','utiliser-salle:q2'].forEach(k=>delete ST.q[k]);ST.vMat2=1;saveST()}
 /* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
    e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}

@@ -105,7 +105,6 @@ e:{
 }};
 PARC.q={
 couloir:{q:`Un Adulte porte 1 touche dans votre salle. Il part dans un couloir. Que devient sa touche ?`,o:[`Il la garde jusqu'à son retour dans une salle`,`Elle est défaussée : dans un couloir, un Intrus ne garde pas ses blessures`,`Elle est doublée : il meurt à la prochaine touche`],a:1,w:`Les Intrus des couloirs ne gardent pas leurs blessures : un Intrus blessé qui va dans un couloir défausse ses cubes de touches.`},
-effet:{q:`Vous êtes dans une salle déjà découverte, sans Intrus. Que faut-il pour profiter de son effet ?`,o:[`Rien : l'effet s'applique dès que vous entrez`,`Faire l'action de salle : c'est elle qui résout l'effet`,`Attendre la phase Événement`],a:1,w:`Utiliser une salle est une action : c'est l'action de salle qui résout son effet.`},
 deux:{q:`Vous avez fait une première action et aucune autre ne vous tente. Pouvez-vous finir votre tour avec une seule action ?`,o:[`Oui, la seconde action est facultative`,`Non : vous devez faire 2 actions ; la seconde peut être Passer`,`Oui, en défaussant 1 carte`],a:1,w:`Vous devez faire 2 actions. Si vous n'en voulez ou n'en pouvez aucune autre, vous faites l'action Passer.`}};
 /*rap*/
 /* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */

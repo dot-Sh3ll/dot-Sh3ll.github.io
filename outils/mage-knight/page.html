@@ -511,7 +511,7 @@ const APPROOT=document.getElementById("app-tuto");const $=s=>APPROOT.querySelect
 const SLUG=['but','cartes','mana','tour','mouvement','interaction','combat','blessures','niveaux','manche','journuit','unites','elements','capacites','plusieurs','sorts','artefacts','habites','aventures','cites','jcj','coop','solo','legion-sites','legion-ennemis','legion-unites','volkare','tezla-factions','tezla-chefs','glossaire','epineux'];
 const STEPS=[
 {id:'but',c:0,src:[['but',[0,2,3]],['solo',[1]]],ref:[['solo',[0]]],quiz:['solo:1']},
-{id:'devant-vous',c:1,src:[['but',[1]],['cartes',[0]],['mana',[0]]],quiz:['but:1']},
+{id:'devant-vous',c:1,src:[['but',[1]],['cartes',[0]],['mana',[0]]]},
 {id:'tour-montre',c:1,src:[],cases:['x-tour'],quiz:['n:ordre']},
 {id:'jouer-cartes',c:1,src:[['cartes',[1,2,3]],['tour',[5]]],ref:[['tour',[4]]],cases:['m-cartes'],quiz:['cartes:0']},
 {id:'mana-source',c:1,src:[['mana',[1,2,5]]],faq:[['mana',[1,2]]],cases:['m-mana'],quiz:['mana:0']},
@@ -551,7 +551,7 @@ const STEPS=[
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2]]],ref:[['sorts',[3,4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
 {id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
-{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','epineux:6','epineux:10']},
+{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','epineux:10']},
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
 {id:'carte-seule',c:6,src:[],cases:['c7']},
 {id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite']},
@@ -754,7 +754,7 @@ const LEG=COURSE.slice(),O={},QS={};
 LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
 /* 02/12/2026 (Paul) : questions sur ce qui est imprimé sur le matériel (plateau Jour/Nuit, cartes de Description, Cités, jetons Niveau, carte de Score), retirées. */
-const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score',
+const RETIREES=new Set([/* 02/12/2026, 22 h 13 (Paul : questions qui vont de soi ou se répètent) */'but:1','epineux:6','journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score',
  /* 02/12/2026 (Paul) : questions de l'Unité Résistante peu claires, remplacées par n:resist-7 et n:resist-4 */ 'unites:0','unites:1',
  /* 02/12/2026 (Paul) : question « 2 Boucliers… quels bonus ? » peu explicite, remplacée par n:cite-bonus */ 'cites:1']);
 {const phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
