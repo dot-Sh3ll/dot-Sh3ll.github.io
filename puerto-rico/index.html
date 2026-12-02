@@ -355,10 +355,6 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=3ebbe82f">
-<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -371,6 +367,10 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=5d22113d">
+<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -1763,10 +1763,11 @@ if(!CH.some(c=>c.id===h)){const t=LS.get('pr1897-tab','learn');tab(document.getE
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
  chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
- ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur};
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ aide:{racine:()=>$('#aide'),entier:'.bcard',ignorer:'.filters2',onglet:n=>tab(n==='aide'?'aide':'learn')}};
 })();
 </script>
-<script src="../commun/recherche.js?v=2fd6db308a" defer></script>
+<script src="../commun/recherche.js?v=f299d66fdb" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Ravensburger ni alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Règles résumées d'après le livret de règles français.</footer>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>

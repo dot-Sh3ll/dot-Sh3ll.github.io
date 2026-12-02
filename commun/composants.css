@@ -79,21 +79,21 @@ html{scroll-padding-top:calc(var(--sitehead-h) + 8px)}
    #lrmp-rech : le champ et la liste des chapitres trouvés, dans la colonne du sommaire ; #lrmp-rech-zone : les résultats, puis la barre
    des occurrences. Les identifiants (posés par le script) font passer ces règles devant celles des applis (« #side-nav button »…).
    Couleurs : celles de l'appli (--surface ou --panel, --sunk, --line, --ink, --muted, --app-accent), réglables par --rech-*. */
-#lrmp-rech,#lrmp-rech-zone{--rs:var(--rech-surface,var(--surface,var(--panel,#fff)));--rk:var(--rech-sunk,var(--sunk,rgba(127,127,127,.14)));--rl:var(--rech-line,var(--line,rgba(127,127,127,.4)));
+#lrmp-rech,#lrmp-rech-zone,#lrmp-rech-aide{--rs:var(--rech-surface,var(--surface,var(--panel,#fff)));--rk:var(--rech-sunk,var(--sunk,rgba(127,127,127,.14)));--rl:var(--rech-line,var(--line,rgba(127,127,127,.4)));
   --ri:var(--rech-ink,var(--ink,inherit));--rm:var(--rech-muted,var(--muted,inherit));--ra:var(--rech-accent,var(--app-accent,var(--accent,var(--gold,currentColor))));
   --rai:var(--rech-accent-ink,var(--app-accent-ink,var(--accent-ink,#fff)));--rd:var(--rech-display,var(--display,var(--f-display,inherit)))}
-#lrmp-rech{margin:0 0 10px;min-width:0}
-#lrmp-rech .lrmp-rech-champ{position:relative;display:flex;align-items:center;margin:0}
-#lrmp-rech .lrmp-rech-champ svg{position:absolute;left:12px;color:var(--rm);pointer-events:none}
-#lrmp-rech .lrmp-rech-champ input{flex:1;width:100%;min-width:0;min-height:40px;margin:0;padding:7px 38px;border:1px solid var(--rl);border-radius:var(--rayon-pilule);background:var(--rs);color:var(--ri);font:inherit;font-size:16px;line-height:1.2;box-shadow:none;-webkit-appearance:none;appearance:none}
-#lrmp-rech .lrmp-rech-champ input::placeholder{color:var(--rm);opacity:1}
-#lrmp-rech .lrmp-rech-champ input::-webkit-search-cancel-button{display:none}
-#lrmp-rech .lrmp-rech-champ input:focus{outline:2px solid var(--ra);outline-offset:1px;border-color:var(--ra)}
-#lrmp-rech button.lrmp-rech-x{position:absolute;right:4px;display:grid;place-items:center;width:32px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--rm);font:400 22px/1 var(--font-ui);cursor:pointer}
-#lrmp-rech button.lrmp-rech-x:hover{background:var(--rk);color:var(--ri)}
-#lrmp-rech button.lrmp-rech-x[hidden]{display:none}
-#lrmp-rech .lrmp-rech-bilan{margin:10px 6px 4px;font-size:13px;line-height:1.3;color:var(--rm)}
-#lrmp-rech .lrmp-rech-bilan:empty{display:none}
+#lrmp-rech,#lrmp-rech-aide{margin:0 0 10px;min-width:0}
+#lrmp-rech .lrmp-rech-champ,#lrmp-rech-aide .lrmp-rech-champ{position:relative;display:flex;align-items:center;margin:0}
+#lrmp-rech .lrmp-rech-champ svg,#lrmp-rech-aide .lrmp-rech-champ svg{position:absolute;left:12px;color:var(--rm);pointer-events:none}
+#lrmp-rech .lrmp-rech-champ input,#lrmp-rech-aide .lrmp-rech-champ input{flex:1;width:100%;min-width:0;min-height:40px;margin:0;padding:7px 38px;border:1px solid var(--rl);border-radius:var(--rayon-pilule);background:var(--rs);color:var(--ri);font:inherit;font-size:16px;line-height:1.2;box-shadow:none;-webkit-appearance:none;appearance:none}
+#lrmp-rech .lrmp-rech-champ input::placeholder,#lrmp-rech-aide .lrmp-rech-champ input::placeholder{color:var(--rm);opacity:1}
+#lrmp-rech .lrmp-rech-champ input::-webkit-search-cancel-button,#lrmp-rech-aide .lrmp-rech-champ input::-webkit-search-cancel-button{display:none}
+#lrmp-rech .lrmp-rech-champ input:focus,#lrmp-rech-aide .lrmp-rech-champ input:focus{outline:2px solid var(--ra);outline-offset:1px;border-color:var(--ra)}
+#lrmp-rech button.lrmp-rech-x,#lrmp-rech-aide button.lrmp-rech-x{position:absolute;right:4px;display:grid;place-items:center;width:32px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--rm);font:400 22px/1 var(--font-ui);cursor:pointer}
+#lrmp-rech button.lrmp-rech-x:hover,#lrmp-rech-aide button.lrmp-rech-x:hover{background:var(--rk);color:var(--ri)}
+#lrmp-rech button.lrmp-rech-x[hidden],#lrmp-rech-aide button.lrmp-rech-x[hidden]{display:none}
+#lrmp-rech .lrmp-rech-bilan,#lrmp-rech-aide .lrmp-rech-bilan{margin:10px 6px 4px;font-size:13px;line-height:1.3;color:var(--rm)}
+#lrmp-rech .lrmp-rech-bilan:empty,#lrmp-rech-aide .lrmp-rech-bilan:empty{display:none}
 #lrmp-rech .lrmp-rech-chaps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
 #lrmp-rech .lrmp-rech-chaps li{margin:0;padding:0}
 #lrmp-rech .lrmp-rech-chaps button{display:flex;gap:9px;align-items:baseline;width:100%;min-height:0;margin:0;padding:6px 8px;border:0;border-radius:var(--rayon-s);background:transparent;box-shadow:none;color:var(--ri);font:inherit;font-size:15px;font-weight:400;line-height:1.3;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer}
@@ -104,7 +104,7 @@ html{scroll-padding-top:calc(var(--sitehead-h) + 8px)}
 #lrmp-rech .lrmp-rech-nb{flex:none;min-width:22px;padding:1px 6px;border-radius:var(--rayon-pilule);background:var(--rk);color:var(--ri);font-size:12px;font-weight:700;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums}
 #lrmp-rech .lrmp-rech-chaps button.on .lrmp-rech-num{color:inherit}
 #lrmp-rech .lrmp-rech-chaps button.on .lrmp-rech-nb{background:color-mix(in srgb,var(--rai) 22%,transparent);color:inherit}
-#lrmp-rech button:focus-visible,#lrmp-rech-zone button:focus-visible{outline:2px solid var(--ra);outline-offset:2px}
+#lrmp-rech button:focus-visible,#lrmp-rech-zone button:focus-visible,#lrmp-rech-aide button:focus-visible{outline:2px solid var(--ra);outline-offset:2px}
 #lrmp-rech-zone{min-width:0}
 #lrmp-rech-zone .lrmp-rech-res{max-width:760px;padding:26px 0 90px;color:var(--ri)}
 #lrmp-rech-zone .lrmp-rech-t{margin:0 0 4px;font-family:var(--rd);font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.2;color:var(--ri);text-wrap:balance}
@@ -135,6 +135,12 @@ html{scroll-padding-top:calc(var(--sitehead-h) + 8px)}
 #lrmp-rech-zone .lrmp-rech-p:hover button.lrmp-rech-v,#lrmp-rech-zone button.lrmp-rech-v:hover{background:var(--ra);border-color:var(--ra);color:var(--rai)}
 #lrmp-rech-zone button.lrmp-rech-suite{display:block;width:auto;min-height:var(--cible-compacte);margin:22px auto 0;padding:8px 18px;border:1px solid var(--rl);border-radius:var(--rayon-pilule);background:var(--rs);box-shadow:none;color:var(--ri);font:inherit;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer}
 #lrmp-rech-zone button.lrmp-rech-suite:hover{border-color:var(--ra)}
+/* aide-mémoire filtré sur place : le champ sous le titre, ce qui ne contient pas le mot est masqué, pont entre les deux recherches */
+#lrmp-rech-aide{max-width:520px;margin:14px 0 18px}
+.lrmp-rech-h{display:none!important}
+button.lrmp-rech-pont{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:36px;margin:10px 0 0;padding:6px 14px;border:1px solid var(--rl,var(--line,rgba(127,127,127,.4)));border-radius:var(--rayon-pilule);background:transparent;box-shadow:none;color:var(--ra,var(--app-accent,currentColor));font:inherit;font-size:14.5px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.3;text-align:left;cursor:pointer}
+button.lrmp-rech-pont:hover{border-color:var(--ra,var(--app-accent,currentColor));background:transparent}
+button.lrmp-rech-pont[hidden]{display:none}
 /* les mots trouvés : surligneur jaune, lisible dans les thèmes clairs et sombres */
 mark.lrmp-rech-m{background:#ffe066;color:#1c1606;border-radius:2px;padding:1px 0;margin:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.lrmp-rech-m.lrmp-rech-ma{background:#ff9f1c}
@@ -163,3 +169,47 @@ mark.lrmp-rech-m.lrmp-rech-ma{background:#ff9f1c}
 /* ---------- règles générales ---------- */
 @media print{.sitehead,.lrmp-onglets,.lrmp-fiches,#lrmp-rech,#lrmp-rech-zone{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- schémas interactifs des tutoriels (commun/schemas.js) ----------
+   Couleurs de l'appli : --ink, --muted, --line, --surface ou --panel, --app-accent ; réglables par --inter-*. */
+figure[data-inter]{--ia:var(--inter-accent,var(--app-accent,var(--accent,currentColor)));--iai:var(--inter-accent-ink,var(--app-accent-ink,var(--accent-ink,#fff)));
+  --il:var(--inter-line,var(--line,rgba(127,127,127,.4)));--im:var(--inter-muted,var(--muted,inherit));--is:var(--inter-surface,var(--surface,var(--panel,transparent)));
+  --ibon:var(--inter-ok,var(--ok,var(--good,#2c7a3f)));--imal:var(--inter-ko,var(--bad,#b3372f))}
+figure[data-inter] svg [data-k]{transition:opacity .18s}
+figure.lrmp-inter-on svg [data-k]:not(.on){opacity:.22}
+figure[data-inter] svg [data-z]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+figure[data-inter] svg [data-z]:focus-visible{outline:2px solid var(--ia);outline-offset:3px}
+figure[data-inter] svg [data-z].on>rect{stroke-width:2.5}
+@media (hover:hover){figure[data-inter] svg [data-z]:hover>rect{stroke-width:2.5}}
+.lrmp-inter{margin:10px 0 2px;font-size:15.5px;line-height:1.5}
+.lrmp-inter-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lrmp-inter button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:38px;margin:0;padding:6px 14px;border:1px solid var(--il);border-radius:var(--rayon-pilule,999px);background:transparent;box-shadow:none;color:inherit;font:inherit;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none;cursor:pointer}
+.lrmp-inter button:hover:not(:disabled){border-color:var(--ia);background:transparent;color:inherit}
+.lrmp-inter button:disabled{opacity:.4;cursor:default}
+.lrmp-inter button[hidden],.lrmp-inter [hidden]{display:none}
+.lrmp-inter button:focus-visible{outline:2px solid var(--ia);outline-offset:2px}
+.lrmp-inter button.lrmp-inter-go,.lrmp-inter button.lrmp-inter-s{border-color:var(--ia);background:var(--ia);color:var(--iai)}
+.lrmp-inter button.lrmp-inter-go:hover,.lrmp-inter button.lrmp-inter-s:hover:not(:disabled){background:var(--ia);color:var(--iai);filter:brightness(1.06)}
+.lrmp-inter button.lrmp-inter-f{min-width:38px;padding:6px 10px}
+.lrmp-inter button.lrmp-inter-t0{margin-left:auto;border-color:transparent;color:var(--im);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.lrmp-inter-c{font-size:14px;font-variant-numeric:tabular-nums;color:var(--im)}
+.lrmp-inter-x p{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--ia);border-radius:0 var(--rayon-s,6px) var(--rayon-s,6px) 0;background:color-mix(in srgb,var(--ia) 9%,transparent);max-width:none;color:inherit;font-size:inherit}
+.lrmp-inter-x p.lrmp-inter-h{padding:0;border:0;background:none;color:var(--im);font-size:14.5px}
+.lrmp-inter-x p.ok{border-color:var(--ibon);background:color-mix(in srgb,var(--ibon) 12%,transparent)}
+.lrmp-inter-x p.ko{border-color:var(--imal);background:color-mix(in srgb,var(--imal) 10%,transparent)}
+.lrmp-inter-tr{margin-top:14px;padding-top:12px;border-top:1px dashed var(--il)}
+.lrmp-inter-q{margin:0 0 8px;max-width:none;color:inherit;font-size:inherit}
+.lrmp-inter-qq{margin-top:12px}
+.lrmp-inter-r{display:flex;flex-wrap:wrap;gap:10px 22px}
+.lrmp-inter-n{display:inline-flex;align-items:center;gap:8px}
+.lrmp-inter-nl{font-weight:600}
+.lrmp-inter-v{min-width:2ch;text-align:center;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.lrmp-inter-o{display:flex;flex-wrap:wrap;gap:8px}
+.lrmp-inter button.lrmp-inter-ch{min-width:46px;font-size:17px;font-variant-numeric:tabular-nums}
+.lrmp-inter button.lrmp-inter-ch.ok{border-color:var(--ibon);background:var(--ibon);color:#fff}
+.lrmp-inter button.lrmp-inter-ch.ko{border-color:var(--imal);background:var(--imal);color:#fff}
+.lrmp-inter-tg{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px}
+.lrmp-inter-tt{display:inline-flex;align-items:center;gap:3px;padding:5px 6px;border:1px dashed var(--il);border-radius:var(--rayon-s,6px)}
+.lrmp-inter-tt i{display:block;width:18px;height:18px;border-radius:4px;background:var(--imal)}
+.lrmp-inter-tt b{display:grid;place-items:center;width:20px;height:26px;margin-left:5px;border:1.5px solid currentColor;border-radius:4px;color:var(--imal);font-size:13px;line-height:1}
+@media (prefers-reduced-motion:reduce){figure[data-inter] svg [data-k]{transition:none}}

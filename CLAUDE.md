@@ -35,7 +35,7 @@ index.html            accueil, page SOURCE (FR + EN écrits à la main) : on ne 
 en/                   accueil anglais GÉNÉRÉ depuis index.html par seo.py (ne pas modifier) ; de/ : redirection vers /en/
 <appli>/index.html    appli en français ; <appli>/en.html : anglais (même dossier = même jeu)
 commun/               socle partagé : tokens.css (jetons), composants.css (barre du site, onglets, pied, encart fiches, recherche),
-                      polices.css + polices/ (woff2 hébergés, plus de Google Fonts), sauvegarde.js, recherche.js (recherche dans les tutoriels)
+                      polices.css + polices/ (woff2 hébergés, plus de Google Fonts), sauvegarde.js, recherche.js (recherche dans les tutoriels et l'aide-mémoire), schemas.js (schémas interactifs)
 fiches/               PDF à imprimer (nom sans espaces ni accents ; version anglaise à part)
 img/og/               images de partage 1200×630 (og_images.py) ; icons/ : icônes PWA
 sw.js, manifest.webmanifest   PWA ; liste du cache et version écrites par outils/site/sw.py
@@ -160,7 +160,13 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Imperium lit ses étapes dans la page (`window.IMP_TUTO`, posé dans `contenu/<langue>/ateliers.js`) ; Mage Knight repose le champ dans le sommaire à chaque affichage.
 - Après une modification de `commun/recherche.js` : reconstruire les quatre applis (`build.sh`, nouvelle empreinte) puis `seo.py`.
   Après une modification du CSS : `chrome.py` sur chaque appli puis `seo.py` (règle des feuilles communes).
-- Pistes non faites : chercher aussi dans l'aide-mémoire ; à proposer à Paul.
+- **Recherche dans l'aide-mémoire (02/12/2026, choix de Paul : filtre sur place + pont ; Nemesis, Mage Knight, Puerto Rico, Imperium, FR et EN)** : même champ
+  sous le titre de l'onglet Aide-mémoire (`#lrmp-rech-aide`, posé par `recherche.js`). Pendant la frappe, il ne reste que les rubriques qui contiennent
+  le mot (un titre et ce qui le suit, ou le panneau dont il est le premier élément) ; dedans, les passages sans le mot sont masqués (classe `lrmp-rech-h`),
+  sauf si le titre de la rubrique correspond (elle reste entière). Sous le champ : nombre de passages et pont « Aussi dans le tutoriel : n passages » ;
+  dans les résultats du tutoriel : « Aussi dans l'aide-mémoire : n passages ». Chaque `page.html` déclare `LRMP_RECH.aide`
+  (`racine`, `apres?`, `entier?` pour les fiches d'un seul tenant : `.bcard` de Puerto Rico, `.nat` d'Imperium ; `ignorer?` ; `onglet(nom)`).
+  Les filtres propres aux pages (bâtiments de Puerto Rico, mots-clés d'Imperium) restent en place. Rien d'enregistré.
 
 ## Repasse pédagogique, lot 1 (30/11/2026, en ligne ; d'après le document de Paul, lignes MET-1, MET-2, DUR-1, MFT-4, ORD-7)
 
@@ -453,9 +459,14 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    **Réglé le 01/12/2026 (accord de Paul sur captures avant / après)** : en plein écran, `ajuster()` (`partage/expliquer.js`) resserre le contenu de la carte
    par pas de 4 % (`--ex-z`, `zoom`, jusqu'à 76 %) tant que la boîte dépasse l'écran ; les boutons gardent leur taille. Un écran qui tient n'est pas touché.
    Rapport sans débordement sur Nemesis, Mage Knight, Puerto Rico, Imperium (FR, EN, 1366×768, 1920×1080, téléphone). Écran le plus serré : Nemesis 3 (76 %).
-4. **Recherche dans l'aide-mémoire** (demande de Paul, 01/12/2026) : étendre `commun/recherche.js` aux onglets Aide-mémoire des quatre jeux à tutoriel
-   (annoncé dans « À venir » de l'accueil).
-5. **Schémas interactifs** (demande de Paul, 01/12/2026) : ajouter aux dessins des tutoriels des versions interactives des schémas.
+4. **Recherche dans l'aide-mémoire** : faite le 02/12/2026 sur les quatre jeux (voir « Recherche dans les tutoriels »). **Accueil pas encore mis à jour** : texte de « Quoi de neuf » à soumettre à Paul, et « À venir » à revoir avec lui.
+5. **Schémas interactifs** (demande de Paul, 01/12/2026) : **pilote de trois en ligne le 02/12/2026**, un par famille (plan validé par Paul), à faire valider avant de généraliser :
+   *pas à pas* = la manche de Nemesis (`'inter': 'pas'`, `'pas'` dans `figures.py` : les textes sont les points de règle de l'étape et la légende) ;
+   *valeurs à régler* = « Des Dégâts aux Blessures » de Mage Knight (`"inter": "tranches"` + `"l"` dans `schemas.py` : prédiction, puis tranches dessinées ; Héros seulement, Armure 2 à 5) ;
+   *toucher pour voir* = les zones de cartes d'Imperium (`"inter": "zones"` + `"textes"`, recomposés à partir de la description et de la légende du schéma).
+   Moteur : `commun/schemas.js` (chargé par `<!--COMMUN:schemas.js-->`, dans le cache de `sw.py`) + section « schémas interactifs » de `commun/composants.css` ;
+   une `<figure data-inter>` porte des parties `data-k` (et `data-z` si cliquables) et une liste cachée `ol.lrmp-inter-t`. Le dessin d'origine reste affiché tant qu'on n'y touche pas.
+   **Reste : avis de Paul sur le pilote, puis tri des 20 autres schémas (interactif ou fixe) à lui soumettre.** Puerto Rico ne charge pas encore `schemas.js`.
 6. Search Console : fait (changement d'adresse vers lessrulesmoreplay.com et sitemap envoyés, 26/11/2026).
 
 Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.

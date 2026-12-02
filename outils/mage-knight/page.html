@@ -782,10 +782,11 @@ window.mkChap=c=>{if(CH!==c){CH=c;render()}};
 /* recherche dans le tutoriel (commun/recherche.js). Le sommaire est réécrit à chaque affichage : le champ y est reposé, sous la progression. */
 const RECH=document.createElement('div');
 {const nav0=renderNav;renderNav=function(){nav0();const b=$('#side-nav .barlabel');if(b)b.after(RECH)}}
-window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox',
+window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox,.lrmp-inter',
  chapitres:()=>COURSE.map((T,i)=>({id:i,n:i+1,partie:T.part,titre:T.h,court:T.t,
   html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.concat(T.pieges.map(x=>`<b>${PARC.ui.piege}.</b> ${x[0]} ${x[1]}`),T.ref,T.faq).map(r=>`<li>${r}</li>`).join('')}</ul>`)})),
- ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel:not(.rappel)'),courant:()=>TI};
+ ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel:not(.rappel)'),courant:()=>TI,
+ aide:{racine:()=>document.querySelector('#app-aide .wrap'),apres:'header.top',onglet:n=>{const a=document.querySelector('.lrmp-onglets [data-mode="'+(n==='aide'?'aide':'apprendre')+'"]');if(a)a.click()}}};
 /* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */
 const RAP={};
 function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length);if(!src.length)return '';
@@ -847,6 +848,7 @@ S=load()||blank();render();
 
 })();</script>
 <!--COMMUN:recherche.js-->
+<!--COMMUN:schemas.js-->
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];
  function show(m){if(!modes.includes(m))m='jouer';document.documentElement.setAttribute('data-mode',m);document.getElementById('app-tuto').hidden=m!=='apprendre'&&m!=='libre';if(window.mkChap)window.mkChap(m==='libre'?'free':'course');document.getElementById('app-comp').hidden=m!=='jouer';document.getElementById('app-aide').hidden=m!=='aide';document.getElementById('app-ex').hidden=m!=='expliquer';

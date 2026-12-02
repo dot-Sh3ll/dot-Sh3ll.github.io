@@ -767,13 +767,15 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);
 <script>
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque étape est lu dans la page, où toutes les étapes sont déjà écrites */
 (function(){const T=window.IMP_TUTO,q=s=>document.querySelector(s);if(!T)return;
-window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone,.rappel,.hpnote',
+window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignorer:'.tabs,.lrmp-rech-zone,.rappel,.hpnote,.lrmp-inter',
  chapitres:()=>T.STEPS.map((s,i)=>({id:s.id,n:i+1,titre:s.t,html:q('#s-'+s.id).innerHTML})),
  ouvrir:id=>T.go(id),racine:()=>q('#s-'+T.cur()),courant:()=>T.cur(),
+ aide:{racine:()=>q('#aide'),entier:'.nat',ignorer:'.row',onglet:n=>{const o=q('.lrmp-onglets [data-tab="'+(n==='aide'?'aide':'apprendre')+'"]');if(o)o.click()}},
  ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},
      en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
 })();
 </script>
 <!--COMMUN:recherche.js-->
+<!--COMMUN:schemas.js-->
 </body>
 </html>

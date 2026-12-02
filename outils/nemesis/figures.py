@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Schémas du tutoriel Nemesis : écrit contenu/fr/schemas.js et contenu/en/schemas.js (format commun).
 Une seule géométrie, deux jeux de textes. Les couleurs viennent des variables de l'appli (thèmes clair et sombre).
-FIG[id du chapitre] = {svg, alt, cap} : 6-app.js l'affiche sous les points de règle du chapitre.
+FIG[id du chapitre] = {svg, alt, cap, inter?, pas?} (inter : schéma interactif, voir commun/schemas.js ; pas : rang des points de règle de l'étape lus à chaque pas, 'cap' = la légende) : 6-app.js l'affiche sous les points de règle du chapitre.
 usage (racine du dépôt) : python3 outils/nemesis/figures.py, puis python3 outils/site/assembler.py nemesis et seo.py
 """
 import json, pathlib
@@ -104,10 +104,11 @@ def fig_manche(t):
     c = ''
     for i, (a, b) in enumerate(t['phases']):
         x = 40 + i * 155
-        c += boite(x, 30, 135, a, b).replace('class="f-box"', 'class="f-phase"')
+        c += f'<g data-k="{i+1}" data-z>' + boite(x, 30, 135, a, b).replace('class="f-box"', 'class="f-phase"') + '</g>'   # pas 1 à 4 : une phase
         if i < 3:
             c += f'<line class="f-arr" x1="{x+137}" y1="57" x2="{x+152}" y2="57" marker-end="url(#f-fl3)"/>'
     c += f'<text class="fts" x="340" y="106" text-anchor="middle" dominant-baseline="central">{t["boucle"]}</text>'
+    c += '<g data-k="4 5">'   # le compte-tours : avance au Nettoyage (pas 4), exemple de la légende (pas 5)
     x0, w = 61, 40
     for n in range(1, 15):
         x = x0 + (n - 1) * w
@@ -125,6 +126,7 @@ def fig_manche(t):
           f'<line class="f-lead" x1="{cx(6)}" y1="196" x2="{cx(6)}" y2="214"/>'
           f'<text class="fts" x="{cx(6)}" y="226" text-anchor="middle" dominant-baseline="central">{t["cours"]}</text>'
           f'<text class="fts" x="{cx(14)}" y="142" text-anchor="middle" dominant-baseline="central">{t["fin"]}</text>')
+    c += '</g>'
     return svg(245, c, t['alt'])
 
 # ------------------------------------------------------------ 5. santé et armure (chapitre sante)
@@ -223,6 +225,7 @@ EN = {
 
 FR.update({
  'manche': {
+  'inter': 'pas', 'pas': [0, 1, 2, 3, 'cap'],
   'svg': fig_manche({'phases': [('1. Joueurs', '2 actions chacun'), ('2. Intrus', 'feu, puis attaques'), ('3. Événement', 'carte, puis sac'), ('4. Nettoyage', '5 cartes, +1 case')],
         'boucle': '↻ manche suivante, 14 au plus', 'compte': 'Compte-tours', 'vtok': 'V', 'vaisseau': 'Vaisseau', 'atok': 'A',
         'auto': 'Autodestruction', 'cours': 'manche en cours', 'fin': 'fin',
@@ -242,6 +245,7 @@ FR.update({
 })
 EN.update({
  'manche': {
+  'inter': 'pas', 'pas': [0, 1, 2, 3, 'cap'],
   'svg': fig_manche({'phases': [('1. Player', '2 Actions each'), ('2. Intruder', 'Fire, then Attacks'), ('3. Event', 'card, then bag'), ('4. Cleanup', '5 cards, +1 space')],
         'boucle': '↻ next Round, 14 at most', 'compte': 'Round track', 'vtok': 'L', 'vaisseau': 'Lander', 'atok': 'A',
         'auto': 'Autodestruction', 'cours': 'current Round', 'fin': 'end',

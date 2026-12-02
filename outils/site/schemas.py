@@ -11,6 +11,7 @@ Rejouable. Lancé par le build.sh de Mage Knight, d'Imperium et de Puerto Rico.
 Une géométrie par schéma, un jeu de textes par langue ; légende (figcaption) et texte alternatif dans chaque langue.
 """
 import json, os, re, sys
+import html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -226,22 +227,24 @@ def mk_niveaux(t):
 
 # ------------------------------------------------------------------ Imperium : où vont vos cartes
 def imp_zones(t):
+    """Interactif (data-inter="zones") : chaque zone porte data-k et data-z, chaque flèche les deux zones qu'elle relie."""
     Z = t["zones"]
     pos = {"marche": (275, 20), "main": (275, 140), "deck": (20, 140), "defausse": (20, 270),
            "jeu": (530, 140), "reserve": (530, 20), "histoire": (530, 270)}
+    g = lambda k, x: f'<g data-k="{k}">{x}</g>'
     c = ''
     for k, (x, y) in pos.items():
-        c += boite(x, y, 130, Z[k][0], Z[k][1], "s-phase")
+        c += f'<g data-k="{k}" data-z>' + boite(x, y, 130, Z[k][0], Z[k][1], "s-phase") + '</g>'
     L = t["fleches"]
-    c += fleche(340, 75, 340, 138) + T(330, 106, L["acq"], "s-s", "end")
-    c += fleche(151, 167, 273, 167) + T(212, 156, L["pioche"])
-    c += fleche(285, 195, 120, 268) + T(205, 244, L["jouer"], "s-s", "start")
-    c += fleche(85, 269, 85, 196) + T(77, 232, L["melange"], "s-s", "end")
-    c += fleche(406, 158, 528, 158) + T(467, 146, L["perm"])
-    c += fleche(528, 180, 406, 180) + T(467, 194, L["rappel"])
-    c += fleche(385, 139, 528, 64) + T(440, 88, L["reserver"], "s-s", "end")
-    c += fleche(406, 192, 528, 272) + T(468, 250, L["archiver"], "s-s", "end")
-    c += '<path class="s-path" d="M660 167 L672 167 L672 344 L8 344 L8 297 L18 297" marker-end="url(#s-fl)"/>' + T(340, 334, L["abandon"])
+    c += g("marche main", fleche(340, 75, 340, 138) + T(330, 106, L["acq"], "s-s", "end"))
+    c += g("deck main", fleche(151, 167, 273, 167) + T(212, 156, L["pioche"]))
+    c += g("main defausse", fleche(285, 195, 120, 268) + T(205, 244, L["jouer"], "s-s", "start"))
+    c += g("defausse deck", fleche(85, 269, 85, 196) + T(77, 232, L["melange"], "s-s", "end"))
+    c += g("main jeu", fleche(406, 158, 528, 158) + T(467, 146, L["perm"]))
+    c += g("main jeu", fleche(528, 180, 406, 180) + T(467, 194, L["rappel"]))
+    c += g("main reserve", fleche(385, 139, 528, 64) + T(440, 88, L["reserver"], "s-s", "end"))
+    c += g("main histoire", fleche(406, 192, 528, 272) + T(468, 250, L["archiver"], "s-s", "end"))
+    c += g("jeu defausse", '<path class="s-path" d="M660 167 L672 167 L672 344 L8 344 L8 297 L18 297" marker-end="url(#s-fl)"/>' + T(340, 334, L["abandon"]))
     c += T(340, 368, t["note"], "s-s s-em")
     return svg(384, c, t["alt"])
 
@@ -317,7 +320,13 @@ FIGS = {
       "note": "Contre le Feu, seules la Glace et le Feu Glacé sont efficaces ; tout le reste compte pour moitié.",
       "alt": "Contre une Attaque de Feu 6 : Parade Glace 3 efficace compte 3 ; Parade physique 3 et Parade Feu 2 sont inefficaces, (3 + 2) ÷ 2 = 2. Total 5, inférieur à 6 : la parade est ratée."}),
     "cap": "Exemple : 3 + (3 + 2) ÷ 2 = 5. Il manque 1 point : la parade est ratée, et une Parade trop faible ne réduit rien."},
-   {"anchor": "Encaisser : des Dégâts aux Blessures", "svg": mk_blessures({"titre": "Les Dégâts sont des points, les Blessures sont des cartes",
+   {"anchor": "Encaisser : des Dégâts aux Blessures", "inter": "tranches", "l": {"titre": "À vous : changez les valeurs, puis répondez.", "degats": "Dégâts", "armure": "Armure",
+      "question": "{d} Dégâts au Héros, Armure {a} : combien de cartes Blessure ?",
+      "oui": "Exact : on découpe les {d} Dégâts en tranches de {a}, arrondi au supérieur. Cartes Blessure : {n}.",
+      "non": "Pas tout à fait : on découpe les {d} Dégâts en tranches de {a}, arrondi au supérieur. Cartes Blessure : {n}.",
+      "soustrait": "C'est la confusion fréquente : les Dégâts ne se soustraient pas de l'Armure. On les découpe en tranches de {a}, arrondi au supérieur. Cartes Blessure : {n}.",
+      "dessin": "{d} Dégâts découpés en tranches de {a} : {n} cartes Blessure"},
+ "svg": mk_blessures({"titre": "Les Dégâts sont des points, les Blessures sont des cartes",
       "degats": "5 Dégâts", "degats2": "3 Dégâts", "blessures": "Blessures", "heros": "au Héros, Armure 2 :", "heros2": "3 cartes Blessure en main",
       "unite": "à une Unité, Armure 3 :", "unite2": "1 Blessure, les 3 Dégâts sont absorbés",
       "note": "L'Armure ne retire pas de Dégâts : elle dit combien de Dégâts absorbe chaque Blessure.",
@@ -339,7 +348,13 @@ FIGS = {
       "note": "Against Fire, only Ice and Cold Fire are efficient; everything else counts half.",
       "alt": "Against a Fire Attack 6: an efficient Ice Block 3 counts 3; Physical Block 3 and Fire Block 2 are inefficient, (3 + 2) ÷ 2 = 2. Total 5, less than 6: the block fails."}),
     "cap": "Example: 3 + (3 + 2) ÷ 2 = 5. One point short: the block fails, and a Block that falls short reduces nothing."},
-   {"anchor": "Taking Damage: from Damage to Wounds", "svg": mk_blessures({"titre": "Damage is points, Wounds are cards",
+   {"anchor": "Taking Damage: from Damage to Wounds", "inter": "tranches", "l": {"titre": "Your turn: change the values, then answer.", "degats": "Damage", "armure": "Armor",
+      "question": "{d} Damage to the Hero, Armor {a}: how many Wound cards?",
+      "oui": "Correct: the {d} Damage is cut into slices of {a}, rounded up. Wound cards: {n}.",
+      "non": "Not quite: the {d} Damage is cut into slices of {a}, rounded up. Wound cards: {n}.",
+      "soustrait": "That is the common mix-up: Damage is not subtracted from Armor. It is cut into slices of {a}, rounded up. Wound cards: {n}.",
+      "dessin": "{d} Damage cut into slices of {a}: {n} Wound cards"},
+ "svg": mk_blessures({"titre": "Damage is points, Wounds are cards",
       "degats": "5 Damage", "degats2": "3 Damage", "blessures": "Wounds", "heros": "to the Hero, Armor 2:", "heros2": "3 Wound cards in hand",
       "unite": "to a Unit, Armor 3:", "unite2": "1 Wound, all 3 Damage absorbed",
       "note": "Armor does not remove Damage: it says how much Damage each Wound absorbs.",
@@ -435,7 +450,15 @@ FIGS["imperium"]["fr"] += [
     "note": "Avec Innover, les effets « lorsque vous Acquérez » ne se déclenchent pas.",
     "alt": "Acquérir : la carte du Marché arrive dans votre main avec la carte Instabilités glissée dessous, et la carte qui la remplace en reçoit une nouvelle. Innover : la carte arrive dans votre main seule, l'Instabilité retourne dans la pile ; vous pouvez aussi prendre la première carte d'une pioche."}),
   "cap": "En rouge : la carte Instabilités glissée sous la carte. Dans les deux cas, vous gagnez les ressources posées sur la carte. La carte qui en remplace une Acquise reçoit une Instabilité, sauf si c'est une Région."},
- {"anchor": "Faire une Action, jouer une carte", "svg": imp_zones({"zones": {"marche": ("Marché", "cartes à prendre"), "main": ("Main", "vos cartes"), "deck": ("Deck", "face cachée"), "defausse": ("Défausse", "face visible"),
+ {"anchor": "Faire une Action, jouer une carte", "inter": "zones", "textes": {
+    "marche": "<b>Marché</b> : les cartes à prendre. Du Marché à la main : Acquérir ou Innover.",
+    "main": "<b>Main</b> : vos cartes. Elles arrivent du Marché (Acquérir ou Innover) et du deck (Piocher). Elles partent vers la défausse (jouer ou défausser), la zone de jeu (jouer une carte permanente), sous une carte en jeu (Réserver) ou vers l'Histoire (Archiver).",
+    "deck": "<b>Deck</b>, face cachée. Du deck à la main : Piocher. De la défausse au deck : mélanger.",
+    "defausse": "<b>Défausse</b>, face visible. De la main à la défausse : jouer ou défausser. De la défausse au deck : mélanger. De la zone de jeu à la défausse : Abandonner une Région.",
+    "jeu": "<b>Zone de jeu</b> : vos cartes permanentes. De la main à la zone de jeu : jouer une carte permanente ; retour en main : Rappeler. De la zone de jeu à la défausse : Abandonner une Région. Seules les Régions peuvent être Abandonnées ou Rappelées.",
+    "reserve": "<b>Réservée</b> : sous une carte en jeu. De la main à une carte en jeu : Réserver. Une carte Réservée n'est plus en jeu, mais ses points comptent.",
+    "histoire": "<b>Histoire</b> : sous votre carte Puissance. Archiver y envoie une carte. Une carte archivée dans votre Histoire n'est plus en jeu, mais ses points comptent."},
+ "svg": imp_zones({"zones": {"marche": ("Marché", "cartes à prendre"), "main": ("Main", "vos cartes"), "deck": ("Deck", "face cachée"), "defausse": ("Défausse", "face visible"),
         "jeu": ("Zone de jeu", "cartes permanentes"), "reserve": ("Réservée", "sous une carte en jeu"), "histoire": ("Histoire", "sous votre Puissance")},
     "fleches": {"acq": "Acquérir · Innover", "pioche": "Piocher", "jouer": "Jouer · Défausser", "melange": "Mélanger", "perm": "Jouer", "rappel": "Rappeler",
         "reserver": "Réserver", "archiver": "Archiver", "abandon": "Abandonner (une Région) : elle part dans la défausse"},
@@ -455,7 +478,15 @@ FIGS["imperium"]["en"] += [
     "note": "When you Break through, “when you Acquire” effects do not trigger.",
     "alt": "Acquire: the Market card comes to your hand with the Unrest card tucked under it, and the card replacing it gets a new one. Break through: the card comes to your hand alone, the Unrest goes back to the pile; you may also take the top card of a deck."}),
   "cap": "In red: the Unrest card tucked under the card. Either way, you gain the resources placed on the card. The card replacing an Acquired one gets an Unrest, unless it is a Region."},
- {"anchor": "Take an Action, play a card", "svg": imp_zones({"zones": {"marche": ("Market", "cards to take"), "main": ("Hand", "your cards"), "deck": ("Deck", "face down"), "defausse": ("Discard pile", "face up"),
+ {"anchor": "Take an Action, play a card", "inter": "zones", "textes": {
+    "marche": "<b>Market</b>: cards to take. From the Market to your hand: Acquire or Break through.",
+    "main": "<b>Hand</b>: your cards. They come from the Market (Acquire or Break through) and from the deck (Draw). They leave for the discard pile (play or discard), the play area (play a permanent card), under a card in play (Garrison) or into your History.",
+    "deck": "<b>Deck</b>, face down. From the deck to your hand: Draw. From the discard pile to the deck: shuffle.",
+    "defausse": "<b>Discard pile</b>, face up. From your hand to the discard pile: play or discard. From the discard pile to the deck: shuffle. From the play area to the discard pile: Abandon a Region.",
+    "jeu": "<b>Play area</b>: your permanent cards. From your hand to the play area: play a permanent card; back to your hand: Recall. From the play area to the discard pile: Abandon a Region. Only Regions can be Abandoned or Recalled.",
+    "reserve": "<b>Garrisoned</b>: under a card in play. From your hand under a card in play: Garrison. A Garrisoned card is no longer in play, but its points count.",
+    "histoire": "<b>History</b>: under your Power card. A card put into your History is no longer in play, but its points count."},
+ "svg": imp_zones({"zones": {"marche": ("Market", "cards to take"), "main": ("Hand", "your cards"), "deck": ("Deck", "face down"), "defausse": ("Discard pile", "face up"),
         "jeu": ("Play area", "permanent cards"), "reserve": ("Garrisoned", "under a card in play"), "histoire": ("History", "under your Power card")},
     "fleches": {"acq": "Acquire · Break through", "pioche": "Draw", "jouer": "Play · Discard", "melange": "Shuffle", "perm": "Play", "rappel": "Recall",
         "reserver": "Garrison", "archiver": "To History", "abandon": "Abandon (a Region): it goes to the discard pile"},
@@ -517,9 +548,19 @@ def css(v):
             f".s-path{{fill:none;stroke:{v['accent']};stroke-width:2;stroke-dasharray:6 4}}.s-limit{{stroke:{v['warn']};stroke-width:2;stroke-dasharray:5 4}}")
 
 
+def figure(f):
+    """Un schéma ; interactif (commun/schemas.js) quand il porte "inter" : "zones" + "textes" {zone: texte}, ou "tranches" + "l" (textes du réglage)."""
+    att, plus = "", ""
+    if f.get("inter") == "zones":
+        att = ' data-inter="zones"'
+        plus = '<ol class="lrmp-inter-t" hidden>' + "".join(f'<li data-k="{k}">{v}</li>' for k, v in f["textes"].items()) + "</ol>"
+    elif f.get("inter") == "tranches":
+        att = ' data-inter="tranches" data-l="' + html.escape(json.dumps(f["l"], ensure_ascii=False), quote=True) + '"'
+    return f'<figure class="lrmp-fig"{att}>{f["svg"]}{plus}<figcaption>{f["cap"]}</figcaption></figure>'
+
+
 def bloc(dossier, lang):
-    figs = [{"a": f["anchor"], "h": f'<figure class="lrmp-fig">{f["svg"]}<figcaption>{f["cap"]}</figcaption></figure>'}
-            for f in FIGS[dossier][lang]]
+    figs = [{"a": f["anchor"], "h": figure(f)} for f in FIGS[dossier][lang]]
     js = ("(function(){var F=" + json.dumps(figs, ensure_ascii=False) + ",OU=" + OU[dossier] + ";"
           "function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;"
           "if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;"

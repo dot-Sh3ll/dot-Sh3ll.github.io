@@ -10,7 +10,16 @@
      ui?        {fr:{…}, en:{…}} : textes à remplacer (ex. « étape » à la place de « chapitre »)
    Classes posées sur <html> : lrmp-rech-q = une recherche est en cours (la page masque son sommaire) ;
    lrmp-rech-r = les résultats sont affichés (la page masque le chapitre). LRMP_RECH.effacer() annule la recherche.
-   Rien n'est enregistré dans le navigateur. */
+   Rien n'est enregistré dans le navigateur.
+
+   Aide-mémoire (02/12/2026) : LRMP_RECH.aide décrit l'onglet Aide-mémoire, filtré sur place (pas de liste de résultats) :
+     racine     () => élément qui contient l'aide-mémoire ;  apres? sélecteur de l'élément après lequel poser le champ (défaut : 'h1')
+     onglet     nom => affiche l'onglet 'tuto' ou 'aide' (pour le pont entre les deux recherches)
+     entier?    sélecteur des fiches gardées ou masquées d'un seul tenant ;  ignorer? zones jamais cherchées
+   Pendant la frappe : seules restent les rubriques (un titre h2 à h4 et ce qui le suit, ou le panneau dont il est le premier élément) qui
+   contiennent un passage trouvé ; dans une rubrique, les passages sans le mot (ligne de liste ou de tableau, paragraphe, fiche) sont masqués (classe
+   lrmp-rech-h) ; si le titre lui-même correspond, la rubrique reste entière. Sous le champ, un pont vers la recherche du tutoriel
+   (« Aussi dans le tutoriel »), et dans les résultats du tutoriel un pont vers l'aide-mémoire. */
 (function () {
 'use strict';
 var TXT = {
@@ -20,14 +29,16 @@ var TXT = {
     aucun: 'Aucun passage ne contient « {q} ».', conseil: 'Essayez un mot plus court, ou seulement le début du mot.',
     approx: 'Aucun mot ne commence ainsi : voici ceux qui contiennent « {q} ».',
     tous: 'Résultats', suite: 'Afficher les {n} passages suivants', prec: 'Occurrence précédente', suiv: 'Occurrence suivante',
-    seulTitre: 'Le titre correspond à votre recherche.', touche: 'Touche / pour rechercher'},
+    seulTitre: 'Le titre correspond à votre recherche.', touche: 'Touche / pour rechercher',
+    aLabel: "Rechercher dans l'aide-mémoire", aAucun: 'Rien dans l’aide-mémoire pour « {q} ».', aTuto: 'Aussi dans le tutoriel : {n}', aAide: 'Aussi dans l’aide-mémoire : {n}'},
   en: {label: 'Search the tutorial', ph: 'Search for a rule…', x: 'Clear search',
     un: 'chapter', pl: 'chapters', ici: 'in this chapter', ouvrir: 'Open the chapter', voir: 'See this passage in its chapter',
     p1: 'passage', pn: 'passages', o1: 'match', on: 'matches', dans: 'in', titre: 'Results for “{q}”',
     aucun: 'No passage contains “{q}”.', conseil: 'Try a shorter word, or just the beginning of the word.',
     approx: 'No word starts that way: here are the ones that contain “{q}”.',
     tous: 'Results', suite: 'Show the next {n} passages', prec: 'Previous match', suiv: 'Next match',
-    seulTitre: 'The title matches your search.', touche: 'Press / to search'}
+    seulTitre: 'The title matches your search.', touche: 'Press / to search',
+    aLabel: 'Search the cheat sheet', aAucun: 'Nothing in the cheat sheet for “{q}”.', aTuto: 'Also in the tutorial: {n}', aAide: 'Also in the cheat sheet: {n}'}
 };
 var VIDES = ('le la les un une des de du et ou au aux en dans sur pour par que qui est ce se sa son ses il elle on ne pas plus avec ' +
   'the an of to and or in on for is are it its with by at as be').split(' ');
@@ -223,13 +234,14 @@ function demarrer() {
     return h;
   }
   function resultats(tout) {
-    var q = champ.value.trim(), h;
+    var q = champ.value.trim(), h, na = C.aide && C.aide.compter ? C.aide.compter(q) : 0;
+    var pont = na ? '<button type="button" class="lrmp-rech-pont" data-rech-aide>' + esc(txt('aAide', {n: nb(na, U.p1, U.pn)})) + ' <span aria-hidden="true">→</span></button>' : '';
     if (!R.ch.length) {
-      h = '<div class="lrmp-rech-res"><p class="lrmp-rech-t" role="heading" aria-level="2">' + esc(txt('aucun', {q: q})) + '</p><p class="lrmp-rech-n">' + esc(U.conseil) + '</p></div>';
+      h = '<div class="lrmp-rech-res"><p class="lrmp-rech-t" role="heading" aria-level="2">' + esc(txt('aucun', {q: q})) + '</p><p class="lrmp-rech-n">' + esc(U.conseil) + '</p>' + pont + '</div>';
     } else {
       var cache = tout ? 0 : R.np - LIMITE;
       h = '<div class="lrmp-rech-res"><p class="lrmp-rech-t" role="heading" aria-level="2">' + esc(txt('titre', {q: q})) + '</p>' +
-        '<p class="lrmp-rech-n">' + esc(nb(R.np, U.p1, U.pn) + ' ' + U.dans + ' ' + nb(R.ch.length, U.un, U.pl)) + (partout ? '. ' + esc(txt('approx', {q: q})) : '') + '</p>' +
+        '<p class="lrmp-rech-n">' + esc(nb(R.np, U.p1, U.pn) + ' ' + U.dans + ' ' + nb(R.ch.length, U.un, U.pl)) + (partout ? '. ' + esc(txt('approx', {q: q})) : '') + '</p>' + pont +
         groupes(tout ? 1e9 : LIMITE) +
         (cache > 0 ? '<button type="button" class="lrmp-rech-suite" data-rech-suite>' + esc(txt('suite', {n: cache})) + '</button>' : '') + '</div>';
     }
@@ -303,6 +315,8 @@ function demarrer() {
     versResultats(false);
   }
   C.effacer = function () { if (W.length || champ.value) effacer(); };
+  C.compter = function (q) { var w = mots(q); if (!w.length) return 0; indexer(); return chercher(w, false).np; };
+  C.lancer = function (q) { champ.value = q; croix.hidden = !q; clearTimeout(tempo); maj(); window.scrollTo(0, 0); };
 
   /* ---------- événements ---------- */
   champ.addEventListener('input', function () { clearTimeout(tempo); tempo = setTimeout(maj, 110); });
@@ -318,6 +332,7 @@ function demarrer() {
   C.zone.addEventListener('click', function (e) {
     var b = e.target.closest('button'), p;
     if (b && b.hasAttribute('data-rech-ch')) return ouvrir(+b.dataset.rechCh, null);
+    if (b && b.hasAttribute('data-rech-aide')) { var qa = champ.value; effacer(); C.aide.onglet('aide'); C.aide.lancer(qa); return; }
     if (b && b.hasAttribute('data-rech-suite')) { var y = window.scrollY; versResultats(true); window.scrollTo(0, y); return; }
     if (b && b.hasAttribute('data-rech-retour')) { versResultats(false); window.scrollTo(0, yRes); return; }
     if (b && b.hasAttribute('data-rech-pas')) return viser(actif + (+b.dataset.rechPas));
@@ -326,10 +341,11 @@ function demarrer() {
     if (p && !(String(window.getSelection && window.getSelection()) && !b)) { var a = p.dataset.rechP.split(':'); ouvrir(+a[0], +a[1]); }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || champ.offsetParent === null) return;
-    var a = document.activeElement;
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var a = document.activeElement, c = champ.offsetParent !== null ? champ : document.querySelector('#lrmp-rech-aide input');
+    if (!c || c.offsetParent === null) return;
     if (a && (/^(input|textarea|select)$/i.test(a.tagName) || a.isContentEditable)) return;
-    e.preventDefault(); champ.focus(); champ.select();
+    e.preventDefault(); c.focus(); c.select();
   });
   /* le chapitre affiché a changé (sommaire, boutons, adresse, mini-jeu qui redessine) : on y remet le surlignage */
   var obs = new MutationObserver(function (l) {
@@ -346,5 +362,126 @@ function demarrer() {
   });
   obs.observe(C.lecture, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden']});
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
+/* ---------- l'aide-mémoire : filtre sur place ---------- */
+function aide() {
+  var C = window.LRMP_RECH, A = C && C.aide;
+  if (!A || A.pret || !A.racine || !A.racine()) return;
+  A.pret = true;
+  var H = document.documentElement, LG = (H.lang || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en', U = TXT[LG];
+  var saute = SAUTE + ',.lrmp-rech,.toolbar' + (A.ignorer ? ',' + A.ignorer : '');
+  var UNITE = 'li,tr,p,dt,dd,h2,h3,h4,figcaption,blockquote' + (A.entier ? ',' + A.entier : '');
+  var tempo = 0, boite, champ, croix, bilan, pontB;
+  var nb = function (n, un, pl) { return n + ' ' + (n > 1 ? pl : un); };
+  var txt = function (k, v) { return U[k].replace(/\{(\w+)\}/g, function (_, x) { return v[x]; }); };
+
+  /* zone jamais cherchée, à l'intérieur de l'aide-mémoire (l'onglet lui-même peut être masqué : il se cherche quand même, pour le pont) */
+  function hors(e) { var x = e.closest(saute), r = A.racine(); return !!x && x !== r && r.contains(x); }
+  function poser() {   // le champ, juste après le titre de l'aide-mémoire (reposé si la page redessine son aide-mémoire)
+    var r = A.racine(), ou = r && r.querySelector(A.apres || 'h1');
+    if (!r || (boite && boite.isConnected)) return;
+    if (!boite) {
+      boite = document.createElement('div');
+      boite.id = 'lrmp-rech-aide'; boite.className = 'lrmp-rech'; boite.setAttribute('role', 'search');
+      boite.innerHTML = '<div class="lrmp-rech-champ"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+        '<input type="search" aria-label="' + esc(U.aLabel) + '" placeholder="' + esc(U.ph) + '" title="' + esc(U.touche) + '" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+        '<button type="button" class="lrmp-rech-x" aria-label="' + esc(U.x) + '" title="' + esc(U.x) + '" hidden><span aria-hidden="true">×</span></button></div>' +
+        '<p class="lrmp-rech-bilan" aria-live="polite"></p><button type="button" class="lrmp-rech-pont" hidden></button>';
+      champ = boite.querySelector('input'); croix = boite.querySelector('.lrmp-rech-x'); bilan = boite.querySelector('.lrmp-rech-bilan'); pontB = boite.querySelector('.lrmp-rech-pont');
+      champ.addEventListener('input', function () { clearTimeout(tempo); tempo = setTimeout(maj, 110); });
+      champ.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); effacer(true); } });
+      croix.addEventListener('click', function () { effacer(true); });
+      pontB.addEventListener('click', function () { var q = champ.value; effacer(); A.onglet('tuto'); C.lancer(q); });
+    }
+    if (ou) ou.insertAdjacentElement('afterend', boite); else r.insertBefore(boite, r.firstChild);
+  }
+  /* les passages : une ligne de liste ou de tableau, un paragraphe, une définition (terme + texte), un titre, une fiche entière */
+  function unites(r) {
+    var out = [], dt = null;
+    [].forEach.call(r.querySelectorAll(UNITE), function (e) {
+      if (hors(e) || (e.parentElement.closest(UNITE) && r.contains(e.parentElement.closest(UNITE)))) return;
+      var tag = e.tagName.toLowerCase();
+      if (tag === 'tr' && !e.querySelector('td')) return;
+      if (tag === 'dt') { dt = e; return; }
+      if (tag === 'dd' && dt) { out.push({els: [dt, e], t: plat(dt.textContent + ' ' + e.textContent), titre: false}); dt = null; return; }
+      var t = plat(e.textContent);
+      if (t) out.push({els: [e], t: t, titre: /^h[2-4]$/.test(tag)});
+    });
+    return out;
+  }
+  /* les rubriques : le panneau dont le titre est le premier élément, sinon le titre et ce qui le suit jusqu'au titre suivant de même rang */
+  function rubriques(r) {
+    var out = [];
+    [].forEach.call(r.querySelectorAll('h2,h3,h4'), function (h) {
+      if (hors(h) || (A.entier && h.closest(A.entier))) return;
+      var p = h.parentElement, m = [], n, rang = +h.tagName[1];
+      if (p !== r && h === p.firstElementChild) m = [p];
+      else for (m = [h], n = h.nextElementSibling; n && !(/^H[1-6]$/.test(n.tagName) && +n.tagName[1] <= rang); n = n.nextElementSibling) m.push(n);
+      out.push({h: h, m: m});
+    });
+    return out;
+  }
+  function nettoyer() {
+    var r = A.racine(); if (!r) return;
+    [].forEach.call(r.querySelectorAll('mark.lrmp-rech-m'), function (m) { var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
+    [].forEach.call(r.querySelectorAll('.lrmp-rech-h,.lrmp-rech-ok,.lrmp-rech-garde'), function (e) { e.classList.remove('lrmp-rech-h', 'lrmp-rech-ok', 'lrmp-rech-garde'); });
+  }
+  function trouves(w, large) {
+    var r = A.racine(), tests = w.map(function (x) { return new RegExp((large ? '' : '\\b') + x); });
+    return r ? unites(r).filter(function (u) { return tests.every(function (t) { return t.test(u.t); }); }) : [];
+  }
+  function marquer(el, w, large) {
+    var re = new RegExp((large ? '[a-z0-9]*' : '\\b') + '(?:' + w.join('|') + ')[a-z0-9]*', 'g'), noeuds = [], x;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while ((x = tw.nextNode())) if (x.data.trim() && !x.parentElement.closest('script,style,svg,mark.lrmp-rech-m')) noeuds.push(x);
+    noeuds.forEach(function (nd) {
+      var c = carte(nd.data), k, hits = [];
+      re.lastIndex = 0;
+      while ((k = re.exec(c.t))) { if (!k[0]) { re.lastIndex++; continue; } hits.push([c.m[k.index], Math.max(c.m[k.index + k[0].length], c.m[k.index] + 1)]); }
+      for (var i = hits.length - 1; i >= 0; i--) {
+        var m2 = nd.splitText(hits[i][0]); m2.splitText(hits[i][1] - hits[i][0]);
+        var m = document.createElement('mark'); m.className = 'lrmp-rech-m'; m2.parentNode.replaceChild(m, m2); m.appendChild(m2);
+      }
+    });
+  }
+  function pont(q) {
+    var n = C.compter ? C.compter(q) : 0;
+    pontB.hidden = !n;
+    if (n) pontB.innerHTML = esc(txt('aTuto', {n: nb(n, U.p1, U.pn)})) + ' <span aria-hidden="true">→</span>';
+  }
+  function maj() {
+    var q = champ.value.trim(), w = mots(q), r = A.racine(), large = false, T, vu = function (e) { return e.matches('.lrmp-rech-ok,.lrmp-rech-garde') || !!e.querySelector('.lrmp-rech-ok,.lrmp-rech-garde'); };
+    nettoyer(); croix.hidden = !champ.value;
+    if (!w.length || !r) { bilan.textContent = ''; pontB.hidden = true; H.classList.remove('lrmp-rech-a'); return; }
+    T = trouves(w, false);
+    if (!T.length) { T = trouves(w, true); large = T.length > 0; }
+    T.forEach(function (u) { u.els.forEach(function (e) { e.classList.add('lrmp-rech-ok'); marquer(e, w, large); }); });
+    var G = rubriques(r);
+    G.forEach(function (g) { if (g.h.classList.contains('lrmp-rech-ok')) g.m.forEach(function (e) { e.classList.add('lrmp-rech-garde'); }); });
+    G.forEach(function (g) { g.vu = g.m.some(vu); });
+    var tetes = G.filter(function (g) { return g.vu; }).map(function (g) { return g.h; });
+    G.forEach(function (g) {
+      g.m.forEach(function (e) {
+        if (!g.vu) { e.classList.add('lrmp-rech-h'); return; }
+        if (e !== g.h && tetes.indexOf(e) < 0 && !vu(e)) e.classList.add('lrmp-rech-h');
+      });
+    });
+    unites(r).forEach(function (u) {   // dans une rubrique gardée, tout passage sans le mot est masqué (sauf si le titre de la rubrique correspond)
+      if (u.titre || u.els[0].classList.contains('lrmp-rech-ok')) return;
+      u.els.forEach(function (e) { if (!e.closest('.lrmp-rech-garde')) e.classList.add('lrmp-rech-h'); });
+    });
+    /* ce qui précède la première rubrique (liens d'accès rapide, encart des fiches) ne sert à rien pendant une recherche */
+    [].forEach.call(r.children, function (e) { if (e !== boite && !/^H1$/.test(e.tagName) && !e.querySelector('h1') && !e.matches('.eyebrow') && !G.some(function (g) { return g.m.indexOf(e) >= 0; }) && !vu(e)) e.classList.add('lrmp-rech-h'); });
+    H.classList.add('lrmp-rech-a');
+    bilan.textContent = T.length ? nb(T.length, U.p1, U.pn) + (large ? '. ' + txt('approx', {q: q}) : '') : txt('aAucun', {q: q}) + ' ' + U.conseil;
+    pont(q);
+  }
+  function effacer(focus) { clearTimeout(tempo); champ.value = ''; maj(); if (focus) champ.focus(); }
+  A.compter = function (q) { var w = mots(q); return w.length ? trouves(w, false).length : 0; };
+  A.lancer = function (q) { poser(); champ.value = q; clearTimeout(tempo); maj(); window.scrollTo(0, 0); };
+  A.effacer = function () { if (champ && champ.value) effacer(); };
+  poser();
+  new MutationObserver(function () { if (!boite.isConnected) { poser(); if (champ.value) maj(); } }).observe(A.racine(), {childList: true});
+}
+function tout() { demarrer(); aide(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tout); else tout();
 })();
