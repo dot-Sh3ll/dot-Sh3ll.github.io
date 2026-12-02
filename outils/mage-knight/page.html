@@ -677,7 +677,7 @@ function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.p
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
  if(DC.fin){const ok=!DC.ko.size;return `<div class="mkd"><div class="goal ${ok?'done':''}"><div class="lab">${ok?PARC.ps.reussi:PARC.ps.aRefaire}</div>${ok?X.bravo:U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
-  <div class="row"><button data-dc="re">${PARC.ps.re}</button></div></div>`}
+  <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${ok&&id==='ep'&&window.lrmpSoutien?lrmpSoutien('epreuve'):''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
  return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${(X.rp?PARC.tm.etapeR:PARC.tm.etape).replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
@@ -865,6 +865,7 @@ S=load()||blank();render();
 
 })();</script>
 <!--COMMUN:recherche.js-->
+<!--COMMUN:soutien.js-->
 <!--COMMUN:schemas.js-->
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

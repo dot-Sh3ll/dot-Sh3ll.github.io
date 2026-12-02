@@ -314,7 +314,7 @@ main>header h1{padding-right:48px}
 <!--/theme-->
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
+<link rel="stylesheet" href="../commun/composants.css?v=b9597f5f">
 <!--/commun-->
 <style id="sitehead-css-ae">
 main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
@@ -1634,6 +1634,7 @@ $("logform").onsubmit=e=>{
   $("l-save").disabled=true; $("l-msg").textContent="";
   db.collection("parties").add(doc).then(()=>{
     $("logform").hidden=true; const p=$("l-done"); p.hidden=false;
+    if(logRes==="V"&&window.lrmpSoutien&&!document.querySelector("#l-done+.lrmp-soutien")) p.insertAdjacentHTML("afterend",lrmpSoutien("partie"));
     p.textContent=(logRes==="V"?"Victory":"Defeat")+" against "+nem+" saved in the log.";
   },()=>{ $("l-save").disabled=false; $("l-msg").textContent="Can't save right now. Try again in a moment."; });
 };
@@ -1950,6 +1951,7 @@ $("f-theme").onchange=e=>{ themeChoice=e.target.value };
 $("f-fresh").onchange=e=>{ avoidRecent=e.target.checked };
 fillSelects(); renderBoxes(); renderDist(); renderJournal(); renderExp(); showView();
 </script>
+<script src="../commun/soutien.js?v=0b4fcca6c3" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>
 <a href="../?app=Aeon%27s%20End#avis">💌 Report a problem</a>

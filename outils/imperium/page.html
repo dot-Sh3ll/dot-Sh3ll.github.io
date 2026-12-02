@@ -745,7 +745,7 @@ function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();ret
    else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
    else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
    const K=[...new Set(X.pas.map(q=>q.k))];
-   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}${fin&&id==='epreuve'&&cls==='good'&&window.lrmpSoutien?lrmpSoutien('epreuve'):''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
     if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'good':'';if(!opt.libre)(tout?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
@@ -802,6 +802,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <!--COMMUN:recherche.js-->
+<!--COMMUN:soutien.js-->
 <!--COMMUN:schemas.js-->
 </body>
 </html>

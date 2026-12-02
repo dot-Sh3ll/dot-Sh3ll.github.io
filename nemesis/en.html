@@ -402,10 +402,6 @@ h1{font-weight:700;text-transform:uppercase}
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
-<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -418,6 +414,10 @@ h1{font-weight:700;text-transform:uppercase}
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=b9597f5f">
+<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -1967,7 +1967,7 @@ function suiteLab(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();
    if(fin)b=`<button type="button" data-r="re">${G.re}</button>`;
    else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
    else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
-   R.innerHTML=`${dessin?dessin(E[fin?2*n-1:2*k+(fait?1:0)]):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${X.pas.map((q,i)=>{const t=q.rev&&(CH.find(c=>c.id===q.rev)||{}).t;return `<li class="${bil[i]?'ok':'ko'}">${bil[i]?'✓':'✗'} ${q.lab}${!bil[i]&&t?` <button type="button" class="ghost revoir" data-go="${q.rev}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   R.innerHTML=`${dessin?dessin(E[fin?2*n-1:2*k+(fait?1:0)]):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${X.pas.map((q,i)=>{const t=q.rev&&(CH.find(c=>c.id===q.rev)||{}).t;return `<li class="${bil[i]?'ok':'ko'}">${bil[i]?'✓':'✗'} ${q.lab}${!bil[i]&&t?` <button type="button" class="ghost revoir" data-go="${q.rev}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}${fin&&id==='epreuve'&&cls==='ok'&&window.lrmpSoutien?lrmpSoutien('epreuve'):''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;bil[k]=ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
@@ -2209,6 +2209,7 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entie
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
+<script src="../commun/soutien.js?v=0b4fcca6c3" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="page small muted" style="padding-top:0">Free, unofficial fan-made game aid, not affiliated with Awaken Realms or its partner publishers. Nemesis: Retaliation © Awaken Realms. Rules summarised from the English rulebook and the Rooms help sheet. Thanks to <a href="https://boardgamegeek.com/profile/Bernaar" rel="noopener">Bernaar</a> for <a href="https://boardgamegeek.com/thread/3718303/article/48230420#48230420" rel="noopener">their round-up of rules questions</a> and to <a href="https://boardgamegeek.com/profile/_Tiberias_" rel="noopener">Antoine Prono</a> for <a href="https://boardgamegeek.com/thread/3697212/faq-francaise-pour-nemesis-retaliation" rel="noopener">the French FAQ</a> on BoardGameGeek.</footer>
 <footer class="lrmp-pied">

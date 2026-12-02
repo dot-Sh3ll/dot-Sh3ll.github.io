@@ -414,6 +414,7 @@ $("logform").onsubmit=e=>{
   $("l-save").disabled=true; $("l-msg").textContent="";
   db.collection("parties").add(doc).then(()=>{
     $("logform").hidden=true; const p=$("l-done"); p.hidden=false;
+    if(logRes==="V"&&window.lrmpSoutien&&!document.querySelector("#l-done+.lrmp-soutien")) p.insertAdjacentHTML("afterend",lrmpSoutien("partie"));
     p.textContent=(logRes==="V"?"Victory":"Defeat")+" against "+nem+" saved in the log.";
   },()=>{ $("l-save").disabled=false; $("l-msg").textContent="Can't save right now. Try again in a moment."; });
 };
