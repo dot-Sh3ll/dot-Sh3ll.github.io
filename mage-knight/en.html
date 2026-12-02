@@ -197,7 +197,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-pause{margin:0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);line-height:1.45}
 .app-tuto .mkd{display:flex;flex-direction:column;gap:10px}.app-tuto .mkd-etape{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .app-tuto .mkd-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
-.app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
+.app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.foret{fill:color-mix(in srgb,var(--good) 46%,var(--panel))}.app-tuto .mkd-hex.colline{fill:color-mix(in srgb,var(--muted) 28%,var(--panel))}.app-tuto .mkd-enn{font-size:12px;fill:var(--bad);text-anchor:middle;font-weight:700}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
 .app-tuto .mkd-n{font-size:12px;fill:var(--ink);text-anchor:middle;font-weight:700}.app-tuto .mkd-k{font-size:12px;fill:var(--muted);text-anchor:middle}.app-tuto .mkd-q{font-size:26px;fill:var(--muted);text-anchor:middle}.app-tuto .mkd-site{fill:none;stroke:var(--ink);stroke-width:1.6}.app-tuto .mkd-heros circle{fill:var(--accent);stroke:var(--ink);stroke-width:1.5}.app-tuto .mkd-heros text{fill:var(--accent-ink);font-size:12px;font-weight:700;text-anchor:middle}
 .app-tuto .mkd-etat{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.92rem}.app-tuto .mkd-etat b{color:var(--muted);font-weight:600;margin-right:4px}.app-tuto .mkd-de{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 3px -2px 0;border:1px solid var(--line)}.app-tuto .mkd-de.pris{outline:2px solid var(--accent);opacity:.55}
 .app-tuto .mkd-main{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}.app-tuto .mkd-main>b{color:var(--muted);font-weight:600;margin-right:4px}.app-tuto .mkd-c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel)}.app-tuto .mkd-c i{width:8px;height:16px;border-radius:2px;display:inline-block}.app-tuto .mkd-c.jou{opacity:.75}.app-tuto .mkd-c.nouv{border-style:dashed;color:var(--muted)}
@@ -1858,6 +1858,15 @@ Object.assign(PARC.e,{
 "ennemi-seul":{t:"Reading an enemy, on your own",pos:"Combat: the four phases"},
 "carte-seule":{t:"On the map, unaided",pos:"Your turn: from Movement to the action"},
 "cite-seule":{t:"Taking a City, unaided",pos:"From the assault to the end of the game"}});
+PARC.mj={lieux:{plaine:"Plains",foret:"Forest",village:"Village",portail:"Portal",colline:"Hills"},orques:"Orcs",aller:"Enter the {l} space ({n} points)",
+ revele:"Tile revealed: a Plains and the Village.",orJour:"Gold die taken: by Day, it replaces any colour.",orNuit:"The Source shows no {c} die, and gold mana can't be used at Night.",
+ rep:"Reputation",repV:"+2, so +1 Influence when you interact",nuit:"Night",pasInf:"The Peasants cost 4 Influence. Your cards give {n}, your Reputation adds 1.",
+ "m-cartes":{titre:"Enter the Forest",sit:"You stand on a Plains space. The Forest next to it costs 3 Move points. With no mana this turn, enter the Forest with these three cards.",alt:"Two spaces: your Plains, then a Forest that costs 3.",ok:"You are in the Forest. A sideways card is worth 1 point, whatever its text says."},
+ "m-mana":{titre:"A stronger effect",sit:"Daytime. You stand on the Portal. The Forest lies behind a Plains space: 2 points, then 3. The Source shows a gold, a red and a blue die. Reach the Forest.",alt:"Three spaces: the Portal, a Plains that costs 2, a Forest that costs 3.",ok:"You are in the Forest. March's stronger effect needed a green mana: the gold die replaced it. Only one die from the Source per turn."},
+ "m-explorer":{titre:"Reveal a tile",sit:"You stand on a Plains space, at the edge of an unexplored area. With no mana this turn, reveal the next tile, then enter the Village.",alt:"Your Plains, then two unexplored spaces; once revealed: a Plains and the Village, 2 points each.",ok:"You are in the Village: 2 points to reveal the tile, then the cost of each space."},
+ "m-reput":{titre:"Reputation pays",sit:"You are in the Village, with no mana and a poor hand. Your Reputation is at +2: it adds 1 Influence when you interact. Recruit the Peasants (4 Influence).",ok:"Peasants recruited: 3 Influence from your cards, plus 1 from your Reputation. This bonus only counts once per turn."},
+ "m-orques":{titre:"Go around the Orcs",sit:"Orc Marauders are camped on the Hills next to you. Moving directly from a space adjacent to them to another space adjacent to them provokes them. With no mana this turn, reach the Village without a combat.",alt:"Four spaces: your Plains, the Orcs' Hills next to it, a Forest (3) and the Village (2) below. The Village touches the Orcs' space, the Forest does not.",ok:"You are in the Village without a combat: the Forest doesn't touch the Orcs' space.",ko:"The Orcs attack and your Movement stops: your Plains and the Village are both adjacent to their space. Start again."},
+ "m-nuit":{titre:"The Forest at Night",sit:"It is Night: Forest costs 5 instead of 3. The Source shows a gold, a red and a blue die. Enter the Forest.",alt:"Two spaces: your Plains, then a Forest that costs 5 at Night.",ok:"You are in the Forest: March for 2 points and three sideways cards. At Night, the gold die was no use to you."}};
 PARC.cs={ui:{revoir:"Look at the lines marked ✗, then start again: a run without a mistake completes this step.",suite:"Continue",bilan:"See the summary"},
 c3:{t:"Your first combat, on your own",e:"Bridge Guard",i:"A Bridge Guard (Armor 4, Attack 4) blocks your way. You challenge it. No solution is offered: play the four phases and win, without a Wound.",k:"You took {n} Wound(s). Start again: there is a way to block exactly."},
 c6:{t:"Reading an enemy, on your own",e:["Wild Wolves","Stone Golems"],i:"Two enemies at once. Read their abilities before you play: nothing will be whispered to you. Defeat them both, without a Wound.",k:"You took {n} Wound(s). Read each enemy's abilities again, then start again."},
@@ -2660,18 +2669,18 @@ const STEPS=[
 {id:'but',c:0,src:[['but',[0,2,3]],['solo',[1]]],ref:[['solo',[0]]],quiz:['solo:1']},
 {id:'devant-vous',c:1,src:[['but',[1]],['cartes',[0]],['mana',[0]]],quiz:['but:1']},
 {id:'tour-montre',c:1,src:[],cases:['x-tour'],quiz:['n:ordre']},
-{id:'jouer-cartes',c:1,src:[['cartes',[1,2,3]],['tour',[5]]],ref:[['tour',[4]]],cases:['L0'],quiz:['cartes:0']},
-{id:'mana-source',c:1,src:[['mana',[1,2,5]]],faq:[['mana',[1,2]]],cases:['L1'],quiz:['mana:0']},
-{id:'se-deplacer',c:1,src:[['mouvement',[0,1,2]]],ref:[['mouvement',[6]]],cases:['L2']},
-{id:'interagir',c:1,src:[['interaction',[0,1,2,3]]],faq:[['interaction',[0,1]]],cases:['L3','L10'],quiz:['interaction:0']},
+{id:'jouer-cartes',c:1,src:[['cartes',[1,2,3]],['tour',[5]]],ref:[['tour',[4]]],cases:['m-cartes'],quiz:['cartes:0']},
+{id:'mana-source',c:1,src:[['mana',[1,2,5]]],faq:[['mana',[1,2]]],cases:['m-mana'],quiz:['mana:0']},
+{id:'se-deplacer',c:1,src:[['mouvement',[0,1,2]]],ref:[['mouvement',[6]]],cases:['m-explorer']},
+{id:'interagir',c:1,src:[['interaction',[0,1,2,3]]],faq:[['interaction',[0,1]]],cases:['m-reput'],quiz:['interaction:0']},
 {id:'le-tour',c:1,src:[['tour',[0,3]],['cartes',[4]]],faq:[['tour',[0,1,2]]],quiz:['interaction:1','epineux:2','n:passer','n:reste']},
 {id:'premier-tour-seul',c:1,src:[],cases:['x-seul']},
-{id:'ennemis-errants',c:2,src:[['but',[6]],['mouvement',[[3,1]]]],cases:['L9'],quiz:['epineux:8']},
+{id:'ennemis-errants',c:2,src:[['but',[6]],['mouvement',[[3,1]]]],cases:['m-orques'],quiz:['epineux:8']},
 {id:'combat-montre',c:2,src:[],cases:['x-combat']},
 {id:'attaquer',c:2,src:[['combat',[0,3,4]]],quiz:['combat:0','cartes:1']},
 {id:'parer',c:2,src:[['combat',[1]]],quiz:['combat:1','n:parade-seuil']},
 {id:'encaisser',c:2,src:[['combat',[2]],['blessures',[1,2,3]],['cartes',[6]]],cases:['t-tour'],quiz:['n:tranches']},
-{id:'apres-combat',c:2,src:[['combat',[5,6,7]],['aventures',[5]]],faq:[['combat',[0,1]],['mouvement',[2]]],cases:['L4'],quiz:['epineux:0']},
+{id:'apres-combat',c:2,src:[['combat',[5,6,7]],['aventures',[5]]],faq:[['combat',[0,1]],['mouvement',[2]]],quiz:['epineux:0']},
 {id:'combat-seul',c:2,src:[],cases:['c3']},
 {id:'se-reposer',c:3,src:[['tour',[1,[2,0]]]],faq:[['blessures',[2]]],cases:['s-repos1','s-repos2'],quiz:['tour:0','tour:1','blessures:1']},
 {id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
@@ -2679,21 +2688,21 @@ const STEPS=[
 {id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
 {id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['n:resist-7','n:resist-4']},
 {id:'recuperer-seul',c:3,src:[],cases:['c4']},
-{id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
+{id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],quiz:['mana:1']},
 {id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:1','tour:2','n:carte-gagnee']},
 {id:'fin-du-tour',c:4,src:[['tour',[6]],['mouvement',[7]]],quiz:['mouvement:1','n:fin-ordre']},
 {id:'fin-de-manche',c:4,src:[['manche',[5]],['cartes',[5]]],quiz:['manche:0','manche:2','epineux:3']},
 {id:'nouvelle-manche',c:4,src:[['manche',[0,1,2,3,4]]],ref:[['unites',[0]]],faq:[['manche',[1,2]]],cases:['t-manche'],quiz:['manche:1']},
-{id:'nuit',c:4,src:[['journuit',[0,2]]],ref:[['journuit',[1]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','n:noir-joker']},
+{id:'nuit',c:4,src:[['journuit',[0,2]]],ref:[['journuit',[1]]],faq:[['journuit',[0]]],cases:['m-nuit'],quiz:['journuit:0','n:noir-joker']},
 {id:'manche-seule',c:4,src:[],cases:['c5']},
-{id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif','L5'],quiz:['capacites:0']},
+{id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif'],quiz:['capacites:0']},
 {id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
 {id:'feu-glace',c:5,src:[['elements',[0,1,2]]],vis:[['elements',[0]]],cases:['a-glace'],quiz:['elements:0','epineux:7'],lab:1},
 {id:'resistances',c:5,src:[['elements',[3,6]]],ref:[['elements',[5]]],faq:[['elements',[1]]],cases:['a-resist'],quiz:['elements:1','n:couleur-element'],lab:2},
 {id:'groupe-attaquer',c:5,src:[['plusieurs',[0,2,3]]],ref:[['plusieurs',[1]]],faq:[['plusieurs',[0,1,2]]],quiz:['plusieurs:0']},
 {id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
 {id:'ennemi-seul',c:5,src:[],cases:['c6']},
-{id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]]],ref:[['plusieurs',[6]],['interaction',[5]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
+{id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]]],ref:[['plusieurs',[6]],['interaction',[5]]],faq:[['interaction',[2]],['combat',[2]]],cases:['a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
 {id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1']},
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2]]],ref:[['sorts',[3,4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
 {id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
@@ -2818,6 +2827,60 @@ function dmAct(v){const [k,n]=v.split(':');if(k==='tm'){TMI=Math.max(0,Math.min(
  else{CMI=Math.max(0,Math.min(CM.length-1,CMI+(+n)));if(CMI===CM.length-1)winCase('x-combat')}render()}
 function psAct(v){const a=v.split(':');if(a[0]==='j')psJouer(a[1],a[2]);else if(a[0]==='case')psCase(+a[1]);else if(a[0]==='recruter')psRecruter();else if(a[0]==='fin')psFin();
  else if(a[0]==='q'){const i=+a[1];PS.q.has(i)?PS.q.delete(i):PS.q.add(i)}else if(a[0]==='valider')psValider();else if(a[0]==='re')psNew();render()}
+/* ---------- mini-jeux compacts (demande de Paul, 02/12/2026 : le grand plateau simulé était trop dense ; même format que « Votre premier tour, seul ») ----------
+   m-cartes (2.3), m-mana (2.4), m-explorer (2.5), m-reput (2.6), m-orques (3.1), m-nuit (5.6) remplacent L0, L1, L2, L10, L9, L8.
+   Retirés des étapes (les leçons restent dans plateau.js) : L3, L4, L5, L6, L11. Une case : [terrain, q, r, coût, cachée, ennemi]. Textes : PARC.mj. */
+const MJD={
+ 'm-cartes':{cells:[['plaine',0,0],['foret',1,0,3]],main:['marche','rage','promesse'],inc:'m',but:1},
+ 'm-mana':{cells:[['portail',0,0],['plaine',1,0,2],['foret',2,0,3]],main:['marche','rage','promesse'],des:['gold','r','b'],inc:'m',but:2},
+ 'm-explorer':{cells:[['plaine',0,0],['plaine',1,0,2,1],['village',2,0,2,1]],main:['marche','endurance','rapidite','rage'],inc:'m',but:2},
+ 'm-reput':{main:['promesse','marche','W','W','W'],inc:'i',rep:1,recr:4},
+ 'm-orques':{cells:[['plaine',1,0],['colline',2,0,0,0,1],['foret',0,1,3],['village',1,1,2]],main:['marche','endurance','rapidite'],inc:'m',but:3},
+ 'm-nuit':{cells:[['plaine',0,0],['foret',1,0,5]],main:['marche','rage','promesse','determination'],des:['gold','r','b'],nuit:1,inc:'m',but:1}};
+const MJS={};let MJ=null;
+const mjVois=(a,b)=>{const dq=b[1]-a[1],dr=b[2]-a[2];return [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]].some(v=>v[0]===dq&&v[1]===dr)};
+function mjNew(id){MJS[id]={id,pos:0,rev:false,m:0,i:0,de:null,am:false,j:{},msg:'',ok:null,u:false}}
+function mjSvg(D,M,L){const W=84,R=46,dy=72,xs=D.cells.map(c=>W*(c[1]+c[2]/2)),ys=D.cells.map(c=>dy*c[2]),mx=Math.min(...xs),my=Math.min(...ys);let s='';
+ D.cells.forEach((c,k)=>{const x=58+xs[k]-mx,y=58+ys[k]-my,inc=c[4]&&!M.rev,pts=[0,1,2,3,4,5].map(n=>{const a=Math.PI/180*(60*n-30);return (x+R*Math.cos(a)).toFixed(1)+','+(y+R*Math.sin(a)).toFixed(1)}).join(' ');
+  s+=`<polygon points="${pts}" class="mkd-hex ${inc?'inc':c[0]}${k===D.but&&!inc?' on':''}"/>`
+   +(inc?`<text x="${x}" y="${y+8}" class="mkd-q">?</text>`:`<text x="${x}" y="${y-14}" class="mkd-n">${L.lieux[c[0]]}</text>`+(c[5]?`<text x="${x}" y="${y+6}" class="mkd-enn">${L.orques}</text>`:'')+(c[3]?`<text x="${x}" y="${y+30}" class="mkd-k">${c[3]}</text>`:''))
+   +(c[0]==='village'&&!inc?`<path d="M${x-10} ${y+16}v-10l10-8 10 8v10z" class="mkd-site"/>`:'')
+   +(k===M.pos?`<g class="mkd-heros"><circle cx="${x+26}" cy="${y+8}" r="10"/><text x="${x+26}" y="${y+12}">H</text></g>`:'')});
+ return `<svg viewBox="0 0 ${116+Math.max(...xs)-mx} ${116+Math.max(...ys)-my}" role="img" aria-label="${L[M.id].alt}" class="mkd-svg">${s}</svg>`}
+function mjJouer(id,mode){const M=MJ,D=MJD[M.id],P=PARC.ps,L=PARC.mj,c=C[id];if(M.ok!==null)return;if(M.j[id]){M.msg=P.deja;return}
+ const k=D.inc==='m'?'move':'inf',add=n=>{if(D.inc==='m')M.m+=n;else M.i+=n};
+ if(mode==='am'){if(M.de!==null){M.msg='<span class="bad">'+P.unDe+'</span>';return}
+  let d=D.des.indexOf(c.c),or=false;if(d<0&&D.des.includes('gold')){if(D.nuit){M.msg='<span class="bad">'+L.orNuit.replace('{c}',COL[c.c])+'</span>';return}d=D.des.indexOf('gold');or=true}
+  if(d<0){M.msg='<span class="bad">'+P.pasCouleur.replace('{c}',COL[c.c])+'</span>';return}
+  M.de=d;M.j[id]='am';M.am=true;const e=c.strong.find(x=>x.k===k);if(e)add(e.n);M.msg=(or?L.orJour+' ':'')+(e?P.joue:P.inutile).replace('{c}',c.n);return}
+ M.j[id]=mode;if(mode==='base'){const e=c.base.find(x=>x.k===k);if(!e){M.msg=P.inutile.replace('{c}',c.n);return}add(e.n)}else add(1);
+ M.msg=P.joue.replace('{c}',c.n)}
+function mjCase(k){const M=MJ,D=MJD[M.id],P=PARC.ps,L=PARC.mj;if(M.ok!==null)return;
+ if(k==='x'){if(M.m<2){M.msg='<span class="bad">'+P.manque.replace('{n}',2)+'</span>';return}M.m-=2;M.rev=true;M.msg=L.revele;return}
+ const c=D.cells[k],a=D.cells[M.pos];if(M.m<c[3]){M.msg='<span class="bad">'+P.manque.replace('{n}',c[3])+'</span>';return}
+ const e=D.cells.find(x=>x[5]);if(e&&mjVois(a,e)&&mjVois(c,e)){M.ok=false;M.pos=k;M.msg='';return}
+ M.m-=c[3];M.pos=k;M.msg='';
+ if(k===D.but){M.ok=true;winCase(M.id)}}
+function mjRecruter(){const M=MJ,D=MJD[M.id],L=PARC.mj;if(M.ok!==null)return;const t=M.i+D.rep;
+ if(t<D.recr){M.msg='<span class="bad">'+L.pasInf.replace('{n}',M.i)+'</span>';return}M.u=true;M.ok=true;winCase(M.id)}
+function mjAct(v){const a=v.split(':');if(a[0]==='j')mjJouer(a[1],a[2]);else if(a[0]==='case')mjCase(a[1]==='x'?'x':+a[1]);else if(a[0]==='recruter')mjRecruter();else if(a[0]==='re')mjNew(MJ.id);render()}
+function mjHtml(id){if(!MJS[id])mjNew(id);const M=MJ=MJS[id],D=MJD[id],P=PARC.ps,L=PARC.mj,X=L[id],T=PARC.tm;
+ let clic='';
+ if(D.cells&&M.ok===null){const b=[];if(D.cells.some(c=>c[4])&&!M.rev)b.push(`<button data-mj="case:x">${P.explorer}</button>`);
+  D.cells.forEach((c,k)=>{if(k!==M.pos&&!c[5]&&!(c[4]&&!M.rev)&&mjVois(D.cells[M.pos],c))b.push(`<button data-mj="case:${k}">${L.aller.replace('{l}',L.lieux[c[0]]).replace('{n}',c[3])}</button>`)});
+  clic=`<div class="mkd-cases">${b.join('')}</div>`}
+ if(!D.cells&&M.ok===null)clic=`<div class="mkd-cases"><button class="primary" data-mj="recruter">${P.recruter.replace('{u}',UNITS.villageois.n)}</button></div>`;
+ const cartes=D.main.map(c0=>{if(c0==='W')return `<div class="mkd-carte bless"><div class="t"><i></i>${T.bless}</div><div class="e">${T.blessT}</div></div>`;const c=C[c0],j=M.j[c0];
+  return `<div class="mkd-carte ${j?'jou':''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${P.base} : ${c.bt}<br>${P.am} (${COL[c.c]}) : ${c.st}</div>
+   ${j?`<div class="e"><b>${P.jouee}</b></div>`:M.ok!==null?'':`<div class="b"><button data-mj="j:${c0}:base">${P.base}</button>${D.des?`<button data-mj="j:${c0}:am">${P.am}</button>`:''}<button data-mj="j:${c0}:inc">${D.inc==='m'?P.incM:P.incI}</button></div>`}</div>`}).join('');
+ const fin=M.ok===null?'':`<div class="goal ${M.ok?'done':''}"><div class="lab">${M.ok?P.reussi:P.aRefaire}</div>${M.ok?X.ok:X.ko}</div>`;
+ return `<div class="mkd"><p class="mkd-t">${X.sit}</p>
+  ${D.cells?`<div class="mkd-plateau">${mjSvg(D,M,L)}<p class="mkd-leg">${T.leg}</p></div>`:''}${clic}
+  <div class="mkd-etat">${D.inc==='m'?`<span><b>${T.mvt}</b> ${M.m}</span>`:`<span><b>${T.inf}</b> ${M.i}</span><span><b>${L.rep}</b> ${L.repV}</span>`}${D.des?`<span><b>${T.source}</b> ${D.des.map((d,k)=>`<i class="mkd-de mc-${d} ${M.de===k?'pris':''}" title="${COL[d]}"></i>${COL[d]} `).join('')}</span>`:''}${D.nuit?`<span><b>${L.nuit}</b></span>`:''}</div>
+  ${M.msg?`<p class="mkd-msg">${M.msg}</p>`:''}${fin}
+  <div class="row"><button data-mj="re">${P.re}</button></div>
+  <div class="mkd-cartes">${cartes}</div></div>`}
+Object.keys(MJD).forEach(id=>CASES[id]={type:'mj',title:PARC.mj[id].titre});
 /* ---------- lot 3, mise en ligne 3 (01/12/2026) : consolidations des chapitres 3 à 8, sans aucun guidage.
    Arène sans « Une solution » (c3, c6) ; suites de cinq décisions (c4, c5, c7, c8 : moteur DC, ordre des réponses tiré au hasard,
    une réponse fausse au premier essai = ligne ✗ du bilan, qui renvoie à l'étape de la règle). Textes : PARC.cs. ---------- */
@@ -2861,7 +2924,7 @@ const PARCOURS=COURSE.map((t,i)=>i).filter(i=>!COURSE[i].hp);
    ancienne étape terminée marque comme terminées (FIN) les étapes qui ne reprennent que du contenu d'étapes terminées. Rien n'est remis à zéro ;
    l'ancien contenu est gardé tel quel dans v1. ---------- */
 let CH='course',TI=0,BOARD=-1,V1=null;const QA={},ACT={},CDONE=new Set(),SEEN=new Set(),FIN=new Set();
-try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.done||[]).forEach(x=>CDONE.add(x));
+try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.done||[]).forEach(x=>CDONE.add(x));/* mini-jeux compacts du 02/12/2026 : l'ancien mini-jeu réussi vaut son remplaçant (aucune clé changée) */Object.entries({L0:'m-cartes',L1:'m-mana',L2:'m-explorer',L10:'m-reput',L9:'m-orques',L8:'m-nuit'}).forEach(([o,n])=>{if(CDONE.has(o))CDONE.add(n)});
 RETIREES.forEach(k=>{delete QA[k]});
  if(v.v===2){TI=Math.max(0,COURSE.findIndex(s=>s.id===v.cur));Object.assign(QA,v.qa||{});(v.seen||[]).forEach(x=>SEEN.add(x));(v.fin||[]).forEach(x=>FIN.add(x));V1=v.v1||null}
  else if(v.ans||v.done||v.ti||v.seen){const ans=v.ans||[],vu=new Set(v.seen||[]),fait=new Set();
@@ -2932,7 +2995,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +lot4Bas(T)+`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
@@ -2984,6 +3047,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.lab)return labAct(d.lab);
   if(d.dm)return dmAct(d.dm);
   if(d.ps)return psAct(d.ps);
+  if(d.mj)return mjAct(d.mj);
   if(d.dc)return dcAct(d.dc);
   if(d.rv){if(d.rv==='passer'){RV.passe=true}else{const [n,x]=d.rv.split(':');RVA[+n]=+x}return render()}
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
