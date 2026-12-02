@@ -175,6 +175,11 @@ td.c,th.c{text-align:center}
 .f input,.f select{color:var(--ink);font-weight:400}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:4px 2px}
 .out{margin-top:12px;padding:10px 12px;background:var(--sunk);border-radius:7px;min-height:22px}
+.cjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 10px}
+.cj{border:1px solid var(--line);border-top:9px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;text-align:left}
+.cj-n{font-weight:700;font-size:16.5px}.cj-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}.cj-x{margin:0}.cj-q{color:var(--muted);font-size:13px}
+.cj-m{font-size:12.5px;background:var(--sunk);border-radius:4px;padding:1px 6px;align-self:flex-start;margin-top:3px}.cj button{margin-top:8px;width:100%}
+.cj.x{opacity:.4;border-style:dashed}.cj.x .cj-n{text-decoration:line-through}.cj.act{outline:3px solid var(--terra);outline-offset:1px}.cj.pris{background:var(--sunk)}.cj.k-terra{border-top-color:var(--terra)}.cj.k-muted{border-top-color:var(--muted)}
 .out.ok{background:var(--ok-soft)} .out.bad{background:var(--bad-soft)}
 /* retour d'une réponse : même couleur que le bouton choisi (demande de Paul, 02/12/2026) */
 .sc .out.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink))} .sc .out.bad{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
@@ -1303,7 +1308,7 @@ ui:{defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premie
 tb:{vous:'Votre domaine',jetons:'Jetons PV',ouvTot:'Ouvriers',domAlt:'Votre domaine : Pesos, Parcelles et Ville, chaque bâtiment avec ses PV imprimés',domLeg:'Chaque bâtiment montre ses PV imprimés à droite ; pastille brune : il est occupé. Le bâtiment concerné est encadré.',
  cales:'{n} cales',plein:'plein',vide:'vide',gm:{c:'Maïs',f:'Fruits',s:'Sucre',t:'Tabac',k:'Café'},pv:'PV',flotteAlt:'Les trois navires et leur cargaison, puis les barils et les PV de chaque joueur',flotteLeg:'En haut, les navires et leurs cales ; en bas, les barils de chaque joueur et ses PV. Le joueur qui charge est encadré.',
  maison:'Maison de Commerce',maisonAlt:'La Maison de Commerce et ses 4 places, puis les barils, bâtiments et Pesos de chaque joueur',maisonLeg:'En haut, les 4 places de la Maison ; en bas, les barils, les bâtiments utiles et les Pesos de chaque joueur. Le joueur qui vend est encadré.',
- bat:{smk:'Petit Marché',lmk:'Grand Marché',har:'Port',tob:'Séchoir',res:'Résidence',frt:'Forteresse',cth:'Palais',hac:'Hacienda',byd:'Dépôt',sch:'École',off:'Comptoir',fac:'Usine',wha:'Chantier',lsm:'G. Raffinerie',ssm:'P. Raffinerie',swh:'P. Entrepôt',lwh:'G. Entrepôt',sfw:'P. Exploit.',lfw:'G. Exploit.',cof:'Brûlerie',hos:'Hôpital'},roles:{pla:'Paysan',bat:'Bâtisseur',rec:'Recruteur',art:'Producteur',neg:'Marchand',cap:'Capitaine'},reg:'Registre',vis:'Plantations visibles',gov:'Gouverneur',parc:'Parcelles',ville:'Ville',portrait:'Portrait',
+ bat:{smk:'Petit Marché',lmk:'Grand Marché',har:'Port',tob:'Séchoir',res:'Résidence',frt:'Forteresse',cth:'Palais',hac:'Hacienda',byd:'Dépôt',sch:'École',off:'Comptoir',fac:'Usine',wha:'Chantier',lsm:'G. Raffinerie',ssm:'P. Raffinerie',swh:'P. Entrepôt',lwh:'G. Entrepôt',sfw:'P. Exploit.',lfw:'G. Exploit.',cof:'Brûlerie',hos:'Hôpital'},roles:{pla:'Paysan',bat:'Bâtisseur',rec:'Recruteur',art:'Producteur',neg:'Marchand',cap:'Capitaine'},rdef:{pla:['Chacun prend 1 plantation face visible.','Carrière au lieu d\'une plantation.'],bat:['Chacun peut acheter 1 bâtiment.','−1 Peso.'],rec:['Le Registre se distribue 1 par 1 depuis le Recruteur ; on pose et réorganise les ouvriers.','+1 ouvrier de la réserve.'],art:['Chacun produit.','+1 baril d\'une marchandise produite.'],neg:['Chacun peut vendre 1 baril.','+1 Peso.'],cap:['Chargement obligatoire, en rotation, 1 type par tour.','+1 PV une fois dans la phase.']},rAct:'Action pour tous',rPriv:'Privilège',rPris:'Pris par',rPeso:'Peso dessus',rPesos:'Pesos dessus',reg:'Registre',vis:'Plantations visibles',gov:'Gouverneur',parc:'Parcelles',ville:'Ville',portrait:'Portrait',
  abr:{c:'Ma',f:'Fr',s:'Su',t:'Tb',k:'Cf',q:'Cr'},leg:'Ma Maïs · Fr Fruits · Su Sucre · Tb Tabac · Cf Café · Cr Carrière · pastille brune : un ouvrier · pièce jaune : un Peso · petit tonneau : un baril. Le personnage en cours et le joueur qui agit sont encadrés.',
  alt:'La table : les six cartes Personnage et leurs Pesos, le Registre, les plantations visibles, puis les domaines d\'Ana, Bruno et Carla avec leurs Pesos, leurs barils, leurs Parcelles et leur Ville'},
 tm:{t:'Un tour complet, pas à pas',h:'Vous ne décidez rien : faites avancer le tour et regardez ce que déclenche chaque personnage. Les choix d\'Ana, Bruno et Carla sont permis, pas forcément les meilleurs.',n:'Pas {n} sur {t}',prec:'Précédent',suiv:'Suivant',fini:'Tour montré en entier. Les étapes suivantes reprennent chaque personnage.',
@@ -1528,9 +1533,8 @@ const tuileT=(x,y,g,w,n)=>{const U=PARC.tb;return `<rect x="${x}" y="${y}" width
 function table(e){const U=PARC.tb,N=window.matchMedia&&matchMedia('(max-width:600px)').matches,W=N?340:520;let g='';
  /* cartes Personnage : une rangée de 6 (écran large) ou deux rangées de 3 (téléphone) */
  RL.forEach((k,i)=>{const r=(e.roles||{})[k]||{},w=N?108:80,x=N?2+(i%3)*114:4+i*86,y=N?4+Math.floor(i/3)*58:4,pris=r.p!=null;
-  g+=`<rect x="${x}" y="${y}" width="${w}" height="52" rx="7" class="${e.act===k?'f-renf':pris?'f-pris':'f-room'}"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" class="ftm">${U.roles[k]}</text>`;
-  if(pris)g+=`<text x="${x+w/2}" y="${y+34}" text-anchor="middle" class="fts">${NAMES[r.p]}</text>`;
-  for(let j=0;j<(r.c||0);j++)g+=`<circle cx="${x+14+j*14}" cy="${y+(pris?44:40)}" r="6" class="f-coin"/>`});
+  });
+ const rolesH=U.rdef?`<div class="cjs">${RL.map(k=>{const r=(e.roles||{})[k]||{},pris=r.p!=null;return `<div class="cj k-terra${e.act===k?' act':''}${pris&&e.act!==k?' pris':''}"><span class="cj-n">${U.roles[k]}</span><span class="cj-l">${U.rAct}</span><p class="cj-x">${U.rdef[k][0]}</p><span class="cj-l">${U.rPriv}</span><p class="cj-x">${U.rdef[k][1]}</p>${pris?`<span class="cj-m">${U.rPris} ${NAMES[r.p]}</span>`:''}${r.c?`<span class="cj-m">${r.c} ${r.c>1?U.rPesos:U.rPeso}</span>`:''}</div>`}).join('')}</div>`:'';
  const y0=N?132:84,vx=N?2:150;
  g+=`<text x="${N?2:4}" y="${y0}" class="fts">${U.reg}${e.reg?'':' : 0'}</text>`;for(let j=0;j<e.reg;j++)g+=`<circle cx="${70+j*14}" cy="${y0-5}" r="5.5" class="f-ouv"/>`;
  const vy=N?y0+24:y0;g+=`<text x="${vx}" y="${vy}" class="fts">${U.vis}</text>`;(e.vis||[]).forEach((v,j)=>{const x=vx+128+j*26;g+=`<rect x="${x}" y="${vy-16}" width="22" height="22" rx="3" style="fill:${GCOL[v]};stroke:rgba(0,0,0,.4)"/><text x="${x+11}" y="${vy-1}" text-anchor="middle" style="fill:${GINK[v]};font-size:9.5px;font-weight:700">${U.abr[v]}</text>`});
@@ -1545,7 +1549,8 @@ function table(e){const U=PARC.tb,N=window.matchMedia&&matchMedia('(max-width:60
   return d};
  const yd=N?vy+16:100;e.P.forEach((q,i)=>{g+=N?dom(q,i,2,yd+i*106,336,98,180,236,44,44):dom(q,i,4+i*172,yd,164,168,16,10,118,64)});
  const H=N?yd+3*106:274;
- return `<figure class="fig planfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${U.alt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.leg}</p>`}
+ const Y0=N?116:62;
+ return `${rolesH}<figure class="fig planfig"><svg viewBox="0 ${Y0} ${W} ${H-Y0}" role="img" aria-label="${U.alt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.leg}</p>`}
 /* états de la table : copie profonde et modification */
 const tabl=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
 const T0={roles:{},act:null,gov:0,reg:3,vis:['c','s','t','k'],hl:null,P:[{pes:2,parc:[{g:'f'}]},{pes:2,parc:[{g:'f'}]},{pes:2,parc:[{g:'c'}]}]};
