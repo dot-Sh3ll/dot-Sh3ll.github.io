@@ -103,7 +103,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Votre premier tour, seul",pos:"Votre tour, du début à la fin"},
 "combat-montre":{t:"Un combat complet montré",pos:"Combat : les quatre phases"}});
 PARC.q.ordre={q:"Dans quel ordre se joue un Tour Normal ?",o:["Le Mouvement, puis une seule action, puis la fin du tour","Une action, puis le Mouvement, puis la fin du tour","Mouvements et actions, dans l'ordre que vous voulez"],a:0,why:"Tout le Mouvement se fait avant l'action, et il n'y a qu'une action par tour."};
-PARC.tm={leg:"H : votre Héros.",ex:"Exemple",titre:"Un tour complet montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
+PARC.tm={leg:"H : votre Héros.",bless:"Blessure",blessT:"Injouable. Elle prend une place dans votre main.",ex:"Exemple",titre:"Un tour complet montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
  lieux:["Portail","Plaine","Village"],alt:"Une rangée de quatre cases : le Portail, deux Plaines, le Village.",
  pas:[{t:"Première Manche, de Jour. Vous êtes sur le Portail avec 5 cartes en main. Un Village est à trois cases de Plaine. Votre but ce tour-ci : y recruter des Villageois. Faites avancer l'exemple avec « Suivant »."},
  {t:"Vous jouez Marche, Endurance et Rapidité pour leur effet de base : Mouvement 2 chacune, soit 6 points.",r:"Les effets de même nature s'additionnent : jouez autant de cartes que vous voulez."},
@@ -167,13 +167,12 @@ c7:{t:"Sur la carte, sans aide",i:"Une Forteresse, une Tour de Mage, un Donjon, 
   {k:"sort",q:"Il fait Nuit. Vous voulez l'effet amélioré d'un Sort rouge. Vous avez un Cristal rouge ; la Source montre un dé noir.",o:[["C'est possible : le Cristal paie le rouge, le dé paie le noir",1,"Un seul dé de la Source, et le reste vient d'un Cristal."],["C'est impossible : il faudrait deux dés",0,"Le Cristal fournit le rouge ; le dé de la Source, le noir."],["C'est impossible la Nuit",0,"Au contraire : l'effet amélioré d'un Sort n'est possible que la Nuit, ou dans un Donjon."]]},
   {k:"aventure",q:"En plein Jour, vous entrez dans un Donjon avec vos Villageois Disponibles.",o:[["Vos Villageois restent dehors, et les règles de Nuit s'appliquent",1,"Dans un Donjon, ni Unités ni mana or."],["Vos Villageois peuvent encaisser, mais pas agir",0,"Ils restent dehors : ni capacité, ni Dégâts."],["Rien de particulier : il fait Jour",0,"Dans un Donjon, les règles de Nuit s'appliquent même en plein Jour, et vos Unités restent dehors."]]},
   {k:"aventure",q:"Un autre jour, vous échouez face au monstre d'un Antre.",o:[["Il reste sur place, face visible",1,"Le prochain Héros qui entrera affrontera le même monstre."],["Son jeton est défaussé",0,"Ça, c'est le Donjon."],["Il devient un ennemi errant",0,"Il reste dans l'Antre, face visible."]]}]},
-c8:{t:"Prendre une Cité, sans aide",i:"D'un assaut sur la Cité Blanche jusqu'au score : cinq moments.",bravo:"Cité prise et partie comptée sans erreur.",
- b:{assaut:["L'assaut d'une Cité","cite-assaut"],boucliers:["Boucliers et Seigneur","cite-assaut"],cite:["Les bonus d'une Cité conquise","cite-conquise"],score:["Le score","score"]},
+c8:{t:"Prendre une Cité, sans aide",i:"D'un assaut sur la Cité Blanche jusqu'à ses bonus : quatre moments.",bravo:"Cité prise sans erreur.",
+ b:{assaut:["L'assaut d'une Cité","cite-assaut"],boucliers:["Boucliers et Seigneur","cite-assaut"],cite:["Les bonus d'une Cité conquise","cite-conquise"]},
  pas:[{k:"assaut",q:"Vous entrez dans une Cité Blanche non conquise. Un défenseur a une Armure de 4. Quelle Attaque faut-il, et peut-il être touché à Distance en phase 1 ?",o:[["5, et pas à Distance : il est Fortifié",1,"La Cité Blanche ajoute 1 à l'Armure, et les défenseurs d'une Cité sont Fortifiés."],["4, et à Distance si vous voulez",0,"La Cité Blanche ajoute 1 Armure, et ses défenseurs sont Fortifiés."],["5, et à Distance si vous voulez",0,"Les défenseurs d'une Cité sont Fortifiés : en phase 1, seul le Siège les touche."]]},
   {k:"boucliers",q:"Vous battez 2 défenseurs sur 3.",o:[["Vous posez 2 Boucliers sur la carte Cité ; elle n'est pas conquise",1,"Il faut vaincre tous les défenseurs, et ceux que vous avez battus ne reviennent pas."],["La Cité est à vous",0,"Il faut vaincre tous ses défenseurs."],["Rien n'est gagné : les défenseurs vaincus reviendront",0,"Ils ne reviennent pas, et vos 2 Boucliers restent sur la carte Cité."]]},
   {k:"boucliers",q:"Un autre joueur bat le dernier défenseur et pose 1 Bouclier.",o:[["Vous êtes Seigneur : 2 Boucliers contre 1",1,"Le Seigneur est celui qui a le plus de Boucliers ; à égalité, celui qui a posé le premier."],["Il est Seigneur : il a conquis la Cité",0,"Seul le nombre de Boucliers compte."],["Personne n'est Seigneur",0,"Le joueur qui a le plus de Boucliers est Seigneur."]]},
-  {k:"cite",q:"Vous finissez votre tour à côté de cette Cité. Votre Limite de cartes en main est de 5, et une Forteresse à vous est voisine elle aussi. Jusqu'à combien piochez-vous ?",o:[["7 : +2 pour le Seigneur, sans s'ajouter au bonus de la Forteresse",1,"On garde le meilleur des deux bonus."],["8 : +2 et +1",0,"Les deux bonus ne s'additionnent pas : on garde le meilleur."],["6",0,"Le Seigneur d'une Cité où il a posé un Bouclier a +2."]]},
-  {k:"score",q:"Fin de partie : vous avez 3 Sorts, 2 Actions Avancées, 5 Cristaux et une Unité de niveau 2 Blessée. Combien de points pour ces lignes de la carte de Score ?",o:[["11",1,"3 Sorts × 2 = 6, 2 Actions Avancées = 2, 2 paires de Cristaux = 2, l'Unité Blessée compte la moitié de son niveau = 1."],["12",0,"L'Unité Blessée compte pour la moitié de son niveau : 1, pas 2."],["13",0,"5 Cristaux ne font que 2 paires, et l'Unité Blessée compte la moitié de son niveau."]]}]}};
+  {k:"cite",q:"Vous finissez votre tour à côté de cette Cité. Votre Limite de cartes en main est de 5, et une Forteresse à vous est voisine elle aussi. Jusqu'à combien piochez-vous ?",o:[["7 : +2 pour le Seigneur, sans s'ajouter au bonus de la Forteresse",1,"On garde le meilleur des deux bonus."],["8 : +2 et +1",0,"Les deux bonus ne s'additionnent pas : on garde le meilleur."],["6",0,"Le Seigneur d'une Cité où il a posé un Bouclier a +2."]]}]}};
 /* ---------- lot 4 (01/12/2026) : épreuve finale, défis d'entrée, « Vous avez déjà joué à ce jeu ? », retour, points d'arrêt ---------- */
 PARC.hors.push("Vous avez déjà joué à ce jeu ?");
 Object.assign(PARC.e,{
@@ -182,7 +181,7 @@ Object.assign(PARC.e,{
 "avant-de-jouer":{t:"Mini-quiz avant d'y rejouer",pos:""}});
 PARC.l4={
  entreeT:"Vous avez déjà joué à ce jeu ?",entreeP:"Deux raccourcis, sans refaire tout le parcours.",
- rep:{t:"Oui, et j'ai besoin de me rafraîchir la mémoire",i:"Quatorze situations qui couvrent le cœur du jeu et ses pièges. Chaque erreur vous montre la seule étape à revoir.",lt:"Parcours de reprise",h:"Répondez de tête, sans relire. Rien n'est enregistré dans votre progression.",bravo:"Aucune erreur : vous pouvez jouer."},
+ rep:{t:"Oui, et j'ai besoin de me rafraîchir la mémoire",i:"Treize situations qui couvrent le cœur du jeu et ses pièges. Chaque erreur vous montre la seule étape à revoir.",lt:"Parcours de reprise",h:"Répondez de tête, sans relire. Rien n'est enregistré dans votre progression.",bravo:"Aucune erreur : vous pouvez jouer."},
  av:{t:"Mini-quiz avant d'y rejouer",i:"Le déroulé du tour et les pièges qui coûtent le plus cher, en six questions. À faire juste avant d'ouvrir la boîte.",lt:"Six questions avant la partie",h:"Deux minutes, de tête. Rien n'est enregistré dans votre progression.",bravo:"Tout est en place : bonne partie."},
  defiT:"Vous connaissez déjà ?",defiP:"Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses pièges à lire.",defiB:"Essayer",
  connuT:"Chapitre tenu pour connu. Ses pièges, à lire quand même :",
@@ -281,17 +280,7 @@ PARC.rap={
 "a": 0,
 "w": "Sans jeton Commandement libre, il faut renvoyer une Unité pour en recruter une autre."
 },
-"combat-montre": {
-"de": "interagir",
-"q": "Au Village, combien d'Influence coûte un point de Soin ?",
-"o": [
-"3",
-"2",
-"1"
-],
-"a": 0,
-"w": "3 Influence le point au Village, 2 au Monastère."
-},
+"combat-montre": null,
 "attaquer": {
 "de": "le-tour",
 "q": "Vous venez de recruter au Village. Un ennemi errant est sur une case voisine. Pouvez-vous l'attaquer ce tour-ci ?",
@@ -666,17 +655,7 @@ PARC.rap={
 "a": 0,
 "w": "Un Donjon conquis peut être refait, pour la Gloire seulement."
 },
-"cite-conquise": {
-"de": "ruines-artefacts",
-"q": "Les Ruines révèlent un Autel. Que faut-il pour la récompense ?",
-"o": [
-"Payer 3 manas de la couleur indiquée, pour 7 Gloire",
-"Vaincre l'ennemi qui le garde",
-"Rien : vous gagnez un Artefact"
-],
-"a": 0,
-"w": "Autel : 3 manas de la couleur indiquée, 7 Gloire. Sinon, les Ruines cachent des ennemis qui gardent un trésor."
-},
+"cite-conquise": null,
 "score": {
 "de": "ruines-artefacts",
 "q": "Vous jouez l'effet de base d'un Artefact. Où va-t-il ensuite ?",
@@ -688,27 +667,7 @@ PARC.rap={
 "a": 0,
 "w": "Effet de base : une carte normale. Seul l'effet amélioré le détruit."
 },
-"cite-seule": {
-"de": "cite-assaut",
-"q": "Cité Bleue : un défenseur a une Attaque de Glace 3. Quelle Attaque lance-t-il ?",
-"o": [
-"Glace 5",
-"Glace 3",
-"Glace 4"
-],
-"a": 0,
-"w": "Cité Bleue : +2 aux Attaques de Feu ou de Glace, +1 aux Attaques de Feu Glacé."
-},
-"epreuve": {
-"de": "cite-conquise",
-"q": "Dans une Cité Verte conquise, que pouvez-vous acheter, et à quel prix ?",
-"o": [
-"Des Actions Avancées, à 6 Influence",
-"Des Artefacts, à 12 Influence",
-"Des Sorts, comme dans une Tour de Mage"
-],
-"a": 0,
-"w": "Rouge : Artefacts à 12. Bleue : Sorts. Blanche : toute Unité. Verte : Actions Avancées à 6."
-}
+"cite-seule": null,
+"epreuve": null
 };
 /*/rap*/

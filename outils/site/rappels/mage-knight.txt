@@ -85,17 +85,8 @@ q: You recruit a Unit at the Village. You need the Influence for its cost and th
 - Nothing else
 w: Without a free Command token, you must disband a Unit to recruit another.
 
-@ combat-montre | interagir
-Q: Au Village, combien d'Influence coûte un point de Soin ?
-+ 3
-- 2
-- 1
-W: 3 Influence le point au Village, 2 au Monastère.
-q: At a Village, how much Influence does one point of Healing cost?
-+ 3
-- 2
-- 1
-w: 3 Influence per point at a Village, 2 at a Monastery.
+@ combat-montre | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
 @ attaquer | le-tour
 Q: Vous venez de recruter au Village. Un ennemi errant est sur une case voisine. Pouvez-vous l'attaquer ce tour-ci ?
@@ -505,17 +496,8 @@ q: You have already conquered this Dungeon. Can you go back in?
 - Yes, with the same die reward
 w: A conquered Dungeon can be explored again, for Fame only.
 
-@ cite-conquise | ruines-artefacts
-Q: Les Ruines révèlent un Autel. Que faut-il pour la récompense ?
-+ Payer 3 manas de la couleur indiquée, pour 7 Gloire
-- Vaincre l'ennemi qui le garde
-- Rien : vous gagnez un Artefact
-W: Autel : 3 manas de la couleur indiquée, 7 Gloire. Sinon, les Ruines cachent des ennemis qui gardent un trésor.
-q: The Ruins reveal an Altar. What does the reward take?
-+ Paying 3 mana of the shown color, for 7 Fame
-- Defeating the enemy guarding it
-- Nothing: you gain an Artifact
-w: Altar: 3 mana of the shown color, 7 Fame. Otherwise, the Ruins hide enemies guarding a treasure.
+@ cite-conquise | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
 @ score | ruines-artefacts
 Q: Vous jouez l'effet de base d'un Artefact. Où va-t-il ensuite ?
@@ -529,26 +511,9 @@ q: You play an Artifact's basic effect. Where does it go afterwards?
 - Under the Artifact deck
 w: Basic effect: a normal card. Only the stronger effect destroys it.
 
-@ cite-seule | cite-assaut
-Q: Cité Bleue : un défenseur a une Attaque de Glace 3. Quelle Attaque lance-t-il ?
-+ Glace 5
-- Glace 3
-- Glace 4
-W: Cité Bleue : +2 aux Attaques de Feu ou de Glace, +1 aux Attaques de Feu Glacé.
-q: Blue City: a defender has Ice Attack 3. What Attack does it make?
-+ Ice 5
-- Ice 3
-- Ice 4
-w: Blue City: +2 to Fire or Ice Attacks, +1 to Cold Fire Attacks.
+@ cite-seule | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
-@ epreuve | cite-conquise
-Q: Dans une Cité Verte conquise, que pouvez-vous acheter, et à quel prix ?
-+ Des Actions Avancées, à 6 Influence
-- Des Artefacts, à 12 Influence
-- Des Sorts, comme dans une Tour de Mage
-W: Rouge : Artefacts à 12. Bleue : Sorts. Blanche : toute Unité. Verte : Actions Avancées à 6.
-q: In a conquered Green City, what can you buy, and at what price?
-+ Advanced Actions, for 6 Influence
-- Artifacts, for 12 Influence
-- Spells, as in a Mage Tower
-w: Red: Artifacts for 12. Blue: Spells. White: any Unit. Green: Advanced Actions for 6.
+@ epreuve | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
+

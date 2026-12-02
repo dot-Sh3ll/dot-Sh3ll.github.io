@@ -61,8 +61,7 @@ const CASES={
    {t:`End of turn. What happens to the Wound in your hand?`,o:[[`I discard it`,0,`A Wound is never voluntarily discarded at the end of the turn.`],[`It stays in hand`,1,`You keep Rage and the Wound, and draw 3 cards to get back to 5.`]]}]},
  't-niveau':{type:'story',title:'Levelling up',steps:[
    {t:`You were Level 1 with 2 Fame. This turn, you gain 7: you are now at 9. The thresholds are at 3 and 8. What happens at the end of the turn?`,o:[[`I reach Level 2`,0,`You crossed two lines: you gain a Level for each.`],[`I reach Level 2, then Level 3`,1,`Each line crossed gives a Level, resolved one after the other.`]]},
-   {t:`Level 2. You reveal two Skill tiles from your stack. The common Offer is empty.`,o:[[`I keep both`,0,`Only one Skill per even Level.`],[`I keep one, the other goes to the common Offer, and I choose an Advanced Action`,1,`And the chosen card goes on top of your Deck.`],[`I keep one and take the Advanced Action from the bottom`,0,`The bottom card is only forced if you take another player's Skill.`]]},
-   {t:`Level 3, now. What do you receive?`,o:[[`Another Skill`,0,`Skills come at even Levels.`],[`A Command token and a new visible Level token`,1,`You can command one more Unit, and the revealed token shows your new Armor and Hand Limit values.`]]}]},
+   {t:`Level 2. You reveal two Skill tiles from your stack. The common Offer is empty.`,o:[[`I keep both`,0,`Only one Skill per even Level.`],[`I keep one, the other goes to the common Offer, and I choose an Advanced Action`,1,`And the chosen card goes on top of your Deck.`],[`I keep one and take the Advanced Action from the bottom`,0,`The bottom card is only forced if you take another player's Skill.`]]}]},
  't-manche':{type:'story',title:'From one Round to the next',steps:[
    {t:`Three players chose Tactics 5, 2 and 4. Who goes first?`,o:[[`The 5`,0,`The lowest number goes first.`],[`The 2`,1,`Turn Order follows ascending numbers: 2, 4, then 5.`]]},
    {t:`Later. At the start of your turn, your Deck is empty; you hold Rage and a Wound.`,o:[[`I must announce the end of the Round`,0,`Only if your hand is empty too.`],[`I have a choice: announce, or play a turn`,1,`Empty deck with cards in hand: the decision is yours.`],[`I reshuffle my discard pile`,0,`Never before the end of the Round.`]]},
@@ -251,7 +250,7 @@ function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():
 const stVal=(v)=>typeof v==='function'?v(ST.x):v;
 function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="lab">Solved</div>You have gone through the whole example.</div><div class="row"><button data-st="restart">Replay the example</button></div>`;
   const s=d.steps[ST.i],o=stVal(s.o),p=ST.pick;
-  return `<div class="story"><div class="step">Step ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>
+  return `<div class="story"><div class="step">Step ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
    <div class="opts2">${o.map((x,k)=>`<button data-st="${k}" class="${p===k?(x[1]?'right':'wrong'):''}" ${p!==null&&o[p][1]?'disabled':''}>${x[0]}</button>`).join('')}</div>
    ${p===null?'':`<p class="fb ${o[p][1]?'good':'bad'}">${o[p][2]}</p>`}${p!==null&&o[p][1]?`<div class="row"><button class="primary" data-st="next">${ST.i+1<d.steps.length?'Continue':'Finish'}</button></div>`:''}</div>`}
 function slStart(id){SL={id,d:CASES[id],sel:new Set(),fb:null}}

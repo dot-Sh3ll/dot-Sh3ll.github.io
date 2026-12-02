@@ -365,6 +365,10 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -377,10 +381,6 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -1009,8 +1009,7 @@ cas:[
 {q:`Occupied Black Market. The Harbor costs 8, you have 6 coins. What do you do?`,o:[`Return 1 barrel and 1 worker, pay 6`,`Return 3 VP`,`Return 2 barrels`],a:0,w:`A worker, a barrel and/or a VP: one of each at most, and you must have no coins left.`}
 ],
 quiz:[
-{q:`Lumberyard: does a Forest need to be occupied?`,o:[`Yes`,`No`],a:1,w:`Forests need no worker.`},
-{q:`Small Wharf: how many VP for 5 barrels?`,o:[`2`,`3`,`5`],a:0,w:`1 VP per 2 barrels, rounded down.`}
+{q:`Lumberyard: does a Forest need to be occupied?`,o:[`Yes`,`No`],a:1,w:`Forests need no worker.`}
 ]},
 
 {id:'ext2',part:'Expansions',t:'Expansion II: The Citizens',
@@ -1031,8 +1030,7 @@ cas:[
 {q:`Pension Office, 2 citizens on your Island, you have 3 Sugar and 1 Coffee.`,o:[`2 VP (1 Sugar + 1 Coffee)`,`2 VP (2 Sugar)`,`4 VP`],a:0,w:`1 barrel per citizen, all of different types.`}
 ],
 quiz:[
-{q:`With the Citizens, does an empty worker supply end the game?`,o:[`Yes`,`No`],a:1,w:`This condition disappears with Expansion II.`},
-{q:`How much is a citizen worth at the end with an occupied Town Square?`,o:[`1 VP`,`2 VP`],a:1,w:`1 VP base + 1 VP from the Town Square.`}
+{q:`With the Citizens, does an empty worker supply end the game?`,o:[`Yes`,`No`],a:1,w:`This condition disappears with Expansion II.`}
 ]},
 
 {id:'ext3',part:'Expansions',t:'Expansion III: The Smuggler',
@@ -1331,10 +1329,10 @@ cs:{
    {k:'grand',q:'Can you buy the Residence?',o:['No: a Large Building takes 2 adjacent spaces','Yes, for 7 coins','Yes, for 6 coins'],a:0,w:'It needs 2 adjacent free spaces. You may move your Buildings, never remove any: with a single free space, it is impossible.'},
    {k:'sans',q:'What do you get for your advantage?',o:['Nothing','1 coin','You must buy the cheapest Building'],a:0,w:'The advantage is a discount: without building, the Builder gets nothing. Building remains optional.'}]},
  c4:{t:'Your turn: a Trade phase, without guidance',h:'Four players. The Trading House already holds a Sugar. Ana chose the Trader.',bravo:'Phase played without a mistake: you know what the Trading House accepts, and when it is emptied.',
-  b:{prix:['Selling price, and +1 coin for the Trader','marchand'],doublon:['No two barrels of the same type in the Trading House','maison'],comptoir:['The Office allows a duplicate, not a fifth space','marches'],pleine:['Full Trading House: nobody sells anymore','maison'],vider:['End of phase: the Trading House is only emptied when full','maison']},
-  pas:[{k:'prix',q:'Ana sells a Tobacco. How much does she get?',o:['4 coins','3 coins','5 coins'],a:0,w:'Tobacco: 3 coins, plus 1 coin of advantage for the Trader.'},
+  b:{prix:['+1 coin for the Trader, and the Trader alone','marchand'],doublon:['No two barrels of the same type in the Trading House','maison'],comptoir:['The Office allows a duplicate, not a fifth space','marches'],pleine:['Full Trading House: nobody sells anymore','maison'],vider:['End of phase: the Trading House is only emptied when full','maison']},
+  pas:[{k:'prix',q:'Ana sells a Tobacco, which the Trading House pays 3 coins for. How much does she get?',o:['4 coins','3 coins','5 coins'],a:0,w:'Tobacco: 3 coins, plus 1 coin of advantage for the Trader.'},
    {k:'doublon',q:'Bruno, with no Building, wants to sell a Sugar. Is it possible?',o:['No: there is already Sugar in the Trading House','Yes, for 2 coins','Yes, for 3 coins with the advantage'],a:0,w:'The Trading House does not accept two barrels of the same type, except from a player with an occupied Office.'},
-   {k:'prix',q:'Bruno then sells his Corn. How much does he get?',o:['0 coins','1 coin','Nothing: Corn cannot be sold'],a:0,w:'Corn sells for 0 coins, and the advantage is the Trader\'s alone. Selling for 0 is allowed.'},
+   {k:'prix',q:'Bruno then sells his Corn, which the Trading House pays 0 coins for. What does he get?',o:['0 coins','1 coin','Nothing: Corn cannot be sold'],a:0,w:'Corn sells for 0 coins, and the advantage is the Trader\'s alone. Selling for 0 is allowed.'},
    {k:'comptoir',q:'Carla has an occupied Office and wants to sell a Tobacco. What happens?',o:['She sells it for 3 coins, and the Trading House is full','Impossible: there is already Tobacco','She sells it for 4 coins'],a:0,w:'The Office lifts the ban on duplicates. She gets the Tobacco price, 3 coins. The Trading House now holds its 4 barrels.'},
    {k:'pleine',q:'Diego wants to sell his Coffee. What happens?',o:['Impossible: the Trading House is full','He sells it for 4 coins','It replaces the Corn, which is worth nothing'],a:0,w:'The Trading House has only 4 spaces. Once full, nobody can sell there.'},
    {k:'vider',q:'Everyone has played. What happens to the Trading House?',o:['Ana empties it: it is full','The barrels stay for the next phase','Only the duplicate Tobacco is removed'],a:0,w:'At the end of the phase, the Trader empties the Trading House if it is full. With 3 barrels, they would have stayed.'}]},
@@ -1346,22 +1344,18 @@ cs:{
    {k:'priv',q:'Ana loads her 2 Corn on the Corn ship. How many VP?',o:['2 VP','3 VP','1 VP'],a:0,w:'1 VP per barrel. The Captain\'s advantage only counts once in the phase: Ana already got it.'},
    {k:'garder',q:'Nobody can load anymore. Carla still has 3 Sugar and 1 Coffee, with no Warehouse. What does she keep?',o:['A single barrel, for example the Coffee','Her 3 Sugar','1 Sugar and 1 Coffee'],a:0,w:'Without a Warehouse, everyone keeps only 1 barrel in total. The rest goes back to the supply.'},
    {k:'vider',q:'Which ships does Ana empty?',o:['The Sugar and Coffee ships, which are full; the Corn ship keeps its 4 barrels','All three ships','None: they are emptied at the start of the next phase'],a:0,w:'Only full ships are emptied. The Corn ship keeps its 4 barrels, and its type, for the next phase.'}]},
- c6:{t:'Your turn: an Island, one decision per phase',h:'Your Island has six occupied Commercial Buildings. In each phase, the Building concerned is outlined.',bravo:'Five decisions without a mistake: you can read what your Buildings change.',
+ c6:{t:'Your turn: an Island, one decision per phase',h:'Your Island has six occupied Commercial Buildings. In each phase, the Building concerned is outlined.',bravo:'Four decisions without a mistake: you can read what your Buildings change.',
   n:['An opponent chose the Planter. There are Quarries left.','You build a Large Sugar Mill (3 semicircles).','Production phase: you produce 2 Corn, 1 Sugar and 1 Tobacco.','Trade phase: the Trading House holds Sugar, Tobacco and Coffee.','Shipment phase: you have 4 Corn, and the Corn ship is full.'],
   b:{hacienda:['Hacienda: a face-down Estate, before the normal action','hacienda'],ecole:['School: a single worker, from the supply','ouvrier-offert'],usine:['Factory: the number of types produced','port'],comptoir:['Office: a duplicate allowed, still 1 barrel','marches'],chantier:['Wharf: a Chartered Ship, once per phase','port']},
   pas:[{k:'hacienda',q:'What can you do in this phase?',o:['Place the top Estate of a face-down stack, then take a Quarry','Take two Quarries','Take a Quarry instead of the face-down Estate'],a:0,w:'The Hacienda first gives a face-down Estate, placed at once. Then your normal action: thanks to the Builders Yard, a Quarry instead of an Estate.'},
    {k:'ecole',q:'What does the School bring you?',o:['1 worker from the supply, placed on the Large Sugar Mill','3 workers, one per semicircle','1 worker from the Work Register, placed where you like'],a:0,w:'The School places a single worker, from the supply (from the Work Register only if the supply is empty), and only on the Building just built. The Hospital does the same for an Estate or a Quarry.'},
-   {k:'usine',q:'How many coins does the Factory bring?',o:['2 coins','4 coins','3 coins'],a:0,w:'The Factory counts the types produced, not the barrels: 3 types, 2 coins.'},
    {k:'comptoir',q:'You sell a Tobacco. What happens?',o:['You sell it for 3 coins, thanks to the Office','Impossible: there is already Tobacco','You sell both your types for 6 coins'],a:0,w:'The Office lets you sell a type already present, if there is room left. Still only 1 barrel.'},
    {k:'chantier',q:'What can you do with your 4 Corn?',o:['Ship them on a Chartered Ship with the Wharf: 4 VP','Nothing: Corn already has its ship','Ship 2 of them on the Chartered Ship'],a:0,w:'Once per phase, the Wharf ships all your barrels of one type on a Chartered Ship, with no limit, at 1 VP per barrel. Using it is optional.'}]},
- c7:{t:'Your turn: scoring, without guidance',h:'Game end. You have 25 VP in chips and 15 workers. Your Fortress has no worker.',bravo:'Correct scoring: you can score a game.',
+ c7:{t:'Your turn: scoring, without guidance',h:'Game end. You have 25 VP in chips and 15 workers. Your Fortress has no worker.',bravo:'No mistake: you know what counts at scoring.',
   n:['The VP printed on your Buildings: the small number on the right of each tile.','Your Fortress, without a worker.','Your Residence, occupied: 11 Countryside spaces are filled.','Your City Hall, occupied.','The total.'],
   b:{imprimes:['Printed VP count, occupied or not','tuile'],bonus:['A Large Building\'s bonus needs a worker','grands'],residence:['Residence: by Countryside spaces filled','grands'],palais:['City Hall: Commercial Buildings only','bonus'],total:['Chips + printed VP + bonuses of occupied Large Buildings','decompte']},
   pas:[{k:'imprimes',q:'How many printed VP in total?',o:['21','17','13'],a:0,w:'1 + 2 + 3 + 3 + 4 + 4 + 4 = 21. The Fortress without a worker keeps its 4 printed VP.'},
-   {k:'bonus',q:'What bonus does the Fortress bring?',o:['None: it has no worker','5 VP: 15 workers divided by 3','None, and it loses its 4 VP too'],a:0,w:'A Large Building\'s bonus needs a worker on it at the end of the game. Its 4 printed VP are already counted.'},
-   {k:'residence',q:'What bonus does the Residence bring?',o:['6 VP','4 VP','11 VP'],a:0,w:'11 Countryside spaces filled: 6 VP (1 to 9: 4; 10: 5; 11: 6; 12: 7).'},
-   {k:'palais',q:'What bonus does City Hall bring?',o:['6 VP','7 VP','4 VP'],a:0,w:'1 VP per Commercial Building, occupied or not, itself included: Small Market, Large Market, Harbor, Residence, Fortress, City Hall. The Tobacco Storage is a Production Building.'},
-   {k:'total',q:'What is your score?',o:['58','63','52'],a:0,w:'25 (chips) + 21 (printed VP) + 6 (Residence) + 6 (City Hall) = 58.'}]}},
+   {k:'bonus',q:'What bonus does the Fortress bring?',o:['None: it has no worker','5 VP: 15 workers divided by 3','None, and it loses its 4 VP too'],a:0,w:'A Large Building\'s bonus needs a worker on it at the end of the game. Its 4 printed VP are already counted.'}]}},
 rp:{part:'Have you played this game before?',rep:{t:'Yes, and I need a refresher',l:'Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.',lt:'Refresher path',h:'Answer from memory, without rereading. Nothing is saved to your progress.',bravo:'No mistakes: you are ready to play.',revoir:'Here is what slipped. Each line marked ✗ opens the step to review.'},
  av:{t:'Mini-quiz before you play again',l:'The skeleton of a round and five pitfalls, in six questions. To do just before opening the box.',lt:'Six questions before the game',h:'Two minutes, from memory. Nothing is saved to your progress.',bravo:'No mistakes: enjoy the game.',revoir:'Each line marked ✗ opens the step to review before playing.'}},
 ep:{t:'Final test: two rounds, without help',h:'Four players: Ana is Governor, then Bruno, Carla and Diego. No guidance; the reference sheet is allowed.',bravo:'Two rounds without a mistake. You can play: all that is missing is the box.',revoir:'Test over. Each line marked ✗ opens the step to review; then take the test again: one run without a mistake completes the path.',
@@ -1639,17 +1633,7 @@ PARC.rap={
 "a": 0,
 "w": "Commercial Building functions are optional; their icon tells you in which phase they apply."
 },
-"marchand-seul": {
-"de": "marchand",
-"q": "You are not the Trader and have no selling Building. You sell a Sugar barrel. How much do you get?",
-"o": [
-"2 coins",
-"3 coins",
-"1 coin"
-],
-"a": 0,
-"w": "Prices: Corn 0, Fruit 1, Sugar 2, Tobacco 3, Coffee 4. The Trader's advantage adds 1."
-},
+"marchand-seul": null,
 "capitaine": {
 "de": "marchand",
 "q": "You chose the Trader, but you sell nothing. Do you get the advantage coin?",
@@ -1760,39 +1744,9 @@ PARC.rap={
 "a": 0,
 "w": "With the Hacienda, the Hospital's worker goes on either of the two tiles, but there is only one."
 },
-"fin": {
-"de": "marches",
-"q": "Occupied Large Market, no Small Market. You sell a Fruit barrel, without being the Trader. How much do you get?",
-"o": [
-"3 coins",
-"2 coins",
-"4 coins"
-],
-"a": 0,
-"w": "Fruit 1 coin, +2 with the Large Market (+3 if there were also an occupied Small Market)."
-},
-"grands": {
-"de": "port",
-"q": "Occupied Harbor: you load twice during the Shipment phase. How many VP does the Harbor add?",
-"o": [
-"2: +1 for each load",
-"1, once per phase",
-"None if you are not the Captain"
-],
-"a": 0,
-"w": "The Harbor gives +1 VP for each load, including with the Wharf."
-},
-"bonus": {
-"de": "port",
-"q": "Occupied Factory: in the Production phase, you produce 4 different kinds of goods. How many coins?",
-"o": [
-"3",
-"4",
-"5"
-],
-"a": 0,
-"w": "2 kinds: 1 coin; 3: 2; 4: 3; 5: 5. The number of barrels per kind doesn't matter."
-},
+"fin": null,
+"grands": null,
+"bonus": null,
 "decompte": {
 "de": "fin",
 "q": "End of the Recruitment phase: the supply doesn't have enough workers to refill the Work Register. What happens?",
@@ -1804,17 +1758,7 @@ PARC.rap={
 "a": 0,
 "w": "This is one of the three end conditions. The current round is always finished."
 },
-"decompte-seul": {
-"de": "grands",
-"q": "Occupied Fire Station. You have a Small Sugar Mill and a Tobacco Storage, occupied or not. What bonus?",
-"o": [
-"3 VP: 1 for the small Production Building, 2 for the large one",
-"2 VP",
-"4 VP"
-],
-"a": 0,
-"w": "+1 VP per small Production Building, +2 per large one, occupied or not."
-}
+"decompte-seul": null
 };
 /*/rap*/
 
@@ -1837,7 +1781,7 @@ const STEPS=[
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
 {id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
-{id:'tuile',b:2,pos:0,src:[['bat',[1,2,3,4,6]]],ref:[['bat',[0]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',0],['bat',1]]},
+{id:'tuile',b:2,pos:0,src:[['bat',[1,2,3,4,6]]],ref:[['bat',[0]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
 {id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
 {id:'marchand',b:3,pos:8,src:[['marchand',[0,1,5]]],ref:[['marchand',[6]]],cas:[['n','rien']],quiz:[['marchand',0]]},
 {id:'maison',b:3,pos:9,src:[['marchand',[2,3,4]]],lab:'trade',cas:[['marchand',0],['marchand',2]]},
@@ -1850,13 +1794,13 @@ const STEPS=[
 {id:'capitaine-seul',b:4,pos:13,src:[],lab:'c5'},
 {id:'hacienda',b:5,pos:2,src:[['petits',[1,2]]],cas:[['petits',0]]},
 {id:'ouvrier-offert',b:5,pos:14,src:[['petits',[4,9]]],cas:[['petits',2]],quiz:[['petits',0]]},
-{id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['petits',3],['marchand',1]],quiz:[['marchand',1]]},
-{id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],lab:'cards',cas:[['petits',1]],quiz:[['petits',1],['stockage',1]]},
+{id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['marchand',1]],quiz:[['marchand',1]]},
+{id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],lab:'cards',quiz:[['petits',1],['stockage',1]]},
 {id:'domaine-seul',b:5,pos:13,src:[],lab:'c6'},
 {id:'fin',b:6,pos:12,src:[['fin',[0,1,2,3]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
-{id:'grands',b:6,pos:12,src:[['grands',[0,1,2,3]]],cas:[['grands',0]],quiz:[['grands',1]]},
-{id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],lab:'large',cas:[['grands',1]],quiz:[['grands',0],['fin',1]]},
-{id:'decompte',b:6,pos:12,src:[['fin',[4,5]]],cas:[['fin',1],['n','score']]},
+{id:'grands',b:6,pos:12,src:[['grands',[0,1,2,3]]],cas:[['grands',0]]},
+{id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],lab:'large',quiz:[['fin',1]]},
+{id:'decompte',b:6,pos:12,src:[['fin',[4,5]]],cas:[['fin',1]]},
 {id:'decompte-seul',b:6,pos:12,src:[],lab:'c7'}];
 /* anciennes adresses dont le chapitre a changé de nom : elles ouvrent la première étape qui le reprend */
 const ALIAS={stockage:'stocker',bat:'tuile',petits:'hacienda'};
@@ -1997,11 +1941,11 @@ const C5=[];{let e={ships:[[4,null,0],[5,'c',2],[6,null,0]],act:0,pl:[{n:0,cap:1
 LABS.c5=suite('capitaine-seul',()=>PARC.cs.c5,flotteD,C5);
 /* consolidation du chapitre 6 : un domaine aux bâtiments beiges, une décision par phase */
 const DOM6={pes:4,parc:[{g:'q',w:1},{g:'c',w:1},{g:'c',w:1},{g:'s',w:1},{g:'t',w:1},{g:'f'}],ville:[{id:'hac',w:1},{id:'byd',w:1},{id:'ssm',w:1},{id:'tob',w:1},{id:'off',w:1},{id:'sch',w:1},{id:'fac',w:1},{id:'wha',w:1}]};
-const C6=[];[0,1,2,3,4].forEach(k=>{const e=tabl(DOM6,e=>{e.note=[PARC.cs.c6.n[k]];e.ville.forEach(t=>{if(t.id===['hac','sch','fac','off','wha'][k])t.vise=1});if(k===4)e.bar=['c','c','c','c']});C6.push(e,e)});
+const C6=[];[0,1,3,4].forEach(k=>{const e=tabl(DOM6,e=>{e.note=[PARC.cs.c6.n[k]];e.ville.forEach(t=>{if(t.id===['hac','sch','fac','off','wha'][k])t.vise=1});if(k===4)e.bar=['c','c','c','c']});C6.push(e,e)});
 LABS.c6=suite('domaine-seul',()=>PARC.cs.c6,domaineD,C6);
 /* consolidation du chapitre 7 : compter un domaine en fin de partie */
 const DOM7={pes:3,pv:25,ouv:15,parc:[{g:'q',w:1},{g:'q',w:1},{g:'c',w:1},{g:'c',w:1},{g:'s',w:1},{g:'s',w:1},{g:'t',w:1},{g:'t',w:1},{g:'k',w:1},{g:'f',w:1},{g:'f'}],ville:[{id:'smk',w:1},{id:'lmk',w:1},{id:'har',w:1},{id:'tob',w:1},{id:'res',w:1},{id:'frt'},{id:'cth',w:1}]};
-const C7=[];[0,1,2,3,4].forEach(k=>{const e=tabl(DOM7,e=>{e.note=[PARC.cs.c7.n[k]];if(k===1)e.ville[5].vise=1;if(k===2)e.ville[4].vise=1;if(k===3)e.ville[6].vise=1});C7.push(e,e)});
+const C7=[];[0,1].forEach(k=>{const e=tabl(DOM7,e=>{e.note=[PARC.cs.c7.n[k]];if(k===1)e.ville[5].vise=1;if(k===2)e.ville[4].vise=1;if(k===3)e.ville[6].vise=1});C7.push(e,e)});
 LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,domaineD,C7);
 /* ---------- lot 4 : épreuve finale, reprise, « Avant de jouer », défi d'entrée, retour après une absence, points d'arrêt ---------- */
 CH.splice(CH.findIndex(c=>c.id==='decompte-seul')+1,0,{id:'epreuve',b:6,part:PARC.blocs[6],t:PARC.e.epreuve.t,lead:PARC.e.epreuve.l,pos:PARC.pos[13],rules:[],lab:'epreuve'});
@@ -2032,7 +1976,7 @@ const NP=CH.filter(c=>!c.hp).length;
 /* rappel à l'ouverture d'un chapitre : une question tirée du chapitre lu 3 étapes plus tôt, une autre 5 étapes plus tôt (texte hors de vue) */
 /* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs ; réponses rangées sous la lettre n, pour ne pas reprendre celles des anciennes questions (lettre r) */
 const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
-function rappel(c,i){if(c.hp)return [];const nq=rapQ(c.id);if(nq)return [Object.assign(nq,{de:CH.find(x=>x.id===nq.de)})];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).slice(0,1).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
+function rappel(c,i){if(c.hp)return [];if(PARC.rap&&c.id in PARC.rap&&!PARC.rap[c.id])return [];const nq=rapQ(c.id);if(nq)return [Object.assign(nq,{de:CH.find(x=>x.id===nq.de)})];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).slice(0,1).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
 /* ---------- tutorial ---------- */
 const ST=LS.get('pr1897-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('pr1897-tuto',ST);
@@ -2043,6 +1987,12 @@ if(!ST.v2){const od=Object.assign({},ST.done),oq=Object.assign({},ST.q),nd={},nq
  STEPS.forEach(s=>{const src=[...new Set(s.src.map(x=>x[0]))];if(src.length&&src.every(o=>od[o]))nd[s.id]=1;
   ['cas','quiz'].forEach(t=>(s[t]||[]).forEach(([id,i],j)=>{const v=id!=='n'&&oq[id+':'+t[0]+i];if(v)nq[s.id+':'+t[0]+j]=v}))});
  ST.done=nd;ST.q=nq;if(ALIAS[ST.cur])ST.cur=ALIAS[ST.cur];if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;ST.v2=1;saveST()}
+/* 02/12/2026 (Paul) : questions sur ce qui est imprimé sur le matériel retirées (Brûlerie de Café, Usine, Marchés, Palais, Douane, Résidence, score avec la Résidence, Petit Chantier Naval, Place Centrale,
+   rappels de marchand-seul, fin, grands, bonus, decompte-seul). Réponses enregistrées supprimées ou recopiées une fois (ST.vMat). */
+if(!ST.vMat){const q=ST.q,mv=(a,b)=>{if(q[a]){q[b]=q[a]}else delete q[b];delete q[a]};
+ delete q['tuile:q0'];mv('tuile:q1','tuile:q0');delete q['port:c0'];delete q['marches:c0'];mv('marches:c1','marches:c0');
+ delete q['bonus:c0'];delete q['bonus:q0'];mv('bonus:q1','bonus:q0');delete q['grands:q0'];delete q['decompte:c1'];delete q['ext1:q1'];delete q['ext2:q1'];
+ ['marchand-seul','fin','grands','bonus','decompte-seul'].forEach(id=>delete q[id+':n0']);ST.vMat=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}

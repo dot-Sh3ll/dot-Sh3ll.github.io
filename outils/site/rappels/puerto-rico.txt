@@ -181,17 +181,8 @@ q: What does a Commercial Building's icon tell you?
 - The role you must choose to use it
 w: Commercial Building functions are optional; their icon tells you in which phase they apply.
 
-@ marchand-seul | marchand
-Q: Vous n'êtes pas le Marchand et n'avez aucun bâtiment de vente. Vous vendez un baril de Sucre. Combien recevez-vous ?
-+ 2 Pesos
-- 3 Pesos
-- 1 Peso
-W: Prix : Maïs 0, Fruits 1, Sucre 2, Tabac 3, Café 4. Le privilège du Marchand ajoute 1.
-q: You are not the Trader and have no selling Building. You sell a Sugar barrel. How much do you get?
-+ 2 coins
-- 3 coins
-- 1 coin
-w: Prices: Corn 0, Fruit 1, Sugar 2, Tobacco 3, Coffee 4. The Trader's advantage adds 1.
+@ marchand-seul | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
 @ capitaine | marchand
 Q: Vous avez choisi le Marchand, mais vous ne vendez rien. Recevez-vous le Peso du privilège ?
@@ -313,41 +304,14 @@ q: Occupied Hacienda and Hospital: in the Planting phase, you place two tiles. H
 - None: the Hacienda cancels it
 w: With the Hacienda, the Hospital's worker goes on either of the two tiles, but there is only one.
 
-@ fin | marches
-Q: Grand Marché occupé, sans Petit Marché. Vous vendez un baril de Fruits, sans être le Marchand. Combien recevez-vous ?
-+ 3 Pesos
-- 2 Pesos
-- 4 Pesos
-W: Fruits 1 Peso, +2 avec le Grand Marché (+3 s'il y avait aussi un Petit Marché occupé).
-q: Occupied Large Market, no Small Market. You sell a Fruit barrel, without being the Trader. How much do you get?
-+ 3 coins
-- 2 coins
-- 4 coins
-w: Fruit 1 coin, +2 with the Large Market (+3 if there were also an occupied Small Market).
+@ fin | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
-@ grands | port
-Q: Port occupé : vous chargez deux fois pendant la phase du Capitaine. Combien de PV le Port vous ajoute-t-il ?
-+ 2 : +1 à chaque chargement
-- 1, une fois par phase
-- Aucun si vous n'êtes pas le Capitaine
-W: Le Port donne +1 PV à chaque chargement, y compris avec le Chantier Naval.
-q: Occupied Harbor: you load twice during the Shipment phase. How many VP does the Harbor add?
-+ 2: +1 for each load
-- 1, once per phase
-- None if you are not the Captain
-w: The Harbor gives +1 VP for each load, including with the Wharf.
+@ grands | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
-@ bonus | port
-Q: Usine occupée : en phase du Producteur, vous produisez 4 types de marchandise différents. Combien de Pesos ?
-+ 3
-- 4
-- 5
-W: 2 types : 1 Peso ; 3 : 2 ; 4 : 3 ; 5 : 5. Le nombre de barils par type ne compte pas.
-q: Occupied Factory: in the Production phase, you produce 4 different kinds of goods. How many coins?
-+ 3
-- 4
-- 5
-w: 2 kinds: 1 coin; 3: 2; 4: 3; 5: 5. The number of barrels per kind doesn't matter.
+@ bonus | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
 
 @ decompte | fin
 Q: Fin de la phase du Recruteur : la réserve n'a pas assez d'ouvriers pour remplir le Registre. Que se passe-t-il ?
@@ -361,14 +325,6 @@ q: End of the Recruitment phase: the supply doesn't have enough workers to refil
 - Nothing: you refill with what's left
 w: This is one of the three end conditions. The current round is always finished.
 
-@ decompte-seul | grands
-Q: Caserne de Pompiers occupée. Vous avez une Petite Raffinerie de Sucre et un Séchoir, occupés ou non. Quel bonus ?
-+ 3 PV : 1 pour le petit bâtiment industriel, 2 pour le grand
-- 2 PV
-- 4 PV
-W: +1 PV par petit bâtiment industriel, +2 par grand, occupés ou non.
-q: Occupied Fire Station. You have a Small Sugar Mill and a Tobacco Storage, occupied or not. What bonus?
-+ 3 VP: 1 for the small Production Building, 2 for the large one
-- 2 VP
-- 4 VP
-w: +1 VP per small Production Building, +2 per large one, occupied or not.
+@ decompte-seul | -
+# question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel
+

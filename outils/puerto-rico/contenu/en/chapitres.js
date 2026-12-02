@@ -393,8 +393,7 @@ cas:[
 {q:`Occupied Black Market. The Harbor costs 8, you have 6 coins. What do you do?`,o:[`Return 1 barrel and 1 worker, pay 6`,`Return 3 VP`,`Return 2 barrels`],a:0,w:`A worker, a barrel and/or a VP: one of each at most, and you must have no coins left.`}
 ],
 quiz:[
-{q:`Lumberyard: does a Forest need to be occupied?`,o:[`Yes`,`No`],a:1,w:`Forests need no worker.`},
-{q:`Small Wharf: how many VP for 5 barrels?`,o:[`2`,`3`,`5`],a:0,w:`1 VP per 2 barrels, rounded down.`}
+{q:`Lumberyard: does a Forest need to be occupied?`,o:[`Yes`,`No`],a:1,w:`Forests need no worker.`}
 ]},
 
 {id:'ext2',part:'Expansions',t:'Expansion II: The Citizens',
@@ -415,8 +414,7 @@ cas:[
 {q:`Pension Office, 2 citizens on your Island, you have 3 Sugar and 1 Coffee.`,o:[`2 VP (1 Sugar + 1 Coffee)`,`2 VP (2 Sugar)`,`4 VP`],a:0,w:`1 barrel per citizen, all of different types.`}
 ],
 quiz:[
-{q:`With the Citizens, does an empty worker supply end the game?`,o:[`Yes`,`No`],a:1,w:`This condition disappears with Expansion II.`},
-{q:`How much is a citizen worth at the end with an occupied Town Square?`,o:[`1 VP`,`2 VP`],a:1,w:`1 VP base + 1 VP from the Town Square.`}
+{q:`With the Citizens, does an empty worker supply end the game?`,o:[`Yes`,`No`],a:1,w:`This condition disappears with Expansion II.`}
 ]},
 
 {id:'ext3',part:'Expansions',t:'Expansion III: The Smuggler',

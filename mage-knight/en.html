@@ -205,7 +205,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-foe{display:flex;flex-direction:column;gap:2px;border:2px solid var(--bad);border-radius:8px;padding:8px 10px;max-width:260px}.app-tuto .mkd-foe em{font-style:normal;font-weight:700;color:var(--accent)}.app-tuto .mkd-foe.mort{opacity:.6;border-style:dashed}
 .app-tuto .mkd-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.app-tuto .mkd-carte{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-carte .t{font-weight:700;display:flex;gap:6px;align-items:center}.app-tuto .mkd-carte .t i{width:8px;height:16px;border-radius:2px}.app-tuto .mkd-carte .e{font-size:.82rem;color:var(--muted);line-height:1.35}.app-tuto .mkd-carte .b{display:flex;flex-wrap:wrap;gap:4px}.app-tuto .mkd-carte .b button{font-size:.78rem;padding:3px 7px}.app-tuto .mkd-carte.jou{opacity:.55}
 /* tour et combat montrés : petites cartes (nom + effets), sans bouton ; légende du pion H (demande de Paul, 02/12/2026) */
-.app-tuto .mkd-cartes.mini{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}.app-tuto .mkd-cartes.mini .mkd-carte{padding:6px 7px;gap:3px}.app-tuto .mkd-cartes.mini .mkd-carte.jou{opacity:.8}.app-tuto .mkd-cartes.mini .mkd-carte.nouv{border-style:dashed;justify-content:center;text-align:center;color:var(--muted)}.app-tuto .mkd-grp{margin:0 0 4px;font-size:.9rem;color:var(--muted);font-weight:600}.app-tuto .mkd-leg{margin:-4px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
+.app-tuto .mkd-cartes.mini{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}.app-tuto .mkd-cartes.mini .mkd-carte{padding:6px 7px;gap:3px}.app-tuto .mkd-cartes.mini .mkd-carte.jou{opacity:.8}.app-tuto .mkd-cartes.mini .mkd-carte.nouv{border-style:dashed;justify-content:center;text-align:center;color:var(--muted)}.app-tuto .mkd-grp{margin:0 0 4px;font-size:.9rem;color:var(--muted);font-weight:600}.app-tuto .mkd-carte.bless{border-color:var(--bad)}.app-tuto .mkd-carte.bless .t i{background:var(--bad)}.app-tuto .mkd-leg{margin:-4px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
 .app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-sit{margin:0;font-weight:600;line-height:1.5}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
 .app-tuto .mkd-qbox{display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-qbox button{text-align:left}.app-tuto .mkd-qbox button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .app-tuto .mkd-bilan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}.app-tuto .mkd-bilan .ok{color:var(--good)}.app-tuto .mkd-bilan .ko{color:var(--bad)}.app-tuto .mkd-bilan button{margin-left:8px;font-size:.8rem;padding:2px 8px}
@@ -1796,7 +1796,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
 "combat-montre":{t:"A full combat shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
-PARC.tm={leg:"H: your Hero.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+PARC.tm={leg:"H: your Hero.",bless:"Wound",blessT:"Unplayable. It takes up a place in your hand.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
  lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
  pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
  {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
@@ -1860,13 +1860,12 @@ c7:{t:"On the map, unaided",i:"A Keep, a Mage Tower, a Dungeon, a Monster Den: f
   {k:"sort",q:"It is Night. You want a red Spell's stronger effect. You have a red Crystal; the Source shows a black die.",o:[["It is possible: the Crystal pays the red, the die pays the black",1,"Only one Source die, and the rest comes from a Crystal."],["It is impossible: you would need two dice",0,"The Crystal provides the red; the Source die, the black."],["It is impossible at Night",0,"On the contrary: a Spell's stronger effect is only possible at Night, or in a Dungeon."]]},
   {k:"aventure",q:"In broad Day, you enter a Dungeon with your Ready Peasants.",o:[["Your Peasants stay outside, and Night rules apply",1,"In a Dungeon, no Units and no gold mana."],["Your Peasants can absorb Damage, but not act",0,"They stay outside: no ability, no Damage."],["Nothing special: it is Day",0,"In a Dungeon, Night rules apply even by Day, and your Units stay outside."]]},
   {k:"aventure",q:"Another day, you fail against a Monster Den's monster.",o:[["It stays in place, face up",1,"The next Hero who enters will face the same monster."],["Its token is discarded",0,"That is the Dungeon."],["It becomes a rampaging enemy",0,"It stays in the Monster Den, face up."]]}]},
-c8:{t:"Taking a City, unaided",i:"From an assault on the White City to the score: five moments.",bravo:"City taken and game scored without a mistake.",
- b:{assaut:["Assaulting a City","cite-assaut"],boucliers:["Shields and City Lord","cite-assaut"],cite:["A conquered City's bonuses","cite-conquise"],score:["Scoring","score"]},
+c8:{t:"Taking a City, unaided",i:"From an assault on the White City to its bonuses: four moments.",bravo:"City taken without a mistake.",
+ b:{assaut:["Assaulting a City","cite-assaut"],boucliers:["Shields and City Lord","cite-assaut"],cite:["A conquered City's bonuses","cite-conquise"]},
  pas:[{k:"assaut",q:"You enter an unconquered White City. A defender has Armor 4. What Attack do you need, and can it be hit with Ranged Attacks in phase 1?",o:[["5, and not at Range: it is Fortified",1,"The White City adds 1 Armor, and City defenders are Fortified."],["4, and at Range if you like",0,"The White City adds 1 Armor, and its defenders are Fortified."],["5, and at Range if you like",0,"City defenders are Fortified: in phase 1, only Siege hits them."]]},
   {k:"boucliers",q:"You defeat 2 of the 3 defenders.",o:[["You place 2 Shields on the City card; it is not conquered",1,"All defenders must be defeated, and those you beat don't come back."],["The City is yours",0,"All its defenders must be defeated."],["Nothing is gained: the defeated defenders will come back",0,"They don't come back, and your 2 Shields stay on the City card."]]},
   {k:"boucliers",q:"Another player defeats the last defender and places 1 Shield.",o:[["You are the City Lord: 2 Shields against 1",1,"The Lord is the player with the most Shields; on a tie, whoever placed first."],["They are the Lord: they conquered the City",0,"Only the number of Shields counts."],["Nobody is the Lord",0,"The player with the most Shields is the Lord."]]},
-  {k:"cite",q:"You end your turn next to this City. Your Hand Limit is 5, and a Keep of yours is adjacent too. Up to how many cards do you draw?",o:[["7: +2 for the Lord, not added to the Keep's bonus",1,"You keep the better of the two bonuses."],["8: +2 and +1",0,"The two bonuses don't add up: you keep the better one."],["6",0,"The Lord of a City where they placed a Shield gets +2."]]},
-  {k:"score",q:"End of the game: you have 3 Spells, 2 Advanced Actions, 5 Crystals and a Wounded level 2 Unit. How many points for these lines of the Scoring card?",o:[["11",1,"3 Spells × 2 = 6, 2 Advanced Actions = 2, 2 pairs of Crystals = 2, the Wounded Unit counts half its level = 1."],["12",0,"The Wounded Unit counts half its level: 1, not 2."],["13",0,"5 Crystals make only 2 pairs, and the Wounded Unit counts half its level."]]}]}};
+  {k:"cite",q:"You end your turn next to this City. Your Hand Limit is 5, and a Keep of yours is adjacent too. Up to how many cards do you draw?",o:[["7: +2 for the Lord, not added to the Keep's bonus",1,"You keep the better of the two bonuses."],["8: +2 and +1",0,"The two bonuses don't add up: you keep the better one."],["6",0,"The Lord of a City where they placed a Shield gets +2."]]}]}};
 /* ---------- lot 4 (01/12/2026): final test, entry challenges, "Have you played this game before?", return, stopping points ---------- */
 PARC.hors.push("Have you played this game before?");
 Object.assign(PARC.e,{
@@ -1875,7 +1874,7 @@ Object.assign(PARC.e,{
 "avant-de-jouer":{t:"Mini-quiz before you play again",pos:""}});
 PARC.l4={
  entreeT:"Have you played this game before?",entreeP:"Two shortcuts, without redoing the whole path.",
- rep:{t:"Yes, and I need a refresher",i:"Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.",lt:"Refresher course",h:"Answer from memory, without rereading. Nothing is saved in your progress.",bravo:"No mistake: you are ready to play."},
+ rep:{t:"Yes, and I need a refresher",i:"Thirteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.",lt:"Refresher course",h:"Answer from memory, without rereading. Nothing is saved in your progress.",bravo:"No mistake: you are ready to play."},
  av:{t:"Mini-quiz before you play again",i:"How the turn runs and the most costly pitfalls, in six questions. Do it just before opening the box.",lt:"Six questions before the game",h:"Two minutes, from memory. Nothing is saved in your progress.",bravo:"Everything is in place: enjoy the game."},
  defiT:"Already know this?",defiP:"Try \"{t}\". Solved at the first attempt, this chapter counts as known: only its pitfalls will be left to read.",defiB:"Try it",
  connuT:"Chapter counted as known. Its pitfalls, worth reading anyway:",
@@ -1974,17 +1973,7 @@ PARC.rap={
 "a": 0,
 "w": "Without a free Command token, you must disband a Unit to recruit another."
 },
-"combat-montre": {
-"de": "interagir",
-"q": "At a Village, how much Influence does one point of Healing cost?",
-"o": [
-"3",
-"2",
-"1"
-],
-"a": 0,
-"w": "3 Influence per point at a Village, 2 at a Monastery."
-},
+"combat-montre": null,
 "attaquer": {
 "de": "le-tour",
 "q": "You have just recruited at the Village. A rampaging enemy is on a neighbouring space. Can you attack it this turn?",
@@ -2359,17 +2348,7 @@ PARC.rap={
 "a": 0,
 "w": "A conquered Dungeon can be explored again, for Fame only."
 },
-"cite-conquise": {
-"de": "ruines-artefacts",
-"q": "The Ruins reveal an Altar. What does the reward take?",
-"o": [
-"Paying 3 mana of the shown color, for 7 Fame",
-"Defeating the enemy guarding it",
-"Nothing: you gain an Artifact"
-],
-"a": 0,
-"w": "Altar: 3 mana of the shown color, 7 Fame. Otherwise, the Ruins hide enemies guarding a treasure."
-},
+"cite-conquise": null,
 "score": {
 "de": "ruines-artefacts",
 "q": "You play an Artifact's basic effect. Where does it go afterwards?",
@@ -2381,28 +2360,8 @@ PARC.rap={
 "a": 0,
 "w": "Basic effect: a normal card. Only the stronger effect destroys it."
 },
-"cite-seule": {
-"de": "cite-assaut",
-"q": "Blue City: a defender has Ice Attack 3. What Attack does it make?",
-"o": [
-"Ice 5",
-"Ice 3",
-"Ice 4"
-],
-"a": 0,
-"w": "Blue City: +2 to Fire or Ice Attacks, +1 to Cold Fire Attacks."
-},
-"epreuve": {
-"de": "cite-conquise",
-"q": "In a conquered Green City, what can you buy, and at what price?",
-"o": [
-"Advanced Actions, for 6 Influence",
-"Artifacts, for 12 Influence",
-"Spells, as in a Mage Tower"
-],
-"a": 0,
-"w": "Red: Artifacts for 12. Blue: Spells. White: any Unit. Green: Advanced Actions for 6."
-}
+"cite-seule": null,
+"epreuve": null
 };
 /*/rap*/
 
@@ -2470,8 +2429,7 @@ const CASES={
    {t:`End of turn. What happens to the Wound in your hand?`,o:[[`I discard it`,0,`A Wound is never voluntarily discarded at the end of the turn.`],[`It stays in hand`,1,`You keep Rage and the Wound, and draw 3 cards to get back to 5.`]]}]},
  't-niveau':{type:'story',title:'Levelling up',steps:[
    {t:`You were Level 1 with 2 Fame. This turn, you gain 7: you are now at 9. The thresholds are at 3 and 8. What happens at the end of the turn?`,o:[[`I reach Level 2`,0,`You crossed two lines: you gain a Level for each.`],[`I reach Level 2, then Level 3`,1,`Each line crossed gives a Level, resolved one after the other.`]]},
-   {t:`Level 2. You reveal two Skill tiles from your stack. The common Offer is empty.`,o:[[`I keep both`,0,`Only one Skill per even Level.`],[`I keep one, the other goes to the common Offer, and I choose an Advanced Action`,1,`And the chosen card goes on top of your Deck.`],[`I keep one and take the Advanced Action from the bottom`,0,`The bottom card is only forced if you take another player's Skill.`]]},
-   {t:`Level 3, now. What do you receive?`,o:[[`Another Skill`,0,`Skills come at even Levels.`],[`A Command token and a new visible Level token`,1,`You can command one more Unit, and the revealed token shows your new Armor and Hand Limit values.`]]}]},
+   {t:`Level 2. You reveal two Skill tiles from your stack. The common Offer is empty.`,o:[[`I keep both`,0,`Only one Skill per even Level.`],[`I keep one, the other goes to the common Offer, and I choose an Advanced Action`,1,`And the chosen card goes on top of your Deck.`],[`I keep one and take the Advanced Action from the bottom`,0,`The bottom card is only forced if you take another player's Skill.`]]}]},
  't-manche':{type:'story',title:'From one Round to the next',steps:[
    {t:`Three players chose Tactics 5, 2 and 4. Who goes first?`,o:[[`The 5`,0,`The lowest number goes first.`],[`The 2`,1,`Turn Order follows ascending numbers: 2, 4, then 5.`]]},
    {t:`Later. At the start of your turn, your Deck is empty; you hold Rage and a Wound.`,o:[[`I must announce the end of the Round`,0,`Only if your hand is empty too.`],[`I have a choice: announce, or play a turn`,1,`Empty deck with cards in hand: the decision is yours.`],[`I reshuffle my discard pile`,0,`Never before the end of the Round.`]]},
@@ -2660,7 +2618,7 @@ function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():
 const stVal=(v)=>typeof v==='function'?v(ST.x):v;
 function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="lab">Solved</div>You have gone through the whole example.</div><div class="row"><button data-st="restart">Replay the example</button></div>`;
   const s=d.steps[ST.i],o=stVal(s.o),p=ST.pick;
-  return `<div class="story"><div class="step">Step ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>
+  return `<div class="story"><div class="step">Step ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
    <div class="opts2">${o.map((x,k)=>`<button data-st="${k}" class="${p===k?(x[1]?'right':'wrong'):''}" ${p!==null&&o[p][1]?'disabled':''}>${x[0]}</button>`).join('')}</div>
    ${p===null?'':`<p class="fb ${o[p][1]?'good':'bad'}">${o[p][2]}</p>`}${p!==null&&o[p][1]?`<div class="row"><button class="primary" data-st="next">${ST.i+1<d.steps.length?'Continue':'Finish'}</button></div>`:''}</div>`}
 function slStart(id){SL={id,d:CASES[id],sel:new Set(),fb:null}}
@@ -2700,11 +2658,11 @@ const STEPS=[
 {id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
 {id:'recuperer-seul',c:3,src:[],cases:['c4']},
 {id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
-{id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:0','niveaux:1','tour:2','n:carte-gagnee']},
+{id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:1','tour:2','n:carte-gagnee']},
 {id:'fin-du-tour',c:4,src:[['tour',[6]],['mouvement',[7]]],quiz:['mouvement:1','n:fin-ordre']},
 {id:'fin-de-manche',c:4,src:[['manche',[5]],['cartes',[5]]],quiz:['manche:0','manche:2','epineux:3']},
 {id:'nouvelle-manche',c:4,src:[['manche',[0,1,2,3,4]]],ref:[['unites',[0]]],faq:[['manche',[1,2]]],cases:['t-manche'],quiz:['manche:1']},
-{id:'nuit',c:4,src:[['journuit',[0,1,2]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','journuit:2','n:noir-joker']},
+{id:'nuit',c:4,src:[['journuit',[0,1,2]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','n:noir-joker']},
 {id:'manche-seule',c:4,src:[],cases:['c5']},
 {id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif','L5'],quiz:['capacites:0']},
 {id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
@@ -2714,16 +2672,16 @@ const STEPS=[
 {id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
 {id:'ennemi-seul',c:5,src:[],cases:['c6']},
 {id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]],['interaction',[5]]],ref:[['plusieurs',[6]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
-{id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1','sorts:2']},
+{id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1']},
 {id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
 {id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
-{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','aventures:2','epineux:6','epineux:10']},
+{id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','epineux:6','epineux:10']},
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
 {id:'carte-seule',c:6,src:[],cases:['c7']},
-{id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite'],quiz:['cites:0']},
+{id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite']},
 {id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['cites:1']},
-{id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]],quiz:['n:score']},
+{id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]]},
 {id:'cite-seule',c:7,src:[],cases:['c8']},
 {id:'epreuve',c:7,src:[],cases:['ep']},
 {id:'reprise',hp:4,libre:1,src:[],cases:['rp']},
@@ -2748,6 +2706,10 @@ const DCOL={r:'mc-r',g:'mc-g',b:'mc-b',w:'mc-w'};
 /* petite carte : nom, effet de base, effet amélioré (mêmes textes que la main du plateau simulé) */
 const carteM=(id,cls)=>{const c=C[id],S=PARC.ps;return `<div class="mkd-carte ${cls||''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${S.base} : ${c.bt}<br>${S.am} (${COL[c.c]}) : ${c.st}</div></div>`};
 const cartesM=(titre,l,cls,plus)=>`<div><p class="mkd-grp">${titre}</p><div class="mkd-cartes mini">${l.map(c=>carteM(c,cls)).join('')}${plus||''}</div></div>`;
+/* mains dessinées dans les histoires (demande de Paul, 02/12/2026 : à la table, on a ses cartes sous les yeux) ; W = Blessure */
+const ST_MAIN={'t-tour':[['marche','endurance','promesse','rage','W'],['promesse','rage','W'],['rage','W'],['rage','W']]};
+function stMain(id,i){const l=(ST_MAIN[id]||[])[i];if(!l)return '';const P=PARC.tm;
+ return `<div><p class="mkd-grp">${P.main}</p><div class="mkd-cartes mini">${l.map(c=>c==='W'?`<div class="mkd-carte bless"><div class="t"><i></i>${P.bless}</div><div class="e">${P.blessT}</div></div>`:carteM(c)).join('')}</div></div>`}
 const chip=(id,cls)=>`<span class="mkd-c ${cls||''}"><i class="${DCOL[C[id].c]}"></i>${C[id].n}</span>`;
 /* une rangée de cases hexagonales ; h = [{t:'plaine'|'village'|'portail'|'inconnu', n:nom, cout}] */
 function rangSvg(h,pos,hl,alt){const W=92,R=46,y=58,x0=58;let s='';
@@ -2858,13 +2820,15 @@ function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
 const LEG=COURSE.slice(),O={},QS={};
 LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
+/* 02/12/2026 (Paul) : questions sur ce qui est imprimé sur le matériel (plateau Jour/Nuit, cartes de Description, Cités, jetons Niveau, carte de Score), retirées. */
+const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score']);
 {const phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
   pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
   fq=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>(O[id].faq||[])[i])).filter(Boolean),qs=l=>(l||[]).map(i=>QS[i]).filter(Boolean);
  const neuf=STEPS.map(s=>{const e=PARC.e[s.id]||{},A=s.all?O[s.all]:null,t=e.t||A.t;
   return {id:s.id,c:s.c,hp:s.hp||0,part:s.hp?PARC.hors[s.hp-1]:PARC.chap[s.c],t,h:e.t||A.h,pos:e.pos||'',pieges:e.p||[],lab:s.lab||0,glo:A?A.glo:null,
    de:A?[s.all]:[...new Set(s.src.map(x=>x[0]))],rules:A?(A.rules||[]):pts(s.src).concat(e.r||[],fq(s.vis)),ref:pts(s.ref),faq:(A?(A.faq||[]):[]).concat(fq(s.faq)),
-   quiz:(A?A.quiz:[]).concat(qs(s.quiz)),qref:qs(s.qref),cases:A?(A.cases||[]):(s.cases||[])}});
+   quiz:(A?A.quiz:[]).concat(qs(s.quiz)).filter(q=>!RETIREES.has(q.id)),qref:qs(s.qref),cases:A?(A.cases||[]):(s.cases||[])}});
  COURSE.length=0;neuf.forEach(s=>COURSE.push(s))}
 const PARCOURS=COURSE.map((t,i)=>i).filter(i=>!COURSE[i].hp);
 
@@ -2874,6 +2838,7 @@ const PARCOURS=COURSE.map((t,i)=>i).filter(i=>!COURSE[i].hp);
    l'ancien contenu est gardé tel quel dans v1. ---------- */
 let CH='course',TI=0,BOARD=-1,V1=null;const QA={},ACT={},CDONE=new Set(),SEEN=new Set(),FIN=new Set();
 try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.done||[]).forEach(x=>CDONE.add(x));
+RETIREES.forEach(k=>{delete QA[k]});
  if(v.v===2){TI=Math.max(0,COURSE.findIndex(s=>s.id===v.cur));Object.assign(QA,v.qa||{});(v.seen||[]).forEach(x=>SEEN.add(x));(v.fin||[]).forEach(x=>FIN.add(x));V1=v.v1||null}
  else if(v.ans||v.done||v.ti||v.seen){const ans=v.ans||[],vu=new Set(v.seen||[]),fait=new Set();
   ans.forEach((a,i)=>{if(LEG[i]&&Array.isArray(a))a.forEach((k,j)=>{if(k!==null&&k!==undefined&&LEG[i].quiz[j])QA[SLUG[i]+':'+j]=k})});
@@ -2899,7 +2864,7 @@ PARC.cs.ep=PARC.l4.ep;CASES.ep={type:'dec',title:PARC.l4.ep.t};
 {const pasDe=(X,ix)=>ix.map(i=>{const p=X.pas[i];return {k:X.b[p.k][1],q:p.q,o:p.o}}),
   deQ=id=>{const q=QS[id],s=COURSE.find(x=>x.quiz.includes(q));return {k:s.id,q:q.q,o:q.o.map((t,j)=>[t,j===q.a?1:0,q.why])}},
   avecB=(o,l)=>{o.pas=l;o.b={};l.forEach(p=>{o.b[p.k]=[(COURSE.find(x=>x.id===p.k)||{}).t,p.k]});return o};
- PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:'',bravo:PARC.l4.rep.bravo,rp:1},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3,4]),deQ('n:parade-seuil'),deQ('epineux:8')]);
+ PARC.cs.rp=avecB({t:PARC.l4.rep.t,i:'',bravo:PARC.l4.rep.bravo,rp:1},[...pasDe(PARC.cs.c4,[0,1,2]),...pasDe(PARC.cs.c5,[0,2,4]),...pasDe(PARC.cs.c7,[0,2,3]),...pasDe(PARC.cs.c8,[0,3]),deQ('n:parade-seuil'),deQ('epineux:8')]);
  PARC.cs.av=avecB({t:PARC.l4.av.t,i:'',bravo:PARC.l4.av.bravo,rp:1},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
  CASES.rp={type:'dec',title:PARC.l4.rep.t};CASES.av={type:'dec',title:PARC.l4.av.t}}
 const RATE=new Set(),CONNU=new Set();let VU=0,RV=null;const RVA={};
@@ -2970,7 +2935,7 @@ window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignor
 const RAP={};
 /* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs */
 const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
-function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const NQ=rapQ(T.id),NK=NQ?COURSE.findIndex(t=>t.id===NQ.de):-1;const src=NQ&&NK>=0?[NK]:[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
+function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';if(PARC.rap&&T.id in PARC.rap&&!PARC.rap[T.id])return '';const NQ=rapQ(T.id),NK=NQ?COURSE.findIndex(t=>t.id===NQ.de):-1;const src=NQ&&NK>=0?[NK]:[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
  return `<div class="panel rappel"><h2>Before you go on: do you remember?</h2><p class="muted">One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${src.map((k,n)=>{const S=COURSE[k],q=NQ&&NK>=0?Object.assign({},NQ,{why:NQ.w}):S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
   return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rap="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?q.why:`Not quite. Try another answer. <button data-topic="${k}">Go back to « ${S.t} »</button>`}</p>`}</div>`}).join('')}</div>`}
 {const cours0=renderCourse;renderCourse=function(){cours0();$('#c-top').insertAdjacentHTML('afterbegin',rappelHtml())}}

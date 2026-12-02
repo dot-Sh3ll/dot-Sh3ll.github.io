@@ -2,6 +2,7 @@
 """Questions du rappel « Avant de continuer » (une par étape, jamais déjà posée ailleurs dans le tutoriel).
 
 Source : outils/site/rappels/<appli>.txt (français et anglais, bonne réponse en « + »).
+« @ étape | - » sans question : pas de rappel sur cette étape (question retirée, 02/12/2026).
 Écrit le bloc /*rap*/PARC.rap={…};/*/rap*/ à la fin de outils/<appli>/contenu/<fr|en>/parcours.js,
 après avoir vérifié que chaque étape (d'arrivée et source) existe dans STEPS de outils/<appli>/page.html.
 Ensuite : reconstruire l'appli (build.sh), puis seo.py.
@@ -22,7 +23,7 @@ def lire(appli):
             continue
         if l.startswith('@'):
             a, d = [x.strip() for x in l[1:].split('|')]
-            cur = {'id': a, 'de': d, 'fr': {'o': []}, 'en': {'o': []}, 'ligne': n, 'lang': 'fr'}
+            cur = {'id': a, 'de': d, 'fr': {'o': []}, 'en': {'o': []}, 'ligne': n, 'lang': 'fr', 'vide': d == '-'}
             blocs.append(cur)
             continue
         tag, _, txt = l.partition(' ')
@@ -51,18 +52,18 @@ def main(applis):
         blocs, ids = lire(appli), etapes(appli)
         vus = set()
         for b in blocs:
-            for k in ('id', 'de'):
+            for k in ('id',) if b['vide'] else ('id', 'de'):
                 if b[k] not in ids:
                     sys.exit(f'{appli} : étape inconnue « {b[k]} » (ligne {b["ligne"]})')
             if b['id'] in vus:
                 sys.exit(f'{appli} : deux questions pour l\'étape « {b["id"]} »')
             vus.add(b['id'])
-            for lg in ('fr', 'en'):
+            for lg in () if b['vide'] else ('fr', 'en'):
                 x = b[lg]
                 if not x.get('q') or not x.get('w') or len(x['o']) != 3:
                     sys.exit(f'{appli} : question incomplète en {lg} (ligne {b["ligne"]})')
         for lg in ('fr', 'en'):
-            rap = {b['id']: {'de': b['de'], 'q': b[lg]['q'], 'o': b[lg]['o'], 'a': 0, 'w': b[lg]['w']} for b in blocs}
+            rap = {b['id']: None if b['vide'] else {'de': b['de'], 'q': b[lg]['q'], 'o': b[lg]['o'], 'a': 0, 'w': b[lg]['w']} for b in blocs}
             bloc = '/*rap*/\n/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/' + appli + '.txt, ne pas modifier ici */\nPARC.rap=' + json.dumps(rap, ensure_ascii=False, indent=0) + ';\n/*/rap*/'
             f = RACINE / appli / 'contenu' / lg / 'parcours.js'
             s = f.read_text(encoding='utf-8')

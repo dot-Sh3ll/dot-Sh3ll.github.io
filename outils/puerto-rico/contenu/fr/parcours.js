@@ -30,10 +30,10 @@ cs:{
    {k:'grand',q:'Pouvez-vous acheter la Résidence ?',o:['Non : un grand bâtiment occupe 2 cases adjacentes','Oui, pour 7 Pesos','Oui, pour 6 Pesos'],a:0,w:'Il faut 2 cases adjacentes libres. Vous pouvez déplacer vos bâtiments, jamais en retirer : avec une seule case libre, c\'est impossible.'},
    {k:'sans',q:'Que recevez-vous pour votre privilège ?',o:['Rien','1 Peso','Vous devez acheter le bâtiment le moins cher'],a:0,w:'Le privilège est une réduction : sans construction, le Bâtisseur ne reçoit rien. Construire reste facultatif.'}]},
  c4:{t:'À vous : une phase du Marchand, sans guidage',h:'Quatre joueurs. La Maison de Commerce contient déjà un Sucre. Ana a choisi le Marchand.',bravo:'Phase jouée sans erreur : vous savez ce que la Maison accepte, et quand elle se vide.',
-  b:{prix:['Prix de vente, et +1 Peso pour le Marchand','marchand'],doublon:['Pas deux barils du même type dans la Maison','maison'],comptoir:['Le Comptoir autorise un doublon, pas une cinquième place','marches'],pleine:['Maison pleine : plus personne ne vend','maison'],vider:['Fin de phase : on ne vide la Maison que pleine','maison']},
-  pas:[{k:'prix',q:'Ana vend un Tabac. Combien reçoit-elle ?',o:['4 Pesos','3 Pesos','5 Pesos'],a:0,w:'Tabac : 3 Pesos, plus 1 Peso de privilège pour le Marchand.'},
+  b:{prix:['+1 Peso pour le Marchand, et lui seul','marchand'],doublon:['Pas deux barils du même type dans la Maison','maison'],comptoir:['Le Comptoir autorise un doublon, pas une cinquième place','marches'],pleine:['Maison pleine : plus personne ne vend','maison'],vider:['Fin de phase : on ne vide la Maison que pleine','maison']},
+  pas:[{k:'prix',q:'Ana vend un Tabac, que la Maison paie 3 Pesos. Combien reçoit-elle ?',o:['4 Pesos','3 Pesos','5 Pesos'],a:0,w:'Tabac : 3 Pesos, plus 1 Peso de privilège pour le Marchand.'},
    {k:'doublon',q:'Bruno, sans bâtiment, veut vendre un Sucre. Est-ce possible ?',o:['Non : il y a déjà du Sucre dans la Maison','Oui, pour 2 Pesos','Oui, pour 3 Pesos avec le privilège'],a:0,w:'La Maison n\'accepte pas deux barils du même type, sauf pour un joueur qui a un Comptoir occupé.'},
-   {k:'prix',q:'Bruno vend alors son Maïs. Combien reçoit-il ?',o:['0 Peso','1 Peso','Rien : le Maïs ne se vend pas'],a:0,w:'Le Maïs se vend 0 Peso, et le privilège n\'est qu\'au Marchand. Vendre pour 0 est permis.'},
+   {k:'prix',q:'Bruno vend alors son Maïs, que la Maison paie 0 Peso. Que reçoit-il ?',o:['0 Peso','1 Peso','Rien : le Maïs ne se vend pas'],a:0,w:'Le Maïs se vend 0 Peso, et le privilège n\'est qu\'au Marchand. Vendre pour 0 est permis.'},
    {k:'comptoir',q:'Carla a un Comptoir occupé et veut vendre un Tabac. Que se passe-t-il ?',o:['Elle le vend 3 Pesos, et la Maison est pleine','Impossible : il y a déjà du Tabac','Elle le vend 4 Pesos'],a:0,w:'Le Comptoir lève l\'interdiction des doublons. Elle reçoit le prix du Tabac, 3 Pesos. La Maison a maintenant ses 4 barils.'},
    {k:'pleine',q:'Diego veut vendre son Café. Que se passe-t-il ?',o:['Impossible : la Maison est pleine','Il le vend 4 Pesos','Il remplace le Maïs, qui ne vaut rien'],a:0,w:'La Maison n\'a que 4 places. Pleine, plus personne ne peut y vendre.'},
    {k:'vider',q:'Tout le monde a joué. Que devient la Maison ?',o:['Ana la vide : elle est pleine','Les barils restent pour la prochaine phase','On retire seulement le Tabac en double'],a:0,w:'En fin de phase, le Marchand vide la Maison si elle est pleine. Avec 3 barils, ils seraient restés.'}]},
@@ -45,22 +45,18 @@ cs:{
    {k:'priv',q:'Ana charge ses 2 Maïs sur le navire de Maïs. Combien de PV ?',o:['2 PV','3 PV','1 PV'],a:0,w:'1 PV par baril. Le privilège du Capitaine ne compte qu\'une fois dans la phase : Ana l\'a déjà reçu.'},
    {k:'garder',q:'Plus personne ne peut charger. Carla a encore 3 Sucre et 1 Café, sans Entrepôt. Que garde-t-elle ?',o:['1 seul baril, par exemple le Café','Ses 3 Sucre','1 Sucre et 1 Café'],a:0,w:'Sans Entrepôt, chacun garde 1 seul baril en tout. Le reste retourne à la réserve.'},
    {k:'vider',q:'Quels navires Ana vide-t-elle ?',o:['Ceux de Sucre et de Café, pleins ; le navire de Maïs garde ses 4 barils','Les trois navires','Aucun : on les vide au début de la phase suivante'],a:0,w:'Seuls les navires pleins sont vidés. Le navire de Maïs garde ses 4 barils, et son type, pour la prochaine phase.'}]},
- c6:{t:'À vous : un domaine, une décision par phase',h:'Votre domaine compte six bâtiments beiges occupés. À chaque phase, le bâtiment concerné est encadré.',bravo:'Cinq décisions sans erreur : vous savez lire ce que vos bâtiments changent.',
+ c6:{t:'À vous : un domaine, une décision par phase',h:'Votre domaine compte six bâtiments beiges occupés. À chaque phase, le bâtiment concerné est encadré.',bravo:'Quatre décisions sans erreur : vous savez lire ce que vos bâtiments changent.',
   n:['Un adversaire a choisi le Paysan. Il reste des Carrières.','Vous construisez une Grande Raffinerie de Sucre (3 demi-cercles).','Phase du Producteur : vous produisez 2 Maïs, 1 Sucre et 1 Tabac.','Phase du Marchand : la Maison contient Sucre, Tabac et Café.','Phase du Capitaine : vous avez 4 Maïs, et le navire de Maïs est plein.'],
   b:{hacienda:['Hacienda : une plantation face cachée, avant l\'action normale','hacienda'],ecole:['École : un seul ouvrier, de la réserve','ouvrier-offert'],usine:['Usine : le nombre de types produits','port'],comptoir:['Comptoir : un doublon permis, toujours 1 baril','marches'],chantier:['Chantier Naval : un navire privé, une fois par phase','port']},
   pas:[{k:'hacienda',q:'Que pouvez-vous faire pendant cette phase ?',o:['Poser la plantation du dessus d\'une pile face cachée, puis prendre une Carrière','Prendre deux Carrières','Prendre une Carrière à la place de la plantation face cachée'],a:0,w:'L\'Hacienda donne d\'abord une plantation face cachée, posée aussitôt. Puis votre action normale : grâce au Dépôt de Matériaux, une Carrière au lieu d\'une plantation.'},
    {k:'ecole',q:'Que vous apporte l\'École ?',o:['1 ouvrier de la réserve, posé sur la Grande Raffinerie de Sucre','3 ouvriers, un par demi-cercle','1 ouvrier du Registre, à poser où vous voulez'],a:0,w:'L\'École pose un seul ouvrier, de la réserve (du Registre seulement si la réserve est vide), et seulement sur le bâtiment construit. L\'Hôpital fait de même pour une plantation ou une Carrière.'},
-   {k:'usine',q:'Combien de Pesos vous rapporte l\'Usine ?',o:['2 Pesos','4 Pesos','3 Pesos'],a:0,w:'L\'Usine compte les types produits, pas les barils : 3 types, 2 Pesos.'},
    {k:'comptoir',q:'Vous vendez un Tabac. Que se passe-t-il ?',o:['Vous le vendez 3 Pesos, grâce au Comptoir','Impossible : il y a déjà du Tabac','Vous vendez vos deux types pour 6 Pesos'],a:0,w:'Le Comptoir permet de vendre un type déjà présent, s\'il reste de la place. Toujours 1 seul baril.'},
    {k:'chantier',q:'Que pouvez-vous faire de vos 4 Maïs ?',o:['Les embarquer sur un navire privé avec le Chantier Naval : 4 PV','Rien : le Maïs a déjà son navire','En embarquer 2 sur le navire privé'],a:0,w:'Une fois par phase, le Chantier Naval embarque tous vos barils d\'un type sur un navire privé, sans limite, à 1 PV le baril. Son utilisation est facultative.'}]},
- c7:{t:'À vous : le décompte, sans guidage',h:'Fin de partie. Vous avez 25 PV en jetons et 15 ouvriers. Votre Forteresse n\'a pas d\'ouvrier.',bravo:'Décompte juste : vous savez compter une partie.',
+ c7:{t:'À vous : le décompte, sans guidage',h:'Fin de partie. Vous avez 25 PV en jetons et 15 ouvriers. Votre Forteresse n\'a pas d\'ouvrier.',bravo:'Aucune erreur : vous savez ce qui compte au décompte.',
   n:['Les PV imprimés sur vos bâtiments : le petit nombre à droite de chaque tuile.','Votre Forteresse, sans ouvrier.','Votre Résidence, occupée : 11 cases Parcelle sont remplies.','Votre Palais du Gouverneur, occupé.','Le total.'],
   b:{imprimes:['Les PV imprimés comptent, occupé ou non','tuile'],bonus:['Le bonus d\'un grand bâtiment demande un ouvrier','grands'],residence:['Résidence : selon les cases Parcelle remplies','grands'],palais:['Palais du Gouverneur : les bâtiments beiges seulement','bonus'],total:['Jetons + PV imprimés + bonus des grands bâtiments occupés','decompte']},
   pas:[{k:'imprimes',q:'Combien de PV imprimés en tout ?',o:['21','17','13'],a:0,w:'1 + 2 + 3 + 3 + 4 + 4 + 4 = 21. La Forteresse sans ouvrier garde ses 4 PV imprimés.'},
-   {k:'bonus',q:'Quel bonus rapporte la Forteresse ?',o:['Aucun : elle n\'a pas d\'ouvrier','5 PV : 15 ouvriers divisés par 3','Aucun, et elle perd aussi ses 4 PV'],a:0,w:'Le bonus d\'un grand bâtiment demande un ouvrier dessus en fin de partie. Ses 4 PV imprimés, eux, sont déjà comptés.'},
-   {k:'residence',q:'Quel bonus rapporte la Résidence ?',o:['6 PV','4 PV','11 PV'],a:0,w:'11 cases Parcelle remplies : 6 PV (1 à 9 : 4 ; 10 : 5 ; 11 : 6 ; 12 : 7).'},
-   {k:'palais',q:'Quel bonus rapporte le Palais du Gouverneur ?',o:['6 PV','7 PV','4 PV'],a:0,w:'1 PV par bâtiment beige, occupé ou non, lui compris : Petit Marché, Grand Marché, Port, Résidence, Forteresse, Palais du Gouverneur. Le Séchoir à Tabac est un bâtiment industriel.'},
-   {k:'total',q:'Quel est votre score ?',o:['58','63','52'],a:0,w:'25 (jetons) + 21 (PV imprimés) + 6 (Résidence) + 6 (Palais du Gouverneur) = 58.'}]}},
+   {k:'bonus',q:'Quel bonus rapporte la Forteresse ?',o:['Aucun : elle n\'a pas d\'ouvrier','5 PV : 15 ouvriers divisés par 3','Aucun, et elle perd aussi ses 4 PV'],a:0,w:'Le bonus d\'un grand bâtiment demande un ouvrier dessus en fin de partie. Ses 4 PV imprimés, eux, sont déjà comptés.'}]}},
 rp:{part:'Vous avez déjà joué à ce jeu ?',rep:{t:'Oui, et j\'ai besoin de me rafraîchir la mémoire',l:'Quatorze situations qui couvrent le cœur du jeu et ses pièges. Chaque erreur vous montre la seule étape à revoir.',lt:'Parcours de reprise',h:'Répondez de tête, sans relire. Rien n\'est enregistré dans votre progression.',bravo:'Aucune erreur : vous pouvez jouer.',revoir:'Voici ce qui a glissé. Chaque ligne marquée ✗ ouvre l\'étape à revoir.'},
  av:{t:'Mini-quiz avant d\'y rejouer',l:'Le squelette du tour et cinq pièges, en six questions. À faire juste avant d\'ouvrir la boîte.',lt:'Six questions avant la partie',h:'Deux minutes, de tête. Rien n\'est enregistré dans votre progression.',bravo:'Aucune erreur : bonne partie.',revoir:'Chaque ligne marquée ✗ ouvre l\'étape à revoir avant de jouer.'}},
 ep:{t:'Dernière épreuve : deux tours, sans aide',h:'Partie à 4 : Ana est Gouverneur, puis Bruno, Carla et Diego. Aucun guidage ; l\'aide-mémoire est autorisé.',bravo:'Deux tours sans erreur. Vous savez jouer : il ne manque que la boîte.',revoir:'Épreuve terminée. Chaque ligne marquée ✗ ouvre l\'étape à revoir ; refaites ensuite l\'épreuve : un passage sans erreur termine le parcours.',
@@ -338,17 +334,7 @@ PARC.rap={
 "a": 0,
 "w": "Les fonctions des bâtiments beiges sont facultatives ; leur icône dit à quelle phase elles servent."
 },
-"marchand-seul": {
-"de": "marchand",
-"q": "Vous n'êtes pas le Marchand et n'avez aucun bâtiment de vente. Vous vendez un baril de Sucre. Combien recevez-vous ?",
-"o": [
-"2 Pesos",
-"3 Pesos",
-"1 Peso"
-],
-"a": 0,
-"w": "Prix : Maïs 0, Fruits 1, Sucre 2, Tabac 3, Café 4. Le privilège du Marchand ajoute 1."
-},
+"marchand-seul": null,
 "capitaine": {
 "de": "marchand",
 "q": "Vous avez choisi le Marchand, mais vous ne vendez rien. Recevez-vous le Peso du privilège ?",
@@ -459,39 +445,9 @@ PARC.rap={
 "a": 0,
 "w": "Avec l'Hacienda, l'ouvrier de l'Hôpital va sur l'une ou l'autre des deux tuiles, mais il n'y en a qu'un."
 },
-"fin": {
-"de": "marches",
-"q": "Grand Marché occupé, sans Petit Marché. Vous vendez un baril de Fruits, sans être le Marchand. Combien recevez-vous ?",
-"o": [
-"3 Pesos",
-"2 Pesos",
-"4 Pesos"
-],
-"a": 0,
-"w": "Fruits 1 Peso, +2 avec le Grand Marché (+3 s'il y avait aussi un Petit Marché occupé)."
-},
-"grands": {
-"de": "port",
-"q": "Port occupé : vous chargez deux fois pendant la phase du Capitaine. Combien de PV le Port vous ajoute-t-il ?",
-"o": [
-"2 : +1 à chaque chargement",
-"1, une fois par phase",
-"Aucun si vous n'êtes pas le Capitaine"
-],
-"a": 0,
-"w": "Le Port donne +1 PV à chaque chargement, y compris avec le Chantier Naval."
-},
-"bonus": {
-"de": "port",
-"q": "Usine occupée : en phase du Producteur, vous produisez 4 types de marchandise différents. Combien de Pesos ?",
-"o": [
-"3",
-"4",
-"5"
-],
-"a": 0,
-"w": "2 types : 1 Peso ; 3 : 2 ; 4 : 3 ; 5 : 5. Le nombre de barils par type ne compte pas."
-},
+"fin": null,
+"grands": null,
+"bonus": null,
 "decompte": {
 "de": "fin",
 "q": "Fin de la phase du Recruteur : la réserve n'a pas assez d'ouvriers pour remplir le Registre. Que se passe-t-il ?",
@@ -503,16 +459,6 @@ PARC.rap={
 "a": 0,
 "w": "C'est l'une des trois conditions de fin. Le tour en cours se termine toujours."
 },
-"decompte-seul": {
-"de": "grands",
-"q": "Caserne de Pompiers occupée. Vous avez une Petite Raffinerie de Sucre et un Séchoir, occupés ou non. Quel bonus ?",
-"o": [
-"3 PV : 1 pour le petit bâtiment industriel, 2 pour le grand",
-"2 PV",
-"4 PV"
-],
-"a": 0,
-"w": "+1 PV par petit bâtiment industriel, +2 par grand, occupés ou non."
-}
+"decompte-seul": null
 };
 /*/rap*/

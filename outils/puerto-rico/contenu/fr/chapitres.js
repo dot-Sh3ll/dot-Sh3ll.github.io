@@ -393,8 +393,7 @@ cas:[
 {q:`Marché Noir occupé. Le Port coûte 8, vous avez 6 Pesos. Que faites-vous ?`,o:[`Rendez 1 baril et 1 ouvrier, payez 6`,`Rendez 3 PV`,`Rendez 2 barils`],a:0,w:`Un ouvrier, un baril et/ou un PV : un seul de chaque, et il ne doit plus vous rester de Peso.`}
 ],
 quiz:[
-{q:`La Scierie : une Forêt doit-elle être occupée ?`,o:[`Oui`,`Non`],a:1,w:`Les Forêts n'ont pas besoin d'ouvrier.`},
-{q:`Petit Chantier Naval : combien de PV pour 5 barils ?`,o:[`2`,`3`,`5`],a:0,w:`1 PV pour 2 barils, arrondi à l'inférieur.`}
+{q:`La Scierie : une Forêt doit-elle être occupée ?`,o:[`Oui`,`Non`],a:1,w:`Les Forêts n'ont pas besoin d'ouvrier.`}
 ]},
 
 {id:'ext2',part:'Extensions',t:'Extension II : Les Bourgeois',
@@ -415,8 +414,7 @@ cas:[
 {q:`Office des Exportations, 2 bourgeois sur votre domaine, vous avez 3 Sucre et 1 Café.`,o:[`2 PV (1 Sucre + 1 Café)`,`2 PV (2 Sucre)`,`4 PV`],a:0,w:`1 baril par bourgeois, tous de types différents.`}
 ],
 quiz:[
-{q:`Avec les Bourgeois, la réserve d'ouvriers vide met-elle fin à la partie ?`,o:[`Oui`,`Non`],a:1,w:`Cette condition disparaît avec l'extension II.`},
-{q:`Combien vaut un bourgeois en fin de partie avec une Place Centrale occupée ?`,o:[`1 PV`,`2 PV`],a:1,w:`1 PV de base + 1 PV de la Place Centrale.`}
+{q:`Avec les Bourgeois, la réserve d'ouvriers vide met-elle fin à la partie ?`,o:[`Oui`,`Non`],a:1,w:`Cette condition disparaît avec l'extension II.`}
 ]},
 
 {id:'ext3',part:'Extensions',t:'Extension III : Le Contrebandier',

@@ -103,7 +103,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
 "combat-montre":{t:"A full combat shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
-PARC.tm={leg:"H: your Hero.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+PARC.tm={leg:"H: your Hero.",bless:"Wound",blessT:"Unplayable. It takes up a place in your hand.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
  lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
  pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
  {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
@@ -167,13 +167,12 @@ c7:{t:"On the map, unaided",i:"A Keep, a Mage Tower, a Dungeon, a Monster Den: f
   {k:"sort",q:"It is Night. You want a red Spell's stronger effect. You have a red Crystal; the Source shows a black die.",o:[["It is possible: the Crystal pays the red, the die pays the black",1,"Only one Source die, and the rest comes from a Crystal."],["It is impossible: you would need two dice",0,"The Crystal provides the red; the Source die, the black."],["It is impossible at Night",0,"On the contrary: a Spell's stronger effect is only possible at Night, or in a Dungeon."]]},
   {k:"aventure",q:"In broad Day, you enter a Dungeon with your Ready Peasants.",o:[["Your Peasants stay outside, and Night rules apply",1,"In a Dungeon, no Units and no gold mana."],["Your Peasants can absorb Damage, but not act",0,"They stay outside: no ability, no Damage."],["Nothing special: it is Day",0,"In a Dungeon, Night rules apply even by Day, and your Units stay outside."]]},
   {k:"aventure",q:"Another day, you fail against a Monster Den's monster.",o:[["It stays in place, face up",1,"The next Hero who enters will face the same monster."],["Its token is discarded",0,"That is the Dungeon."],["It becomes a rampaging enemy",0,"It stays in the Monster Den, face up."]]}]},
-c8:{t:"Taking a City, unaided",i:"From an assault on the White City to the score: five moments.",bravo:"City taken and game scored without a mistake.",
- b:{assaut:["Assaulting a City","cite-assaut"],boucliers:["Shields and City Lord","cite-assaut"],cite:["A conquered City's bonuses","cite-conquise"],score:["Scoring","score"]},
+c8:{t:"Taking a City, unaided",i:"From an assault on the White City to its bonuses: four moments.",bravo:"City taken without a mistake.",
+ b:{assaut:["Assaulting a City","cite-assaut"],boucliers:["Shields and City Lord","cite-assaut"],cite:["A conquered City's bonuses","cite-conquise"]},
  pas:[{k:"assaut",q:"You enter an unconquered White City. A defender has Armor 4. What Attack do you need, and can it be hit with Ranged Attacks in phase 1?",o:[["5, and not at Range: it is Fortified",1,"The White City adds 1 Armor, and City defenders are Fortified."],["4, and at Range if you like",0,"The White City adds 1 Armor, and its defenders are Fortified."],["5, and at Range if you like",0,"City defenders are Fortified: in phase 1, only Siege hits them."]]},
   {k:"boucliers",q:"You defeat 2 of the 3 defenders.",o:[["You place 2 Shields on the City card; it is not conquered",1,"All defenders must be defeated, and those you beat don't come back."],["The City is yours",0,"All its defenders must be defeated."],["Nothing is gained: the defeated defenders will come back",0,"They don't come back, and your 2 Shields stay on the City card."]]},
   {k:"boucliers",q:"Another player defeats the last defender and places 1 Shield.",o:[["You are the City Lord: 2 Shields against 1",1,"The Lord is the player with the most Shields; on a tie, whoever placed first."],["They are the Lord: they conquered the City",0,"Only the number of Shields counts."],["Nobody is the Lord",0,"The player with the most Shields is the Lord."]]},
-  {k:"cite",q:"You end your turn next to this City. Your Hand Limit is 5, and a Keep of yours is adjacent too. Up to how many cards do you draw?",o:[["7: +2 for the Lord, not added to the Keep's bonus",1,"You keep the better of the two bonuses."],["8: +2 and +1",0,"The two bonuses don't add up: you keep the better one."],["6",0,"The Lord of a City where they placed a Shield gets +2."]]},
-  {k:"score",q:"End of the game: you have 3 Spells, 2 Advanced Actions, 5 Crystals and a Wounded level 2 Unit. How many points for these lines of the Scoring card?",o:[["11",1,"3 Spells × 2 = 6, 2 Advanced Actions = 2, 2 pairs of Crystals = 2, the Wounded Unit counts half its level = 1."],["12",0,"The Wounded Unit counts half its level: 1, not 2."],["13",0,"5 Crystals make only 2 pairs, and the Wounded Unit counts half its level."]]}]}};
+  {k:"cite",q:"You end your turn next to this City. Your Hand Limit is 5, and a Keep of yours is adjacent too. Up to how many cards do you draw?",o:[["7: +2 for the Lord, not added to the Keep's bonus",1,"You keep the better of the two bonuses."],["8: +2 and +1",0,"The two bonuses don't add up: you keep the better one."],["6",0,"The Lord of a City where they placed a Shield gets +2."]]}]}};
 /* ---------- lot 4 (01/12/2026): final test, entry challenges, "Have you played this game before?", return, stopping points ---------- */
 PARC.hors.push("Have you played this game before?");
 Object.assign(PARC.e,{
@@ -182,7 +181,7 @@ Object.assign(PARC.e,{
 "avant-de-jouer":{t:"Mini-quiz before you play again",pos:""}});
 PARC.l4={
  entreeT:"Have you played this game before?",entreeP:"Two shortcuts, without redoing the whole path.",
- rep:{t:"Yes, and I need a refresher",i:"Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.",lt:"Refresher course",h:"Answer from memory, without rereading. Nothing is saved in your progress.",bravo:"No mistake: you are ready to play."},
+ rep:{t:"Yes, and I need a refresher",i:"Thirteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.",lt:"Refresher course",h:"Answer from memory, without rereading. Nothing is saved in your progress.",bravo:"No mistake: you are ready to play."},
  av:{t:"Mini-quiz before you play again",i:"How the turn runs and the most costly pitfalls, in six questions. Do it just before opening the box.",lt:"Six questions before the game",h:"Two minutes, from memory. Nothing is saved in your progress.",bravo:"Everything is in place: enjoy the game."},
  defiT:"Already know this?",defiP:"Try \"{t}\". Solved at the first attempt, this chapter counts as known: only its pitfalls will be left to read.",defiB:"Try it",
  connuT:"Chapter counted as known. Its pitfalls, worth reading anyway:",
@@ -281,17 +280,7 @@ PARC.rap={
 "a": 0,
 "w": "Without a free Command token, you must disband a Unit to recruit another."
 },
-"combat-montre": {
-"de": "interagir",
-"q": "At a Village, how much Influence does one point of Healing cost?",
-"o": [
-"3",
-"2",
-"1"
-],
-"a": 0,
-"w": "3 Influence per point at a Village, 2 at a Monastery."
-},
+"combat-montre": null,
 "attaquer": {
 "de": "le-tour",
 "q": "You have just recruited at the Village. A rampaging enemy is on a neighbouring space. Can you attack it this turn?",
@@ -666,17 +655,7 @@ PARC.rap={
 "a": 0,
 "w": "A conquered Dungeon can be explored again, for Fame only."
 },
-"cite-conquise": {
-"de": "ruines-artefacts",
-"q": "The Ruins reveal an Altar. What does the reward take?",
-"o": [
-"Paying 3 mana of the shown color, for 7 Fame",
-"Defeating the enemy guarding it",
-"Nothing: you gain an Artifact"
-],
-"a": 0,
-"w": "Altar: 3 mana of the shown color, 7 Fame. Otherwise, the Ruins hide enemies guarding a treasure."
-},
+"cite-conquise": null,
 "score": {
 "de": "ruines-artefacts",
 "q": "You play an Artifact's basic effect. Where does it go afterwards?",
@@ -688,27 +667,7 @@ PARC.rap={
 "a": 0,
 "w": "Basic effect: a normal card. Only the stronger effect destroys it."
 },
-"cite-seule": {
-"de": "cite-assaut",
-"q": "Blue City: a defender has Ice Attack 3. What Attack does it make?",
-"o": [
-"Ice 5",
-"Ice 3",
-"Ice 4"
-],
-"a": 0,
-"w": "Blue City: +2 to Fire or Ice Attacks, +1 to Cold Fire Attacks."
-},
-"epreuve": {
-"de": "cite-conquise",
-"q": "In a conquered Green City, what can you buy, and at what price?",
-"o": [
-"Advanced Actions, for 6 Influence",
-"Artifacts, for 12 Influence",
-"Spells, as in a Mage Tower"
-],
-"a": 0,
-"w": "Red: Artifacts for 12. Blue: Spells. White: any Unit. Green: Advanced Actions for 6."
-}
+"cite-seule": null,
+"epreuve": null
 };
 /*/rap*/

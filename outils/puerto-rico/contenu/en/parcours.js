@@ -30,10 +30,10 @@ cs:{
    {k:'grand',q:'Can you buy the Residence?',o:['No: a Large Building takes 2 adjacent spaces','Yes, for 7 coins','Yes, for 6 coins'],a:0,w:'It needs 2 adjacent free spaces. You may move your Buildings, never remove any: with a single free space, it is impossible.'},
    {k:'sans',q:'What do you get for your advantage?',o:['Nothing','1 coin','You must buy the cheapest Building'],a:0,w:'The advantage is a discount: without building, the Builder gets nothing. Building remains optional.'}]},
  c4:{t:'Your turn: a Trade phase, without guidance',h:'Four players. The Trading House already holds a Sugar. Ana chose the Trader.',bravo:'Phase played without a mistake: you know what the Trading House accepts, and when it is emptied.',
-  b:{prix:['Selling price, and +1 coin for the Trader','marchand'],doublon:['No two barrels of the same type in the Trading House','maison'],comptoir:['The Office allows a duplicate, not a fifth space','marches'],pleine:['Full Trading House: nobody sells anymore','maison'],vider:['End of phase: the Trading House is only emptied when full','maison']},
-  pas:[{k:'prix',q:'Ana sells a Tobacco. How much does she get?',o:['4 coins','3 coins','5 coins'],a:0,w:'Tobacco: 3 coins, plus 1 coin of advantage for the Trader.'},
+  b:{prix:['+1 coin for the Trader, and the Trader alone','marchand'],doublon:['No two barrels of the same type in the Trading House','maison'],comptoir:['The Office allows a duplicate, not a fifth space','marches'],pleine:['Full Trading House: nobody sells anymore','maison'],vider:['End of phase: the Trading House is only emptied when full','maison']},
+  pas:[{k:'prix',q:'Ana sells a Tobacco, which the Trading House pays 3 coins for. How much does she get?',o:['4 coins','3 coins','5 coins'],a:0,w:'Tobacco: 3 coins, plus 1 coin of advantage for the Trader.'},
    {k:'doublon',q:'Bruno, with no Building, wants to sell a Sugar. Is it possible?',o:['No: there is already Sugar in the Trading House','Yes, for 2 coins','Yes, for 3 coins with the advantage'],a:0,w:'The Trading House does not accept two barrels of the same type, except from a player with an occupied Office.'},
-   {k:'prix',q:'Bruno then sells his Corn. How much does he get?',o:['0 coins','1 coin','Nothing: Corn cannot be sold'],a:0,w:'Corn sells for 0 coins, and the advantage is the Trader\'s alone. Selling for 0 is allowed.'},
+   {k:'prix',q:'Bruno then sells his Corn, which the Trading House pays 0 coins for. What does he get?',o:['0 coins','1 coin','Nothing: Corn cannot be sold'],a:0,w:'Corn sells for 0 coins, and the advantage is the Trader\'s alone. Selling for 0 is allowed.'},
    {k:'comptoir',q:'Carla has an occupied Office and wants to sell a Tobacco. What happens?',o:['She sells it for 3 coins, and the Trading House is full','Impossible: there is already Tobacco','She sells it for 4 coins'],a:0,w:'The Office lifts the ban on duplicates. She gets the Tobacco price, 3 coins. The Trading House now holds its 4 barrels.'},
    {k:'pleine',q:'Diego wants to sell his Coffee. What happens?',o:['Impossible: the Trading House is full','He sells it for 4 coins','It replaces the Corn, which is worth nothing'],a:0,w:'The Trading House has only 4 spaces. Once full, nobody can sell there.'},
    {k:'vider',q:'Everyone has played. What happens to the Trading House?',o:['Ana empties it: it is full','The barrels stay for the next phase','Only the duplicate Tobacco is removed'],a:0,w:'At the end of the phase, the Trader empties the Trading House if it is full. With 3 barrels, they would have stayed.'}]},
@@ -45,22 +45,18 @@ cs:{
    {k:'priv',q:'Ana loads her 2 Corn on the Corn ship. How many VP?',o:['2 VP','3 VP','1 VP'],a:0,w:'1 VP per barrel. The Captain\'s advantage only counts once in the phase: Ana already got it.'},
    {k:'garder',q:'Nobody can load anymore. Carla still has 3 Sugar and 1 Coffee, with no Warehouse. What does she keep?',o:['A single barrel, for example the Coffee','Her 3 Sugar','1 Sugar and 1 Coffee'],a:0,w:'Without a Warehouse, everyone keeps only 1 barrel in total. The rest goes back to the supply.'},
    {k:'vider',q:'Which ships does Ana empty?',o:['The Sugar and Coffee ships, which are full; the Corn ship keeps its 4 barrels','All three ships','None: they are emptied at the start of the next phase'],a:0,w:'Only full ships are emptied. The Corn ship keeps its 4 barrels, and its type, for the next phase.'}]},
- c6:{t:'Your turn: an Island, one decision per phase',h:'Your Island has six occupied Commercial Buildings. In each phase, the Building concerned is outlined.',bravo:'Five decisions without a mistake: you can read what your Buildings change.',
+ c6:{t:'Your turn: an Island, one decision per phase',h:'Your Island has six occupied Commercial Buildings. In each phase, the Building concerned is outlined.',bravo:'Four decisions without a mistake: you can read what your Buildings change.',
   n:['An opponent chose the Planter. There are Quarries left.','You build a Large Sugar Mill (3 semicircles).','Production phase: you produce 2 Corn, 1 Sugar and 1 Tobacco.','Trade phase: the Trading House holds Sugar, Tobacco and Coffee.','Shipment phase: you have 4 Corn, and the Corn ship is full.'],
   b:{hacienda:['Hacienda: a face-down Estate, before the normal action','hacienda'],ecole:['School: a single worker, from the supply','ouvrier-offert'],usine:['Factory: the number of types produced','port'],comptoir:['Office: a duplicate allowed, still 1 barrel','marches'],chantier:['Wharf: a Chartered Ship, once per phase','port']},
   pas:[{k:'hacienda',q:'What can you do in this phase?',o:['Place the top Estate of a face-down stack, then take a Quarry','Take two Quarries','Take a Quarry instead of the face-down Estate'],a:0,w:'The Hacienda first gives a face-down Estate, placed at once. Then your normal action: thanks to the Builders Yard, a Quarry instead of an Estate.'},
    {k:'ecole',q:'What does the School bring you?',o:['1 worker from the supply, placed on the Large Sugar Mill','3 workers, one per semicircle','1 worker from the Work Register, placed where you like'],a:0,w:'The School places a single worker, from the supply (from the Work Register only if the supply is empty), and only on the Building just built. The Hospital does the same for an Estate or a Quarry.'},
-   {k:'usine',q:'How many coins does the Factory bring?',o:['2 coins','4 coins','3 coins'],a:0,w:'The Factory counts the types produced, not the barrels: 3 types, 2 coins.'},
    {k:'comptoir',q:'You sell a Tobacco. What happens?',o:['You sell it for 3 coins, thanks to the Office','Impossible: there is already Tobacco','You sell both your types for 6 coins'],a:0,w:'The Office lets you sell a type already present, if there is room left. Still only 1 barrel.'},
    {k:'chantier',q:'What can you do with your 4 Corn?',o:['Ship them on a Chartered Ship with the Wharf: 4 VP','Nothing: Corn already has its ship','Ship 2 of them on the Chartered Ship'],a:0,w:'Once per phase, the Wharf ships all your barrels of one type on a Chartered Ship, with no limit, at 1 VP per barrel. Using it is optional.'}]},
- c7:{t:'Your turn: scoring, without guidance',h:'Game end. You have 25 VP in chips and 15 workers. Your Fortress has no worker.',bravo:'Correct scoring: you can score a game.',
+ c7:{t:'Your turn: scoring, without guidance',h:'Game end. You have 25 VP in chips and 15 workers. Your Fortress has no worker.',bravo:'No mistake: you know what counts at scoring.',
   n:['The VP printed on your Buildings: the small number on the right of each tile.','Your Fortress, without a worker.','Your Residence, occupied: 11 Countryside spaces are filled.','Your City Hall, occupied.','The total.'],
   b:{imprimes:['Printed VP count, occupied or not','tuile'],bonus:['A Large Building\'s bonus needs a worker','grands'],residence:['Residence: by Countryside spaces filled','grands'],palais:['City Hall: Commercial Buildings only','bonus'],total:['Chips + printed VP + bonuses of occupied Large Buildings','decompte']},
   pas:[{k:'imprimes',q:'How many printed VP in total?',o:['21','17','13'],a:0,w:'1 + 2 + 3 + 3 + 4 + 4 + 4 = 21. The Fortress without a worker keeps its 4 printed VP.'},
-   {k:'bonus',q:'What bonus does the Fortress bring?',o:['None: it has no worker','5 VP: 15 workers divided by 3','None, and it loses its 4 VP too'],a:0,w:'A Large Building\'s bonus needs a worker on it at the end of the game. Its 4 printed VP are already counted.'},
-   {k:'residence',q:'What bonus does the Residence bring?',o:['6 VP','4 VP','11 VP'],a:0,w:'11 Countryside spaces filled: 6 VP (1 to 9: 4; 10: 5; 11: 6; 12: 7).'},
-   {k:'palais',q:'What bonus does City Hall bring?',o:['6 VP','7 VP','4 VP'],a:0,w:'1 VP per Commercial Building, occupied or not, itself included: Small Market, Large Market, Harbor, Residence, Fortress, City Hall. The Tobacco Storage is a Production Building.'},
-   {k:'total',q:'What is your score?',o:['58','63','52'],a:0,w:'25 (chips) + 21 (printed VP) + 6 (Residence) + 6 (City Hall) = 58.'}]}},
+   {k:'bonus',q:'What bonus does the Fortress bring?',o:['None: it has no worker','5 VP: 15 workers divided by 3','None, and it loses its 4 VP too'],a:0,w:'A Large Building\'s bonus needs a worker on it at the end of the game. Its 4 printed VP are already counted.'}]}},
 rp:{part:'Have you played this game before?',rep:{t:'Yes, and I need a refresher',l:'Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the one step to review.',lt:'Refresher path',h:'Answer from memory, without rereading. Nothing is saved to your progress.',bravo:'No mistakes: you are ready to play.',revoir:'Here is what slipped. Each line marked ✗ opens the step to review.'},
  av:{t:'Mini-quiz before you play again',l:'The skeleton of a round and five pitfalls, in six questions. To do just before opening the box.',lt:'Six questions before the game',h:'Two minutes, from memory. Nothing is saved to your progress.',bravo:'No mistakes: enjoy the game.',revoir:'Each line marked ✗ opens the step to review before playing.'}},
 ep:{t:'Final test: two rounds, without help',h:'Four players: Ana is Governor, then Bruno, Carla and Diego. No guidance; the reference sheet is allowed.',bravo:'Two rounds without a mistake. You can play: all that is missing is the box.',revoir:'Test over. Each line marked ✗ opens the step to review; then take the test again: one run without a mistake completes the path.',
@@ -338,17 +334,7 @@ PARC.rap={
 "a": 0,
 "w": "Commercial Building functions are optional; their icon tells you in which phase they apply."
 },
-"marchand-seul": {
-"de": "marchand",
-"q": "You are not the Trader and have no selling Building. You sell a Sugar barrel. How much do you get?",
-"o": [
-"2 coins",
-"3 coins",
-"1 coin"
-],
-"a": 0,
-"w": "Prices: Corn 0, Fruit 1, Sugar 2, Tobacco 3, Coffee 4. The Trader's advantage adds 1."
-},
+"marchand-seul": null,
 "capitaine": {
 "de": "marchand",
 "q": "You chose the Trader, but you sell nothing. Do you get the advantage coin?",
@@ -459,39 +445,9 @@ PARC.rap={
 "a": 0,
 "w": "With the Hacienda, the Hospital's worker goes on either of the two tiles, but there is only one."
 },
-"fin": {
-"de": "marches",
-"q": "Occupied Large Market, no Small Market. You sell a Fruit barrel, without being the Trader. How much do you get?",
-"o": [
-"3 coins",
-"2 coins",
-"4 coins"
-],
-"a": 0,
-"w": "Fruit 1 coin, +2 with the Large Market (+3 if there were also an occupied Small Market)."
-},
-"grands": {
-"de": "port",
-"q": "Occupied Harbor: you load twice during the Shipment phase. How many VP does the Harbor add?",
-"o": [
-"2: +1 for each load",
-"1, once per phase",
-"None if you are not the Captain"
-],
-"a": 0,
-"w": "The Harbor gives +1 VP for each load, including with the Wharf."
-},
-"bonus": {
-"de": "port",
-"q": "Occupied Factory: in the Production phase, you produce 4 different kinds of goods. How many coins?",
-"o": [
-"3",
-"4",
-"5"
-],
-"a": 0,
-"w": "2 kinds: 1 coin; 3: 2; 4: 3; 5: 5. The number of barrels per kind doesn't matter."
-},
+"fin": null,
+"grands": null,
+"bonus": null,
 "decompte": {
 "de": "fin",
 "q": "End of the Recruitment phase: the supply doesn't have enough workers to refill the Work Register. What happens?",
@@ -503,16 +459,6 @@ PARC.rap={
 "a": 0,
 "w": "This is one of the three end conditions. The current round is always finished."
 },
-"decompte-seul": {
-"de": "grands",
-"q": "Occupied Fire Station. You have a Small Sugar Mill and a Tobacco Storage, occupied or not. What bonus?",
-"o": [
-"3 VP: 1 for the small Production Building, 2 for the large one",
-"2 VP",
-"4 VP"
-],
-"a": 0,
-"w": "+1 VP per small Production Building, +2 per large one, occupied or not."
-}
+"decompte-seul": null
 };
 /*/rap*/
