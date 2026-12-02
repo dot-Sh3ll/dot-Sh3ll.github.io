@@ -314,7 +314,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Rappel « Avant de continuer » : questions neuves (demande de Paul, 02/12/2026 midi : jamais une question déjà vue ni très proche)** : Imperium d'abord, **33 questions soumises à Paul, pas encore intégrées** :
   Claude Doc « Imperium · questions neuves du rappel « Avant de continuer » » (https://claude.ai/artifact/23qniH24p4A8bQzQqxzexK). Principe : une question par étape d'arrivée (de la 4e étape du parcours à l'épreuve),
   sur une étape lue 3 à 5 étapes plus tôt, sur une facette qu'aucun quiz, situation, consolidation, épreuve ou reprise ne pose ; bonne réponse écrite en premier. Après validation : les mettre dans `PARC.rap` (`{<étape d'arrivée>:{de:<étape source>,q,o,a:0,w}}`,
-  FR puis EN) de `contenu/<langue>/parcours.js`, faire lire `PARC.rap[s.id]` à `rappel()` (ordre tourné comme `rot()`), puis même travail pour Nemesis, Puerto Rico et Mage Knight, à lui soumettre jeu par jeu.
+  FR puis EN) de `contenu/<langue>/parcours.js`, faire lire `PARC.rap[s.id]` à `rappel()` (ordre tourné comme `rot()`).
+  **Les trois autres jeux, rédigés et soumis le 02/12/2026 midi (ordre voulu par Paul : Nemesis, Mage Knight, Puerto Rico), pas encore intégrés** : Nemesis 43 questions (https://claude.ai/artifact/JzD8Vb1onVgYPz6aCBHWq3),
+  Mage Knight 46 (https://claude.ai/artifact/HpVGnnNDZZzBGzUYAAFfcZ), Puerto Rico 31 (https://claude.ai/artifact/Ef9ak2zWv6CYM2UdtJykZe). Même principe ; chaque doc finit par « Ce qui vient de moi, à vérifier ».
+  Intégration après validation : même mécanique `PARC.rap` dans chaque jeu (`rappel()` de Nemesis et Puerto Rico, `rappelHtml()` de Mage Knight), sans toucher aux clés de sauvegarde.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).
