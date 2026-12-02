@@ -3,6 +3,11 @@
  "neuf": [
   {
    "date": "2026-12-02",
+   "fr": "<b>Tutoriels allégés</b> pour Nemesis, Mage Knight, Puerto Rico et Imperium : étapes plus courtes, mini-jeux plus simples, des « bons réflexes » à la place des pièges et moins de questions. Le but : comprendre une fois, puis jouer.",
+   "en": "<b>Lighter tutorials</b> for Nemesis, Mage Knight, Puerto Rico and Imperium: shorter steps, simpler mini-games, \"good habits\" instead of pitfalls, and fewer questions. The goal: understand once, then play."
+  },
+  {
+   "date": "2026-12-02",
    "fr": "<b>Recherche dans l'aide-mémoire</b> de Nemesis, Mage Knight, Puerto Rico et Imperium : tapez un mot, il ne reste que les règles qui en parlent.",
    "en": "<b>Search in the reference tabs</b> of Nemesis, Mage Knight, Puerto Rico and Imperium: type a word, and only the rules that mention it remain."
   },
