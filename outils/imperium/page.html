@@ -87,6 +87,7 @@ button.sel{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip{color:#0c1522}}
 .out{background:var(--sunk);border-radius:6px;padding:10px 12px;margin-top:10px;font-size:15px;min-height:44px}
 .out.good{background:var(--ok-soft)}.out.warn{background:var(--bad-soft)}
+.sc .out.good{color:color-mix(in srgb,var(--ok) 78%,var(--ink))}.sc .out.warn{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
 th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
@@ -137,6 +138,9 @@ details.plus summary{cursor:pointer;font-weight:700}
 .defi .defi-b{display:flex;flex-wrap:wrap;gap:8px}
 .pause{font-size:15px;color:var(--muted);font-style:italic;margin-top:24px}
 ul.bilan{list-style:none;padding:0;margin:12px 0 0}ul.bilan li{padding:5px 0;border-bottom:1px solid var(--line)}
+/* retour d'une réponse : même couleur que le bouton choisi (demande de Paul, 02/12/2026) */
+.q:has(.opts button.wrong) .why:not(:empty){color:color-mix(in srgb,var(--bad) 78%,var(--ink));background:var(--bad-soft);border-left:3px solid var(--bad);padding:8px 11px;border-radius:0 7px 7px 0}
+.q:has(.opts button.right) .why:not(:empty){color:color-mix(in srgb,var(--ok) 78%,var(--ink));background:var(--ok-soft);border-left:3px solid var(--ok);padding:8px 11px;border-radius:0 7px 7px 0}
 ul.bilan li.ok{color:var(--ok)}ul.bilan li.ko{color:var(--ink)}
 .row.choix{flex-direction:column;align-items:stretch}.row.choix button{text-align:left}
 button.ghost{background:none;border:1px solid var(--line);font-size:13px;padding:2px 8px}
@@ -636,8 +640,8 @@ IMP=(()=>{
   store.fin[id]=1;save();check(s);connu(s)}
  function rate(id){store.rate=store.rate||{};store.rate[id]=1;save()}
  function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges.map(y=>`<div class="piege"><b>${U().piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
- /* ---------- rappel à l'ouverture d'une étape : une question de l'étape lue 3 étapes plus tôt, une autre 5 plus tôt ---------- */
- const rappel=(s,i)=>s.hp?[]:[i-3,i-5].filter(k=>k>=0&&steps[k].qs.length).map(k=>Object.assign({},steps[k].qs[i%steps[k].qs.length],{de:steps[k].id}));
+ /* ---------- rappel à l'ouverture d'une étape : une seule question (demande de Paul, 02/12/2026), de l'étape lue 3 étapes plus tôt, à défaut 5 ---------- */
+ const rappel=(s,i)=>s.hp?[]:[i-3,i-5].filter(k=>k>=0&&steps[k].qs.length).slice(0,1).map(k=>Object.assign({},steps[k].qs[i%steps[k].qs.length],{de:steps[k].id}));
  /* ---------- retour après une absence (18 h et plus, 3 étapes terminées au moins) ---------- */
  const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.done[s.id]&&s.qs.length);if(store.vu&&now-store.vu>18*36e5&&f.length>=3)RV.list=melange(f).slice(0,3).map(s=>Object.assign({},s.qs[0],{de:s.id}));store.vu=now;save()}
  function pause(s){return s.id==='epreuve'?`<p class="pause">${U().jouer}</p>`:!s.hp&&DEFI[s.b]===s.id&&s.b<6?`<p class="pause">${U().pause.replace('{b}',s.part)}</p>`:''}

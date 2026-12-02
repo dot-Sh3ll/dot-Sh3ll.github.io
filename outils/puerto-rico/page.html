@@ -147,6 +147,10 @@ td.c,th.c{text-align:center}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:4px 2px}
 .out{margin-top:12px;padding:10px 12px;background:var(--sunk);border-radius:7px;min-height:22px}
 .out.ok{background:var(--ok-soft)} .out.bad{background:var(--bad-soft)}
+/* retour d'une réponse : même couleur que le bouton choisi (demande de Paul, 02/12/2026) */
+.sc .out.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink))} .sc .out.bad{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
+.q:has(.opts button.wrong) .why{color:color-mix(in srgb,var(--bad) 78%,var(--ink));background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 7px 7px 0}
+.q:has(.opts button.right) .why{color:color-mix(in srgb,var(--ok) 78%,var(--ink));background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 7px 7px 0}
 .big{font-family:var(--display);font-size:26px;font-weight:600}
 .seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-weight:600}
@@ -483,7 +487,7 @@ function encarts(c,i){const P=PARC.ui;let h='';
 function pause(c){const P=PARC.ui;return c.id==='epreuve'?`<p class="pause">${P.jouer}</p>`:!c.hp&&DEFI[c.b]===c.id&&c.b<6?`<p class="pause">${P.pause.replace('{b}',c.part)}</p>`:''}
 const NP=CH.filter(c=>!c.hp).length;
 /* rappel à l'ouverture d'un chapitre : une question tirée du chapitre lu 3 étapes plus tôt, une autre 5 étapes plus tôt (texte hors de vue) */
-function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
+function rappel(c,i){if(c.hp)return [];return [i-3,i-5].filter(k=>k>=0&&CH[k].quiz&&CH[k].quiz.length).slice(0,1).map(k=>Object.assign({},CH[k].quiz[i%CH[k].quiz.length],{de:CH[k]}))}
 {{tutoriel}}
 const ST=LS.get('pr1897-tuto',{done:{},cur:CH[0].id,q:{}});ST.done=ST.done||{};ST.q=ST.q||{};
 const saveST=()=>LS.set('pr1897-tuto',ST);
