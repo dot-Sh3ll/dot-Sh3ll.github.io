@@ -859,14 +859,14 @@ quiz:[{q:'Vous Acquérez une Tradition qui porte 2 Progrès et une Instabilité 
 <!--f:suivant--><p>Dès que vous avez fini l'étape 1, le joueur suivant peut commencer son tour pendant que vous terminez.</p>
 <!--f:conseil--><div class="note"><b>Conseil du livret.</b> Défaussez largement. Plus votre deck tourne vite, plus vite arrivent vos cartes Nation, votre Avènement et vos Développements.</div>
 <!--f:h-mel--><h2>Mélanger votre défausse</h2>
-<!--f:mel--><p>Quand vous devez Piocher et que votre deck est vide, vous mélangez tout de suite, même pendant le tour d'un autre. Avant de mélanger, vous pouvez ajouter <b>une carte, une seule fois par tour</b>, et il vous faut pour cela un jeton Épuisé disponible, qui sert de témoin :</p>
-<!--f:m1|ol1--><ol><li><b>Il reste une carte dans votre pioche Nation</b> (Avènement compris) : mettez la première dans votre défausse et posez un jeton Épuisé sur la pioche Nation. Si c'est l'Avènement, retournez votre carte État : vous voilà Empire. Vikings : leur Zénith ne retourne rien, il déclenche la fin de partie.</li>
-<!--f:m2|ol2--><li><b>La pioche Nation est vide</b> : vous pouvez Payer le coût d'une carte de votre zone de Développement, celle que vous voulez, pour la mettre dans votre défausse. Posez alors un jeton Épuisé sur la zone. Si vous ne pouvez payer aucune carte, vous ne Développez pas.</li>
+<!--f:mel--><p>Le mélange est immédiat, même pendant le tour d'un autre. Avant de mélanger, vous pouvez ajouter <b>une carte, une seule fois par tour</b>, si un jeton Épuisé est disponible pour servir de témoin :</p>
+<!--f:m1|ol1--><ol><li><b>Pioche Nation non vide</b> (Avènement compris) : sa première carte va dans votre défausse, un jeton Épuisé sur la pioche. Si c'est l'Avènement, retournez votre carte État : vous voilà Empire. Vikings : le Zénith ne retourne rien, il déclenche la fin de partie.</li>
+<!--f:m2|ol2--><li><b>Pioche Nation vide</b> : vous pouvez Payer une carte de votre zone de Développement pour la mettre dans votre défausse, un jeton Épuisé sur la zone.</li>
 <!--f:m3|ol3--><li>Mélangez votre défausse : c'est votre nouveau deck.</li>
 <!--f:m4|ol4--><li>Résolvez les éventuels effets « lorsque vous mélangez ».</li>
 <!--f:m5|ol5--><li>Continuez à Piocher jusqu'à votre limite de main.</li></ol>
-<!--f:temoin--><p>Pendant le Nettoyage vous avez toujours un jeton disponible, puisque vous venez de les récupérer. En plein tour en revanche, si tous vos jetons Épuisé sont utilisés ou qu'un témoin est déjà posé, vous mélangez sans rien ajouter.</p>
-<!--f:sipossible--><p><b>« Piochez, si possible »</b> : ce type d'effet ne provoque jamais de mélange. Deck vide, vous ne piochez pas.<br><b>« Piochez jusqu'à X »</b> est au contraire une pioche normale : deck vide, vous mélangez et vous continuez jusqu'à X cartes en main. Les deux réunis (« Piochez jusqu'à 3 cartes si possible ») : vous vous arrêtez au deck vide.</p>
+<!--f:temoin--><p>Au Nettoyage, un jeton est toujours disponible. En plein tour, sans jeton libre ou avec un témoin déjà posé, vous mélangez sans rien ajouter.</p>
+<!--f:sipossible--><p><b>« Piochez, si possible »</b> ne provoque jamais de mélange : deck vide, vous ne piochez pas. <b>« Piochez jusqu'à X »</b> est une pioche normale : vous mélangez et vous continuez. Les deux réunis : vous vous arrêtez au deck vide.</p>
 <!--f:lab-deck--><div class="lab"><h3>Mini-jeu : faites tourner votre deck</h3><p class="hint">Exemple illustratif : les quantités varient selon la nation. Chaque clic joue un tour complet où vous défaussez toute votre main.</p>
 <div class="row"><div class="pile"><b id="dDeck"></b><span>Deck</span></div><div class="pile"><b id="dHand"></b><span>Main</span></div><div class="pile"><b id="dDisc"></b><span>Défausse</span></div><div class="pile"><b id="dNat"></b><span>Pioche Nation</span></div><div class="pile"><b id="dDev"></b><span>Développements</span></div><div class="pile"><b id="dState" style="font-size:18px;line-height:38px"></b><span>État</span></div></div>
 <div class="row" style="margin-top:10px"><button type="button" class="pri" id="dTurn">Jouer un tour</button><button type="button" id="dAcq">Jouer un tour en acquérant une carte</button><label><input type="checkbox" id="dPay" checked> J'ai de quoi payer mes Développements</label><button type="button" id="dReset">Recommencer</button></div>
@@ -1215,7 +1215,7 @@ const STEPS=[
 {id:'epuiser',b:1,pos:2,src:[['tour','epuiser','lorsque','lab-jetons']],sc:[['tour',1]],n:['deuxfois']},
 {id:'gagner',b:1,pos:6,src:[['bases','gagner']],quiz:[['marche',0]]},
 {id:'nettoyage',b:1,pos:3,src:[['deck','intro','n1','n2','n3','n4','conseil']],ref:[['deck','suivant']],quiz:[['deck',0]],sc:[['marche',1]],n:['cinq']},
-{id:'melanger',b:1,pos:4,src:[['bases','deck'],['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible','lab-deck']],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
+{id:'melanger',b:1,pos:4,src:[/* fragment ['bases','deck'] retiré le 02/12/2026 (Paul : texte trop long, redondant avec l'introduction et la liste) */['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible','lab-deck']],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
 {id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
 {id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
 {id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3','p4']],quiz:[['resoudre',1]]},
