@@ -627,6 +627,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 ## À faire (par ordre d'intérêt)
 
+0. **Repasse « Apprendre » de Paul (relecture étape par étape)** : **Puerto Rico et Nemesis relus en entier** (Nemesis fini le 02/12/2026, 22 h 41) ; restent Mage Knight et Imperium (relus en partie).
 0. **Repasse pédagogique (chantier en cours, document de Paul ; méthode dans `outils/PEDAGOGIE.md`)** : lots 1 et 2 faits sur les quatre jeux ;
    lots 3 et 4 faits sur les quatre jeux : **Nemesis**, **Mage Knight**, **Puerto Rico** et **Imperium** (01/12/2026). Relectures de Nemesis (consolidations,
    épreuve finale) et d'Imperium (captures, trois écarts au plan) : Paul, 01/12/2026 : « c'est bon pour moi ». Accueil à jour (« Quoi de neuf » du 01/12/2026).
