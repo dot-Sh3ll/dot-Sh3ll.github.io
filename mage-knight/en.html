@@ -1780,6 +1780,8 @@ q:{
 "parade-seuil":{q:"You play Block 4 against an Attack of 4.",o:["The attack is blocked","You are 1 point short: you must exceed the Attack","You take half the Damage"],a:0,why:"Matching the enemy Attack is enough. With Block 3, nothing would have been reduced."},
 "tranches":{q:"Your Hero, Armor 2, takes 5 Damage. How many Wound cards do you receive?",o:["2","3","5"],a:1,why:"One Wound per Armor step, rounded up: 2 + 2 + 1, so 3 Wounds."},
 "soin":{q:"You play a card that gives Healing 2, then attack Orcs without having used those points. What happens to them?",o:["They can be used during the combat","They are lost as soon as the combat starts","They stay available until the end of the turn"],a:1,why:"Unused Healing points are lost as soon as a combat starts, and no Healing can be played during a combat."},
+"resist-7":{q:"One of your Units, Ready and not Wounded, has Armor 4 and Physical Resistance. An unblocked enemy deals 7 physical Damage, and you assign it to this Unit. What happens?",o:["It absorbs 4 Damage without being Wounded; the remaining 3 go to your Hero","It absorbs 4 Damage without being Wounded, then it is Wounded and absorbs the remaining 3: your Hero takes nothing","It is Wounded and absorbs 4 Damage; the remaining 3 go to your Hero"],a:1,why:"Resistant to the attack, it first absorbs its Armor, 4, without being Wounded. 3 Damage remain: it is then Wounded and absorbs its Armor a second time, which covers the 3."},
+"resist-4":{q:"In another combat, this same Unit, Ready and not Wounded, is assigned a physical attack of 4 Damage. What happens?",o:["It is Wounded and absorbs the 4 Damage","It only absorbs 2 Damage: Resistance halves it","It absorbs the 4 Damage without being Wounded"],a:2,why:"Its Armor of 4 is enough: Resistant to the attack, it absorbs it without being Wounded, and nothing remains. It can't absorb any more during this combat. Halving is what enemy Resistance does to your Attacks."},
 "epuisee":{q:"Your Peasants are Spent, but not Wounded. An enemy deals Damage to you.",o:["They can still absorb it","They can do nothing more until the next Round","They absorb it, but are destroyed"],a:0,why:"A Spent Unit can still absorb Damage. Wounded, it could neither act nor absorb."},
 "carte-gagnee":{q:"Level 2: you choose an Advanced Action from the Offer. Where do you put it?",o:["In my discard pile","On top of my Deck","In my hand"],a:1,why:"Any newly gained card goes on top of your Deck."},
 "fin-ordre":{q:"You end your turn on a Mine, after a combat that changes your Level. In what order?",o:["The Mine, then combat rewards, then the Level, then the draw","The draw, then the Level, then the Mine","The Level, then the Mine, then the draw"],a:0,why:"In order: dice rerolled, any Forced Withdrawal, tokens and played cards put away, Mine or Glade, combat rewards, Level, free discard, draw."},
@@ -2653,7 +2655,7 @@ const STEPS=[
 {id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
 {id:'unites-activer',c:3,src:[['unites',[3,4]]],ref:[['unites',[1,2]]],quiz:['n:epuisee']},
 {id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
-{id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
+{id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['n:resist-7','n:resist-4']},
 {id:'recuperer-seul',c:3,src:[],cases:['c4']},
 {id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
 {id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:1','tour:2','n:carte-gagnee']},
@@ -2819,7 +2821,8 @@ const LEG=COURSE.slice(),O={},QS={};
 LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
 /* 02/12/2026 (Paul) : questions sur ce qui est imprimé sur le matériel (plateau Jour/Nuit, cartes de Description, Cités, jetons Niveau, carte de Score), retirées. */
-const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score']);
+const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score',
+ /* 02/12/2026 (Paul) : questions de l'Unité Résistante peu claires, remplacées par n:resist-7 et n:resist-4 */ 'unites:0','unites:1']);
 {const phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
   pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
   fq=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>(O[id].faq||[])[i])).filter(Boolean),qs=l=>(l||[]).map(i=>QS[i]).filter(Boolean);

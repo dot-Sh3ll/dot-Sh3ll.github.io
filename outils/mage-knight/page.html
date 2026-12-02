@@ -524,7 +524,7 @@ const STEPS=[
 {id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
 {id:'unites-activer',c:3,src:[['unites',[3,4]]],ref:[['unites',[1,2]]],quiz:['n:epuisee']},
 {id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
-{id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
+{id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['n:resist-7','n:resist-4']},
 {id:'recuperer-seul',c:3,src:[],cases:['c4']},
 {id:'jetons-cristaux',c:4,src:[['mana',[3,4,6]]],ref:[['journuit',[6]]],cases:['L11'],quiz:['mana:1']},
 {id:'niveaux',c:4,src:[['niveaux',[0,1,2,3,5]]],ref:[['niveaux',[4]]],faq:[['niveaux',[0,1]]],cases:['t-niveau'],quiz:['niveaux:1','tour:2','n:carte-gagnee']},
@@ -690,7 +690,8 @@ const LEG=COURSE.slice(),O={},QS={};
 LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG[i]+':'+j;QS[q.id]=q})});
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
 /* 02/12/2026 (Paul) : questions sur ce qui est imprimé sur le matériel (plateau Jour/Nuit, cartes de Description, Cités, jetons Niveau, carte de Score), retirées. */
-const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score']);
+const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score',
+ /* 02/12/2026 (Paul) : questions de l'Unité Résistante peu claires, remplacées par n:resist-7 et n:resist-4 */ 'unites:0','unites:1']);
 {const phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
   pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
   fq=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>(O[id].faq||[])[i])).filter(Boolean),qs=l=>(l||[]).map(i=>QS[i]).filter(Boolean);
