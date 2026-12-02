@@ -750,10 +750,10 @@ LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.
   z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
 /* consolidation : terminée à partir de 70 % de règles sans erreur (demande de Paul, 02/12/2026). verdict → [message, terminée, sans faute] ;
-   le défi d'entrée (chapitre tenu pour connu) demande toujours le sans-faute : un passage avec une erreur est noté dans « rate » avant d'être terminé */
+   le défi d'entrée (chapitre tenu pour connu) passe lui aussi à 70 % (demande de Paul, 03/12/2026) : seul un passage sous le seuil est noté dans « rate » */
 function seuil(t){return Math.ceil(t*.7-1e-9)}
 function verdict(n,t,bravo){const U=PARC.ui,r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1,1]:n>=seuil(t)?[r(U.assez),1,0]:[r(U.court),0,0]}
-function clore(id,v){if(v[1]&&v[2])return IMP.fin(id);IMP.rate(id);if(v[1])IMP.fin(id)}
+function clore(id,v){if(v[1])return IMP.fin(id);IMP.rate(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */

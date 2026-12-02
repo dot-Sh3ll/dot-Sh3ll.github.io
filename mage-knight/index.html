@@ -2970,11 +2970,12 @@ try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.rate||[])
  VU=now}
 {const p0=persist;persist=function(){p0();try{const v=JSON.parse(localStorage.getItem('mk-course'));v.rate=[...RATE];v.connu=[...CONNU];v.vu=VU;localStorage.setItem('mk-course',JSON.stringify(v))}catch(e){}}}
 persist();
-/* manqué au premier essai, ou réussi du premier coup : le chapitre est alors tenu pour connu */
+/* manqué au premier essai, ou réussi du premier coup : le chapitre est alors tenu pour connu.
+   Suites de décisions et « Votre premier tour, seul » : réussi = 70 % du bilan (demande de Paul, 03/12/2026) ; les arènes restent sans faute */
 function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  if(AR&&AR.over&&!AR.ok&&cons.includes(AR.id)&&!RATE.has(AR.id)){RATE.add(AR.id);ch=true}
- if(DC&&DC.fin&&DC.ko.size&&cons.includes(DC.id)&&!RATE.has(DC.id)){RATE.add(DC.id);ch=true}
- if(PS&&(PS.ok===false||(PS.ok&&PS.nb<5))&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
+ if(DC&&DC.fin&&cons.includes(DC.id)&&!RATE.has(DC.id)){const tot=Object.keys(PARC.cs[DC.id].b).length;if(tot-DC.ko.size<seuil(tot)){RATE.add(DC.id);ch=true}}
+ if(PS&&PS.ok===false&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
  Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';

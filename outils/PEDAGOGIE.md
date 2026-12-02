@@ -66,7 +66,7 @@ Aeon's End n'a pas de partie « Apprendre » : pas concerné.
 - Un mini-jeu ou un simulateur qui n'apporte rien se retire.
 - Un bon réflexe ne parle que de l'idée de son étape.
 - Vocabulaire : une série de questions s'appelle « Quiz » ; « mini-jeu » est réservé à ce qui se joue (arène, mini-jeu compact).
-- **Une consolidation de fin de chapitre est terminée à partir de 70 % de règles sans erreur** (bilan affiché, lignes ✗ à revoir) ; le défi d'entrée, lui, demande le sans-faute. **L'épreuve finale** est terminée quel que soit le score et ne contient pas plus de deux calculs.
+- **Une consolidation de fin de chapitre est terminée à partir de 70 % de règles sans erreur** (bilan affiché, lignes ✗ à revoir) ; le défi d'entrée passe au même seuil de 70 % depuis le 03/12/2026 (réussi au premier essai, le chapitre est tenu pour connu). **L'épreuve finale** est terminée quel que soit le score et ne contient pas plus de deux calculs.
 - Une question d'étape ne reprend jamais une question de rappel (`outils/site/rappels/<appli>.txt`) : vérifier avant d'écrire.
 - Ce que le matériel affiche (prix, coûts, pistes) est rappelé à l'écran dans tout exercice qui en a besoin : on ne le fait jamais deviner.
 - Dans un exercice, tout ce qu'on coche, choisit ou joue (bâtiment, carte, privilège) affiche ce qu'il fait.

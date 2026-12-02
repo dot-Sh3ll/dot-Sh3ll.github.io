@@ -390,10 +390,10 @@ const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function finLab(id){ST.fin=ST.fin||{};const c=CH.find(x=>x.id===id);if(!ST.fin[id]){ST.fin[id]=1;saveST();if(c)check(c)}else saveST();toc();progress()}
 function rate(id){ST.rate=ST.rate||{};ST.rate[id]=1;saveST()}
 /* consolidation : terminée à partir de 70 % de règles sans erreur (demande de Paul, 02/12/2026). verdict → [message, terminée, sans faute] ;
-   le défi d'entrée (chapitre tenu pour connu) demande toujours le sans-faute : un passage avec une erreur est noté dans « rate » avant d'être terminé */
+   le défi d'entrée (chapitre tenu pour connu) passe lui aussi à 70 % (demande de Paul, 03/12/2026) : seul un passage sous le seuil est noté dans « rate » */
 function seuil(t){return Math.ceil(t*.7-1e-9)}
 function verdict(n,t,bravo){const U=PARC.ui,r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1,1]:n>=seuil(t)?[r(U.assez),1,0]:[r(U.court),0,0]}
-function clore(id,v){if(v[1]&&v[2])return finLab(id);rate(id);if(v[1])finLab(id)}
+function clore(id,v){if(v[1])return finLab(id);rate(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
