@@ -616,6 +616,23 @@ button.natb.sel small{color:inherit}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
+<!--/commun-->
+<style id="sitehead-css-imp">
+html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
+header.top{top:var(--sitehead-h)!important}
+@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
+.fpanel{top:calc(62px + var(--sitehead-h))!important}
+.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
+#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
+.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (max-width:860px){main{padding-left:0!important}}
+header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -640,23 +657,6 @@ button.natb.sel small{color:inherit}
 </style>
 <script>try{var t=localStorage.getItem("imp-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
-<!--/commun-->
-<style id="sitehead-css-imp">
-html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
-header.top{top:var(--sitehead-h)!important}
-@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
-.fpanel{top:calc(62px + var(--sitehead-h))!important}
-.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
-#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
-.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-@media (max-width:860px){main{padding-left:0!important}}
-header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1585,7 +1585,7 @@ const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
    Ne pas déplacer un marqueur sans mettre STEPS à jour ; garder les mêmes marqueurs en français et en anglais. */
 const STEPS=[
 {id:'but',b:0,pos:0,src:[['depart','but']],quiz:[['depart',1]]},
-{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay','act']],quiz:[['bases',1]],sc:[['decouvrir',0]]},
+{id:'ressources',b:0,pos:0,src:[['bases','res','lab-pay']],ref:[['bases','act']],quiz:[['bases',1]],sc:[['decouvrir',0]]},
 {id:'ordres',b:1,pos:1,src:[['tour','intro','lab-ordres']],quiz:[['tour',0],['tour',1]],sc:[['tour',0]]},
 {id:'tour-montre',b:1,pos:9,src:[],lab:'tm'},
 {id:'jouer',b:1,pos:2,src:[['tour','action','jouer','perm'],['bases','lab-zones']],n:['jouer']},
@@ -1595,7 +1595,7 @@ const STEPS=[
 {id:'melanger',b:1,pos:4,src:[/* fragment ['bases','deck'] retiré le 02/12/2026 (Paul : texte trop long, redondant avec l'introduction et la liste) */['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible'/* 'lab-deck' retiré le 02/12/2026 (Paul) */]],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
 {id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
 {id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
-{id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3','p4']],quiz:[['resoudre',1]]},
+{id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3']],ref:[['resoudre','p4']],quiz:[['resoudre',1]]},
 {id:'couts',b:2,pos:5,src:[['resoudre','p5','p6','p7','p8','p9']],quiz:[['resoudre',0]],sc:[['tour',2]]},
 {id:'choisir',b:2,pos:5,src:[['resoudre','choisir','tous','attaques']],quiz:[['resoudre',2]],n:['choisir']},
 {id:'gratuite',b:2,pos:2,src:[['tour','gratuite','gagner']],quiz:[['tour',2]]},
@@ -1606,13 +1606,13 @@ const STEPS=[
 {id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
 {id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
 {id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],quiz:[['gloire',0]]},
-{id:'abandonner',b:4,pos:2,src:[['gloire','perm','aband','deuxcas']],quiz:[['gloire',1]]},
+{id:'abandonner',b:4,pos:2,src:[['gloire','aband','deuxcas']],ref:[['gloire','perm']],quiz:[['gloire',1]]},
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
 {id:'zone-seul',b:4,pos:2,src:[],lab:'c5'},
 {id:'solstice',b:5,pos:7,src:[['solstice','intro','s1','s2','s3','s4','s7','ensuite']],ref:[['solstice','s5','s6']],quiz:[['solstice',0],['solstice',1]],sc:[['manche',2]]},
 {id:'familles',b:5,pos:10,src:[['solstice','familles']],n:['familles']},
-{id:'gloire',b:5,pos:2,src:[['bases','ren'],['gloire','gloire']],sc:[['manche',0]]},
+{id:'gloire',b:5,pos:2,src:[['bases','ren']],ref:[['gloire','gloire']],sc:[['manche',0]]},
 {id:'roi',b:5,pos:2,src:[],ref:[['gloire','rdr']],n:['roi']},
 {id:'manche-seule',b:5,pos:10,src:[],lab:'c6'},
 {id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],quiz:[['fin',0]],sc:[['manche',1]]},

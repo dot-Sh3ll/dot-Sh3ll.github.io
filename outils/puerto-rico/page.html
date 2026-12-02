@@ -287,9 +287,9 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
    des chapitres d'origine, cas / quiz = [chapitre, rang] ou ['n', clé de PARC.q] (question neuve), pos = position dans le tour (PARC.pos).
    Titres, introductions et pièges : contenu/<langue>/parcours.js. Ne pas réordonner les points de règle ni les questions de chapitres.js sans mettre STEPS à jour. */
 const STEPS=[
-{id:'but',b:0,pos:0,src:[['but',[0,1,2]]],quiz:[['but',0],['n','but']]},
+{id:'but',b:0,pos:0,src:[['but',[1,2]]],quiz:[['but',0],['n','but']]},
 {id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]],quiz:[['but',1]]},
-{id:'tour',b:1,pos:1,src:[['tour',[0,1,2,3,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
+{id:'tour',b:1,pos:1,src:[['tour',[0,1,2,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
 {id:'tour-montre',b:1,pos:13,src:[],lab:'tm'},
 {id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['paysan',2]],quiz:[['paysan',0],['paysan',1]]},
 {id:'recruteur',b:1,pos:3,src:[['recruteur',[0,1,2,3]]],ref:[['recruteur',[4]]],html:['recruteur'],cas:[['recruteur',0],['recruteur',1],['n','portrait']],quiz:[['recruteur',0]]},
@@ -300,7 +300,7 @@ const STEPS=[
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
 {id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
-{id:'tuile',b:2,pos:0,src:[['bat',[1,2,3,4,6]]],ref:[['bat',[0]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
+{id:'tuile',b:2,pos:0,src:[['bat',[2,3,4]]],ref:[['bat',[0,1,6]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
 {id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
 {id:'marchand',b:3,pos:8,src:[['marchand',[0,1,5]]],ref:[['marchand',[6]]],cas:[['n','rien']],quiz:[['marchand',0]]},
 {id:'maison',b:3,pos:9,src:[['marchand',[2,3,4]]],lab:'trade',cas:[['marchand',0],['marchand',2]]},
@@ -316,10 +316,10 @@ const STEPS=[
 {id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['marchand',1]],quiz:[['marchand',1]]},
 {id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],lab:'cards',quiz:[['petits',1],['stockage',1]]},
 {id:'domaine-seul',b:5,pos:13,src:[],lab:'c6'},
-{id:'fin',b:6,pos:12,src:[['fin',[0,1,2,3]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
-{id:'grands',b:6,pos:12,src:[['grands',[0,1,2,3]]],cas:[['grands',0]]},
+{id:'fin',b:6,pos:12,src:[['fin',[0,3]]],ref:[['fin',[1,2]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
+{id:'grands',b:6,pos:12,src:[['grands',[1,2,3]]],ref:[['grands',[0]]],cas:[['grands',0]]},
 {id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],lab:'large',quiz:[['fin',1]]},
-{id:'decompte',b:6,pos:12,src:[['fin',[4,5]]],cas:[['fin',1]]},
+{id:'decompte',b:6,pos:12,src:[['fin',[5]]],ref:[['fin',[4]]],cas:[['fin',1]]},
 {id:'decompte-seul',b:6,pos:12,src:[],lab:'c7'}];
 /* anciennes adresses dont le chapitre a changé de nom : elles ouvrent la première étape qui le reprend */
 const ALIAS={stockage:'stocker',bat:'tuile',petits:'hacienda'};

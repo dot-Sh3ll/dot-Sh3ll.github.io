@@ -364,10 +364,10 @@ const STEPS=[
 {id:'fin-de-tour',b:1,pos:2,src:[['actions',[6,7]],['ceinture',[0]]],cas:[['ceinture',0]],quiz:[['manche',0],['actions',1]]},
 {id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
-{id:'evenement',b:2,pos:5,src:[['sac',[0,1,2,4]]],ref:[['sac',[3]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
-{id:'compte-tours',b:2,pos:6,src:[['manche',[4]],['fin',[0]]],quiz:[['mep-complexe',1]]},
+{id:'evenement',b:2,pos:5,src:[['sac',[0,1,2]]],ref:[['sac',[3,4]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]],quiz:[['mep-complexe',1]]},
 {id:'manche-seule',b:2,pos:3,src:[],lab:'manche'},
-{id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[3,4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
+{id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[[3,0],4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
 {id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
 {id:'en-combat',b:3,pos:1,fig:'deplacement',src:[['actions',[4]],['deplacement',[1]]],ref:[['cartes',[2]]],cas:[['actions',1],['deplacement',0]],quiz:[['cartes',2]]},
 {id:'securiser',b:3,pos:1,src:[['marqueurs',[4,5]]],faq:['marqueurs'],cas:[['marqueurs',0]]},
@@ -382,9 +382,9 @@ const STEPS=[
 {id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0]]},/* ['reine',1] et ['sac',1] retirés (Paul, 02/12/2026 : contenu du sac à ne pas apprendre par cœur) */
 {id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
-{id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]],['bruit',[5]]],ref:[['plateau',[7]]],faq:['plateau'],quiz:[['plateau',2]]},
-{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0,4]]],ref:[['salles',[1,2,3]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
-{id:'feu-panne',b:5,pos:8,src:[['marqueurs',[0,2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
+{id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]]],ref:[['plateau',[7]],['bruit',[5]]],faq:['plateau'],quiz:[['plateau',2]]},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
+{id:'feu-panne',b:5,pos:8,src:[['marqueurs',[[0,1],2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
 {id:'complexe-seul',b:5,pos:8,src:[],lab:'complexe'},
 {id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2]]],quiz:[['contamination',0]]},
 {id:'infection-eclosion',de:'contaminations',b:6,pos:8,src:[['contamination',[3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',1]]},
@@ -402,7 +402,10 @@ const STEPS=[
 {id:'epreuve',b:7,pos:3,src:[],lab:'epreuve'}];
 /* anciennes adresses (#bruit, #tir…) : elles ouvrent la première étape qui reprend le chapitre */
 const ALIAS={but:'cadre',manche:'phases',actions:'deux-actions',cartes:'reactions',sante:'encaisser',ceinture:'equipement',plateau:'lieux',marqueurs:'feu-panne',deplacement:'explorer',bruit:'jet-de-bruit',salles:'utiliser-salle',sac:'evenement','depl-intrus':'phase-intrus',attaques:'intrus-arrive',tir:'le-tir',rafale:'la-rafale',reine:'la-reine',contamination:'contaminations',objets:'equipement',robot:'reactions',evasion:'vaisseau',fin:'fin-de-partie'};
-{const O=Object.fromEntries(CH.map(c=>[c.id,c])),pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>O[id].rules[i])),
+{const O=Object.fromEntries(CH.map(c=>[c.id,c])),
+ /* [i, k] = la phrase k du point i (02/12/2026 : retirer d'une étape ce qu'une étape précédente a déjà dit) */
+ phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
+ pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
   qs=(l,k)=>(l||[]).map(([id,i])=>k==='cas'?O[id].cas[i]:O[id].quiz[i]);
  const neuf=STEPS.map(s=>{const e=PARC.e[s.id];return {id:s.id,b:s.b,part:PARC.blocs[s.b],t:e.t,lead:e.l,pieges:e.p||[],pos:PARC.pos[s.pos],fig:s.fig,lab:s.lab,
    rules:pts(s.src),ref:pts(s.ref),faq:(s.faq||[]).flatMap(id=>O[id].faq||[]),html:s.html?O[s.html].html:'',cas:qs(s.cas,'cas'),quiz:qs(s.quiz,'quiz')}});
