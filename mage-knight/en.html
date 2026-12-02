@@ -1784,6 +1784,7 @@ q:{
 "soin":{q:"You play a card that gives Healing 2, then attack Orcs without having used those points. What happens to them?",o:["They can be used during the combat","They are lost as soon as the combat starts","They stay available until the end of the turn"],a:1,why:"Unused Healing points are lost as soon as a combat starts, and no Healing can be played during a combat."},
 "resist-7":{q:"One of your Units, Ready and not Wounded, has Armor 4 and Physical Resistance. An unblocked enemy deals 7 physical Damage, and you assign it to this Unit. What happens?",o:["It absorbs 4 Damage without being Wounded; the remaining 3 go to your Hero","It absorbs 4 Damage without being Wounded, then it is Wounded and absorbs the remaining 3: your Hero takes nothing","It is Wounded and absorbs 4 Damage; the remaining 3 go to your Hero"],a:1,why:"Resistant to the attack, it first absorbs its Armor, 4, without being Wounded. 3 Damage remain: it is then Wounded and absorbs its Armor a second time, which covers the 3."},
 "resist-4":{q:"In another combat, this same Unit, Ready and not Wounded, is assigned a physical attack of 4 Damage. What happens?",o:["It is Wounded and absorbs the 4 Damage","It only absorbs 2 Damage: Resistance halves it","It absorbs the 4 Damage without being Wounded"],a:2,why:"Its Armor of 4 is enough: Resistant to the attack, it absorbs it without being Wounded, and nothing remains. It can't absorb any more during this combat. Halving is what enemy Resistance does to your Attacks."},
+"cite-bonus":{q:"A City is conquered. You placed 2 Shields on it, another player 3: they are the Lord. This turn, you interact in the City and end your turn there. What does it give you?",o:["+1 Influence for this interaction, and nothing else: the other bonuses are the Lord's","+2 Influence for this interaction (1 per Shield), and a Hand Limit of +1 for your end-of-turn draw","+2 Influence for this interaction, and a Hand Limit of +2, like the Lord"],a:1,why:"Each Shield you placed on the City gives you +1 Influence when you interact there: 2 here. Ending your turn in or next to a City where you have a Shield raises your Hand Limit by 1; only the Lord gets +2."},
 "epuisee":{q:"Your Peasants are Spent, but not Wounded. An enemy deals Damage to you.",o:["They can still absorb it","They can do nothing more until the next Round","They absorb it, but are destroyed"],a:0,why:"A Spent Unit can still absorb Damage. Wounded, it could neither act nor absorb."},
 "carte-gagnee":{q:"Level 2: you choose an Advanced Action from the Offer. Where do you put it?",o:["In my discard pile","On top of my Deck","In my hand"],a:1,why:"Any newly gained card goes on top of your Deck."},
 "fin-ordre":{q:"You end your turn on a Mine, after a combat that changes your Level. In what order?",o:["The Mine, then combat rewards, then the Level, then the draw","The draw, then the Level, then the Mine","The Level, then the Mine, then the draw"],a:0,why:"In order: dice rerolled, any Forced Withdrawal, tokens and played cards put away, Mine or Glade, combat rewards, Level, free discard, draw."},
@@ -2682,7 +2683,7 @@ const STEPS=[
 {id:'ruines-artefacts',c:6,src:[['aventures',[3]],['artefacts',[0,1,3]]],ref:[['artefacts',[2,4,5]],['journuit',[4]]],qref:['artefacts:2'],cases:['a-artef'],quiz:['artefacts:0','artefacts:1']},
 {id:'carte-seule',c:6,src:[],cases:['c7']},
 {id:'cite-assaut',c:7,src:[['cites',[0,1,2]]],ref:[['mouvement',[8]]],faq:[['cites',[1,2]]],cases:['a-cite']},
-{id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['cites:1']},
+{id:'cite-conquise',c:7,src:[['cites',[3,4]]],faq:[['cites',[0,3]]],cases:['t-cite'],quiz:['n:cite-bonus']},
 {id:'score',c:7,src:[['solo',[5]]],faq:[['solo',[1,2]]]},
 {id:'cite-seule',c:7,src:[],cases:['c8']},
 {id:'epreuve',c:7,src:[],cases:['ep']},
@@ -2824,7 +2825,8 @@ LEG.forEach((t,i)=>{t.slug=SLUG[i];O[SLUG[i]]=t;t.quiz.forEach((q,j)=>{q.id=SLUG
 Object.keys(PARC.q).forEach(k=>{PARC.q[k].id='n:'+k;QS['n:'+k]=PARC.q[k]});
 /* 02/12/2026 (Paul) : questions sur ce qui est imprimé sur le matériel (plateau Jour/Nuit, cartes de Description, Cités, jetons Niveau, carte de Score), retirées. */
 const RETIREES=new Set(['journuit:2','sorts:2','niveaux:0','aventures:2','cites:0','legion-sites:1','n:score',
- /* 02/12/2026 (Paul) : questions de l'Unité Résistante peu claires, remplacées par n:resist-7 et n:resist-4 */ 'unites:0','unites:1']);
+ /* 02/12/2026 (Paul) : questions de l'Unité Résistante peu claires, remplacées par n:resist-7 et n:resist-4 */ 'unites:0','unites:1',
+ /* 02/12/2026 (Paul) : question « 2 Boucliers… quels bonus ? » peu explicite, remplacée par n:cite-bonus */ 'cites:1']);
 {const phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
   pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
   fq=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>(O[id].faq||[])[i])).filter(Boolean),qs=l=>(l||[]).map(i=>QS[i]).filter(Boolean);
