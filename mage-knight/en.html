@@ -179,6 +179,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto #side-nav button.cur{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .app-tuto #side-nav button.part{justify-content:space-between;align-items:center;width:100%;flex-basis:100%;border:0;margin:8px 0 0;padding:6px 8px;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .app-tuto #side-nav button.part[aria-expanded="true"]{color:var(--ink)}.app-tuto #side-nav button.part .pn{letter-spacing:0;font-size:.74rem;white-space:nowrap}
+.app-tuto #side-nav button.part .pn.ok{color:var(--good);font-weight:700;font-size:.9rem}
 .app-tuto #side-nav .n{font-size:.75rem;width:18px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
 .app-tuto #side-nav button.cur .n,.app-tuto #side-nav button.cur .tick{color:inherit}
 .app-tuto #side-nav .tick{margin-left:auto;color:var(--good);font-weight:700}
@@ -2437,7 +2438,7 @@ function renderNav(){const U=PARC.ui,M=mkParts(),cur=COURSE[TI].part,done=PARCOU
   let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/PARCOURS.length)}%"></i></div><div class="barlabel">${U.prog(chd,M.NBP)}</div>`;
   const RP=PARC.hors[3],ORD=M.PN.map((p,k)=>k).sort((x,y)=>(M.PN[y]===RP)-(M.PN[x]===RP));
   ORD.forEach(k=>{const p=M.PN[k];const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===M.PN.find(q=>!COURSE.find(t=>t.part===q).hp)&&!MKFERM.has(p))||MKOUV.has(p);
-   h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
+   h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn${!hp&&dn===l.length?' ok':''}">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
    if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${hp?'':j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
   $('#side-nav').innerHTML=h}
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};

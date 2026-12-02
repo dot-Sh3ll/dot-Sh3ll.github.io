@@ -77,6 +77,7 @@ nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;
 .toc a.on .tick{color:inherit}
 .toc .part{margin:6px 0 2px}.toc .part button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font:inherit;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);font-weight:700;cursor:pointer}
 .toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}.toc .part .pn{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:600;white-space:nowrap}
+.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
 .tocbtn{display:none;width:100%;margin:10px 0 0}
 @media (max-width:860px){
   .learn{grid-template-columns:1fr}
@@ -512,7 +513,7 @@ const OUV=new Set(),FERM=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new 
 const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
 /* « Vous avez déjà joué à ce jeu ? » s'affiche en tête du sommaire, replié par défaut (02/12/2026) ; numéros des chapitres et progression inchangés */
 function toc(){const cur=(CH.find(c=>c.id===ST.cur)||CH[0]).part;let h='';const RPP=PARC.rp.part,ORD=PARTS.map((p,k)=>k).sort((x,y)=>(PARTS[y]===RPP)-(PARTS[x]===RPP));ORD.forEach(k=>{const part=PARTS[k];const l=CH.filter(c=>c.part===part),hp=l[0].hp,dn=l.filter(c=>ST.done[c.id]).length,o=(part===PARTS.find(p=>!CH.find(c=>c.part===p).hp)&&!FERM.has(part))||OUV.has(part);
-  h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${hp?part:(k+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+  h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${hp?part:(k+1)+'. '+part}</span><span class="pn${!hp&&dn===l.length?' ok':''}">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
   if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${c.hp?'':j+1}</span><span>${c.t}</span>${ST.done[c.id]?{{valide_aria}}:''}</a></li>`})});$('#toclist').innerHTML=h;
  $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const part=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(part);FERM.add(part)}else{FERM.delete(part);OUV.add(part)}toc()});
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');{{tocbtn_textcontent_afficher_le}}

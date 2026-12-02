@@ -147,6 +147,7 @@ button.ghost{background:none;border:1px solid var(--line);font-size:13px;padding
 .small{font-size:13px}.muted{color:var(--muted)}
 nav li.tpart button{width:100%;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:8px;margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700}
 nav li.tpart button:hover{background:var(--sunk)}nav li.tpart .pn{text-transform:none;letter-spacing:0}
+nav li.tpart .pn.ok{color:var(--laurel);font-weight:700;font-size:14px}
 .nd{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:0 0 10px;font-size:13px}
 .nd .hl{outline:3px solid var(--gold);outline-offset:1px;border-radius:6px}
 .nd-r1{display:flex;flex-wrap:wrap;gap:8px}
@@ -677,7 +678,7 @@ IMP=(()=>{
  const OUV=new Set(),FERM=new Set();
  function toc(){const c=S(cur()).part,RPP=PARC.rp.part,ORD=PARTS.slice().sort((x,y)=>(y===RPP)-(x===RPP));let h='';
   ORD.forEach(part=>{const l=steps.filter(s=>s.part===part),hp=l[0].hp,dn=l.filter(s=>store.done[s.id]).length,o=(part===PARTS.find(p=>!steps.find(s=>s.part===p).hp)&&!FERM.has(part))||OUV.has(part);
-   h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+   h+=`<li class="tpart"><button type="button" data-part="${PARTS.indexOf(part)}" aria-expanded="${o}"><span>${hp?part:(PARC.blocs.indexOf(part)+1)+'. '+part}</span><span class="pn${!hp&&dn===l.length?' ok':''}">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
    if(o)l.forEach((s,j)=>{h+=`<li><a href="#apprendre" data-id="${s.id}" class="${cur()===s.id?'on':''}"><span class="n">${hp?'':j+1}</span><span>${s.t}</span><span class="tick">${store.done[s.id]?'✓':''}</span></a></li>`})});
   $('#toc').innerHTML=h;
   $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
