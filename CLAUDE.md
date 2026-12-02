@@ -207,7 +207,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   tirés au hasard. `combat-seul` (fin du bloc Se battre, `LABS.combat`, `PARC.tx`) : deux tirs sur un Adulte, carte à payer, touche avant le dé,
   vrai dé Tir à 8 faces, verdict rendu par l'apprenant. Chaque texte a été vérifié contre les points de règle de `chapitres.js`.
   **Suite du même jour (en ligne)** : 45 étapes, une consolidation à la fin de chaque bloc du parcours (sauf « Le cadre »). `manche-seule`
-  (`PARC.mn`), `complexe-seul` (`cx`), `tenir-seul` (`tn`), `sortir-seul` (`st`) : 5 décisions chacune sur un dessin qui évolue, moteur commun
+  (`PARC.mn`), `complexe-seul` (`cx`), `tenir-seul` (`tn`, 4 décisions depuis le 02/12/2026), `sortir-seul` (`st`) : 5 décisions chacune sur un dessin qui évolue, moteur commun
   `sceneLab(id, clé, règles du bilan, dessin, états)` dans `page.html` (deux états par décision : question, réponse ; ordre des réponses tiré au
   hasard ; textes communs dans `PARC.ren`). Les pièges qui n'avaient pas de question y sont : feu en fin de tour, touches perdues dans un couloir,
   jet de bruit pour embarquer, hibernation et complexe détruit. Simulateur de bruit (`ateliers.js`, bouton « Lancer le dé ») : prédiction avant le
@@ -328,6 +328,15 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Schéma de la Reine : boîtes sur plusieurs lignes, textes dictés par Paul (« autant de cartes Santé qu'indiqué sur la carte révélée », « une fois l'effet de la carte révélée appliqué, remettez le cube à 0, puis défaussez la carte »).
   **Règle de Paul : aucune question ne fait apprendre par cœur ce qu'on ajoute au sac Intrus (c'est sur l'aide de jeu)** ; seule exception voulue : le jeton vierge revient toujours dans le sac. Retirés : quiz `['sac',0]` (étape `evenement`),
   `['reine',1]` et `['sac',1]` (étape `la-reine`), question du rappel de `intrus-arrive` (remplacée par le nid en feu) ; réponses enregistrées recopiées une fois (`ST.vSac`).
+- **Nemesis, corrections de Paul du 02/12/2026 (13 h 39), en ligne** : (a) plan du simulateur de bruit redessiné dans le style du schéma « plateau » : salle grande et pleine (`--sunk`, trait fin),
+  couloirs en bandes de 30 px collées à la salle, numéro dans la bande, contenu à côté (« Couloir n », Intrus, pastille « marqueur Bruit », vide) ; classes `.map .mc/.mb/.ml/.mbr` de `page.html`, propres à ce simulateur
+  (les règles `.cor` génériques sont gardées, plus utilisées par ce plan). (b) `complexe-seul`, dernière décision : le cas était impossible (un Intrus dans une salle avec un personnage reste en combat) ;
+  désormais le personnage a quitté la salle, l'Adulte blessé y est seul, puis l'Événement le fait sortir (états `parti:1`, libellé `cx.l.sq`, bilan `b.cubes`). (c) Étape `objectif` : cas `['cartes',0]` retiré
+  (écrit sur le plateau), réponse `objectif:c0` supprimée une fois (`ST.vObj`). (d) `tenir-seul` : question du jeton Oxygène et règle `oxy` retirées, **quatre** décisions (les autres consolidations en gardent cinq).
+  **Question posée à Paul, sans réponse** : retirer aussi de `tenir-seul` « premier à choisir son objectif, combien de cartes » (même principe : piste Choix d'objectif du plateau) ?
+  (e) `commun/composants.css` : flèches des champs numériques toujours visibles (`::-webkit-inner/outer-spin-button{opacity:1}`), toutes applis ; vérifié dans Chrome, **Firefox non testé** (pas de Firefox dans l'environnement ; la règle est préfixée WebKit, sans effet sur lui).
+  (f) Épreuve, question 8 : bonne réponse gardée, explication « sous sa pile de jetons Adulte, hors du sac : il pourra y être remis plus tard ».
+  **Règle de Paul, générale : aucune question ne fait apprendre par cœur ce qui est écrit sur le matériel (plateau, jetons, aide de jeu).**
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).

@@ -213,3 +213,7 @@ figure[data-inter] svg [data-z].on>rect{stroke-width:2.5}
 .lrmp-inter-tt i{display:block;width:18px;height:18px;border-radius:4px;background:var(--imal)}
 .lrmp-inter-tt b{display:grid;place-items:center;width:20px;height:26px;margin-left:5px;border:1.5px solid currentColor;border-radius:4px;color:var(--imal);font-size:13px;line-height:1}
 @media (prefers-reduced-motion:reduce){figure[data-inter] svg [data-k]{transition:none}}
+
+/* champs numériques : flèches toujours visibles dans les simulateurs de tous les jeux (demande de Paul, 02/12/2026) ;
+   Chrome, Edge et Safari ne les montrent sinon qu'au survol. */
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{opacity:1}

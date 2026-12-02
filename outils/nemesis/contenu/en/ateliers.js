@@ -61,10 +61,10 @@ init(r){let S;const POS=[1,3,5,7];
  const neu=()=>{const cors=[];const k=2+rnd(3);const pos=[...POS].sort(()=>Math.random()-.5).slice(0,k);
   pos.forEach((p,i)=>{const num=i===0&&Math.random()<.35?0:1+rnd(4);const c={p,num,bruit:false,app:false,intrus:[]};if(num){const x=rnd(3);if(x===1)c.bruit=true;else if(x===2){const n=1+rnd(3);for(let j=0;j<n;j++)c.intrus.push(['adulte','adulte','larve','guerrier'][rnd(4)])}}cors.push(c)});
   if(!cors.some(c=>c.num))cors[0].num=2;S={cors,room:[],hit:[]};draw();$('#br-out',r).textContent='Pick a die face.';$('#br-out',r).className='out'};
- const draw=()=>{let h='';for(let i=0;i<9;i++){const c=S.cors.find(x=>x.p===i);
-  if(i===4)h+=`<div class="room">Your Room${S.room.length?`<div>${S.room.map(tok).join(' ')}</div>`:''}</div>`;
-  else if(c)h+=`<div class="cor ${c.p===1||c.p===7?'cv':'ch'}${c.num===0?' reinf':''}${S.hit&&S.hit.includes&&S.hit.includes(c.p)?' hit':''}"><div class="clab">Corridor</div><div class="num">${c.num}</div>${c.num===0?'Reinforced':c.intrus.length?c.intrus.map(tok).join(' '):c.app?'Intruders appeared (per the token)':c.bruit?'⚠ Noise marker':'empty'}</div>`;
-  else h+='<div class="empty"></div>'}$('#br-map',r).innerHTML=h;
+ /* plan dans le style du schéma « plateau » : bande fine collée à la salle, numéro dedans, contenu à côté (demande de Paul, 02/12/2026) */
+ const draw=()=>{const cell=p=>{const c=S.cors.find(x=>x.p===p);if(!c)return '';
+   return `<div class="mc ${p===1?'v t':p===7?'v b':p===3?'h l':'h r'}${c.num===0?' reinf':''}${S.hit.includes(p)?' hit':''}"><div class="mb">${c.num}</div><div class="ml"><b>Corridor ${c.num}</b><br>${c.num===0?'Reinforced':c.intrus.length?c.intrus.map(tok).join(' '):c.app?'Intruders appeared (per the token)':c.bruit?'<span class="mbr">Noise marker</span>':'empty'}</div></div>`};
+  $('#br-map',r).innerHTML=cell(1)+cell(3)+`<div class="room">Your Room${S.room.length?`<div>${S.room.map(tok).join(' ')}</div>`:''}</div>`+cell(5)+cell(7);
   const nums=new Set(S.cors.filter(c=>c.num).map(c=>c.num+'')),rien=DE_BRUIT.filter(f=>f!=='D'&&!nums.has(f)).length,ent=DE_BRUIT.filter(f=>f!=='D'&&S.cors.some(c=>c.num+''===f&&(c.intrus.length||c.app))).length,dg=DE_BRUIT.filter(f=>f==='D').length;
   $('#br-p',r).innerHTML=`Noise die (10 faces: one 1, two 2s, two 3s, three 4s, two Hazards). On this map: <b>${pct(rien,10)}</b> nothing happens, <b>${pct(ent,10)}</b> an Intruder from a Corridor enters your Room, <b>${pct(dg,10)}</b> Hazard.`};
  const roll=v=>{if(v==='D'){S.hit=[];draw();$('#br-out',r).innerHTML='<b>Hazard!</b> Something jumps from the ceiling: draw a token from the Intruder bag and resolve it in the "Room" column of the Help sheet. Most of the time, an Intruder of the type shown appears in your Room and Attacks you. Ignore the number on the back and put the token back under its pile (the Blank token goes back into the bag).';$('#br-out',r).className='out bad';return}

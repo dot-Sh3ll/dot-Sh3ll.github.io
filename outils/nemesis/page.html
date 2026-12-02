@@ -250,18 +250,29 @@ h1{font-weight:700;text-transform:uppercase}
 .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:8px 0;font-size:14px}
 .counts div{background:var(--sunk);border-radius:7px;padding:6px 9px}
 .counts b{font-size:18px}
-.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;max-width:460px;margin:10px auto;align-items:center}
+/* plan du simulateur de bruit, dans le style du schéma « plateau » (demande de Paul, 02/12/2026) : salle grande et pleine,
+   couloirs en bandes fines de 30 px collées à la salle, numéro dans la bande, contenu à côté. .map, .mc, .mb, .ml ne servent qu'à ce simulateur. */
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:0;max-width:460px;margin:12px auto;align-items:stretch}
+.map .mc{font-size:13px;line-height:1.3;min-width:0}
+.map .mb{box-sizing:border-box;display:grid;place-items:center;background:var(--surface);border:1px solid var(--muted);color:var(--ink);font-weight:600;font-size:15px;line-height:1}
+.map .ml b{font-weight:600}
+.map .mc.v{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);column-gap:8px;align-items:center}
+.map .mc.v.t{grid-row:1}.map .mc.v.b{grid-row:3}
+.map .mc.v .mb{grid-column:2;width:30px;height:68px}
+.map .mc.v .ml{grid-column:3;text-align:left}
+.map .mc.h{grid-row:2;display:grid;grid-template-rows:minmax(0,1fr) 30px minmax(0,1fr);row-gap:5px}
+.map .mc.h.l{grid-column:1}.map .mc.h.r{grid-column:3}
+.map .mc.h .mb{grid-row:2;height:30px}
+.map .mc.h .ml{grid-row:3;text-align:center;padding:0 3px}
+.map .mc.reinf .mb{background:color-mix(in srgb,var(--accent) 18%,var(--surface));border:1.5px solid var(--accent)}
+.map .mc.hit .mb{border:2px solid var(--terra);box-shadow:0 0 0 2px color-mix(in srgb,var(--terra) 35%,transparent)}
+.map .mbr{display:inline-block;padding:1px 6px;border-radius:4px;background:var(--terra-soft);border:1px solid var(--terra);color:var(--terra);font-weight:600;font-size:12px}
+.map .tok{min-width:26px;height:26px;margin:1px 0}
 .cor{border:2px solid var(--line);border-radius:8px;padding:6px;min-height:64px;text-align:center;font-size:13px;background:var(--surface)}
 .cor .num{font-family:var(--display);font-size:22px;font-weight:700;line-height:1}
 .cor.hit{border-color:var(--terra);box-shadow:0 0 0 2px var(--terra)}
 .cor.reinf{opacity:.6;border-style:dashed}
-/* couloirs du simulateur de bruit : étroits, en long, pour ne pas les confondre avec la salle (demande de Paul, 02/12/2026) */
-.map .cor{border-style:dashed;border-radius:4px;background:color-mix(in srgb,var(--line) 18%,var(--surface))}
-.map .cor.cv{justify-self:center;width:62%;min-height:96px;display:flex;flex-direction:column;justify-content:center}
-.map .cor.ch{min-height:58px;padding:4px}
-.map .cor .clab{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.map .cor.hit{border-style:solid}
-.room{border:3px solid var(--accent);border-radius:14px;display:grid;place-items:center;font-weight:700;min-height:140px;font-size:15px!important;text-align:center;font-size:13px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.room{grid-row:2;grid-column:2;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--sunk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:156px;padding:8px;font-weight:600;font-size:15px;text-align:center}
 .empty{visibility:hidden}
 .dice{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .dice button{min-width:52px;font-weight:700}
@@ -379,7 +390,7 @@ const STEPS=[
 {id:'infection-eclosion',de:'contaminations',b:6,pos:8,src:[['contamination',[3,4,5]]],ref:[['contamination',[6]]],quiz:[['contamination',1]]},
 {id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]]],ref:[['objets',[3,4,5]]],faq:['objets'],quiz:[['objets',1]]},
 {id:'ceinture-tactique',de:'equipement',b:6,pos:1,src:[['ceinture',[1,2,3]]],ref:[['ceinture',[5,6]]],faq:['ceinture'],quiz:[['ceinture',0]]},
-{id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],cas:[['cartes',0]],quiz:[['cartes',0]]},
+{id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],quiz:[['cartes',0]]},
 {id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
 {id:'tenir-seul',b:6,pos:8,src:[],lab:'tenir'},
 {id:'vaisseau',b:7,pos:1,fig:'evasion',src:[['evasion',[0,1,2,3]]],cas:[['evasion',0]]},
@@ -425,6 +436,8 @@ if(!ST.v3){const V2={'deux-actions':{c:[['actions',0]],q:[['actions',0],['objets
  ST.v3=1;saveST()}
 /* quiz du sac retirés le 02/12/2026 : réponses recopiées une seule fois sur les nouveaux rangs (evenement q2 → q1 ; la-reine q1 et q2 supprimées) */
 if(!ST.vSac){const q=ST.q;delete q['evenement:q1'];if(q['evenement:q2']){q['evenement:q1']=q['evenement:q2'];delete q['evenement:q2']}delete q['la-reine:q1'];delete q['la-reine:q2'];ST.vSac=1;saveST()}
+/* 02/12/2026 (Paul) : cas ['cartes',0] (« 2 joueurs ont déjà choisi… combien de cartes ») retiré de l'étape objectif : c'est écrit sur le plateau. Réponse enregistrée supprimée une fois ; pas de question suivante à recopier. */
+if(!ST.vObj){delete ST.q['objectif:c0'];ST.vObj=1;saveST()}
 /* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
    e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}
    Couloirs 0, 1, 2 : ceux de la zone d'atterrissage (numéros 1, 2, 4). Couloirs 3, 4 : ceux de la salle découverte (numéros 3, 2). */
@@ -603,16 +616,16 @@ LABS.manche=sceneLab('manche-seule','mn',['tours','feu','evenement','vierge','ne
  return `<figure class="fig planfig"><svg viewBox="0 0 520 108" role="img" aria-label="${X.alt}">${g}${piste(e.ct,86)}</svg></figure>`},
  [{ph:0,ct:3},{ph:0,ct:3},{ph:1,ct:3},{ph:1,ct:3},{ph:2,ct:3},{ph:2,ct:3},{ph:2,ct:3},{ph:2,ct:3},{ph:3,ct:3},{ph:3,ct:4}]);
 LABS.complexe=sceneLab('complexe-seul','cx',['feu','rafale','porte','panne','cubes'],(e,X)=>{const ax=e.ad==='salle'?232:392,ay=e.ad==='salle'?80:88;
- let g=`<rect x="90" y="40" width="180" height="96" rx="10" class="f-renf"/><text x="180" y="62" text-anchor="middle" class="fth">${PARC.ren.salle}</text><circle cx="128" cy="88" r="12" class="f-me"/>${etiq(100,110,54,X.l.feu)}${e.panne?etiq(162,110,64,X.l.panne):''}<line x1="270" y1="88" x2="452" y2="88" class="f-cor-end" style="stroke-width:3"/>`;
+ let g=`<rect x="90" y="40" width="180" height="96" rx="10" class="f-renf"/><text x="180" y="62" text-anchor="middle" class="fth">${e.parti?X.l.sq:PARC.ren.salle}</text>${e.parti?'':'<circle cx="128" cy="88" r="12" class="f-me"/>'}${etiq(100,110,54,X.l.feu)}${e.panne?etiq(162,110,64,X.l.panne):''}<line x1="270" y1="88" x2="452" y2="88" class="f-cor-end" style="stroke-width:3"/>`;
  g+=e.porte==='f'?`<line x1="294" y1="66" x2="294" y2="110" style="stroke:var(--ink);stroke-width:6"/>`:`<line x1="286" y1="112" x2="318" y2="100" style="stroke:var(--muted);stroke-width:5;stroke-dasharray:5 4"/>`;
  g+=`<text x="342" y="60" text-anchor="middle" class="fts">${e.porte==='f'?X.l.pf:X.l.pd}</text>${pion('A',ax,ay)}`;
  for(let i=0;i<e.cubes;i++)g+=`<rect x="${ax-e.cubes*8+i*16+2}" y="${ay+17}" width="12" height="12" rx="2" style="fill:var(--terra)"/>`;
  return `<figure class="fig planfig"><svg viewBox="76 28 392 118" role="img" aria-label="${X.alt}">${g}</svg></figure>`},
- [{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'d',ad:'cor',cubes:0},{porte:'d',ad:'cor',cubes:0,panne:1},{porte:'d',ad:'cor',cubes:0,panne:1},{porte:'d',ad:'salle',cubes:2,panne:1},{porte:'d',ad:'cor',cubes:0,panne:1}]);
-LABS.tenir=sceneLab('tenir-seul','tn',['conta','suff','oxy','objectif','infection'],(e,X)=>{const U=PARC.ui,chip=t=>`<span class="chipj">${t}</span>`;
+ [{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'d',ad:'cor',cubes:0},{porte:'d',ad:'cor',cubes:0,panne:1},{porte:'d',ad:'cor',cubes:0,panne:1},{porte:'d',ad:'salle',cubes:2,panne:1,parti:1},{porte:'d',ad:'cor',cubes:0,panne:1,parti:1}]);
+LABS.tenir=sceneLab('tenir-seul','tn',['conta','suff','objectif','infection'],(e,X)=>{const U=PARC.ui,chip=t=>`<span class="chipj">${t}</span>`;
  return `<div class="tapis"><div class="mainj" aria-label="${U.main}">${[0,1,2,3].map(()=>`<button type="button" class="cartej" disabled>${U.carte}</button>`).join('')}${e.sans?'':`<button type="button" class="cartej cont" disabled>${X.l.cont}</button>`}</div>
  <div><div class="oxyj" aria-label="${U.oxy} ${e.oxy}"><span>${U.oxy}</span>${[0,1,2,3,4,5,6,7].map(v=>`<i class="${v===e.oxy?'on':''}">${v}</i>`).join('')}</div><p class="small muted" style="margin:8px 0 0">${X.l.plateau} ${e.suff?chip(X.l.suff):''}${e.larve?chip(X.l.larve):''}${e.suff||e.larve?'':X.l.rien}</p></div></div>`},
- [{oxy:7},{oxy:7},{oxy:0},{oxy:0,suff:1},{oxy:5},{oxy:7},{oxy:7},{oxy:7},{oxy:7},{oxy:7,larve:1,sans:1}]);
+ [{oxy:7},{oxy:7},{oxy:0},{oxy:0,suff:1},{oxy:7},{oxy:7},{oxy:7},{oxy:7,larve:1,sans:1}]);
 LABS.sortir=sceneLab('sortir-seul','st',['dca','embarquer','bord','decoller','hiber'],(e,X)=>{const U=PARC.ui;
  let g=piste(e.ct,20)+`<text x="315" y="50" text-anchor="middle" class="fts f-warn">▲ ${X.l.v}</text><text x="463" y="50" text-anchor="middle" class="fts f-warn">▲ ${X.l.x}</text>`;
  g+=`<rect x="40" y="66" width="190" height="96" rx="10" class="f-room"/><text x="135" y="88" text-anchor="middle" class="fth">${U.zone.join(' ')}</text>${e.zone.map((v,i)=>pion(v,84+i*40,124)).join('')}${e.boom?`<text x="135" y="152" text-anchor="middle" class="fts f-warn">${X.l.boom}</text>`:''}`;
