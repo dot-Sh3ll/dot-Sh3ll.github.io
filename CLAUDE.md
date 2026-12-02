@@ -384,6 +384,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   (`#x-boxes`, `#x-boxlist`, `#x-boxsum`), la même que dans « Nouveau marché » ; la phrase dit « La caserne de départ est tirée dans ces boîtes : … ». `renderBoxes()` pose la liste aux deux endroits
   par `boxesInto(conteneur, préfixe)` (`affichage.js` ; cases `data-box`, jumelles tenues à jour), `boxSum()` écrit les deux compteurs ; `renderExp()` la repose et garde l'état déplié (`xboxes`).
   Même clé `ae-boxes2`, rien de neuf d'enregistré. FR et EN.
+- **Aeon's End : don et achat discrets (demande de Paul, 02/12/2026, 16 h 21 : « élégant, discret, sans être invasif »)** : deux lignes de texte, sans cadre (`.lrmp-soutien-l`),
+  posées par `commun/soutien.js` dans des `<div data-lrmp-soutien="type">` d'`interface.html` (remplis au chargement) : `ligne-don` sous le marché généré (« Cet outil est gratuit. Offrir un café »),
+  `ligne-gamme` sous la liste « Boîtes utilisées » de « Nouveau marché », en français seulement (« Il vous manque une boîte ? Voir la gamme Aeon's End chez Ludum (lien affilié) », table `GAMMES`).
+  Clics comptés (`clic-don-ligne-aeons-end`, `clic-achat-gamme-aeons-end`). L'encart après une victoire enregistrée reste.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).

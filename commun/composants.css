@@ -228,3 +228,5 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .lrmp-soutien a:hover{filter:brightness(1.08)}
 .lrmp-soutien a:focus-visible{outline:2px solid var(--app-accent,var(--site-gold));outline-offset:2px}
 .lrmp-soutien .lrmp-soutien-n{font-size:.8rem;opacity:.75;margin:0}
+.lrmp-soutien-l{margin:14px 0 0;font-size:.85rem;line-height:1.4;opacity:.8}
+.lrmp-soutien-l a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}
