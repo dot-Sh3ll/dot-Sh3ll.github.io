@@ -4,7 +4,7 @@
 const PARC={
 chap:["Le cadre","Votre premier tour","Votre premier combat","Encaisser et récupérer","Le rythme de la partie","Des ennemis plus durs","Le monde","Les Cités et la fin de partie"],
 hors:["Hors parcours · Mise en place et modes","Hors parcours · Extensions","Hors parcours · Glossaire"],
-ui:{simRes:"Simulateur d'attaque contre un ennemi Résistant",br:"Bon réflexe",brs:"Bons réflexes",eye:"Chapitre {n} sur {N} · {c} · étape {k} sur {m}",pos:"Dans la partie",piege:"Piège",ref:"Pour référence",
+ui:{quiz:"Quiz",simRes:"Simulateur d'attaque contre un ennemi Résistant",br:"Bon réflexe",brs:"Bons réflexes",eye:"Chapitre {n} sur {N} · {c} · étape {k} sur {m}",pos:"Dans la partie",piege:"Piège",ref:"Pour référence",
  prog:(n,N)=>n+" chapitre"+(n>1?"s":"")+" terminé"+(n>1?"s":"")+" sur "+N,
  mini:"Mini-jeu",minis:"Mini-jeux",reussi:n=>"réussi"+(n>1?"s":""),plateau:"Ce cas se joue sur le plateau ci-dessous : consigne à gauche, cartes en bas.",
  verifier:"Vérifier",exact:"Exact.",non:"Pas tout à fait.",prec:"Étape précédente",suiv:"Étape suivante",libre:"Lancer une partie libre",fin:"Fin du parcours : place à l'entraînement."},

@@ -581,7 +581,7 @@ const STEPS=[
 {id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
 {id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
 {id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
-{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],quiz:[['gloire',0]]},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']]},
 {id:'abandonner',b:4,pos:2,src:[['gloire','aband','deuxcas']],ref:[['gloire','perm']],quiz:[['gloire',1]]},
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
@@ -635,6 +635,8 @@ IMP=(()=>{
  /* 02/12/2026 (demande de Paul) : question « 4 Matériaux » retirée de l'étape ressources, redondante avec la situation qui la précède ;
     les réponses suivent leur question (q2 → q1), une seule fois */
  /* 02/12/2026 (Paul : deux calculs au plus par étape) : quiz ['cartes',0] (« 14 points… combien marquez-vous ? ») retiré de l'étape compter, il redisait le plafond de 10 de la situation ; réponse effacée une fois (store.vCalc). */
+ /* 02/12/2026 (Paul : le coût d'une Instabilité est écrit sur la carte) : quiz ['gloire',0] retiré de l'étape instabilites, qui n'a plus de question et se termine à la lecture ; reprise à 13 situations ; réponse effacée une fois (store.vIns). */
+ if(!store.vIns){delete store.q['instabilites:q0'];store.vIns=1;save()}
  if(!store.vCalc){delete store.q['compter:q0'];store.vCalc=1;save()}
  if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;
@@ -647,7 +649,7 @@ IMP=(()=>{
   const w=x.ws?x.ws[j]:x.w,de=q.dataset.de&&S(q.dataset.de);$('.why',q).innerHTML=`<b>${j===x.a?U().oui:U().non}</b> ${w}`+(j!==x.a&&de?` <button type="button" class="ghost revoir" data-go="${de.id}">${U().revoir.replace('{t}',de.t)}</button>`:'');
   if(j===x.a){st.ok=true;if(st.picked.length===1)st.first=true}save();if(kind==='q')check(S(sid))})})}
  function check(s){if(!s||s.hp)return;const all=s.qs.map((_,i)=>`${s.id}:q${i}`),ok=all.every(k=>store.q[k]&&store.q[k].ok);
-  if(((all.length&&ok)||(!all.length&&store.fin&&store.fin[s.id]))&&!store.done[s.id]){store.done[s.id]=1;save()}
+  if(((all.length&&ok)||(!all.length&&(s.lab?store.fin&&store.fin[s.id]:true)))&&!store.done[s.id]){store.done[s.id]=1;save()}
   const d=$('#s-'+s.id+' .donebox');if(d)d.innerHTML=store.done[s.id]?`<div class="out good">${U().fait}</div>`:'';progress();toc()}
  function fin(id){store.fin=store.fin||{};const s=S(id);
   /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
@@ -781,7 +783,7 @@ LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,null,null);
 LABS.epreuve=suite('epreuve',()=>PARC.ep,null,null);
 /* reprise : la première question de chaque étape citée, situation comprise */
 const situations=(l,X)=>{const pas=[],b={};l.forEach((id,i)=>{const s=IMP.S(id),q=s.qs[0];pas.push({k:'s'+i,sit:q.sit,q:q.q,o:q.o,a:q.a,w:q.ws?q.ws[q.a]:q.w});b['s'+i]=[s.t,s.id]});return Object.assign({},X,{pas,b})};
-LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','instabilites','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
+LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
 LABS.avant=suite('avant-de-jouer',()=>situations(['nettoyage','melanger','acquerir','couts','solstice','ressources'],Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt})),null,null,{libre:1});
 IMP.build();aideMem();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();IMP.start();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
 }

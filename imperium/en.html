@@ -1212,7 +1212,7 @@ cs:{
    {k:'eff',q:'Second game. A Countdown is under way; an Acquire takes the last Unrest from the pile. What happens?',o:['Collapse: the game stops immediately','You finish the round, then score','The Countdown ends normally'],a:0,w:'The Collapse is triggered the instant the pile is empty, even if a Countdown had started. The current Action is interrupted.'},
    {k:'egal',q:'After this Collapse, you and your opponent each have 3 Unrest. Who wins?',o:['Whoever has the most points in the scoring','Whoever took the last Unrest loses','A tie, with no tie-break'],a:0,w:'The lowest total of Unrest wins; in a tie, it is broken by the points scored.'}]}},
 ps:{t:'Your turn: a Scythian turn, without guidance',h:'Make your order, your Actions, your abilities, then your Cleanup. No message tells you whether a move is right before the review.',neutre:'Noted.',refus:'This move is not accepted.',bilanT:'Turn over. What slipped:',bravo:'Turn played without a mistake. You know how to play a turn of Imperium.',revoir:'Start the turn again: a turn without mistakes completes this step.',re:'Start again'},
-rp:{part:'Have you played this game before?',rep:{t:'Yes, and I need a refresher',l:'Fourteen situations covering the core of the game and its pitfalls. Each mistake shows you the only step to review.',lt:'Refresher path',h:'Answer from memory, without rereading. Nothing is saved in your progress.',bravo:'No mistakes: you can play.',revoir:'Here is what slipped. Each line marked ✗ opens the step to review.'},
+rp:{part:'Have you played this game before?',rep:{t:'Yes, and I need a refresher',l:'Thirteen situations covering the core of the game and its pitfalls. Each mistake shows you the only step to review.',lt:'Refresher path',h:'Answer from memory, without rereading. Nothing is saved in your progress.',bravo:'No mistakes: you can play.',revoir:'Here is what slipped. Each line marked ✗ opens the step to review.'},
  av:{t:'Mini-quiz before you play again',l:'Cleanup and five pitfalls, in six questions. To do just before opening the box.',lt:'Six questions before the game',h:'Two minutes, from memory. Nothing is saved in your progress.',bravo:'No mistakes: enjoy your game.',revoir:'Each line marked ✗ opens the step to review before you play.'}},
 ep:{t:'Final test: a round, without help',h:'Two-player game: you play the Romans, still Barbarian, against the Greeks. No guidance; the reference sheet is allowed.',bravo:'Round played without a mistake. You know how to play: all that is missing is the box.',revoir:'Test over. Each line marked ✗ opens the step to review; then take the test again: one run without mistakes completes the path.',
  b:{m1:['The order depends on your hand','ordres'],m2:['An Empire card is not played while Barbarian','lire'],m3:['Paying: Progress replaces','ressources'],m4:['Exhaust: one token per card and per turn','epuiser'],m5:['Acquire: the Unrest comes along','acquerir'],m6:['Breaking through for a visible card: the Unrest goes back to the pile','innover'],m7:['Cleanup: Progress from the supply onto the Market','nettoyage'],m8:['Empty deck: a Nation card, a marker, then shuffle','melanger'],m9:['Solstice: no Action and no Exhaust','solstice'],m10:['Countdown: the round, then one full round','decompte']},
@@ -1628,7 +1628,7 @@ const STEPS=[
 {id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
 {id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
 {id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
-{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],quiz:[['gloire',0]]},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']]},
 {id:'abandonner',b:4,pos:2,src:[['gloire','aband','deuxcas']],ref:[['gloire','perm']],quiz:[['gloire',1]]},
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
@@ -1682,6 +1682,8 @@ IMP=(()=>{
  /* 02/12/2026 (demande de Paul) : question « 4 Matériaux » retirée de l'étape ressources, redondante avec la situation qui la précède ;
     les réponses suivent leur question (q2 → q1), une seule fois */
  /* 02/12/2026 (Paul : deux calculs au plus par étape) : quiz ['cartes',0] (« 14 points… combien marquez-vous ? ») retiré de l'étape compter, il redisait le plafond de 10 de la situation ; réponse effacée une fois (store.vCalc). */
+ /* 02/12/2026 (Paul : le coût d'une Instabilité est écrit sur la carte) : quiz ['gloire',0] retiré de l'étape instabilites, qui n'a plus de question et se termine à la lecture ; reprise à 13 situations ; réponse effacée une fois (store.vIns). */
+ if(!store.vIns){delete store.q['instabilites:q0'];store.vIns=1;save()}
  if(!store.vCalc){delete store.q['compter:q0'];store.vCalc=1;save()}
  if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;
@@ -1694,7 +1696,7 @@ IMP=(()=>{
   const w=x.ws?x.ws[j]:x.w,de=q.dataset.de&&S(q.dataset.de);$('.why',q).innerHTML=`<b>${j===x.a?U().oui:U().non}</b> ${w}`+(j!==x.a&&de?` <button type="button" class="ghost revoir" data-go="${de.id}">${U().revoir.replace('{t}',de.t)}</button>`:'');
   if(j===x.a){st.ok=true;if(st.picked.length===1)st.first=true}save();if(kind==='q')check(S(sid))})})}
  function check(s){if(!s||s.hp)return;const all=s.qs.map((_,i)=>`${s.id}:q${i}`),ok=all.every(k=>store.q[k]&&store.q[k].ok);
-  if(((all.length&&ok)||(!all.length&&store.fin&&store.fin[s.id]))&&!store.done[s.id]){store.done[s.id]=1;save()}
+  if(((all.length&&ok)||(!all.length&&(s.lab?store.fin&&store.fin[s.id]:true)))&&!store.done[s.id]){store.done[s.id]=1;save()}
   const d=$('#s-'+s.id+' .donebox');if(d)d.innerHTML=store.done[s.id]?`<div class="out good">${U().fait}</div>`:'';progress();toc()}
  function fin(id){store.fin=store.fin||{};const s=S(id);
   /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
@@ -1828,7 +1830,7 @@ LABS.c7=suite('decompte-seul',()=>PARC.cs.c7,null,null);
 LABS.epreuve=suite('epreuve',()=>PARC.ep,null,null);
 /* reprise : la première question de chaque étape citée, situation comprise */
 const situations=(l,X)=>{const pas=[],b={};l.forEach((id,i)=>{const s=IMP.S(id),q=s.qs[0];pas.push({k:'s'+i,sit:q.sit,q:q.q,o:q.o,a:q.a,w:q.ws?q.ws[q.a]:q.w});b['s'+i]=[s.t,s.id]});return Object.assign({},X,{pas,b})};
-LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','instabilites','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
+LABS.reprise=suite('reprise',()=>situations(['ressources','ordres','epuiser','nettoyage','melanger','lire','couts','choisir','acquerir','innover','solstice','decompte','compter'],Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.lt})),null,null,{libre:1});
 LABS.avant=suite('avant-de-jouer',()=>situations(['nettoyage','melanger','acquerir','couts','solstice','ressources'],Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt})),null,null,{libre:1});
 IMP.build();aideMem();labPay();labZones();labCard();labSetup();labOrders();labTokens();labMarket();labDeck();labCount();labScore();labGlossary();labNations();labGuided();IMP.start();window.IMP_GLO=GLO;window.IMP_NATS=NATS;
 }

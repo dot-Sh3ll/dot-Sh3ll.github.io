@@ -11,7 +11,7 @@
  "que_faites_vous": "'<span class=\"tag\">What do you do?</span>'",
  "etape_sur": "<div class=\"eyebrow\">${c.hp?c.part:'Chapter '+(PARTS.indexOf(c.part)+1)+' of '+NB+' · '+c.part+' · step '+rang(c)+' of '+taille(c)}</div>",
  "les_points_de_regle": "<h2>The rules</h2>",
- "h_cas_pratiques": "h+=`<h2>Mini-games</h2>",
+ "h_cas_pratiques": "h+=`<h2>Quiz</h2>",
  "h_verifiez_que_c": "h+=`<h2>Check your understanding</h2>",
  "data_tab_aide_ouvrir": "data-tab=\"aide\">Open the reference →</button>",
  "pas_tout_a_fait": "`<b>Not quite.</b> Try another answer.`",

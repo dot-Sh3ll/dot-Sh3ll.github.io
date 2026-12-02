@@ -1824,9 +1824,9 @@ const STEPS=[
 {id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['marchand',1]],quiz:[['marchand',1]]},
 {id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],quiz:[['petits',1],['stockage',1]]},
 {id:'domaine-seul',b:5,pos:13,src:[],lab:'c6'},
-{id:'fin',b:6,pos:12,src:[['fin',[0,3]]],ref:[['fin',[1,2]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
+{id:'fin',b:6,pos:12,src:[['fin',[0,3]]],ref:[['fin',[1,2]]],cas:[['fin',0]],quiz:[['fin',0]]},
 {id:'grands',b:6,pos:12,src:[['grands',[1,2,3]]],ref:[['grands',[0]]],cas:[['grands',0]]},
-{id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],lab:'large',quiz:[['fin',1]]},
+{id:'bonus',b:6,pos:12,src:[['grands',[4,5,6]]],html:['grands'],quiz:[['fin',1]]},
 {id:'decompte',b:6,pos:12,src:[['fin',[5]]],ref:[['fin',[4]]],cas:[['fin',1]]},
 {id:'decompte-seul',b:6,pos:12,src:[],lab:'c7'}];
 /* anciennes adresses dont le chapitre a changé de nom : elles ouvrent la première étape qui le reprend */
@@ -2055,7 +2055,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:'Chapter '+(PARTS.indexOf(c.part)+1)+' of '+NB+' · '+c.part+' · step '+rang(c)+' of '+taille(c)}</div><h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
  ${c.hp&&!c.libre?`<p class="hpnote">Extra: read this chapter when you need it, with the box open. It does not count towards your progress.</p>`:''}${encarts(c,i)}${RP.length?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${qBlock(RP,'n',c.id)}</div>`:''}
  ${c.rules.length?`<h2>The rules</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${brH(c.pieges||[])}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?(PLIE.has(c.lab)?(L=>`<details class="plus labplie"><summary>${(L.match(/<h3>([^<]*)<\/h3>/)||[])[1]||''} <small>(${PARC.ui.facult})</small></summary><div id="labhost">${L}</div></details>`)(LABS[c.lab].html()):`<div id="labhost">${LABS[c.lab].html()}</div>`):''}`;
- if(c.cas&&c.cas.length)h+=`<h2>Mini-games</h2>${qBlock(c.cas,'c',c.id)}`;
+ if(c.cas&&c.cas.length)h+=`<h2>Quiz</h2>${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length)h+=`<h2>Check your understanding</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${pause(c)}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">Open the reference →</button>`}</div></section>`;
  const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));

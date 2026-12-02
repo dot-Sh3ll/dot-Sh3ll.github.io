@@ -360,7 +360,7 @@ const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd
    pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
 const STEPS=[
 {id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
-{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['mep-joueurs',1],['mep-complexe',2]]},
+{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]]},
 {id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
 {id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['n','deux']]},
 {id:'payer-jouer',de:'deux-actions',b:1,pos:1,src:[['actions',[5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['objets',0]]},
@@ -370,7 +370,7 @@ const STEPS=[
 {id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
 {id:'evenement',b:2,pos:5,src:[['sac',[0,1,2]]],ref:[['sac',[3,4]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
-{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]],quiz:[['mep-complexe',1]]},
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]]},
 {id:'manche-seule',b:2,pos:3,src:[],lab:'manche'},
 {id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[[3,0],4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
 {id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
@@ -383,7 +383,7 @@ const STEPS=[
 {id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
 {id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
 {id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]],quiz:[['rafale',0]]},
-{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]]]/* ['ceinture',[5]] (les trois jetons de la ceinture) retiré, passé en référence de « ceinture-tactique » (Paul, 02/12/2026) */,ref:[['rafale',[5]]],cas:[['ceinture',1]]},
+{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]]]/* ['ceinture',[5]] (les trois jetons de la ceinture) retiré, passé en référence de « ceinture-tactique » (Paul, 02/12/2026) */,ref:[['rafale',[5]]]},
 {id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0]]},/* ['reine',1] et ['sac',1] retirés (Paul, 02/12/2026 : contenu du sac à ne pas apprendre par cœur) */
 {id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
@@ -396,7 +396,7 @@ const STEPS=[
 {id:'equipement',b:6,pos:1,src:[['objets',[1,2,6,7]]],ref:[['objets',[3,4,5]]],faq:['objets'],quiz:[['objets',1]]},
 {id:'ceinture-tactique',de:'equipement',b:6,pos:1,src:[['ceinture',[1,2,3]]],ref:[['ceinture',[5,6]]],faq:['ceinture'],quiz:[['ceinture',0]]},
 {id:'objectif',b:6,pos:1,src:[['cartes',[4,5]]],quiz:[['cartes',0]]},
-{id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1],['robot',0]]},
+{id:'reactions',b:6,pos:8,fig:'robot',src:[['cartes',[1,3,6]],['robot',[0,1]]],ref:[['cartes',[7]],['robot',[2,3,4]]],faq:['cartes'],quiz:[['cartes',1]]},
 {id:'tenir-seul',b:6,pos:8,src:[],lab:'tenir'},
 {id:'vaisseau',b:7,pos:1,fig:'evasion',src:[['evasion',[0,1,2,3]]],cas:[['evasion',0]]},
 {id:'navette',b:7,pos:1,src:[['evasion',[4]]],quiz:[['evasion',0]]},
@@ -447,6 +447,8 @@ if(!ST.vSac){const q=ST.q;delete q['evenement:q1'];if(q['evenement:q2']){q['even
 /* 02/12/2026 (Paul) : cas ['cartes',0] (« 2 joueurs ont déjà choisi… combien de cartes ») retiré de l'étape objectif : c'est écrit sur le plateau. Réponse enregistrée supprimée une fois ; pas de question suivante à recopier. */
 if(!ST.vObj){delete ST.q['objectif:c0'];ST.vObj=1;saveST()}
 /* 02/12/2026 (Paul : rien à connaître par cœur de ce que le matériel affiche) : quiz du coût de la rafale (plateau Personnage) remplacé par PARC.q.deux à l'étape deux-actions ; les trois quiz « quelle salle fait quoi » (fiche des salles) retirés de utiliser-salle, qui n'a plus de question et se termine à la lecture ; réponses effacées une fois (ST.vMat2). */
+/* 02/12/2026, 18 h 31 (Paul : visibles sur le matériel) : retirés le cadran d'oxygène et les recycleurs au départ (devant-vous), la case du jeton Vaisseau (compte-tours), le coût du robot à distance (reactions), les touches d'une grenade (grenade) ; réponses effacées une fois (ST.vMat3). */
+if(!ST.vMat3){['devant-vous:q0','devant-vous:q1','compte-tours:q0','reactions:q1','grenade:c0'].forEach(k=>delete ST.q[k]);ST.vMat3=1;saveST()}
 if(!ST.vMat2){['deux-actions:q0','utiliser-salle:q0','utiliser-salle:q1','utiliser-salle:q2'].forEach(k=>delete ST.q[k]);ST.vMat2=1;saveST()}
 /* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
    e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}

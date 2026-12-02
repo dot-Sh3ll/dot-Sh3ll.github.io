@@ -4,7 +4,7 @@
 const PARC={
 chap:["The frame","Your first turn","Your first combat","Taking Damage and recovering","The rhythm of the game","Tougher enemies","The world","Cities and the end of the game"],
 hors:["Off the path · Setup and game modes","Off the path · Expansions","Off the path · Glossary"],
-ui:{simRes:"Attack simulator against a Resistant enemy",br:"Good habit",brs:"Good habits",eye:"Chapter {n} of {N} · {c} · step {k} of {m}",pos:"In the game",piege:"Pitfall",ref:"For reference",
+ui:{quiz:"Quiz",simRes:"Attack simulator against a Resistant enemy",br:"Good habit",brs:"Good habits",eye:"Chapter {n} of {N} · {c} · step {k} of {m}",pos:"In the game",piege:"Pitfall",ref:"For reference",
  prog:(n,N)=>n+" of "+N+" chapters completed",
  mini:"Mini-game",minis:"Mini-games",reussi:n=>"solved",plateau:"This case is played on the board below: instructions on the left, cards at the bottom.",
  verifier:"Check",exact:"Exact.",non:"Not quite.",prec:"Previous step",suiv:"Next step",libre:"Start a free game",fin:"End of the path: time to practise."},
