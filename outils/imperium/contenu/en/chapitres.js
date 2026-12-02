@@ -122,7 +122,7 @@ quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Unci
 <!--f:p8|ol8--><li>The cost is paid in full before the rest of the effect.</li>
 <!--f:p9|ol9--><li>If you pay a cost, you must resolve the result, as much as possible.</li>
 </ol>
-<!--f:choisir--><div class="note"><b>Choisir.</b> When a card offers options separated by OR, you resolve only one. A full sentence placed after the list applies whatever you chose. If the chosen option requires a payment you can't make, you must choose another.</div>
+<!--f:choisir--><div class="note"><b>Choose.</b> When a card offers options separated by OR, you resolve only one. A full sentence placed after the list applies whatever you chose. If the chosen option requires a payment you can't make, you must choose another.</div>
 <!--f:tous--><div class="note"><b>All players.</b> "All players" or "each player" includes you. "All other players" does not.</div>
 <!--f:attaques--><h2>Attacks</h2>
 <p>A card marked with the Attack icon hits all other players, as much as possible. Some cards let a player ignore all or part of an Attack aimed at them.</p>`,

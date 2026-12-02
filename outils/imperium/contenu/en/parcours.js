@@ -36,7 +36,7 @@ phrases:{t:'Sentence by sentence, as much as possible',l:'Cards are read literal
  p:[['You treat the whole text as optional, or all of it as mandatory.','Only what follows “may” is optional; everything else is mandatory, as much as possible.']]},
 couts:{t:'Costs',l:'Whatever comes before “to” is a cost, and a cost is never paid by half.',
  p:[['You play a card paying only part of its cost.','Wrong: a mandatory cost is paid in full, otherwise you do not play the card.']]},
-choisir:{t:'Choose, all players, Attacks',l:'Three ways for a card to let you choose, or to affect the others.',
+choisir:{t:'Choose, all players, Attacks',l:'Three things to read on a card: “Choose” (you resolve only one option), “all players” (you included) and the Attack icon (all other players).',
  p:[['You think you are left out of “all players”.','Wrong: “all players” includes you; only “all other players” leaves you out.'],
     ['You resolve two options of a Choose.','Wrong: you resolve only one; if it asks for a payment you cannot make, you must choose another.']]},
 gratuite:{t:'Free Action, gaining an Action',l:'Two exceptions to the count of your 3 Action tokens.',
