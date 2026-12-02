@@ -139,6 +139,10 @@ body:not(.filtre) .tout,body.filtre .une,body:not(.parjeu) .tout.jeu{display:non
 .go::after{content:"→";transition:transform .18s ease}
 .card:hover .go::after{transform:translateX(4px)}
 .date{font-size:.78rem;color:var(--faint)}
+.achat{margin-top:10px;font-size:.8rem;color:var(--faint)}
+.achat span[role=link]{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.achat span[role=link]:hover,.achat span[role=link]:focus-visible{color:var(--accent)}
+
 .mk{--accent:#7db7ef;--c1:#1d3f73;--c2:#0b1830}
 .imp{--accent:#ec7f6d;--c1:#7a2f2a;--c2:#2b1a3a}
 .ae{--accent:#c495f5;--c1:#4b2e7a;--c2:#171329}
@@ -469,6 +473,20 @@ footer p{margin:0 0 6px}
   function W(k){ return (WORDS[lang]||WORDS.en)[k] }
   /* --- dates, badges et tri « à la une » --- */
   function fmt(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString(W("locale"),{day:"numeric",month:"short",year:"numeric"}) }catch(e){ return d } }
+  /* --- « Acheter le jeu chez Ludum » sous chaque carte d'appli, en français seulement (demande de Paul, 02/12/2026).
+     La carte entière est déjà un lien : la ligne est un faux lien (role="link") qui ouvre la boutique sans ouvrir l'appli.
+     Posée ici, et non dans les cartes, pour qu'une carte régénérée par accueil.py la garde. Lien affilié : ?aff=72. --- */
+  var ACHAT={nr:"conquete-affrontement/nemesis-retaliation-12169",pr:"gestion-optimisation/puerto-rico-1897-3455",mk:"narratif-immersif/mage-knight-ultimate-edition-1673",imp:"gestion-optimisation/imperium-antique-1741",ae:"jeux-de-strategie-inities/aeon-s-end-486"};
+  document.querySelectorAll(".card[data-game]").forEach(function(c){
+    var u=ACHAT[c.getAttribute("data-game")], b=c.querySelector(".body"); if(!u||!b||c.querySelector(".achat")) return;
+    var p=document.createElement("div"); p.className="achat fr";
+    p.innerHTML='<span role="link" tabindex="0">Acheter le jeu chez Ludum</span> (lien affilié)';
+    var go=function(ev){ ev.preventDefault(); ev.stopPropagation();
+      try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"clic-achat-accueil-"+c.getAttribute("data-game"),title:"Clic achat accueil",event:true}) }catch(e){}
+      window.open("https://www.ludum.fr/"+u+"?aff=72","_blank","noopener"); };
+    var s=p.firstChild; s.addEventListener("click",go); s.addEventListener("keydown",function(ev){ if(ev.key==="Enter") go(ev) });
+    b.appendChild(p);
+  });
   function decorate(){
     document.querySelectorAll("[data-created]").forEach(function(el){
       /* badge seulement sur ce qui a été ajouté ou mis à jour en dernier sur le site (même date), sinon tout paraît neuf (demande de Paul, 01/12/2026) */

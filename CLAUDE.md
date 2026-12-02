@@ -388,6 +388,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   posées par `commun/soutien.js` dans des `<div data-lrmp-soutien="type">` d'`interface.html` (remplis au chargement) : `ligne-don` sous le marché généré (« Cet outil est gratuit. Offrir un café »),
   `ligne-gamme` sous la liste « Boîtes utilisées » de « Nouveau marché », en français seulement (« Il vous manque une boîte ? Voir la gamme Aeon's End chez Ludum (lien affilié) », table `GAMMES`).
   Clics comptés (`clic-don-ligne-aeons-end`, `clic-achat-gamme-aeons-end`). L'encart après une victoire enregistrée reste.
+- **Accueil : « Acheter le jeu chez Ludum (lien affilié) » sous chaque carte d'appli (proposition 7, texte validé par Paul le 02/12/2026, 16 h 24)**, en français seulement (classe `fr`).
+  La carte étant déjà un lien, la ligne est un faux lien (`role="link"`, touche Entrée) posé par le script d'`index.html` (table `ACHAT` par code de jeu, juste avant `decorate()`) :
+  il ouvre la page produit Ludum avec `?aff=72` sans ouvrir l'appli ; une carte régénérée par `accueil.py` le garde. Clics comptés (`clic-achat-accueil-<code>`). Style `.achat`.
+  **Ajouter un jeu : compléter `ACHAT` d'`index.html` et `JEUX` de `commun/soutien.js`.**
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).
