@@ -1454,6 +1454,7 @@ decompte:{t:'Le décompte',l:'Trois sources de PV, additionnées une fois le der
 /* questions neuves, désignées dans STEPS par ['n', clé] */
 q:{
 but:{q:`D'où viennent les PV, en fin de partie ?`,o:[`Des jetons PV gagnés en expédiant, des PV imprimés sur les bâtiments et des bonus des grands bâtiments occupés`,`Des jetons PV, des Pesos et des barils qui restent`,`Des PV imprimés sur les bâtiments et sur les plantations`],a:0,w:`Trois sources : les jetons PV gagnés en expédiant, les PV imprimés sur vos bâtiments, les bonus de vos grands bâtiments occupés. Pesos et barils ne servent qu'à départager une égalité.`},
+cafe:{q:`Vous êtes le Paysan et vous prenez une plantation de Café. Produira-t-elle à la prochaine phase du Producteur ?`,o:[`Oui, automatiquement`,`Seulement si un ouvrier y est posé d'ici là, en phase du Recruteur, et si vous avez aussi une Brûlerie de Café avec un ouvrier`],a:1,w:`Une plantation seule ne produit pas. Les ouvriers ne se posent qu'en phase du Recruteur (sauf Hôpital, École).`},
 portrait:{q:`Phase du Recruteur. Vous recevez 2 ouvriers. Il reste un demi-cercle libre sur votre Brûlerie de Café et un sur une plantation de Maïs. Où vont-ils ?`,o:[`Un sur chaque demi-cercle libre`,`Un sur la Brûlerie de Café, l'autre sur le Portrait pour plus tard`,`Les deux sur le Portrait, en attendant de construire`],a:0,w:`Un ouvrier ne va sur le Portrait que si plus aucun demi-cercle n'est libre. Ici, deux demi-cercles attendent : chaque ouvrier en prend un.`},
 reste:{q:`Le dernier joueur vient de jouer son personnage. Que reste-t-il à faire avant le tour suivant ?`,o:[`Rien : le joueur à gauche du Gouverneur choisit un personnage`,`Le Gouverneur pose 1 Peso sur chaque personnage non choisi, les cartes reviennent, la carte Gouverneur passe à gauche`,`Chacun prend 1 Peso de la Banque, puis la carte Gouverneur passe à gauche`],a:1,w:`Fin du tour : 1 Peso de la Banque sur chaque personnage non choisi, tout le monde rend sa carte, et la carte Gouverneur passe au joueur de gauche.`},
 plafond:{q:`Vous avez 2 Carrières occupées et vous achetez le Comptoir (coût 5, 2e rangée), sans être le Bâtisseur. Combien payez-vous ?`,o:[`3`,`4`,`5`],a:0,w:`Plafond de 2 Carrières en 2e rangée : vos 2 Carrières comptent, pile sur le plafond. 5 − 2 = 3.`},
@@ -1771,9 +1772,9 @@ const STEPS=[
 {id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]],quiz:[['but',1]]},
 {id:'tour',b:1,pos:1,src:[['tour',[0,1,2,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
 {id:'tour-montre',b:1,pos:13,src:[],lab:'tm'},
-{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['paysan',2]],quiz:[['paysan',0],['paysan',1]]},
+{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['n','cafe']],quiz:[['paysan',0],['paysan',1]]},
 {id:'recruteur',b:1,pos:3,src:[['recruteur',[0,1,2,3]]],ref:[['recruteur',[4]]],html:['recruteur'],cas:[['recruteur',0],['recruteur',1],['n','portrait']],quiz:[['recruteur',0]]},
-{id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],lab:'recruit',cas:[['recruteur',2]],quiz:[['recruteur',1]]},
+{id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],cas:[['recruteur',2]],quiz:[['recruteur',1]]},
 {id:'producteur',b:1,pos:5,src:[['producteur',[0,1,2,3,4]]],ref:[['producteur',[5,6]]],html:['but','producteur'],lab:'prod',cas:[['producteur',0],['producteur',1],['producteur',2]],quiz:[['producteur',0],['producteur',1],['but',2]]},
 {id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
 {id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
@@ -1992,6 +1993,8 @@ if(!ST.vMat){const q=ST.q,mv=(a,b)=>{if(q[a]){q[b]=q[a]}else delete q[b];delete 
  delete q['tuile:q0'];mv('tuile:q1','tuile:q0');delete q['port:c0'];delete q['marches:c0'];mv('marches:c1','marches:c0');
  delete q['bonus:c0'];delete q['bonus:q0'];mv('bonus:q1','bonus:q0');delete q['grands:q0'];delete q['decompte:c1'];delete q['ext1:q1'];delete q['ext2:q1'];
  ['marchand-seul','fin','grands','bonus','decompte-seul'].forEach(id=>delete q[id+':n0']);ST.vMat=1;saveST()}
+/* 02/12/2026 (Paul) : question « plantation de Café » de l'étape paysan réécrite (PARC.q.cafe : il faut aussi la Brûlerie de Café occupée) ; l'ancienne réponse est effacée une fois (ST.vCafe). */
+if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}

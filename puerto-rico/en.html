@@ -1453,6 +1453,7 @@ decompte:{t:'Scoring',l:'Three sources of VP, added up once the last round is ov
 /* new questions, referred to in STEPS as ['n', key] */
 q:{
 but:{q:`Where do VP come from at the end of the game?`,o:[`VP chips earned by shipping, VP printed on Buildings and bonuses of occupied Large Buildings`,`VP chips, plus leftover coins and barrels`,`VP printed on Buildings and on Estates`],a:0,w:`Three sources: VP chips earned by shipping, VP printed on your Buildings, bonuses of your occupied Large Buildings. Coins and barrels only break ties.`},
+cafe:{q:`You are the Planter and take a Coffee Estate. Will it produce in the next Production phase?`,o:[`Yes, automatically`,`Only if a worker is placed on it before then, in a Recruitment phase, and you also have a Coffee Roaster with a worker on it`],a:1,w:`An Estate alone does not produce. Workers are only placed in the Recruitment phase (except with the Hospital or School).`},
 portrait:{q:`Recruitment phase. You receive 2 workers. There is one empty semicircle on your Coffee Roaster and one on a Corn Estate. Where do they go?`,o:[`One on each empty semicircle`,`One on the Coffee Roaster, the other on the Portrait for later`,`Both on the Portrait, until you build`],a:0,w:`A worker goes onto the Portrait only if no semicircle is free. Here two semicircles are waiting: each worker takes one.`},
 reste:{q:`The last player has just played their role. What is left before the next round?`,o:[`Nothing: the player to the Governor's left chooses a role`,`The Governor places 1 coin on each role not chosen, the cards come back, the Governor card passes to the left`,`Everyone takes 1 coin from the Bank, then the Governor card passes to the left`],a:1,w:`End of the round: 1 coin from the Bank on each role not chosen, everyone returns their card, and the Governor card passes to the player on the left.`},
 plafond:{q:`You have 2 occupied Quarries and buy the Office (cost 5, second section) without being the Builder. How much do you pay?`,o:[`3`,`4`,`5`],a:0,w:`Cap of 2 Quarries in the second section: both your Quarries count, exactly at the cap. 5 − 2 = 3.`},
@@ -1770,9 +1771,9 @@ const STEPS=[
 {id:'domaine',b:0,pos:0,src:[['but',[3,4,5]]],cas:[['but',0],['but',1]],quiz:[['but',1]]},
 {id:'tour',b:1,pos:1,src:[['tour',[0,1,2,4]]],cas:[['tour',0]],quiz:[['tour',2]]},
 {id:'tour-montre',b:1,pos:13,src:[],lab:'tm'},
-{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['paysan',2]],quiz:[['paysan',0],['paysan',1]]},
+{id:'paysan',b:1,pos:2,src:[['paysan',[0,1,2,3,6]]],ref:[['paysan',[4,5]]],refh:['paysan'],lab:'plant',cas:[['paysan',0],['paysan',1],['n','cafe']],quiz:[['paysan',0],['paysan',1]]},
 {id:'recruteur',b:1,pos:3,src:[['recruteur',[0,1,2,3]]],ref:[['recruteur',[4]]],html:['recruteur'],cas:[['recruteur',0],['recruteur',1],['n','portrait']],quiz:[['recruteur',0]]},
-{id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],lab:'recruit',cas:[['recruteur',2]],quiz:[['recruteur',1]]},
+{id:'registre',b:1,pos:4,src:[['recruteur',[5,6]]],cas:[['recruteur',2]],quiz:[['recruteur',1]]},
 {id:'producteur',b:1,pos:5,src:[['producteur',[0,1,2,3,4]]],ref:[['producteur',[5,6]]],html:['but','producteur'],lab:'prod',cas:[['producteur',0],['producteur',1],['producteur',2]],quiz:[['producteur',0],['producteur',1],['but',2]]},
 {id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
 {id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
@@ -1991,6 +1992,8 @@ if(!ST.vMat){const q=ST.q,mv=(a,b)=>{if(q[a]){q[b]=q[a]}else delete q[b];delete 
  delete q['tuile:q0'];mv('tuile:q1','tuile:q0');delete q['port:c0'];delete q['marches:c0'];mv('marches:c1','marches:c0');
  delete q['bonus:c0'];delete q['bonus:q0'];mv('bonus:q1','bonus:q0');delete q['grands:q0'];delete q['decompte:c1'];delete q['ext1:q1'];delete q['ext2:q1'];
  ['marchand-seul','fin','grands','bonus','decompte-seul'].forEach(id=>delete q[id+':n0']);ST.vMat=1;saveST()}
+/* 02/12/2026 (Paul) : question « plantation de Café » de l'étape paysan réécrite (PARC.q.cafe : il faut aussi la Brûlerie de Café occupée) ; l'ancienne réponse est effacée une fois (ST.vCafe). */
+if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
