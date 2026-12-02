@@ -103,6 +103,7 @@ e:{
 'sortir-seul':{t:"Getting out, on your own",l:"The Lander is coming. You still have to get on board, and to know who decides when it leaves."},
 'epreuve':{t:"The final test",l:"A whole Round, with no guidance. The result is shown rule by rule, with the steps to review."}
 }};
+PARC.q={deux:{q:`You have performed a first Action and no other tempts you. Can you end your Turn after a single Action?`,o:[`Yes, the second Action is optional`,`No: you must perform 2 Actions; the second may be Pass`,`Yes, by discarding 1 card`],a:1,w:`You must perform 2 Actions. If you want or can perform no other, you perform the Pass Action.`}};
 /*rap*/
 /* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */
 PARC.rap={

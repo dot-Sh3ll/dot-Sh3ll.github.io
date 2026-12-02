@@ -404,6 +404,10 @@ h1{font-weight:700;text-transform:uppercase}
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -416,10 +420,6 @@ h1{font-weight:700;text-transform:uppercase}
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -1363,6 +1363,7 @@ e:{
 'sortir-seul':{t:"Sortir, seul",l:"Le vaisseau arrive. Reste à monter dedans, et à savoir qui décide du départ."},
 'epreuve':{t:"La dernière épreuve",l:"Une manche entière, sans guidage. Le résultat s'affiche règle par règle, avec les étapes à revoir."}
 }};
+PARC.q={deux:{q:`Vous avez fait une première action et aucune autre ne vous tente. Pouvez-vous finir votre tour avec une seule action ?`,o:[`Oui, la seconde action est facultative`,`Non : vous devez faire 2 actions ; la seconde peut être Passer`,`Oui, en défaussant 1 carte`],a:1,w:`Vous devez faire 2 actions. Si vous n'en voulez ou n'en pouvez aucune autre, vous faites l'action Passer.`}};
 /*rap*/
 /* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */
 PARC.rap={
@@ -1856,7 +1857,7 @@ const STEPS=[
 {id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
 {id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['mep-joueurs',1],['mep-complexe',2]]},
 {id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
-{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['actions',0]]},
+{id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['n','deux']]},
 {id:'payer-jouer',de:'deux-actions',b:1,pos:1,src:[['actions',[5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['objets',0]]},
 {id:'explorer',b:1,pos:1,src:[['deplacement',[0,2,3,4]]],ref:[['deplacement',[5,6]]],faq:['deplacement'],cas:[['deplacement',1]],quiz:[['deplacement',0]]},
 {id:'jet-de-bruit',b:1,pos:1,lab:'bruit',src:[['bruit',[0,1,2]]],faq:['bruit'],quiz:[['bruit',1]]},
@@ -1882,7 +1883,7 @@ const STEPS=[
 {id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
 {id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]]],ref:[['plateau',[7]],['bruit',[5]]],faq:['plateau'],quiz:[['plateau',2]]},
-{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles'],quiz:[['salles',0],['salles',1],['salles',2]]},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles']},
 {id:'feu-panne',b:5,pos:8,src:[['marqueurs',[[0,1],2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
 {id:'complexe-seul',b:5,pos:8,src:[],lab:'complexe'},
 {id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2]]],quiz:[['contamination',0]]},
@@ -1905,7 +1906,7 @@ const ALIAS={but:'cadre',manche:'phases',actions:'deux-actions',cartes:'reaction
  /* [i, k] = la phrase k du point i (02/12/2026 : retirer d'une étape ce qu'une étape précédente a déjà dit) */
  phrase=(s,k)=>{const a=s.split('. ');return k<a.length-1?a[k]+'.':a[k]},
  pts=l=>(l||[]).flatMap(([id,ix])=>ix.map(i=>Array.isArray(i)?phrase(O[id].rules[i[0]],i[1]):O[id].rules[i])),
-  qs=(l,k)=>(l||[]).map(([id,i])=>k==='cas'?O[id].cas[i]:O[id].quiz[i]);
+  qs=(l,k)=>(l||[]).map(([id,i])=>id==='n'?PARC.q[i]:k==='cas'?O[id].cas[i]:O[id].quiz[i]);
  const neuf=STEPS.map(s=>{const e=PARC.e[s.id];return {id:s.id,b:s.b,part:PARC.blocs[s.b],t:e.t,lead:e.l,pieges:e.p||[],pos:PARC.pos[s.pos],fig:s.fig,lab:s.lab,
    rules:pts(s.src),ref:pts(s.ref),faq:(s.faq||[]).flatMap(id=>O[id].faq||[]),html:s.html?O[s.html].html:'',cas:qs(s.cas,'cas'),quiz:qs(s.quiz,'quiz')}});
  const hors=['mep-complexe','mep-joueurs','modes'].map(id=>O[id]);CH.length=0;CH.push(...neuf,...hors)}
@@ -1940,6 +1941,8 @@ if(!ST.v3){const V2={'deux-actions':{c:[['actions',0]],q:[['actions',0],['objets
 if(!ST.vSac){const q=ST.q;delete q['evenement:q1'];if(q['evenement:q2']){q['evenement:q1']=q['evenement:q2'];delete q['evenement:q2']}delete q['la-reine:q1'];delete q['la-reine:q2'];ST.vSac=1;saveST()}
 /* 02/12/2026 (Paul) : cas ['cartes',0] (« 2 joueurs ont déjà choisi… combien de cartes ») retiré de l'étape objectif : c'est écrit sur le plateau. Réponse enregistrée supprimée une fois ; pas de question suivante à recopier. */
 if(!ST.vObj){delete ST.q['objectif:c0'];ST.vObj=1;saveST()}
+/* 02/12/2026 (Paul : rien à connaître par cœur de ce que le matériel affiche) : quiz du coût de la rafale (plateau Personnage) remplacé par PARC.q.deux à l'étape deux-actions ; les trois quiz « quelle salle fait quoi » (fiche des salles) retirés de utiliser-salle, qui n'a plus de question et se termine à la lecture ; réponses effacées une fois (ST.vMat2). */
+if(!ST.vMat2){['deux-actions:q0','utiliser-salle:q0','utiliser-salle:q1','utiliser-salle:q2'].forEach(k=>delete ST.q[k]);ST.vMat2=1;saveST()}
 /* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
    e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}
    Couloirs 0, 1, 2 : ceux de la zone d'atterrissage (numéros 1, 2, 4). Couloirs 3, 4 : ceux de la salle découverte (numéros 3, 2). */
@@ -2167,7 +2170,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?`${ok} question${ok>1?'s':''} sur ${all.length} résolue${ok>1?'s':''}, dont ${first} du premier coup.`:'';
- if(((ok===all.length&&all.length)||(!all.length&&ST.fin&&ST.fin[c.id]))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
+ if(((ok===all.length&&all.length)||(!all.length&&(c.lab?ST.fin&&ST.fin[c.id]:!c.hp&&!c.libre)))&&!ST.done[c.id]){ST.done[c.id]=1;saveST();toc();progress()}
  $('#donebox').innerHTML=ST.done[c.id]?`<div class="done-banner">✓ Étape terminée.</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};
 window.addEventListener('hashchange',()=>{const id=ALIAS[location.hash.slice(1)]||location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});

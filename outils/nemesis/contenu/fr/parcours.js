@@ -103,6 +103,7 @@ e:{
 'sortir-seul':{t:"Sortir, seul",l:"Le vaisseau arrive. Reste à monter dedans, et à savoir qui décide du départ."},
 'epreuve':{t:"La dernière épreuve",l:"Une manche entière, sans guidage. Le résultat s'affiche règle par règle, avec les étapes à revoir."}
 }};
+PARC.q={deux:{q:`Vous avez fait une première action et aucune autre ne vous tente. Pouvez-vous finir votre tour avec une seule action ?`,o:[`Oui, la seconde action est facultative`,`Non : vous devez faire 2 actions ; la seconde peut être Passer`,`Oui, en défaussant 1 carte`],a:1,w:`Vous devez faire 2 actions. Si vous n'en voulez ou n'en pouvez aucune autre, vous faites l'action Passer.`}};
 /*rap*/
 /* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */
 PARC.rap={

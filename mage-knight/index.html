@@ -531,6 +531,17 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -579,17 +590,6 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1885,7 +1885,7 @@ c5:{t:"Une Manche entière, sans aide",i:"De la fin d'un tour jusqu'à la Nuit q
   {k:"niveau",q:"Ce même tour, votre Gloire a franchi la ligne du Niveau 2. Quand, et que recevez-vous ?",o:[["À la fin du tour : une Compétence et une Action Avancée, qui va sur le dessus de votre Deck",1,"Le Niveau change en fin de tour ; toute carte gagnée va sur le dessus du Deck."],["Tout de suite : une Action Avancée dans votre main",0,"Le Niveau ne change qu'à la fin du tour, et la carte va sur le dessus du Deck."],["À la Manche suivante : un jeton Commandement",0,"Le jeton Commandement, c'est aux Niveaux impairs ; et le Niveau change en fin de tour."]]},
   {k:"manche",q:"Au début de votre tour suivant, votre Deck est vide ; il vous reste 2 cartes en main.",o:[["Vous choisissez : jouer un tour, ou annoncer la fin de la Manche",1,"L'annonce n'est obligatoire que si votre main est vide aussi."],["Vous mélangez votre défausse pour piocher",0,"On ne remélange jamais sa défausse en cours de Manche."],["Vous devez annoncer la fin de la Manche",0,"Seulement si votre main est vide aussi."]]},
   {k:"manche",q:"Vous annoncez la fin de la Manche.",o:[["Vous ne jouez pas ; chaque autre joueur joue un dernier tour",1,"L'annonce remplace tout votre tour, fin de tour comprise."],["Vous jouez votre tour, puis chacun joue un dernier tour",0,"L'annonce remplace votre tour."],["La Manche s'arrête aussitôt pour tous",0,"Chaque autre joueur joue encore un dernier tour."]]},
-  {k:"nuit",q:"La Nuit commence. Vous voulez entrer dans une Forêt, puis payer l'effet amélioré d'une carte verte avec le dé or de la Source.",o:[["La Forêt coûte 5, et le dé or ne sert à rien",1,"La Nuit, la Forêt coûte 5 au lieu de 3, et l'or est inutilisable."],["La Forêt coûte 3, et l'or remplace le vert",0,"La Nuit, la Forêt coûte 5, et l'or ne sert plus."],["La Forêt coûte 5, et l'or remplace le vert",0,"La Nuit, l'or est inutilisable, d'où qu'il vienne."]]}]},
+  {k:"nuit",q:"La Nuit commence. Vous voulez entrer dans une Forêt, puis payer l'effet amélioré d'une carte verte avec le dé or de la Source. Coûts de terrain : la Forêt coûte 3 le Jour, 5 la Nuit.",o:[["La Forêt coûte 5, et le dé or ne sert à rien",1,"La Nuit, la Forêt coûte 5 au lieu de 3, et l'or est inutilisable."],["La Forêt coûte 3, et l'or remplace le vert",0,"La Nuit, la Forêt coûte 5, et l'or ne sert plus."],["La Forêt coûte 5, et l'or remplace le vert",0,"La Nuit, l'or est inutilisable, d'où qu'il vienne."]]}]},
 c7:{t:"Sur la carte, sans aide",i:"Une Forteresse, une Tour de Mage, un Donjon, un Antre : cinq moments sur la carte.",bravo:"Cinq lieux, aucune erreur.",
  b:{assaut:["Donner l'assaut à une Forteresse","assaut"],sort:["Payer un Sort amélioré","lancer-sort"],aventure:["Donjon et Antre","antre-donjon"]},
  pas:[{k:"assaut",q:"Vous entrez dans une Forteresse non conquise. Le jeton de la garnison ne porte pas la capacité Fortifié. En phase 1, votre Attaque à Distance 4 atteint-elle son Armure de 3 ?",o:[["Non : les défenseurs d'un site fortifié sont toujours Fortifiés, seul le Siège compte",1,"Gardez cette Attaque pour la phase 4."],["Oui : 4 contre 3",0,"Les défenseurs d'un site fortifié sont toujours Fortifiés : en phase 1, seul le Siège les touche."],["Oui, mais divisée par deux",0,"Elle ne compte pas du tout en phase 1 : seul le Siège touche un ennemi Fortifié."]]},
@@ -1925,7 +1925,7 @@ PARC.l4={
    {k:"fin",q:"Autre tour : vous le finissez sur une Mine bleue. Vous avez joué 3 cartes, il vous en reste 2 en main, votre Limite de cartes en main est de 5.",o:[["Un Cristal bleu, les 3 cartes jouées en défausse, puis vous piochez 3 cartes",1,"La Mine passe avant la pioche ; vous piochez jusqu'à votre Limite."],["Vous piochez 5 cartes, puis le Cristal",0,"On pioche jusqu'à la Limite, après l'effet de la Mine."],["Vous défaussez toute votre main et piochez 5 cartes",0,"Seules les cartes jouées partent en défausse."]]},
    {k:"repos",q:"Tour suivant, aucun ennemi en vue. Votre main : 2 Blessures et 3 autres cartes. Vous vous Reposez.",o:[["Vous défaussez une carte autre que Blessure, et les 2 Blessures si vous voulez",1,"C'est un Repos Standard."],["Vous défaussez une seule Blessure",0,"Ça, c'est le Repos Prolongé, avec une main de Blessures seulement."],["Vous retirez les 2 Blessures du jeu",0,"Elles vont dans votre défausse et reviendront."]]},
    {k:"manche",q:"Plus tard, au début de votre tour : Deck vide, et plus aucune carte en main.",o:[["Vous devez annoncer la fin de la Manche",1,"Deck vide et main vide : l'annonce est obligatoire."],["Vous choisissez : jouer ou annoncer",0,"Le choix n'existe que s'il vous reste des cartes en main."],["Vous mélangez votre défausse",0,"Jamais avant la fin de la Manche."]]},
-   {k:"nuit",q:"La Nuit tombe. Un Désert vous sépare d'une Tour de Mage non conquise.",o:[["Le Désert coûte 3, et la garnison de la Tour reste cachée jusqu'à l'assaut",1,"La Nuit, le Désert coûte 3 au lieu de 5, et les garnisons ne se révèlent plus par simple voisinage."],["Le Désert coûte 5, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, c'est l'inverse : 3 pour le Désert, garnison cachée."],["Le Désert coûte 3, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, la garnison reste cachée jusqu'à l'assaut."]]}]}};
+   {k:"nuit",q:"La Nuit tombe. Un Désert vous sépare d'une Tour de Mage non conquise. Coûts de terrain : le Désert coûte 5 le Jour, 3 la Nuit.",o:[["Le Désert coûte 3, et la garnison de la Tour reste cachée jusqu'à l'assaut",1,"La Nuit, le Désert coûte 3 au lieu de 5, et les garnisons ne se révèlent plus par simple voisinage."],["Le Désert coûte 5, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, c'est l'inverse : 3 pour le Désert, garnison cachée."],["Le Désert coûte 3, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, la garnison reste cachée jusqu'à l'assaut."]]}]}};
 /*rap*/
 /* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/mage-knight.txt, ne pas modifier ici */
 PARC.rap={
