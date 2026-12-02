@@ -203,11 +203,14 @@ function labGuided(){
     else if(!G.win)ko('Les Tentes répondent à un événement : « quand vous jouez une Région ». Elles s\'épuisent juste après avoir joué une Région, pas avant, ni après avoir fait autre chose.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('Vous posez un jeton Épuisé sur les Tentes : 1 Population de plus. La capacité répondait à la Région que vous venez de jouer.')}}
   function draw(){
+    /* cartes dessinées (carteJ, page.html) : le bouton de chaque carte est dans la carte */
+    const N=PARC.tb.n,cle=(n,k)=>Object.keys(N).find(x=>N[x]===n&&x!=='carte')||({conq:'conquete',prog:'progres',ins:'ins',reg:'region',vas:'vassal'})[k]||n,jouable=G.ph==='act'&&!G.sub;
     box.innerHTML=`
     <div class="row gstat"><span>Actions : <b>${G.a}</b></span><span>Jetons Épuisé : <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck : <b>${G.deck}</b> cartes</span></div>
-    <p><b>En jeu :</b> ${G.play.join(', ')}${G.tent?' (Tentes épuisées)':''}<br><b>En main :</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'aucune carte'}<br>
+        <div class="nd-z" style="margin:8px 0"><span class="nd-l">En jeu</span><div class="cjs">${G.play.map(n=>carteJ({n:cle(n),nom:n,ep:G.tent&&cle(n)==='tentes'},cle(n)==='tentes'&&jouable?`<button type="button" data-gt>${PARC.tb.epuiser}</button>`:'')).join('')}</div></div>
+    <div class="nd-z" style="margin:8px 0"><span class="nd-l">En main</span><div class="cjs">${G.hand.length?G.hand.map((c,i)=>carteJ({n:cle(c.n,c.k),nom:c.n},jouable?`<button type="button" data-gj="${i}">${PARC.tb.jouer}</button>`:'')).join(''):PARC.tb.aucune}</div></div>
+    <p>
     <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la Région.</p>
-    <div class="nd-txt"><b>Texte des cartes</b><ul>${TXT.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join('')}</ul></div>
     <div class="out ${G.cls}" style="margin-top:10px">${G.msg}</div><div class="row" id="gbtn" style="margin-top:10px"></div>`;
     const add=(l,f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(k)b.className=k;b.onclick=()=>{f();draw()};$('#gbtn').append(b)};
     if(G.ph==='order'){
@@ -216,7 +219,7 @@ function labGuided(){
       add('Pacification',()=>ko('Vous ne renverriez que 2 Instabilités et vous perdriez tout le reste de votre tour. Gardez cet ordre pour une main noyée sous les Instabilités.'))}
     else if(G.ph==='act'){
       if(G.sub)G.sub.forEach(([l,f])=>add(l,f));
-      else{G.hand.forEach((c,i)=>add('Jouer : '+c.n,()=>play(i)));add('Épuiser les Tentes',tentes);
+      else{$$('[data-gj]',box).forEach(b=>b.onclick=()=>{play(+b.dataset.gj);draw()});$$('[data-gt]',box).forEach(b=>b.onclick=()=>{tentes();draw()});
         add('Terminer mes actions',()=>{G.ph='c1';G.win=false;info('Nettoyage, étape 1 : vous ajoutez 1 Progrès sur une carte du Marché. D\'où vient ce jeton ?')},'pri')}}
     else if(G.ph==='c1'){
       add('Du stock',()=>{G.civ++;G.a=3;G.e=5;G.tent=false;G.ph='c3';ok('Exact, toujours du stock. Vous le posez sur le Civilisé. Étape 2 : vos jetons reviennent, 3 Actions et 5 Épuisé. Étape 3 : que défaussez-vous ?')},'pri');

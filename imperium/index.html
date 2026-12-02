@@ -183,6 +183,12 @@ nav li.tpart button:hover{background:var(--sunk)}nav li.tpart .pn{text-transform
 .nd-r{color:#fff;border-radius:6px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;font-size:12px}.nd-r b{font-size:20px;line-height:1}
 .nd-z{display:flex;gap:8px;align-items:flex-start}.nd-l{flex:none;width:72px;font-size:12px;color:var(--muted);padding-top:6px}
 .nd-cs{display:flex;flex-wrap:wrap;gap:6px}
+.cjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;flex:1;min-width:0}
+.cj{border:1px solid var(--line);border-top:9px solid var(--muted);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;font-weight:400}
+.cj.k-reg{border-top-color:var(--reg)}.cj.k-tra{border-top-color:var(--tra)}.cj.k-civ{border-top-color:var(--civ)}.cj.k-vas{border-top-color:var(--vas)}.cj.k-ins{border-top-color:var(--ins)}.cj.k-ren{border-top-color:var(--ren)}
+.cj-n{font-family:var(--display);font-weight:700;font-size:16.5px}.cj-t,.cj-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.cj-l{margin-top:4px}
+.cj-x{margin:0}.cj-q{color:var(--muted);font-size:13px}.cj-o{margin:0;padding-left:16px}.cj-o li{margin:1px 0}.cj-m{font-size:12.5px;background:var(--sunk);border-radius:4px;padding:1px 6px;align-self:flex-start;margin-top:3px}.cj-e{background:var(--vas);color:#fff}
+.cj button{margin-top:auto;width:100%}.cj .cj-m+button,.cj .cj-x+button,.cj .cj-o+button{margin-top:8px}
 .nd-txt{margin:8px 0 0;padding:8px 12px;background:var(--sunk);border-radius:6px;font-size:14px;line-height:1.45}.nd-txt ul{margin:4px 0 0;padding:0;list-style:none}.nd-txt li{margin:3px 0}.nd-txt p{margin:6px 0 0;color:var(--muted);font-size:13px}
 .nd-c{position:relative;color:#fff;border-radius:6px;padding:5px 8px;min-width:74px;font-weight:700;display:flex;flex-direction:column;gap:2px}
 .nd-c small{font-weight:400;font-size:11px;opacity:.95}.nd-c .nd-sous{background:rgba(0,0,0,.25);border-radius:3px;padding:0 4px}
@@ -1133,11 +1139,11 @@ tm:{t:'Un tour complet, pas à pas',h:'Vous ne décidez rien : faites avancer le
   ['Nettoyage, étape 1','Vous posez 1 Progrès du stock sur une carte du Marché : ici, la carte Civilisé.'],
   ['Nettoyage, étapes 2 et 3','Vos 3 jetons Action et vos 5 jetons Épuisé reviennent sur votre carte État. Vous gardez les 2 cartes qu\'il vous reste en main.'],
   ['Nettoyage, étape 4, et le mélange','Vous piochez les 2 cartes de votre deck ; il en faut 3. Deck vide : la première carte de votre pioche Nation va dans votre défausse, un jeton Épuisé sur la pioche Nation en témoin. Vous mélangez votre défausse et piochez la dernière carte. Au joueur suivant.']]},
-tb:{txtT:'Ce que font ces cartes',txtG:'Les cartes nommées seulement par leur catégorie (Région, Vassal, Tradition, Civilisé) et les « ? » sont des cartes quelconques : leur texte ne compte pas ici.',txt:{tentes:'Épuiser : quand vous jouez une Région, épuisez cette carte pour gagner 1 Population.',carpates:'Région. Gagnez 1 Population. Vous POUVEZ réserver 1 carte.',conquete:'Choisir : payez 2 Population pour acquérir une Région ou un Vassal, OU payez 3 Population pour innover en Région ou Vassal.',progres:'Choisir : payez 3 Matériaux pour acquérir une Tradition ou un Civilisé, OU payez 5 Matériaux pour innover en Tradition ou Civilisé.',ins:'Choisir : payez 1 Population OU défaussez 2 cartes OU payez 3 Matériaux. Si vous le faites, renvoyez cette carte dans la pile Instabilités.'},etat:'Carte État',barbare:'Barbare',action:'Actions',epuise:'Épuisé',res:['Mat.','Pop.','Prog.'],jeu:'En jeu',main:'Main',deck:'Deck',def:'Défausse',nat:'Pioche Nation',marche:'Marché',ins:'Instab.',vide:'—',
+tb:{effet:'Effet',quelc:'Carte quelconque : son texte ne compte pas ici.',epuisee:'Épuisée ce tour',type:{carpates:'Région'},jouer:'Jouer',epuiser:'Épuiser',aucune:'aucune carte',txtT:'Ce que font ces cartes',txtG:'Les cartes nommées seulement par leur catégorie (Région, Vassal, Tradition, Civilisé) et les « ? » sont des cartes quelconques : leur texte ne compte pas ici.',txt:{tentes:'Épuiser : quand vous jouez une Région, épuisez cette carte pour gagner 1 Population.',carpates:'Gagnez 1 Population. Vous POUVEZ réserver 1 carte.',conquete:'Choisir : payez 2 Population pour acquérir une Région ou un Vassal, OU payez 3 Population pour innover en Région ou Vassal.',progres:'Choisir : payez 3 Matériaux pour acquérir une Tradition ou un Civilisé, OU payez 5 Matériaux pour innover en Tradition ou Civilisé.',ins:'Choisir : payez 1 Population OU défaussez 2 cartes OU payez 3 Matériaux. Si vous le faites, renvoyez cette carte dans la pile Instabilités.'},etat:'Carte État',barbare:'Barbare',action:'Actions',epuise:'Épuisé',res:['Mat.','Pop.','Prog.'],jeu:'En jeu',main:'Main',deck:'Deck',def:'Défausse',nat:'Pioche Nation',marche:'Marché',ins:'Instab.',vide:'—',
  alt:'Votre nation : la carte État et ses jetons, votre réserve, vos cartes en jeu et en main, vos piles, puis le Marché',leg:'Jeton doré : un jeton Action ; jeton bleu : un jeton Épuisé ; une carte en jeu marquée d\'un jeton bleu est Épuisée. Au Marché, « Instab. » : une Instabilité dessous ; les pastilles : les Progrès posés.',
  cat:{reg:'Région',tra:'Tradition',civ:'Civilisé',vas:'Vassal',ren:'Renommée'},sous:'Dessous :',unMat:'1 Matériau posé',slots:'Deux emplacements de la pioche Principale, puis Civilisé, Tradition, Région.',
  n:{tentes:'Tentes',carpates:'Carpates',conquete:'Conquête',progres:'Progrès',ins:'Instabilités',region:'Région',vassal:'Vassal',tradition:'Tradition',civilise:'Civilisé',carte:'?'},
- cc:{conquete:'tra',progres:'tra',ins:'ins',region:'reg',carpates:'reg',carte:'x'}},
+ cc:{tentes:'reg',conquete:'tra',progres:'tra',ins:'ins',region:'reg',carpates:'reg',vassal:'vas',tradition:'tra',civilise:'civ',carte:'x'}},
 sc:{pas:'Moment {n} sur {t}',non:'Non.',suite:'Continuer',voir:'Voir le bilan',re:'Recommencer',revoir:'Revoir « {t} »',revoir2:'Regardez les lignes marquées ✗, puis recommencez : un passage sans erreur termine cette étape.'},
 cs:{
  c3:{t:'À vous : six textes de carte, sans guidage',h:'Pour chaque carte, dites ce que la règle impose. Votre réserve est indiquée sous la carte.',bravo:'Six cartes lues sans erreur : vous savez résoudre un texte.',
@@ -1347,18 +1353,27 @@ IMP=(()=>{
  return {build,start,fin,rate,S,steps}})();
 /* ---------- dessins : votre nation (carte État et jetons, réserve, cartes en jeu et en main, piles) et le Marché ----------
    e = {etat, a, ep, res:[Mat, Pop, Prog], jeu:[{n, ep, r, s}], main:[noms], deck, def, nat, tem, mk:[{c, n, i, p}], hl} ; hl : 'etat', 'res', 'jeu', 'main', 'piles' ou 'mk2' (emplacement 2 du Marché) */
+/* carte dessinée comme dans Mage Knight (demande de Paul, 02/12/2026) : bandeau de couleur, nom, libellé, texte, bouton éventuel.
+   c = {n: clé de PARC.tb.n, nom?, c?: catégorie, ep?, r?, s?} ; btn = HTML d'un bouton */
+function carteJ(c,btn){const T=PARC.tb,N=k=>T.n[k]||k,t=T.txt&&T.txt[c.n],cat=c.c||T.cc[c.n]||'x';let corps='';
+ if(t){const m=t.match(/^([^ :]+) ?: ([\s\S]+)$/),lab=m?m[1]:T.effet;let txt=m?m[2]:t,fin='';const o=txt.split(/ (?:OU|OR) /);
+  if(o.length>1){const d=o[o.length-1],i=d.indexOf('. ');if(i>0){fin=d.slice(i+2);o[o.length-1]=d.slice(0,i)}}
+  corps=`<span class="cj-l">${lab}</span>`+(o.length>1?`<ul class="cj-o">${o.map(p=>`<li>${p.replace(/[.,]$/,'')}</li>`).join('')}</ul>${fin?`<p class="cj-x">${fin}</p>`:''}`:`<p class="cj-x">${txt}</p>`)}
+ else if(['region','vassal','tradition','civilise','carte'].includes(c.n))corps=`<p class="cj-x cj-q">${T.quelc}</p>`;
+ return `<div class="cj k-${cat}${c.ep?' ep':''}"><span class="cj-n">${c.nom||N(c.n)}</span>${T.type&&T.type[c.n]?`<span class="cj-t">${T.type[c.n]}</span>`:''}${corps}${c.r?`<span class="cj-m">${c.r}</span>`:''}${c.s?`<span class="cj-m">${T.sous} ${N(c.s)}</span>`:''}${c.ep?`<span class="cj-m cj-e">${T.epuisee}</span>`:''}${btn||''}</div>`}
+window.carteJ=carteJ;
 function nationD(e){const T=PARC.tb,N=k=>T.n[k]||k,hl=k=>e.hl===k?' hl':'',tok=(n,c)=>`<span class="nd-tk ${c}">${'<i></i>'.repeat(n)}</span>`;
  const card=c=>`<span class="nd-c c-${c.c||'reg'}-b${c.ep?' nd-ep':''}">${N(c.n)}${c.r?`<small>${c.r}</small>`:''}${c.s?`<small class="nd-sous">${T.sous} ${N(c.s)}</small>`:''}</span>`;
- const zone=(k,l,h)=>`<div class="nd-z${hl(k)}"><span class="nd-l">${l}</span><div class="nd-cs">${h||`<span class="nd-v">${T.vide}</span>`}</div></div>`;
+ const zone=(k,l,h)=>`<div class="nd-z${hl(k)}"><span class="nd-l">${l}</span><div class="nd-cs cjs">${h||`<span class="nd-v">${T.vide}</span>`}</div></div>`;
  let h=`<div class="nd" role="img" aria-label="${T.alt}">`;
  if(e.jeu||e.main){h+=`<div class="nd-r1"><div class="nd-etat${hl('etat')}"><b>${T.etat}</b><span class="nd-bar">${T.barbare}</span><span class="nd-row">${T.action} ${tok(e.a,'a')}</span><span class="nd-row">${T.epuise} ${tok(e.ep,'e')}</span></div>`
   +`<div class="nd-res${hl('res')}">${['mat','pop','prog'].map((k,i)=>`<span class="nd-r c-${k}"><b>${e.res[i]}</b>${T.res[i]}</span>`).join('')}</div></div>`;
-  h+=zone('jeu',T.jeu,(e.jeu||[]).map(card).join(''))+zone('main',T.main,(e.main||[]).map(n=>card(typeof n==='string'?{n,c:T.cc[n]||'tra'}:n)).join(''));
+  h+=zone('jeu',T.jeu,(e.jeu||[]).map(c=>carteJ(c)).join(''))+zone('main',T.main,(e.main||[]).map(n=>carteJ(typeof n==='string'?{n}:n)).join(''));
   h+=`<div class="nd-piles${hl('piles')}"><span>${T.deck} <b>${e.deck}</b></span><span>${T.def} <b>${e.def}</b></span><span>${T.nat} <b>${e.nat}</b>${e.tem?` ${tok(e.tem,'e')}`:''}</span></div>`}
  if(e.mk)h+=`<div class="nd-z nd-mkz"><span class="nd-l">${T.marche}</span><div class="nd-mk">${e.mk.map((m,i)=>`<span class="nd-m${e.hl==='mk'+i?' hl':''}${m?'':' nd-mv'}">${m?`<i class="c-${m.c}">${T.cat[m.c]}</i><b>${N(m.n)}</b>${m.p?`<em>${'●'.repeat(m.p)}</em>`:''}${m.i?`<u>${T.ins}</u>`:''}`:T.vide}</span>`).join('')}</div><span class="nd-slots">${T.slots}</span></div>`;
  /* texte des cartes nommées, toujours visible sous le dessin (demande de Paul, 02/12/2026 : sans lui, l'exercice se fait à l'aveugle) */
  const noms=[...(e.jeu||[]).flatMap(c=>[c.n,c.s]),...(e.main||[]).map(n=>typeof n==='string'?n:n.n)].filter(Boolean),vus=[...new Set(noms)].filter(k=>T.txt&&T.txt[k]),gen=noms.some(k=>['region','vassal','tradition','civilise','carte'].includes(k));
- return h+`<p class="nd-leg">${T.leg}</p></div>`+(vus.length?`<div class="nd-txt"><b>${T.txtT}</b><ul>${vus.map(k=>`<li><b>${N(k)}.</b> ${T.txt[k]}</li>`).join('')}</ul>${gen?`<p>${T.txtG}</p>`:''}</div>`:'')}
+ return h+`<p class="nd-leg">${T.leg}</p></div>`}
 const cp=(e,f)=>{const x=JSON.parse(JSON.stringify(e));f(x);return x};
 const MK0=[{c:'vas',n:'vassal',i:1},{c:'tra',n:'tradition',i:1},{c:'civ',n:'civilise',i:1,p:1},{c:'tra',n:'tradition',i:1},{c:'reg',n:'region'}];
 /* le tour montré (2.2) : un état par pas de PARC.tm */
@@ -1623,11 +1638,14 @@ function labGuided(){
     else if(!G.win)ko('Les Tentes répondent à un événement : « quand vous jouez une Région ». Elles s\'épuisent juste après avoir joué une Région, pas avant, ni après avoir fait autre chose.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('Vous posez un jeton Épuisé sur les Tentes : 1 Population de plus. La capacité répondait à la Région que vous venez de jouer.')}}
   function draw(){
+    /* cartes dessinées (carteJ, page.html) : le bouton de chaque carte est dans la carte */
+    const N=PARC.tb.n,cle=(n,k)=>Object.keys(N).find(x=>N[x]===n&&x!=='carte')||({conq:'conquete',prog:'progres',ins:'ins',reg:'region',vas:'vassal'})[k]||n,jouable=G.ph==='act'&&!G.sub;
     box.innerHTML=`
     <div class="row gstat"><span>Actions : <b>${G.a}</b></span><span>Jetons Épuisé : <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck : <b>${G.deck}</b> cartes</span></div>
-    <p><b>En jeu :</b> ${G.play.join(', ')}${G.tent?' (Tentes épuisées)':''}<br><b>En main :</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'aucune carte'}<br>
+        <div class="nd-z" style="margin:8px 0"><span class="nd-l">En jeu</span><div class="cjs">${G.play.map(n=>carteJ({n:cle(n),nom:n,ep:G.tent&&cle(n)==='tentes'},cle(n)==='tentes'&&jouable?`<button type="button" data-gt>${PARC.tb.epuiser}</button>`:'')).join('')}</div></div>
+    <div class="nd-z" style="margin:8px 0"><span class="nd-l">En main</span><div class="cjs">${G.hand.length?G.hand.map((c,i)=>carteJ({n:cle(c.n,c.k),nom:c.n},jouable?`<button type="button" data-gj="${i}">${PARC.tb.jouer}</button>`:'')).join(''):PARC.tb.aucune}</div></div>
+    <p>
     <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la Région.</p>
-    <div class="nd-txt"><b>Texte des cartes</b><ul>${TXT.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join('')}</ul></div>
     <div class="out ${G.cls}" style="margin-top:10px">${G.msg}</div><div class="row" id="gbtn" style="margin-top:10px"></div>`;
     const add=(l,f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(k)b.className=k;b.onclick=()=>{f();draw()};$('#gbtn').append(b)};
     if(G.ph==='order'){
@@ -1636,7 +1654,7 @@ function labGuided(){
       add('Pacification',()=>ko('Vous ne renverriez que 2 Instabilités et vous perdriez tout le reste de votre tour. Gardez cet ordre pour une main noyée sous les Instabilités.'))}
     else if(G.ph==='act'){
       if(G.sub)G.sub.forEach(([l,f])=>add(l,f));
-      else{G.hand.forEach((c,i)=>add('Jouer : '+c.n,()=>play(i)));add('Épuiser les Tentes',tentes);
+      else{$$('[data-gj]',box).forEach(b=>b.onclick=()=>{play(+b.dataset.gj);draw()});$$('[data-gt]',box).forEach(b=>b.onclick=()=>{tentes();draw()});
         add('Terminer mes actions',()=>{G.ph='c1';G.win=false;info('Nettoyage, étape 1 : vous ajoutez 1 Progrès sur une carte du Marché. D\'où vient ce jeton ?')},'pri')}}
     else if(G.ph==='c1'){
       add('Du stock',()=>{G.civ++;G.a=3;G.e=5;G.tent=false;G.ph='c3';ok('Exact, toujours du stock. Vous le posez sur le Civilisé. Étape 2 : vos jetons reviennent, 3 Actions et 5 Épuisé. Étape 3 : que défaussez-vous ?')},'pri');

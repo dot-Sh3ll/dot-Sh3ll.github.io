@@ -203,11 +203,14 @@ function labGuided(){
     else if(!G.win)ko('The Tents respond to an event: "when you play a Region". They are exhausted right after playing a Region, not before, nor after doing something else.');
     else{G.e--;G.tent=true;G.pop++;G.win=false;ok('You place an Exhaust token on the Tents: 1 more Population. The ability responded to the Region you just played.')}}
   function draw(){
+    /* cartes dessinées (carteJ, page.html) : le bouton de chaque carte est dans la carte */
+    const N=PARC.tb.n,cle=(n,k)=>Object.keys(N).find(x=>N[x]===n&&x!=='carte')||({conq:'conquete',prog:'progres',ins:'ins',reg:'region',vas:'vassal'})[k]||n,jouable=G.ph==='act'&&!G.sub;
     box.innerHTML=`
     <div class="row gstat"><span>Actions: <b>${G.a}</b></span><span>Exhaust tokens: <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck: <b>${G.deck}</b> cards</span></div>
-    <p><b>In play:</b> ${G.play.join(', ')}${G.tent?' (Tents exhausted)':''}<br><b>In hand:</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'no cards'}<br>
+        <div class="nd-z" style="margin:8px 0"><span class="nd-l">In play</span><div class="cjs">${G.play.map(n=>carteJ({n:cle(n),nom:n,ep:G.tent&&cle(n)==='tentes'},cle(n)==='tentes'&&jouable?`<button type="button" data-gt>${PARC.tb.epuiser}</button>`:'')).join('')}</div></div>
+    <div class="nd-z" style="margin:8px 0"><span class="nd-l">In hand</span><div class="cjs">${G.hand.length?G.hand.map((c,i)=>carteJ({n:cle(c.n,c.k),nom:c.n},jouable?`<button type="button" data-gj="${i}">${PARC.tb.jouer}</button>`:'')).join(''):PARC.tb.aucune}</div></div>
+    <p>
     <b>Market:</b> Tributary, Uncivilised, Civilised (${G.civ} Progress on it), Uncivilised, Region. An Unrest under each card except the Region.</p>
-    <div class="nd-txt"><b>Card text</b><ul>${TXT.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join('')}</ul></div>
     <div class="out ${G.cls}" style="margin-top:10px">${G.msg}</div><div class="row" id="gbtn" style="margin-top:10px"></div>`;
     const add=(l,f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(k)b.className=k;b.onclick=()=>{f();draw()};$('#gbtn').append(b)};
     if(G.ph==='order'){
@@ -216,7 +219,7 @@ function labGuided(){
       add('Revolt',()=>ko('You would only return 2 Unrest and lose the rest of your turn. Keep this order for a hand drowning in Unrest.'))}
     else if(G.ph==='act'){
       if(G.sub)G.sub.forEach(([l,f])=>add(l,f));
-      else{G.hand.forEach((c,i)=>add('Play: '+c.n,()=>play(i)));add('Exhaust the Tents',tentes);
+      else{$$('[data-gj]',box).forEach(b=>b.onclick=()=>{play(+b.dataset.gj);draw()});$$('[data-gt]',box).forEach(b=>b.onclick=()=>{tentes();draw()});
         add('End my actions',()=>{G.ph='c1';G.win=false;info('Cleanup, step 1: you add 1 Progress onto a Market card. Where does this token come from?')},'pri')}}
     else if(G.ph==='c1'){
       add('From the supply',()=>{G.civ++;G.a=3;G.e=5;G.tent=false;G.ph='c3';ok('Right, always from the supply. You place it on the Civilised card. Step 2: your tokens come back, 3 Actions and 5 Exhaust. Step 3: what do you discard?')},'pri');
