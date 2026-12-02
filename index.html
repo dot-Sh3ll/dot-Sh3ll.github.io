@@ -469,14 +469,14 @@ footer p{margin:0 0 6px}
   function W(k){ return (WORDS[lang]||WORDS.en)[k] }
   /* --- dates, badges et tri « à la une » --- */
   function fmt(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString(W("locale"),{day:"numeric",month:"short",year:"numeric"}) }catch(e){ return d } }
-  /* --- « Acheter le jeu chez Ludum » sous chaque carte d'appli, en français seulement (demande de Paul, 02/12/2026).
+  /* --- « Acheter le jeu sur Ludum » sous chaque carte d'appli, en français seulement (demande de Paul, 02/12/2026).
      La carte entière est déjà un lien : la ligne est un faux lien (role="link") qui ouvre la boutique sans ouvrir l'appli.
      Posée ici, et non dans les cartes, pour qu'une carte régénérée par accueil.py la garde. Lien affilié : ?aff=72. --- */
   var ACHAT={nr:"conquete-affrontement/nemesis-retaliation-12169",pr:"gestion-optimisation/puerto-rico-1897-3455",mk:"narratif-immersif/mage-knight-ultimate-edition-1673",imp:"gestion-optimisation/imperium-antique-1741",ae:"jeux-de-strategie-inities/aeon-s-end-486"};
   document.querySelectorAll(".card[data-game]").forEach(function(c){
     var u=ACHAT[c.getAttribute("data-game")], b=c.querySelector(".body"); if(!u||!b||c.querySelector(".achat")) return;
     var p=document.createElement("div"); p.className="achat fr";
-    p.innerHTML='<span role="link" tabindex="0">Acheter le jeu chez Ludum</span> (lien affilié)';
+    p.innerHTML='<span role="link" tabindex="0">Acheter le jeu sur Ludum</span> (lien affilié)';
     var go=function(ev){ ev.preventDefault(); ev.stopPropagation();
       try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"clic-achat-accueil-"+c.getAttribute("data-game"),title:"Clic achat accueil",event:true}) }catch(e){}
       window.open("https://www.ludum.fr/"+u+"?aff=72","_blank","noopener"); };

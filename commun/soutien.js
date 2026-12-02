@@ -3,7 +3,7 @@
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
      'fin'     : encart compact dans le sommaire d'« Apprendre », entre la progression et la recherche, une fois tout le parcours terminé ;
-     'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu chez Ludum, en français seulement).
+     'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu sur Ludum, en français seulement).
    Les pages posent <div data-lrmp-soutien="type"></div> : il est rempli au chargement et à chaque nouvel affichage (MutationObserver).
    Rien n'est enregistré dans le navigateur. Chaque clic est compté par GoatCounter (événement « clic-<quoi>-<jeu> »). */
 (function(){
@@ -26,7 +26,7 @@
     epreuve:['Ce tutoriel vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     fin:'Bravo ! Tutoriel terminé \uD83D\uDD25<br>Il vous a été utile ?',
     partie:['Ce compagnon vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
-    don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} chez Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} chez Ludum',
+    don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} sur Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} sur Ludum',
     affilie:'Lien affilié : en achetant par ce lien, vous soutenez mon travail. Ludum me reverse une commission sur votre achat.'
   };
   var jeu=location.pathname.split('/').filter(Boolean)[0]||'';

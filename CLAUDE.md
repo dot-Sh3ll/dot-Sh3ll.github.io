@@ -373,7 +373,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   (les pages posent `<div data-lrmp-soutien="type"></div>`, rempli par le script au chargement puis à chaque nouvel affichage par un `MutationObserver` : le script est chargé en différé, donc **ne pas appeler `lrmpSoutien()` dans un rendu, il n'existe pas encore au premier affichage** ; `window.lrmpSoutien(type)` rend le HTML ; textes FR et EN, lien Ko-fi, table `JEUX` des pages produit Ludum, suffixe affilié `?aff=72` ; chargé par `<!--COMMUN:soutien.js-->`
   dans les cinq `page.html`, dans le cache de `sw.py`) + section « soutien » de `commun/composants.css` (`.lrmp-soutien`, couleur `--app-accent`).
   `'epreuve'` : sous le bilan de l'épreuve finale **réussie** (Nemesis, Puerto Rico, Imperium : `id==='epreuve'` dans `suiteLab` / `suite` ; Mage Knight : `dcHtml`, `id==='ep'`) :
-  « Ce tutoriel vous a servi ? », bouton « Offrir un café », puis **en français seulement** « Il vous manque la boîte ? » + « Acheter <jeu> chez Ludum » (`rel="sponsored"`)
+  « Ce tutoriel vous a servi ? », bouton « Offrir un café », puis **en français seulement** « Il vous manque la boîte ? » + « Acheter <jeu> sur Ludum » (`rel="sponsored"`)
   et la mention « Lien affilié : en achetant par ce lien, vous soutenez mon travail. Ludum me reverse une commission sur votre achat. » (formule demandée par Paul à 16 h 43, « quelque chose comme ça », mise au propre). Rien si l'épreuve est manquée et n'a jamais été réussie, rien d'affilié en anglais (boutique française). **L'encart reste affiché quand on revient sur l'épreuve déjà réussie** (`ST.fin.epreuve` ou `ST.done.epreuve`, `fin.epreuve` ou `done.epreuve` d'`imperium-tuto`, `chapDone` de Mage Knight ; correction du 02/12/2026, 16 h 35 : Paul, parcours terminé, ne voyait rien, l'encart n'apparaissait que juste après le bilan).
   `'partie'` : don seul, à la fin d'une partie avec un compagnon : solo d'Imperium (`again()` de `solo.js`), compagnon de Mage Knight (panneau « Partie terminée » de `compagnon.js`),
   Aeon's End (victoire enregistrée au journal, `affichage.js`). Clics comptés par GoatCounter (événements `clic-don-epreuve-<dossier>`, `clic-achat-epreuve-<dossier>`, `clic-don-partie-<dossier>` ; ajout de ma part, signalé).
@@ -386,15 +386,15 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Même clé `ae-boxes2`, rien de neuf d'enregistré. FR et EN.
 - **Aeon's End : don et achat discrets (demande de Paul, 02/12/2026, 16 h 21 : « élégant, discret, sans être invasif »)** : deux lignes de texte, sans cadre (`.lrmp-soutien-l`),
   posées par `commun/soutien.js` dans des `<div data-lrmp-soutien="type">` d'`interface.html` (remplis au chargement) : `ligne-don` sous le marché généré (« Cet outil est gratuit. Offrir un café »),
-  `ligne-gamme` dans « Boîtes utilisées » de « Nouveau marché », **au-dessus de « Tout cocher / Tout décocher »** (déplacée à la demande de Paul, 16 h 31), en français seulement (« Il vous manque une boîte ? Voir la gamme Aeon's End chez Ludum (lien affilié pour soutenir mon travail) », mention dictée par Paul, table `GAMMES`).
+  `ligne-gamme` dans « Boîtes utilisées » de « Nouveau marché », **au-dessus de « Tout cocher / Tout décocher »** (déplacée à la demande de Paul, 16 h 31), en français seulement (« Il vous manque une boîte ? Voir la gamme Aeon's End sur Ludum (lien affilié pour soutenir mon travail) », mention dictée par Paul, table `GAMMES`).
   Clics comptés (`clic-don-ligne-aeons-end`, `clic-achat-gamme-aeons-end`). L'encart après une victoire enregistrée reste.
-- **Accueil : « Acheter le jeu chez Ludum (lien affilié) » sous chaque carte d'appli (proposition 7, texte validé par Paul le 02/12/2026, 16 h 24)**, en français seulement (classe `fr`).
+- **Accueil : « Acheter le jeu sur Ludum (lien affilié) » sous chaque carte d'appli (proposition 7, texte validé par Paul le 02/12/2026, 16 h 24)**, en français seulement (classe `fr`).
   La carte étant déjà un lien, la ligne est un faux lien (`role="link"`, touche Entrée) posé par le script d'`index.html` (table `ACHAT` par code de jeu, juste avant `decorate()`) :
   il ouvre la page produit Ludum avec `?aff=72` sans ouvrir l'appli ; une carte régénérée par `accueil.py` le garde. Clics comptés (`clic-achat-accueil-<code>`). Style `.achat`.
   **Ajouter un jeu : compléter `ACHAT` d'`index.html` et `JEUX` de `commun/soutien.js`.**
 - **Encart de soutien dans le sommaire, parcours terminé (demande de Paul sur capture, 02/12/2026, 16 h 41 ; s'ajoute à l'encart de l'étape de l'épreuve, qui reste)** : dans les quatre
   tutoriels, entre « n chapitres terminés sur N » et le champ de recherche, un encart compact (type `'fin'`, `.lrmp-soutien-c`) quand **toutes les étapes du parcours** sont terminées :
-  « Tutoriel terminé. Il vous a servi ? », « Offrir un café », et en français « Il vous manque la boîte ? Acheter <jeu> chez Ludum (lien affilié pour soutenir mon travail) ».
+  « Tutoriel terminé. Il vous a servi ? », « Offrir un café », et en français « Il vous manque la boîte ? Acheter <jeu> sur Ludum (lien affilié pour soutenir mon travail) ».
   Le titre tient toujours sur une ligne (demande de Paul, 16 h 52) : `white-space:nowrap` et taille `min(1em,6.5cqw)`, l'encart étant un conteneur (`container-type:inline-size`) ; un titre plus long demande de baisser `6.5cqw`.
   Nemesis, Puerto Rico, Imperium : `<div id="lrmp-fin" data-lrmp-soutien="fin" hidden>` dans `page.html`, affiché par `progress()` ; Mage Knight : posé par `renderNav()` quand `done===PARCOURS.length`.
   Clics : `clic-don-fin-<dossier>`, `clic-achat-fin-<dossier>`.
@@ -482,6 +482,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Mage Knight : `but:1` (`devant-vous`, matériel de départ) et `epineux:6` (`antre-donjon`, doublon du dé or) dans `RETIREES`.
   Sources inchangées (`chapitres.js`) : seules les listes `quiz` / `cas` de `STEPS` changent. **Avant d'ajouter une question : une seule par règle et par étape, jamais une question dont la réponse est dans l'énoncé ou le titre.**
   Nemesis 8.4 (`fin-de-partie`) : simulateur « survivre à l'éclosion » retiré (Paul, 22 h 39 ; `lab:'fin'` ôté de `STEPS`, `LABS.fin` reste dans `ateliers.js`, non affiché) ; l'étape garde sa question.
+  **Formule d'achat : « sur Ludum », plus « chez Ludum » (Paul, 22 h 40)**, partout : encarts de `commun/soutien.js` (« Acheter <jeu> sur Ludum », « Voir la gamme … sur Ludum ») et ligne des cartes de l'accueil (« Acheter le jeu sur Ludum (lien affilié) »).
   Question 6 (mise en place d'Imperium `installer`) : Paul s'en moque, on n'y touche pas. **Firefox : toujours non testé** (pas de Firefox installable dans l'environnement) ; la règle des flèches est préfixée WebKit, donc sans effet sur lui.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
