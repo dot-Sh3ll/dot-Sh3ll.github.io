@@ -1774,7 +1774,7 @@ function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();ret
    else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
    else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
    const K=[...new Set(X.pas.map(q=>q.k))];
-   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}${fin&&id==='epreuve'&&cls==='good'&&window.lrmpSoutien?lrmpSoutien('epreuve'):''}`;
+   R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}${id==='epreuve'&&((fin&&cls==='good')||(()=>{try{const o=JSON.parse(localStorage.getItem('imperium-tuto')||'{}');return !!((o.fin||{}).epreuve||(o.done||{}).epreuve)}catch(e){return false}})())?'<div data-lrmp-soutien="epreuve"></div>':''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
     if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout?'good':'';if(!opt.libre)(tout?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
@@ -2665,7 +2665,7 @@ function endGame(collapse){drop();REC=null;TURN=null;LOG=[];$('#title').textCont
 function finish(me,sc,collapse){const win=!collapse&&me>sc.total,p=$('#prompt'),camp=S.camp&&META.camp;
   if(!collapse)log(win?`<b>Victory</b>: ${me} to ${sc.total}.`:`The Bot wins ${sc.total} to ${me}. You need strictly more points than it.`,win?'end':'you');
   META.hist.unshift({d:new Date().toLocaleDateString('fr-FR'),bot:NAT[S.nat].name,lvl:DIFF[S.diff][0],me,civ:sc.total,res:collapse?'Collapse':win?'Victory':'Defeat',camp:!!camp});META.hist=META.hist.slice(0,50);
-  const again=()=>{p.innerHTML='<div class="row"><button type="button" class="pri" id="again">New game</button></div>'+(window.lrmpSoutien?lrmpSoutien('partie'):'');$('#again').onclick=start};
+  const again=()=>{p.innerHTML='<div class="row"><button type="button" class="pri" id="again">New game</button></div>'+'<div data-lrmp-soutien="partie"></div>';$('#again').onclick=start};
   if(camp){const C=META.camp;
     if(win){C.wins++;C.bonus=false;
       if(C.level>=4){log('<b>Campaign won.</b> You defeated the Bot at Overlord level.','end');META.camp=null;saveMeta();return again()}
@@ -3507,7 +3507,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=bd6ec0282a" defer></script>
+<script src="../commun/soutien.js?v=84dfb2c135" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>

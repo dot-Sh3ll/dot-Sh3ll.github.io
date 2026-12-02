@@ -2811,11 +2811,11 @@ function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.p
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
  if(DC.fin){const ok=!DC.ko.size;return `<div class="mkd"><div class="goal ${ok?'done':''}"><div class="lab">${ok?PARC.ps.reussi:PARC.ps.aRefaire}</div>${ok?X.bravo:U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
-  <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${ok&&id==='ep'&&window.lrmpSoutien?lrmpSoutien('epreuve'):''}</div>`}
+  <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
  return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${(X.rp?PARC.tm.etapeR:PARC.tm.etape).replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
-  ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}</div>`}
+  ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
  else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if(!DC.ko.size&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
  else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
@@ -3644,7 +3644,7 @@ function render(){
       <button class="primary big" data-go="prep" ${S.prep.aa&&S.prep.spell&&(!rm||S.prep.rm)?'':'disabled'}>Reshuffle and go to Tactics</button></section>`+stateHtml();
   }
   else h+=`<section class="panel"><h2>Game over</h2><p>The ${S.rounds} Rounds have been played. ${sc?sc.score:'Count your score with the Scoring card.'}</p>
-      <p class="muted">Cards left in the Deck ${volk()?'of Volkare':'of the Dummy'} : ${S.deck.length}.</p>${overCarnet()}<button class="primary big" data-go="new">New game</button>${window.lrmpSoutien?lrmpSoutien('partie'):''}</section>`+stateHtml();
+      <p class="muted">Cards left in the Deck ${volk()?'of Volkare':'of the Dummy'} : ${S.deck.length}.</p>${overCarnet()}<button class="primary big" data-go="new">New game</button><div data-lrmp-soutien="partie"></div></section>`+stateHtml();
   h+=`<section class="panel"><div class="row between"><h2>History</h2><div class="row"><button data-go="undo" ${HIST.length?'':'disabled'}>Cancel</button>${S.phase!=='setup'&&S.phase!=='over'?'<button data-go="finish">End the game</button>':''}${S.phase!=='setup'?'<button data-go="reset">Restart</button>':''}</div></div>
      ${S.log.length?`<ol class="log" reversed>${S.log.map(l=>`<li>${l}</li>`).join('')}</ol>`:'<p class="muted">Nothing yet.</p>'}</section>`;
   $('#app').innerHTML=h;
@@ -3685,7 +3685,7 @@ S=load()||blank();render();
 
 })();</script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=bd6ec0282a" defer></script>
+<script src="../commun/soutien.js?v=84dfb2c135" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

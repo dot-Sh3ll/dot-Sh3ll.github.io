@@ -3,7 +3,7 @@
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
      'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu chez Ludum, en français seulement).
-   Une page peut aussi poser <div data-lrmp-soutien="type"></div> : il est rempli au chargement.
+   Les pages posent <div data-lrmp-soutien="type"></div> : il est rempli au chargement et à chaque nouvel affichage (MutationObserver).
    Rien n'est enregistré dans le navigateur. Chaque clic est compté par GoatCounter (événement « clic-<quoi>-<jeu> »). */
 (function(){
   var EN=(document.documentElement.lang||'fr').slice(0,2)==='en';
@@ -38,8 +38,10 @@
         +'<p class="lrmp-soutien-n">'+T.affilie+'</p>':'')
       +'</aside>';
   };
-  var poser=function(){ [].forEach.call(document.querySelectorAll('[data-lrmp-soutien]'),function(e){ e.innerHTML=window.lrmpSoutien(e.getAttribute('data-lrmp-soutien')); }); };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',poser); else poser();
+  /* les pages posent des <div data-lrmp-soutien="type"> (ce script est chargé après leur premier affichage) : on les remplit au chargement, puis à chaque nouvel affichage */
+  var poser=function(){ [].forEach.call(document.querySelectorAll('[data-lrmp-soutien]:not([data-lrmp-ok])'),function(e){ e.setAttribute('data-lrmp-ok','1'); e.innerHTML=window.lrmpSoutien(e.getAttribute('data-lrmp-soutien')); }); };
+  var lancer=function(){ poser(); try{ new MutationObserver(poser).observe(document.body,{childList:true,subtree:true}); }catch(_){} };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lancer); else lancer();
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest&&e.target.closest('[data-lrmp-clic]'); if(!a) return;
     try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'clic-'+a.getAttribute('data-lrmp-clic')+'-'+jeu,title:'Clic '+a.getAttribute('data-lrmp-clic'),event:true}); }catch(_){}

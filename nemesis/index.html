@@ -1967,7 +1967,7 @@ function suiteLab(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();
    if(fin)b=`<button type="button" data-r="re">${G.re}</button>`;
    else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===n-1?G.voir:G.suite}</button>`;
    else b=ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
-   R.innerHTML=`${dessin?dessin(E[fin?2*n-1:2*k+(fait?1:0)]):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${X.pas.map((q,i)=>{const t=q.rev&&(CH.find(c=>c.id===q.rev)||{}).t;return `<li class="${bil[i]?'ok':'ko'}">${bil[i]?'✓':'✗'} ${q.lab}${!bil[i]&&t?` <button type="button" class="ghost revoir" data-go="${q.rev}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}${fin&&id==='epreuve'&&cls==='ok'&&window.lrmpSoutien?lrmpSoutien('epreuve'):''}`;
+   R.innerHTML=`${dessin?dessin(E[fin?2*n-1:2*k+(fait?1:0)]):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${X.pas.map((q,i)=>{const t=q.rev&&(CH.find(c=>c.id===q.rev)||{}).t;return `<li class="${bil[i]?'ok':'ko'}">${bil[i]?'✓':'✗'} ${q.lab}${!bil[i]&&t?` <button type="button" class="ghost revoir" data-go="${q.rev}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}${id==='epreuve'&&((fin&&cls==='ok')||(ST.fin&&ST.fin.epreuve)||(ST.done&&ST.done.epreuve))?'<div data-lrmp-soutien="epreuve"></div>':''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;bil[k]=ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
@@ -2209,7 +2209,7 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entie
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=bd6ec0282a" defer></script>
+<script src="../commun/soutien.js?v=84dfb2c135" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Awaken Realms ni ses éditeurs partenaires. Nemesis: Retaliation © Awaken Realms. Règles résumées d'après le livret de règles français et l'aide de jeu Salles. Merci à <a href="https://boardgamegeek.com/profile/Bernaar" rel="noopener">Bernaar</a> pour <a href="https://boardgamegeek.com/thread/3718303/article/48230420#48230420" rel="noopener">son recensement des questions de règles</a> et à <a href="https://boardgamegeek.com/profile/_Tiberias_" rel="noopener">Antoine Prono</a> pour <a href="https://boardgamegeek.com/thread/3697212/faq-francaise-pour-nemesis-retaliation" rel="noopener">la FAQ française</a> sur BoardGameGeek.</footer>
 <footer class="lrmp-pied">

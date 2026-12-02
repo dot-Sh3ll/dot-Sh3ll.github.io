@@ -650,7 +650,7 @@ function render(){
       <button class="primary big" data-go="prep" ${S.prep.aa&&S.prep.spell&&(!rm||S.prep.rm)?'':'disabled'}>Reshuffle and go to Tactics</button></section>`+stateHtml();
   }
   else h+=`<section class="panel"><h2>Game over</h2><p>The ${S.rounds} Rounds have been played. ${sc?sc.score:'Count your score with the Scoring card.'}</p>
-      <p class="muted">Cards left in the Deck ${volk()?'of Volkare':'of the Dummy'} : ${S.deck.length}.</p>${overCarnet()}<button class="primary big" data-go="new">New game</button>${window.lrmpSoutien?lrmpSoutien('partie'):''}</section>`+stateHtml();
+      <p class="muted">Cards left in the Deck ${volk()?'of Volkare':'of the Dummy'} : ${S.deck.length}.</p>${overCarnet()}<button class="primary big" data-go="new">New game</button><div data-lrmp-soutien="partie"></div></section>`+stateHtml();
   h+=`<section class="panel"><div class="row between"><h2>History</h2><div class="row"><button data-go="undo" ${HIST.length?'':'disabled'}>Cancel</button>${S.phase!=='setup'&&S.phase!=='over'?'<button data-go="finish">End the game</button>':''}${S.phase!=='setup'?'<button data-go="reset">Restart</button>':''}</div></div>
      ${S.log.length?`<ol class="log" reversed>${S.log.map(l=>`<li>${l}</li>`).join('')}</ol>`:'<p class="muted">Nothing yet.</p>'}</section>`;
   $('#app').innerHTML=h;

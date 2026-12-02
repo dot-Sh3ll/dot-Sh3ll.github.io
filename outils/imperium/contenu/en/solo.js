@@ -458,7 +458,7 @@ function endGame(collapse){drop();REC=null;TURN=null;LOG=[];$('#title').textCont
 function finish(me,sc,collapse){const win=!collapse&&me>sc.total,p=$('#prompt'),camp=S.camp&&META.camp;
   if(!collapse)log(win?`<b>Victory</b>: ${me} to ${sc.total}.`:`The Bot wins ${sc.total} to ${me}. You need strictly more points than it.`,win?'end':'you');
   META.hist.unshift({d:new Date().toLocaleDateString('fr-FR'),bot:NAT[S.nat].name,lvl:DIFF[S.diff][0],me,civ:sc.total,res:collapse?'Collapse':win?'Victory':'Defeat',camp:!!camp});META.hist=META.hist.slice(0,50);
-  const again=()=>{p.innerHTML='<div class="row"><button type="button" class="pri" id="again">New game</button></div>'+(window.lrmpSoutien?lrmpSoutien('partie'):'');$('#again').onclick=start};
+  const again=()=>{p.innerHTML='<div class="row"><button type="button" class="pri" id="again">New game</button></div>'+'<div data-lrmp-soutien="partie"></div>';$('#again').onclick=start};
   if(camp){const C=META.camp;
     if(win){C.wins++;C.bonus=false;
       if(C.level>=4){log('<b>Campaign won.</b> You defeated the Bot at Overlord level.','end');META.camp=null;saveMeta();return again()}

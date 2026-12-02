@@ -650,7 +650,7 @@ function render(){
       <button class="primary big" data-go="prep" ${S.prep.aa&&S.prep.spell&&(!rm||S.prep.rm)?'':'disabled'}>Remélanger et passer aux Tactiques</button></section>`+stateHtml();
   }
   else h+=`<section class="panel"><h2>Partie terminée</h2><p>Les ${S.rounds} Manches sont jouées. ${sc?sc.score:'Comptez votre score avec la carte de Score.'}</p>
-      <p class="muted">Cartes restant dans le Deck ${volk()?'de Volkare':'du Fantôme'} : ${S.deck.length}.</p>${overCarnet()}<button class="primary big" data-go="new">Nouvelle partie</button>${window.lrmpSoutien?lrmpSoutien('partie'):''}</section>`+stateHtml();
+      <p class="muted">Cartes restant dans le Deck ${volk()?'de Volkare':'du Fantôme'} : ${S.deck.length}.</p>${overCarnet()}<button class="primary big" data-go="new">Nouvelle partie</button><div data-lrmp-soutien="partie"></div></section>`+stateHtml();
   h+=`<section class="panel"><div class="row between"><h2>Historique</h2><div class="row"><button data-go="undo" ${HIST.length?'':'disabled'}>Annuler</button>${S.phase!=='setup'&&S.phase!=='over'?'<button data-go="finish">Terminer la partie</button>':''}${S.phase!=='setup'?'<button data-go="reset">Recommencer</button>':''}</div></div>
      ${S.log.length?`<ol class="log" reversed>${S.log.map(l=>`<li>${l}</li>`).join('')}</ol>`:'<p class="muted">Rien pour l\'instant.</p>'}</section>`;
   $('#app').innerHTML=h;

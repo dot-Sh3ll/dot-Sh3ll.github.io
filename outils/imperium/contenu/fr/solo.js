@@ -458,7 +458,7 @@ function endGame(collapse){drop();REC=null;TURN=null;LOG=[];$('#title').textCont
 function finish(me,sc,collapse){const win=!collapse&&me>sc.total,p=$('#prompt'),camp=S.camp&&META.camp;
   if(!collapse)log(win?`<b>Victoire</b> : ${me} à ${sc.total}.`:`La C.I.V. l'emporte ${sc.total} à ${me}. Il vous faut strictement plus de points qu'elle.`,win?'end':'you');
   META.hist.unshift({d:new Date().toLocaleDateString('fr-FR'),bot:NAT[S.nat].name,lvl:DIFF[S.diff][0],me,civ:sc.total,res:collapse?'Effondrement':win?'Victoire':'Défaite',camp:!!camp});META.hist=META.hist.slice(0,50);
-  const again=()=>{p.innerHTML='<div class="row"><button type="button" class="pri" id="again">Nouvelle partie</button></div>'+(window.lrmpSoutien?lrmpSoutien('partie'):'');$('#again').onclick=start};
+  const again=()=>{p.innerHTML='<div class="row"><button type="button" class="pri" id="again">Nouvelle partie</button></div>'+'<div data-lrmp-soutien="partie"></div>';$('#again').onclick=start};
   if(camp){const C=META.camp;
     if(win){C.wins++;C.bonus=false;
       if(C.level>=4){log('<b>Campagne gagnée.</b> Vous avez vaincu la C.I.V. au niveau Suzerain.','end');META.camp=null;saveMeta();return again()}
