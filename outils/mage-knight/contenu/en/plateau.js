@@ -375,7 +375,7 @@ function renderMap(){const keys=Object.keys(MAP);let x0=1e9,x1=-1e9,y0=1e9,y1=-1
     if(S.target===k&&S.hero!==k)s+=`<polygon class="target" points="${pts(x,y,SZ-5)}"/>`;
     s+='</g>'});
   const hy=hero[1]+(MAP[S.hero].site?20:2);
-  s+=`<g pointer-events="none"><circle cx="${hero[0]}" cy="${hy}" r="13" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><path d="M${hero[0]-6} ${hy-5}h12v5q0 6 -6 8q-6 -2 -6 -8z" fill="#fff"/></g></svg>`;
+  s+=`<g pointer-events="none"><circle cx="${hero[0]}" cy="${hy}" r="13" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><text x="${hero[0]}" y="${hy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">H</text></g></svg>`;
   $('#map').innerHTML=s;
   $('#mapbar').innerHTML=`<span class="daynight">${S.day?'Day':'Night'} · Round ${S.round}${S.free?' / 3':''} · turn ${S.turn}</span><span>Click an adjacent space to enter it, a "?" space to explore.</span>`}
 const gem=c=>`<span class="gem mc-${c}" title="mana ${COL[c]}"></span>`;

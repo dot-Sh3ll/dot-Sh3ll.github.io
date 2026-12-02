@@ -172,13 +172,15 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-pause{margin:0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);line-height:1.45}
 .app-tuto .mkd{display:flex;flex-direction:column;gap:10px}.app-tuto .mkd-etape{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .app-tuto .mkd-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
-.app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.village{fill:color-mix(in srgb,var(--gold) 26%,var(--panel))}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
+.app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
 .app-tuto .mkd-n{font-size:12px;fill:var(--ink);text-anchor:middle;font-weight:700}.app-tuto .mkd-k{font-size:12px;fill:var(--muted);text-anchor:middle}.app-tuto .mkd-q{font-size:26px;fill:var(--muted);text-anchor:middle}.app-tuto .mkd-site{fill:none;stroke:var(--ink);stroke-width:1.6}.app-tuto .mkd-heros circle{fill:var(--accent);stroke:var(--ink);stroke-width:1.5}.app-tuto .mkd-heros text{fill:var(--accent-ink);font-size:12px;font-weight:700;text-anchor:middle}
 .app-tuto .mkd-etat{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.92rem}.app-tuto .mkd-etat b{color:var(--muted);font-weight:600;margin-right:4px}.app-tuto .mkd-de{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 3px -2px 0;border:1px solid var(--line)}.app-tuto .mkd-de.pris{outline:2px solid var(--accent);opacity:.55}
 .app-tuto .mkd-main{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}.app-tuto .mkd-main>b{color:var(--muted);font-weight:600;margin-right:4px}.app-tuto .mkd-c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel)}.app-tuto .mkd-c i{width:8px;height:16px;border-radius:2px;display:inline-block}.app-tuto .mkd-c.jou{opacity:.75}.app-tuto .mkd-c.nouv{border-style:dashed;color:var(--muted)}
 .app-tuto .mkd-t{margin:0;font-size:1.02rem;line-height:1.5}.app-tuto .mkd-r{margin:0;padding:8px 12px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:0 6px 6px 0;font-size:.92rem}.app-tuto .mkd-r b{color:var(--accent)}
 .app-tuto .mkd-foe{display:flex;flex-direction:column;gap:2px;border:2px solid var(--bad);border-radius:8px;padding:8px 10px;max-width:260px}.app-tuto .mkd-foe em{font-style:normal;font-weight:700;color:var(--accent)}.app-tuto .mkd-foe.mort{opacity:.6;border-style:dashed}
 .app-tuto .mkd-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.app-tuto .mkd-carte{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-carte .t{font-weight:700;display:flex;gap:6px;align-items:center}.app-tuto .mkd-carte .t i{width:8px;height:16px;border-radius:2px}.app-tuto .mkd-carte .e{font-size:.82rem;color:var(--muted);line-height:1.35}.app-tuto .mkd-carte .b{display:flex;flex-wrap:wrap;gap:4px}.app-tuto .mkd-carte .b button{font-size:.78rem;padding:3px 7px}.app-tuto .mkd-carte.jou{opacity:.55}
+/* tour et combat montrés : petites cartes (nom + effets), sans bouton ; légende du pion H (demande de Paul, 02/12/2026) */
+.app-tuto .mkd-cartes.mini{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}.app-tuto .mkd-cartes.mini .mkd-carte{padding:6px 7px;gap:3px}.app-tuto .mkd-cartes.mini .mkd-carte.jou{opacity:.8}.app-tuto .mkd-cartes.mini .mkd-carte.nouv{border-style:dashed;justify-content:center;text-align:center;color:var(--muted)}.app-tuto .mkd-grp{margin:0 0 4px;font-size:.9rem;color:var(--muted);font-weight:600}.app-tuto .mkd-leg{margin:-4px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
 .app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-sit{margin:0;font-weight:600;line-height:1.5}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
 .app-tuto .mkd-qbox{display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-qbox button{text-align:left}.app-tuto .mkd-qbox button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .app-tuto .mkd-bilan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}.app-tuto .mkd-bilan .ok{color:var(--good)}.app-tuto .mkd-bilan .ko{color:var(--bad)}.app-tuto .mkd-bilan button{margin-left:8px;font-size:.8rem;padding:2px 8px}
@@ -570,6 +572,9 @@ const ALIAS={cartes:'jouer-cartes',mana:'mana-source',tour:'le-tour',mouvement:'
    Valeurs des cartes, des Unités et des ennemis : celles du plateau simulé (C, UNITS, ORCS de plateau.js). Textes : PARC.tm, PARC.cm, PARC.ps.
    Mini-jeux enregistrés comme les autres (CDONE) : x-tour et x-combat une fois l'exemple déroulé jusqu'au bout, x-seul après un tour sans faute. ---------- */
 const DCOL={r:'mc-r',g:'mc-g',b:'mc-b',w:'mc-w'};
+/* petite carte : nom, effet de base, effet amélioré (mêmes textes que la main du plateau simulé) */
+const carteM=(id,cls)=>{const c=C[id],S=PARC.ps;return `<div class="mkd-carte ${cls||''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${S.base} : ${c.bt}<br>${S.am} (${COL[c.c]}) : ${c.st}</div></div>`};
+const cartesM=(titre,l,cls,plus)=>`<div><p class="mkd-grp">${titre}</p><div class="mkd-cartes mini">${l.map(c=>carteM(c,cls)).join('')}${plus||''}</div></div>`;
 const chip=(id,cls)=>`<span class="mkd-c ${cls||''}"><i class="${DCOL[C[id].c]}"></i>${C[id].n}</span>`;
 /* une rangée de cases hexagonales ; h = [{t:'plaine'|'village'|'portail'|'inconnu', n:nom, cout}] */
 function rangSvg(h,pos,hl,alt){const W=92,R=46,y=58,x0=58;let s='';
@@ -590,10 +595,10 @@ let TMI=0,CMI=0;
 function tmHtml(){const P=PARC.tm,f=TM[TMI],x=P.pas[TMI],main=['marche','endurance','rapidite','promesse','rage'].filter(c=>!f.j.includes(c)&&!(f.fin&&c!=='rage'));
  const h=[{t:'portail',n:P.lieux[0]},{t:'plaine',n:P.lieux[1],cout:2},{t:'plaine',n:P.lieux[1],cout:2},{t:'village',n:P.lieux[2],cout:2}];
  return `<div class="mkd"><div class="mkd-etape">${P.etape.replace('{n}',TMI+1).replace('{m}',TM.length)}</div>
-  ${rangSvg(h,f.pos,f.hl,P.alt)}
+  ${rangSvg(h,f.pos,f.hl,P.alt)}<p class="mkd-leg">${P.leg}</p>
   <div class="mkd-etat"><span><b>${P.mvt}</b> ${f.m}</span><span><b>${P.inf}</b> ${f.i}</span><span><b>${P.source}</b> <i class="mkd-de mc-w ${f.de===1?'pris':''}"></i>${f.de===1?P.dePris:f.de===2?P.deRelance:P.deLibre}</span>${f.u?`<span><b>${P.unite}</b> ${UNITS.villageois.n}</span>`:''}</div>
-  <div class="mkd-main"><b>${P.main}</b> ${main.map(c=>chip(c)).join('')}${f.fin?`<span class="mkd-c nouv">+ ${P.pioche}</span>`:''}</div>
-  ${f.j.length?`<div class="mkd-main"><b>${P.jouees}</b> ${f.j.map(c=>chip(c,'jou')).join('')}</div>`:''}
+  ${cartesM(P.main,main,'',f.fin?`<div class="mkd-carte nouv">+ ${P.pioche}</div>`:'')}
+  ${f.j.length?cartesM(P.jouees,f.j,'jou'):''}
   <p class="mkd-t">${x.t}</p>${x.r?`<p class="mkd-r"><b>${P.regle}</b> ${x.r}</p>`:''}
   <div class="row between"><button data-dm="tm:-1" ${TMI?'':'disabled'}>${P.prec}</button><button class="primary" data-dm="tm:1" ${TMI<TM.length-1?'':'disabled'}>${P.suiv}</button></div></div>`}
 /* ---- combat montré : Rôdeurs (Armure 3, Attaque 4, Gloire 2) ---- */
@@ -603,7 +608,7 @@ function cmHtml(){const P=PARC.cm,f=CM[CMI],x=P.pas[CMI],e=ORCS[0],ph=P.phases;
   <ol class="phases">${ph.map((p,i)=>`<li class="${i===f.ph?'cur':i<f.ph?'past':''}">${i+1}. ${p}</li>`).join('')}</ol>
   <div class="mkd-foe ${f.v?'mort':''}"><b>${e.n}</b><span>${P.armure} ${e.armor} · ${P.attaque} ${e.atk}</span><em>${f.v?P.vaincus:f.ph>=1&&f.ph<4&&f.p?P.pares:''}</em></div>
   <div class="mkd-etat"><span><b>${PARC.tm.source}</b> <i class="mkd-de mc-r ${f.de?'pris':''}"></i><i class="mkd-de mc-g"></i><i class="mkd-de mc-b"></i></span>${CMI>=5?`<span><b>${P.gloire}</b> +${e.fame}</span><span><b>${P.rep}</b> +1</span>`:''}</div>
-  ${f.p?`<div class="mkd-main"><b>${PARC.tm.jouees}</b> ${f.p.map(c=>chip(c,'jou')).join('')}</div>`:''}
+  ${f.p?cartesM(PARC.tm.jouees,f.p,'jou'):''}
   <p class="mkd-t">${x.t}</p>${x.r?`<p class="mkd-r"><b>${PARC.tm.regle}</b> ${x.r}</p>`:''}
   <div class="row between"><button data-dm="cm:-1" ${CMI?'':'disabled'}>${PARC.tm.prec}</button><button class="primary" data-dm="cm:1" ${CMI<CM.length-1?'':'disabled'}>${PARC.tm.suiv}</button></div></div>`}
 /* ---- votre premier tour, seul : aucune consigne, chaque geste vérifié ---- */
@@ -634,7 +639,7 @@ function psValider(){const bons=[0,1,2,3],ok=bons.every(i=>PS.q.has(i))&&![...PS
  PS.ok=!Object.keys(PS.f).length&&PS.u;if(PS.ok)winCase('x-seul')}
 function psHtml(){const P=PARC.ps;if(!PS)psNew();
  const h=[{t:'plaine',n:P.lieux[0],cout:''},PS.rev?{t:'plaine',n:P.lieux[0],cout:2}:{t:'inconnu'},PS.rev?{t:'village',n:P.lieux[1],cout:2}:{t:'inconnu'}];
- const svg=rangSvg(h,PS.pos,null,P.alt),
+ const svg=rangSvg(h,PS.pos,null,P.alt)+`<p class="mkd-leg">${PARC.tm.leg}</p>`,
   clic=`<div class="mkd-cases">${!PS.rev?`<button data-ps="case:1">${P.explorer}</button>`:`<button data-ps="case:1">${P.allerPlaine}</button><button data-ps="case:2">${P.allerVillage}</button>`}</div>`;
  const cartes=['marche','endurance','rapidite','promesse','rage'].map(id=>{const c=C[id],j=PS.j[id];
   return `<div class="mkd-carte ${j?'jou':''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${P.base} : ${c.bt}<br>${P.am} (${COL[c.c]}) : ${c.st}</div>

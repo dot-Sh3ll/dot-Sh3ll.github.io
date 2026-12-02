@@ -197,13 +197,15 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-pause{margin:0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);line-height:1.45}
 .app-tuto .mkd{display:flex;flex-direction:column;gap:10px}.app-tuto .mkd-etape{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .app-tuto .mkd-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
-.app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.village{fill:color-mix(in srgb,var(--gold) 26%,var(--panel))}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
+.app-tuto .mkd-hex{stroke:var(--line);stroke-width:2;fill:color-mix(in srgb,var(--good) 22%,var(--panel))}.app-tuto .mkd-hex.portail{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.app-tuto .mkd-hex.inc{fill:var(--panel);stroke-dasharray:5 4}.app-tuto .mkd-hex.on{stroke:var(--accent);stroke-width:4}
 .app-tuto .mkd-n{font-size:12px;fill:var(--ink);text-anchor:middle;font-weight:700}.app-tuto .mkd-k{font-size:12px;fill:var(--muted);text-anchor:middle}.app-tuto .mkd-q{font-size:26px;fill:var(--muted);text-anchor:middle}.app-tuto .mkd-site{fill:none;stroke:var(--ink);stroke-width:1.6}.app-tuto .mkd-heros circle{fill:var(--accent);stroke:var(--ink);stroke-width:1.5}.app-tuto .mkd-heros text{fill:var(--accent-ink);font-size:12px;font-weight:700;text-anchor:middle}
 .app-tuto .mkd-etat{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.92rem}.app-tuto .mkd-etat b{color:var(--muted);font-weight:600;margin-right:4px}.app-tuto .mkd-de{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 3px -2px 0;border:1px solid var(--line)}.app-tuto .mkd-de.pris{outline:2px solid var(--accent);opacity:.55}
 .app-tuto .mkd-main{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}.app-tuto .mkd-main>b{color:var(--muted);font-weight:600;margin-right:4px}.app-tuto .mkd-c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel)}.app-tuto .mkd-c i{width:8px;height:16px;border-radius:2px;display:inline-block}.app-tuto .mkd-c.jou{opacity:.75}.app-tuto .mkd-c.nouv{border-style:dashed;color:var(--muted)}
 .app-tuto .mkd-t{margin:0;font-size:1.02rem;line-height:1.5}.app-tuto .mkd-r{margin:0;padding:8px 12px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:0 6px 6px 0;font-size:.92rem}.app-tuto .mkd-r b{color:var(--accent)}
 .app-tuto .mkd-foe{display:flex;flex-direction:column;gap:2px;border:2px solid var(--bad);border-radius:8px;padding:8px 10px;max-width:260px}.app-tuto .mkd-foe em{font-style:normal;font-weight:700;color:var(--accent)}.app-tuto .mkd-foe.mort{opacity:.6;border-style:dashed}
 .app-tuto .mkd-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.app-tuto .mkd-carte{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-carte .t{font-weight:700;display:flex;gap:6px;align-items:center}.app-tuto .mkd-carte .t i{width:8px;height:16px;border-radius:2px}.app-tuto .mkd-carte .e{font-size:.82rem;color:var(--muted);line-height:1.35}.app-tuto .mkd-carte .b{display:flex;flex-wrap:wrap;gap:4px}.app-tuto .mkd-carte .b button{font-size:.78rem;padding:3px 7px}.app-tuto .mkd-carte.jou{opacity:.55}
+/* tour et combat montrés : petites cartes (nom + effets), sans bouton ; légende du pion H (demande de Paul, 02/12/2026) */
+.app-tuto .mkd-cartes.mini{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}.app-tuto .mkd-cartes.mini .mkd-carte{padding:6px 7px;gap:3px}.app-tuto .mkd-cartes.mini .mkd-carte.jou{opacity:.8}.app-tuto .mkd-cartes.mini .mkd-carte.nouv{border-style:dashed;justify-content:center;text-align:center;color:var(--muted)}.app-tuto .mkd-grp{margin:0 0 4px;font-size:.9rem;color:var(--muted);font-weight:600}.app-tuto .mkd-leg{margin:-4px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
 .app-tuto .mkd-cases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.app-tuto .mkd-sit{margin:0;font-weight:600;line-height:1.5}.app-tuto .mkd-msg{margin:0;font-size:.95rem}.app-tuto .mkd-msg .bad{color:var(--bad);font-weight:600}
 .app-tuto .mkd-qbox{display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-qbox button{text-align:left}.app-tuto .mkd-qbox button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .app-tuto .mkd-bilan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}.app-tuto .mkd-bilan .ok{color:var(--good)}.app-tuto .mkd-bilan .ko{color:var(--bad)}.app-tuto .mkd-bilan button{margin-left:8px;font-size:.8rem;padding:2px 8px}
@@ -527,6 +529,17 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -575,17 +588,6 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=1a8f0692">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1248,7 +1250,7 @@ function renderMap(){const keys=Object.keys(MAP);let x0=1e9,x1=-1e9,y0=1e9,y1=-1
     if(S.target===k&&S.hero!==k)s+=`<polygon class="target" points="${pts(x,y,SZ-5)}"/>`;
     s+='</g>'});
   const hy=hero[1]+(MAP[S.hero].site?20:2);
-  s+=`<g pointer-events="none"><circle cx="${hero[0]}" cy="${hy}" r="13" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><path d="M${hero[0]-6} ${hy-5}h12v5q0 6 -6 8q-6 -2 -6 -8z" fill="#fff"/></g></svg>`;
+  s+=`<g pointer-events="none"><circle cx="${hero[0]}" cy="${hy}" r="13" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><text x="${hero[0]}" y="${hy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">H</text></g></svg>`;
   $('#map').innerHTML=s;
   $('#mapbar').innerHTML=`<span class="daynight">${S.day?'Day':'Night'} · Round ${S.round}${S.free?' / 3':''} · turn ${S.turn}</span><span>Click an adjacent space to enter it, a "?" space to explore.</span>`}
 const gem=c=>`<span class="gem mc-${c}" title="mana ${COL[c]}"></span>`;
@@ -1790,11 +1792,11 @@ q:{
 }};
 /* ---------- release 2 (01/12/2026): turn shown, combat shown, first turn on your own ---------- */
 Object.assign(PARC.e,{
-"tour-montre":{t:"A full turn, shown",pos:"Your turn, from start to finish"},
+"tour-montre":{t:"A full turn shown",pos:"Your turn, from start to finish"},
 "premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
-"combat-montre":{t:"A full combat, shown",pos:"Combat: the four phases"}});
+"combat-montre":{t:"A full combat shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
-PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+PARC.tm={leg:"H: your Hero.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
  lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
  pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
  {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
@@ -1805,7 +1807,7 @@ PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}
  {t:"Peasants cost 4 Influence: you recruit them. They take your only Command token and are Ready straight away.",r:"Recruiting: the site's icon must appear on the Unit card, you pay its cost and you need a free Command token."},
  {t:"End of the turn. The white die is rerolled. The four played cards go to the discard pile, Rage stays in hand, and you draw 4 cards to get back to 5.",r:"At the end of the turn, played cards go to the discard pile, the others stay in hand, then you draw up to your Hand Limit."},
  {t:"That is a whole turn: Movement first, then a single action, then the end of the turn. The next steps go over each moment in detail."}]};
-PARC.cm={titre:"A full combat, shown",phases:["Ranged and Siege","Block","Damage","Attack"],armure:"Armor",attaque:"Attack",vaincus:"Defeated",pares:"Attack blocked",gloire:"Fame",rep:"Reputation",
+PARC.cm={titre:"A full combat shown",phases:["Ranged and Siege","Block","Damage","Attack"],armure:"Armor",attaque:"Attack",vaincus:"Defeated",pares:"Attack blocked",gloire:"Fame",rep:"Reputation",
  pas:[{t:"Prowlers, Orc Marauders, are camped on the next space: Armor 3, Attack 4. You challenge them: it is your action for the turn. In hand: Rage, Rage, Determination, Swiftness, March. The Source shows a red, a green and a blue die.",r:"Challenging a rampaging enemy: from a space adjacent to its own, you attack it. It is your action for the turn."},
  {t:"Phase 1, Ranged and Siege. Swiftness's stronger effect would give Ranged Attack 3, but it needs white mana and the Source shows none. Nothing to play: you move on to the next phase.",r:"Phase 1: only Ranged and Siege Attacks count. Defeating the enemy here spares you its counterattack."},
  {t:"Phase 2, Block. The Prowlers attack for 4. Determination and one Rage, played as Block 2 each, make 4: the attack is blocked.",r:"You must match or exceed the enemy Attack. It is all or nothing: a Block that is too weak reduces nothing."},
@@ -2743,6 +2745,9 @@ const ALIAS={cartes:'jouer-cartes',mana:'mana-source',tour:'le-tour',mouvement:'
    Valeurs des cartes, des Unités et des ennemis : celles du plateau simulé (C, UNITS, ORCS de plateau.js). Textes : PARC.tm, PARC.cm, PARC.ps.
    Mini-jeux enregistrés comme les autres (CDONE) : x-tour et x-combat une fois l'exemple déroulé jusqu'au bout, x-seul après un tour sans faute. ---------- */
 const DCOL={r:'mc-r',g:'mc-g',b:'mc-b',w:'mc-w'};
+/* petite carte : nom, effet de base, effet amélioré (mêmes textes que la main du plateau simulé) */
+const carteM=(id,cls)=>{const c=C[id],S=PARC.ps;return `<div class="mkd-carte ${cls||''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${S.base} : ${c.bt}<br>${S.am} (${COL[c.c]}) : ${c.st}</div></div>`};
+const cartesM=(titre,l,cls,plus)=>`<div><p class="mkd-grp">${titre}</p><div class="mkd-cartes mini">${l.map(c=>carteM(c,cls)).join('')}${plus||''}</div></div>`;
 const chip=(id,cls)=>`<span class="mkd-c ${cls||''}"><i class="${DCOL[C[id].c]}"></i>${C[id].n}</span>`;
 /* une rangée de cases hexagonales ; h = [{t:'plaine'|'village'|'portail'|'inconnu', n:nom, cout}] */
 function rangSvg(h,pos,hl,alt){const W=92,R=46,y=58,x0=58;let s='';
@@ -2763,10 +2768,10 @@ let TMI=0,CMI=0;
 function tmHtml(){const P=PARC.tm,f=TM[TMI],x=P.pas[TMI],main=['marche','endurance','rapidite','promesse','rage'].filter(c=>!f.j.includes(c)&&!(f.fin&&c!=='rage'));
  const h=[{t:'portail',n:P.lieux[0]},{t:'plaine',n:P.lieux[1],cout:2},{t:'plaine',n:P.lieux[1],cout:2},{t:'village',n:P.lieux[2],cout:2}];
  return `<div class="mkd"><div class="mkd-etape">${P.etape.replace('{n}',TMI+1).replace('{m}',TM.length)}</div>
-  ${rangSvg(h,f.pos,f.hl,P.alt)}
+  ${rangSvg(h,f.pos,f.hl,P.alt)}<p class="mkd-leg">${P.leg}</p>
   <div class="mkd-etat"><span><b>${P.mvt}</b> ${f.m}</span><span><b>${P.inf}</b> ${f.i}</span><span><b>${P.source}</b> <i class="mkd-de mc-w ${f.de===1?'pris':''}"></i>${f.de===1?P.dePris:f.de===2?P.deRelance:P.deLibre}</span>${f.u?`<span><b>${P.unite}</b> ${UNITS.villageois.n}</span>`:''}</div>
-  <div class="mkd-main"><b>${P.main}</b> ${main.map(c=>chip(c)).join('')}${f.fin?`<span class="mkd-c nouv">+ ${P.pioche}</span>`:''}</div>
-  ${f.j.length?`<div class="mkd-main"><b>${P.jouees}</b> ${f.j.map(c=>chip(c,'jou')).join('')}</div>`:''}
+  ${cartesM(P.main,main,'',f.fin?`<div class="mkd-carte nouv">+ ${P.pioche}</div>`:'')}
+  ${f.j.length?cartesM(P.jouees,f.j,'jou'):''}
   <p class="mkd-t">${x.t}</p>${x.r?`<p class="mkd-r"><b>${P.regle}</b> ${x.r}</p>`:''}
   <div class="row between"><button data-dm="tm:-1" ${TMI?'':'disabled'}>${P.prec}</button><button class="primary" data-dm="tm:1" ${TMI<TM.length-1?'':'disabled'}>${P.suiv}</button></div></div>`}
 /* ---- combat montré : Rôdeurs (Armure 3, Attaque 4, Gloire 2) ---- */
@@ -2776,7 +2781,7 @@ function cmHtml(){const P=PARC.cm,f=CM[CMI],x=P.pas[CMI],e=ORCS[0],ph=P.phases;
   <ol class="phases">${ph.map((p,i)=>`<li class="${i===f.ph?'cur':i<f.ph?'past':''}">${i+1}. ${p}</li>`).join('')}</ol>
   <div class="mkd-foe ${f.v?'mort':''}"><b>${e.n}</b><span>${P.armure} ${e.armor} · ${P.attaque} ${e.atk}</span><em>${f.v?P.vaincus:f.ph>=1&&f.ph<4&&f.p?P.pares:''}</em></div>
   <div class="mkd-etat"><span><b>${PARC.tm.source}</b> <i class="mkd-de mc-r ${f.de?'pris':''}"></i><i class="mkd-de mc-g"></i><i class="mkd-de mc-b"></i></span>${CMI>=5?`<span><b>${P.gloire}</b> +${e.fame}</span><span><b>${P.rep}</b> +1</span>`:''}</div>
-  ${f.p?`<div class="mkd-main"><b>${PARC.tm.jouees}</b> ${f.p.map(c=>chip(c,'jou')).join('')}</div>`:''}
+  ${f.p?cartesM(PARC.tm.jouees,f.p,'jou'):''}
   <p class="mkd-t">${x.t}</p>${x.r?`<p class="mkd-r"><b>${PARC.tm.regle}</b> ${x.r}</p>`:''}
   <div class="row between"><button data-dm="cm:-1" ${CMI?'':'disabled'}>${PARC.tm.prec}</button><button class="primary" data-dm="cm:1" ${CMI<CM.length-1?'':'disabled'}>${PARC.tm.suiv}</button></div></div>`}
 /* ---- votre premier tour, seul : aucune consigne, chaque geste vérifié ---- */
@@ -2807,7 +2812,7 @@ function psValider(){const bons=[0,1,2,3],ok=bons.every(i=>PS.q.has(i))&&![...PS
  PS.ok=!Object.keys(PS.f).length&&PS.u;if(PS.ok)winCase('x-seul')}
 function psHtml(){const P=PARC.ps;if(!PS)psNew();
  const h=[{t:'plaine',n:P.lieux[0],cout:''},PS.rev?{t:'plaine',n:P.lieux[0],cout:2}:{t:'inconnu'},PS.rev?{t:'village',n:P.lieux[1],cout:2}:{t:'inconnu'}];
- const svg=rangSvg(h,PS.pos,null,P.alt),
+ const svg=rangSvg(h,PS.pos,null,P.alt)+`<p class="mkd-leg">${PARC.tm.leg}</p>`,
   clic=`<div class="mkd-cases">${!PS.rev?`<button data-ps="case:1">${P.explorer}</button>`:`<button data-ps="case:1">${P.allerPlaine}</button><button data-ps="case:2">${P.allerVillage}</button>`}</div>`;
  const cartes=['marche','endurance','rapidite','promesse','rage'].map(id=>{const c=C[id],j=PS.j[id];
   return `<div class="mkd-carte ${j?'jou':''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${P.base} : ${c.bt}<br>${P.am} (${COL[c.c]}) : ${c.st}</div>

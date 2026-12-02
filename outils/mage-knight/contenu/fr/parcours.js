@@ -99,11 +99,11 @@ q:{
 }};
 /* ---------- mise en ligne 2 (01/12/2026) : tour montré, combat montré, premier tour seul ---------- */
 Object.assign(PARC.e,{
-"tour-montre":{t:"Un tour complet, montré",pos:"Votre tour, du début à la fin"},
+"tour-montre":{t:"Un tour complet montré",pos:"Votre tour, du début à la fin"},
 "premier-tour-seul":{t:"Votre premier tour, seul",pos:"Votre tour, du début à la fin"},
-"combat-montre":{t:"Un combat complet, montré",pos:"Combat : les quatre phases"}});
+"combat-montre":{t:"Un combat complet montré",pos:"Combat : les quatre phases"}});
 PARC.q.ordre={q:"Dans quel ordre se joue un Tour Normal ?",o:["Le Mouvement, puis une seule action, puis la fin du tour","Une action, puis le Mouvement, puis la fin du tour","Mouvements et actions, dans l'ordre que vous voulez"],a:0,why:"Tout le Mouvement se fait avant l'action, et il n'y a qu'une action par tour."};
-PARC.tm={ex:"Exemple",titre:"Un tour complet, montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
+PARC.tm={leg:"H : votre Héros.",ex:"Exemple",titre:"Un tour complet montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
  lieux:["Portail","Plaine","Village"],alt:"Une rangée de quatre cases : le Portail, deux Plaines, le Village.",
  pas:[{t:"Première Manche, de Jour. Vous êtes sur le Portail avec 5 cartes en main. Un Village est à trois cases de Plaine. Votre but ce tour-ci : y recruter des Villageois. Faites avancer l'exemple avec « Suivant »."},
  {t:"Vous jouez Marche, Endurance et Rapidité pour leur effet de base : Mouvement 2 chacune, soit 6 points.",r:"Les effets de même nature s'additionnent : jouez autant de cartes que vous voulez."},
@@ -114,7 +114,7 @@ PARC.tm={ex:"Exemple",titre:"Un tour complet, montré",etape:"Moment {n} sur {m}
  {t:"Les Villageois coûtent 4 Influence : vous les recrutez. Ils occupent votre seul jeton Commandement et sont Disponibles tout de suite.",r:"Recruter : l'icône du site doit figurer sur la carte de l'Unité, vous payez son coût et il vous faut un jeton Commandement libre."},
  {t:"Fin du tour. Le dé blanc est relancé. Les quatre cartes jouées partent en défausse, Rage reste en main, et vous piochez 4 cartes pour revenir à 5.",r:"À la fin du tour, les cartes jouées partent en défausse, les autres restent en main, puis vous piochez jusqu'à votre Limite de cartes en main."},
  {t:"C'est tout un tour : d'abord le Mouvement, puis une seule action, puis la fin du tour. Les étapes suivantes reprennent chaque moment en détail."}]};
-PARC.cm={titre:"Un combat complet, montré",phases:["Distance et Siège","Parade","Dégâts","Attaque"],armure:"Armure",attaque:"Attaque",vaincus:"Vaincus",pares:"Attaque parée",gloire:"Gloire",rep:"Réputation",
+PARC.cm={titre:"Un combat complet montré",phases:["Distance et Siège","Parade","Dégâts","Attaque"],armure:"Armure",attaque:"Attaque",vaincus:"Vaincus",pares:"Attaque parée",gloire:"Gloire",rep:"Réputation",
  pas:[{t:"Des Rôdeurs, des Orques Maraudeurs, campent sur la case voisine : Armure 3, Attaque 4. Vous les défiez : c'est votre action du tour. En main : Rage, Rage, Détermination, Rapidité, Marche. La Source montre un dé rouge, un vert et un bleu.",r:"Défier un ennemi errant : depuis une case voisine de la sienne, vous l'attaquez. C'est votre action du tour."},
  {t:"Phase 1, Distance et Siège. Rapidité en effet amélioré donnerait une Attaque à Distance 3, mais il faut un mana blanc et la Source n'en montre pas. Rien à jouer : vous passez à la phase suivante.",r:"Phase 1 : seules les Attaques à Distance et de Siège comptent. Vaincre l'ennemi ici vous évite sa riposte."},
  {t:"Phase 2, Parade. Les Rôdeurs attaquent à 4. Détermination et une Rage, jouées en Parade 2 chacune, font 4 : l'attaque est parée.",r:"Il faut égaler ou dépasser l'Attaque ennemie. C'est tout ou rien : une Parade trop faible ne réduit rien."},

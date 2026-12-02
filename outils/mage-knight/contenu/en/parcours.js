@@ -99,11 +99,11 @@ q:{
 }};
 /* ---------- release 2 (01/12/2026): turn shown, combat shown, first turn on your own ---------- */
 Object.assign(PARC.e,{
-"tour-montre":{t:"A full turn, shown",pos:"Your turn, from start to finish"},
+"tour-montre":{t:"A full turn shown",pos:"Your turn, from start to finish"},
 "premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
-"combat-montre":{t:"A full combat, shown",pos:"Combat: the four phases"}});
+"combat-montre":{t:"A full combat shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
-PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+PARC.tm={leg:"H: your Hero.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
  lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
  pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
  {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
@@ -114,7 +114,7 @@ PARC.tm={ex:"Worked example",titre:"A full turn, shown",etape:"Moment {n} of {m}
  {t:"Peasants cost 4 Influence: you recruit them. They take your only Command token and are Ready straight away.",r:"Recruiting: the site's icon must appear on the Unit card, you pay its cost and you need a free Command token."},
  {t:"End of the turn. The white die is rerolled. The four played cards go to the discard pile, Rage stays in hand, and you draw 4 cards to get back to 5.",r:"At the end of the turn, played cards go to the discard pile, the others stay in hand, then you draw up to your Hand Limit."},
  {t:"That is a whole turn: Movement first, then a single action, then the end of the turn. The next steps go over each moment in detail."}]};
-PARC.cm={titre:"A full combat, shown",phases:["Ranged and Siege","Block","Damage","Attack"],armure:"Armor",attaque:"Attack",vaincus:"Defeated",pares:"Attack blocked",gloire:"Fame",rep:"Reputation",
+PARC.cm={titre:"A full combat shown",phases:["Ranged and Siege","Block","Damage","Attack"],armure:"Armor",attaque:"Attack",vaincus:"Defeated",pares:"Attack blocked",gloire:"Fame",rep:"Reputation",
  pas:[{t:"Prowlers, Orc Marauders, are camped on the next space: Armor 3, Attack 4. You challenge them: it is your action for the turn. In hand: Rage, Rage, Determination, Swiftness, March. The Source shows a red, a green and a blue die.",r:"Challenging a rampaging enemy: from a space adjacent to its own, you attack it. It is your action for the turn."},
  {t:"Phase 1, Ranged and Siege. Swiftness's stronger effect would give Ranged Attack 3, but it needs white mana and the Source shows none. Nothing to play: you move on to the next phase.",r:"Phase 1: only Ranged and Siege Attacks count. Defeating the enemy here spares you its counterattack."},
  {t:"Phase 2, Block. The Prowlers attack for 4. Determination and one Rage, played as Block 2 each, make 4: the attack is blocked.",r:"You must match or exceed the enemy Attack. It is all or nothing: a Block that is too weak reduces nothing."},
