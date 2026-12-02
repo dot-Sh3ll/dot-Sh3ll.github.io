@@ -117,7 +117,7 @@ quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Unci
 <!--f:p3|ol3--><li>If you can't resolve any part of the effect, you can't play the card.</li>
 <!--f:p4|ol4--><li>If the text doesn't say where the card goes next, it goes to your discard pile (except permanent cards).</li>
 <!--f:p5|ol5--><li>Whatever comes before the word "to" is a <b>cost</b>: "Do X to gain Y". You may pay a cost even if the result is uncertain or impossible.</li>
-<!--f:p6|ol6--><li>Paying or Moving resources is always a cost, even without "to".</li>
+<!--f:p6|ol6--><li>When a card makes you <b>Pay</b> or <b>Move</b> resources, that is always a cost, even if its sentence does not contain the word "to".</li>
 <!--f:p7|ol7--><li>If a mandatory cost can't be paid in full, you can neither play the card nor trigger the effect.</li>
 <!--f:p8|ol8--><li>The cost is paid in full before the rest of the effect.</li>
 <!--f:p9|ol9--><li>If you pay a cost, you must resolve the result, as much as possible.</li>
