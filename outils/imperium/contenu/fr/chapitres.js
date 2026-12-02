@@ -46,7 +46,7 @@ quiz:[{q:'Avec la boîte Antique seule, que faites-vous des encadrés bleus du l
 <!--f:h-gagner--><h2>4. Gagner de nouvelles cartes</h2>
 <!--f:gagner--><p>Les nouvelles cartes arrivent presque toujours dans votre main. <b>Acquérir</b> une carte du Marché vous donne aussi la carte ${R.ins} glissée dessous. <b>Innover</b> vous donne la carte sans l'Instabilité. D'autres effets (Récupérer, Trouver) vont chercher des cartes ailleurs.</p>
 <!--f:h-ren--><h2>5. Renommée et Gloire</h2>
-<!--f:ren--><p>Les cartes ${R.ren} sont les plus riches en points. On les obtient surtout avec la carte <b>Gloire</b>, qui oblige à Abandonner trois Régions en jeu. Rejouer ces Régions coûte des Actions : chaque Gloire se paie en tempo.</p>
+<!--f:ren--><p>Les cartes ${R.ren} sont les plus riches en points. On les obtient surtout avec la carte <b>Gloire</b>, qui oblige à Abandonner trois cartes Région en jeu. Rejouer ces Régions coûte des Actions : chaque Gloire se paie en tempo.</p>
 <!--f:h-zones--><h2>Les zones d'un joueur</h2>
 <!--f:lab-zones--><div class="lab"><h3>Mini-jeu : à quoi sert chaque zone ?</h3><p class="hint">Cliquez sur une zone.</p>
 <div class="zones" id="zones"></div><div class="out" id="zout">Choisissez une zone pour lire son rôle.</div></div>`,
@@ -64,7 +64,7 @@ quiz:[{q:'Vous devez Payer 4 Matériaux. Vous avez 2 Matériaux et 1 Progrès. P
 <div><div class="out" id="cout">Treize éléments à découvrir.</div></div></div></div>
 <!--f:cat--><h2>Les catégories</h2>
 <div class="tw"><table>
-<tr><td>${R.reg}</td><td>Les territoires de votre nation. Une Région ne produit que lorsqu'elle est en jeu devant vous.</td></tr>
+<tr><td>${R.reg}</td><td>Les territoires de votre nation. Une carte Région ne produit que lorsqu'elle est en jeu devant vous.</td></tr>
 <tr><td>${R.tra}</td><td>Coutumes et savoir-faire anciens.</td></tr>
 <tr><td>${R.civ}</td><td>Coutumes et techniques plus modernes.</td></tr>
 <tr><td>${R.vas}</td><td>Peuples qui vous ont juré fidélité.</td></tr>
@@ -87,8 +87,8 @@ quiz:[{q:'Une carte à valeur variable devrait vous rapporter 14 points d\'aprè
 <div class="out" id="npout"></div>
 <h2>Chaque joueur</h2><ol class="steps" id="st1"></ol>
 <h2>Le Marché et les pioches communes</h2><ol class="steps" id="st2"></ol>
-<div class="note"><b>Le Marché, de gauche à droite.</b> Deux emplacements alimentés par la pioche Principale, puis un emplacement Civilisé, un Tradition, un Région. Il contient toujours cinq cartes : tout emplacement vidé est rempli aussitôt.</div>`,
-quiz:[{q:'Sous quelles cartes du Marché glisse-t-on une carte Instabilités ?',o:['Sous toutes','Sous toutes sauf les Régions','Seulement sous les deux cartes de la pioche Principale'],a:1,w:'Les Régions n\'ont jamais d\'Instabilité dessous ; toutes les autres cartes du Marché en ont une.'},
+<div class="note"><b>Le Marché, de gauche à droite.</b> Deux emplacements alimentés par la pioche Principale, puis un emplacement Civilisé, une carte Tradition, une carte Région. Il contient toujours cinq cartes : tout emplacement vidé est rempli aussitôt.</div>`,
+quiz:[{q:'Sous quelles cartes du Marché glisse-t-on une carte Instabilités ?',o:['Sous toutes','Sous toutes sauf les cartes Région','Seulement sous les deux cartes de la pioche Principale'],a:1,w:'Les cartes Région n\'ont jamais d\'Instabilité dessous ; toutes les autres cartes du Marché en ont une.'},
 {q:'Où se place votre carte Avènement ?',o:['Dans votre main de départ','Tout en bas de votre pioche Nation, face visible','Dans la zone de Développement'],a:1,w:'La pioche Nation est posée en travers sur l\'Avènement, qui sera donc la dernière carte à en sortir.'}]},
 
 {id:'tour',part:'Jouer',t:'Votre tour : trois ordres',html:`
@@ -133,14 +133,14 @@ quiz:[{q:'« Payez 2 Matériaux pour Piocher 2 cartes. » Vous n\'avez qu\'1 Mat
 {id:'marche',part:'Jouer',t:'Le Marché : Acquérir et Innover',html:`
 <!--f:intro--><p class="lead">Deux verbes pour prendre une carte, et une différence de taille : l'Instabilité.</p>
 <!--f:x-grid--><div class="grid2">
-<!--f:acq--><div class="nat"><h3>Acquérir</h3><p>Choisissez une carte visible du Marché de la catégorie autorisée. Gagnez les ressources posées dessus. Prenez la carte en main, <b>avec la carte Instabilités glissée dessous</b>. Le Marché est complété aussitôt, et une Instabilité de la pile se glisse sous la nouvelle carte, sauf si c'est une Région.</p></div>
+<!--f:acq--><div class="nat"><h3>Acquérir</h3><p>Choisissez une carte visible du Marché de la catégorie autorisée. Gagnez les ressources posées dessus. Prenez la carte en main, <b>avec la carte Instabilités glissée dessous</b>. Le Marché est complété aussitôt, et une Instabilité de la pile se glisse sous la nouvelle carte, sauf si c'est une carte Région.</p></div>
 <!--f:inn--><div class="nat"><h3>Innover</h3><p>Annoncez une catégorie, puis choisissez : soit une carte visible du Marché (vous gagnez ses ressources, l'Instabilité dessous <b>retourne dans la pile</b>), soit la première carte face cachée de la pioche Région, Tradition ou Civilisé. Les effets « lorsque vous Acquérez » ne se déclenchent pas.</p></div>
 <!--f:x-grid2--></div>
 <!--f:h-cas--><h3>Cas particuliers d'Innover</h3>
-<!--f:vassaux|ul--><ul><li>Les Vassaux n'ont pas de pioche à eux. Pour en Innover un à l'aveugle, révélez les cartes de la pioche Principale une à une jusqu'au premier Vassal, prenez-le, puis mélangez les autres cartes révélées dans la pioche Principale.</li>
+<!--f:vassaux|ul--><ul><li>Les cartes Vassal n'ont pas de pioche à elles. Pour en Innover une à l'aveugle, révélez les cartes de la pioche Principale une à une jusqu'à la première carte Vassal, prenez-la, puis mélangez les autres cartes révélées dans la pioche Principale.</li>
 <!--f:vide|ul--><li>Même procédure pour une catégorie dont la pioche est vide. Tant que la pioche Région, Tradition ou Civilisé contient des cartes, vous n'avez pas le droit de fouiller la pioche Principale pour cette catégorie.</li>
 <!--f:rien|ul--><li>Si la fouille ne trouve rien, vous gagnez 2 Progrès à la place.</li>
-<!--f:recherche|ul--><li>Avec l'ordre Recherche, vous Innovez une Région, une Tradition, un Civilisé ou un Vassal, jamais une Renommée.</li></ul>
+<!--f:recherche|ul--><li>Avec l'ordre Recherche, vous Innovez une carte Région, une carte Tradition, une carte Civilisé ou une carte Vassal, jamais une Renommée.</li></ul>
 <!--f:remplacer--><h3>Remplacer une carte prise</h3>
 <p>Une carte prise dans l'un des deux premiers emplacements est remplacée depuis la pioche Principale. Les autres le sont depuis la pioche de leur emplacement, ou depuis la pioche Principale si celle-là est vide. Il arrive donc qu'une carte se retrouve dans un emplacement qui ne correspond pas à sa catégorie. Si un effet vous fait Acquérir plusieurs cartes, terminez chaque acquisition, remplacement compris, avant la suivante : vous pouvez prendre la carte qui vient d'arriver.</p>
 <!--f:lab-marche--><div class="lab"><h3>Mini-jeu : un petit Marché</h3><p class="hint">Sélectionnez une carte puis choisissez un verbe. Surveillez la pile Instabilités : volontairement petite ici pour que vous voyiez arriver l'Effondrement.</p>
@@ -150,11 +150,11 @@ quiz:[{q:'« Payez 2 Matériaux pour Piocher 2 cartes. » Vous n\'avez qu\'1 Mat
 <div class="row" style="margin-top:10px"><div class="pile"><b id="mPile">0</b><span>Pile Instabilités</span></div><div class="pile"><b id="mHandU">0</b><span>Instabilités prises</span></div><div class="pile"><b id="mHandC">0</b><span>Cartes gagnées</span></div><div class="pile"><b id="mRes">0</b><span>Progrès gagnés</span></div></div>
 <div class="out" id="mout">Sélectionnez une carte du Marché.</div></div>
 <!--f:exil--><h2>Exiler et Échanger</h2>
-<p><b>Exiler</b> une carte du Marché l'envoie dans la pile Exil, à côté du Marché. L'Instabilité dessous retourne dans sa pile, et la carte est remplacée normalement. Une carte qui porte des jetons ne peut pas être Exilée. Certaines cartes permettent d'Acquérir ou d'Innover dans la pile Exil : si vous y Acquérez une carte autre qu'une Région, vous devez aussi Récupérer une Instabilité.</p>
+<p><b>Exiler</b> une carte du Marché l'envoie dans la pile Exil, à côté du Marché. L'Instabilité dessous retourne dans sa pile, et la carte est remplacée normalement. Une carte qui porte des jetons ne peut pas être Exilée. Certaines cartes permettent d'Acquérir ou d'Innover dans la pile Exil : si vous y Acquérez une carte autre qu'une carte Région, vous devez aussi Récupérer une Instabilité.</p>
 <p><b>Échanger</b> remplace une carte du Marché par une autre venue d'ailleurs (votre main par exemple). Les jetons restent sur l'emplacement, l'ancienne Instabilité retourne dans la pile et une nouvelle se glisse sous la carte arrivante, sauf Région. Si l'échange exige « la même catégorie », les deux cartes doivent partager une icône de catégorie.</p>`,
-quiz:[{q:'Vous Acquérez une Tradition qui porte 2 Progrès et une Instabilité dessous. Que recevez-vous ?',o:['La carte seulement','La carte et les 2 Progrès','La carte, les 2 Progrès et l\'Instabilité'],a:2,w:'Acquérir vous donne tout : ressources en réserve, carte et Instabilité en main.'},
+quiz:[{q:'Vous Acquérez une carte Tradition qui porte 2 Progrès et une Instabilité dessous. Que recevez-vous ?',o:['La carte seulement','La carte et les 2 Progrès','La carte, les 2 Progrès et l\'Instabilité'],a:2,w:'Acquérir vous donne tout : ressources en réserve, carte et Instabilité en main.'},
 {q:'Vous Innovez la même carte. Que devient l\'Instabilité ?',o:['Je la prends','Elle retourne dans la pile Instabilités','Elle va dans la pile Exil'],a:1,w:'C\'est tout l\'intérêt d\'Innover : la carte sans l\'Instabilité.'},
-{q:'La pioche Civilisé contient encore des cartes. Pouvez-vous fouiller la pioche Principale pour Innover un Civilisé ?',o:['Oui','Non, pas tant que la pioche Civilisé n\'est pas vide'],a:1,w:'La fouille de la pioche Principale n\'est permise que pour les Vassaux ou pour une catégorie dont la pioche est vide.'}]},
+{q:'La pioche Civilisé contient encore des cartes. Pouvez-vous fouiller la pioche Principale pour Innover une carte Civilisé ?',o:['Oui','Non, pas tant que la pioche Civilisé n\'est pas vide'],a:1,w:'La fouille de la pioche Principale n\'est permise que pour les cartes Vassal ou pour une catégorie dont la pioche est vide.'}]},
 
 {id:'deck',part:'Jouer',t:'Nettoyage et mélange du deck',html:`
 <!--f:intro--><p class="lead">C'est le moteur du jeu, et la partie des règles sur laquelle on revient le plus souvent au début.</p>
@@ -194,7 +194,7 @@ quiz:[{q:'D\'où vient le jeton Progrès que vous ajoutez au Marché pendant vot
 <!--f:s7|ul--><li><b>Pendant le Solstice, ni Action ni capacité Épuiser.</b> Les capacités Passif restent actives.</li></ul>
 <!--f:ensuite--><p>Ensuite une nouvelle manche commence par le joueur à gauche du jeton Solstice.</p>
 <!--f:familles--><div class="note"><b>Les trois familles d'effets durables.</b> <b>Épuiser</b> : vous décidez, pendant votre ordre Activation, en posant un jeton. <b>Passif</b> : toujours actif tant que la carte est en jeu, y compris pendant une Recherche, une Pacification, le Solstice et le Décompte. <b>Solstice</b> : automatique en fin de manche.</div>`,
-quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une Région pour gagner des Matériaux. Possible ?',o:['Oui','Non'],a:1,w:'Aucune Action ni capacité Épuiser pendant le Solstice.'},
+quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une carte Région pour gagner des Matériaux. Possible ?',o:['Oui','Non'],a:1,w:'Aucune Action ni capacité Épuiser pendant le Solstice.'},
 {q:'Vous avez trois effets Solstice. Qui décide de l\'ordre ?',o:['Le premier joueur','Moi','L\'ordre de pose des cartes'],a:1,w:'Quand plusieurs de vos effets se résolvent en même temps, vous choisissez leur ordre.'}]},
 
 {id:'gloire',part:'Jouer',t:'Instabilités, Régions, Histoire et Gloire',html:`
@@ -205,15 +205,15 @@ quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une Région pour gagner de
 <!--f:ins2|ul--><li><b>L'ordre Pacification</b> : tout votre tour y passe, mais vous renvoyez sans rien payer toutes les Instabilités que vous avez en main.</li>
 <!--f:ins3|ul--><li><b>Un effet de carte</b> qui dit « Renvoyez une carte Instabilités » : vous ignorez alors le texte de l'Instabilité, donc pas de coût.</li></ul>
 <!--f:recup--><p>Récupérer une Instabilité, c'est la prendre dans la pile commune. Prendre la dernière déclenche l'Effondrement.</p>
-<!--f:h-reg--><h2>Les Régions et les cartes en jeu</h2>
+<!--f:h-reg--><h2>Les cartes Région et les cartes en jeu</h2>
 <!--f:perm|ul--><ul><li>Une carte permanente reste dans votre zone de jeu jusqu'à ce qu'un effet la retire.</li>
-<!--f:aband|ul--><li><b>Abandonner</b> une Région : elle va dans votre défausse. <b>Rappeler</b> une Région : elle revient dans votre main. Seules les Régions peuvent être Abandonnées ou Rappelées.</li>
-<!--f:deuxcas|ul--><li>Dans les deux cas, les ressources posées dessus reviennent dans votre réserve, et les cartes Réservées dessous suivent la Région. Un jeton Épuisé posé dessus ne retourne pas sur votre carte État avant la fin du tour.</li>
+<!--f:aband|ul--><li><b>Abandonner</b> une carte Région : elle va dans votre défausse. <b>Rappeler</b> une carte Région : elle revient dans votre main. Seules les cartes Région peuvent être Abandonnées ou Rappelées.</li>
+<!--f:deuxcas|ul--><li>Dans les deux cas, les ressources posées dessus reviennent dans votre réserve, et les cartes Réservées dessous suivent la carte Région. Un jeton Épuisé posé dessus ne retourne pas sur votre carte État avant la fin du tour.</li>
 <!--f:reserver|ul--><li><b>Réserver</b> : glissez une carte de votre main, face visible, sous la carte en jeu qui porte ce mot-clé. Une carte Réservée n'est plus en jeu : vous ne pouvez ni la jouer, ni la défausser, ni utiliser ses capacités. Elle compte pourtant au score. C'est un bon moyen d'alléger votre deck.</li></ul>
 <!--f:h-hist--><h2>L'Histoire</h2>
 <!--f:hist--><p>Archiver une carte dans votre Histoire, c'est la glisser sous votre carte Puissance. Elle sort du jeu pour de bon, mais ses points comptent toujours. Vous pouvez consulter votre Histoire, pas celle des autres. Beaucoup de cartes fortes sont à usage unique et s'archivent après avoir été jouées.</p>
 <!--f:h-gloire--><h2>Gloire et Renommée</h2>
-<!--f:gloire--><p>La carte <b>Gloire</b> vous fait Abandonner trois Régions en jeu pour gagner une carte ${R.ren}. Il vous faut donc trois Régions devant vous, et les rejouer vous coûtera des Actions.</p>
+<!--f:gloire--><p>La carte <b>Gloire</b> vous fait Abandonner trois cartes Région en jeu pour gagner une carte ${R.ren}. Il vous faut donc trois cartes Région devant vous, et les rejouer vous coûtera des Actions.</p>
 <!--f:rdr--><h3>La pioche Renommée et le Roi des rois</h3>
 <ul><li>La carte Roi des rois reste toujours tout en bas de la pioche Renommée. Tant qu'il reste des cartes face cachée, Regarder, gagner ou Piocher une Renommée ne concerne que celles-là.</li>
 <li>Une carte remise dans cette pioche se replace dessus, sans mélanger.</li>
@@ -221,7 +221,7 @@ quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une Région pour gagner de
 <li>Chaque joueur ne peut la résoudre qu'une seule fois par partie, quelle que soit la face.</li>
 <li>Quand la carte finit retournée face cachée, le Décompte est déclenché.</li></ul>`,
 quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Que vous coûte-t-elle ?',o:['Rien','Une Action, plus 3 Matériaux ou 1 Population ou 2 cartes défaussées','Seulement 2 cartes défaussées'],a:1,w:'Il faut l\'Action pour jouer la carte, puis le coût écrit dessus.'},
-{q:'Vous Abandonnez une Région qui porte 2 Matériaux et une carte Réservée dessous. Que deviennent-ils ?',o:['Tout est perdu','Les Matériaux vont dans ma réserve, la carte Réservée est défaussée avec la Région','Tout reste en jeu'],a:1,w:'Les ressources reviennent en réserve et la carte Réservée subit le même sort que la Région.'},
+{q:'Vous Abandonnez une carte Région qui porte 2 Matériaux et une carte Réservée dessous. Que deviennent-ils ?',o:['Tout est perdu','Les Matériaux vont dans ma réserve, la carte Réservée est défaussée avec la carte Région','Tout reste en jeu'],a:1,w:'Les ressources reviennent en réserve et la carte Réservée subit le même sort que la carte Région.'},
 {q:'Une carte archivée dans votre Histoire compte-t-elle au score ?',o:['Oui','Non'],a:0,w:'Elle n\'est plus en jeu, mais ses points de victoire comptent.'}]},
 
 {id:'fin',part:'Jouer',t:'Fin de partie et score',html:`
@@ -297,7 +297,7 @@ quiz:[{q:'En mode Entraînement, quand la partie se termine-t-elle normalement ?
 <ul><li><b>Acquérir ou Innover</b> : la carte du Marché qui vaut le plus de points ; à égalité celle qui porte le plus de jetons ; puis le plus petit numéro d'emplacement. Chaque Progrès posé sur une carte la fait valoir 1 point de plus à ses yeux.</li>
 <li>Les cartes qu'elle gagne vont <b>sur son deck</b> : la carte d'abord, l'Instabilité par-dessus.</li>
 <li>Si elle doit Innover sans carte valide, elle prend la première de la pioche concernée ; si c'est impossible, elle gagne 2 Progrès.</li>
-<li><b>Exiler</b> : le plus petit emplacement sans jeton. <b>Abandonner / Rappeler</b> : sa Région jouée en dernier (vers sa défausse, ou sur son deck).</li>
+<li><b>Exiler</b> : le plus petit emplacement sans jeton. <b>Abandonner / Rappeler</b> : sa carte Région jouée en dernier (vers sa défausse, ou sur son deck).</li>
 <li>Elle ne mélange sa défausse que pendant son Nettoyage.</li>
 <li>Elle ignore vos effets qui lui feraient Défausser ou Renvoyer une Instabilité. Tout effet de sa part qui vous donne une Instabilité, vous vole, vous fait défausser, Abandonner ou Rappeler compte comme une Attaque : vos protections fonctionnent.</li>
 <li>Pour elle, une carte à points variables vaut 5, et une carte conditionnelle vaut son maximum.</li></ul>
@@ -319,17 +319,17 @@ quiz:[{q:'Une carte de la C.I.V. correspond à deux lignes de son tableau. Laque
 <p class="lead">Dix questions pour vérifier que tout tient, puis les rappels à garder près de la table.</p>
 <div id="finalscore" class="out"></div>
 <h2>Aide-mémoire</h2>
-<ol><li>1 Progrès paie 1 Population ou 2 Matériaux.</li><li>Une même carte ne se joue qu'une fois par tour en Action gratuite.</li><li>Chaque joueur ne résout Roi des rois qu'une fois par partie.</li><li>Ni Action ni capacité Épuiser pendant le Solstice.</li><li>Une carte à points variables plafonne à 10, carte Puissance comprise.</li><li>Les effets Solstice se résolvent simultanément.</li><li>Innover dans la pioche Principale : seulement pour un Vassal ou une catégorie dont la pioche est vide.</li><li>Le Marché compte toujours 5 cartes, complétées aussitôt.</li><li>Acquérir dans la pile Exil une carte autre qu'une Région fait aussi Récupérer une Instabilité.</li><li>Une icône Considérée comme une autre n'est plus l'icône d'origine, jusqu'à la fin du tour.</li><li>À la fin de votre tour : 1 Progrès du stock sur une carte du Marché.</li><li>Seules les Régions peuvent être Rappelées ou Abandonnées.</li></ol>
+<ol><li>1 Progrès paie 1 Population ou 2 Matériaux.</li><li>Une même carte ne se joue qu'une fois par tour en Action gratuite.</li><li>Chaque joueur ne résout Roi des rois qu'une fois par partie.</li><li>Ni Action ni capacité Épuiser pendant le Solstice.</li><li>Une carte à points variables plafonne à 10, carte Puissance comprise.</li><li>Les effets Solstice se résolvent simultanément.</li><li>Innover dans la pioche Principale : seulement pour une carte Vassal ou une catégorie dont la pioche est vide.</li><li>Le Marché compte toujours 5 cartes, complétées aussitôt.</li><li>Acquérir dans la pile Exil une carte autre qu'une carte Région fait aussi Récupérer une Instabilité.</li><li>Une icône Considérée comme une autre n'est plus l'icône d'origine, jusqu'à la fin du tour.</li><li>À la fin de votre tour : 1 Progrès du stock sur une carte du Marché.</li><li>Seules les cartes Région peuvent être Rappelées ou Abandonnées.</li></ol>
 <h2>Le tour en une ligne</h2>
 <p>Choisissez Activation, Recherche ou Pacification. Puis Nettoyage : Progrès au Marché, jetons récupérés, défausse libre, pioche à 5. Fin de manche : Solstice.</p>`,
 quiz:[
 {q:'Combien de jetons avez-vous en général au début de votre tour ?',o:['3 Actions et 5 Épuisé','5 Actions et 3 Épuisé','4 de chaque'],a:0,w:'3 jetons Action et 5 jetons Épuisé sur votre carte État.'},
 {q:'Laquelle de ces actions n\'est pas un des trois ordres ?',o:['Activation','Pacification','Expansion'],a:2,w:'Les trois ordres sont Activation, Recherche et Pacification.'},
-{q:'Vous Acquérez une Région au Marché. Recevez-vous une Instabilité ?',o:['Oui','Non, les Régions n\'en ont pas dessous'],a:1,w:'Aucune Instabilité n\'est glissée sous une Région.'},
+{q:'Vous Acquérez une carte Région au Marché. Recevez-vous une Instabilité ?',o:['Oui','Non, les cartes Région n\'en ont pas dessous'],a:1,w:'Aucune Instabilité n\'est glissée sous une carte Région.'},
 {q:'Quelle est votre limite de main par défaut ?',o:['4','5','7'],a:1,w:'Cinq cartes, sauf effet contraire.'},
 {q:'Votre pioche Nation est vide et vous mélangez votre défausse. Que pouvez-vous ajouter ?',o:['Rien','Une carte Développement, en payant son coût','Une carte du Marché'],a:1,w:'Vous choisissez une carte de votre zone de Développement et vous en payez le coût.'},
-{q:'Que fait la carte Gloire ?',o:['Elle donne 3 Régions','Elle fait Abandonner 3 Régions en jeu pour gagner une Renommée','Elle retire 3 Instabilités'],a:1,w:'Trois Régions en jeu partent en défausse en échange d\'une carte Renommée.'},
-{q:'Une carte Réservée sous une Région est-elle « en jeu » ?',o:['Oui','Non, mais elle compte au score'],a:1,w:'Elle n\'est plus dans votre zone de jeu : ni capacité, ni défausse possible, mais ses points comptent.'},
+{q:'Que fait la carte Gloire ?',o:['Elle donne 3 Régions','Elle fait Abandonner 3 Régions en jeu pour gagner une Renommée','Elle retire 3 Instabilités'],a:1,w:'Trois cartes Région en jeu partent en défausse en échange d\'une carte Renommée.'},
+{q:'Une carte Réservée sous une carte Région est-elle « en jeu » ?',o:['Oui','Non, mais elle compte au score'],a:1,w:'Elle n\'est plus dans votre zone de jeu : ni capacité, ni défausse possible, mais ses points comptent.'},
 {q:'Les cartes restées dans votre pioche Nation à la fin comptent-elles au score ?',o:['Oui','Non'],a:1,w:'Ni la pioche Nation ni la zone de Développement ne comptent.'},
 {q:'Quand le Solstice a-t-il lieu ?',o:['Au début de chaque tour','À la fin de chaque manche, quand tous ont joué','Une fois par partie'],a:1,w:'C\'est la toute dernière étape de chaque manche.'},
 {q:'Combien vaut un jeton Progrès de votre réserve au Décompte ?',o:['0 point','1 point','2 points'],a:1,w:'1 point par Progrès en réserve. Ceux posés sur des cartes ne comptent pas.'}]}

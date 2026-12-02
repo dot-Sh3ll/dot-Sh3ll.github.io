@@ -1,8 +1,8 @@
 /* ---------- données des ateliers ---------- */
 const ZONES=[['Deck','Votre pioche personnelle, face cachée. Vous y piochez votre main. Videz au moment de piocher : vous mélangez votre défausse.'],
 ['Main','5 cartes par défaut. Les cartes gagnées y arrivent presque toujours.'],
-['Défausse','Face visible. Les cartes jouées et défaussées y vont, ainsi que les Régions Abandonnées.'],
-['Zone de jeu','Vos cartes permanentes, surtout vos Régions. Elles y restent jusqu\'à ce qu\'un effet les retire.'],
+['Défausse','Face visible. Les cartes jouées et défaussées y vont, ainsi que les cartes Région Abandonnées.'],
+['Zone de jeu','Vos cartes permanentes, surtout vos cartes Région. Elles y restent jusqu\'à ce qu\'un effet les retire.'],
 ['Pioche Nation','Cartes de votre nation, face cachée, posées en travers sur l\'Avènement. Une carte en sort à chaque mélange de votre défausse.'],
 ['Avènement','Dernière carte de la pioche Nation. Quand elle rejoint votre défausse, votre carte État se retourne : Barbare devient Empire. Vikings : c\'est le Zénith, qui déclenche la fin de partie.'],
 ['Développements','Cartes face visible que vous ajoutez une par une, en payant leur coût, une fois la pioche Nation vide. Développer la dernière déclenche le Décompte.'],
@@ -25,20 +25,20 @@ const ANAT=[[8,6,'Icône d\'entête','Indiquez une carte permanente, qui reste e
 [60,84,'Catégorie','Région, Tradition, Civilisé, Vassal, Renommée ou Instabilités. Déterminez ce que vous pouvez Acquérir ou Innover.'],
 [90,93,'Points de victoire','Valeur fixe, conditionnelle, variable (10 au plus) ou négative.']];
 const ST1=['Choisissez une nation et prenez toutes ses cartes (repère : la couleur du coin inférieur gauche).','Posez votre carte Puissance devant vous. Si elle a deux faces, prenez la face B pour débuter.','Posez votre carte État face Barbare visible.','Placez 3 jetons Action et 5 jetons Épuisé sur votre carte État.','Alignez vos cartes Développement face visible : c\'est votre zone de Développement.','Posez votre carte Avènement face visible. Mélangez vos cartes Nation et posez-les dessus, face cachée, en travers.','Prenez 3 Matériaux, 2 Population et 1 Progrès : c\'est votre réserve.','Mettez de côté les cartes Instabilités de départ de votre nation (Celtes, Vikings) : elles rejoindront la pile commune. Retirez les cartes 3+ ou 4 qui ne correspondent pas au nombre de joueurs.','Mélangez les cartes qui restent : c\'est votre deck. Prévoyez la place de votre défausse et de votre zone de jeu à droite.','Piochez 5 cartes.'];
-const ST2=n=>['Formez le stock : tous les jetons à portée de main.','Triez les cartes communes selon la couleur de leur bandeau.',n<4?(n===3?'Retirez les cartes communes marquées 4.':'Retirez les cartes communes marquées 3+ et 4.'):'À quatre joueurs, toutes les cartes communes servent.','Posez toutes les Instabilités face visible, en pile, avec celles mises de côté par les joueurs. Laissez de la place à côté pour la pile Exil.','Posez Roi des rois face A visible. Mélangez les autres Renommées et posez dessus, en travers, une pile face cachée de '+(n+4)+' cartes. Le surplus retourne dans la boîte sans être regardé.','Formez trois pioches face cachée de '+(n+4)+' cartes chacune : Région, Tradition, Civilisé.','Mélangez ensemble tous les Vassaux et le reste des Régions, Traditions et Civilisés : c\'est la pioche Principale, posée à l\'horizontale.','Retournez une carte de chaque pioche Région, Tradition et Civilisé, et deux cartes de la pioche Principale : les cinq cartes du Marché.','Glissez une Instabilité sous chaque carte du Marché qui n\'est pas une Région.','Posez 1 Progrès sur chaque carte du Marché à bandeau blanc (les Civilisés).','Tirez au sort le premier joueur. Placez le jeton Solstice entre lui et son voisin de droite.'];
+const ST2=n=>['Formez le stock : tous les jetons à portée de main.','Triez les cartes communes selon la couleur de leur bandeau.',n<4?(n===3?'Retirez les cartes communes marquées 4.':'Retirez les cartes communes marquées 3+ et 4.'):'À quatre joueurs, toutes les cartes communes servent.','Posez toutes les Instabilités face visible, en pile, avec celles mises de côté par les joueurs. Laissez de la place à côté pour la pile Exil.','Posez Roi des rois face A visible. Mélangez les autres Renommées et posez dessus, en travers, une pile face cachée de '+(n+4)+' cartes. Le surplus retourne dans la boîte sans être regardé.','Formez trois pioches face cachée de '+(n+4)+' cartes chacune : Région, Tradition, Civilisé.','Mélangez ensemble toutes les cartes Vassal et le reste des cartes Région, Tradition et Civilisé : c\'est la pioche Principale, posée à l\'horizontale.','Retournez une carte de chaque pioche Région, Tradition et Civilisé, et deux cartes de la pioche Principale : les cinq cartes du Marché.','Glissez une Instabilité sous chaque carte du Marché qui n\'est pas une carte Région.','Posez 1 Progrès sur chaque carte du Marché à bandeau blanc (les cartes Civilisé).','Tirez au sort le premier joueur. Placez le jeton Solstice entre lui et son voisin de droite.'];
 const ORD=[['Activation','L\'ordre de presque tous vos tours.','<ul><li>Vous faites des Actions et vous utilisez des capacités Épuiser, dans l\'ordre et la combinaison que vous voulez.</li><li>Vous vous arrêtez quand vous ne pouvez ou ne voulez plus rien faire.</li><li>Puis Nettoyage.</li></ul><p><b>À choisir quand</b> vous avez des cartes à jouer ou des capacités Épuiser utiles.</p>'],
-['Recherche','Une carte choisie du Marché, sans Instabilité.','<ol><li>Mettez toute votre main dans votre défausse.</li><li>Innovez une Région, une Tradition, un Civilisé ou un Vassal. Pas une Renommée.</li><li>Puis Nettoyage.</li></ol><p>Aucune Action, aucune capacité Épuiser. Les capacités Passif restent actives.</p><p><b>À choisir quand</b> votre main est faible et qu\'une carte du Marché vous fait vraiment envie, ou que vous voulez éviter une Instabilité. Dans Antique, cet ordre s\'appelait Innovation.</p>'],
+['Recherche','Une carte choisie du Marché, sans Instabilité.','<ol><li>Mettez toute votre main dans votre défausse.</li><li>Innovez une carte Région, une carte Tradition, une carte Civilisé ou une carte Vassal. Pas une Renommée.</li><li>Puis Nettoyage.</li></ol><p>Aucune Action, aucune capacité Épuiser. Les capacités Passif restent actives.</p><p><b>À choisir quand</b> votre main est faible et qu\'une carte du Marché vous fait vraiment envie, ou que vous voulez éviter une Instabilité. Dans Antique, cet ordre s\'appelait Innovation.</p>'],
 ['Pacification','Le grand ménage.','<ol><li>Renvoyez dans la pile autant de cartes Instabilités de votre main que vous voulez, sans rien payer.</li><li>Puis Nettoyage.</li></ol><p>Aucune Action, aucune capacité Épuiser. Les capacités Passif peuvent se déclencher.</p><p><b>À choisir quand</b> votre main est noyée sous les Instabilités, ou pour éloigner un Effondrement.</p>']];
 const CNT=[['Les cartes de votre main',1],['Les cartes de votre zone de jeu',1],['Les cartes de votre deck',1],['Les cartes de votre défausse',1],['Les cartes de votre Histoire',1],['Votre carte Puissance',1],['Les cartes Réservées sous vos cartes en jeu',1],['Les cartes encore dans votre pioche Nation',0],['Les cartes non Développées de votre zone de Développement',0],['Les jetons Progrès de votre réserve',1],['Les jetons Progrès posés sur vos cartes',0]];
-const NATS=[['Romains',1,'Belliqueux','Expansion rapide : conquérez des Régions pour jouer Gloire et gagner de la Renommée. Vos Légions prolongent les conquêtes une fois Empire. Mettez en jeu la Cité de Rome et faites-la évoluer. Quelques villes en plus aident à faire tourner le deck.',''],
-['Perses',1,'Belliqueux','Soumettez les autres nations : accumulez les Vassaux et étendez vos territoires. Une fois Empire, attaquez avec le Bélier et répandez les Instabilités avec l\'Or des Perses, ou misez sur Satrape pour gagner des Actions, après avoir assuré vos Matériaux avec les Moulins à vent.',''],
-['Macédoniens',1,'Plutôt pacifiste','La nation de l\'expansion : accumulez les Régions et gardez-les en jeu. Conquête reste utile une fois Empire grâce à Alexandre et sa Cavalerie. Jouez Gloire tôt et souvent, en synergie avec les Phalanges, et Réservez des cartes sous vos Régions en trop.',''],
+const NATS=[['Romains',1,'Belliqueux','Expansion rapide : conquérez des cartes Région pour jouer Gloire et gagner de la Renommée. Vos Légions prolongent les conquêtes une fois Empire. Mettez en jeu la Cité de Rome et faites-la évoluer. Quelques villes en plus aident à faire tourner le deck.',''],
+['Perses',1,'Belliqueux','Soumettez les autres nations : accumulez les cartes Vassal et étendez vos territoires. Une fois Empire, attaquez avec le Bélier et répandez les Instabilités avec l\'Or des Perses, ou misez sur Satrape pour gagner des Actions, après avoir assuré vos Matériaux avec les Moulins à vent.',''],
+['Macédoniens',1,'Plutôt pacifiste','La nation de l\'expansion : accumulez les cartes Région et gardez-les en jeu. Conquête reste utile une fois Empire grâce à Alexandre et sa Cavalerie. Jouez Gloire tôt et souvent, en synergie avec les Phalanges, et Réservez des cartes sous vos cartes Région en trop.',''],
 ['Carthaginois',2,'Belliqueux','Contrôlez le Marché et amassez les Matériaux avec Caravanes et Navires marchands. Une fois Empire : Éléphants menés par Hannibal, ou Monopole pour envoyer Instabilités et cartes gênantes chez les autres. Cherchez les océans.','Règle spéciale : au Nettoyage, vous ajoutez des Matériaux sur une carte du Marché à la place du Progrès. Le nombre dépend de votre carte Puissance.'],
 ['Celtes',2,'Impitoyable','Jeu agressif : acquérez des cartes et distribuez les Instabilités avec vos Druides. Sans Prospérité, vos ressources viennent de Vol de bétail et du Chaudron de Cerridwen. Vous cherchez à allonger la partie pour Développer vos cinq cartes.','Règle spéciale : l\'effet de la face A de votre carte Puissance gêne les autres, mais ce n\'est pas une Attaque : impossible de s\'en protéger.'],
-['Scythes',2,'Belliqueux','Nomades : étendez votre territoire et exploitez vos Régions avec Tentes et Archers montés. Deck léger et très rapide grâce à Tamga, mais pauvre en points : guettez les cartes à points variables du Marché.',''],
+['Scythes',2,'Belliqueux','Nomades : étendez votre territoire et exploitez vos cartes Région avec Tentes et Archers montés. Deck léger et très rapide grâce à Tamga, mais pauvre en points : guettez les cartes à points variables du Marché.',''],
 ['Grecs',3,'Belliqueux','Cités et technologie. Colons et Mercenaires grecs lancent votre expansion. Une fois Empire, Science vous fait progresser et les Jeux olympiques vous aident à gérer. Phare manipule la pile Exil : retenez ce que vous Exilez.',''],
-['Vikings',3,'Impitoyable','Votre pioche Nation vous offre des cartes gratuites, dans un ordre que vous ne maîtrisez pas. Appuyez-vous sur Gothja, et Réservez des cartes avec vos Régions et vos Sagas pour dompter votre deck.','Règles spéciales : vous ne devenez jamais Empire, vous n\'avez ni zone de Développement ni Histoire (une carte à archiver est Défaussée). Votre carte du fond de pioche Nation est votre Zénith : quand elle rejoint votre défausse, la fin de partie est déclenchée et votre carte État ne se retourne pas.']];
-const GLO=[['Abandonner','Mettez une Région en jeu dans votre défausse. Les ressources posées dessus reviennent dans votre réserve ; une carte Réservée dessous est défaussée aussi. Certains effets permettent d\'Abandonner seulement une carte Réservée.'],
+['Vikings',3,'Impitoyable','Votre pioche Nation vous offre des cartes gratuites, dans un ordre que vous ne maîtrisez pas. Appuyez-vous sur Gothja, et Réservez des cartes avec vos cartes Région et vos Sagas pour dompter votre deck.','Règles spéciales : vous ne devenez jamais Empire, vous n\'avez ni zone de Développement ni Histoire (une carte à archiver est Défaussée). Votre carte du fond de pioche Nation est votre Zénith : quand elle rejoint votre défausse, la fin de partie est déclenchée et votre carte État ne se retourne pas.']];
+const GLO=[['Abandonner','Mettez une carte Région en jeu dans votre défausse. Les ressources posées dessus reviennent dans votre réserve ; une carte Réservée dessous est défaussée aussi. Certains effets permettent d\'Abandonner seulement une carte Réservée.'],
 ['Acquérir','Prenez une carte visible du Marché de la catégorie indiquée, avec ses ressources et l\'Instabilité dessous. Le Marché est complété aussitôt.'],
 ['Action (gagner, dépenser)','Gagner : prenez un jeton Action du stock, même au-delà de trois. Dépenser : retirez le nombre de jetons demandé, sinon l\'effet est impossible.'],
 ['Action gratuite','La carte se joue sans jeton Action. Une fois par tour au plus pour une même carte. Les coûts écrits sur la carte restent dus.'],
@@ -55,7 +55,7 @@ const GLO=[['Abandonner','Mettez une Région en jeu dans votre défausse. Les re
 ['Échanger','Remplacez une carte du Marché par une autre. Les jetons restent en place, l\'Instabilité est renouvelée (sauf Région), et la carte retirée va là d\'où venait l\'autre.'],
 ['Épuiser','Pendant votre ordre Activation, posez un jeton Épuisé sur la carte pour résoudre son effet. Une fois par tour et par carte. Poser une carte ne déclenche pas sa capacité Épuiser.'],
 ['Exiler','Envoyez la carte dans la pile Exil. Depuis le Marché : l\'Instabilité retourne dans la pile, la carte est remplacée. Impossible si la carte porte des jetons.'],
-['Gagner des ressources grâce aux Régions','Capacité qui se déclenche quand une Région en jeu portant l\'icône indiquée sert à vous faire gagner cette ressource, par son propre effet ou par celui d\'une autre carte comme Prospérité.'],
+['Gagner des ressources grâce aux cartes Région','Capacité qui se déclenche quand une carte Région en jeu portant l\'icône indiquée sert à vous faire gagner cette ressource, par son propre effet ou par celui d\'une autre carte comme Prospérité.'],
 ['Histoire','Les cartes archivées sous votre carte Puissance. Hors jeu, mais comptées au score. Vous seul pouvez les consulter. Les Vikings n\'en ont pas.'],
 ['Innover','Annoncez une catégorie, puis prenez soit une carte visible du Marché (sans l\'Instabilité, qui retourne dans la pile), soit la première carte face cachée de la pioche correspondante. Vassal ou pioche vide : fouillez la pioche Principale ; rien trouvé : 2 Progrès.'],
 ['Passif','Effet actif en permanence tant que la carte est en jeu : pendant tous les ordres, le Solstice et le Décompte.'],
@@ -64,7 +64,7 @@ const GLO=[['Abandonner','Mettez une Région en jeu dans votre défausse. Les re
 ['Piocher','Prenez des cartes de votre deck en main. Deck vide : mélangez votre défausse et continuez. On pioche toujours la première carte de la pile.'],
 ['Piocher, si possible','Comme Piocher, mais sans jamais mélanger la défausse : deck vide, vous vous arrêtez.'],
 ['Placer sur votre deck','Posez la carte (de votre main, sauf mention contraire) face cachée sur votre deck.'],
-['Rappeler','Reprenez en main une Région en jeu, avec les cartes Réservées dessous. Les ressources reviennent dans votre réserve. Si vous la rejouez dans le tour, vous pouvez l\'Épuiser à nouveau avec un autre jeton.'],
+['Rappeler','Reprenez en main une carte Région en jeu, avec les cartes Réservées dessous. Les ressources reviennent dans votre réserve. Si vous la rejouez dans le tour, vous pouvez l\'Épuiser à nouveau avec un autre jeton.'],
 ['Récupérer','Prenez la carte indiquée en main, ou dans la zone précisée. Dans une zone face visible, vous choisissez. Récupérer une Instabilité : dans la pile commune ; la dernière déclenche l\'Effondrement.'],
 ['Regarder','Examinez secrètement les cartes indiquées puis remettez-les en place, dans l\'ordre de votre choix. Dans la pioche Renommée, ignorez Roi des rois ; dans la pioche Nation, ignorez l\'Avènement, sauf si c\'est la seule carte.'],
 ['Renvoyer une carte','Remettez une Instabilité dans la pile commune. En la jouant de votre main : une Action et son coût. Par l\'effet d\'une autre carte : sans coût.'],
@@ -96,9 +96,9 @@ decouvrir:[
   ['10 points','Le plafond est de 10 points par carte à étoile, carte Puissance comprise.'],
   ['0 point','La carte rapporte bien des points, simplement plafonnés à 10.']]}],
 installer:[
- {s:'Vous remplissez le Marché. La carte retournée dans l\'emplacement de droite est une Région.',q:'Glissez-vous une Instabilité dessous ?',a:1,o:[
-  ['Oui, comme sous toutes les cartes','Toutes les cartes du Marché en reçoivent une, sauf les Régions.'],
-  ['Non','Il n\'y a jamais d\'Instabilité sous une Région. C\'est ce qui rend les Régions peu risquées à acquérir.']]},
+ {s:'Vous remplissez le Marché. La carte retournée dans l\'emplacement de droite est une carte Région.',q:'Glissez-vous une Instabilité dessous ?',a:1,o:[
+  ['Oui, comme sous toutes les cartes','Toutes les cartes du Marché en reçoivent une, sauf les cartes Région.'],
+  ['Non','Il n\'y a jamais d\'Instabilité sous une carte Région. C\'est ce qui rend les cartes Région peu risquées à acquérir.']]},
  {s:'Vous préparez une partie solo, donc avec les quantités d\'une partie à 2 joueurs.',q:'Combien de cartes Renommée face cachée posez-vous sur Roi des rois ?',a:0,o:[
   ['6','À 2 joueurs ou en solo : 6 Renommées, et 6 cartes dans chacune des pioches Région, Tradition et Civilisé.'],
   ['8','8 est la quantité pour 4 joueurs.'],
@@ -108,20 +108,20 @@ installer:[
   ['Dans la pile Instabilités commune','Seules les Instabilités portant l\'icône de la pile y vont.'],
   ['Dans la boîte','On n\'écarte que les cartes marquées 3+ ou 4 quand le nombre de joueurs ne correspond pas.']]}],
 tour:[
- {s:'Votre main : quatre Instabilités et une carte Gloire injouable (vous n\'avez qu\'une Région en jeu). Votre réserve est vide.',q:'Quel ordre annoncez-vous ?',a:2,o:[
+ {s:'Votre main : quatre Instabilités et une carte Gloire injouable (vous n\'avez qu\'une carte Région en jeu). Votre réserve est vide.',q:'Quel ordre annoncez-vous ?',a:2,o:[
   ['Activation','Vous pourriez jouer une Instabilité en défaussant deux autres cartes, mais vous n\'en renverriez qu\'une et les autres reviendraient plus tard.'],
   ['Recherche','Vous gagneriez une carte, mais vos quatre Instabilités partiraient en défausse et reviendraient au prochain mélange.'],
   ['Pacification','Vous renvoyez les quatre Instabilités dans la pile sans rien payer. C\'est exactement la situation prévue pour cet ordre.']]},
- {s:'Vous n\'avez plus de jeton Action. Une Région en jeu indique « Épuiser : gagnez 2 Matériaux » et ne porte pas de jeton. Il vous reste 2 jetons Épuisé. Vous avez en main une carte marquée Action gratuite.',q:'Que pouvez-vous encore faire ?',a:2,o:[
+ {s:'Vous n\'avez plus de jeton Action. Une carte Région en jeu indique « Épuiser : gagnez 2 Matériaux » et ne porte pas de jeton. Il vous reste 2 jetons Épuisé. Vous avez en main une carte marquée Action gratuite.',q:'Que pouvez-vous encore faire ?',a:2,o:[
   ['Plus rien','Les capacités Épuiser et les Actions gratuites ne consomment pas de jeton Action.'],
-  ['Seulement épuiser la Région','C\'est possible, mais l\'Action gratuite l\'est aussi.'],
-  ['Épuiser la Région et jouer l\'Action gratuite','Épuiser coûte un jeton Épuisé, et une Action gratuite se joue même sans jeton Action.']]},
+  ['Seulement épuiser la carte Région','C\'est possible, mais l\'Action gratuite l\'est aussi.'],
+  ['Épuiser la carte Région et jouer l\'Action gratuite','Épuiser coûte un jeton Épuisé, et une Action gratuite se joue même sans jeton Action.']]},
  {s:'Votre dernière carte en main indique : « Défaussez 1 carte pour gagner 2 Population. Vous POUVEZ acquérir une Région. »',q:'Pouvez-vous la jouer ?',a:1,o:[
   ['Oui, je gagne 2 Population','Le coût passe avant le résultat, et vous n\'avez aucune autre carte à défausser.'],
   ['Non','Ce qui précède « pour » est un coût obligatoire. Sans autre carte à défausser, la carte est injouable.'],
-  ['Oui, seulement pour acquérir la Région','La première phrase est obligatoire et son coût impayable : la carte entière ne peut pas être jouée.']]}],
+  ['Oui, seulement pour acquérir la carte Région','La première phrase est obligatoire et son coût impayable : la carte entière ne peut pas être jouée.']]}],
 marche:[
- {s:'Il reste une seule carte dans la pile Instabilités. Une Tradition du Marché vous intéresse ; une Instabilité est glissée dessous.',q:'Comment la prendre ?',a:1,o:[
+ {s:'Il reste une seule carte dans la pile Instabilités. Une carte Tradition du Marché vous intéresse ; une Instabilité est glissée dessous.',q:'Comment la prendre ?',a:1,o:[
   ['L\'Acquérir','Vous prenez son Instabilité, puis la carte qui la remplace reçoit la dernière Instabilité de la pile : Effondrement immédiat.'],
   ['L\'Innover','L\'Instabilité retourne dans la pile, qui remonte à deux cartes. La carte de remplacement en reprend une : il en reste une, la partie continue.'],
   ['Peu importe','La différence est énorme : Acquérir vide la pile, Innover la regarnit.']]},
@@ -134,15 +134,15 @@ marche:[
   ['Je mélange ma défausse sans rien ajouter, puis je pioche','Le mélange a lieu quand même, mais sans carte Nation ni Développement.'],
   ['Je ne pioche pas','Seul un effet « si possible » vous arrête. Ici vous devez mélanger et piocher.']]}],
 manche:[
- {s:'Vous jouez Gloire : vous abandonnez trois Régions. Deux d\'entre elles abritent une carte Réservée.',q:'Que deviennent les cartes Réservées ?',a:1,o:[
+ {s:'Vous jouez Gloire : vous abandonnez trois cartes Région. Deux d\'entre elles abritent une carte Réservée.',q:'Que deviennent les cartes Réservées ?',a:1,o:[
   ['Elles restent en jeu','Une carte Réservée suit toujours le sort de la carte qui l\'abrite.'],
   ['Elles partent en défausse avec leurs Régions','Elles reviendront donc dans votre deck : pensez-y avant de jouer Gloire.'],
-  ['Elles reviennent dans ma main','Ce serait le cas si les Régions étaient Rappelées, pas Abandonnées.']]},
+  ['Elles reviennent dans ma main','Ce serait le cas si les cartes Région étaient Rappelées, pas Abandonnées.']]},
  {s:'Votre adversaire déclenche le Décompte pendant son tour. Vous jouez après lui et vous êtes le dernier de la manche.',q:'Combien de tours vous reste-t-il ?',a:1,o:[
   ['Un seul','Vous finissez d\'abord la manche en cours, puis vient une manche supplémentaire.'],
   ['Deux','Votre tour de cette manche, le Solstice, puis une ultime manche complète avec son Solstice.'],
   ['Aucun','Le Décompte n\'arrête pas la partie sur-le-champ, contrairement à l\'Effondrement.']]},
- {s:'Solstice. Une de vos cartes indique « Solstice : vous POUVEZ défausser 1 carte pour gagner 1 Population ». Vous aimeriez aussi épuiser une Région.',q:'Que pouvez-vous faire ?',a:1,o:[
+ {s:'Solstice. Une de vos cartes indique « Solstice : vous POUVEZ défausser 1 carte pour gagner 1 Population ». Vous aimeriez aussi épuiser une carte Région.',q:'Que pouvez-vous faire ?',a:1,o:[
   ['Les deux','Aucune capacité Épuiser pendant le Solstice.'],
   ['Seulement l\'effet Solstice, si je le souhaite','L\'effet est facultatif grâce à « pouvez ». Les capacités Épuiser attendront votre prochain ordre Activation.'],
   ['Rien','L\'effet Solstice reste disponible.']]}],
@@ -159,7 +159,7 @@ function aideMem(){
   const b=CHM.bilan.html;
   /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
   const iA=b.indexOf('<h2>Aide-mémoire</h2>'),iT=b.indexOf('<h2>Le tour en une ligne</h2>');
-  $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser ; les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
+  $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une carte Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser ; les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
     +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html+'<h2>Mise en place</h2><p>Une liste à suivre boîte ouverte, rien à retenir : <a href="#apprendre" data-go="installer">Installer une partie</a> (onglet Apprendre, hors parcours).</p>';
 }
 function labGuided(){
@@ -181,17 +181,17 @@ function labGuided(){
     if(c.k==='vas'||c.k==='com'){info('Gardez cette carte pour un prochain tour : son effet dépend de la carte réelle.');return}
     if(G.a<1){ko('Vous n\'avez plus de jeton Action : impossible de jouer une carte de votre main, sauf Action gratuite. Il vous reste les capacités Épuiser, ou le Nettoyage.');return}
     if(c.k==='reg'){G.a--;G.hand.splice(i,1);G.play.push(c.n);G.pop++;G.win=true;ok(c.n+' entre en jeu et vous rapporte 1 Population. Vous pouvez réserver une carte dessous.');
-      G.sub=[['Réserver une Instabilités dessous',()=>{if(!G.hand.some(x=>x.k==='ins')){info('Vous n\'avez pas d\'Instabilités en main.')}else{drop('ins');info('L\'Instabilités est glissée sous la Région : elle ne reviendra plus dans votre main. Elle compte toujours dans votre score, mais votre deck est allégé.')}G.sub=null}],
+      G.sub=[['Réserver une Instabilités dessous',()=>{if(!G.hand.some(x=>x.k==='ins')){info('Vous n\'avez pas d\'Instabilités en main.')}else{drop('ins');info('L\'Instabilités est glissée sous la carte Région : elle ne reviendra plus dans votre main. Elle compte toujours dans votre score, mais votre deck est allégé.')}G.sub=null}],
         ['Ne rien réserver',()=>{info('Rien n\'est réservé. C\'est le moment de penser aux Tentes.');G.sub=null}]];return}
     if(c.k==='conq'){info('Conquête : quelle option choisissez-vous ?');G.sub=[
-      ['Payer 2 Population : acquérir la Région du Marché',()=>{if(!payPop(2)){ko('Il vous faut 2 Population. Le Progrès peut en remplacer, 1 pour 1.');G.sub=null;return}spend('conq');G.hand.push({n:'Nouvelle Région',k:'reg'});ok('Vous payez 2 Population et prenez la Région en main. Aucune Instabilité : il n\'y en a jamais sous une Région. Conquête part en défausse et le Marché est complété aussitôt.')}],
-      ['Payer 2 Population : acquérir le Vassal',()=>{if(!payPop(2)){ko('Il vous faut 2 Population. Le Progrès peut en remplacer, 1 pour 1.');G.sub=null;return}spend('conq');G.hand.push({n:'Vassal',k:'vas'},{n:'Instabilités',k:'ins'});ok('Vous payez 2 Population. Le Vassal arrive en main avec l\'Instabilités glissée dessous : c\'est le prix d\'Acquérir.')}],
-      ['Payer 3 Population : innover une Région',()=>{if(!payPop(3)){ko('Il vous faut 3 Population, Progrès compris.');G.sub=null;return}spend('conq');G.hand.push({n:'Nouvelle Région',k:'reg'});ok('Vous payez 3 Population et prenez une Région. Innover évite l\'Instabilité, mais une Région n\'en a jamais : ici, Acquérir aurait coûté 1 Population de moins pour le même résultat.')}],
+      ['Payer 2 Population : acquérir la carte Région du Marché',()=>{if(!payPop(2)){ko('Il vous faut 2 Population. Le Progrès peut en remplacer, 1 pour 1.');G.sub=null;return}spend('conq');G.hand.push({n:'Nouvelle Région',k:'reg'});ok('Vous payez 2 Population et prenez la carte Région en main. Aucune Instabilité : il n\'y en a jamais sous une carte Région. Conquête part en défausse et le Marché est complété aussitôt.')}],
+      ['Payer 2 Population : acquérir la carte Vassal',()=>{if(!payPop(2)){ko('Il vous faut 2 Population. Le Progrès peut en remplacer, 1 pour 1.');G.sub=null;return}spend('conq');G.hand.push({n:'Vassal',k:'vas'},{n:'Instabilités',k:'ins'});ok('Vous payez 2 Population. La carte Vassal arrive en main avec l\'Instabilités glissée dessous : c\'est le prix d\'Acquérir.')}],
+      ['Payer 3 Population : innover une carte Région',()=>{if(!payPop(3)){ko('Il vous faut 3 Population, Progrès compris.');G.sub=null;return}spend('conq');G.hand.push({n:'Nouvelle Région',k:'reg'});ok('Vous payez 3 Population et prenez une carte Région. Innover évite l\'Instabilité, mais une carte Région n\'en a jamais : ici, Acquérir aurait coûté 1 Population de moins pour le même résultat.')}],
       ['Annuler',()=>{G.sub=null;info('Conquête reste dans votre main.')}]];return}
     if(c.k==='prog'){info('Progrès : quelle option choisissez-vous ?');const m='Il vous manque des Matériaux. Rappel : 1 Progrès vaut 2 Matériaux, la Population ne compte pas.';G.sub=[
-      ['Payer 3 Matériaux : acquérir la Tradition',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Tradition',k:'com'},{n:'Instabilités',k:'ins'});ok('Vous payez 3 Matériaux. La Tradition arrive en main avec son Instabilités.')}],
-      ['Payer 3 Matériaux : acquérir le Civilisé',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.prog+=G.civ;const n=G.civ;G.civ=0;G.hand.push({n:'Civilisé',k:'com'},{n:'Instabilités',k:'ins'});ok('Vous payez 3 Matériaux. Vous gagnez aussi '+n+' Progrès posé sur la carte, et le Civilisé arrive avec son Instabilités.')}],
-      ['Payer 5 Matériaux : innover une Tradition',()=>{if(!payMat(5)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Tradition',k:'com'});ok('Vous réglez 5 Matériaux, Progrès compris à raison de 2 Matériaux chacun. La Tradition arrive sans Instabilités, qui retourne dans la pile.')}],
+      ['Payer 3 Matériaux : acquérir la carte Tradition',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Tradition',k:'com'},{n:'Instabilités',k:'ins'});ok('Vous payez 3 Matériaux. La carte Tradition arrive en main avec son Instabilités.')}],
+      ['Payer 3 Matériaux : acquérir la carte Civilisé',()=>{if(!payMat(3)){ko(m);G.sub=null;return}spend('prog');G.prog+=G.civ;const n=G.civ;G.civ=0;G.hand.push({n:'Civilisé',k:'com'},{n:'Instabilités',k:'ins'});ok('Vous payez 3 Matériaux. Vous gagnez aussi '+n+' Progrès posé sur la carte, et la carte Civilisé arrive avec son Instabilités.')}],
+      ['Payer 5 Matériaux : innover une carte Tradition',()=>{if(!payMat(5)){ko(m);G.sub=null;return}spend('prog');G.hand.push({n:'Tradition',k:'com'});ok('Vous réglez 5 Matériaux, Progrès compris à raison de 2 Matériaux chacun. La carte Tradition arrive sans Instabilités, qui retourne dans la pile.')}],
       ['Annuler',()=>{G.sub=null;info('Progrès reste dans votre main.')}]];return}
     if(c.k==='ins'){info('Instabilités : comment payez-vous son renvoi ?');const done=t=>{G.a--;G.hand.splice(G.hand.indexOf(c),1);G.win=false;G.sub=null;ok(t+' L\'Instabilités retourne dans la pile commune. Cela vous a coûté une Action.')};G.sub=[
       ['Payer 1 Population',()=>{if(!payPop(1)){ko('Vous n\'avez ni Population ni Progrès.');G.sub=null;return}done('Vous payez 1 Population.')}],
@@ -200,8 +200,8 @@ function labGuided(){
       ['Annuler',()=>{G.sub=null;info('L\'Instabilités reste dans votre main.')}]]}}
   function tentes(){if(G.tent)ko('Les Tentes portent déjà un jeton Épuisé : une seule fois par tour et par carte.');
     else if(G.e<1)ko('Plus de jeton Épuisé disponible.');
-    else if(!G.win)ko('Les Tentes répondent à un événement : « quand vous jouez une Région ». Elles s\'épuisent juste après avoir joué une Région, pas avant, ni après avoir fait autre chose.');
-    else{G.e--;G.tent=true;G.pop++;G.win=false;ok('Vous posez un jeton Épuisé sur les Tentes : 1 Population de plus. La capacité répondait à la Région que vous venez de jouer.')}}
+    else if(!G.win)ko('Les Tentes répondent à un événement : « quand vous jouez une Région ». Elles s\'épuisent juste après avoir joué une carte Région, pas avant, ni après avoir fait autre chose.');
+    else{G.e--;G.tent=true;G.pop++;G.win=false;ok('Vous posez un jeton Épuisé sur les Tentes : 1 Population de plus. La capacité répondait à la carte Région que vous venez de jouer.')}}
   function draw(){
     /* cartes dessinées (carteJ, page.html) : le bouton de chaque carte est dans la carte */
     const N=PARC.tb.n,cle=(n,k)=>Object.keys(N).find(x=>N[x]===n&&x!=='carte')||({conq:'conquete',prog:'progres',ins:'ins',reg:'region',vas:'vassal'})[k]||n,jouable=G.ph==='act'&&!G.sub;
@@ -210,7 +210,7 @@ function labGuided(){
         <div class="nd-z" style="margin:8px 0"><span class="nd-l">En jeu</span><div class="cjs">${G.play.map(n=>carteJ({n:cle(n),nom:n,ep:G.tent&&cle(n)==='tentes'},cle(n)==='tentes'&&jouable?`<button type="button" data-gt>${PARC.tb.epuiser}</button>`:'')).join('')}</div></div>
     <div class="nd-z" style="margin:8px 0"><span class="nd-l">En main</span><div class="cjs">${G.hand.length?G.hand.map((c,i)=>carteJ({n:cle(c.n,c.k),nom:c.n},jouable?`<button type="button" data-gj="${i}">${PARC.tb.jouer}</button>`:'')).join(''):PARC.tb.aucune}</div></div>
     <p>
-    <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la Région.</p>
+    <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la carte Région.</p>
     <div class="out ${G.cls}" style="margin-top:10px">${G.msg}</div><div class="row" id="gbtn" style="margin-top:10px"></div>`;
     const add=(l,f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(k)b.className=k;b.onclick=()=>{f();draw()};$('#gbtn').append(b)};
     if(G.ph==='order'){
@@ -222,7 +222,7 @@ function labGuided(){
       else{$$('[data-gj]',box).forEach(b=>b.onclick=()=>{play(+b.dataset.gj);draw()});$$('[data-gt]',box).forEach(b=>b.onclick=()=>{tentes();draw()});
         add('Terminer mes actions',()=>{G.ph='c1';G.win=false;info('Nettoyage, étape 1 : vous ajoutez 1 Progrès sur une carte du Marché. D\'où vient ce jeton ?')},'pri')}}
     else if(G.ph==='c1'){
-      add('Du stock',()=>{G.civ++;G.a=3;G.e=5;G.tent=false;G.ph='c3';ok('Exact, toujours du stock. Vous le posez sur le Civilisé. Étape 2 : vos jetons reviennent, 3 Actions et 5 Épuisé. Étape 3 : que défaussez-vous ?')},'pri');
+      add('Du stock',()=>{G.civ++;G.a=3;G.e=5;G.tent=false;G.ph='c3';ok('Exact, toujours du stock. Vous le posez sur la carte Civilisé. Étape 2 : vos jetons reviennent, 3 Actions et 5 Épuisé. Étape 3 : que défaussez-vous ?')},'pri');
       add('De ma réserve',()=>ko('Non : ce Progrès vient du stock, votre réserve n\'est pas touchée. C\'est l\'oubli le plus courant.'))}
     else if(G.ph==='c3'){const next=t=>{const need=Math.max(0,5-G.hand.length);
         if(!need){G.ph='done';ok(t+' Étape 4 : vous avez déjà 5 cartes ou plus, donc vous ne piochez pas.')}
@@ -303,7 +303,7 @@ function labMarket(){
     $('#mPile').textContent=S.pile;$('#mHandU').textContent=S.hu;$('#mHandC').textContent=S.hc;$('#mRes').textContent=S.res;
     ['mAcq','mInn','mBlind','mProg'].forEach(i=>$('#'+i).disabled=S.over)};
   const refill=i=>{const c=i<2?rnd():SRC[i];const k={c,p:0,u:0};let t=` Une nouvelle carte ${c} arrive de la pioche ${SRC[i]}`;
-    if(c!=='Région'){k.u=1;S.pile--;t+=', avec une Instabilité de la pile glissée dessous.'}else t+=', sans Instabilité puisque c\'est une Région.';
+    if(c!=='Région'){k.u=1;S.pile--;t+=', avec une Instabilité de la pile glissée dessous.'}else t+=', sans Instabilité puisque c\'est une carte Région.';
     S.cards[i]=k;return t};
   const collapse=t=>{if(S.pile<=0){S.pile=0;S.over=true;say(t+' <b>La pile Instabilités est vide : Effondrement.</b> La partie s\'arrête sur-le-champ et le joueur qui possède le moins d\'Instabilités gagne. Ici vous en avez '+S.hu+'.','warn')}else say(t,'good');S.sel=-1;draw()};
   const need=()=>{if(S.sel<0){say('Sélectionnez d\'abord une carte.','warn');return false}return true};
@@ -313,10 +313,10 @@ function labMarket(){
     if(k.p){S.res+=k.p;t+=` Vous gagnez ${k.p} Progrès.`}
     const c=S.sel<2?rnd():SRC[S.sel];
     if(k.u&&c!=='Région'){S.cards[S.sel]={c,p:0,u:1};collapse(t+` Une nouvelle carte ${c} arrive de la pioche ${SRC[S.sel]}. L'Instabilité reste simplement en place sous elle : c'est la même chose que la rendre à la pile puis en reprendre une, la pile ne bouge pas.`);return}
-    if(k.u){S.pile++;S.cards[S.sel]={c,p:0,u:0};collapse(t+` Une nouvelle carte Région arrive : aucune Instabilité sous une Région, donc celle d'avant retourne dans la pile.`);return}
+    if(k.u){S.pile++;S.cards[S.sel]={c,p:0,u:0};collapse(t+` Une nouvelle carte Région arrive : aucune Instabilité sous une carte Région, donc celle d'avant retourne dans la pile.`);return}
     collapse(t+refill(S.sel))};
   $('#mBlind').onclick=()=>{if(!need())return;const c=S.cards[S.sel].c;S.hc++;S.sel=-1;draw();
-    say(c==='Vassal'?'Les Vassaux n\'ont pas de pioche : vous révélez les cartes de la pioche Principale une à une jusqu\'au premier Vassal, vous le prenez, puis vous mélangez les autres cartes révélées dans la pioche Principale. Le Marché ne bouge pas.':`Vous prenez la première carte face cachée de la pioche ${c}, sans la connaître d'avance. Le Marché ne bouge pas et aucune Instabilité n'est en jeu.`,'good')};
+    say(c==='Vassal'?'Les cartes Vassal n\'ont pas de pioche : vous révélez les cartes de la pioche Principale une à une jusqu\'à la première carte Vassal, vous la prenez, puis vous mélangez les autres cartes révélées dans la pioche Principale. Le Marché ne bouge pas.':`Vous prenez la première carte face cachée de la pioche ${c}, sans la connaître d'avance. Le Marché ne bouge pas et aucune Instabilité n'est en jeu.`,'good')};
   $('#mProg').onclick=()=>{if(!need())return;S.cards[S.sel].p++;S.sel=-1;draw();say('Un Progrès du stock est posé sur la carte. Elle devient plus tentante pour tout le monde, vous compris. Une carte qui porte des jetons ne peut plus être Exilée.','good')};
   $('#mReset').onclick=init;init();
 }
