@@ -398,6 +398,15 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Le titre tient toujours sur une ligne (demande de Paul, 16 h 52) : `white-space:nowrap` et taille `min(1em,6.5cqw)`, l'encart étant un conteneur (`container-type:inline-size`) ; un titre plus long demande de baisser `6.5cqw`.
   Nemesis, Puerto Rico, Imperium : `<div id="lrmp-fin" data-lrmp-soutien="fin" hidden>` dans `page.html`, affiché par `progress()` ; Mage Knight : posé par `renderNav()` quand `done===PARCOURS.length`.
   Clics : `clic-don-fin-<dossier>`, `clic-achat-fin-<dossier>`.
+- **Phrase d'encouragement sous la barre de progression (demande de Paul, 02/12/2026, 17 h 34 ; textes dictés ou validés par lui)** : dans les quatre tutoriels, sous « n chapitres terminés sur N »,
+  une phrase selon le nombre de chapitres terminés (`.lrmp-elan`, style dans `commun/composants.css`). Source unique : `outils/site/partage/elan.js` (`lrmpElan(ch, nb)`, FR et EN, inséré par
+  `<script><!--PARTAGE:elan.js--></script>` dans les quatre `page.html`) ; `progress()` remplit `#lrmp-elan` (Nemesis, Puerto Rico, Imperium), `renderNav()` la pose dans Mage Knight.
+  0 : « C'est parti pour le premier chapitre ! » ; 1 : « Bravo, c'est un bon début. » ; 2 : « Vous prenez le rythme. » ; 3 : « Trois chapitres déjà. Ça avance bien ! » ; 4 sur 8 : « La moitié est faite ! »
+  (4 sur 7 : « Plus de la moitié est faite ! ») ; 5 sur 8 : « Rien ne vous arrête ! » ; reste 2 : « Plus que deux chapitres ! » ; reste 1 : « Vous y êtes presque : un dernier chapitre. » ; tout terminé : rien
+  (l'encart de soutien prend la place). Les deux dernières se règlent sur ce qui reste, pour servir à 7 comme à 8 chapitres (adaptation de ma part, signalée). Anglais de ma rédaction.
+  Après une modification d'`elan.js` : `build.sh` des quatre applis puis `seo.py`.
+  Même jour : titre de l'encart du sommaire (`'fin'` de `commun/soutien.js`) « Bravo, tutoriel terminé 🔥 » puis, à la ligne, « Il vous a été utile ? » (EN « Well done, tutorial finished 🔥 » / « Was it useful? ») :
+  deux lignes parce que le titre, plus long, ne tient plus sur une seule (choix de ma part, signalé) ; bouton « Offrir un café ❤️ » dans ce seul encart.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).

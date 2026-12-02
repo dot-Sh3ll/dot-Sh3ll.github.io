@@ -475,6 +475,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 </div>
 
 <div class="app app-ex" id="app-ex" hidden><div class="lrmp-ex mk-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p><p class="lrmp-ex-duree">{{ex_duree}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<script><!--PARTAGE:elan.js--></script>
 <script><!--PARTAGE:expliquer.js-->
 <!--CONTENU:expliquer-->
 lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
@@ -787,7 +788,7 @@ const MKOUV=new Set(),MKFERM=new Set();/* au chargement, le chapitre ouvert est 
 function renderNav(){if(MKDEP===undefined){const f=PARCOURS.find(i=>!chapDone(i)),cc=COURSE[TI];MKDEP=(f!==undefined?COURSE[f]:!cc.hp?cc:COURSE.find(t=>!t.hp)).part;if(!cc.hp)MKOUV.add(cc.part)}const U=PARC.ui,M=mkParts(),cur=COURSE[TI].part,done=PARCOURS.filter(chapDone).length,
    chd=PARC.chap.filter(p=>PARCOURS.every(i=>COURSE[i].part!==p||chapDone(i))).length;
   /* sommaire par chapitres (comme Nemesis) : seul le premier chapitre est ouvert au départ (demande de Paul, 01/12/2026) ; le hors parcours suit, sans numéro et hors de la progression */
-  let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/PARCOURS.length)}%"></i></div><div class="barlabel">${U.prog(chd,M.NBP)}</div>${done===PARCOURS.length?'<div data-lrmp-soutien="fin"></div>':''}`;
+  let h=NAVHEAD+`<div class="bar"><i style="width:${Math.round(100*done/PARCOURS.length)}%"></i></div><div class="barlabel">${U.prog(chd,M.NBP)}</div>${lrmpElan(chd,M.NBP)?`<p class="lrmp-elan">${lrmpElan(chd,M.NBP)}</p>`:''}${done===PARCOURS.length?'<div data-lrmp-soutien="fin"></div>':''}`;
   const RP=PARC.hors[3],ORD=M.PN.map((p,k)=>k).sort((x,y)=>(M.PN[y]===RP)-(M.PN[x]===RP));
   ORD.forEach(k=>{const p=M.PN[k];const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===MKDEP&&!MKFERM.has(p))||MKOUV.has(p);
    h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn${!hp&&dn===l.length?' ok':''}">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
@@ -796,7 +797,7 @@ function renderNav(){if(MKDEP===undefined){const f=PARCOURS.find(i=>!chapDone(i)
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};
 /* recherche dans le tutoriel (commun/recherche.js). Le sommaire est réécrit à chaque affichage : le champ y est reposé, sous la progression. */
 const RECH=document.createElement('div');
-{const nav0=renderNav;renderNav=function(){nav0();const b=$('#side-nav [data-lrmp-soutien="fin"]')||$('#side-nav .barlabel');if(b)b.after(RECH)}}
+{const nav0=renderNav;renderNav=function(){nav0();const b=$('#side-nav [data-lrmp-soutien="fin"]')||$('#side-nav .lrmp-elan')||$('#side-nav .barlabel');if(b)b.after(RECH)}}
 window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox,.lrmp-inter',
  chapitres:()=>COURSE.map((T,i)=>({id:i,n:i+1,partie:T.part,titre:T.h,court:T.t,
   html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.concat(T.pieges.map(x=>`<b>${PARC.ui.piege}.</b> ${x[0]} ${x[1]}`),T.ref,T.faq).map(r=>`<li>${r}</li>`).join('')}</ul>`)})),

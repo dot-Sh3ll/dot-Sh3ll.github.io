@@ -616,6 +616,23 @@ button.natb.sel small{color:inherit}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=04722458">
+<!--/commun-->
+<style id="sitehead-css-imp">
+html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
+header.top{top:var(--sitehead-h)!important}
+@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
+.fpanel{top:calc(62px + var(--sitehead-h))!important}
+.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
+#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
+.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (max-width:860px){main{padding-left:0!important}}
+header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -640,23 +657,6 @@ button.natb.sel small{color:inherit}
 </style>
 <script>try{var t=localStorage.getItem("imp-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=6a534fbc">
-<!--/commun-->
-<style id="sitehead-css-imp">
-html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
-header.top{top:var(--sitehead-h)!important}
-@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
-.fpanel{top:calc(62px + var(--sitehead-h))!important}
-.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
-#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
-.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-@media (max-width:860px){main{padding-left:0!important}}
-header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -682,6 +682,26 @@ header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(
   <p class="brand">Apprendre les règles<small>D'après le livret de règles d'Imperium Horizons (version du 19 juillet 2026)</small></p>
   <div class="bar"><i id="bar"></i></div>
   <p class="barlabel" id="barlabel"></p>
+    <p class="lrmp-elan" id="lrmp-elan"></p>
+    <script>/* Phrase d'encouragement sous la barre de progression d'« Apprendre » (textes de Paul, 02/12/2026).
+   lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
+function lrmpElan(ch,nb){
+  var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start.',c2:'You are finding your rhythm.',c3:'Three chapters already. Going well!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter.'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début.',c2:'Vous prenez le rythme.',c3:'Trois chapitres déjà. Ça avance bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre.'};
+  if(r<=0)return '';
+  if(ch<=0)return T.z;
+  if(r===1)return T.r1;
+  if(r===2)return T.r2;
+  if(ch===1)return T.c1;
+  if(ch===2)return T.c2;
+  if(ch===3)return T.c3;
+  if(ch*2===nb)return T.m;
+  if(ch===Math.ceil(nb/2))return T.pm;
+  return T.x;
+}</script>
     <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
   <div id="rech"></div>
   <button class="menu" id="menu" type="button">Afficher le sommaire</button>
@@ -1716,7 +1736,7 @@ IMP=(()=>{
   $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
   $$('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.id)})}
  function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
-  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB);const F=$('#lrmp-fin');if(F)F.hidden=n<NP}
+  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB);{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=n<NP}
  function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
   $('#nav').classList.remove('open');toc()}
@@ -3508,7 +3528,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=8a7cf3d19a" defer></script>
+<script src="../commun/soutien.js?v=33dd99516d" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>

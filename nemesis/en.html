@@ -402,6 +402,10 @@ h1{font-weight:700;text-transform:uppercase}
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=04722458">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -414,10 +418,6 @@ h1{font-weight:700;text-transform:uppercase}
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=6a534fbc">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -447,6 +447,26 @@ h1{font-weight:700;text-transform:uppercase}
     <p class="merci">With the official FAQ clarifications (v1.2).</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
+    <p class="lrmp-elan" id="lrmp-elan"></p>
+    <script>/* Phrase d'encouragement sous la barre de progression d'« Apprendre » (textes de Paul, 02/12/2026).
+   lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
+function lrmpElan(ch,nb){
+  var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start.',c2:'You are finding your rhythm.',c3:'Three chapters already. Going well!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter.'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début.',c2:'Vous prenez le rythme.',c3:'Trois chapitres déjà. Ça avance bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre.'};
+  if(r<=0)return '';
+  if(ch<=0)return T.z;
+  if(r===1)return T.r1;
+  if(r===2)return T.r2;
+  if(ch===1)return T.c1;
+  if(ch===2)return T.c2;
+  if(ch===3)return T.c3;
+  if(ch*2===nb)return T.m;
+  if(ch===Math.ceil(nb/2))return T.pm;
+  return T.x;
+}</script>
     <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
     <div id="rech"></div>
     <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show contents</button>
@@ -2112,7 +2132,7 @@ LABS.sortir=sceneLab('sortir-seul','st',['dca','embarquer','bord','decoller','hi
  g+=`<rect x="290" y="66" width="190" height="96" rx="10" class="${e.ship?'f-renf':'f-vide'}"/><text x="385" y="88" text-anchor="middle" class="fth">${X.l.ship[e.ship]}</text>${e.bord.map((v,i)=>pion(v,350+i*40,124)).join('')}`;
  return `<figure class="fig planfig"><svg viewBox="0 0 520 170" role="img" aria-label="${X.alt}">${g}</svg></figure>`},
  [{ct:9,ship:0,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2,'A'],bord:[]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:2,zone:[],bord:[1,2]},{ct:13,ship:2,zone:[],bord:[1,2]},{ct:13,ship:2,zone:[],bord:[1,2],boom:1}]);
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARTS.filter(p=>CH.some(c=>c.part===p&&!c.hp)&&CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} of ${NB} chapters completed`;const F=$('#lrmp-fin');if(F)F.hidden=d<NP}
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARTS.filter(p=>CH.some(c=>c.part===p&&!c.hp)&&CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} of ${NB} chapters completed`;{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=d<NP}
 const OUV=new Set(),FERM=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
 const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
 /* « Vous y avez déjà joué ? » (reprise, avant de jouer) s'affiche en tête du sommaire, replié par défaut (demande de Paul, 02/12/2026 ; l'encart de la première étape y mène). Seul l'ordre d'affichage change : numéros des chapitres et progression inchangés. */
@@ -2210,7 +2230,7 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entie
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=8a7cf3d19a" defer></script>
+<script src="../commun/soutien.js?v=33dd99516d" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="page small muted" style="padding-top:0">Free, unofficial fan-made game aid, not affiliated with Awaken Realms or its partner publishers. Nemesis: Retaliation © Awaken Realms. Rules summarised from the English rulebook and the Rooms help sheet. Thanks to <a href="https://boardgamegeek.com/profile/Bernaar" rel="noopener">Bernaar</a> for <a href="https://boardgamegeek.com/thread/3718303/article/48230420#48230420" rel="noopener">their round-up of rules questions</a> and to <a href="https://boardgamegeek.com/profile/_Tiberias_" rel="noopener">Antoine Prono</a> for <a href="https://boardgamegeek.com/thread/3697212/faq-francaise-pour-nemesis-retaliation" rel="noopener">the French FAQ</a> on BoardGameGeek.</footer>
 <footer class="lrmp-pied">

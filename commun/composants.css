@@ -239,3 +239,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .lrmp-soutien.lrmp-soutien-c{container-type:inline-size}
 .lrmp-soutien-c .lrmp-soutien-t{white-space:nowrap;font-size:min(1em,6.5cqw)}
 .lrmp-soutien-c .lrmp-soutien-n a{font-size:inherit;line-height:inherit}
+/* phrase d'encouragement sous la barre de progression d'« Apprendre » (outils/site/partage/elan.js) */
+.lrmp-elan{margin:-4px 6px 12px;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--app-accent,inherit)}
+.lrmp-elan[hidden]{display:none}
