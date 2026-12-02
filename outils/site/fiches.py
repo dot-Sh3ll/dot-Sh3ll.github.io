@@ -44,7 +44,9 @@ function box(kind){var a=document.createElement('aside');a.className='lrmp-fiche
  a.innerHTML='<p class="k">'+(kind==='fin'?T.fin_t:T.k)+'</p><p class="t">'+(kind==='fin'?T.fin:T.aide)+'</p><ul>'+F.map(function(f){
   return '<li><span class="n">'+f.t+'<small>'+f.d+'</small></span><a class="d" href="'+f.u+'" download>⬇ '+T.dl+f.x+'</a></li>'}).join('')+'</ul>';return a}
 function place(){var e=C.aide&&document.querySelector(C.aide);
- if(e&&!(e.nextElementSibling&&e.nextElementSibling.dataset&&e.nextElementSibling.dataset.kind==='aide'))e.insertAdjacentElement('afterend',box('aide'));
+ /* le champ de recherche de l'aide-mémoire (recherche.js) se pose juste sous le titre : l'encart vient après lui, une seule fois */
+ var r=e&&e.nextElementSibling;if(r&&r.id==='lrmp-rech-aide'){e=r;r=r.nextElementSibling}
+ if(e&&!(r&&r.dataset&&r.dataset.kind==='aide'))e.insertAdjacentElement('afterend',box('aide'));
  var b=C.fin&&document.querySelector(C.fin[0]),c=b&&b.closest(C.fin[1]);
  if(c&&!(c.previousElementSibling&&c.previousElementSibling.dataset&&c.previousElementSibling.dataset.kind==='fin'))c.insertAdjacentElement('beforebegin',box('fin'))}
 var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}

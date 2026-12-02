@@ -301,6 +301,9 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Ligne de durée d'« Expliquer le jeu » (02/12/2026, demande de Paul)** : elle dit aussi que le jeu doit être installé avant d'expliquer :
   « Durée estimée de l'explication : environ N minutes, une fois le jeu entièrement mis en place. » (EN « …, once the game is fully set up. »), dans les quatre jeux.
 - **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`). Les boutons doivent pouvoir revenir à la ligne (Mage Knight débordait sur téléphone avec `flex:0 0 auto`, corrigé le 02/12/2026 : `flex:0 1 auto;min-width:0;max-width:100%;white-space:normal`).
+- **Encart « À imprimer » et champ de recherche de l'aide-mémoire (02/12/2026)** : le champ est sous le titre, l'encart des fiches juste après ; `fiches.py` saute
+  `#lrmp-rech-aide` quand il cherche son encart (sinon il en posait un second, bug signalé par Paul).
+- **Accueil, « Tutoriels à la une »** : Imperium daté du 02/12/2026 (`accueil.py maj imperium`) pour sa mise à niveau, donc en tête avec le badge « Mis à jour ».
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
@@ -474,8 +477,12 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.
 
-## Idées d'applis
+## Prochains jeux à couvrir (liste et ordre donnés par Paul, 02/12/2026)
 
-- **Pax Pamir** : automatiser le Wakhan (Paul le relancera lui-même ; ne pas en parler).
-- **Brass Birmingham** (éventuellement).
-- **Spirit Island**.
+1. **Spirit Island**.
+2. **Greenwood** : à voir s'il y a besoin d'un tutoriel, selon le livre de règles.
+3. **Kingdom Come** : à voir s'il y a besoin d'un tutoriel, selon le livre de règles.
+4. **Brass Birmingham**.
+
+Rien de cela n'est annoncé sur l'accueil tant que Paul ne le demande pas.
+**Pax Pamir** (automatiser le Wakhan) : Paul le relancera lui-même ; ne pas en parler.
