@@ -581,7 +581,7 @@ const STEPS=[
 {id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
 {id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
 {id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
-{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']]},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],n:['jouee']},
 {id:'abandonner',b:4,pos:2,src:[['gloire','aband','deuxcas']],ref:[['gloire','perm']],quiz:[['gloire',1]]},
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
@@ -745,6 +745,11 @@ LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.
  init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
   z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
+/* consolidation : terminée à partir de 70 % de règles sans erreur (demande de Paul, 02/12/2026). verdict → [message, terminée, sans faute] ;
+   le défi d'entrée (chapitre tenu pour connu) demande toujours le sans-faute : un passage avec une erreur est noté dans « rate » avant d'être terminé */
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdict(n,t,bravo){const U=PARC.ui,r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1,1]:n>=seuil(t)?[r(U.assez),1,0]:[r(U.court),0,0]}
+function clore(id,v){if(v[1]&&v[2])return IMP.fin(id);IMP.rate(id);if(v[1])IMP.fin(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
@@ -759,7 +764,9 @@ function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();ret
    R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}${id==='epreuve'&&((fin&&cls==='good')||(()=>{try{const o=JSON.parse(localStorage.getItem('imperium-tuto')||'{}');return !!((o.fin||{}).epreuve||(o.done||{}).epreuve)}catch(e){return false}})())?'<div data-lrmp-soutien="epreuve"></div>':''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const tout=K.every(q=>bil[q]),ep=id==='epreuve';msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'good':'';if(!opt.libre)(tout||ep?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
+    if(k>=n){const nb=K.filter(q=>bil[q]).length,tout=nb===K.length,ep=id==='epreuve';
+     if(ep||opt.libre){msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'good':'';if(ep)IMP.fin(id)}
+     else{const v=verdict(nb,K.length,X.bravo);msg=v[0];cls=v[1]?'good':'';clore(id,v)}}else ordre=mel();d()})};
   neuf();d()}}}
 /* chapitre 3 : la carte à lire, et la réserve sous la carte */
 const carteD=(p,f)=>`<div class="mini-carte"><div class="mc-t">${p.c}</div><div class="mc-r">${p.r}</div></div>`;

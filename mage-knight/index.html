@@ -260,6 +260,9 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
 .app-tuto .labgrid>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .app-tuto .labgrid small{color:var(--muted)}
+.app-tuto details.simplie>summary{cursor:pointer;font-weight:600}
+.app-tuto details.simplie[open]>summary{margin-bottom:10px}
+.app-tuto details.simplie .lab{border:0;padding:0}
 .app-tuto .stepper{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .app-tuto .stepper button{padding:0 .55rem;line-height:1.5}
 .app-tuto .stepper b{min-width:1.4em;text-align:center}
@@ -531,6 +534,17 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -579,17 +593,6 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1444,8 +1447,8 @@ const TOPICS=[
  {q:`Deux ennemis non parés, d'Attaque 3 et 4. Pouvez-vous jouer une seule Parade de 7 contre le groupe ?`,o:[`Oui, on additionne leurs Attaques`,`Non, chaque ennemi se pare séparément`,`Oui, mais seulement s'ils sont du même type`],a:1,why:`Chaque Parade vise un seul ennemi. Il faut ici une Parade de 3 et une autre de 4.`}]},
 {t:'Sites habités',h:'Villages, Monastères, Forteresses, Tours de Mage',rules:[
  `Interaction : votre Réputation modifie votre Influence une seule fois par tour, quel que soit le nombre d'achats. Sur la case X de l'Échelle, plus aucune interaction.`,
- `Village : recruter, Soin à 3 Influence le point. Piller : en dehors de votre tour, −1 Réputation et piochez 2 cartes. Un seul pillage entre deux de vos tours, et ce n'est pas une action.`,
- `Monastère : recruter, Soin à 2 Influence le point, apprendre pour 6 Influence l'Action Avancée ajoutée à l'Offre des Unités quand le Monastère a été révélé.`,
+ `Village : recruter, se soigner. Piller : en dehors de votre tour, −1 Réputation et piochez 2 cartes. Un seul pillage entre deux de vos tours, et ce n'est pas une action.`,
+ `Monastère : recruter, se soigner, apprendre pour 6 Influence l'Action Avancée ajoutée à l'Offre des Unités quand le Monastère a été révélé.`,
  `Brûler un Monastère est une action : −3 Réputation, un ennemi violet, et vos Unités refusent de participer. Victoire : un Artefact, et le Monastère n'existe plus.`,
  `Forteresse : garnison grise, Fortifiée, −1 Réputation par assaut. Conquise, elle est à vous : vous y recrutez, et en finissant votre tour dedans ou à côté, votre Limite augmente de 1 par Forteresse que vous possédez. Assaut raté : retour à la case d'où vous veniez.`,
  `Forteresse d'un autre joueur : c'est aussi un assaut. S'il est absent, un jeton gris la défend et ne rapporte que la moitié de sa Gloire. S'il est présent, c'est un combat Joueur contre Joueur.`,
@@ -1718,7 +1721,7 @@ TP('Mouvement').rules.unshift(`Entrer sur une case coûte des points de Mouvemen
 const PARC={
 chap:["Le cadre","Votre premier tour","Votre premier combat","Encaisser et récupérer","Le rythme de la partie","Des ennemis plus durs","Le monde","Les Cités et la fin de partie"],
 hors:["Hors parcours · Mise en place et modes","Hors parcours · Extensions","Hors parcours · Glossaire"],
-ui:{quiz:"Quiz",simRes:"Simulateur d'attaque contre un ennemi Résistant",br:"Bon réflexe",brs:"Bons réflexes",eye:"Chapitre {n} sur {N} · {c} · étape {k} sur {m}",pos:"Dans la partie",piege:"Piège",ref:"Pour référence",
+ui:{facult:"facultatif",assez:"Bilan : {n} sur {t} sans erreur. L’étape est terminée. Les lignes marquées ✗ sont à revoir ; vous pouvez recommencer quand vous le voulez.",court:"Bilan : {n} sur {t} sans erreur. Regardez les lignes marquées ✗, puis recommencez : il en faut au moins {m} sur {t} pour terminer cette étape.",quiz:"Quiz",simRes:"Simulateur d'attaque contre un ennemi Résistant",br:"Bon réflexe",brs:"Bons réflexes",eye:"Chapitre {n} sur {N} · {c} · étape {k} sur {m}",pos:"Dans la partie",piege:"Piège",ref:"Pour référence",
  prog:(n,N)=>n+" chapitre"+(n>1?"s":"")+" terminé"+(n>1?"s":"")+" sur "+N,
  mini:"Mini-jeu",minis:"Mini-jeux",reussi:n=>"réussi"+(n>1?"s":""),plateau:"Ce cas se joue sur le plateau ci-dessous : consigne à gauche, cartes en bas.",
  verifier:"Vérifier",exact:"Exact.",non:"Pas tout à fait.",prec:"Étape précédente",suiv:"Étape suivante",libre:"Lancer une partie libre",fin:"Fin du parcours : place à l'entraînement."},
@@ -1743,7 +1746,7 @@ e:{
 "parer":{t:"Parer : tout ou rien",pos:"Combat : phase 2, Parade",p:[
  ["Parade 3 contre Attaque 4 : vous ne prendriez plus que 1 Dégât.","La Parade est tout ou rien : il faut égaler ou dépasser l'Attaque. Parade 3 contre Attaque 4 ne réduit rien : vous subissez les 4 Dégâts."]]},
 "encaisser":{t:"Encaisser : des Dégâts aux Blessures",pos:"Combat : phase 3, Dégâts",p:[
- ["5 Dégâts contre une Armure de 2 : il en resterait 3.","L'Armure ne se soustrait pas : chaque tranche d'Armure, même incomplète, donne une carte Blessure. 5 Dégâts contre Armure 2 font 3 Blessures."]]},
+ ["5 Dégâts contre une Armure de 2 : il en resterait 3.","Chaque tranche d'Armure, même incomplète, donne une carte Blessure : 5 Dégâts contre Armure 2 font 3 Blessures."]]},
 "apres-combat":{t:"Après le combat",pos:"Votre tour : après les quatre phases",p:[]},
 "se-reposer":{t:"Se reposer",pos:"Votre tour : le Repos, à la place du Mouvement et de l'action",p:[
  ["Se reposer soigne : les Blessures défaussées ont disparu.","Les Blessures défaussées pendant un Repos vont dans votre défausse et reviendront au prochain mélange. Seuls le Soin et la Clairière Magique retirent une Blessure pour de bon."]]},
@@ -1763,20 +1766,20 @@ e:{
  ["Vous jouez votre tour, puis vous annoncez la fin de la Manche.","Annoncer la fin de la Manche remplace tout votre tour, fin de tour comprise : ni Mine, ni Clairière Magique ce tour-là."]]},
 "nouvelle-manche":{t:"Une nouvelle Manche",pos:"Entre deux Manches"},
 "nuit":{t:"Ce que la Nuit change",pos:"Toute une Manche de Nuit",p:[
- ["La Nuit, le mana noir remplace n'importe quelle couleur, comme l'or le Jour.","Le noir n'est pas un joker : la Nuit, il sert surtout à l'effet amélioré des Sorts. Et l'or est inutilisable la Nuit, d'où qu'il vienne."]]},
+ ["La Nuit, le mana noir remplace n'importe quelle couleur, comme l'or le Jour.","La Nuit, le mana noir sert surtout à l'effet amélioré des Sorts : il ne remplace aucune couleur. Et l'or est inutilisable la Nuit, d'où qu'il vienne."]]},
 "vif-brutal":{t:"Vif et Brutal",pos:"Combat : phase 2, Parade, et phase 3, Dégâts",p:[
  ["Vif et Brutal doublent tous les deux l'Attaque : c'est la même chose.","Vif double l'Attaque seulement pour la Parade, Brutal seulement pour les Dégâts."]]},
 "toxique":{t:"Toxique, Paralysant, Invocation",pos:"Combat : phase 2, Parade, et phase 3, Dégâts"},
 "feu-glace":{t:"Feu et Glace : parer",pos:"Combat : phase 2, Parade"},
 "resistances":{t:"Résistances : attaquer",pos:"Combat : phases 1 et 4",p:[
- ["« Attaque 4 » sur une carte rouge : c'est une Attaque de Feu.","La couleur d'une carte ne fait pas l'élément : « Attaque 4 » sur une carte rouge reste physique."]]},
+ ["« Attaque 4 » sur une carte rouge : c'est une Attaque de Feu.","Une « Attaque 4 » sans élément nommé est physique, quelle que soit la couleur de la carte : sur une carte rouge, elle reste physique."]]},
 "groupe-attaquer":{t:"Plusieurs ennemis : attaquer",pos:"Combat : phases 1 et 4",
  r:["<b>Pourquoi grouper :</b> vos Attaques s'additionnent contre la somme des Armures, et une carte ne sert qu'une fois. Avec Attaque 5 et Attaque 2 contre des Armures 4 et 3, deux attaques séparées échouent (2 ne bat aucune des deux Armures), mais une attaque groupée de 7 égale 4 + 3 : les deux ennemis tombent. <b>Pourquoi séparer :</b> un groupe est vaincu en entier ou pas du tout ; seul, un ennemi peut tomber même si vous ne pouvez pas battre les deux."],
  p:[
  ["Vous ciblez toujours tout le groupe d'un coup, par habitude.","Avant de cibler un groupe, regardez les capacités de chaque ennemi : une seule Résistance réduit toutes vos Attaques de ce type, et un seul Fortifié interdit les Attaques à Distance en première phase. Séparer vos attaques évite ces pénalités."]]},
 "groupe-parer":{t:"Plusieurs ennemis : parer, encaisser",pos:"Combat : phase 2, Parade, et phase 3, Dégâts",p:[
  ["Deux ennemis d'Attaque 3 et 4 : une Parade de 7 les arrête tous les deux.","On pare un ennemi à la fois, jamais de Parade groupée : contre deux ennemis d'Attaque 3 et 4, il faut une Parade de 3 et une autre de 4."],
- ["Deux attaques non parées : vous additionnez les Dégâts, puis vous comptez les Blessures.","Chaque attaque non parée se convertit en Blessures séparément. Avec une Armure de 4, des attaques de 3 et de 5 font 1 + 2 = 3 Blessures, pas 8 ÷ 4 = 2."]]},
+ ["Deux attaques non parées : vous additionnez les Dégâts, puis vous comptez les Blessures.","Chaque attaque non parée se convertit en Blessures séparément. Avec une Armure de 4, des attaques de 3 et de 5 font 1 + 2 = 3 Blessures."]]},
 "assaut":{t:"Donner l'assaut à une Forteresse",pos:"Votre tour : du Mouvement à l'action",p:[
  ["Le jeton de la garnison ne porte pas la capacité Fortifié : votre Attaque à Distance passe.","Les défenseurs d'un site fortifié sont toujours Fortifiés, même sans la capacité sur leur jeton : en première phase, seul le Siège les touche. S'ils portent en plus la capacité Fortifié, ils sont intouchables dans cette phase."],
  ["La Forteresse est à vous : vous y recrutez dans la foulée.","Forteresse conquise : votre action du tour était le combat. Revenez y recruter à un tour suivant."],
@@ -1917,12 +1920,12 @@ PARC.l4={
  ep:{t:"Dernière épreuve : une Manche, sans aide",i:"Dix moments d'une Manche de la Mission de Reconnaissance, du premier pas au premier soir. Aucun guidage ; l'aide-mémoire est autorisé, comme à la table.",bravo:"Manche complète sans erreur. Vous savez jouer : il ne manque que la boîte.",finiT:"Épreuve terminée",fini:"Le parcours est terminé : vous pouvez jouer. Chaque ligne marquée ✗ ouvre l'étape à revoir ; vous pouvez refaire l'épreuve quand vous le voulez.",
   b:{errants:["Les ennemis errants","ennemis-errants"],mvt:["Se déplacer et explorer","se-deplacer"],parer:["Parer : tout ou rien","parer"],unite:["Une Unité encaisse","unite-encaisse"],attaquer:["Attaquer en phase 4","attaquer"],apres:["Après le combat","apres-combat"],fin:["La fin du tour","fin-du-tour"],repos:["Se reposer","se-reposer"],manche:["La fin de la Manche","fin-de-manche"],nuit:["Ce que la Nuit change","nuit"]},
   pas:[{k:"errants",q:"Vous partez du Portail. Le chemin le plus court passe d'une case voisine d'Orques Maraudeurs à une autre case voisine d'eux.",o:[["Ils attaquent, et votre Mouvement s'arrête",1,"Passer d'une case voisine d'eux à une autre case voisine d'eux les provoque."],["Rien, tant que vous n'entrez pas sur leur case",0,"Longer leur case suffit à les provoquer."],["Ils attaquent, mais vous finissez votre Mouvement d'abord",0,"Le combat commence aussitôt : votre Mouvement s'arrête."]]},
-   {k:"mvt",q:"Vous faites le détour. Vous voilà au bord d'une zone inconnue, avec 3 points de Mouvement.",o:[["Vous révélez la tuile pour 2 points, et il vous en reste 1",1,"Révéler une tuile coûte 2 depuis une case voisine ; vous alternez librement déplacements et explorations."],["Il faut 3 points pour révéler une tuile",0,"Révéler une tuile coûte 2 points."],["Impossible : il faut d'abord entrer sur la zone inconnue",0,"On révèle la tuile depuis une case voisine de son emplacement."]]},
+   {k:"mvt",q:"Vous faites le détour. Vous voilà au bord d'une zone inconnue, avec 2 points de Mouvement.",o:[["Vous révélez la tuile depuis votre case : explorer coûte 2 points",1,"Révéler une tuile coûte 2 depuis une case voisine ; vous alternez librement déplacements et explorations."],["Impossible : il faut 3 points pour révéler une tuile",0,"Révéler une tuile coûte 2 points."],["Impossible : il faut d'abord entrer sur la zone inconnue",0,"On révèle la tuile depuis une case voisine de son emplacement."]]},
    {k:"parer",q:"Un tour plus tard, vous défiez des Orques : Armure 4, Attaque 5. Vous réunissez Parade 4.",o:[["La Parade échoue : vous subissez 5 Dégâts",1,"Tout ou rien : il fallait au moins 5."],["Vous ne subissez que 1 Dégât",0,"Une Parade trop faible ne réduit rien."],["L'attaque est parée : il suffit d'en approcher",0,"Il faut égaler ou dépasser l'Attaque."]]},
    {k:"unite",q:"Ces 5 Dégâts : vos Gardes (Armure 5) sont Disponibles, votre Héros a une Armure de 2.",o:[["Vos Gardes encaissent tout et deviennent Blessés",1,"Une Unité désignée devient Blessée et absorbe autant de Dégâts que son Armure : 5."],["Vos Gardes encaissent tout sans être Blessés",0,"Sans Résistance, une Unité qui encaisse devient Blessée."],["Votre Héros prend 3 Blessures, les Gardes ne peuvent rien",0,"Une Unité Disponible peut encaisser à la place du Héros."]]},
    {k:"attaquer",q:"Phase 4. Il vous reste une Attaque à Distance 2, que vous n'avez pas jouée en phase 1, et Rage pour Attaque 2. Les Orques ont une Armure de 4.",o:[["Vaincus : en phase 4, toutes vos Attaques comptent, 2 + 2 = 4",1,"Les Attaques à Distance encore disponibles comptent en phase 4."],["Non : une Attaque à Distance ne compte qu'en phase 1",0,"En phase 4, toutes vos Attaques comptent, y compris celles à Distance."],["Non : il faut 4 sur une seule carte",0,"Une seule attaque, mais faite d'autant de cartes que vous voulez."]]},
    {k:"apres",q:"Les Orques sont vaincus. Leur Gloire vous fait franchir une ligne de l'Échelle.",o:[["La Gloire se marque tout de suite, vous restez sur votre case, et le Niveau change en fin de tour",1,"Vaincre un ennemi errant ne vous fait pas entrer sur sa case."],["Vous prenez leur case et montez de Niveau tout de suite",0,"Vous restez où vous êtes, et le Niveau ne change qu'en fin de tour."],["La Gloire se marque en fin de Manche",0,"La Gloire d'un ennemi vaincu se marque aussitôt."]]},
-   {k:"fin",q:"Autre tour : vous le finissez sur une Mine bleue. Vous avez joué 3 cartes, il vous en reste 2 en main, votre Limite de cartes en main est de 5.",o:[["Un Cristal bleu, les 3 cartes jouées en défausse, puis vous piochez 3 cartes",1,"La Mine passe avant la pioche ; vous piochez jusqu'à votre Limite."],["Vous piochez 5 cartes, puis le Cristal",0,"On pioche jusqu'à la Limite, après l'effet de la Mine."],["Vous défaussez toute votre main et piochez 5 cartes",0,"Seules les cartes jouées partent en défausse."]]},
+   {k:"fin",q:"Autre tour : vous le finissez sur une Mine bleue. Vous avez joué des cartes et il vous en reste en main, moins que votre Limite de cartes en main.",o:[["Un Cristal bleu, les cartes jouées en défausse, puis vous piochez jusqu'à votre Limite",1,"La Mine passe avant la pioche ; vous piochez jusqu'à votre Limite."],["Vous piochez jusqu'à votre Limite, puis le Cristal",0,"On pioche jusqu'à la Limite, après l'effet de la Mine."],["Vous défaussez toute votre main et piochez une main neuve",0,"Seules les cartes jouées partent en défausse."]]},
    {k:"repos",q:"Tour suivant, aucun ennemi en vue. Votre main : 2 Blessures et 3 autres cartes. Vous vous Reposez.",o:[["Vous défaussez une carte autre que Blessure, et les 2 Blessures si vous voulez",1,"C'est un Repos Standard."],["Vous défaussez une seule Blessure",0,"Ça, c'est le Repos Prolongé, avec une main de Blessures seulement."],["Vous retirez les 2 Blessures du jeu",0,"Elles vont dans votre défausse et reviendront."]]},
    {k:"manche",q:"Plus tard, au début de votre tour : Deck vide, et plus aucune carte en main.",o:[["Vous devez annoncer la fin de la Manche",1,"Deck vide et main vide : l'annonce est obligatoire."],["Vous choisissez : jouer ou annoncer",0,"Le choix n'existe que s'il vous reste des cartes en main."],["Vous mélangez votre défausse",0,"Jamais avant la fin de la Manche."]]},
    {k:"nuit",q:"La Nuit tombe. Un Désert vous sépare d'une Tour de Mage non conquise. Coûts de terrain : le Désert coûte 5 le Jour, 3 la Nuit.",o:[["Le Désert coûte 3, et la garnison de la Tour reste cachée jusqu'à l'assaut",1,"La Nuit, le Désert coûte 3 au lieu de 5, et les garnisons ne se révèlent plus par simple voisinage."],["Le Désert coûte 5, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, c'est l'inverse : 3 pour le Désert, garnison cachée."],["Le Désert coûte 3, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, la garnison reste cachée jusqu'à l'assaut."]]}]}};
@@ -2804,7 +2807,10 @@ function psRecruter(){if(PS.fin)return;const P=PARC.ps;if(PS.u){PS.msg=P.deja;re
  PS.i-=4;PS.u=true;PS.act=true;PS.m=0;PS.msg=P.recrute}
 function psFin(){const P=PARC.ps;if(!Object.keys(PS.j).length){PS.msg=P.uneCarte;return}PS.fin=true;PS.msg=''}
 function psValider(){const bons=[0,1,2,3],ok=bons.every(i=>PS.q.has(i))&&![...PS.q].some(i=>!bons.includes(i));if(!ok)PS.f.fin=1;
- PS.ok=!Object.keys(PS.f).length&&PS.u;if(PS.ok)winCase('x-seul')}
+ /* 70 % des cinq règles du bilan (demande de Paul, 02/12/2026) : une ligne manquée au plus */
+ PS.nb=5-['mvt','mana','inter','apres','fin'].filter(k=>k==='inter'?(PS.f.inter||!PS.u):PS.f[k]).length;PS.ok=PS.nb>=seuil(5);if(PS.ok)winCase('x-seul')}
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdictT(n,t){const U=PARC.ui;return (n>=seuil(t)?U.assez:U.court).replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t))}
 function psHtml(){const P=PARC.ps;if(!PS)psNew();
  const h=[{t:'plaine',n:P.lieux[0],cout:''},PS.rev?{t:'plaine',n:P.lieux[0],cout:2}:{t:'inconnu'},PS.rev?{t:'village',n:P.lieux[1],cout:2}:{t:'inconnu'}];
  const svg=rangSvg(h,PS.pos,null,P.alt)+`<p class="mkd-leg">${PARC.tm.leg}</p>`,
@@ -2816,7 +2822,7 @@ function psHtml(){const P=PARC.ps;if(!PS)psNew();
  if(!PS.fin)bas=`<div class="row"><button data-ps="recruter">${P.recruter.replace('{u}',UNITS.villageois.n)}</button><button class="primary" data-ps="fin">${P.finir}</button><button data-ps="re">${P.re}</button></div>`;
  else if(PS.ok===null)bas=`<div class="mkd-qbox"><p><b>${P.finQ}</b></p>${PS.ordre.map(i=>`<button type="button" data-ps="q:${i}" aria-pressed="${PS.q.has(i)}" class="${PS.q.has(i)?'on':''}">${PS.q.has(i)?'☑':'☐'} ${P.finO[i]}</button>`).join('')}<div class="row"><button class="primary" data-ps="valider">${P.valider}</button></div></div>`;
  else{const L=[['mvt',P.b.mvt,'se-deplacer'],['mana',P.b.mana,'mana-source'],['inter',P.b.inter,'interagir'],['apres',P.b.apres,'le-tour'],['fin',P.b.fin,'le-tour']];
-  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.ok?P.bravo:P.revoir}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
+  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.nb===5?P.bravo:verdictT(PS.nb,5)}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
    return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${t}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===s)}">${P.voir}</button>`:''}</li>`}).join('')}</ul><div class="row"><button data-ps="re">${P.re}</button></div>`}
  return `<div class="mkd"><p class="mkd-t">${P.situation}</p><p class="muted">${P.limites}</p>
   <div class="mkd-plateau">${svg}</div>${PS.fin?'':clic}
@@ -2891,9 +2897,10 @@ Object.assign(CASES,{
  'c6':{type:'arena',noHint:1,title:PARC.cs.c6.t,intro:PARC.cs.c6.i,enemies:[en(PARC.cs.c6.e[0],3,2,{ab:['Vif']}),en(PARC.cs.c6.e[1],3,3,{res:['phys']})],hand:['lfeu','rage','rage','determination','marche','endurance'],dice:['b'],check:a=>a.wounds?PARC.cs.c6.k.replace('{n}',a.wounds):null},
  'c4':{type:'dec',title:PARC.cs.c4.t},'c5':{type:'dec',title:PARC.cs.c5.t},'c7':{type:'dec',title:PARC.cs.c7.t},'c8':{type:'dec',title:PARC.cs.c8.t}});
 let DC=null;
+const dcCons=id=>id!=='ep'&&id!=='rp'&&id!=='av'; /* consolidation de fin de chapitre : terminée à partir de 70 % de règles sans erreur */
 function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
- if(DC.fin){const ok=!DC.ko.size,ep=id==='ep';return `<div class="mkd"><div class="goal ${ok||ep?'done':''}"><div class="lab">${ok?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:U.revoir}</div>
+ if(DC.fin){const ok=!DC.ko.size,ep=id==='ep',tot=Object.keys(X.b).length,nb=tot-DC.ko.size,cons=dcCons(id),pas=cons&&nb>=seuil(tot);return `<div class="mkd"><div class="goal ${ok||ep||pas?'done':''}"><div class="lab">${ok||pas?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:cons?verdictT(nb,tot):U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
@@ -2901,7 +2908,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
- else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if((!DC.ko.size||DC.id==='ep')&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;const tot=Object.keys(X.b).length;if(DC.id==='ep'||(dcCons(DC.id)&&tot-DC.ko.size>=seuil(tot)))winCase(DC.id)}}
  else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
  render()}
 const LEG=COURSE.slice(),O={},QS={};
@@ -2967,7 +2974,7 @@ persist();
 function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  if(AR&&AR.over&&!AR.ok&&cons.includes(AR.id)&&!RATE.has(AR.id)){RATE.add(AR.id);ch=true}
  if(DC&&DC.fin&&DC.ko.size&&cons.includes(DC.id)&&!RATE.has(DC.id)){RATE.add(DC.id);ch=true}
- if(PS&&PS.ok===false&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
+ if(PS&&(PS.ok===false||(PS.ok&&PS.nb<5))&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
  Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
@@ -2990,6 +2997,8 @@ function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id]
   else if(c.type==='demo'||c.type==='seul'||c.type==='dec'){}
   else if(!SL||SL.id!==id)slStart(id);
   return id}
+/* simulateur de 6.4 : replié, à ouvrir si l'on veut (demande de Paul, 02/12/2026) ; SIMO garde l'état ouvert d'un affichage à l'autre */
+let SIMO=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('simplie'))SIMO=e.target.open},true);
 const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
 function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b>${n}.</b> `:''}${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${q.id}|${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact:U.non} ${q.why}</p>`}</div>`}
 function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;suiviDefis();if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
@@ -2999,7 +3008,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.every(x=>['story','dec'].includes(CASES[x].type))?U.quiz:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<div class="panel">${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'<h2>'+U.simRes+'</h2>')}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<details class="panel simplie"${SIMO?' open':''}><summary>${U.simRes} <span class="muted">(${U.facult})</span></summary>${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'')}</details>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +lot4Bas(T)+`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
@@ -3772,7 +3781,7 @@ S=load()||blank();render();
 
 })();</script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
+<script src="../commun/soutien.js?v=02c199a696" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

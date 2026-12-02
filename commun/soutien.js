@@ -39,7 +39,7 @@
     var t=T[type]; if(!t) return '';
     var j=JEUX[jeu], achat=!EN&&type==='epreuve'&&j;
     return '<aside class="lrmp-soutien"><p class="lrmp-soutien-t">'+t[0]+'</p><p>'+t[1]+'</p>'
-      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-'+type+'">'+T.don+'</a></p>'
+      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-'+type+'">'+T.don+(type==='epreuve'?' \u2764\uFE0F':'')+'</a></p>'
       +(achat?'<p class="lrmp-soutien-b"><span>'+T.boite+'</span> <a class="lrmp-soutien-achat" href="'+j[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-'+type+'">'+T.achat.replace('{j}',j[0])+'</a></p>'
         +'<p class="lrmp-soutien-n">'+T.affilie+'</p>':'')
       +'</aside>';

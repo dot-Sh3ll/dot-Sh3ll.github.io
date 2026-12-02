@@ -127,8 +127,8 @@ const TOPICS=[
  {q:`Deux ennemis non parés, d'Attaque 3 et 4. Pouvez-vous jouer une seule Parade de 7 contre le groupe ?`,o:[`Oui, on additionne leurs Attaques`,`Non, chaque ennemi se pare séparément`,`Oui, mais seulement s'ils sont du même type`],a:1,why:`Chaque Parade vise un seul ennemi. Il faut ici une Parade de 3 et une autre de 4.`}]},
 {t:'Sites habités',h:'Villages, Monastères, Forteresses, Tours de Mage',rules:[
  `Interaction : votre Réputation modifie votre Influence une seule fois par tour, quel que soit le nombre d'achats. Sur la case X de l'Échelle, plus aucune interaction.`,
- `Village : recruter, Soin à 3 Influence le point. Piller : en dehors de votre tour, −1 Réputation et piochez 2 cartes. Un seul pillage entre deux de vos tours, et ce n'est pas une action.`,
- `Monastère : recruter, Soin à 2 Influence le point, apprendre pour 6 Influence l'Action Avancée ajoutée à l'Offre des Unités quand le Monastère a été révélé.`,
+ `Village : recruter, se soigner. Piller : en dehors de votre tour, −1 Réputation et piochez 2 cartes. Un seul pillage entre deux de vos tours, et ce n'est pas une action.`,
+ `Monastère : recruter, se soigner, apprendre pour 6 Influence l'Action Avancée ajoutée à l'Offre des Unités quand le Monastère a été révélé.`,
  `Brûler un Monastère est une action : −3 Réputation, un ennemi violet, et vos Unités refusent de participer. Victoire : un Artefact, et le Monastère n'existe plus.`,
  `Forteresse : garnison grise, Fortifiée, −1 Réputation par assaut. Conquise, elle est à vous : vous y recrutez, et en finissant votre tour dedans ou à côté, votre Limite augmente de 1 par Forteresse que vous possédez. Assaut raté : retour à la case d'où vous veniez.`,
  `Forteresse d'un autre joueur : c'est aussi un assaut. S'il est absent, un jeton gris la défend et ne rapporte que la moitié de sa Gloire. S'il est présent, c'est un combat Joueur contre Joueur.`,

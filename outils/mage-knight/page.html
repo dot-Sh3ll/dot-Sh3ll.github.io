@@ -235,6 +235,9 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
 .app-tuto .labgrid>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .app-tuto .labgrid small{color:var(--muted)}
+.app-tuto details.simplie>summary{cursor:pointer;font-weight:600}
+.app-tuto details.simplie[open]>summary{margin-bottom:10px}
+.app-tuto details.simplie .lab{border:0;padding:0}
 .app-tuto .stepper{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .app-tuto .stepper button{padding:0 .55rem;line-height:1.5}
 .app-tuto .stepper b{min-width:1.4em;text-align:center}
@@ -643,7 +646,10 @@ function psRecruter(){if(PS.fin)return;const P=PARC.ps;if(PS.u){PS.msg=P.deja;re
  PS.i-=4;PS.u=true;PS.act=true;PS.m=0;PS.msg=P.recrute}
 function psFin(){const P=PARC.ps;if(!Object.keys(PS.j).length){PS.msg=P.uneCarte;return}PS.fin=true;PS.msg=''}
 function psValider(){const bons=[0,1,2,3],ok=bons.every(i=>PS.q.has(i))&&![...PS.q].some(i=>!bons.includes(i));if(!ok)PS.f.fin=1;
- PS.ok=!Object.keys(PS.f).length&&PS.u;if(PS.ok)winCase('x-seul')}
+ /* 70 % des cinq règles du bilan (demande de Paul, 02/12/2026) : une ligne manquée au plus */
+ PS.nb=5-['mvt','mana','inter','apres','fin'].filter(k=>k==='inter'?(PS.f.inter||!PS.u):PS.f[k]).length;PS.ok=PS.nb>=seuil(5);if(PS.ok)winCase('x-seul')}
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdictT(n,t){const U=PARC.ui;return (n>=seuil(t)?U.assez:U.court).replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t))}
 function psHtml(){const P=PARC.ps;if(!PS)psNew();
  const h=[{t:'plaine',n:P.lieux[0],cout:''},PS.rev?{t:'plaine',n:P.lieux[0],cout:2}:{t:'inconnu'},PS.rev?{t:'village',n:P.lieux[1],cout:2}:{t:'inconnu'}];
  const svg=rangSvg(h,PS.pos,null,P.alt)+`<p class="mkd-leg">${PARC.tm.leg}</p>`,
@@ -655,7 +661,7 @@ function psHtml(){const P=PARC.ps;if(!PS)psNew();
  if(!PS.fin)bas=`<div class="row"><button data-ps="recruter">${P.recruter.replace('{u}',UNITS.villageois.n)}</button><button class="primary" data-ps="fin">${P.finir}</button><button data-ps="re">${P.re}</button></div>`;
  else if(PS.ok===null)bas=`<div class="mkd-qbox"><p><b>${P.finQ}</b></p>${PS.ordre.map(i=>`<button type="button" data-ps="q:${i}" aria-pressed="${PS.q.has(i)}" class="${PS.q.has(i)?'on':''}">${PS.q.has(i)?'☑':'☐'} ${P.finO[i]}</button>`).join('')}<div class="row"><button class="primary" data-ps="valider">${P.valider}</button></div></div>`;
  else{const L=[['mvt',P.b.mvt,'se-deplacer'],['mana',P.b.mana,'mana-source'],['inter',P.b.inter,'interagir'],['apres',P.b.apres,'le-tour'],['fin',P.b.fin,'le-tour']];
-  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.ok?P.bravo:P.revoir}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
+  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.nb===5?P.bravo:verdictT(PS.nb,5)}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
    return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${t}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===s)}">${P.voir}</button>`:''}</li>`}).join('')}</ul><div class="row"><button data-ps="re">${P.re}</button></div>`}
  return `<div class="mkd"><p class="mkd-t">${P.situation}</p><p class="muted">${P.limites}</p>
   <div class="mkd-plateau">${svg}</div>${PS.fin?'':clic}
@@ -730,9 +736,10 @@ Object.assign(CASES,{
  'c6':{type:'arena',noHint:1,title:PARC.cs.c6.t,intro:PARC.cs.c6.i,enemies:[en(PARC.cs.c6.e[0],3,2,{ab:['Vif']}),en(PARC.cs.c6.e[1],3,3,{res:['phys']})],hand:['lfeu','rage','rage','determination','marche','endurance'],dice:['b'],check:a=>a.wounds?PARC.cs.c6.k.replace('{n}',a.wounds):null},
  'c4':{type:'dec',title:PARC.cs.c4.t},'c5':{type:'dec',title:PARC.cs.c5.t},'c7':{type:'dec',title:PARC.cs.c7.t},'c8':{type:'dec',title:PARC.cs.c8.t}});
 let DC=null;
+const dcCons=id=>id!=='ep'&&id!=='rp'&&id!=='av'; /* consolidation de fin de chapitre : terminée à partir de 70 % de règles sans erreur */
 function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
- if(DC.fin){const ok=!DC.ko.size,ep=id==='ep';return `<div class="mkd"><div class="goal ${ok||ep?'done':''}"><div class="lab">${ok?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:U.revoir}</div>
+ if(DC.fin){const ok=!DC.ko.size,ep=id==='ep',tot=Object.keys(X.b).length,nb=tot-DC.ko.size,cons=dcCons(id),pas=cons&&nb>=seuil(tot);return `<div class="mkd"><div class="goal ${ok||ep||pas?'done':''}"><div class="lab">${ok||pas?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:cons?verdictT(nb,tot):U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
@@ -740,7 +747,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
- else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if((!DC.ko.size||DC.id==='ep')&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;const tot=Object.keys(X.b).length;if(DC.id==='ep'||(dcCons(DC.id)&&tot-DC.ko.size>=seuil(tot)))winCase(DC.id)}}
  else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
  render()}
 const LEG=COURSE.slice(),O={},QS={};
@@ -806,7 +813,7 @@ persist();
 function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  if(AR&&AR.over&&!AR.ok&&cons.includes(AR.id)&&!RATE.has(AR.id)){RATE.add(AR.id);ch=true}
  if(DC&&DC.fin&&DC.ko.size&&cons.includes(DC.id)&&!RATE.has(DC.id)){RATE.add(DC.id);ch=true}
- if(PS&&PS.ok===false&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
+ if(PS&&(PS.ok===false||(PS.ok&&PS.nb<5))&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
  Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
@@ -829,6 +836,8 @@ function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id]
   else if(c.type==='demo'||c.type==='seul'||c.type==='dec'){}
   else if(!SL||SL.id!==id)slStart(id);
   return id}
+/* simulateur de 6.4 : replié, à ouvrir si l'on veut (demande de Paul, 02/12/2026) ; SIMO garde l'état ouvert d'un affichage à l'autre */
+let SIMO=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('simplie'))SIMO=e.target.open},true);
 const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
 function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b>${n}.</b> `:''}${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${q.id}|${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact:U.non} ${q.why}</p>`}</div>`}
 function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;suiviDefis();if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
@@ -838,7 +847,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.every(x=>['story','dec'].includes(CASES[x].type))?U.quiz:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<div class="panel">${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'<h2>'+U.simRes+'</h2>')}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<details class="panel simplie"${SIMO?' open':''}><summary>${U.simRes} <span class="muted">(${U.facult})</span></summary>${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'')}</details>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +lot4Bas(T)+`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}

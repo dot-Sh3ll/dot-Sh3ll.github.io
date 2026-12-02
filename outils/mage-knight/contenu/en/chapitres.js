@@ -127,8 +127,8 @@ const TOPICS=[
  {q:`Two unblocked enemies, with Attack 3 and 4. Can you play a single Block of 7 against the group?`,o:[`Yes, their Attacks add up`,`No, each enemy is blocked separately`,`Yes, but only if they are the same type`],a:1,why:`Each Block targets a single enemy. Here you need a Block of 3 and another of 4.`}]},
 {t:'Inhabited sites',h:'Villages, Monasteries, Keeps, Mage Towers',rules:[
  `Interaction: your Reputation modifies your Influence only once per turn, however many purchases you make. On the X space of the track, no more interaction.`,
- `Village: recruit, Healing at 3 Influence per point. Plunder: outside your turn, −1 Reputation and draw 2 cards. Only one plunder between two of your turns, and it isn't an action.`,
- `Monastery: recruit, Healing at 2 Influence per point, learn for 6 Influence the Advanced Action added to the Units Offer when the Monastery was revealed.`,
+ `Village: recruit, heal. Plunder: outside your turn, −1 Reputation and draw 2 cards. Only one plunder between two of your turns, and it isn't an action.`,
+ `Monastery: recruit, heal, learn for 6 Influence the Advanced Action added to the Units Offer when the Monastery was revealed.`,
  `Burning a Monastery is an action: −3 Reputation, a purple enemy, and your Units refuse to take part. Victory: an Artifact, and the Monastery no longer exists.`,
  `Keep: grey garrison, Fortified, −1 Reputation per assault. Once conquered, it is yours: you recruit there, and by ending your turn in or next to it, your Limit increases by 1 per Keep you own. Failed assault: back to the space you came from.`,
  `Another player's Keep: it is also an assault. If they are absent, a grey token defends it and only earns half its Fame. If they are present, it is a Player versus Player combat.`,

@@ -371,6 +371,10 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -383,10 +387,6 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -1332,7 +1332,7 @@ init(r){let S,sc=0;
 const PARC={
 blocs:['Le cadre','Votre premier tour','Construire','Vendre','Expédier','Les bâtiments beiges','Les grands bâtiments et la fin'],
 pos:['Toute la partie','Quand vous choisissez un personnage','Phase du Paysan','Phase du Recruteur','Phase du Recruteur, à la fin','Phase du Producteur','Fin du tour','Phase du Bâtisseur','Phase du Marchand','Phase du Marchand, à la fin','Phase du Capitaine, à chaque fois que vous chargez','Phase du Capitaine, à la fin','Fin de partie','Tout le tour','Phases du Paysan et du Bâtisseur','Phases du Producteur et du Capitaine'],
-ui:{facult:"facultatif",br:"Bon réflexe",brs:"Bons réflexes",defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses bons réflexes à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses bons réflexes, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',pos:'Dans le tour',piege:'Piège',ref:'Pour référence',nonRegle:'Pas tout à fait.'},
+ui:{assez:"Bilan : {n} sur {t} sans erreur. L’étape est terminée. Les lignes marquées ✗ sont à revoir ; vous pouvez recommencer quand vous le voulez.",court:"Bilan : {n} sur {t} sans erreur. Regardez les lignes marquées ✗, puis recommencez : il en faut au moins {m} sur {t} pour terminer cette étape.",facult:"facultatif",br:"Bon réflexe",brs:"Bons réflexes",defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses bons réflexes à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses bons réflexes, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',pos:'Dans le tour',piege:'Piège',ref:'Pour référence',nonRegle:'Pas tout à fait.'},
 tb:{batAut:'Ce que font les autres bâtiments',batTous:'Ce que font ces bâtiments',prixT:'Prix payés par la Maison de Commerce, en Pesos (imprimés sur le plateau) :',pvC:'PV',vous:'Votre domaine',jetons:'Jetons PV',ouvTot:'Ouvriers',domAlt:'Votre domaine : Pesos, Parcelles et Ville, chaque bâtiment avec ses PV imprimés',domLeg:'Chaque bâtiment montre ses PV imprimés à droite ; pastille brune : il est occupé. Le bâtiment concerné est encadré.',
  cales:'{n} cales',plein:'plein',vide:'vide',gm:{c:'Maïs',f:'Fruits',s:'Sucre',t:'Tabac',k:'Café'},pv:'PV',flotteAlt:'Les trois navires et leur cargaison, puis les barils et les PV de chaque joueur',flotteLeg:'En haut, les navires et leurs cales ; en bas, les barils de chaque joueur et ses PV. Le joueur qui charge est encadré.',
  maison:'Maison de Commerce',maisonAlt:'La Maison de Commerce et ses 4 places, puis les barils, bâtiments et Pesos de chaque joueur',maisonLeg:'En haut, les 4 places de la Maison ; en bas, les barils, les bâtiments utiles et les Pesos de chaque joueur. Le joueur qui vend est encadré.',
@@ -1393,11 +1393,11 @@ ep:{t:'Dernière épreuve : deux tours, sans aide',h:'Partie à 4 : Ana est Gouv
  pas:[{k:'m1',q:'Ana, Gouverneur, choisit le Bâtisseur, qui porte 2 Pesos. Que reçoit-elle, et qui achète en premier ?',o:['Les 2 Pesos ; elle achète en premier, avec 1 Peso de réduction','Les 2 Pesos ; Bruno achète en premier, à gauche du Gouverneur','Rien : ces Pesos retournent à la Banque ; elle achète en premier'],a:0,w:'Celui qui choisit un personnage empoche ses Pesos et agit toujours en premier, seul avec le privilège.'},
   {k:'m2',q:'Bruno a 2 Carrières occupées et n\'est pas le Bâtisseur. Il achète le Port (coût 8, 3e rangée). Combien paie-t-il ?',o:['6 Pesos','5 Pesos','8 Pesos'],a:0,w:'En 3e rangée, jusqu\'à 3 Carrières comptent : ses 2 Carrières servent. 8 − 2 = 6.'},
   {k:'m3',q:'Bruno choisit le Paysan. Carla, sans Dépôt de Matériaux, voudrait une Carrière. Que peut-elle faire ?',o:['Prendre une plantation visible, ou rien','Prendre une Carrière, posée sans ouvrier','Prendre une Carrière, mais après tout le monde'],a:0,w:'Seul le Paysan peut prendre une Carrière, grâce à son privilège ; les autres ont besoin d\'un Dépôt de Matériaux occupé.'},
-  {k:'m4',q:'Carla choisit le Recruteur. Le Registre porte 6 ouvriers. Combien d\'ouvriers reçoit-elle en tout ?',o:['3','2','4'],a:0,w:'1 de la réserve (privilège), puis le Registre se distribue un par un depuis elle : Carla, Diego, Ana, Bruno, Carla, Diego. Total : 3.'},
-  {k:'m5',q:'Fin de la phase : 3 demi-cercles sont vides sur les bâtiments de tous les joueurs, la réserve a 10 ouvriers. Combien d\'ouvriers sur le Registre ?',o:['4','3','10'],a:0,w:'Autant que de demi-cercles vides sur les bâtiments, mais au minimum le nombre de joueurs : 4.'},
+  {k:'m4',q:'Carla choisit le Recruteur. D\'où vient l\'ouvrier de son privilège, et qui se sert en premier sur le Registre ?',o:['De la réserve ; puis Carla se sert en premier sur le Registre','Du Registre ; puis Carla se sert en premier','De la réserve ; puis Ana, Gouverneur, se sert en premier sur le Registre'],a:0,w:'L\'ouvrier du privilège vient de la réserve, avant la distribution. Le Registre se distribue ensuite un par un, en commençant par le Recruteur.'},
+  {k:'m5',q:'Fin de la phase, à 4 joueurs : seuls 3 demi-cercles sont vides sur les bâtiments de tous les joueurs. Qu\'est-ce qui fixe le nombre d\'ouvriers à poser sur le Registre ?',o:['Le nombre de joueurs : c\'est le minimum','Les demi-cercles vides des bâtiments, même s\'il y en a moins que de joueurs','Les demi-cercles vides des bâtiments et des plantations'],a:0,w:'On pose autant d\'ouvriers que de demi-cercles vides sur les bâtiments, mais au minimum le nombre de joueurs : ici, 4.'},
   {k:'m6',q:'Diego choisit le Producteur. Il a 3 plantations de Sucre occupées, une Petite Raffinerie de Sucre occupée et 1 Maïs occupé. Que reçoit-il ?',o:['1 Sucre et 1 Maïs, puis 1 baril de plus, Sucre ou Maïs','3 Sucre et 1 Maïs, puis 1 baril de plus','1 Sucre et 1 Maïs, puis 1 Café de plus'],a:0,w:'La Petite Raffinerie n\'a qu\'un demi-cercle : 1 Sucre. Le Maïs n\'a pas besoin de bâtiment. Le baril bonus est d\'une marchandise produite dans la phase.'},
   {k:'m7',q:'Les quatre joueurs ont choisi. Le Marchand, le Capitaine et l\'Aventurier restent. Que se passe-t-il ?',o:['1 Peso de la Banque sur chacun ; la carte Gouverneur passe à Bruno','Rien : ils reviennent au milieu','1 Peso sur chacun ; Ana reste Gouverneur'],a:0,w:'Le Gouverneur pose 1 Peso sur chaque personnage non choisi, puis la carte Gouverneur passe à gauche.'},
-  {k:'m8',q:'Tour suivant. Bruno choisit le Marchand. La Maison contient Tabac et Maïs. Il a 1 Tabac et 1 Café, sans bâtiment. Que vend-il ?',o:['Le Café : 4 + 1 = 5 Pesos','Le Tabac : 3 + 1 = 4 Pesos','Le Tabac et le Café : 9 Pesos'],a:0,w:'Le Tabac est déjà dans la Maison : sans Comptoir, pas de doublon. Il vend 1 seul baril, son Café, plus 1 Peso de privilège.'},
+  {k:'m8',q:'Tour suivant. Bruno choisit le Marchand. La Maison contient Tabac et Maïs. Il a 1 Tabac et 1 Café, sans bâtiment. Quel baril peut-il vendre ?',o:['Le Café seulement','Le Tabac seulement','Le Tabac et le Café'],a:0,w:'Le Tabac est déjà dans la Maison : sans Comptoir, pas de doublon. Il vend 1 seul baril, son Café.'},
   {k:'m9',q:'Carla choisit le Capitaine. Les navires de 6 et de 7 cales sont vides, celui de 5 porte 4 Sucre. Elle charge ses 6 Tabac. Où ?',o:['Sur le 6 ou le 7, au choix : 6 barils dans les deux cas','Obligatoirement sur le 7, le plus grand','Sur le navire de Sucre, qui a encore une place'],a:0,w:'Parmi les navires vides, celui qui permet de charger le plus de barils. Ici, les deux en prennent 6 : elle choisit. Un navire ne porte qu\'un type.'},
   {k:'m10',q:'Pendant cette phase, Carla prend le dernier jeton PV. Que se passe-t-il ?',o:['On note la suite sur papier, on finit le tour, puis on compte','La partie s\'arrête aussitôt','On joue encore un tour complet, puis on compte'],a:0,w:'Le dernier jeton PV pris déclenche la fin : on note les PV suivants sur papier et l\'on termine le tour en cours, puis on compte.'}]},
 sc:{pas:'Moment {n} sur {t}',non:'Non.',suite:'Continuer',voir:'Voir le bilan',re:'Recommencer',revoir:'Revoir « {t} »',revoir2:'Regardez les lignes marquées ✗, puis recommencez : un passage sans erreur termine cette étape.'},
@@ -1436,10 +1436,9 @@ producteur:{t:'Le Producteur',l:'Tout le monde produit. Pour presque toutes les 
     ['On produit autant que de plantations occupées.','Chaque ouvrier d\'un bâtiment industriel traite 1 baril : on produit le plus petit des deux nombres, plantations occupées ou places occupées.'],
     ['Le Producteur choisit son baril bonus parmi toutes les marchandises.','Le baril bonus du Producteur : 1 baril d\'une marchandise qu\'il a produite pendant cette phase, une fois que tout le monde a produit.']]},
 'fin-du-tour':{t:'La fin du tour',l:'Quand chacun a choisi son personnage, le tour se termine. Deux gestes que rien ne rappelle préparent le suivant.',
- p:[['On oublie les Pesos des personnages que personne n\'a pris.','Le Gouverneur pose 1 Peso de la Banque sur chaque personnage non choisi. Ces Pesos s\'accumulent d\'un tour à l\'autre.'],
-    ['On ne prend un personnage que si l\'on peut faire son action.','L\'action d\'un personnage est facultative, sauf celle du Capitaine. On peut prendre un personnage pour ses Pesos, ou pour ne pas laisser sa phase aux autres.']]},
+ p:[['On oublie les Pesos des personnages que personne n\'a pris.','Le Gouverneur pose 1 Peso de la Banque sur chaque personnage non choisi. Ces Pesos s\'accumulent d\'un tour à l\'autre.']]},
 batisseur:{t:'Le Bâtisseur',l:'Chacun peut acheter un bâtiment et le poser dans sa Ville. Celui qui a choisi le Bâtisseur paie 1 Peso de moins.',
- p:[['On rachète un bâtiment qu\'on a déjà, pour cumuler ses effets.','On ne possède jamais deux fois le même bâtiment.']]},
+ p:[['On rachète un bâtiment qu\'on a déjà, pour cumuler ses effets.','Un seul exemplaire de chaque bâtiment par joueur.']]},
 carrieres:{t:'Les Carrières font baisser le prix',l:'Chaque Carrière occupée retire 1 Peso au prix d\'un bâtiment, sans dépasser un plafond qui dépend de la rangée du bâtiment sur le plateau.',
  p:[['On retire du prix toutes ses Carrières occupées.','Le nombre de Carrières qui réduisent le prix est plafonné par la rangée du bâtiment : 1 Carrière en 1re rangée, 2 en 2e, 3 en 3e, 4 pour les grands bâtiments.']]},
 ville:{t:'Ville pleine et grands bâtiments',l:'Votre Ville a 12 cases. Un grand bâtiment en prend deux, et une Ville pleine met fin à vos achats… et à la partie.',
@@ -1463,7 +1462,7 @@ stocker:{t:'Fin de la phase : garder un baril',l:'Quand plus personne ne peut ch
 entrepots:{t:'Les Entrepôts',l:'Le Petit et le Grand Entrepôt permettent de garder des types entiers, en plus du baril habituel.',
  p:[['Avec un Entrepôt, on garde ses barils au lieu de les charger.','Même avec un Entrepôt, on charge d\'abord, comme tout le monde ; l\'Entrepôt ne sert qu\'à la fin de la phase.']]},
 hacienda:{t:'L\'Hacienda et le Dépôt de Matériaux',l:'Deux bâtiments de la phase du Paysan : une plantation de plus pour l\'un, une Carrière pour tous pour l\'autre.',
- p:[['Avec l\'Hacienda et le Dépôt de Matériaux, on prend deux Carrières.','L\'Hacienda donne toujours une plantation face cachée. Le Dépôt de Matériaux ne vaut que pour votre action normale.']]},
+ p:[['Avec l\'Hacienda et le Dépôt de Matériaux, on prend deux Carrières.','L\'Hacienda donne toujours une plantation face cachée, avant votre action normale. Le Dépôt de Matériaux permet de prendre une Carrière seulement à la place de la plantation de cette action normale : une seule Carrière par phase.']]},
 'ouvrier-offert':{t:'Un ouvrier offert : l\'Hôpital et l\'École',l:'Ces deux bâtiments fonctionnent pareil : un ouvrier arrive avec la tuile, l\'un dans vos Parcelles, l\'autre dans votre Ville.',
  p:[['L\'École remplit tout le bâtiment construit, avec des ouvriers du Registre.','L\'École donne un seul ouvrier, pris dans la réserve, et dans le Registre seulement si la réserve est vide. Même règle pour l\'Hôpital.']]},
 marches:{t:'Vendre mieux : les Marchés et le Comptoir',l:'Trois bâtiments pour la phase du Marchand : deux rapportent plus, le troisième accepte les doublons.',
@@ -1889,6 +1888,11 @@ LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.
 const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function finLab(id){ST.fin=ST.fin||{};const c=CH.find(x=>x.id===id);if(!ST.fin[id]){ST.fin[id]=1;saveST();if(c)check(c)}else saveST();toc();progress()}
 function rate(id){ST.rate=ST.rate||{};ST.rate[id]=1;saveST()}
+/* consolidation : terminée à partir de 70 % de règles sans erreur (demande de Paul, 02/12/2026). verdict → [message, terminée, sans faute] ;
+   le défi d'entrée (chapitre tenu pour connu) demande toujours le sans-faute : un passage avec une erreur est noté dans « rate » avant d'être terminé */
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdict(n,t,bravo){const U=PARC.ui,r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1,1]:n>=seuil(t)?[r(U.assez),1,0]:[r(U.court),0,0]}
+function clore(id,v){if(v[1]&&v[2])return finLab(id);rate(id);if(v[1])finLab(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
@@ -1904,7 +1908,9 @@ function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();ret
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const tout=K.every(q=>bil[q]),ep=id==='epreuve';msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'ok':'';if(!opt.libre)(tout||ep?finLab:rate)(id)}else ordre=mel();d()})};
+    if(k>=n){const nb=K.filter(q=>bil[q]).length,tout=nb===K.length,ep=id==='epreuve';
+     if(ep||opt.libre){msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'ok':'';if(ep)finLab(id)}
+     else{const v=verdict(nb,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';clore(id,v)}}else ordre=mel();d()})};
   neuf();d()}}}
 /* « Votre premier tour, seul » (fin du chapitre 2) : tour 2, Bruno Gouverneur, six moments sans guidage sur la table */
 const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec={p:1};e.hl=1});PS.push(e);
@@ -2120,7 +2126,7 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
+<script src="../commun/soutien.js?v=02c199a696" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Ravensburger ni alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Règles résumées d'après le livret de règles français.</footer>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>

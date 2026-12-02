@@ -260,6 +260,9 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
 .app-tuto .labgrid>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .app-tuto .labgrid small{color:var(--muted)}
+.app-tuto details.simplie>summary{cursor:pointer;font-weight:600}
+.app-tuto details.simplie[open]>summary{margin-bottom:10px}
+.app-tuto details.simplie .lab{border:0;padding:0}
 .app-tuto .stepper{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .app-tuto .stepper button{padding:0 .55rem;line-height:1.5}
 .app-tuto .stepper b{min-width:1.4em;text-align:center}
@@ -531,6 +534,17 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -579,17 +593,6 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1444,8 +1447,8 @@ const TOPICS=[
  {q:`Two unblocked enemies, with Attack 3 and 4. Can you play a single Block of 7 against the group?`,o:[`Yes, their Attacks add up`,`No, each enemy is blocked separately`,`Yes, but only if they are the same type`],a:1,why:`Each Block targets a single enemy. Here you need a Block of 3 and another of 4.`}]},
 {t:'Inhabited sites',h:'Villages, Monasteries, Keeps, Mage Towers',rules:[
  `Interaction: your Reputation modifies your Influence only once per turn, however many purchases you make. On the X space of the track, no more interaction.`,
- `Village: recruit, Healing at 3 Influence per point. Plunder: outside your turn, −1 Reputation and draw 2 cards. Only one plunder between two of your turns, and it isn't an action.`,
- `Monastery: recruit, Healing at 2 Influence per point, learn for 6 Influence the Advanced Action added to the Units Offer when the Monastery was revealed.`,
+ `Village: recruit, heal. Plunder: outside your turn, −1 Reputation and draw 2 cards. Only one plunder between two of your turns, and it isn't an action.`,
+ `Monastery: recruit, heal, learn for 6 Influence the Advanced Action added to the Units Offer when the Monastery was revealed.`,
  `Burning a Monastery is an action: −3 Reputation, a purple enemy, and your Units refuse to take part. Victory: an Artifact, and the Monastery no longer exists.`,
  `Keep: grey garrison, Fortified, −1 Reputation per assault. Once conquered, it is yours: you recruit there, and by ending your turn in or next to it, your Limit increases by 1 per Keep you own. Failed assault: back to the space you came from.`,
  `Another player's Keep: it is also an assault. If they are absent, a grey token defends it and only earns half its Fame. If they are present, it is a Player versus Player combat.`,
@@ -1718,7 +1721,7 @@ TP('Move').rules.unshift(`Entering a space costs Move points depending on its te
 const PARC={
 chap:["The frame","Your first turn","Your first combat","Taking Damage and recovering","The rhythm of the game","Tougher enemies","The world","Cities and the end of the game"],
 hors:["Off the path · Setup and game modes","Off the path · Expansions","Off the path · Glossary"],
-ui:{quiz:"Quiz",simRes:"Attack simulator against a Resistant enemy",br:"Good habit",brs:"Good habits",eye:"Chapter {n} of {N} · {c} · step {k} of {m}",pos:"In the game",piege:"Pitfall",ref:"For reference",
+ui:{facult:"optional",assez:"Result: {n} out of {t} with no mistake. This step is finished. The lines marked ✗ are worth reviewing; you can try again whenever you like.",court:"Result: {n} out of {t} with no mistake. Look at the lines marked ✗, then try again: you need at least {m} out of {t} to finish this step.",quiz:"Quiz",simRes:"Attack simulator against a Resistant enemy",br:"Good habit",brs:"Good habits",eye:"Chapter {n} of {N} · {c} · step {k} of {m}",pos:"In the game",piege:"Pitfall",ref:"For reference",
  prog:(n,N)=>n+" of "+N+" chapters completed",
  mini:"Mini-game",minis:"Mini-games",reussi:n=>"solved",plateau:"This case is played on the board below: instructions on the left, cards at the bottom.",
  verifier:"Check",exact:"Exact.",non:"Not quite.",prec:"Previous step",suiv:"Next step",libre:"Start a free game",fin:"End of the path: time to practise."},
@@ -1743,7 +1746,7 @@ e:{
 "parer":{t:"Blocking: all or nothing",pos:"Combat: phase 2, Block",p:[
  ["Block 3 against Attack 4: you would only take 1 Damage.","Block is all or nothing: you must match or exceed the Attack. Block 3 against Attack 4 reduces nothing: you take the 4 Damage."]]},
 "encaisser":{t:"Taking Damage: from Damage to Wounds",pos:"Combat: phase 3, Damage",p:[
- ["5 Damage against Armor 2: 3 would be left.","Armor is not subtracted: each Armor step, even incomplete, gives one Wound card. 5 Damage against Armor 2 makes 3 Wounds."]]},
+ ["5 Damage against Armor 2: 3 would be left.","Each Armor step, even incomplete, gives one Wound card: 5 Damage against Armor 2 makes 3 Wounds."]]},
 "apres-combat":{t:"After the combat",pos:"Your turn: after the four phases",p:[]},
 "se-reposer":{t:"Resting",pos:"Your turn: Rest, instead of Movement and action",p:[
  ["Resting heals: the discarded Wounds are gone.","Wounds discarded while Resting go to your discard pile and will come back at the next shuffle. Only Healing and the Magical Glade remove a Wound for good."]]},
@@ -1763,20 +1766,20 @@ e:{
  ["You play your turn, then announce the end of the Round.","Announcing the end of the Round replaces your whole turn, end of turn included: no Mine, no Magical Glade that turn."]]},
 "nouvelle-manche":{t:"A new Round",pos:"Between two Rounds"},
 "nuit":{t:"What Night changes",pos:"A whole Night Round",p:[
- ["At Night, black mana replaces any colour, like gold by Day.","Black isn't a wildcard: at Night, it is mainly used for the stronger effect of Spells. And gold can't be used at Night, wherever it comes from."]]},
+ ["At Night, black mana replaces any colour, like gold by Day.","At Night, black mana is mainly used for the stronger effect of Spells: it replaces no colour. And gold can't be used at Night, wherever it comes from."]]},
 "vif-brutal":{t:"Swift and Brutal",pos:"Combat: phase 2, Block, and phase 3, Damage",p:[
  ["Swift and Brutal both double the Attack: same thing.","Swift doubles the Attack only for Blocking, Brutal only for Damage."]]},
 "toxique":{t:"Poison, Paralyze, Summon",pos:"Combat: phase 2, Block, and phase 3, Damage"},
 "feu-glace":{t:"Fire and Ice: blocking",pos:"Combat: phase 2, Block"},
 "resistances":{t:"Resistances: attacking",pos:"Combat: phases 1 and 4",p:[
- ["\"Attack 4\" on a red card: that is a Fire Attack.","A card's colour doesn't make the element: \"Attack 4\" on a red card is still physical."]]},
+ ["\"Attack 4\" on a red card: that is a Fire Attack.","An \"Attack 4\" with no element named is physical, whatever the card's colour: on a red card, it is still physical."]]},
 "groupe-attaquer":{t:"Several enemies: attacking",pos:"Combat: phases 1 and 4",
  r:["<b>Why group:</b> your Attacks add up against the total of their Armor, and a card is used only once. With Attack 5 and Attack 2 against Armor 4 and 3, two separate attacks fail (2 beats neither Armor), but one grouped attack of 7 matches 4 + 3: both enemies fall. <b>Why split:</b> a group is defeated whole or not at all; on its own, one enemy can fall even if you cannot beat both."],
  p:[
  ["You always target the whole group at once, out of habit.","Before targeting a group, check each enemy's abilities: a single Resistance reduces all your Attacks of that type, and a single Fortified forbids Ranged Attacks in the first phase. Splitting your attacks avoids these penalties."]]},
 "groupe-parer":{t:"Several enemies: blocking, taking Damage",pos:"Combat: phase 2, Block, and phase 3, Damage",p:[
  ["Two enemies with Attack 3 and 4: a Block of 7 stops them both.","You block one enemy at a time, never a group Block: against two enemies with Attack 3 and 4, you need a Block of 3 and another of 4."],
- ["Two unblocked attacks: you add up the Damage, then count the Wounds.","Each unblocked attack is turned into Wounds separately. With Armor 4, attacks of 3 and 5 make 1 + 2 = 3 Wounds, not 8 ÷ 4 = 2."]]},
+ ["Two unblocked attacks: you add up the Damage, then count the Wounds.","Each unblocked attack is turned into Wounds separately. With Armor 4, attacks of 3 and 5 make 1 + 2 = 3 Wounds."]]},
 "assaut":{t:"Assaulting a Keep",pos:"Your turn: from Movement to the action",p:[
  ["The garrison token doesn't show the Fortified ability: your Ranged Attack gets through.","Defenders of a fortified site are always Fortified, even without the ability on their token: in the first phase, only Siege hits them. If they also have the Fortified ability, they are untouchable in that phase."],
  ["The Keep is yours: you recruit there straight away.","Keep conquered: your action for the turn was the combat. Come back to recruit there on a later turn."],
@@ -1917,12 +1920,12 @@ PARC.l4={
  ep:{t:"Final test: a Round, unaided",i:"Ten moments of a First Reconnaissance Round, from the first step to the first evening. No guidance; the reference sheet is allowed, as at the table.",bravo:"Full Round without a mistake. You know how to play: all you need is the box.",finiT:"Test over",fini:"The path is complete: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.",
   b:{errants:["Rampaging enemies","ennemis-errants"],mvt:["Moving and exploring","se-deplacer"],parer:["Blocking: all or nothing","parer"],unite:["A Unit takes the Damage","unite-encaisse"],attaquer:["Attacking in phase 4","attaquer"],apres:["After the combat","apres-combat"],fin:["The end of the turn","fin-du-tour"],repos:["Resting","se-reposer"],manche:["The end of the Round","fin-de-manche"],nuit:["What Night changes","nuit"]},
   pas:[{k:"errants",q:"You set off from the Portal. The shortest path goes from one space next to Orc Marauders to another space next to them.",o:[["They attack, and your Movement stops",1,"Moving from one space next to them to another space next to them provokes them."],["Nothing, as long as you don't enter their space",0,"Moving along their space is enough to provoke them."],["They attack, but you finish your Movement first",0,"The combat starts at once: your Movement stops."]]},
-   {k:"mvt",q:"You take the detour. You are now at the edge of an unexplored area, with 3 Move points.",o:[["You reveal the tile for 2 points, and 1 is left",1,"Revealing a tile costs 2 from an adjacent space; you freely alternate moving and exploring."],["Revealing a tile takes 3 points",0,"Revealing a tile costs 2 points."],["Impossible: you must first enter the unexplored area",0,"You reveal the tile from a space next to where it goes."]]},
+   {k:"mvt",q:"You take the detour. You are now at the edge of an unexplored area, with 2 Move points.",o:[["You reveal the tile from your space: exploring costs 2 points",1,"Revealing a tile costs 2 from an adjacent space; you freely alternate moving and exploring."],["Impossible: revealing a tile takes 3 points",0,"Revealing a tile costs 2 points."],["Impossible: you must first enter the unexplored area",0,"You reveal the tile from a space next to where it goes."]]},
    {k:"parer",q:"A turn later, you challenge Orcs: Armor 4, Attack 5. You gather Block 4.",o:[["The Block fails: you take 5 Damage",1,"All or nothing: you needed at least 5."],["You only take 1 Damage",0,"A Block that is too weak reduces nothing."],["The attack is blocked: close enough",0,"You must match or exceed the Attack."]]},
    {k:"unite",q:"Those 5 Damage: your Guardsmen (Armor 5) are Ready, your Hero has Armor 2.",o:[["Your Guardsmen absorb it all and become Wounded",1,"An assigned Unit becomes Wounded and absorbs as much Damage as its Armor: 5."],["Your Guardsmen absorb it all without being Wounded",0,"Without a Resistance, a Unit that absorbs Damage becomes Wounded."],["Your Hero takes 3 Wounds, the Guardsmen can't help",0,"A Ready Unit can absorb Damage instead of the Hero."]]},
    {k:"attaquer",q:"Phase 4. You still have a Ranged Attack 2 you didn't play in phase 1, and Rage for Attack 2. The Orcs have Armor 4.",o:[["Defeated: in phase 4, all your Attacks count, 2 + 2 = 4",1,"Ranged Attacks still available count in phase 4."],["No: a Ranged Attack only counts in phase 1",0,"In phase 4, all your Attacks count, Ranged ones included."],["No: you need 4 on a single card",0,"A single attack, but made of as many cards as you like."]]},
    {k:"apres",q:"The Orcs are defeated. Their Fame takes you over a line of the track.",o:[["Fame is scored at once, you stay on your space, and the Level changes at the end of the turn",1,"Defeating a rampaging enemy does not move you onto its space."],["You take their space and level up at once",0,"You stay where you are, and the Level only changes at the end of the turn."],["Fame is scored at the end of the Round",0,"An enemy's Fame is scored at once."]]},
-   {k:"fin",q:"Another turn: you end it on a blue Mine. You played 3 cards, 2 are left in hand, your Hand Limit is 5.",o:[["A blue Crystal, the 3 played cards to the discard pile, then you draw 3 cards",1,"The Mine comes before the draw; you draw up to your Limit."],["You draw 5 cards, then the Crystal",0,"You draw up to your Limit, after the Mine's effect."],["You discard your whole hand and draw 5 cards",0,"Only played cards go to the discard pile."]]},
+   {k:"fin",q:"Another turn: you end it on a blue Mine. You played some cards and have some left in hand, fewer than your Hand Limit.",o:[["A blue Crystal, the played cards to the discard pile, then you draw up to your Limit",1,"The Mine comes before the draw; you draw up to your Limit."],["You draw up to your Limit, then the Crystal",0,"You draw up to your Limit, after the Mine's effect."],["You discard your whole hand and draw a fresh hand",0,"Only played cards go to the discard pile."]]},
    {k:"repos",q:"Next turn, no enemy in sight. Your hand: 2 Wounds and 3 other cards. You Rest.",o:[["You discard one non-Wound card, and the 2 Wounds if you like",1,"That is a Standard Rest."],["You discard a single Wound",0,"That is Slow Recovery, with a hand of Wounds only."],["You remove the 2 Wounds from the game",0,"They go to your discard pile and will come back."]]},
    {k:"manche",q:"Later, at the start of your turn: empty Deck, and no cards left in hand.",o:[["You must announce the end of the Round",1,"Empty deck and empty hand: the announcement is mandatory."],["You choose: play or announce",0,"The choice only exists if you still have cards in hand."],["You shuffle your discard pile",0,"Never before the end of the Round."]]},
    {k:"nuit",q:"Night falls. A Desert lies between you and an unconquered Mage Tower. Terrain costs: Desert costs 5 by Day, 3 at Night.",o:[["The Desert costs 3, and the Tower's garrison stays hidden until the assault",1,"At Night, Desert costs 3 instead of 5, and garrisons are no longer revealed by simply being adjacent."],["The Desert costs 5, and the garrison is revealed when you arrive next to it",0,"At Night it is the reverse: 3 for the Desert, garrison hidden."],["The Desert costs 3, and the garrison is revealed when you arrive next to it",0,"At Night, the garrison stays hidden until the assault."]]}]}};
@@ -2804,7 +2807,10 @@ function psRecruter(){if(PS.fin)return;const P=PARC.ps;if(PS.u){PS.msg=P.deja;re
  PS.i-=4;PS.u=true;PS.act=true;PS.m=0;PS.msg=P.recrute}
 function psFin(){const P=PARC.ps;if(!Object.keys(PS.j).length){PS.msg=P.uneCarte;return}PS.fin=true;PS.msg=''}
 function psValider(){const bons=[0,1,2,3],ok=bons.every(i=>PS.q.has(i))&&![...PS.q].some(i=>!bons.includes(i));if(!ok)PS.f.fin=1;
- PS.ok=!Object.keys(PS.f).length&&PS.u;if(PS.ok)winCase('x-seul')}
+ /* 70 % des cinq règles du bilan (demande de Paul, 02/12/2026) : une ligne manquée au plus */
+ PS.nb=5-['mvt','mana','inter','apres','fin'].filter(k=>k==='inter'?(PS.f.inter||!PS.u):PS.f[k]).length;PS.ok=PS.nb>=seuil(5);if(PS.ok)winCase('x-seul')}
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdictT(n,t){const U=PARC.ui;return (n>=seuil(t)?U.assez:U.court).replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t))}
 function psHtml(){const P=PARC.ps;if(!PS)psNew();
  const h=[{t:'plaine',n:P.lieux[0],cout:''},PS.rev?{t:'plaine',n:P.lieux[0],cout:2}:{t:'inconnu'},PS.rev?{t:'village',n:P.lieux[1],cout:2}:{t:'inconnu'}];
  const svg=rangSvg(h,PS.pos,null,P.alt)+`<p class="mkd-leg">${PARC.tm.leg}</p>`,
@@ -2816,7 +2822,7 @@ function psHtml(){const P=PARC.ps;if(!PS)psNew();
  if(!PS.fin)bas=`<div class="row"><button data-ps="recruter">${P.recruter.replace('{u}',UNITS.villageois.n)}</button><button class="primary" data-ps="fin">${P.finir}</button><button data-ps="re">${P.re}</button></div>`;
  else if(PS.ok===null)bas=`<div class="mkd-qbox"><p><b>${P.finQ}</b></p>${PS.ordre.map(i=>`<button type="button" data-ps="q:${i}" aria-pressed="${PS.q.has(i)}" class="${PS.q.has(i)?'on':''}">${PS.q.has(i)?'☑':'☐'} ${P.finO[i]}</button>`).join('')}<div class="row"><button class="primary" data-ps="valider">${P.valider}</button></div></div>`;
  else{const L=[['mvt',P.b.mvt,'se-deplacer'],['mana',P.b.mana,'mana-source'],['inter',P.b.inter,'interagir'],['apres',P.b.apres,'le-tour'],['fin',P.b.fin,'le-tour']];
-  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.ok?P.bravo:P.revoir}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
+  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.nb===5?P.bravo:verdictT(PS.nb,5)}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
    return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${t}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===s)}">${P.voir}</button>`:''}</li>`}).join('')}</ul><div class="row"><button data-ps="re">${P.re}</button></div>`}
  return `<div class="mkd"><p class="mkd-t">${P.situation}</p><p class="muted">${P.limites}</p>
   <div class="mkd-plateau">${svg}</div>${PS.fin?'':clic}
@@ -2891,9 +2897,10 @@ Object.assign(CASES,{
  'c6':{type:'arena',noHint:1,title:PARC.cs.c6.t,intro:PARC.cs.c6.i,enemies:[en(PARC.cs.c6.e[0],3,2,{ab:['Vif']}),en(PARC.cs.c6.e[1],3,3,{res:['phys']})],hand:['lfeu','rage','rage','determination','marche','endurance'],dice:['b'],check:a=>a.wounds?PARC.cs.c6.k.replace('{n}',a.wounds):null},
  'c4':{type:'dec',title:PARC.cs.c4.t},'c5':{type:'dec',title:PARC.cs.c5.t},'c7':{type:'dec',title:PARC.cs.c7.t},'c8':{type:'dec',title:PARC.cs.c8.t}});
 let DC=null;
+const dcCons=id=>id!=='ep'&&id!=='rp'&&id!=='av'; /* consolidation de fin de chapitre : terminée à partir de 70 % de règles sans erreur */
 function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
- if(DC.fin){const ok=!DC.ko.size,ep=id==='ep';return `<div class="mkd"><div class="goal ${ok||ep?'done':''}"><div class="lab">${ok?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:U.revoir}</div>
+ if(DC.fin){const ok=!DC.ko.size,ep=id==='ep',tot=Object.keys(X.b).length,nb=tot-DC.ko.size,cons=dcCons(id),pas=cons&&nb>=seuil(tot);return `<div class="mkd"><div class="goal ${ok||ep||pas?'done':''}"><div class="lab">${ok||pas?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:cons?verdictT(nb,tot):U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
@@ -2901,7 +2908,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);
- else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;if((!DC.ko.size||DC.id==='ep')&&DC.id!=='rp'&&DC.id!=='av')winCase(DC.id)}}
+ else if(v==='suite'){DC.i++;DC.pick=null;if(DC.i>=X.pas.length){DC.fin=true;const tot=Object.keys(X.b).length;if(DC.id==='ep'||(dcCons(DC.id)&&tot-DC.ko.size>=seuil(tot)))winCase(DC.id)}}
  else{const k=+v.split(':')[1],p=X.pas[DC.i];if(DC.pick!==null&&p.o[DC.pick][1])return;if(!p.o[k][1])DC.ko.add(p.k);DC.pick=k}
  render()}
 const LEG=COURSE.slice(),O={},QS={};
@@ -2967,7 +2974,7 @@ persist();
 function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  if(AR&&AR.over&&!AR.ok&&cons.includes(AR.id)&&!RATE.has(AR.id)){RATE.add(AR.id);ch=true}
  if(DC&&DC.fin&&DC.ko.size&&cons.includes(DC.id)&&!RATE.has(DC.id)){RATE.add(DC.id);ch=true}
- if(PS&&PS.ok===false&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
+ if(PS&&(PS.ok===false||(PS.ok&&PS.nb<5))&&!RATE.has('x-seul')){RATE.add('x-seul');ch=true}
  Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
@@ -2990,6 +2997,8 @@ function ensureCase(){const id=activeCase();if(!id)return null;const c=CASES[id]
   else if(c.type==='demo'||c.type==='seul'||c.type==='dec'){}
   else if(!SL||SL.id!==id)slStart(id);
   return id}
+/* simulateur de 6.4 : replié, à ouvrir si l'on veut (demande de Paul, 02/12/2026) ; SIMO garde l'état ouvert d'un affichage à l'autre */
+let SIMO=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('simplie'))SIMO=e.target.open},true);
 const labPart=k=>'<div class="lab">'+labHtml().split('<div class="lab">')[k];
 function qHtml(q,n){const a=QA[q.id],U=PARC.ui;return `<div class="q"><p>${n?`<b>${n}.</b> `:''}${q.q}</p><div class="opts2">${q.o.map((o,k)=>`<button data-ans="${q.id}|${k}" class="${a===k?(k===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined||a===null?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact:U.non} ${q.why}</p>`}</div>`}
 function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PARC.ui;suiviDefis();if(T.glo&&!SEEN.has(T.id)){SEEN.add(T.id);persist()}
@@ -2999,7 +3008,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.every(x=>['story','dec'].includes(CASES[x].type))?U.quiz:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<div class="panel">${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'<h2>'+U.simRes+'</h2>')}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<details class="panel simplie"${SIMO?' open':''}><summary>${U.simRes} <span class="muted">(${U.facult})</span></summary>${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'')}</details>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +lot4Bas(T)+`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
@@ -3772,7 +3781,7 @@ S=load()||blank();render();
 
 })();</script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
+<script src="../commun/soutien.js?v=02c199a696" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

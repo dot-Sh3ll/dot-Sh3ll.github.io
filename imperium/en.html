@@ -618,6 +618,23 @@ button.natb.sel small{color:inherit}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
+<!--/commun-->
+<style id="sitehead-css-imp">
+html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
+header.top{top:var(--sitehead-h)!important}
+@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
+.fpanel{top:calc(62px + var(--sitehead-h))!important}
+.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
+#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
+.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (max-width:860px){main{padding-left:0!important}}
+header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -642,23 +659,6 @@ button.natb.sel small{color:inherit}
 </style>
 <script>try{var t=localStorage.getItem("imp-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=3ae3ef85">
-<!--/commun-->
-<style id="sitehead-css-imp">
-html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
-header.top{top:var(--sitehead-h)!important}
-@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
-.fpanel{top:calc(62px + var(--sitehead-h))!important}
-.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
-#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
-.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-@media (max-width:860px){main{padding-left:0!important}}
-header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1065,7 +1065,7 @@ quiz:[
 const PARC={
 blocs:['The basics','Your first turn','Reading and resolving a card','The Market','Unrest and Regions','The round and Glory','The end of the game'],
 pos:['The whole game','At the start of your turn: the order','Activate order, at any time','End of your turn: Cleanup','When you must draw','When you play a card','Activate or Innovate order','End of the round: the Solstice','End of the game','The whole turn','The whole round'],
-ui:{br:"Good habit",brs:"Good habits",pos:'In the turn',piege:'Pitfall',ref:'For reference',non:'Not quite.',oui:'Right.',revoir:'Review “{t}”',sit:'What do you do?',verif:'Check that you understood',rappelT:'Before you go on: do you remember?',rappelP:'One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.',
+ui:{assez:"Result: {n} out of {t} with no mistake. This step is finished. The lines marked ✗ are worth reviewing; you can try again whenever you like.",court:"Result: {n} out of {t} with no mistake. Look at the lines marked ✗, then try again: you need at least {m} out of {t} to finish this step.",br:"Good habit",brs:"Good habits",pos:'In the turn',piege:'Pitfall',ref:'For reference',non:'Not quite.',oui:'Right.',revoir:'Review “{t}”',sit:'What do you do?',verif:'Check that you understood',rappelT:'Before you go on: do you remember?',rappelP:'One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.',
  fait:'✓ Step completed.',etape:'Chapter {c} of {nc} · {p} · step {e} of {ne}',hp:'Outside the path',hpNote:'Outside the path: read this step when the time comes, box open. It does not count towards your progress.',
  prog:'{n} chapter{s} completed out of {t}',prec:'Previous step',suiv:'Next step',finP:'Outside the path: set up a game',aideB:'Open the reference sheet',menuO:'Show contents',menuF:'Hide contents',
  defiT:'Already know this?',defiP:'Try “{t}”. Pass it on the first attempt and this chapter counts as known: only its good habits will be left to read.',defiB:'Try',connuT:'Chapter counted as known. Its good habits, worth reading anyway:',pause:'End of the chapter “{b}”. This is a good place to stop: picking up again tomorrow fixes things better than rushing on.',jouer:'You have reached the end of the path. Play a first game in the coming days: that is what will fix the rest.',retT:'Welcome back: three questions before you go on',retP:'They are about steps you have completed. A wrong answer offers to review the step.',retPasser:'Skip',entreeT:'Have you played this game before?',entreeP:'Two shortcuts, without redoing the whole path.',
@@ -1142,6 +1142,7 @@ epreuve:{t:'Final test: a round, without help',l:'Ten moments of a two-player ro
 qsit:{'marche:1':'A visible Uncivilised in the Market has 2 Progress on it and an Unrest under it.'},
 /* new questions, named in STEPS by their key */
 q:{
+jouee:{q:'You play an Unrest as an Action and pay its cost. Where does it go next?',o:['It goes back to the common pile','Into your discard pile','It stays in play in front of you'],a:0,w:'Played as an Action, an Unrest goes back to the pile.'},
 jouer:{q:'You play Carpathians, a Region card, with an Action. Where does the card go once its text is resolved?',o:['It stays in play in front of you','Into your discard pile','Into your History'],a:0,w:'Regions are permanent cards: they stay in your play area until an effect takes them out.'},
 deuxfois:{q:'If you have already Exhausted a card, can you Exhaust it a second time in the same turn?',o:['No: once per turn and per card','Yes, with another Exhaust token','Yes, by spending an Action'],a:0,w:'A card that already carries an Exhaust token cannot be Exhausted again this turn.'},
 cinq:{q:'Cleanup. You have 6 cards in hand and nothing to discard. What do you do at step 4?',o:['Nothing: you do not draw, and you keep your 6 cards','You discard down to 5','You draw 1 card anyway'],a:0,w:'Step 4: draw up to 5 cards. With 5 or more, you do not draw, and nothing forces you to discard.'},
@@ -1628,7 +1629,7 @@ const STEPS=[
 {id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
 {id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
 {id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
-{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']]},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],n:['jouee']},
 {id:'abandonner',b:4,pos:2,src:[['gloire','aband','deuxcas']],ref:[['gloire','perm']],quiz:[['gloire',1]]},
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
@@ -1792,6 +1793,11 @@ LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.
  init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
   z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
+/* consolidation : terminée à partir de 70 % de règles sans erreur (demande de Paul, 02/12/2026). verdict → [message, terminée, sans faute] ;
+   le défi d'entrée (chapitre tenu pour connu) demande toujours le sans-faute : un passage avec une erreur est noté dans « rate » avant d'être terminé */
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdict(n,t,bravo){const U=PARC.ui,r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1,1]:n>=seuil(t)?[r(U.assez),1,0]:[r(U.court),0,0]}
+function clore(id,v){if(v[1]&&v[2])return IMP.fin(id);IMP.rate(id);if(v[1])IMP.fin(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
@@ -1806,7 +1812,9 @@ function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();ret
    R.innerHTML=`${dessin&&!fin?dessin(E?E[2*k+(fait?1:0)]:p,fait):''}${fin?'':`<p class="small muted" style="margin:0 0 4px">${G.pas.replace('{n}',k+1).replace('{t}',n)}</p>${p.sit?`<div class="sit">${p.sit}</div>`:''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],st=L[1]&&IMP.S(L[1]);return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&st?` <button type="button" class="ghost revoir" data-go="${L[1]}">${G.revoir.replace('{t}',st.t)}</button>`:''}</li>`}).join('')}</ul>`:''}${id==='epreuve'&&((fin&&cls==='good')||(()=>{try{const o=JSON.parse(localStorage.getItem('imperium-tuto')||'{}');return !!((o.fin||{}).epreuve||(o.done||{}).epreuve)}catch(e){return false}})())?'<div data-lrmp-soutien="epreuve"></div>':''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(p.k in bil)||!ok)bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'good':'warn';d()});
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const tout=K.every(q=>bil[q]),ep=id==='epreuve';msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'good':'';if(!opt.libre)(tout||ep?IMP.fin:IMP.rate)(id)}else ordre=mel();d()})};
+    if(k>=n){const nb=K.filter(q=>bil[q]).length,tout=nb===K.length,ep=id==='epreuve';
+     if(ep||opt.libre){msg=tout?X.bravo:(X.revoir||G.revoir2);cls=tout||ep?'good':'';if(ep)IMP.fin(id)}
+     else{const v=verdict(nb,K.length,X.bravo);msg=v[0];cls=v[1]?'good':'';clore(id,v)}}else ordre=mel();d()})};
   neuf();d()}}}
 /* chapitre 3 : la carte à lire, et la réserve sous la carte */
 const carteD=(p,f)=>`<div class="mini-carte"><div class="mc-t">${p.c}</div><div class="mc-r">${p.r}</div></div>`;
@@ -3536,7 +3544,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
+<script src="../commun/soutien.js?v=02c199a696" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>

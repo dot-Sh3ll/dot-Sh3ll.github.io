@@ -360,7 +360,7 @@ const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd
    pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
 const STEPS=[
 {id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
-{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]]},
+{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['n','droite']]},
 {id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
 {id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['n','deux']]},
 {id:'payer-jouer',de:'deux-actions',b:1,pos:1,src:[['actions',[5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['objets',0]]},
@@ -370,7 +370,7 @@ const STEPS=[
 {id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
 {id:'evenement',b:2,pos:5,src:[['sac',[0,1,2]]],ref:[['sac',[3,4]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
-{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]]},
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]],quiz:[['n','avance']]},
 {id:'manche-seule',b:2,pos:3,src:[],lab:'manche'},
 {id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[[3,0],4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
 {id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
@@ -383,12 +383,12 @@ const STEPS=[
 {id:'le-tir',b:4,pos:1,lab:'tir',src:[['tir',[0,1,4]],['ceinture',[4]]],ref:[['tir',[3,5]]],faq:['tir'],cas:[['tir',0]],quiz:[['tir',0]]},
 {id:'melee',b:4,pos:1,src:[['tir',[2]]],quiz:[['tir',1]]},
 {id:'la-rafale',b:4,pos:1,lab:'rafale',src:[['rafale',[0,1,2,3]]],cas:[['rafale',0]],quiz:[['rafale',0]]},
-{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]]]/* ['ceinture',[5]] (les trois jetons de la ceinture) retiré, passé en référence de « ceinture-tactique » (Paul, 02/12/2026) */,ref:[['rafale',[5]]]},
+{id:'grenade',de:'la-rafale',b:4,pos:1,src:[['rafale',[4]]]/* ['ceinture',[5]] (les trois jetons de la ceinture) retiré, passé en référence de « ceinture-tactique » (Paul, 02/12/2026) */,ref:[['rafale',[5]]],quiz:[['n','couloir']]},
 {id:'la-reine',b:4,pos:8,fig:'reine',src:[['reine',[0,3]]],ref:[['reine',[1,2,4]],['sac',[5]]],faq:['reine'],quiz:[['reine',0]]},/* ['reine',1] et ['sac',1] retirés (Paul, 02/12/2026 : contenu du sac à ne pas apprendre par cœur) */
 {id:'combat-seul',b:4,pos:1,src:[],lab:'combat'},
 {id:'lieux',b:5,pos:8,fig:'plateau',src:[['plateau',[0,2,3]]],ref:[['plateau',[1,4]]],quiz:[['plateau',0],['plateau',1]]},
 {id:'portes',de:'lieux',b:5,pos:8,src:[['plateau',[5,6]]],ref:[['plateau',[7]],['bruit',[5]]],faq:['plateau'],quiz:[['plateau',2]]},
-{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles']},
+{id:'utiliser-salle',b:5,pos:1,html:'salles',src:[['salles',[0]]],ref:[['salles',[1,2,3,4]]],faq:['salles'],quiz:[['n','effet']]},
 {id:'feu-panne',b:5,pos:8,src:[['marqueurs',[[0,1],2]]],ref:[['marqueurs',[1,3]]],cas:[['marqueurs',1]],quiz:[['marqueurs',0]]},
 {id:'complexe-seul',b:5,pos:8,src:[],lab:'complexe'},
 {id:'contaminations',b:6,pos:8,fig:'contamination',src:[['contamination',[0,1,2]]],quiz:[['contamination',0]]},
@@ -478,6 +478,11 @@ function finLab(id){ST.fin=ST.fin||{};const c=CH.find(x=>x.id===id);
  if(c&&DEFI[c.b]===id&&!(ST.rate&&ST.rate[id])){const bloc=CH.filter(x=>x.b===c.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(bloc.some(x=>!ST.done[x.id])){ST.connu=ST.connu||{};ST.connu[c.b]=1;bloc.forEach(x=>ST.done[x.id]=1)}}
  if(!ST.fin[id]){ST.fin[id]=1;saveST();if(c)check(c)}else saveST();toc();progress();if(c)connu(c)}
 function rate(id){ST.rate=ST.rate||{};ST.rate[id]=1;saveST()}
+/* consolidation : terminée à partir de 70 % de règles sans erreur (demande de Paul, 02/12/2026). verdict → [message, terminée, sans faute] ;
+   le défi d'entrée (chapitre tenu pour connu) demande toujours le sans-faute : un passage avec une erreur est noté dans « rate » avant d'être terminé */
+function seuil(t){return Math.ceil(t*.7-1e-9)}
+function verdict(n,t,bravo){const U=PARC.ui,r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1,1]:n>=seuil(t)?[r(U.assez),1,0]:[r(U.court),0,0]}
+function clore(id,v){if(v[1]&&v[2])return finLab(id);rate(id);if(v[1])finLab(id)}
 /* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
 function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
 function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
@@ -543,7 +548,7 @@ LABS.premier={html:()=>`<div class="lab"><h3>${PARC.ex.t}</h3><p class="hint">${
    if(a==='oxy'){if(e.oxyFait)return dit(X.oxyDeja,'bad'),dessin();e.oxy--;e.oxyFait=1;note('oxy',true);dit(X.oxyOk,'ok');return dessin()}
    if(a==='sante'){note('fin',false);return dit(X.santeKo,'bad'),dessin()}
    if(a==='pioche'){note('fin',false);return dit(X.piocheKo,'bad'),dessin()}
-   if(a==='suivant'){if(!e.oxyFait){note('oxy',false);return dit(X.oubliOxy,'bad'),dessin()}note('fin',true);if(!('fouille' in bilan))note('fouille',false);ph='bilan';const tout=['payer','bruit','fouille','oxy','fin'].every(k=>bilan[k]);dit(tout?X.bravo:X.revoir,tout?'ok':'');(tout?finLab:rate)('premier-tour');return dessin()}}
+   if(a==='suivant'){if(!e.oxyFait){note('oxy',false);return dit(X.oubliOxy,'bad'),dessin()}note('fin',true);if(!('fouille' in bilan))note('fouille',false);ph='bilan';const v=verdict(['payer','bruit','fouille','oxy','fin'].filter(k=>bilan[k]).length,5,X.bravo);dit(v[0],v[1]?'ok':'');clore('premier-tour',v);return dessin()}}
   function payer(i){if(e.main[i].f){note('payer',true);dit(X.payeFouille,'')}else{note('payer',true);dit(X.payeOk,'ok')}e.main[i].x=1;ph='couloir';msg+=' '+X.choisir;dessin()}
   function couloir(i){if(ph==='couloir'){e.k=i;e.ou=1;e.n++;ph='de';dit(X.explore,'ok');return dessin()}
    if(ph==='bruit'){e.sel=e.sel.includes(i)?e.sel.filter(x=>x!==i):e.sel.concat(i);return dessin()}}
@@ -575,7 +580,7 @@ LABS.rencontre={html:()=>`<div class="lab"><h3>${PARC.ren.t}</h3><p class="hint"
    $('#rc',h).innerHTML=`${scene(E[Math.min(k+(fait?1:0),5)])}${fin?'':`<p style="margin:0 0 6px"><b>${T(p.q)}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?bilanHtml(K,bil,X.b):''}`;
    $$('[data-o]',h).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(K[k] in bil))bil[K[k]]=ok;if(ok){fait=1;msg=T(p.w);cls='ok'}else{msg=X.non+' '+T(p.w);cls='bad';fait=1}d()});
    $$('[data-r]',h).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;ordre=melange([0,1,2]);msg='';cls='';
-    if(k>=X.pas.length){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:X.revoir;cls=tout?'ok':'';(tout?finLab:rate)('rencontre')}d()})};
+    if(k>=X.pas.length){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';clore('rencontre',v)}d()})};
   neuf();d()}};
 /* « combat-seul » (fin du bloc Se battre) : deux tirs sur un Adulte ; l'apprenant paie, pose la touche, lance le dé (vrai dé Tir, 8 faces) et rend lui-même le verdict. */
 LABS.combat={html:()=>`<div class="lab"><h3>${PARC.tx.t}</h3><p class="hint">${PARC.tx.h}</p><div id="cb"></div></div>`,
@@ -601,7 +606,7 @@ LABS.combat={html:()=>`<div class="lab"><h3>${PARC.tx.t}</h3><p class="hint">${P
    $$('[data-carte]',h).forEach(x=>x.onclick=()=>{S.main[+x.dataset.carte].x=1;S.ph='tir';S.t=0;S.fi=-1;dit(X.paye);d()});
    $$('[data-v]',h).forEach(x=>x.onclick=()=>{const j=juste(),ok=x.dataset.v===j;note('lire',ok);if(!ok){dit(X.non+' '+expl(),'bad');return d()}
     let m=expl();if(j==='mort')S.mort=1;if(j==='mun')S.mun--;S.n++;
-    if(S.mort||S.n>=2){S.ph='bilan';const tout=K.every(q=>bil[q]);m+=' '+(S.mort?'':X.finVit.replace('{c}',S.c)+' ')+(tout?X.bravo:X.revoir);dit(m,tout?'ok':'');(tout?finLab:rate)('combat-seul')}
+    if(S.mort||S.n>=2){S.ph='bilan';const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);m+=' '+(S.mort?'':X.finVit.replace('{c}',S.c)+' ')+v[0];dit(m,v[1]?'ok':'');clore('combat-seul',v)}
     else{S.ph='action';dit(m+' '+X.encore,'ok')}d()});
    $$('[data-a]',h).forEach(x=>x.onclick=()=>{const a=x.dataset.a;
     if(a==='re'){neuf();return d()}
@@ -621,7 +626,7 @@ function sceneLab(id,key,K,dessin,E){return{html:()=>`<div class="lab"><h3>${PAR
    R.innerHTML=`${dessin(E[fin?2*n-1:2*k+(fait?1:0)],X)}${X.leg?`<p class="small muted" style="margin:0 0 8px">${X.leg}</p>`:''}${fin?'':`<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?bilanHtml(K,bil,X.b):''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(K[k] in bil))bil[K[k]]=ok;fait=1;msg=(ok?'':G.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;ordre=melange([0,1,2]);msg='';cls='';
-    if(k>=n){const tout=K.every(q=>bil[q]);msg=tout?X.bravo:G.revoir;cls=tout?'ok':'';(tout?finLab:rate)(id)}d()})};
+    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';clore(id,v)}d()})};
   neuf();d()}}}
 const pion=(v,x,y)=>v==='A'?`<circle cx="${x}" cy="${y}" r="13" class="f-int"/><text x="${x}" y="${y+5}" text-anchor="middle" class="f-intt">A</text>`:`<circle cx="${x}" cy="${y}" r="12" class="f-me"${v===2?' style="opacity:.6"':''}/><text x="${x}" y="${y+5}" text-anchor="middle" class="f-met">${v}</text>`;
 const etiq=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="18" rx="4" class="f-box"/><text x="${x+w/2}" y="${y+13}" text-anchor="middle" class="fts f-warn">${t}</text>`;
@@ -636,10 +641,10 @@ LABS.complexe=sceneLab('complexe-seul','cx',['feu','rafale','porte','panne','cub
  for(let i=0;i<e.cubes;i++)g+=`<rect x="${ax-e.cubes*8+i*16+2}" y="${ay+17}" width="12" height="12" rx="2" style="fill:var(--terra)"/>`;
  return `<figure class="fig planfig"><svg viewBox="76 28 392 118" role="img" aria-label="${X.alt}">${g}</svg></figure>`},
  [{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'f',ad:'cor',cubes:0},{porte:'d',ad:'cor',cubes:0},{porte:'d',ad:'cor',cubes:0,panne:1},{porte:'d',ad:'cor',cubes:0,panne:1},{porte:'d',ad:'salle',cubes:2,panne:1,parti:1},{porte:'d',ad:'cor',cubes:0,panne:1,parti:1}]);
-LABS.tenir=sceneLab('tenir-seul','tn',['conta','suff','objectif','infection'],(e,X)=>{const U=PARC.ui,chip=t=>`<span class="chipj">${t}</span>`;
+LABS.tenir=sceneLab('tenir-seul','tn',['conta','suff','infection'],(e,X)=>{const U=PARC.ui,chip=t=>`<span class="chipj">${t}</span>`;
  return `<div class="tapis"><div class="mainj" aria-label="${U.main}">${[0,1,2,3].map(()=>`<button type="button" class="cartej" disabled>${U.carte}</button>`).join('')}${e.sans?'':`<button type="button" class="cartej cont" disabled>${X.l.cont}</button>`}</div>
  <div><div class="oxyj" aria-label="${U.oxy} ${e.oxy}"><span>${U.oxy}</span>${[0,1,2,3,4,5,6,7].map(v=>`<i class="${v===e.oxy?'on':''}">${v}</i>`).join('')}</div><p class="small muted" style="margin:8px 0 0">${X.l.plateau} ${e.suff?chip(X.l.suff):''}${e.larve?chip(X.l.larve):''}${e.suff||e.larve?'':X.l.rien}</p></div></div>`},
- [{oxy:7},{oxy:7},{oxy:0},{oxy:0,suff:1},{oxy:7},{oxy:7},{oxy:7},{oxy:7,larve:1,sans:1}]);
+ [{oxy:7},{oxy:7},{oxy:0},{oxy:0,suff:1},{oxy:7},{oxy:7,larve:1,sans:1}]);
 LABS.sortir=sceneLab('sortir-seul','st',['dca','embarquer','bord','decoller','hiber'],(e,X)=>{const U=PARC.ui;
  let g=piste(e.ct,20)+`<text x="315" y="50" text-anchor="middle" class="fts f-warn">▲ ${X.l.v}</text><text x="463" y="50" text-anchor="middle" class="fts f-warn">▲ ${X.l.x}</text>`;
  g+=`<rect x="40" y="66" width="190" height="96" rx="10" class="f-room"/><text x="135" y="88" text-anchor="middle" class="fth">${U.zone.join(' ')}</text>${e.zone.map((v,i)=>pion(v,84+i*40,124)).join('')}${e.boom?`<text x="135" y="152" text-anchor="middle" class="fts f-warn">${X.l.boom}</text>`:''}`;
