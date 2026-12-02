@@ -306,7 +306,17 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Accueil, « Tutoriels à la une »** : Imperium daté du 02/12/2026 (`accueil.py maj imperium`) pour sa mise à niveau, donc en tête avec le badge « Mis à jour ».
 - **Badges de l'accueil (demande de Paul, 01/12/2026)** : « Nouveau » / « Mis à jour » seulement sur ce qui a la date d'ajout ou de mise à jour
   la plus récente du site (script `decorate()` d'`index.html`), plus sur tout ce qui a moins de 30 jours.
-- **Rappel « Avant de continuer » : une seule question (demande de Paul, 02/12/2026)**, dans les quatre tutoriels : celle de l'étape lue 3 étapes plus tôt, à défaut 5 (`.slice(0,1)` dans `rappel()` / `rappelHtml()`), texte « Une question sur une étape déjà lue. ». Une même question ne revient donc plus dans deux rappels. Souhait de Paul, pas encore fait : que le rappel ne repose jamais une question déjà vue (il faut écrire des questions neuves, à lui soumettre).
+- **Rappel « Avant de continuer » : une seule question (demande de Paul, 02/12/2026)**, dans les quatre tutoriels : celle de l'étape lue 3 étapes plus tôt, à défaut 5 (`.slice(0,1)` dans `rappel()` / `rappelHtml()`), texte « Une question sur une étape déjà lue. ». Une même question ne revient donc plus dans deux rappels. Questions neuves : voir l'entrée « Rappel « Avant de continuer » : questions neuves » plus bas.
+- **Sommaire au chargement (demande de Paul, 02/12/2026 midi ; remplace « chapitre 1 ouvert » ci-dessus)** : dans les quatre tutoriels, le chapitre déplié au chargement est celui de la
+  première étape non terminée du parcours (`DEPC` dans `toc()` de Nemesis, Puerto Rico, Imperium ; `MKDEP` dans `renderNav()` de Mage Knight ; calculé une fois, au premier affichage).
+  Ajout de ma part, signalé à Paul : si l'étape affichée est dans un autre chapitre du parcours, ce chapitre est déplié aussi (sinon l'étape en cours serait invisible dans le sommaire).
+  Tout terminé : chapitre de l'étape affichée. L'étape affichée ne change pas, aucune clé ni format de sauvegarde touché. Testé FR et EN (parcours neuf, chapitre 2 en cours, retour au chapitre 1).
+- **Rappel « Avant de continuer » : questions neuves (demande de Paul, 02/12/2026 midi : jamais une question déjà vue ni très proche)** : Imperium d'abord, **33 questions soumises à Paul, pas encore intégrées** :
+  Claude Doc « Imperium · questions neuves du rappel « Avant de continuer » » (https://claude.ai/artifact/23qniH24p4A8bQzQqxzexK). Principe : une question par étape d'arrivée (de la 4e étape du parcours à l'épreuve),
+  sur une étape lue 3 à 5 étapes plus tôt, sur une facette qu'aucun quiz, situation, consolidation, épreuve ou reprise ne pose ; bonne réponse écrite en premier. Après validation : les mettre dans `PARC.rap` (`{<étape d'arrivée>:{de:<étape source>,q,o,a:0,w}}`,
+  FR puis EN) de `contenu/<langue>/parcours.js`, faire lire `PARC.rap[s.id]` à `rappel()` (ordre tourné comme `rot()`), puis même travail pour Nemesis, Puerto Rico et Mage Knight, à lui soumettre jeu par jeu.
+- **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
+  (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).
 - **Imperium, retouches de Paul du 02/12/2026** : ordre Recherche « Une carte choisie du Marché, sans Instabilité. » ; tour montré, pas 7 « ici, la carte Civilisé » et pas 8 « Vous gardez les 2 cartes qu'il vous reste en main. » ; compteur de jetons : le bouton « Mélanger ma défausse en plein tour » devient « Devoir piocher, deck vide » (ce n'est pas une Action) ; question `deuxfois` reformulée sans les Tentes.
 - **Textes d'étape courts (demande de Paul, 02/12/2026, valable pour tous les tutoriels)** : un long texte démotive ; synthétiser et ne pas redire ce que l'introduction, la liste ou les pièges de l'étape disent déjà. Fait sur l'étape `melanger` d'Imperium (fragment `['bases','deck']` retiré de l'étape, fragments `mel`, `m1`, `m2`, `temoin`, `sipossible` resserrés, FR et EN ; environ 330 mots → 220). Reste à passer sur les autres étapes et les autres jeux, en lui soumettant les textes.
@@ -466,7 +476,7 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
 
 2. **« Expliquer le jeu » : prochain chantier. Passation complète dans `outils/EXPLIQUER.md`** (méthode, état des brouillons, problème de plein écran
    réglé le 01/12/2026, leçons des corrections de Paul sur Mage Knight). Nemesis, Mage Knight, Puerto Rico et Imperium en ligne et validés (Imperium le 02/12/2026, accueil à jour).
-   Durée d'Imperium posée le 02/12/2026 (8 minutes). **Reste : les publications Reddit et BGG d'Imperium et de Puerto Rico**, qu'il collera (ligne « 🗣️ Teach the game », ligne datée en bas, coquilles corrigées, ses mots gardés, émojis).
+   Durée d'Imperium posée le 02/12/2026 (8 minutes). Texte de première publication de Puerto Rico rédigé pour lui le 02/12/2026 midi (formule « Free and unofficial… » à caler sur celle de sa publication Imperium, dont je n'avais pas le texte). **Reste : les publications Reddit et BGG d'Imperium et de Puerto Rico**, qu'il collera (ligne « 🗣️ Teach the game », ligne datée en bas, coquilles corrigées, ses mots gardés, émojis).
    Aeon's End : pas concerné.
 3. **Outil de conception d'« Expliquer le jeu »** : fait (`outils/site/expliquer.py`, 26/11/2026). À lancer pour chaque série de captures
    à montrer à Paul (planches `fr-clair-*` d'abord) et avant chaque mise en ligne (rapport sans débordement, anglais complet).
@@ -475,14 +485,14 @@ Les progressions, carnets et journaux vivent dans le stockage local du navigateu
    **Réglé le 01/12/2026 (accord de Paul sur captures avant / après)** : en plein écran, `ajuster()` (`partage/expliquer.js`) resserre le contenu de la carte
    par pas de 4 % (`--ex-z`, `zoom`, jusqu'à 76 %) tant que la boîte dépasse l'écran ; les boutons gardent leur taille. Un écran qui tient n'est pas touché.
    Rapport sans débordement sur Nemesis, Mage Knight, Puerto Rico, Imperium (FR, EN, 1366×768, 1920×1080, téléphone). Écran le plus serré : Nemesis 3 (76 %).
-4. **Recherche dans l'aide-mémoire** : faite le 02/12/2026 sur les quatre jeux (voir « Recherche dans les tutoriels »). Accueil mis à jour le 02/12/2026 à la demande de Paul : entrée « Quoi de neuf », et « À venir » = schémas interactifs + « Prochain jeu : Spirit Island » (cette seconde ligne est mon choix d'après sa liste, à lui faire confirmer).
+4. **Recherche dans l'aide-mémoire** : faite le 02/12/2026 sur les quatre jeux (voir « Recherche dans les tutoriels »). Accueil mis à jour le 02/12/2026 à la demande de Paul : entrée « Quoi de neuf », et « À venir » = schémas interactifs + « Prochain jeu : Spirit Island » (ligne confirmée par Paul le 02/12/2026 midi).
 5. **Schémas interactifs** (demande de Paul, 01/12/2026) : **pilote de trois en ligne le 02/12/2026**, un par famille (plan validé par Paul), à faire valider avant de généraliser :
    *pas à pas* = la manche de Nemesis (`'inter': 'pas'`, `'pas'` dans `figures.py` : les textes sont les points de règle de l'étape et la légende) ;
    *valeurs à régler* = « Des Dégâts aux Blessures » de Mage Knight (`"inter": "tranches"` + `"l"` dans `schemas.py` : prédiction, puis tranches dessinées ; Héros seulement, Armure 2 à 5) ;
    *toucher pour voir* = les zones de cartes d'Imperium (`"inter": "zones"` + `"textes"`, recomposés à partir de la description et de la légende du schéma).
    Moteur : `commun/schemas.js` (chargé par `<!--COMMUN:schemas.js-->`, dans le cache de `sw.py`) + section « schémas interactifs » de `commun/composants.css` ;
    une `<figure data-inter>` porte des parties `data-k` (et `data-z` si cliquables) et une liste cachée `ol.lrmp-inter-t`. Le dessin d'origine reste affiché tant qu'on n'y touche pas.
-   **Reste : avis de Paul sur le pilote, puis tri des 20 autres schémas (interactif ou fixe) à lui soumettre.** Puerto Rico ne charge pas encore `schemas.js`.
+   **Pilote validé par Paul le 02/12/2026 midi (« c'est bon pour moi »). Reste : le tri des 20 autres schémas (interactif ou fixe), à lui soumettre.** Puerto Rico ne charge pas encore `schemas.js`.
 6. Search Console : fait (changement d'adresse vers lessrulesmoreplay.com et sitemap envoyés, 26/11/2026).
 
 Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.
@@ -494,7 +504,7 @@ Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.
 3. **Kingdom Come** : à voir s'il y a besoin d'un tutoriel, selon le livre de règles.
 4. **Brass Birmingham**.
 
-État au 02/12/2026 (rien de construit) : **Spirit Island** : plan soumis à Paul dans le Claude Doc « Spirit Island · plan du tutoriel » (https://claude.ai/artifact/Xdzg7oNDnrteKHxC4Y9TmE ; 7 chapitres, 34 étapes, 24 pièges, 8 décisions à valider : livret VF et tirage, esprit du tour montré, photos du matériel…). **Greenwood** : avis donné, un tutoriel court du jeu de base se justifie (il faut le livret VF). **Kingdom Come** : avis donné, pas de tutoriel (le livret et les exemples de l'éditeur suffisent, anglais seulement pour l'instant) ; peut-être « Expliquer le jeu » et aide-mémoire plus tard. Paul n'a pas encore répondu sur ces trois points.
+État au 02/12/2026 (rien de construit) : **Spirit Island** : plan soumis à Paul dans le Claude Doc « Spirit Island · plan du tutoriel » (https://claude.ai/artifact/Xdzg7oNDnrteKHxC4Y9TmE ; 7 chapitres, 34 étapes, 24 pièges, 8 décisions à valider : livret VF et tirage, esprit du tour montré, photos du matériel…). **Greenwood** : avis donné, un tutoriel court du jeu de base se justifie (il faut le livret VF). **Kingdom Come** : avis donné, pas de tutoriel (le livret et les exemples de l'éditeur suffisent, anglais seulement pour l'instant) ; peut-être « Expliquer le jeu » et aide-mémoire plus tard. Paul n'a pas encore répondu sur ces trois points ; **ne lire le plan Spirit Island que lorsqu'il lancera ce tutoriel** (sa consigne du 02/12/2026 midi).
 
-Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À venir » (02/12/2026, à confirmer par Paul) ; ne pas annoncer les autres sans sa demande.
+Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À venir » (confirmé par Paul le 02/12/2026 midi) ; ne pas annoncer les autres sans sa demande.
 **Pax Pamir** (automatiser le Wakhan) : Paul le relancera lui-même ; ne pas en parler.
