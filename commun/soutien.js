@@ -23,7 +23,7 @@
   }:{
     epreuve:['Ce tutoriel vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     partie:['Ce compagnon vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
-    don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} chez Ludum', aff:'(lien affilié)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} chez Ludum',
+    don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} chez Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} chez Ludum',
     affilie:'Lien affilié : Ludum me reverse une commission sur votre achat.'
   };
   var jeu=location.pathname.split('/').filter(Boolean)[0]||'';

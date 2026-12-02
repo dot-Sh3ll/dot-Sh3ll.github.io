@@ -616,6 +616,23 @@ button.natb.sel small{color:inherit}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
+<!--/commun-->
+<style id="sitehead-css-imp">
+html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
+header.top{top:var(--sitehead-h)!important}
+@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
+.fpanel{top:calc(62px + var(--sitehead-h))!important}
+.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
+#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
+.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (max-width:860px){main{padding-left:0!important}}
+header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -640,23 +657,6 @@ button.natb.sel small{color:inherit}
 </style>
 <script>try{var t=localStorage.getItem("imp-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
-<!--/commun-->
-<style id="sitehead-css-imp">
-html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
-header.top{top:var(--sitehead-h)!important}
-@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
-.fpanel{top:calc(62px + var(--sitehead-h))!important}
-.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
-#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
-.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-@media (max-width:860px){main{padding-left:0!important}}
-header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -3507,7 +3507,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=a97f4b88e5" defer></script>
+<script src="../commun/soutien.js?v=bd6ec0282a" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>

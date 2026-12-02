@@ -271,6 +271,13 @@ footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padd
 @media (max-width:720px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.mode{transition:none}.mode:hover{transform:none}}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
+<!--/commun-->
+<style id="sitehead-css-ae">
+main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -312,13 +319,6 @@ main>header h1{padding-right:48px}
 </style>
 <script>try{if(localStorage.getItem("ae-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
-<!--/commun-->
-<style id="sitehead-css-ae">
-main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -364,8 +364,8 @@ main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;pa
   <h3 class="etape-t"><span>Étape 2</span> Choisissez une répartition ou une mise en place</h3>
     <details class="boxes" id="boxes">
       <summary><b>Boîtes utilisées</b> · <span id="boxsum"></span></summary>
-      <div class="boxlist" id="boxlist"></div>
       <div data-lrmp-soutien="ligne-gamme"></div>
+      <div class="boxlist" id="boxlist"></div>
       <p class="warn" id="warn" hidden></p>
     </details>
   <fieldset class="dist" id="dist"><legend>Répartition des 9 piles</legend></fieldset>
@@ -1959,7 +1959,7 @@ $("f-theme").onchange=e=>{ themeChoice=e.target.value };
 $("f-fresh").onchange=e=>{ avoidRecent=e.target.checked };
 fillSelects(); renderBoxes(); renderDist(); renderJournal(); renderExp(); showView();
 </script>
-<script src="../commun/soutien.js?v=a97f4b88e5" defer></script>
+<script src="../commun/soutien.js?v=bd6ec0282a" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>
 <a href="../?app=Aeon%27s%20End#avis">💌 Signaler un problème</a>
