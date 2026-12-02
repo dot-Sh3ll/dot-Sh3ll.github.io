@@ -98,6 +98,8 @@ section.ch.on{display:block}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
 .pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--ok);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
 .piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
 .piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
 details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
@@ -301,7 +303,7 @@ const STEPS=[
 {id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
 {id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
-{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
+{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],cas:[['batisseur',0]],quiz:[['batisseur',0]]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
 {id:'tuile',b:2,pos:0,src:[['bat',[2,3,4]]],ref:[['bat',[0,1,6]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
 {id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
@@ -415,13 +417,13 @@ const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec=
 LABS.ps=suite('premier-tour',()=>PARC.ps,table,PS);
 /* ---------- domaine seul, navires, Maison de Commerce : dessins des consolidations 3 à 7 (largeur 340, lisibles sur téléphone) ---------- */
 /* e = {pes, pv:jetons PV, ouv:ouvriers, bar:[types], parc:[{g,w}], ville:[{id,w}] (grand bâtiment = 2 cases), note:[lignes HTML sous le dessin]} */
-function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${80}" cy="13" r="6" class="f-coin"/><text x="90" y="18" class="fts">× ${e.pes}</text>`;
- if(e.pv!=null)g+=`<text x="140" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${250+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
+function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${128}" cy="13" r="6" class="f-coin"/><text x="138" y="18" class="fts">× ${e.pes}</text>`;
+ if(e.pv!=null)g+=`<text x="172" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${268+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
  g+=`<text x="4" y="42" class="fts">${U.parc}</text>`;for(let j=0;j<12;j++){const x=4+(j%6)*33,y=48+Math.floor(j/6)*32,t=(e.parc||[])[j];g+=t?tuileT(x,y,t.g,t.w):`<rect x="${x}" y="${y}" width="28" height="28" rx="4" class="f-vide2"/>`}
  if(e.ouv!=null)g+=`<text x="210" y="${68}" class="fts">${U.ouvTot} : ${e.ouv}</text>`;
  g+=`<text x="4" y="130" class="fts">${U.ville}</text>`;let c=0;
  (e.ville||[]).forEach(t=>{const big=BI[t.id].kind==='large';if(big&&c%4===3)c++;const x=4+(c%4)*84,y=136+Math.floor(c/4)*34,w=big?162:78;
-  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+6}" y="${y+18}" style="font-size:11px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+w-14}" y="${y+18}" text-anchor="middle" style="font-size:10px" class="fts">${BI[t.id].vp}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+5}" y="${y+12}" style="font-size:10px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+5}" y="${y+23}" style="font-size:9px" class="fts">${BI[t.id].vp} ${U.pvC}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
  for(;c<12;c++){const x=4+(c%4)*84,y=136+Math.floor(c/4)*34;g+=`<rect x="${x}" y="${y}" width="78" height="28" rx="4" class="f-vide2"/>`}
  return `<figure class="fig planfig"><svg viewBox="0 0 340 242" role="img" aria-label="${U.domAlt}">${g}</svg></figure>${(e.note||[]).length?`<div class="sc-note">${e.note.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="small muted" style="margin:0 0 8px">${U.domLeg}</p>`}
 /* e = {ships:[[cales,type,barils]], pl:[{n:joueur, g:{type:n}, pv, cap}], act:joueur} */
@@ -484,7 +486,9 @@ finLab=function(id){const c=CH.find(x=>x.id===id);
  /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
  if(c&&DEFI[c.b]===id&&!(ST.rate&&ST.rate[id])){const ch=CH.filter(x=>x.b===c.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!ST.done[x.id])){ST.connu=ST.connu||{};ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
  finLab0(id);if(c)connu(c)};
-function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>(x.pieges||[]).map(y=>`<div class="piege"><b>${P.piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+/* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
+function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
+function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
 /* encarts placés sous l'introduction : raccourcis sur la première étape, défi d'entrée du chapitre, questions de retour */
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
@@ -517,6 +521,8 @@ if(!ST.vMat){const q=ST.q,mv=(a,b)=>{if(q[a]){q[b]=q[a]}else delete q[b];delete 
  ['marchand-seul','fin','grands','bonus','decompte-seul'].forEach(id=>delete q[id+':n0']);ST.vMat=1;saveST()}
 /* 02/12/2026 (Paul) : question « plantation de Café » de l'étape paysan réécrite (PARC.q.cafe : il faut aussi la Brûlerie de Café occupée) ; l'ancienne réponse est effacée une fois (ST.vCafe). */
 if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
+/* 02/12/2026 (Paul : deux calculs au plus par étape) : étape carrieres réduite à un cas et une question (Palais du Gouverneur et PARC.q.plafond retirés de l'étape, mini-jeu « Combien coûte ce bâtiment ? » retiré) ; réponses effacées une fois (ST.vCalc). */
+if(!ST.vCalc){delete ST.q['carrieres:q1'];delete ST.q['carrieres:q2'];ST.vCalc=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
@@ -536,7 +542,7 @@ function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const 
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur);if(av&&CH.indexOf(c)===CH.indexOf(av)+1&&av.part!==c.part&&!av.hp&&!c.hp){OUV.delete(av.part);FERM.add(av.part);FERM.delete(c.part);OUV.add(c.part)}ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
  let h=`<section class="ch on" id="ch-${c.id}">{{etape_sur}}<h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
  ${c.hp&&!c.libre?`<p class="hpnote">{{hp_note}}</p>`:''}${encarts(c,i)}${RP.length?`<div class="rappel"><p class="rappel-t">{{rappel_titre}}</p><p class="rappel-p">{{rappel_pourquoi}}</p>${qBlock(RP,'n',c.id)}</div>`:''}
- ${c.rules.length?`{{les_points_de_regle}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ ${c.rules.length?`{{les_points_de_regle}}<ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${brH(c.pieges||[])}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length){{h_cas_pratiques}}${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length){{h_verifiez_que_c}}${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${pause(c)}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" {{data_tab_aide_ouvrir}}`}</div></section>`;
@@ -581,7 +587,7 @@ const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1),dep=CH.find(c=>c.i
 if(!CH.some(c=>c.id===h)){const t=LS.get('pr1897-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
  ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
  aide:{racine:()=>$('#aide'),entier:'.bcard',ignorer:'.filters2',onglet:n=>tab(n==='aide'?'aide':'learn')}};
 })();

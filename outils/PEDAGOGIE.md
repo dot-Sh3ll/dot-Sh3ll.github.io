@@ -56,6 +56,15 @@ Aeon's End n'a pas de partie « Apprendre » : pas concerné.
    cases) et ce qui est une déduction.
 10. **Sauvegardes** : une étape découpée ou renommée = migration (`ST.v2`, `ST.v3` sur Nemesis) et table d'alias pour les anciennes adresses.
 
+### Règles de Paul du 02/12/2026, qui priment sur les lignes ci-dessus et sur EXC-3
+
+- **Exercices : le gabarit compact.** Une situation en deux phrases, un petit dessin, les cartes en main avec leur texte, quelques gestes vérifiés, la règle
+  dite à l'erreur et à la réussite. Modèle : `mjHtml` de Mage Knight (« Entrer dans la Forêt », « Contourner les Orques »). Pas de plateau entier ni de panneau de consigne.
+- **« Bon réflexe », plus de « Piège ».** Un seul encadré par étape, qui donne la règle positivement. On n'écrit plus la phrase fausse à l'écran : l'erreur
+  tentante vit dans les mauvaises réponses des questions. Chaque bon réflexe se lit seul.
+- **Deux calculs au plus par étape.**
+- Un mini-jeu ou un simulateur qui n'apporte rien se retire.
+
 ## 4. Lot 4 (modèle Nemesis)
 
 - **Épreuve finale** : un tour ou une manche entière en une dizaine de moments, **cas neufs**, aide-mémoire autorisé ; bilan règle par règle,

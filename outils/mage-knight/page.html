@@ -185,6 +185,8 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .mkd-qbox{display:flex;flex-direction:column;gap:6px}.app-tuto .mkd-qbox button{text-align:left}.app-tuto .mkd-qbox button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .app-tuto .mkd-bilan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}.app-tuto .mkd-bilan .ok{color:var(--good)}.app-tuto .mkd-bilan .ko{color:var(--bad)}.app-tuto .mkd-bilan button{margin-left:8px;font-size:.8rem;padding:2px 8px}
 .app-tuto .pos{font-size:.85rem;color:var(--muted);margin:2px 0 10px}.app-tuto .pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin-right:6px}
+.app-tuto .reflexe{border:1px solid var(--line);border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 10%,var(--panel));padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.app-tuto .reflexe>b{display:block;color:var(--good);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.app-tuto .reflexe ul{margin:0;padding-left:1.15em}.app-tuto .reflexe li{margin:4px 0}.app-tuto .reflexe span{display:block}
 .app-tuto .piege{border:1px solid var(--line);border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel));padding:10px 13px;border-radius:0 8px 8px 0;margin:12px 0 0;line-height:1.45}
 .app-tuto .piege b:first-child{color:var(--bad)}.app-tuto .piege span{display:block;margin-top:3px;font-weight:600}.app-tuto details.lrmp-prec .q{margin:0 0 10px}
 .app-tuto dl.glo{margin:0;max-width:70ch}
@@ -536,7 +538,7 @@ const STEPS=[
 {id:'manche-seule',c:4,src:[],cases:['c5']},
 {id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif'],quiz:['capacites:0']},
 {id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
-{id:'feu-glace',c:5,src:[['elements',[0,1,2]]],vis:[['elements',[0]]],cases:['a-glace'],quiz:['elements:0','epineux:7'],lab:1},
+{id:'feu-glace',c:5,src:[['elements',[0,1,2]]],vis:[['elements',[0]]],cases:['a-glace'],quiz:['elements:0','epineux:7']},
 {id:'resistances',c:5,src:[['elements',[3,6]]],ref:[['elements',[5]]],faq:[['elements',[1]]],cases:['a-resist'],quiz:['elements:1','n:couleur-element'],lab:2},
 {id:'groupe-attaquer',c:5,src:[['plusieurs',[0,2,3]]],ref:[['plusieurs',[1]]],faq:[['plusieurs',[0,1,2]]],quiz:['plusieurs:0']},
 {id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
@@ -813,8 +815,10 @@ function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
  const C1=CONS[T.c];if(C1&&!T.hp&&COURSE.filter(x=>!x.hp&&x.c===T.c)[0]===T&&!CONNU.has(T.c)&&!PARCOURS.every(i=>COURSE[i].c!==T.c||chapDone(i)))
   h+=`<div class="panel mkd-defi"><span><b>${L.defiT}</b> ${L.defiP.replace('{t}',COURSE[sIdx(C1[0])].t)}</span><button data-topic="${sIdx(C1[0])}">${L.defiB}</button></div>`;
  return h}
+/* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
+function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
 function lot4Bas(T){const L=PARC.l4;let h='';const C1=CONS[T.c];
- if(C1&&C1[0]===T.id&&CONNU.has(T.c)){const p=COURSE.filter(x=>!x.hp&&x.c===T.c).flatMap(x=>x.pieges);if(p.length)h+=`<div class="panel"><p class="mkd-sit">${L.connuT}</p>${p.map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}</div>`}
+ if(C1&&C1[0]===T.id&&CONNU.has(T.c)){const p=COURSE.filter(x=>!x.hp&&x.c===T.c).flatMap(x=>x.pieges);if(p.length)h+=`<div class="panel"><p class="mkd-sit">${L.connuT}</p>${brH(p)}</div>`}
  if(!T.hp&&chapDone(TI)){const l=COURSE.filter(x=>!x.hp&&x.c===T.c);if(l[l.length-1]===T)h+=`<p class="mkd-pause">${T.id==='epreuve'?L.jouer:L.pause.replace('{c}',T.part)}</p>`}
  return h}
 /* ---------- rendu du parcours (commun aux deux langues ; textes : PARC.ui) ---------- */
@@ -831,10 +835,10 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
   const fr=COURSE.filter(t=>t.part===T.part),nref=T.ref.length+T.faq.length+T.qref.length,
    eye=T.hp?T.part:U.eye.replace('{n}',T.c+1).replace('{N}',PARC.chap.length).replace('{c}',T.part).replace('{k}',fr.indexOf(T)+1).replace('{m}',fr.length);
   $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}${T.cases[0]==='rp'||T.cases[0]==='av'?`<p class="mkd-t">${(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av).i}</p>`:''}
-    ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${T.pieges.map(x=>`<div class="piege"><b>${U.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${T.lab?labPart(T.lab):''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
+    ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
-    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}`;
+    ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<div class="panel">${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'<h2>'+U.simRes+'</h2>')}</div>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
    +lot4Bas(T)+`<div class="row between">${TI>0?`<button data-topic="${TI-1}">${U.prec}</button>`:'<span></span>'}${fin||TI===COURSE.length-1?`<button class="primary" data-chap="free">${U.libre}</button>`:`<button class="${chapDone(TI)?'primary':''}" data-topic="${TI+1}">${U.suiv}</button>`}</div>`}
@@ -854,7 +858,7 @@ const RECH=document.createElement('div');
 {const nav0=renderNav;renderNav=function(){nav0();const b=$('#side-nav [data-lrmp-soutien="fin"]')||$('#side-nav .lrmp-elan')||$('#side-nav .barlabel');if(b)b.after(RECH)}}
 window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignorer:'.lab,.labbox,.lrmp-inter',
  chapitres:()=>COURSE.map((T,i)=>({id:i,n:i+1,partie:T.part,titre:T.h,court:T.t,
-  html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.concat(T.pieges.map(x=>`<b>${PARC.ui.piege}.</b> ${x[0]} ${x[1]}`),T.ref,T.faq).map(r=>`<li>${r}</li>`).join('')}</ul>`)})),
+  html:(T.glo?`<dl>${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:`<ul>${T.rules.concat(T.pieges.map(x=>`<b>${PARC.ui.br}.</b> ${x[1]}`),T.ref,T.faq).map(r=>`<li>${r}</li>`).join('')}</ul>`)})),
  ouvrir:i=>{TI=+i;CH='course';persist();render()},racine:()=>$('#c-top .panel:not(.rappel)'),courant:()=>TI,
  aide:{racine:()=>document.querySelector('#app-aide .wrap'),apres:'header.top',onglet:n=>{const a=document.querySelector('.lrmp-onglets [data-mode="'+(n==='aide'?'aide':'apprendre')+'"]');if(a)a.click()}}};
 /* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */

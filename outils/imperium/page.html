@@ -127,6 +127,8 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .q .why{font-size:15px;margin-top:6px;color:var(--muted)}
 .pos{font-size:14px;color:var(--muted);margin:-4px 0 6px}.pos b{color:var(--ink)}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--laurel);background:color-mix(in srgb,var(--laurel) 12%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--laurel);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
 .piege{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:16px}
 .piege b{color:var(--bad)}.piege span{display:block;margin-top:4px}
 details.plus{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:16px 0;background:var(--surface)}
@@ -650,7 +652,9 @@ IMP=(()=>{
   if(s&&DEFI[s.b]===id&&!(store.rate&&store.rate[id])){const ch=steps.filter(x=>x.b===s.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!store.done[x.id])){store.connu=store.connu||{};store.connu[s.b]=1;ch.forEach(x=>store.done[x.id]=1)}}
   store.fin[id]=1;save();check(s);connu(s)}
  function rate(id){store.rate=store.rate||{};store.rate[id]=1;save()}
- function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges.map(y=>`<div class="piege"><b>${U().piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+/* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
+function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
+ function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
  /* ---------- rappel à l'ouverture d'une étape : une seule question (demande de Paul, 02/12/2026), de l'étape lue 3 étapes plus tôt, à défaut 5 ---------- */
  /* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs ; réponses rangées sous la lettre n, pour ne pas reprendre celles des anciennes questions (lettre r) */
  const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
@@ -668,7 +672,7 @@ IMP=(()=>{
    const eb=s.hp?s.part:P.etape.replace('{c}',PARC.blocs.indexOf(s.part)+1).replace('{nc}',NB).replace('{p}',s.part).replace('{e}',ip+1).replace('{ne}',steps.filter(x=>x.part===s.part).length);
    let h=`<div class="eyebrow">${eb}</div><h1>${s.t}</h1>${s.posT?`<p class="pos"><b>${P.pos}</b> ${s.posT}</p>`:''}<p class="lead">${s.lead}</p>${s.hp===1?`<p class="hpnote">${P.hpNote}</p>`:''}${encarts(s,i)}<div class="retourbox"></div>`;
    if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'n')}</div>`;
-   h+=`<div class="frags">${s.html}</div>${s.pieges.map(x=>`<div class="piege"><b>${P.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}`;
+   h+=`<div class="frags">${s.html}</div>${brH(s.pieges||[])}`;
    if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
    if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
    if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;

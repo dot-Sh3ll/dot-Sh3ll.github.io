@@ -127,6 +127,8 @@ section.ch.on{display:block}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
 .pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--ok);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
 .piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
 .piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
 details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
@@ -367,7 +369,7 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=04722458">
+<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
 <!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -413,10 +415,10 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
    lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
 function lrmpElan(ch,nb){
   var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
-  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start.',c2:'You are finding your rhythm.',c3:'Three chapters already. Going well!',
-    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter.'}
-   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début.',c2:'Vous prenez le rythme.',c3:'Trois chapitres déjà. Ça avance bien !',
-    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre.'};
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! Going well!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Ça avance bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
   if(r<=0)return '';
   if(ch<=0)return T.z;
   if(r===1)return T.r1;
@@ -1324,8 +1326,8 @@ init(r){let S,sc=0;
 const PARC={
 blocs:['Le cadre','Votre premier tour','Construire','Vendre','Expédier','Les bâtiments beiges','Les grands bâtiments et la fin'],
 pos:['Toute la partie','Quand vous choisissez un personnage','Phase du Paysan','Phase du Recruteur','Phase du Recruteur, à la fin','Phase du Producteur','Fin du tour','Phase du Bâtisseur','Phase du Marchand','Phase du Marchand, à la fin','Phase du Capitaine, à chaque fois que vous chargez','Phase du Capitaine, à la fin','Fin de partie','Tout le tour','Phases du Paysan et du Bâtisseur','Phases du Producteur et du Capitaine'],
-ui:{defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses pièges à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses pièges, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',pos:'Dans le tour',piege:'Piège',ref:'Pour référence',nonRegle:'Pas tout à fait.'},
-tb:{vous:'Votre domaine',jetons:'Jetons PV',ouvTot:'Ouvriers',domAlt:'Votre domaine : Pesos, Parcelles et Ville, chaque bâtiment avec ses PV imprimés',domLeg:'Chaque bâtiment montre ses PV imprimés à droite ; pastille brune : il est occupé. Le bâtiment concerné est encadré.',
+ui:{br:"Bon réflexe",brs:"Bons réflexes",defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses bons réflexes à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses bons réflexes, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',pos:'Dans le tour',piege:'Piège',ref:'Pour référence',nonRegle:'Pas tout à fait.'},
+tb:{pvC:'PV',vous:'Votre domaine',jetons:'Jetons PV',ouvTot:'Ouvriers',domAlt:'Votre domaine : Pesos, Parcelles et Ville, chaque bâtiment avec ses PV imprimés',domLeg:'Chaque bâtiment montre ses PV imprimés à droite ; pastille brune : il est occupé. Le bâtiment concerné est encadré.',
  cales:'{n} cales',plein:'plein',vide:'vide',gm:{c:'Maïs',f:'Fruits',s:'Sucre',t:'Tabac',k:'Café'},pv:'PV',flotteAlt:'Les trois navires et leur cargaison, puis les barils et les PV de chaque joueur',flotteLeg:'En haut, les navires et leurs cales ; en bas, les barils de chaque joueur et ses PV. Le joueur qui charge est encadré.',
  maison:'Maison de Commerce',maisonAlt:'La Maison de Commerce et ses 4 places, puis les barils, bâtiments et Pesos de chaque joueur',maisonLeg:'En haut, les 4 places de la Maison ; en bas, les barils, les bâtiments utiles et les Pesos de chaque joueur. Le joueur qui vend est encadré.',
  bat:{smk:'Petit Marché',lmk:'Grand Marché',har:'Port',tob:'Séchoir',res:'Résidence',frt:'Forteresse',cth:'Palais',hac:'Hacienda',byd:'Dépôt',sch:'École',off:'Comptoir',fac:'Usine',wha:'Chantier',lsm:'G. Raffinerie',ssm:'P. Raffinerie',swh:'P. Entrepôt',lwh:'G. Entrepôt',sfw:'P. Exploit.',lfw:'G. Exploit.',cof:'Brûlerie',hos:'Hôpital'},roles:{pla:'Paysan',bat:'Bâtisseur',rec:'Recruteur',art:'Producteur',neg:'Marchand',cap:'Capitaine'},rdef:{pla:['Chacun prend 1 plantation face visible.','Carrière au lieu d\'une plantation.'],bat:['Chacun peut acheter 1 bâtiment.','−1 Peso.'],rec:['Le Registre se distribue 1 par 1 depuis le Recruteur ; on pose et réorganise les ouvriers.','+1 ouvrier de la réserve.'],art:['Chacun produit.','+1 baril d\'une marchandise produite.'],neg:['Chacun peut vendre 1 baril.','+1 Peso.'],cap:['Chargement obligatoire, en rotation, 1 type par tour.','+1 PV une fois dans la phase.']},rAct:'Action pour tous',rPriv:'Privilège',rPris:'Pris par',rPeso:'Peso dessus',rPesos:'Pesos dessus',reg:'Registre',vis:'Plantations visibles',gov:'Gouverneur',parc:'Parcelles',ville:'Ville',portrait:'Portrait',
@@ -1415,61 +1417,60 @@ but:{t:'Le but du jeu',l:'Vous êtes à la tête d\'une exploitation agricole : 
 domaine:{t:'Votre domaine',l:'Votre plateau Domaine a deux zones : les Parcelles en haut, la Ville en bas. Ce qui compte, ce sont les demi-cercles : une tuile ne travaille que si un ouvrier y est posé.'},
 tour:{t:'Choisir un personnage',l:'À chaque phase, un joueur choisit un personnage. Tout le monde fait l\'action de ce personnage, mais celui qui l\'a choisi agit en premier, et lui seul profite du privilège.'},
 paysan:{t:'Le Paysan',l:'Le Paysan développe les Parcelles : une plantation pour chacun, et une Carrière pour celui qui l\'a choisi, s\'il le veut.',
- p:[['On pose sa nouvelle plantation et on la croit productive tout de suite.','C\'est faux : la tuile arrive sans ouvrier et ne produit qu\'une fois occupée, après une phase du Recruteur.'],
-    ['Tout le monde se sert dans la pile des Carrières.','C\'est faux : seul le Paysan peut prendre une Carrière, grâce à son privilège. Les autres ont besoin d\'un Dépôt de Matériaux occupé.']]},
+ p:[['On pose sa nouvelle plantation et on la croit productive tout de suite.','Une nouvelle plantation arrive sans ouvrier : elle ne produit qu\'une fois occupée, après une phase du Recruteur.'],
+    ['Tout le monde se sert dans la pile des Carrières.','Seul le Paysan peut prendre une Carrière, grâce à son privilège. Les autres ont besoin d\'un Dépôt de Matériaux occupé.']]},
 recruteur:{t:'Le Recruteur : recevoir et poser ses ouvriers',l:'C\'est le seul moment où vos ouvriers arrivent et bougent. Le Registre se distribue un ouvrier à la fois, puis chacun installe les siens.',
- p:[['On prend l\'ouvrier du privilège sur le Registre.','C\'est faux : il vient de la réserve, avant la distribution. Le Registre est ensuite partagé entre tous, en commençant par le Recruteur.'],
-    ['Dans beaucoup de jeux de pose d\'ouvriers, on déplace ses ouvriers quand on veut.','Pas ici : on ne pose et on ne déplace ses ouvriers qu\'en phase du Recruteur. Le reste du tour, ils ne bougent pas.'],
-    ['On laisse un ouvrier sur le Portrait « pour plus tard ».','C\'est faux : un ouvrier ne va sur le Portrait que si plus aucun demi-cercle n\'est libre sur votre domaine.']]},
+ p:[['On prend l\'ouvrier du privilège sur le Registre.','L\'ouvrier du privilège vient de la réserve, avant la distribution. Le Registre est ensuite partagé entre tous, en commençant par le Recruteur.'],
+    ['Dans beaucoup de jeux de pose d\'ouvriers, on déplace ses ouvriers quand on veut.','On ne pose et on ne déplace ses ouvriers qu\'en phase du Recruteur. Le reste du tour, ils ne bougent pas.'],
+    ['On laisse un ouvrier sur le Portrait « pour plus tard ».','Un ouvrier ne va sur le Portrait que si plus aucun demi-cercle n\'est libre sur votre domaine.']]},
 registre:{t:'Remplir le Registre',l:'Quand tout le monde a posé ses ouvriers, le Recruteur remplit le Registre pour la prochaine fois. Rien sur la table ne le rappelle.',
- p:[['On oublie de remplir le Registre, ou on y compte les demi-cercles vides des plantations.','On ne compte que les demi-cercles vides des bâtiments, chez tous les joueurs, avec au minimum autant d\'ouvriers que de joueurs.']]},
+ p:[['On oublie de remplir le Registre, ou on y compte les demi-cercles vides des plantations.','Pour remplir le Registre, on ne compte que les demi-cercles vides des bâtiments, chez tous les joueurs, avec au minimum autant d\'ouvriers que de joueurs.']]},
 producteur:{t:'Le Producteur',l:'Tout le monde produit. Pour presque toutes les marchandises, il faut à la fois la plantation et le bâtiment qui la transforme, tous deux occupés.',
- p:[['On compte un baril par plantation occupée, bâtiment ou pas.','C\'est faux, sauf pour le Maïs : Fruits, Sucre, Tabac et Café demandent aussi une place occupée dans le bâtiment industriel du même type. Un bâtiment construit mais vide ne produit rien.'],
+ p:[['On compte un baril par plantation occupée, bâtiment ou pas.','Seul le Maïs se produit sans bâtiment : Fruits, Sucre, Tabac et Café demandent aussi une place occupée dans le bâtiment industriel du même type. Un bâtiment construit mais vide ne produit rien.'],
     ['On produit autant que de plantations occupées.','Chaque ouvrier d\'un bâtiment industriel traite 1 baril : on produit le plus petit des deux nombres, plantations occupées ou places occupées.'],
-    ['Le Producteur choisit son baril bonus parmi toutes les marchandises.','C\'est faux : il prend 1 baril d\'une marchandise qu\'il a produite pendant cette phase, une fois que tout le monde a produit.']]},
+    ['Le Producteur choisit son baril bonus parmi toutes les marchandises.','Le baril bonus du Producteur : 1 baril d\'une marchandise qu\'il a produite pendant cette phase, une fois que tout le monde a produit.']]},
 'fin-du-tour':{t:'La fin du tour',l:'Quand chacun a choisi son personnage, le tour se termine. Deux gestes que rien ne rappelle préparent le suivant.',
  p:[['On oublie les Pesos des personnages que personne n\'a pris.','Le Gouverneur pose 1 Peso de la Banque sur chaque personnage non choisi. Ces Pesos s\'accumulent d\'un tour à l\'autre.'],
-    ['On ne prend un personnage que si l\'on peut faire son action.','C\'est faux : l\'action est facultative, sauf celle du Capitaine. On peut prendre un personnage pour ses Pesos, ou pour ne pas laisser sa phase aux autres.']]},
+    ['On ne prend un personnage que si l\'on peut faire son action.','L\'action d\'un personnage est facultative, sauf celle du Capitaine. On peut prendre un personnage pour ses Pesos, ou pour ne pas laisser sa phase aux autres.']]},
 batisseur:{t:'Le Bâtisseur',l:'Chacun peut acheter un bâtiment et le poser dans sa Ville. Celui qui a choisi le Bâtisseur paie 1 Peso de moins.',
- p:[['On rachète un bâtiment qu\'on a déjà, pour cumuler ses effets.','C\'est faux : on ne possède jamais deux fois le même bâtiment.']]},
+ p:[['On rachète un bâtiment qu\'on a déjà, pour cumuler ses effets.','On ne possède jamais deux fois le même bâtiment.']]},
 carrieres:{t:'Les Carrières font baisser le prix',l:'Chaque Carrière occupée retire 1 Peso au prix d\'un bâtiment, sans dépasser un plafond qui dépend de la rangée du bâtiment sur le plateau.',
- p:[['On retire du prix toutes ses Carrières occupées.','C\'est faux : le plafond dépend de la rangée du bâtiment : 1 Carrière en 1re rangée, 2 en 2e, 3 en 3e, 4 pour les grands bâtiments.'],
-    ['Avec assez de réductions, on se fait payer par la Banque.','C\'est faux : un bâtiment ne coûte jamais moins de 0.']]},
+ p:[['On retire du prix toutes ses Carrières occupées.','Le nombre de Carrières qui réduisent le prix est plafonné par la rangée du bâtiment : 1 Carrière en 1re rangée, 2 en 2e, 3 en 3e, 4 pour les grands bâtiments.']]},
 ville:{t:'Ville pleine et grands bâtiments',l:'Votre Ville a 12 cases. Un grand bâtiment en prend deux, et une Ville pleine met fin à vos achats… et à la partie.',
- p:[['Le Bâtisseur compte toucher son privilège même sans construire.','C\'est faux : s\'il n\'achète rien, il ne reçoit rien.'],
-    ['On pose un grand bâtiment sur la dernière case libre.','C\'est faux : il lui faut 2 cases adjacentes libres. Vous pouvez déplacer vos bâtiments pour les libérer, jamais en retirer.']]},
+ p:[['Le Bâtisseur compte toucher son privilège même sans construire.','Le Bâtisseur qui n\'achète rien ne reçoit pas son privilège.'],
+    ['On pose un grand bâtiment sur la dernière case libre.','Un grand bâtiment demande 2 cases adjacentes libres. Vous pouvez déplacer vos bâtiments pour les libérer, jamais en retirer.']]},
 tuile:{t:'Ce que dit une tuile bâtiment',l:'Chaque tuile porte son coût, ses PV et ses demi-cercles. Les bâtiments beiges changent une règle ; les bâtiments industriels transforment une récolte.',
- p:[['On ne compte pas les PV d\'un bâtiment resté sans ouvrier.','C\'est faux : les PV imprimés comptent toujours, occupé ou non. Seul le bonus des grands bâtiments demande un ouvrier.']]},
+ p:[['On ne compte pas les PV d\'un bâtiment resté sans ouvrier.','Les PV imprimés d\'un bâtiment comptent toujours, occupé ou non. Seul le bonus des grands bâtiments demande un ouvrier.']]},
 marchand:{t:'Le Marchand',l:'Chacun peut vendre un baril à la Maison de Commerce, pour des Pesos. Le Marchand touche 1 Peso de plus.'},
 maison:{t:'La Maison de Commerce',l:'La Maison n\'a que 4 places et refuse les doublons. Elle ne se vide que pleine.',
- p:[['On vend un baril d\'un type déjà présent dans la Maison.','C\'est interdit, sauf pour un joueur qui a un Comptoir occupé.'],
-    ['On vide la Maison à la fin de chaque phase du Marchand.','C\'est faux : le Marchand ne la vide que si elle est pleine. Sinon, ses barils restent et bloquent leur type pour la prochaine fois.']]},
+ p:[['On vend un baril d\'un type déjà présent dans la Maison.','On ne vend pas un baril d\'un type déjà présent dans la Maison, sauf avec un Comptoir occupé.'],
+    ['On vide la Maison à la fin de chaque phase du Marchand.','Le Marchand ne vide la Maison que si elle est pleine. Sinon, ses barils restent et bloquent leur type pour la prochaine fois.']]},
 aventurier:{t:'L\'Aventurier',l:'Le seul personnage sans action : il rapporte un Peso à celui qui le prend, et rien aux autres.'},
 capitaine:{t:'Le Capitaine : charger',l:'On charge ses barils sur les navires pour des PV, et ça tourne autour de la table tant que quelqu\'un peut charger. Ici, rien n\'est facultatif.',
- p:[['On garde ses barils pour les vendre plus tard plutôt que de charger.','C\'est faux : si vous pouvez charger, vous devez charger. Vous choisissez seulement le type, parmi ceux qui peuvent l\'être.'],
-    ['On charge une partie de ses barils, ou deux types à la fois.','C\'est faux : à chaque fois que vous chargez, un seul type, et le maximum possible de ce type.'],
-    ['Le Capitaine prend son PV bonus à chaque chargement.','C\'est faux : 1 PV de plus une seule fois dans la phase, s\'il a chargé au moins 1 baril.']]},
+ p:[['On garde ses barils pour les vendre plus tard plutôt que de charger.','Si vous pouvez charger, vous devez charger. Vous choisissez seulement le type, parmi ceux qui peuvent l\'être.'],
+    ['On charge une partie de ses barils, ou deux types à la fois.','À chaque fois que vous chargez : un seul type, et le maximum possible de ce type.'],
+    ['Le Capitaine prend son PV bonus à chaque chargement.','Le Capitaine gagne 1 PV de plus une seule fois dans la phase, s\'il a chargé au moins 1 baril.']]},
 navires:{t:'Quel navire ?',l:'Chaque navire ne transporte qu\'un type, et chaque type n\'a qu\'un navire. Le choix du navire suit une règle précise.',
- p:[['Le navire de Tabac est plein : on ouvre un autre navire pour le Tabac.','C\'est faux : deux navires ne transportent jamais le même type, même quand le premier est plein.'],
-    ['On prend le navire vide qu\'on veut, ou toujours le plus grand.','C\'est faux : on prend le navire vide qui permet de charger le plus de barils. S\'ils en permettent autant, vous choisissez.']]},
+ p:[['Le navire de Tabac est plein : on ouvre un autre navire pour le Tabac.','Deux navires ne transportent jamais le même type, même quand le premier est plein.'],
+    ['On prend le navire vide qu\'on veut, ou toujours le plus grand.','On prend le navire vide qui permet de charger le plus de barils. S\'ils en permettent autant, vous choisissez.']]},
 stocker:{t:'Fin de la phase : garder un baril',l:'Quand plus personne ne peut charger, chacun ne garde presque rien, et seuls les navires pleins sont vidés.',
  p:[['On garde un baril de chaque type, ou on vide tous les navires.','Chacun garde 1 seul baril en tout, le reste retourne à la réserve. Seuls les navires pleins sont vidés : les autres gardent leur cargaison et leur type.']]},
 entrepots:{t:'Les Entrepôts',l:'Le Petit et le Grand Entrepôt permettent de garder des types entiers, en plus du baril habituel.',
- p:[['Avec un Entrepôt, on garde ses barils au lieu de les charger.','C\'est faux : on charge d\'abord, comme tout le monde ; l\'Entrepôt ne sert qu\'à la fin de la phase.']]},
+ p:[['Avec un Entrepôt, on garde ses barils au lieu de les charger.','Même avec un Entrepôt, on charge d\'abord, comme tout le monde ; l\'Entrepôt ne sert qu\'à la fin de la phase.']]},
 hacienda:{t:'L\'Hacienda et le Dépôt de Matériaux',l:'Deux bâtiments de la phase du Paysan : une plantation de plus pour l\'un, une Carrière pour tous pour l\'autre.',
- p:[['Avec l\'Hacienda et le Dépôt de Matériaux, on prend deux Carrières.','C\'est faux : l\'Hacienda donne toujours une plantation face cachée. Le Dépôt ne vaut que pour votre action normale.']]},
+ p:[['Avec l\'Hacienda et le Dépôt de Matériaux, on prend deux Carrières.','L\'Hacienda donne toujours une plantation face cachée. Le Dépôt de Matériaux ne vaut que pour votre action normale.']]},
 'ouvrier-offert':{t:'Un ouvrier offert : l\'Hôpital et l\'École',l:'Ces deux bâtiments fonctionnent pareil : un ouvrier arrive avec la tuile, l\'un dans vos Parcelles, l\'autre dans votre Ville.',
- p:[['L\'École remplit tout le bâtiment construit, avec des ouvriers du Registre.','C\'est faux : un seul ouvrier, pris dans la réserve, et dans le Registre seulement si la réserve est vide. Même règle pour l\'Hôpital.']]},
+ p:[['L\'École remplit tout le bâtiment construit, avec des ouvriers du Registre.','L\'École donne un seul ouvrier, pris dans la réserve, et dans le Registre seulement si la réserve est vide. Même règle pour l\'Hôpital.']]},
 marches:{t:'Vendre mieux : les Marchés et le Comptoir',l:'Trois bâtiments pour la phase du Marchand : deux rapportent plus, le troisième accepte les doublons.',
- p:[['Avec un Comptoir, on vend dans une Maison pleine, ou plusieurs barils.','C\'est faux : le Comptoir lève seulement l\'interdiction des doublons. Toujours 1 baril, et rien si la Maison est pleine.']]},
+ p:[['Avec un Comptoir, on vend dans une Maison pleine, ou plusieurs barils.','Le Comptoir lève seulement l\'interdiction des doublons. Toujours 1 baril, et rien si la Maison est pleine.']]},
 port:{t:'L\'Usine, le Port et le Chantier Naval',l:'L\'Usine paie la variété de votre production ; le Port et le Chantier Naval rapportent des PV quand vous chargez.',
- p:[['L\'Usine paie chaque baril produit.','C\'est faux : elle compte les types de marchandises produits, pas les barils.']]},
+ p:[['L\'Usine paie chaque baril produit.','L\'Usine compte les types de marchandises produits, pas les barils.']]},
 fin:{t:'Les trois conditions de fin',l:'Trois événements annoncent la fin. Aucun n\'arrête la partie sur-le-champ.',
- p:[['Dans beaucoup de jeux, la partie s\'arrête dès que la condition est remplie.','Pas ici : on termine toujours le tour en cours, jusqu\'au dernier personnage, puis on compte.']]},
+ p:[['Dans beaucoup de jeux, la partie s\'arrête dès que la condition est remplie.','Condition de fin remplie : on termine toujours le tour en cours, jusqu\'au dernier personnage, puis on compte.']]},
 grands:{t:'Les grands bâtiments',l:'Cinq bâtiments à 10 Pesos, sur 2 cases. Chacun vaut 4 PV, et un bonus s\'il est occupé à la fin de la partie.',
- p:[['On compte le bonus d\'un grand bâtiment resté vide, ou on lui retire aussi ses 4 PV.','Ses 4 PV imprimés comptent toujours. Le bonus, lui, demande un ouvrier dessus à la fin de la partie.']]},
+ p:[['On compte le bonus d\'un grand bâtiment resté vide, ou on lui retire aussi ses 4 PV.','Les 4 PV imprimés d\'un grand bâtiment comptent toujours. Son bonus, lui, demande un ouvrier dessus à la fin de la partie.']]},
 bonus:{t:'Forteresse, Douane, Palais du Gouverneur',l:'Trois bonus de plus, qui comptent trois choses différentes : vos ouvriers, vos jetons PV, vos bâtiments beiges.',
- p:[['Le Palais du Gouverneur compte tous les bâtiments, la Douane tous les PV.','C\'est faux : le Palais ne compte que les bâtiments beiges, lui compris ; la Douane, que les jetons PV gagnés pendant la partie.']]},
+ p:[['Le Palais du Gouverneur compte tous les bâtiments, la Douane tous les PV.','Le Palais ne compte que les bâtiments beiges, lui compris ; la Douane, que les jetons PV gagnés pendant la partie.']]},
 decompte:{t:'Le décompte',l:'Trois sources de PV, additionnées une fois le dernier tour terminé.'}
 },
 /* questions neuves, désignées dans STEPS par ['n', clé] */
@@ -1800,7 +1801,7 @@ const STEPS=[
 {id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
 {id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
-{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
+{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],cas:[['batisseur',0]],quiz:[['batisseur',0]]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
 {id:'tuile',b:2,pos:0,src:[['bat',[2,3,4]]],ref:[['bat',[0,1,6]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
 {id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
@@ -1914,13 +1915,13 @@ const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec=
 LABS.ps=suite('premier-tour',()=>PARC.ps,table,PS);
 /* ---------- domaine seul, navires, Maison de Commerce : dessins des consolidations 3 à 7 (largeur 340, lisibles sur téléphone) ---------- */
 /* e = {pes, pv:jetons PV, ouv:ouvriers, bar:[types], parc:[{g,w}], ville:[{id,w}] (grand bâtiment = 2 cases), note:[lignes HTML sous le dessin]} */
-function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${80}" cy="13" r="6" class="f-coin"/><text x="90" y="18" class="fts">× ${e.pes}</text>`;
- if(e.pv!=null)g+=`<text x="140" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${250+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
+function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${128}" cy="13" r="6" class="f-coin"/><text x="138" y="18" class="fts">× ${e.pes}</text>`;
+ if(e.pv!=null)g+=`<text x="172" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${268+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
  g+=`<text x="4" y="42" class="fts">${U.parc}</text>`;for(let j=0;j<12;j++){const x=4+(j%6)*33,y=48+Math.floor(j/6)*32,t=(e.parc||[])[j];g+=t?tuileT(x,y,t.g,t.w):`<rect x="${x}" y="${y}" width="28" height="28" rx="4" class="f-vide2"/>`}
  if(e.ouv!=null)g+=`<text x="210" y="${68}" class="fts">${U.ouvTot} : ${e.ouv}</text>`;
  g+=`<text x="4" y="130" class="fts">${U.ville}</text>`;let c=0;
  (e.ville||[]).forEach(t=>{const big=BI[t.id].kind==='large';if(big&&c%4===3)c++;const x=4+(c%4)*84,y=136+Math.floor(c/4)*34,w=big?162:78;
-  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+6}" y="${y+18}" style="font-size:11px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+w-14}" y="${y+18}" text-anchor="middle" style="font-size:10px" class="fts">${BI[t.id].vp}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+5}" y="${y+12}" style="font-size:10px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+5}" y="${y+23}" style="font-size:9px" class="fts">${BI[t.id].vp} ${U.pvC}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
  for(;c<12;c++){const x=4+(c%4)*84,y=136+Math.floor(c/4)*34;g+=`<rect x="${x}" y="${y}" width="78" height="28" rx="4" class="f-vide2"/>`}
  return `<figure class="fig planfig"><svg viewBox="0 0 340 242" role="img" aria-label="${U.domAlt}">${g}</svg></figure>${(e.note||[]).length?`<div class="sc-note">${e.note.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="small muted" style="margin:0 0 8px">${U.domLeg}</p>`}
 /* e = {ships:[[cales,type,barils]], pl:[{n:joueur, g:{type:n}, pv, cap}], act:joueur} */
@@ -1983,7 +1984,9 @@ finLab=function(id){const c=CH.find(x=>x.id===id);
  /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
  if(c&&DEFI[c.b]===id&&!(ST.rate&&ST.rate[id])){const ch=CH.filter(x=>x.b===c.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!ST.done[x.id])){ST.connu=ST.connu||{};ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
  finLab0(id);if(c)connu(c)};
-function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>(x.pieges||[]).map(y=>`<div class="piege"><b>${P.piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+/* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
+function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
+function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
 /* encarts placés sous l'introduction : raccourcis sur la première étape, défi d'entrée du chapitre, questions de retour */
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
@@ -2016,6 +2019,8 @@ if(!ST.vMat){const q=ST.q,mv=(a,b)=>{if(q[a]){q[b]=q[a]}else delete q[b];delete 
  ['marchand-seul','fin','grands','bonus','decompte-seul'].forEach(id=>delete q[id+':n0']);ST.vMat=1;saveST()}
 /* 02/12/2026 (Paul) : question « plantation de Café » de l'étape paysan réécrite (PARC.q.cafe : il faut aussi la Brûlerie de Café occupée) ; l'ancienne réponse est effacée une fois (ST.vCafe). */
 if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
+/* 02/12/2026 (Paul : deux calculs au plus par étape) : étape carrieres réduite à un cas et une question (Palais du Gouverneur et PARC.q.plafond retirés de l'étape, mini-jeu « Combien coûte ce bâtiment ? » retiré) ; réponses effacées une fois (ST.vCalc). */
+if(!ST.vCalc){delete ST.q['carrieres:q1'];delete ST.q['carrieres:q2'];ST.vCalc=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
@@ -2035,7 +2040,7 @@ function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const 
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur);if(av&&CH.indexOf(c)===CH.indexOf(av)+1&&av.part!==c.part&&!av.hp&&!c.hp){OUV.delete(av.part);FERM.add(av.part);FERM.delete(c.part);OUV.add(c.part)}ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
  let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:'Chapitre '+(PARTS.indexOf(c.part)+1)+' sur '+NB+' · '+c.part+' · étape '+rang(c)+' sur '+taille(c)}</div><h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
  ${c.hp&&!c.libre?`<p class="hpnote">Hors parcours : ce chapitre se lit le moment venu, boîte ouverte. Il ne compte pas dans la progression.</p>`:''}${encarts(c,i)}${RP.length?`<div class="rappel"><p class="rappel-t">Avant de continuer : vous vous souvenez ?</p><p class="rappel-p">Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${qBlock(RP,'n',c.id)}</div>`:''}
- ${c.rules.length?`<h2>Les points de règle</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ ${c.rules.length?`<h2>Les points de règle</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${brH(c.pieges||[])}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length)h+=`<h2>Mini-jeux</h2>${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length)h+=`<h2>Vérifiez que vous avez compris</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${pause(c)}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">Ouvrir l'aide-mémoire →</button>`}</div></section>`;
@@ -2094,13 +2099,13 @@ const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1),dep=CH.find(c=>c.i
 if(!CH.some(c=>c.id===h)){const t=LS.get('pr1897-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
  ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
  aide:{racine:()=>$('#aide'),entier:'.bcard',ignorer:'.filters2',onglet:n=>tab(n==='aide'?'aide':'learn')}};
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=33dd99516d" defer></script>
+<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Ravensburger ni alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Règles résumées d'après le livret de règles français.</footer>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>

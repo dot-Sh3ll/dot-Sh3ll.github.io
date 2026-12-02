@@ -152,6 +152,8 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .q .why{font-size:15px;margin-top:6px;color:var(--muted)}
 .pos{font-size:14px;color:var(--muted);margin:-4px 0 6px}.pos b{color:var(--ink)}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--laurel);background:color-mix(in srgb,var(--laurel) 12%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--laurel);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
 .piege{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:16px}
 .piege b{color:var(--bad)}.piege span{display:block;margin-top:4px}
 details.plus{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:16px 0;background:var(--surface)}
@@ -616,23 +618,6 @@ button.natb.sel small{color:inherit}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
 </style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=04722458">
-<!--/commun-->
-<style id="sitehead-css-imp">
-html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
-header.top{top:var(--sitehead-h)!important}
-@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
-.fpanel{top:calc(62px + var(--sitehead-h))!important}
-.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
-#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
-.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-@media (max-width:860px){main{padding-left:0!important}}
-header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
-</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -657,6 +642,23 @@ header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(
 </style>
 <script>try{var t=localStorage.getItem("imp-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!--/theme-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
+<!--/commun-->
+<style id="sitehead-css-imp">
+html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
+header.top{top:var(--sitehead-h)!important}
+@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
+.fpanel{top:calc(62px + var(--sitehead-h))!important}
+.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
+#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
+.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (max-width:860px){main{padding-left:0!important}}
+header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
+</style>
 </head>
 <body>
 <header class="sitehead">
@@ -687,10 +689,10 @@ header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(
    lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
 function lrmpElan(ch,nb){
   var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
-  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start.',c2:'You are finding your rhythm.',c3:'Three chapters already. Going well!',
-    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter.'}
-   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début.',c2:'Vous prenez le rythme.',c3:'Trois chapitres déjà. Ça avance bien !',
-    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre.'};
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! Going well!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Ça avance bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
   if(r<=0)return '';
   if(ch<=0)return T.z;
   if(r===1)return T.r1;
@@ -1063,75 +1065,75 @@ quiz:[
 const PARC={
 blocs:['Le cadre','Votre premier tour','Lire et résoudre une carte','Le Marché','Instabilités et Régions','La manche et la Gloire','La fin de partie'],
 pos:['Toute la partie','Au début de votre tour : l\'ordre','Ordre Activation, à tout moment','Fin de votre tour : le Nettoyage','Quand vous devez piocher','Quand vous jouez une carte','Ordre Activation ou Recherche','Fin de la manche : le Solstice','Fin de partie','Tout le tour','Toute la manche'],
-ui:{pos:'Dans le tour',piege:'Piège',ref:'Pour référence',non:'Pas tout à fait.',oui:'Exact.',revoir:'Revoir « {t} »',sit:'Que faites-vous ?',verif:'Vérifiez que vous avez compris',rappelT:'Avant de continuer : vous vous souvenez ?',rappelP:'Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.',
+ui:{br:"Bon réflexe",brs:"Bons réflexes",pos:'Dans le tour',piege:'Piège',ref:'Pour référence',non:'Pas tout à fait.',oui:'Exact.',revoir:'Revoir « {t} »',sit:'Que faites-vous ?',verif:'Vérifiez que vous avez compris',rappelT:'Avant de continuer : vous vous souvenez ?',rappelP:'Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.',
  fait:'✓ Étape terminée.',etape:'Chapitre {c} sur {nc} · {p} · étape {e} sur {ne}',hp:'Hors parcours',hpNote:'Hors parcours : cette étape se lit le moment venu, boîte ouverte. Elle ne compte pas dans la progression.',
  prog:'{n} chapitre{s} terminé{s} sur {t}',prec:'Étape précédente',suiv:'Étape suivante',finP:'Hors parcours : installer une partie',aideB:'Ouvrir l\'aide-mémoire',menuO:'Afficher le sommaire',menuF:'Masquer le sommaire',
- defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses pièges à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses pièges, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',
+ defiT:'Vous connaissez déjà ?',defiP:'Essayez « {t} ». Réussi du premier coup, ce chapitre est tenu pour connu : il ne vous restera que ses bons réflexes à lire.',defiB:'Essayer',connuT:'Chapitre tenu pour connu. Ses bons réflexes, à lire quand même :',pause:'Fin du chapitre « {b} ». C\'est un bon endroit pour s\'arrêter : reprendre demain fixe mieux que tout enchaîner.',jouer:'Vous êtes au bout du parcours. Jouez une première partie dans les jours qui viennent : c\'est elle qui fixera le reste.',retT:'Vous revenez : trois questions avant de reprendre',retP:'Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l\'étape.',retPasser:'Passer',entreeT:'Vous avez déjà joué à ce jeu ?',entreeP:'Deux raccourcis, sans refaire tout le parcours.',
  hpIt:'Installer une partie',hpI:'La mise en place, à suivre boîte ouverte, et ce qu\'il faut savoir du livret.',hpPt:'Variantes et solo',hpP:'Les variantes et la partie solo contre la C.I.V., à lire le moment venu.'},
 e:{
 but:{t:'Le but du jeu et les deux fins',l:'Vous dirigez une nation : un paquet de cartes qui grossit et se transforme. Deux fins possibles, à garder en tête dès maintenant ; leur détail viendra au dernier chapitre.'},
 ressources:{t:'Vos ressources et vos jetons',l:'Deux choses à connaître avant votre premier tour : vos trois ressources, et les jetons posés sur votre carte État.',
- p:[['On paie des Matériaux avec de la Population.','C\'est faux : seul le Progrès remplace une autre ressource, 1 Progrès pour 1 Population ou pour 2 Matériaux, sans rendu de monnaie.'],
-    ['On dépense les ressources posées sur une carte.','C\'est faux : posée sur une carte, une ressource ne se dépense pas, ne se déplace pas et ne compte pas au score, sauf si une carte dit le contraire.']]},
+ p:[['On paie des Matériaux avec de la Population.','Seul le Progrès remplace une autre ressource, 1 Progrès pour 1 Population ou pour 2 Matériaux, sans rendu de monnaie.'],
+    ['On dépense les ressources posées sur une carte.','Posée sur une carte, une ressource ne se dépense pas, ne se déplace pas et ne compte pas au score, sauf si une carte dit le contraire.']]},
 ordres:{t:'Trois ordres',l:'Chaque tour commence par un choix : un seul ordre parmi trois. Presque toujours, ce sera Activation.',
- p:[['On fait des Actions pendant une Recherche ou une Pacification.','C\'est faux : ces deux ordres prennent tout le tour, sans Action ni capacité Épuiser. Seules les capacités Passif restent actives.']]},
+ p:[['On fait des Actions pendant une Recherche ou une Pacification.','Les ordres Recherche et Pacification prennent tout le tour, sans Action ni capacité Épuiser. Seules les capacités Passif restent actives.']]},
 'tour-montre':{t:'Un tour complet, montré',l:'Avant le détail des règles, voici un tour entier des Scythes, de l\'ordre au Nettoyage. Chaque geste reviendra dans les étapes suivantes.'},
 jouer:{t:'Faire une Action, jouer une carte',l:'Une Action, c\'est le plus souvent jouer une carte de votre main. Certaines cartes restent ensuite devant vous.'},
 epuiser:{t:'Épuiser',l:'Vos cartes restées en jeu ont souvent une capacité Épuiser. Un jeton par carte et par tour.',
- p:[['On garde pour plus tard une capacité « lorsque… ».','C\'est faux : elle répond à un événement et se résout juste après la phrase qui l\'a déclenchée, pas plus tard.'],
-    ['On Épuise deux fois la même carte dans le tour.','C\'est faux : un seul jeton Épuisé par carte, et seulement si un jeton vous reste sur votre carte État.']]},
+ p:[['On garde pour plus tard une capacité « lorsque… ».','Une capacité « lorsque… » répond à un événement et se résout juste après la phrase qui l\'a déclenchée, pas plus tard.'],
+    ['On Épuise deux fois la même carte dans le tour.','Un seul jeton Épuisé par carte, et seulement si un jeton vous reste sur votre carte État.']]},
 gagner:{t:'Gagner des cartes',l:'Votre nation grandit par les cartes que vous gagnez. Deux verbes reviennent sans cesse : Acquérir et Innover.'},
 nettoyage:{t:'Le Nettoyage',l:'Chaque tour finit par un Nettoyage en quatre étapes. Rien sur la table ne vous le rappelle.',
- p:[['On prend le Progrès du Nettoyage dans sa réserve, ou on l\'oublie.','C\'est faux : il vient du stock, et vous le posez sur une carte du Marché à chaque Nettoyage.'],
-    ['Comme dans d\'autres jeux, on redescend à 5 cartes.','Pas ici : si vous avez 5 cartes ou plus, vous ne piochez pas, et rien ne vous oblige à défausser.']]},
+ p:[['On prend le Progrès du Nettoyage dans sa réserve, ou on l\'oublie.','Le Progrès du Nettoyage vient du stock, et vous le posez sur une carte du Marché à chaque Nettoyage.'],
+    ['Comme dans d\'autres jeux, on redescend à 5 cartes.','Au Nettoyage, si vous avez 5 cartes ou plus, vous ne piochez pas, et rien ne vous oblige à défausser.']]},
 melanger:{t:'Mélanger et faire évoluer sa nation',l:'Quand votre deck est vide et que vous devez piocher, vous mélangez votre défausse. C\'est à ce moment que votre nation évolue.',
  p:[['On mélange sa défausse sans rien y ajouter, ou on ajoute deux cartes.','Avant de mélanger, vous pouvez ajouter une seule carte par tour, et il faut un jeton Épuisé disponible, posé comme témoin.'],
-    ['Un effet « Piochez, si possible » déclenche un mélange.','C\'est faux : deck vide, vous ne piochez pas, tout simplement.'],
+    ['Un effet « Piochez, si possible » déclenche un mélange.','« Piochez, si possible » ne déclenche jamais de mélange : deck vide, vous ne piochez pas, tout simplement.'],
     ['On oublie de retourner sa carte État quand l\'Avènement arrive.','L\'Avènement dans votre défausse : retournez votre carte État, vous voilà Empire.']]},
 'premier-tour':{t:'Votre premier tour, seul',l:'Le tour des Scythes, à vous de le jouer, sans guidage : aucun message ne vous dit si un geste est juste avant le bilan.'},
 lire:{t:'Lire une carte',l:'Tout ce qu\'une carte fait est écrit dessus. Encore faut-il savoir où regarder.',
- p:[['On joue une carte Empire en étant encore Barbare.','C\'est faux : l\'icône d\'État limite le jeu depuis votre main. Vous pouvez quand même l\'Acquérir ou l\'Innover.'],
-    ['Devenu Empire, on n\'utilise plus ses cartes Barbares en jeu.','C\'est faux : déjà en jeu, une carte Barbare garde sa capacité Épuiser.']]},
+ p:[['On joue une carte Empire en étant encore Barbare.','L\'icône d\'État limite seulement le jeu depuis votre main : Barbare, vous pouvez quand même Acquérir ou Innover une carte Empire.'],
+    ['Devenu Empire, on n\'utilise plus ses cartes Barbares en jeu.','Déjà en jeu, une carte Barbare garde sa capacité Épuiser, même une fois que vous êtes Empire.']]},
 phrases:{t:'Phrase par phrase, autant que possible',l:'Les cartes se lisent au pied de la lettre. Quatre principes pour savoir ce que vous devez faire.',
  p:[['On traite tout le texte comme facultatif, ou tout comme obligatoire.','Seul ce qui suit le verbe « pouvoir » est facultatif ; tout le reste est obligatoire, autant que possible.']]},
 couts:{t:'Les coûts',l:'Ce qui précède « pour » est un coût, et un coût ne se paie jamais à moitié.',
- p:[['On joue une carte en ne payant qu\'une partie de son coût.','C\'est faux : un coût obligatoire se règle en entier, sinon vous ne jouez pas la carte.']]},
+ p:[['On joue une carte en ne payant qu\'une partie de son coût.','Un coût obligatoire se règle en entier, sinon vous ne jouez pas la carte.']]},
 choisir:{t:'Choisir, tous les joueurs, Attaques',l:'Trois mentions à savoir lire sur une carte : « Choisir » (vous résolvez une seule option), « tous les joueurs » (vous compris) et l\'icône d\'Attaque (tous les autres joueurs).',
- p:[['On se croit exclu de « tous les joueurs ».','C\'est faux : « tous les joueurs » vous inclut ; seul « tous les autres joueurs » vous exclut.'],
-    ['On résout deux options d\'un Choisir.','C\'est faux : vous en résolvez une seule ; si elle demande un paiement impossible, vous devez en choisir une autre.']]},
+ p:[['On se croit exclu de « tous les joueurs ».','« Tous les joueurs » vous inclut ; seul « tous les autres joueurs » vous exclut.'],
+    ['On résout deux options d\'un Choisir.','Dans un Choisir, vous résolvez une seule option ; si elle demande un paiement impossible, vous devez en choisir une autre.']]},
 gratuite:{t:'Action gratuite, gagner une Action',l:'Deux exceptions au compte de vos 3 jetons Action.',
- p:[['Une Action gratuite ne coûte rien.','C\'est faux : elle ne coûte pas de jeton Action, mais les coûts écrits sur la carte restent dus.']]},
+ p:[['Une Action gratuite ne coûte rien.','Une Action gratuite ne coûte pas de jeton Action, mais les coûts écrits sur la carte restent dus.']]},
 'resoudre-seul':{t:'Résoudre, seul',l:'Six textes de carte, sans guidage. Pour chacun, dites ce que la règle impose.'},
 acquerir:{t:'Acquérir',l:'Acquérir, c\'est prendre une carte visible du Marché, avec tout ce qui va avec.',
- p:[['On Acquiert une carte sans prendre l\'Instabilité glissée dessous.','C\'est faux : Acquérir donne la carte, ses ressources et son Instabilité. Pour l\'éviter, il faut Innover.']]},
+ p:[['On Acquiert une carte sans prendre l\'Instabilité glissée dessous.','Acquérir donne la carte, ses ressources et son Instabilité. Pour éviter l\'Instabilité, il faut Innover.']]},
 innover:{t:'Innover',l:'Innover évite l\'Instabilité, et permet de piocher une carte face cachée.',
- p:[['On Innove une Renommée avec l\'ordre Recherche.','C\'est faux : la Recherche Innove une carte Région, une carte Tradition, une carte Civilisé ou une carte Vassal, jamais une Renommée.']]},
+ p:[['On Innove une Renommée avec l\'ordre Recherche.','La Recherche Innove une carte Région, une carte Tradition, une carte Civilisé ou une carte Vassal, jamais une Renommée.']]},
 'pioche-vide':{t:'Quand la pioche est vide',l:'Les cartes Vassal n\'ont pas de pioche, et une pioche peut s\'épuiser. La règle de la fouille.',
- p:[['On fouille la pioche Principale dès qu\'aucune carte visible ne convient.','C\'est faux : seulement si la pioche de la catégorie est vide, ou pour une carte Vassal.']]},
+ p:[['On fouille la pioche Principale dès qu\'aucune carte visible ne convient.','On ne fouille la pioche Principale que si la pioche de la catégorie est vide, ou pour une carte Vassal.']]},
 remplacer:{t:'Le Marché se complète',l:'Le Marché compte toujours cinq cartes. Tout emplacement vidé est rempli aussitôt.'},
 'marche-seul':{t:'Le Marché, seul',l:'Six décisions sur un Marché dessiné, sans guidage.'},
 instabilites:{t:'Se défaire des Instabilités',l:'Les Instabilités encombrent votre deck. Trois façons de vous en débarrasser.',
- p:[['On joue une Instabilité gratuitement.','C\'est faux : il faut une Action, puis 3 Matériaux, ou 1 Population, ou 2 cartes défaussées.'],
-    ['On prend la dernière Instabilité de la pile sans y penser.','La prendre déclenche l\'Effondrement : la partie s\'arrête aussitôt.']]},
+ p:[['On joue une Instabilité gratuitement.','Jouer une Instabilité demande une Action, puis 3 Matériaux, ou 1 Population, ou 2 cartes défaussées.'],
+    ['On prend la dernière Instabilité de la pile sans y penser.','Prendre la dernière Instabilité de la pile déclenche l\'Effondrement : la partie s\'arrête aussitôt.']]},
 abandonner:{t:'Abandonner et Rappeler',l:'Vos cartes Région restent en jeu. Deux verbes les en font sortir.',
- p:[['On perd les ressources et la carte Réservée d\'une carte Région Abandonnée.','C\'est faux : les ressources reviennent dans votre réserve, et la carte Réservée suit la carte Région.']]},
+ p:[['On perd les ressources et la carte Réservée d\'une carte Région Abandonnée.','Carte Région Abandonnée : ses ressources reviennent dans votre réserve, et la carte Réservée suit la carte Région.']]},
 reserver:{t:'Réserver',l:'Une façon d\'alléger votre deck : glisser une carte sous une autre.',
  p:[['On oublie de compter une carte Réservée, ou on la joue.','Une carte Réservée n\'est plus en jeu : on ne la joue pas. Mais elle compte au score.']]},
 histoire:{t:'L\'Histoire',l:'Certaines cartes quittent le jeu pour de bon, sans perdre leurs points.'},
 'zone-seul':{t:'Instabilités et Régions, seul',l:'Six décisions sur votre zone de jeu, sans guidage.'},
 solstice:{t:'Le Solstice',l:'Le Solstice ferme chaque manche, quand le dernier joueur a fini son tour.',
- p:[['On Épuise pendant le Solstice.','C\'est faux : pendant le Solstice, ni Action ni capacité Épuiser. Seules les capacités Passif restent actives.'],
-    ['On résout ses effets Solstice dans l\'ordre où ils sont posés.','C\'est faux : quand vous avez plusieurs effets Solstice, vous décidez de leur ordre.']]},
+ p:[['On Épuise pendant le Solstice.','Pendant le Solstice, ni Action ni capacité Épuiser. Seules les capacités Passif restent actives.'],
+    ['On résout ses effets Solstice dans l\'ordre où ils sont posés.','Quand vous avez plusieurs effets Solstice, vous décidez de leur ordre.']]},
 familles:{t:'Épuiser, Passif, Solstice',l:'Trois sortes d\'effets durables, qui se distinguent par le moment où ils agissent.'},
 gloire:{t:'Gloire et Renommée',l:'Les cartes Renommée sont celles qui valent le plus de points de victoire. La carte Gloire vous permet d\'Abandonner trois cartes Région pour obtenir une carte Renommée.'},
 roi:{t:'Le Roi des rois',l:'La carte tout en bas de la pioche Renommée. On ne la gagne pas : on la résout, une seule fois par joueur.'},
 'manche-seule':{t:'Une manche, seul',l:'Du dernier tour de la manche au Solstice, puis la Gloire : six décisions sans guidage.'},
 decompte:{t:'Le Décompte',l:'La fin normale : quatre déclencheurs, puis encore un peu de jeu.',
- p:[['On arrête la partie dès que le Décompte est déclenché.','C\'est faux : on termine la manche en cours, Solstice compris, puis on joue une manche complète, Solstice compris.']]},
+ p:[['On arrête la partie dès que le Décompte est déclenché.','Décompte déclenché : on termine la manche en cours, Solstice compris, puis on joue une manche complète, Solstice compris.']]},
 effondrement:{t:'L\'Effondrement',l:'La fin brutale : quand la pile Instabilités est vide.',
- p:[['On finit la manche après un Effondrement.','C\'est faux : la partie s\'arrête à l\'instant, même si un Décompte était déjà lancé.']]},
+ p:[['On finit la manche après un Effondrement.','Après un Effondrement, la partie s\'arrête à l\'instant, même si un Décompte était déjà lancé.']]},
 compter:{t:'Compter ses points',l:'Quatre sortes de points, et quelques règles de compte.',
- p:[['Une carte à étoile rapporte tout ce que dit son texte.','C\'est faux : une valeur variable est plafonnée à 10 points par carte, Puissance comprise.'],
+ p:[['Une carte à étoile rapporte tout ce que dit son texte.','Une valeur variable est plafonnée à 10 points par carte, Puissance comprise.'],
     ['On oublie le Progrès de sa réserve, ou on compte celui posé sur des cartes.','Chaque Progrès de votre réserve vaut 1 point. Posé sur une carte, il ne compte pas.']]},
 'decompte-seul':{t:'La fin de partie, seul',l:'Six moments de fin de partie, sans guidage.'},
 epreuve:{t:'Dernière épreuve : une manche, sans aide',l:'Dix moments d\'une manche à deux joueurs, avec des cas que vous n\'avez pas encore vus. L\'aide-mémoire est autorisé, comme à la table.'}
@@ -1697,7 +1699,9 @@ IMP=(()=>{
   if(s&&DEFI[s.b]===id&&!(store.rate&&store.rate[id])){const ch=steps.filter(x=>x.b===s.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!store.done[x.id])){store.connu=store.connu||{};store.connu[s.b]=1;ch.forEach(x=>store.done[x.id]=1)}}
   store.fin[id]=1;save();check(s);connu(s)}
  function rate(id){store.rate=store.rate||{};store.rate[id]=1;save()}
- function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges.map(y=>`<div class="piege"><b>${U().piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+/* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
+function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
+ function connu(s){const z=$('#s-'+s.id+' .connubox');if(!z)return;z.innerHTML=store.connu&&store.connu[s.b]&&DEFI[s.b]===s.id?`<div class="rappel"><p class="rappel-t">${U().connuT}</p>${steps.filter(x=>x.b===s.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
  /* ---------- rappel à l'ouverture d'une étape : une seule question (demande de Paul, 02/12/2026), de l'étape lue 3 étapes plus tôt, à défaut 5 ---------- */
  /* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs ; réponses rangées sous la lettre n, pour ne pas reprendre celles des anciennes questions (lettre r) */
  const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
@@ -1715,7 +1719,7 @@ IMP=(()=>{
    const eb=s.hp?s.part:P.etape.replace('{c}',PARC.blocs.indexOf(s.part)+1).replace('{nc}',NB).replace('{p}',s.part).replace('{e}',ip+1).replace('{ne}',steps.filter(x=>x.part===s.part).length);
    let h=`<div class="eyebrow">${eb}</div><h1>${s.t}</h1>${s.posT?`<p class="pos"><b>${P.pos}</b> ${s.posT}</p>`:''}<p class="lead">${s.lead}</p>${s.hp===1?`<p class="hpnote">${P.hpNote}</p>`:''}${encarts(s,i)}<div class="retourbox"></div>`;
    if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'n')}</div>`;
-   h+=`<div class="frags">${s.html}</div>${s.pieges.map(x=>`<div class="piege"><b>${P.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}`;
+   h+=`<div class="frags">${s.html}</div>${brH(s.pieges||[])}`;
    if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
    if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
    if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;
@@ -3528,7 +3532,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=33dd99516d" defer></script>
+<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← Toutes les aides de jeu</a>

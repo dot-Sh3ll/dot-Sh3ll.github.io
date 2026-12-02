@@ -19,12 +19,12 @@
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{
     epreuve:['Did this tutorial help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
-    fin:'Well done, tutorial finished \uD83D\uDD25<br>Was it useful?',
+    fin:'Well done! Tutorial finished \uD83D\uDD25<br>Was it useful?',
     partie:['Did this companion help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
     don:'Buy me a coffee', gratuit:'This tool is free.'
   }:{
     epreuve:['Ce tutoriel vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
-    fin:'Bravo, tutoriel terminé \uD83D\uDD25<br>Il vous a été utile ?',
+    fin:'Bravo ! Tutoriel terminé \uD83D\uDD25<br>Il vous a été utile ?',
     partie:['Ce compagnon vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} chez Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} chez Ludum',
     affilie:'Lien affilié : en achetant par ce lien, vous soutenez mon travail. Ludum me reverse une commission sur votre achat.'

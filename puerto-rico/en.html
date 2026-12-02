@@ -127,6 +127,8 @@ section.ch.on{display:block}
 .rappel-p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
 .revoir{margin:6px 0 0;display:block;font-size:14.5px}
 .pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--ok);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
 .piege{border:1px solid var(--line);border-left:4px solid var(--terra);background:var(--terra-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
 .piege b:first-child{color:var(--terra)}.piege span{display:block;margin-top:3px;font-weight:600}
 details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
@@ -367,7 +369,7 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=04722458">
+<link rel="stylesheet" href="../commun/composants.css?v=8029a93d">
 <!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -413,10 +415,10 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
    lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
 function lrmpElan(ch,nb){
   var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
-  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start.',c2:'You are finding your rhythm.',c3:'Three chapters already. Going well!',
-    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter.'}
-   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début.',c2:'Vous prenez le rythme.',c3:'Trois chapitres déjà. Ça avance bien !',
-    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre.'};
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! Going well!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Ça avance bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
   if(r<=0)return '';
   if(ch<=0)return T.z;
   if(r===1)return T.r1;
@@ -1323,8 +1325,8 @@ init(r){let S,sc=0;
 const PARC={
 blocs:['The frame','Your first round','Building','Trading','Shipping','Commercial Buildings','Large Buildings and the end'],
 pos:['Whole game','When you choose a role','Planting phase','Recruitment phase','Recruitment phase, at the end','Production phase','End of the round','Build phase','Trade phase','Trade phase, at the end','Shipment phase, each time you load','Shipment phase, at the end','Game end','Whole round','Planting and Build phases','Production and Shipment phases'],
-ui:{defiT:'Already know this?',defiP:'Try "{t}". Succeed at the first attempt and this chapter counts as known: only its pitfalls will be left to read.',defiB:'Try it',connuT:'Chapter counted as known. Its pitfalls, worth reading anyway:',pause:'End of the chapter "{b}". A good place to stop: coming back tomorrow fixes things better than doing it all in one go.',jouer:'You have reached the end of the path. Play a first game in the coming days: that is what will fix the rest.',retT:'Welcome back: three questions before you carry on',retP:'They cover steps you have completed. A mistake offers to review the step.',retPasser:'Skip',entreeT:'Have you played this game before?',entreeP:'Two shortcuts, without redoing the whole path.',pos:'In the round',piege:'Pitfall',ref:'For reference',nonRegle:'Not quite.'},
-tb:{vous:'Your Island',jetons:'VP chips',ouvTot:'Workers',domAlt:'Your Island: coins, Countryside and City, each Building with its printed VP',domLeg:'Each Building shows its printed VP on the right; brown dot: it is occupied. The Building concerned is outlined.',
+ui:{br:"Good habit",brs:"Good habits",defiT:'Already know this?',defiP:'Try "{t}". Succeed at the first attempt and this chapter counts as known: only its good habits will be left to read.',defiB:'Try it',connuT:'Chapter counted as known. Its good habits, worth reading anyway:',pause:'End of the chapter "{b}". A good place to stop: coming back tomorrow fixes things better than doing it all in one go.',jouer:'You have reached the end of the path. Play a first game in the coming days: that is what will fix the rest.',retT:'Welcome back: three questions before you carry on',retP:'They cover steps you have completed. A mistake offers to review the step.',retPasser:'Skip',entreeT:'Have you played this game before?',entreeP:'Two shortcuts, without redoing the whole path.',pos:'In the round',piege:'Pitfall',ref:'For reference',nonRegle:'Not quite.'},
+tb:{pvC:'VP',vous:'Your Island',jetons:'VP chips',ouvTot:'Workers',domAlt:'Your Island: coins, Countryside and City, each Building with its printed VP',domLeg:'Each Building shows its printed VP on the right; brown dot: it is occupied. The Building concerned is outlined.',
  cales:'{n} holds',plein:'full',vide:'empty',gm:{c:'Corn',f:'Fruit',s:'Sugar',t:'Tobacco',k:'Coffee'},pv:'VP',flotteAlt:'The three ships and their cargo, then each player\'s barrels and VP',flotteLeg:'At the top, the ships and their holds; below, each player\'s barrels and VP. The player loading is outlined.',
  maison:'Trading House',maisonAlt:'The Trading House and its 4 spaces, then each player\'s barrels, Buildings and coins',maisonLeg:'At the top, the 4 spaces of the Trading House; below, each player\'s barrels, useful Buildings and coins. The player selling is outlined.',
  bat:{smk:'Small Market',lmk:'Large Market',har:'Harbor',tob:'Tobacco St.',res:'Residence',frt:'Fortress',cth:'City Hall',hac:'Hacienda',byd:'Builders Yard',sch:'School',off:'Office',fac:'Factory',wha:'Wharf',lsm:'L. Sugar Mill',ssm:'S. Sugar Mill',swh:'S. Warehouse',lwh:'L. Warehouse',sfw:'S. Fruit W.',lfw:'L. Fruit W.',cof:'Coffee R.',hos:'Hospital'},roles:{pla:'Planter',bat:'Builder',rec:'Recruiter',art:'Craftsman',neg:'Trader',cap:'Captain'},rdef:{pla:['Each player takes 1 face-up Estate.','A Quarry instead of an Estate.'],bat:['Each player may buy 1 Building.','−1 coin.'],rec:['The Work Register is shared out 1 by 1 from the Recruiter; place and rearrange workers.','+1 worker from the supply.'],art:['Everyone produces.','+1 barrel of a Good produced.'],neg:['Each player may sell 1 barrel.','+1 coin.'],cap:['Mandatory loading, in rotation, 1 type per turn.','+1 VP once per phase.']},rAct:'Action for everyone',rPriv:'Privilege',rPris:'Taken by',rPeso:'coin on it',rPesos:'coins on it',reg:'Work Register',vis:'Face-up Estates',gov:'Governor',parc:'Countryside',ville:'City',portrait:'Portrait',
@@ -1414,61 +1416,60 @@ but:{t:'Object of the game',l:'You run a farm: you plant, recruit and produce, t
 domaine:{t:'Your Island',l:'Your Island board has two areas: the Countryside at the top, the City at the bottom. What matters are the semicircles: a tile only works if a worker stands on it.'},
 tour:{t:'Choosing a role',l:'In each phase, one player chooses a role. Everyone performs that role\'s action, but the player who chose it acts first, and only they get the advantage.'},
 paysan:{t:'The Planter',l:'The Planter develops the Countryside: a new Estate for everyone, and a Quarry for the player who chose it, if they want one.',
- p:[['People place their new Estate and expect it to produce at once.','Wrong: the tile arrives without a worker and only produces once occupied, after a Recruitment phase.'],
-    ['Everyone helps themselves to the Quarry stack.','Wrong: only the Planter may take a Quarry, thanks to the advantage. Others need an occupied Builders Yard.']]},
+ p:[['People place their new Estate and expect it to produce at once.','A new Estate arrives without a worker: it only produces once occupied, after a Recruitment phase.'],
+    ['Everyone helps themselves to the Quarry stack.','Only the Planter may take a Quarry, thanks to the advantage. Others need an occupied Builders Yard.']]},
 recruteur:{t:'The Recruiter: receiving and placing workers',l:'This is the only time your workers arrive and move. The Work Register is shared out one worker at a time, then everyone places theirs.',
- p:[['People take the advantage worker from the Work Register.','Wrong: it comes from the supply, before the share-out. The Work Register is then shared among everyone, starting with the Recruiter.'],
-    ['In many worker-placement games, you move your workers whenever you like.','Not here: workers are placed and moved only in the Recruitment phase. For the rest of the round, they stay put.'],
-    ['People leave a worker on the Portrait "for later".','Wrong: a worker goes onto the Portrait only if there is no empty semicircle left on your Island.']]},
+ p:[['People take the advantage worker from the Work Register.','The advantage worker comes from the supply, before the share-out. The Work Register is then shared among everyone, starting with the Recruiter.'],
+    ['In many worker-placement games, you move your workers whenever you like.','Workers are placed and moved only in the Recruitment phase. For the rest of the round, they stay put.'],
+    ['People leave a worker on the Portrait "for later".','A worker goes onto the Portrait only if there is no empty semicircle left on your Island.']]},
 registre:{t:'Refilling the Work Register',l:'Once everyone has placed their workers, the Recruiter refills the Work Register for next time. Nothing on the table reminds you.',
- p:[['People forget to refill the Work Register, or count the empty semicircles of Estates.','Only the empty semicircles on Buildings count, across all players, with at least as many workers as players.']]},
+ p:[['People forget to refill the Work Register, or count the empty semicircles of Estates.','To refill the Work Register, only the empty semicircles on Buildings count, across all players, with at least as many workers as players.']]},
 producteur:{t:'The Craftsman',l:'Everyone produces. For almost every Good, you need both the Estate and the Building that processes it, both occupied.',
- p:[['People count one barrel per occupied Estate, Building or not.','Wrong, except for Corn: Fruit, Sugar, Tobacco and Coffee also need an occupied space in the Production Building of the same type. A Building that is built but empty produces nothing.'],
+ p:[['People count one barrel per occupied Estate, Building or not.','Only Corn is produced without a Building: Fruit, Sugar, Tobacco and Coffee also need an occupied space in the Production Building of the same type. A Building that is built but empty produces nothing.'],
     ['People produce as much as they have occupied Estates.','Each worker in a Production Building processes 1 barrel: you produce the smaller of the two numbers, occupied Estates or occupied spaces.'],
-    ['The Craftsman picks the bonus barrel from any Good.','Wrong: they take 1 barrel of a Good they produced during this phase, once everyone has produced.']]},
+    ['The Craftsman picks the bonus barrel from any Good.','The Craftsman\'s bonus barrel: 1 barrel of a Good they produced during this phase, once everyone has produced.']]},
 'fin-du-tour':{t:'The end of the round',l:'Once everyone has chosen a role, the round ends. Two steps that nothing reminds you of prepare the next one.',
  p:[['People forget the coins on roles nobody took.','The Governor places 1 coin from the Bank on each role not chosen. These coins pile up from round to round.'],
-    ['People only take a role if they can perform its action.','Wrong: the action is optional, except the Captain\'s. You may take a role for its coins, or to keep its phase from the others.']]},
+    ['People only take a role if they can perform its action.','A role\'s action is optional, except the Captain\'s. You may take a role for its coins, or to keep its phase from the others.']]},
 batisseur:{t:'The Builder',l:'Everyone may buy one Building and place it in their City. The player who chose the Builder pays 1 coin less.',
- p:[['People buy a Building they already own, to stack its effect.','Wrong: you never own the same Building twice.']]},
+ p:[['People buy a Building they already own, to stack its effect.','You never own the same Building twice.']]},
 carrieres:{t:'Quarries lower the price',l:'Each occupied Quarry takes 1 coin off a Building\'s price, up to a cap set by the Building\'s section on the board.',
- p:[['People subtract all their occupied Quarries from the price.','Wrong: the cap depends on the Building\'s section: 1 Quarry in the top section, 2 in the second, 3 in the third, 4 for Large Buildings.'],
-    ['With enough discounts, the Bank pays you.','Wrong: a Building never costs less than 0.']]},
+ p:[['People subtract all their occupied Quarries from the price.','The number of Quarries that reduce the price is capped by the Building\'s section: 1 Quarry in the top section, 2 in the second, 3 in the third, 4 for Large Buildings.']]},
 ville:{t:'A full City and Large Buildings',l:'Your City has 12 spaces. A Large Building takes two, and a full City ends your purchases… and the game.',
- p:[['The Builder expects the advantage even without building.','Wrong: if they buy nothing, they get nothing.'],
-    ['People place a Large Building on the last free space.','Wrong: it needs 2 adjacent free spaces. You may move your Buildings to free them, never remove any.']]},
+ p:[['The Builder expects the advantage even without building.','A Builder who buys nothing does not get the advantage.'],
+    ['People place a Large Building on the last free space.','A Large Building needs 2 adjacent free spaces. You may move your Buildings to free them, never remove any.']]},
 tuile:{t:'What a Building tile tells you',l:'Each tile shows its cost, its VP and its semicircles. Commercial Buildings change a rule; Production Buildings process a crop.',
- p:[['People do not count the VP of a Building left without a worker.','Wrong: printed VP always count, occupied or not. Only the bonus of Large Buildings needs a worker.']]},
+ p:[['People do not count the VP of a Building left without a worker.','A Building\'s printed VP always count, occupied or not. Only the bonus of Large Buildings needs a worker.']]},
 marchand:{t:'The Trader',l:'Everyone may sell one barrel to the Trading House, for coins. The Trader earns 1 coin more.'},
 maison:{t:'The Trading House',l:'The Trading House has only 4 spaces and refuses duplicates. It is only emptied when full.',
- p:[['People sell a barrel of a type already in the Trading House.','Forbidden, except for a player with an occupied Office.'],
-    ['People empty the Trading House at the end of every Trade phase.','Wrong: the Trader only empties it when it is full. Otherwise its barrels stay and block their type for next time.']]},
+ p:[['People sell a barrel of a type already in the Trading House.','You cannot sell a barrel of a type already in the Trading House, unless you have an occupied Office.'],
+    ['People empty the Trading House at the end of every Trade phase.','The Trader only empties the Trading House when it is full. Otherwise its barrels stay and block their type for next time.']]},
 aventurier:{t:'The Adventurer',l:'The only role with no action: it brings one coin to the player who takes it, and nothing to the others.'},
 capitaine:{t:'The Captain: loading',l:'Players load their barrels onto ships for VP, and it goes around the table as long as someone can load. Nothing here is optional.',
- p:[['People keep their barrels to sell later instead of loading.','Wrong: if you can load, you must load. You only choose the type, among those that can be loaded.'],
-    ['People load part of their barrels, or two types at once.','Wrong: each time you load, one type only, and as many barrels of that type as possible.'],
-    ['The Captain takes the bonus VP at every load.','Wrong: 1 extra VP only once in the phase, if they loaded at least 1 barrel.']]},
+ p:[['People keep their barrels to sell later instead of loading.','If you can load, you must load. You only choose the type, among those that can be loaded.'],
+    ['People load part of their barrels, or two types at once.','Each time you load: one type only, and as many barrels of that type as possible.'],
+    ['The Captain takes the bonus VP at every load.','The Captain gains 1 extra VP only once in the phase, if they loaded at least 1 barrel.']]},
 navires:{t:'Which ship?',l:'Each ship carries one type only, and each type has only one ship. Choosing a ship follows a precise rule.',
- p:[['The Tobacco ship is full: people start another ship for Tobacco.','Wrong: no two ships ever carry the same type, even when the first one is full.'],
-    ['People take any empty ship they like, or always the largest.','Wrong: you take the empty ship that lets you load the most barrels. If they allow the same number, you choose.']]},
+ p:[['The Tobacco ship is full: people start another ship for Tobacco.','No two ships ever carry the same type, even when the first one is full.'],
+    ['People take any empty ship they like, or always the largest.','You take the empty ship that lets you load the most barrels. If they allow the same number, you choose.']]},
 stocker:{t:'End of the phase: keeping a barrel',l:'Once nobody can load anymore, everyone keeps almost nothing, and only full ships are emptied.',
  p:[['People keep one barrel of each type, or empty every ship.','Everyone keeps only 1 barrel in total; the rest goes back to the supply. Only full ships are emptied: the others keep their cargo and their type.']]},
 entrepots:{t:'Warehouses',l:'The Small and Large Warehouses let you keep whole types, on top of the usual barrel.',
- p:[['With a Warehouse, people keep their barrels instead of loading them.','Wrong: you load first, like everyone; the Warehouse only works at the end of the phase.']]},
+ p:[['With a Warehouse, people keep their barrels instead of loading them.','Even with a Warehouse, you load first, like everyone; the Warehouse only works at the end of the phase.']]},
 hacienda:{t:'The Hacienda and the Builders Yard',l:'Two Buildings for the Planting phase: an extra Estate for one, a Quarry for everyone for the other.',
- p:[['With the Hacienda and the Builders Yard, people take two Quarries.','Wrong: the Hacienda always gives a face-down Estate. The Builders Yard only applies to your normal action.']]},
+ p:[['With the Hacienda and the Builders Yard, people take two Quarries.','The Hacienda always gives a face-down Estate. The Builders Yard only applies to your normal action.']]},
 'ouvrier-offert':{t:'A free worker: Hospital and School',l:'These two Buildings work the same way: a worker arrives with the tile, one in your Countryside, the other in your City.',
- p:[['People fill the whole new Building through the School, with workers from the Work Register.','Wrong: a single worker, taken from the supply, and from the Work Register only if the supply is empty. Same rule for the Hospital.']]},
+ p:[['People fill the whole new Building through the School, with workers from the Work Register.','The School gives a single worker, taken from the supply, and from the Work Register only if the supply is empty. Same rule for the Hospital.']]},
 marches:{t:'Selling better: Markets and the Office',l:'Three Buildings for the Trade phase: two bring more coins, the third accepts duplicates.',
- p:[['With an Office, people sell into a full Trading House, or several barrels.','Wrong: the Office only lifts the ban on duplicates. Still 1 barrel, and nothing if the Trading House is full.']]},
+ p:[['With an Office, people sell into a full Trading House, or several barrels.','The Office only lifts the ban on duplicates. Still 1 barrel, and nothing if the Trading House is full.']]},
 port:{t:'The Factory, the Harbor and the Wharf',l:'The Factory pays for the variety of your production; the Harbor and the Wharf bring VP when you load.',
- p:[['The Factory pays for every barrel produced.','Wrong: it counts the types of Goods produced, not the barrels.']]},
+ p:[['The Factory pays for every barrel produced.','The Factory counts the types of Goods produced, not the barrels.']]},
 fin:{t:'The three end conditions',l:'Three events announce the end. None of them stops the game on the spot.',
- p:[['In many games, play stops as soon as the condition is met.','Not here: the current round is always finished, down to the last role, then you score.']]},
+ p:[['In many games, play stops as soon as the condition is met.','End condition met: the current round is always finished, down to the last role, then you score.']]},
 grands:{t:'Large Buildings',l:'Five Buildings at 10 coins, on 2 spaces. Each is worth 4 VP, plus a bonus if it is occupied at the end of the game.',
- p:[['People count the bonus of an empty Large Building, or take away its 4 VP too.','Its 4 printed VP always count. The bonus needs a worker on it at the end of the game.']]},
+ p:[['People count the bonus of an empty Large Building, or take away its 4 VP too.','A Large Building\'s 4 printed VP always count. Its bonus needs a worker on it at the end of the game.']]},
 bonus:{t:'Fortress, Customs House, City Hall',l:'Three more bonuses, counting three different things: your workers, your VP chips, your Commercial Buildings.',
- p:[['City Hall counts every Building, the Customs House every VP.','Wrong: City Hall only counts Commercial Buildings, itself included; the Customs House only the VP chips earned during the game.']]},
+ p:[['City Hall counts every Building, the Customs House every VP.','City Hall only counts Commercial Buildings, itself included; the Customs House only the VP chips earned during the game.']]},
 decompte:{t:'Scoring',l:'Three sources of VP, added up once the last round is over.'}
 },
 /* new questions, referred to in STEPS as ['n', key] */
@@ -1799,7 +1800,7 @@ const STEPS=[
 {id:'fin-du-tour',b:1,pos:6,src:[['tour',[5,6]]],lab:'round',cas:[['tour',1]],quiz:[['tour',0],['tour',1],['n','reste']]},
 {id:'premier-tour',b:1,pos:13,src:[],lab:'ps'},
 {id:'batisseur',b:2,pos:7,src:[['batisseur',[0,1,2,5]]],cas:[['batisseur',1]]},
-{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],lab:'build',cas:[['batisseur',0]],quiz:[['batisseur',0],['batisseur',1],['n','plafond']]},
+{id:'carrieres',b:2,pos:7,src:[['batisseur',[3,4]]],html:['batisseur'],cas:[['batisseur',0]],quiz:[['batisseur',0]]},
 {id:'ville',b:2,pos:7,src:[['batisseur',[6,7]],['bat',[5]]],cas:[['batisseur',2],['n','sans']]},
 {id:'tuile',b:2,pos:0,src:[['bat',[2,3,4]]],ref:[['bat',[0,1,6]]],html:['bat'],cas:[['bat',0],['bat',1]],quiz:[['bat',1]]},
 {id:'construire-seul',b:2,pos:13,src:[],lab:'c3'},
@@ -1913,13 +1914,13 @@ const PS=[];{const b=tabl(TM[8],e=>{});let e=tabl(b,e=>{e.act='rec';e.roles.rec=
 LABS.ps=suite('premier-tour',()=>PARC.ps,table,PS);
 /* ---------- domaine seul, navires, Maison de Commerce : dessins des consolidations 3 à 7 (largeur 340, lisibles sur téléphone) ---------- */
 /* e = {pes, pv:jetons PV, ouv:ouvriers, bar:[types], parc:[{g,w}], ville:[{id,w}] (grand bâtiment = 2 cases), note:[lignes HTML sous le dessin]} */
-function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${80}" cy="13" r="6" class="f-coin"/><text x="90" y="18" class="fts">× ${e.pes}</text>`;
- if(e.pv!=null)g+=`<text x="140" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${250+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
+function domaineD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="fth">${U.vous}</text><circle cx="${128}" cy="13" r="6" class="f-coin"/><text x="138" y="18" class="fts">× ${e.pes}</text>`;
+ if(e.pv!=null)g+=`<text x="172" y="18" class="fts">${U.jetons} : ${e.pv}</text>`;(e.bar||[]).forEach((b,j)=>{g+=`<rect x="${268+j*14}" y="5" width="10" height="15" rx="3" style="fill:${GCOL[b]};stroke:rgba(0,0,0,.45)"/>`});
  g+=`<text x="4" y="42" class="fts">${U.parc}</text>`;for(let j=0;j<12;j++){const x=4+(j%6)*33,y=48+Math.floor(j/6)*32,t=(e.parc||[])[j];g+=t?tuileT(x,y,t.g,t.w):`<rect x="${x}" y="${y}" width="28" height="28" rx="4" class="f-vide2"/>`}
  if(e.ouv!=null)g+=`<text x="210" y="${68}" class="fts">${U.ouvTot} : ${e.ouv}</text>`;
  g+=`<text x="4" y="130" class="fts">${U.ville}</text>`;let c=0;
  (e.ville||[]).forEach(t=>{const big=BI[t.id].kind==='large';if(big&&c%4===3)c++;const x=4+(c%4)*84,y=136+Math.floor(c/4)*34,w=big?162:78;
-  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+6}" y="${y+18}" style="font-size:11px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+w-14}" y="${y+18}" text-anchor="middle" style="font-size:10px" class="fts">${BI[t.id].vp}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" class="${t.vise?'f-renf':'f-bat'}"/><text x="${x+5}" y="${y+12}" style="font-size:10px" class="ftb">${U.bat[t.id]||BI[t.id].fr}</text><text x="${x+5}" y="${y+23}" style="font-size:9px" class="fts">${BI[t.id].vp} ${U.pvC}</text>${t.w?`<circle cx="${x+w-3}" cy="${y+3}" r="5" class="f-ouv"/>`:''}`;c+=big?2:1});
  for(;c<12;c++){const x=4+(c%4)*84,y=136+Math.floor(c/4)*34;g+=`<rect x="${x}" y="${y}" width="78" height="28" rx="4" class="f-vide2"/>`}
  return `<figure class="fig planfig"><svg viewBox="0 0 340 242" role="img" aria-label="${U.domAlt}">${g}</svg></figure>${(e.note||[]).length?`<div class="sc-note">${e.note.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="small muted" style="margin:0 0 8px">${U.domLeg}</p>`}
 /* e = {ships:[[cales,type,barils]], pl:[{n:joueur, g:{type:n}, pv, cap}], act:joueur} */
@@ -1982,7 +1983,9 @@ finLab=function(id){const c=CH.find(x=>x.id===id);
  /* défi d'entrée : consolidation réussie au premier essai alors que le chapitre n'était pas terminé → chapitre tenu pour connu */
  if(c&&DEFI[c.b]===id&&!(ST.rate&&ST.rate[id])){const ch=CH.filter(x=>x.b===c.b&&!x.hp&&x.id!==id&&x.id!=='epreuve');if(ch.some(x=>!ST.done[x.id])){ST.connu=ST.connu||{};ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
  finLab0(id);if(c)connu(c)};
-function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>(x.pieges||[]).map(y=>`<div class="piege"><b>${P.piege}.</b> ${y[0]} <span>${y[1]}</span></div>`)).join('')}</div>`:''}
+/* « Bon réflexe » : la règle dite positivement, sans la phrase fausse (demande de Paul, 02/12/2026) ; un seul encadré par étape */
+function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
+function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
 /* encarts placés sous l'introduction : raccourcis sur la première étape, défi d'entrée du chapitre, questions de retour */
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
@@ -2015,6 +2018,8 @@ if(!ST.vMat){const q=ST.q,mv=(a,b)=>{if(q[a]){q[b]=q[a]}else delete q[b];delete 
  ['marchand-seul','fin','grands','bonus','decompte-seul'].forEach(id=>delete q[id+':n0']);ST.vMat=1;saveST()}
 /* 02/12/2026 (Paul) : question « plantation de Café » de l'étape paysan réécrite (PARC.q.cafe : il faut aussi la Brûlerie de Café occupée) ; l'ancienne réponse est effacée une fois (ST.vCafe). */
 if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
+/* 02/12/2026 (Paul : deux calculs au plus par étape) : étape carrieres réduite à un cas et une question (Palais du Gouverneur et PARC.q.plafond retirés de l'étape, mini-jeu « Combien coûte ce bâtiment ? » retiré) ; réponses effacées une fois (ST.vCalc). */
+if(!ST.vCalc){delete ST.q['carrieres:q1'];delete ST.q['carrieres:q2'];ST.vCalc=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
@@ -2034,7 +2039,7 @@ function qBlock(list,kind,cid){return `<div class="qs">${list.map((x,i)=>{const 
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur);if(av&&CH.indexOf(c)===CH.indexOf(av)+1&&av.part!==c.part&&!av.hp&&!c.hp){OUV.delete(av.part);FERM.add(av.part);FERM.delete(c.part);OUV.add(c.part)}ST.cur=c.id;saveST();const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],RP=rappel(c,i);
  let h=`<section class="ch on" id="ch-${c.id}"><div class="eyebrow">${c.hp?c.part:'Chapter '+(PARTS.indexOf(c.part)+1)+' of '+NB+' · '+c.part+' · step '+rang(c)+' of '+taille(c)}</div><h1>${c.t}</h1>${c.pos?`<p class="pos"><b>${PARC.ui.pos}</b> ${c.pos}</p>`:''}<p class="lead">${c.lead}</p>
  ${c.hp&&!c.libre?`<p class="hpnote">Extra: read this chapter when you need it, with the box open. It does not count towards your progress.</p>`:''}${encarts(c,i)}${RP.length?`<div class="rappel"><p class="rappel-t">Before you go on: do you remember?</p><p class="rappel-p">One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${qBlock(RP,'n',c.id)}</div>`:''}
- ${c.rules.length?`<h2>The rules</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(c.pieges||[]).map(x=>`<div class="piege"><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></div>`).join('')}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
+ ${c.rules.length?`<h2>The rules</h2><ol class="rules">${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${brH(c.pieges||[])}${(c.ref||[]).length?`<details class="plus"><summary>${PARC.ui.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${c.html||''}${c.lab?`<div id="labhost">${LABS[c.lab].html()}</div>`:''}`;
  if(c.cas&&c.cas.length)h+=`<h2>Mini-games</h2>${qBlock(c.cas,'c',c.id)}`;
  if(c.quiz&&c.quiz.length)h+=`<h2>Check your understanding</h2>${qBlock(c.quiz,'q',c.id)}<div id="qscore" class="score"></div>`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${pause(c)}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">Open the reference →</button>`}</div></section>`;
@@ -2093,13 +2098,13 @@ const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1),dep=CH.find(c=>c.i
 if(!CH.some(c=>c.id===h)){const t=LS.get('pr1897-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
 /* recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.piege}.</b> ${x[0]} <span>${x[1]}</span></p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}`})),
  ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
  aide:{racine:()=>$('#aide'),entier:'.bcard',ignorer:'.filters2',onglet:n=>tab(n==='aide'?'aide':'learn')}};
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=33dd99516d" defer></script>
+<script src="../commun/soutien.js?v=88e96da6a7" defer></script>
 <footer class="page small muted" style="padding-top:0">Free, unofficial fan-made game aid, not affiliated with Ravensburger or alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Rules summarised from the English rulebook.</footer>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>
