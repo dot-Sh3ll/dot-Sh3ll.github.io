@@ -165,3 +165,371 @@ ep:{t:'Final test: a round, without help',h:'Two-player game: you play the Roman
   {k:'m9',q:'Your opponent ends the round. Solstice: one of your Region cards has an Exhaust ability. Do you use it?',o:['No: no Action and no Exhaust during the Solstice','Yes, one last time','Yes, if the opponent agrees'],a:0,w:'During the Solstice, no Action and no Exhaust ability; only Solstice effects resolve.'},
   {k:'m10',q:'During this Solstice, an effect triggers the Countdown. How many rounds are left?',o:['One full round, Solstice included','None: you score','Two rounds'],a:0,w:'You finish the current round, here its Solstice, then play a last full round, Solstice included. Then you score.'}]}
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/imperium.txt, ne pas modifier ici */
+PARC.rap={
+"tour-montre": {
+"de": "but",
+"q": "What triggers a Collapse?",
+"o": [
+"The Unrest pile is empty",
+"A player has no cards left in their deck",
+"A player has more Unrest cards than Region cards"
+],
+"a": 0,
+"w": "Empty Unrest pile: the game stops at once, and the player with the fewest Unrest cards wins."
+},
+"jouer": {
+"de": "ressources",
+"q": "You must Pay 2 Population. Your reserve: 1 Population, 4 Materials, 1 Progress. Can you pay?",
+"o": [
+"Yes: 1 Population and 1 Progress",
+"Yes: 1 Population and 2 Materials",
+"No: you are 1 Population short"
+],
+"a": 0,
+"w": "1 Progress is worth 1 Population. Materials replace nothing: only Progress stands in for another resource."
+},
+"epuiser": {
+"de": "ordres",
+"q": "You declare the Innovate order with two good cards in hand. Can you keep them?",
+"o": [
+"No: your whole hand goes to your discard pile",
+"Yes: you only discard the cards you don't want",
+"Yes, if you don't Break through for a card"
+],
+"a": 0,
+"w": "Innovate: you put your whole hand in your discard pile, then you Break through for a card."
+},
+"gagner": {
+"de": "ressources",
+"q": "You must gain 2 Materials, but there are no Materials tokens left in the supply. What happens?",
+"o": [
+"You gain them anyway: tokens are unlimited",
+"You gain nothing",
+"You gain 1 Progress instead"
+],
+"a": 0,
+"w": "Tokens are unlimited: the supply never deprives you of a resource."
+},
+"nettoyage": {
+"de": "jouer",
+"q": "You play a card whose text starts with \"Passive\". What happens when you put it down?",
+"o": [
+"Nothing: it stays in play, its effect will matter later",
+"You resolve its text once, then it goes to your discard pile",
+"You place an Exhaust token on it"
+],
+"a": 0,
+"w": "A card whose text starts with Exhaust, Passive or Solstice does nothing when you put it down: it is a permanent card."
+},
+"melanger": {
+"de": "epuiser",
+"q": "A card in play says \"Exhaust: Pay 1 Population to gain 2 Materials\". You have no Population and no Progress. Can you use this ability?",
+"o": [
+"No: if you can't pay its cost, you can't use it",
+"Yes: you place the Exhaust token and gain nothing",
+"Yes, by paying 2 Materials instead"
+],
+"a": 0,
+"w": "If an Exhaust ability has a cost you cannot pay, you cannot use it."
+},
+"premier-tour": {
+"de": "gagner",
+"q": "You gain a card from the Market. Where does it almost always go?",
+"o": [
+"Into your hand",
+"Into your discard pile",
+"On top of your deck"
+],
+"a": 0,
+"w": "New cards almost always go into your hand: you can play them as soon as you have an Action."
+},
+"lire": {
+"de": "nettoyage",
+"q": "Cleanup. You still hold 3 cards you don't want. How many can you discard?",
+"o": [
+"As many as you like",
+"Only one",
+"None: you only discard when you hold more than 5 cards"
+],
+"a": 0,
+"w": "In step 3 of Cleanup, you may Discard as many cards from your hand as you like, before drawing up to 5."
+},
+"phrases": {
+"de": "melanger",
+"q": "You are about to shuffle your discard pile. Your Nation deck is empty and an Exhaust token is available. What can you add to your discard pile?",
+"o": [
+"A card from your Development area, by paying for it",
+"Nothing: the Nation deck is empty",
+"A card from the Market"
+],
+"a": 0,
+"w": "Empty Nation deck: you may Pay for a card in your Development area to put it in your discard pile, with an Exhaust token placed on the area."
+},
+"couts": {
+"de": "nettoyage",
+"q": "During your Cleanup, on which Market card do you place the Progress?",
+"o": [
+"On the card of your choice",
+"On the leftmost card",
+"On the card with the least Progress on it"
+],
+"a": 0,
+"w": "1 Progress from the supply on a Market card of your choice, at every Cleanup."
+},
+"choisir": {
+"de": "lire",
+"q": "You have a Region card in hand. Does it produce resources?",
+"o": [
+"No: a Region card only produces when it is in play in front of you",
+"Yes, once per turn",
+"Yes, if you show it to the other players"
+],
+"a": 0,
+"w": "A Region card only produces when it is in play in front of you: you have to play it first."
+},
+"gratuite": {
+"de": "phrases",
+"q": "A card says \"Gain 2 Population. Discard 2 cards.\" You have only one other card in hand. What do you do?",
+"o": [
+"You gain 2 Population and discard your card",
+"You cannot play the card",
+"You gain 2 Population and discard nothing"
+],
+"a": 0,
+"w": "Each sentence is resolved separately, as much as possible: you discard what you can, here 1 card."
+},
+"resoudre-seul": {
+"de": "couts",
+"q": "A card says \"Pay 2 Materials. Gain 1 Progress.\" You have 1 Materials and no Progress. Can you play the card?",
+"o": [
+"No: Pay is always a cost, and a cost is paid in full",
+"Yes: you pay 1 Materials and gain 1 Progress",
+"Yes: you skip the first sentence and gain 1 Progress"
+],
+"a": 0,
+"w": "When a card makes you Pay, it is always a cost, even without the word \"to\". A mandatory cost you can't pay: you don't play the card."
+},
+"acquerir": {
+"de": "choisir",
+"q": "A card says \"Choose: gain 2 Materials OR gain 1 Population. Draw a card.\" You take the Materials. Do you draw a card?",
+"o": [
+"Yes: the sentence after the list applies whatever you chose",
+"No: it belongs to the second option",
+"Only if you give up the Materials"
+],
+"a": 0,
+"w": "You resolve a single option, but a full sentence placed after the list applies whatever you chose."
+},
+"innover": {
+"de": "gratuite",
+"q": "You still have your 3 Action tokens, and an effect makes you gain an Action. What do you do?",
+"o": [
+"You take an Action token from the supply: you now have 4",
+"Nothing: 3 Action tokens is the maximum",
+"You swap an Exhaust token for an Action token"
+],
+"a": 0,
+"w": "Gaining an Action: an Action token from the supply, even if you go above three. You go back to three at Cleanup."
+},
+"pioche-vide": {
+"de": "choisir",
+"q": "You play a card that says \"Each player gains 1 Progress\". Do you gain one?",
+"o": [
+"Yes: \"each player\" includes you",
+"No: only the other players gain one",
+"Only if the card has the Attack icon"
+],
+"a": 0,
+"w": "\"All players\" or \"each player\" includes you. Only \"all other players\" leaves you out."
+},
+"remplacer": {
+"de": "acquerir",
+"q": "You Acquire a Region card from the Market. Do you take an Unrest with it?",
+"o": [
+"No: there is no Unrest under a Region card",
+"Yes, as with any Acquired card",
+"Yes, unless you pay 1 Progress"
+],
+"a": 0,
+"w": "In the Market, an Unrest is tucked under every card, except under a Region card."
+},
+"marche-seul": {
+"de": "innover",
+"q": "One of your cards in play says \"When you Acquire a card, gain 1 Materials\". You Break through for a card. Do you gain the Materials?",
+"o": [
+"No: Breaking through is not Acquiring",
+"Yes: you gained a card from the Market",
+"Yes, if the card was face up in the Market"
+],
+"a": 0,
+"w": "When you Break through, \"when you Acquire\" effects are not triggered."
+},
+"instabilites": {
+"de": "pioche-vide",
+"q": "You Break through blind for a Vassal card. Where do you look for it?",
+"o": [
+"In the Main deck: you reveal its cards one by one until the first Vassal card",
+"In the Vassal deck",
+"Nowhere: you can only Break through for a Vassal card that is face up in the Market"
+],
+"a": 0,
+"w": "Vassal cards have no deck of their own. You take the first one revealed, then shuffle the other revealed cards into the Main deck."
+},
+"abandonner": {
+"de": "remplacer",
+"q": "An effect makes you Acquire two cards. After the first, a new card enters the Market to replace it. Can you take it second?",
+"o": [
+"Yes: each acquisition ends, refill included, before the next one",
+"No: you choose both cards before any refill",
+"No: a card that has just arrived can only be taken next turn"
+],
+"a": 0,
+"w": "Several cards to Acquire: finish each acquisition, refill included, before the next. You may take the card that has just arrived."
+},
+"reserver": {
+"de": "pioche-vide",
+"q": "You search the Main deck to Break through for a Vassal card, and it has none. What do you gain?",
+"o": [
+"2 Progress instead",
+"Nothing",
+"A card of your choice among the revealed cards"
+],
+"a": 0,
+"w": "If the search finds nothing, you gain 2 Progress instead."
+},
+"histoire": {
+"de": "instabilites",
+"q": "A card tells you \"Return an Unrest card\". What do you pay for the returned Unrest?",
+"o": [
+"Nothing: you ignore the Unrest card's text",
+"3 Materials, or 1 Population, or 2 discarded cards",
+"One more Action"
+],
+"a": 0,
+"w": "Returned by a card effect, the Unrest goes back to the pile at no cost: its text is ignored."
+},
+"zone-seul": {
+"de": "abandonner",
+"q": "A permanent Uncivilised card is in play in front of you. An effect lets you Recall a card. Can you take that Uncivilised card back into your hand?",
+"o": [
+"No: only Region cards can be Recalled",
+"Yes: any card in play can be Recalled",
+"Yes, if it has no Exhaust token on it"
+],
+"a": 0,
+"w": "Only Region cards can be Abandoned or Recalled."
+},
+"solstice": {
+"de": "reserver",
+"q": "You Garrison a card. Where does it come from, and where does it go?",
+"o": [
+"From your hand, face up, under the card in play that has the Garrison keyword",
+"From your discard pile, face down, under your State card",
+"From the Market, under one of your Region cards"
+],
+"a": 0,
+"w": "Garrison: a card from your hand, tucked face up under the card in play that has this keyword."
+},
+"familles": {
+"de": "histoire",
+"q": "Your opponent has archived several cards in their History. Can you look at them?",
+"o": [
+"No: you may look at your own History, not other players'",
+"Yes, at any time",
+"Yes, once per round"
+],
+"a": 0,
+"w": "You may look through your own History, not anyone else's."
+},
+"gloire": {
+"de": "abandonner",
+"q": "You Abandon a Region card that has an Exhaust token on it. Can you put that token on another card this turn?",
+"o": [
+"No: it doesn't go back to your State card before the end of the turn",
+"Yes: it goes straight back to your State card",
+"Yes, by spending an Action"
+],
+"a": 0,
+"w": "An Exhaust token on an Abandoned or Recalled Region card does not go back to your State card before the end of the turn."
+},
+"roi": {
+"de": "solstice",
+"q": "Solstice. One of your Solstice effects doesn't suit you, and its text does not say \"may\". Can you skip it?",
+"o": [
+"No: it is mandatory, resolved as much as possible",
+"Yes: you choose which Solstice effects to resolve",
+"Yes, if you are not the first player"
+],
+"a": 0,
+"w": "You resolve all your Solstice effects. They are mandatory, as much as possible, unless they say \"may\"; you only decide their order."
+},
+"manche-seule": {
+"de": "familles",
+"q": "One of your cards in play has a Solstice effect. What must you do for it to work?",
+"o": [
+"Nothing: it is automatic at the end of the round",
+"Place an Exhaust token on the card",
+"Spend an Action during your turn"
+],
+"a": 0,
+"w": "Solstice: automatic at the end of the round. Exhaust: you decide, by placing a token. Passive: always on while the card is in play."
+},
+"decompte": {
+"de": "gloire",
+"q": "You have just played the Glory card and gained a Fame card. Where are your three Region cards?",
+"o": [
+"In your discard pile: you Abandoned them",
+"Still in play in front of you",
+"In your hand"
+],
+"a": 0,
+"w": "Glory makes you Abandon three Region cards in play: they go to your discard pile, and playing them again will cost you Actions."
+},
+"effondrement": {
+"de": "roi",
+"q": "You are the first player to resolve King of Kings: its A side is face up. What do you do with the card afterwards?",
+"o": [
+"You flip it to its B side, which triggers the end of the game",
+"You take it into your hand",
+"You leave it on its A side for the next player"
+],
+"a": 0,
+"w": "You never take King of Kings. Once its A side is resolved, the card is flipped to its B side, and that triggers the end of the game."
+},
+"compter": {
+"de": "roi",
+"q": "You have already resolved the A side of King of Kings. Later, an effect makes you Draw a Fame card, and King of Kings, B side, is the only card left in the deck. Do you resolve it?",
+"o": [
+"No: each player resolves it only once per game",
+"Yes: the B side is resolved every time",
+"Yes, but only if you are an Empire"
+],
+"a": 0,
+"w": "Once per player per game: whoever resolved the A side does not resolve the B side."
+},
+"decompte-seul": {
+"de": "decompte",
+"q": "The Main deck has just run out. What happens?",
+"o": [
+"The Countdown is triggered: finish the round, then play one last full round",
+"It's a Collapse: the game stops immediately",
+"Nothing: the Exile pile is shuffled to form a new deck"
+],
+"a": 0,
+"w": "An empty Main deck is one of the Countdown triggers. The Collapse comes from the Unrest pile."
+},
+"epreuve": {
+"de": "effondrement",
+"q": "Collapse. Two Unrest cards are archived in your History. Do they count towards your Unrest total?",
+"o": [
+"Yes: hand, play area, deck, discard pile and History",
+"No: History is out of the game",
+"No: only your hand and discard pile count"
+],
+"a": 0,
+"w": "Everyone counts their Unrest in their hand, play area, deck, discard pile and History. The lowest total wins."
+}
+};
+/*/rap*/

@@ -170,3 +170,349 @@ entrepot:{q:`You have an occupied Small Warehouse and 4 Coffee. The Coffee ship 
 score:{q:`Game end. You have 23 VP in chips, your Buildings show 14 printed VP in total, and your Residence is occupied with 10 Countryside spaces filled. Your score?`,o:[`42`,`37`,`46`],a:0,w:`Chips (23) + printed VP of all your Buildings, Residence included (14) + bonus of the occupied Residence, 10 spaces filled (5) = 42.`}
 }
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/puerto-rico.txt, ne pas modifier ici */
+PARC.rap={
+"tour-montre": {
+"de": "but",
+"q": "You choose the Craftsman. Do the other players produce too?",
+"o": [
+"Yes: everyone performs the action, only you get the advantage",
+"No: only the player who chose acts",
+"Only those with a Production Building"
+],
+"a": 0,
+"w": "Everyone performs the chosen role's action; only the player who chose it gets its advantage."
+},
+"paysan": {
+"de": "domaine",
+"q": "On your Island board, where do your Estates go, and where do your Buildings go?",
+"o": [
+"Estates and Quarries on the 12 Countryside spaces at the top, Buildings on the 12 City spaces at the bottom",
+"Everything on the same spaces, in order of arrival",
+"Estates on the Portrait"
+],
+"a": 0,
+"w": "12 Countryside spaces at the top, 12 City spaces at the bottom. The Portrait holds your coins, your barrels and workers with no room."
+},
+"recruteur": {
+"de": "tour",
+"q": "It's your turn to choose, and no role interests you. Can you choose nothing?",
+"o": [
+"No: choosing is mandatory; performing the action is optional (except for the Captain)",
+"Yes, you pass",
+"Yes, and you take 1 coin"
+],
+"a": 0,
+"w": "Choosing a role is mandatory. Anyone who can't or won't act is simply skipped, except with the Captain."
+},
+"registre": {
+"de": "tour",
+"q": "With 4 players, how many roles does each player choose per round?",
+"o": [
+"One",
+"Two",
+"Three"
+],
+"a": 0,
+"w": "One role per player per round. Only with two players does each choose three."
+},
+"producteur": {
+"de": "paysan",
+"q": "There are no Quarries left. What does the Planter's advantage give you?",
+"o": [
+"Nothing: the Planter loses the advantage",
+"A second Estate",
+"1 coin instead"
+],
+"a": 0,
+"w": "The Planter's advantage is the Quarry. No more Quarries, no more advantage."
+},
+"fin-du-tour": {
+"de": "recruteur",
+"q": "Recruitment phase. Can you move a worker already placed to another tile on your Island?",
+"o": [
+"Yes, freely, during this phase",
+"No: a placed worker never moves again",
+"Only to a Building"
+],
+"a": 0,
+"w": "During the Recruitment phase, everyone places their new workers and may freely move the old ones."
+},
+"premier-tour": {
+"de": "registre",
+"q": "The worker supply is empty. What does the Recruiter get for the advantage?",
+"o": [
+"Nothing: the Recruiter loses the advantage",
+"A worker taken from the Work Register",
+"1 coin instead"
+],
+"a": 0,
+"w": "The advantage worker comes from the supply. Empty supply, no more advantage."
+},
+"batisseur": {
+"de": "producteur",
+"q": "You are the Craftsman, but you produced nothing. Do you get an extra barrel?",
+"o": [
+"No: no production, no advantage",
+"Yes, a Corn",
+"Yes, of the good of your choice"
+],
+"a": 0,
+"w": "The advantage barrel is of a good the Craftsman produced during this phase."
+},
+"carrieres": {
+"de": "fin-du-tour",
+"q": "End of the round. Where do the coins the Governor places on unchosen roles come from?",
+"o": [
+"From the Bank",
+"From the Governor's own coins",
+"From whoever chose the Adventurer"
+],
+"a": 0,
+"w": "The Governor places 1 coin from the Bank on each unchosen role."
+},
+"ville": {
+"de": "producteur",
+"q": "It's your turn to produce, but there are no Coffee barrels left in the supply. What happens?",
+"o": [
+"You don't get any: production order matters",
+"You get Tobacco instead",
+"Coffee barrels are taken from the ships"
+],
+"a": 0,
+"w": "If a good runs out in the supply, the following players get none."
+},
+"tuile": {
+"de": "batisseur",
+"q": "You build a Building, without a School. Does it come with a worker?",
+"o": [
+"No: it arrives empty",
+"Yes, a worker from the supply",
+"Yes, if you are the Builder"
+],
+"a": 0,
+"w": "The new Building arrives without a worker, except with an occupied School. It only works once occupied."
+},
+"construire-seul": {
+"de": "carrieres",
+"q": "You have 4 occupied Quarries and buy a Building from the first section, without being the Builder. How many Quarries lower the price?",
+"o": [
+"Only one",
+"All four",
+"Two"
+],
+"a": 0,
+"w": "Cap by section: 1 Quarry in the first section, 2 in the second, 3 in the third, 4 for Large Buildings."
+},
+"marchand": {
+"de": "ville",
+"q": "You want a Large Building, but your free City spaces aren't adjacent. Can you move your Buildings to make room?",
+"o": [
+"Yes: you may rearrange them, never remove any",
+"No: a placed Building never moves",
+"Yes, by discarding a small Building"
+],
+"a": 0,
+"w": "Rearranging your Buildings for a Large one is allowed; removing one, never."
+},
+"maison": {
+"de": "tuile",
+"q": "Once the Building is built, what is the number in its first semicircle for?",
+"o": [
+"Nothing: it was its cost",
+"Its end-of-game VP",
+"The number of workers it holds"
+],
+"a": 0,
+"w": "The first semicircle shows the cost; the VP are at the top right."
+},
+"aventurier": {
+"de": "tuile",
+"q": "What does a Commercial Building's icon tell you?",
+"o": [
+"The phase in which its function applies",
+"Its VP value",
+"The role you must choose to use it"
+],
+"a": 0,
+"w": "Commercial Building functions are optional; their icon tells you in which phase they apply."
+},
+"marchand-seul": {
+"de": "marchand",
+"q": "You are not the Trader and have no selling Building. You sell a Sugar barrel. How much do you get?",
+"o": [
+"2 coins",
+"3 coins",
+"1 coin"
+],
+"a": 0,
+"w": "Prices: Corn 0, Fruit 1, Sugar 2, Tobacco 3, Coffee 4. The Trader's advantage adds 1."
+},
+"capitaine": {
+"de": "marchand",
+"q": "You chose the Trader, but you sell nothing. Do you get the advantage coin?",
+"o": [
+"No: no sale, no coin",
+"Yes, you earn it by choosing",
+"Yes, if the Trading House is full"
+],
+"a": 0,
+"w": "The advantage coin is added to a sale's price. If the Trader sells nothing, they don't get it."
+},
+"navires": {
+"de": "aventurier",
+"q": "You choose the Adventurer, with no coins on it. What do you get?",
+"o": [
+"1 coin from the Bank",
+"Nothing: the Adventurer has no action",
+"A worker"
+],
+"a": 0,
+"w": "The Adventurer earns 1 coin, plus any coins on the card. The other players do nothing."
+},
+"stocker": {
+"de": "maison",
+"q": "End of the Trade phase: the Trading House is full. What happens to it?",
+"o": [
+"The Trader empties it: the barrels go back to the supply",
+"It stays full until the next Trade phase",
+"Only the cheapest barrel is removed"
+],
+"a": 0,
+"w": "Full at the end of the phase, the Trading House is emptied. Otherwise, its barrels stay for the next Trade phase."
+},
+"entrepots": {
+"de": "capitaine",
+"q": "Every player has loaded once, but Ana still has barrels that can be shipped. Is the Shipment phase over?",
+"o": [
+"No: it goes around until nobody can load any more",
+"Yes: one load per player",
+"Yes, except for the Captain"
+],
+"a": 0,
+"w": "The Captain loads first, then everyone clockwise, going around several times if needed."
+},
+"capitaine-seul": {
+"de": "navires",
+"q": "The 5-hold ship already carries 2 Corn. Can you load Sugar on it?",
+"o": [
+"No: a ship carries only one kind of good",
+"Yes, if there's room left",
+"Yes, if you are the Captain"
+],
+"a": 0,
+"w": "One ship, one kind of good. And two ships never carry the same kind."
+},
+"hacienda": {
+"de": "stocker",
+"q": "During the Production phase, you have 7 barrels on your Portrait, with no Warehouse. Must you return any?",
+"o": [
+"No: storage is only checked at the end of the Shipment phase",
+"Yes, all but one",
+"Yes, any above 5"
+],
+"a": 0,
+"w": "Outside the end of the Shipment phase, you may have as many barrels as you like."
+},
+"ouvrier-offert": {
+"de": "entrepots",
+"q": "You have only an occupied Large Warehouse. What do you keep at the end of the Shipment phase?",
+"o": [
+"All barrels of 2 kinds, plus the usual barrel",
+"All barrels of 2 kinds, without the usual barrel",
+"All barrels of 3 kinds"
+],
+"a": 0,
+"w": "Small Warehouse: 1 kind. Large: 2 kinds. Both: 3 kinds. Always on top of the usual barrel."
+},
+"marches": {
+"de": "navires",
+"q": "You load a good no ship carries. Two empty ships let you load the same number of barrels. Who chooses?",
+"o": [
+"You",
+"The Captain",
+"The larger ship must be used"
+],
+"a": 0,
+"w": "Several empty ships: the one that lets you load the most. If the load is the same, you choose."
+},
+"port": {
+"de": "hacienda",
+"q": "With the Hacienda, you draw an Estate you don't like. Can you discard it?",
+"o": [
+"No: you place it at once",
+"Yes, and you draw another",
+"Yes, and you take 1 coin instead"
+],
+"a": 0,
+"w": "Hacienda: the top Estate of a face-down pile, placed at once, with no discard allowed. Then your normal action."
+},
+"domaine-seul": {
+"de": "ouvrier-offert",
+"q": "Occupied Hacienda and Hospital: in the Planting phase, you place two tiles. How many workers does the Hospital give you?",
+"o": [
+"Just one, on either tile",
+"Two, one per tile",
+"None: the Hacienda cancels it"
+],
+"a": 0,
+"w": "With the Hacienda, the Hospital's worker goes on either of the two tiles, but there is only one."
+},
+"fin": {
+"de": "marches",
+"q": "Occupied Large Market, no Small Market. You sell a Fruit barrel, without being the Trader. How much do you get?",
+"o": [
+"3 coins",
+"2 coins",
+"4 coins"
+],
+"a": 0,
+"w": "Fruit 1 coin, +2 with the Large Market (+3 if there were also an occupied Small Market)."
+},
+"grands": {
+"de": "port",
+"q": "Occupied Harbor: you load twice during the Shipment phase. How many VP does the Harbor add?",
+"o": [
+"2: +1 for each load",
+"1, once per phase",
+"None if you are not the Captain"
+],
+"a": 0,
+"w": "The Harbor gives +1 VP for each load, including with the Wharf."
+},
+"bonus": {
+"de": "port",
+"q": "Occupied Factory: in the Production phase, you produce 4 different kinds of goods. How many coins?",
+"o": [
+"3",
+"4",
+"5"
+],
+"a": 0,
+"w": "2 kinds: 1 coin; 3: 2; 4: 3; 5: 5. The number of barrels per kind doesn't matter."
+},
+"decompte": {
+"de": "fin",
+"q": "End of the Recruitment phase: the supply doesn't have enough workers to refill the Work Register. What happens?",
+"o": [
+"The game will end at the end of the round",
+"The game stops at once",
+"Nothing: you refill with what's left"
+],
+"a": 0,
+"w": "This is one of the three end conditions. The current round is always finished."
+},
+"decompte-seul": {
+"de": "grands",
+"q": "Occupied Fire Station. You have a Small Sugar Mill and a Tobacco Storage, occupied or not. What bonus?",
+"o": [
+"3 VP: 1 for the small Production Building, 2 for the large one",
+"2 VP",
+"4 VP"
+],
+"a": 0,
+"w": "+1 VP per small Production Building, +2 per large one, occupied or not."
+}
+};
+/*/rap*/

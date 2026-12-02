@@ -1,0 +1,399 @@
+# Questions du rappel « Avant de continuer » (Imperium), validées par Paul le 02/12/2026.
+# Format : « @ étape d'arrivée | étape source », puis Q/+/-/W (français) et q/+/-/w (anglais). La bonne réponse est la ligne « + ».
+# Injecté dans contenu/<langue>/parcours.js par : python3 outils/site/rappels.py
+
+@ tour-montre | but
+Q: Qu'est-ce qui déclenche un Effondrement ?
++ La pile Instabilités est vide
+- Un joueur n'a plus de cartes dans son deck
+- Un joueur a plus de cartes Instabilités que de cartes Région
+W: Pile Instabilités vide : la partie s'arrête net, et le joueur qui possède le moins de cartes Instabilités gagne.
+q: What triggers a Collapse?
++ The Unrest pile is empty
+- A player has no cards left in their deck
+- A player has more Unrest cards than Region cards
+w: Empty Unrest pile: the game stops at once, and the player with the fewest Unrest cards wins.
+
+@ jouer | ressources
+Q: Vous devez Payer 2 Population. Votre réserve : 1 Population, 4 Matériaux, 1 Progrès. Pouvez-vous payer ?
++ Oui : 1 Population et 1 Progrès
+- Oui : 1 Population et 2 Matériaux
+- Non : il manque 1 Population
+W: 1 Progrès vaut 1 Population. Les Matériaux ne remplacent rien : seul le Progrès remplace une autre ressource.
+q: You must Pay 2 Population. Your reserve: 1 Population, 4 Materials, 1 Progress. Can you pay?
++ Yes: 1 Population and 1 Progress
+- Yes: 1 Population and 2 Materials
+- No: you are 1 Population short
+w: 1 Progress is worth 1 Population. Materials replace nothing: only Progress stands in for another resource.
+
+@ epuiser | ordres
+Q: Vous annoncez l'ordre Recherche avec deux bonnes cartes en main. Pouvez-vous les garder ?
++ Non : toute votre main va dans votre défausse
+- Oui : vous ne défaussez que les cartes dont vous ne voulez pas
+- Oui, si vous n'Innovez pas de carte
+W: Recherche : vous mettez toute votre main dans votre défausse, puis vous Innovez une carte.
+q: You declare the Innovate order with two good cards in hand. Can you keep them?
++ No: your whole hand goes to your discard pile
+- Yes: you only discard the cards you don't want
+- Yes, if you don't Break through for a card
+w: Innovate: you put your whole hand in your discard pile, then you Break through for a card.
+
+@ gagner | ressources
+Q: Vous devez gagner 2 Matériaux, mais il ne reste plus de jetons Matériaux dans le stock. Que se passe-t-il ?
++ Vous les gagnez quand même : les jetons ne sont pas limités
+- Vous ne gagnez rien
+- Vous gagnez 1 Progrès à la place
+W: Les jetons ne sont pas limités : le stock ne vous prive jamais d'une ressource.
+q: You must gain 2 Materials, but there are no Materials tokens left in the supply. What happens?
++ You gain them anyway: tokens are unlimited
+- You gain nothing
+- You gain 1 Progress instead
+w: Tokens are unlimited: the supply never deprives you of a resource.
+
+@ nettoyage | jouer
+Q: Vous jouez une carte dont le texte commence par « Passif ». Que se passe-t-il au moment où vous la posez ?
++ Rien : elle reste en jeu, son effet servira plus tard
+- Vous résolvez son texte une fois, puis elle va dans votre défausse
+- Vous posez un jeton Épuisé dessus
+W: Une carte dont le texte commence par Épuiser, Passif ou Solstice ne fait rien quand vous la posez : c'est une carte permanente.
+q: You play a card whose text starts with "Passive". What happens when you put it down?
++ Nothing: it stays in play, its effect will matter later
+- You resolve its text once, then it goes to your discard pile
+- You place an Exhaust token on it
+w: A card whose text starts with Exhaust, Passive or Solstice does nothing when you put it down: it is a permanent card.
+
+@ melanger | epuiser
+Q: Une carte en jeu dit « Épuiser : Payez 1 Population pour gagner 2 Matériaux ». Vous n'avez ni Population ni Progrès. Pouvez-vous utiliser cette capacité ?
++ Non : sans pouvoir payer son coût, vous ne pouvez pas l'utiliser
+- Oui : vous posez le jeton Épuisé et vous ne gagnez rien
+- Oui, en payant 2 Matériaux à la place
+W: Si une capacité Épuiser a un coût que vous ne pouvez pas payer, vous ne pouvez pas l'utiliser.
+q: A card in play says "Exhaust: Pay 1 Population to gain 2 Materials". You have no Population and no Progress. Can you use this ability?
++ No: if you can't pay its cost, you can't use it
+- Yes: you place the Exhaust token and gain nothing
+- Yes, by paying 2 Materials instead
+w: If an Exhaust ability has a cost you cannot pay, you cannot use it.
+
+@ premier-tour | gagner
+Q: Vous gagnez une carte du Marché. Où arrive-t-elle, presque toujours ?
++ Dans votre main
+- Dans votre défausse
+- Sur le dessus de votre deck
+W: Les nouvelles cartes arrivent presque toujours dans votre main : vous pouvez les jouer dès que vous avez une Action.
+q: You gain a card from the Market. Where does it almost always go?
++ Into your hand
+- Into your discard pile
+- On top of your deck
+w: New cards almost always go into your hand: you can play them as soon as you have an Action.
+
+@ lire | nettoyage
+Q: Nettoyage. Il vous reste en main 3 cartes dont vous ne voulez pas. Combien pouvez-vous en défausser ?
++ Autant que vous voulez
+- Une seule
+- Aucune : on ne défausse que si l'on a plus de 5 cartes
+W: À l'étape 3 du Nettoyage, vous pouvez Défausser autant de cartes de votre main que vous voulez, avant de piocher jusqu'à 5.
+q: Cleanup. You still hold 3 cards you don't want. How many can you discard?
++ As many as you like
+- Only one
+- None: you only discard when you hold more than 5 cards
+w: In step 3 of Cleanup, you may Discard as many cards from your hand as you like, before drawing up to 5.
+
+@ phrases | melanger
+Q: Vous allez mélanger votre défausse. Votre pioche Nation est vide et un jeton Épuisé est disponible. Que pouvez-vous ajouter à votre défausse ?
++ Une carte de votre zone de Développement, en la payant
+- Rien : la pioche Nation est vide
+- Une carte du Marché
+W: Pioche Nation vide : vous pouvez Payer une carte de votre zone de Développement pour la mettre dans votre défausse, un jeton Épuisé posé sur la zone.
+q: You are about to shuffle your discard pile. Your Nation deck is empty and an Exhaust token is available. What can you add to your discard pile?
++ A card from your Development area, by paying for it
+- Nothing: the Nation deck is empty
+- A card from the Market
+w: Empty Nation deck: you may Pay for a card in your Development area to put it in your discard pile, with an Exhaust token placed on the area.
+
+@ couts | nettoyage
+Q: À votre Nettoyage, sur quelle carte du Marché posez-vous le Progrès ?
++ Sur la carte de votre choix
+- Sur la carte la plus à gauche
+- Sur la carte qui porte le moins de Progrès
+W: 1 Progrès du stock sur une carte du Marché de votre choix, à chaque Nettoyage.
+q: During your Cleanup, on which Market card do you place the Progress?
++ On the card of your choice
+- On the leftmost card
+- On the card with the least Progress on it
+w: 1 Progress from the supply on a Market card of your choice, at every Cleanup.
+
+@ choisir | lire
+Q: Vous avez une carte Région en main. Produit-elle des ressources ?
++ Non : une carte Région ne produit que lorsqu'elle est en jeu devant vous
+- Oui, une fois par tour
+- Oui, si vous la montrez aux autres joueurs
+W: Une carte Région ne produit que lorsqu'elle est en jeu devant vous : il faut d'abord la jouer.
+q: You have a Region card in hand. Does it produce resources?
++ No: a Region card only produces when it is in play in front of you
+- Yes, once per turn
+- Yes, if you show it to the other players
+w: A Region card only produces when it is in play in front of you: you have to play it first.
+
+@ gratuite | phrases
+Q: Une carte dit « Gagnez 2 Population. Défaussez 2 cartes. » Il ne vous reste qu'une autre carte en main. Que faites-vous ?
++ Vous gagnez 2 Population et vous défaussez votre carte
+- Vous ne pouvez pas jouer la carte
+- Vous gagnez 2 Population et vous ne défaussez rien
+W: Chaque phrase se résout séparément, autant que possible : vous défaussez ce que vous pouvez, ici 1 carte.
+q: A card says "Gain 2 Population. Discard 2 cards." You have only one other card in hand. What do you do?
++ You gain 2 Population and discard your card
+- You cannot play the card
+- You gain 2 Population and discard nothing
+w: Each sentence is resolved separately, as much as possible: you discard what you can, here 1 card.
+
+@ resoudre-seul | couts
+Q: Une carte dit « Payez 2 Matériaux. Gagnez 1 Progrès. » Vous avez 1 Matériau et aucun Progrès. Pouvez-vous jouer la carte ?
++ Non : Payer est toujours un coût, et un coût se règle en entier
+- Oui : vous payez 1 Matériau et vous gagnez 1 Progrès
+- Oui : vous passez la première phrase et vous gagnez 1 Progrès
+W: Quand une carte vous fait Payer, c'est toujours un coût, même sans le mot « pour ». Un coût obligatoire impayable : vous ne jouez pas la carte.
+q: A card says "Pay 2 Materials. Gain 1 Progress." You have 1 Materials and no Progress. Can you play the card?
++ No: Pay is always a cost, and a cost is paid in full
+- Yes: you pay 1 Materials and gain 1 Progress
+- Yes: you skip the first sentence and gain 1 Progress
+w: When a card makes you Pay, it is always a cost, even without the word "to". A mandatory cost you can't pay: you don't play the card.
+
+@ acquerir | choisir
+Q: Une carte dit « Choisissez : gagnez 2 Matériaux OU gagnez 1 Population. Piochez une carte. » Vous prenez les Matériaux. Piochez-vous une carte ?
++ Oui : la phrase placée après la liste s'applique quel que soit votre choix
+- Non : elle va avec la seconde option
+- Seulement si vous renoncez aux Matériaux
+W: Vous résolvez une seule option, mais une phrase complète placée après la liste s'applique quel que soit votre choix.
+q: A card says "Choose: gain 2 Materials OR gain 1 Population. Draw a card." You take the Materials. Do you draw a card?
++ Yes: the sentence after the list applies whatever you chose
+- No: it belongs to the second option
+- Only if you give up the Materials
+w: You resolve a single option, but a full sentence placed after the list applies whatever you chose.
+
+@ innover | gratuite
+Q: Vous avez encore vos 3 jetons Action, et un effet vous fait gagner une Action. Que faites-vous ?
++ Vous prenez un jeton Action du stock : vous en avez 4
+- Rien : 3 jetons Action est le maximum
+- Vous échangez un jeton Épuisé contre un jeton Action
+W: Gagner une Action : un jeton Action du stock, même si vous dépassez trois. Vous revenez à trois au Nettoyage.
+q: You still have your 3 Action tokens, and an effect makes you gain an Action. What do you do?
++ You take an Action token from the supply: you now have 4
+- Nothing: 3 Action tokens is the maximum
+- You swap an Exhaust token for an Action token
+w: Gaining an Action: an Action token from the supply, even if you go above three. You go back to three at Cleanup.
+
+@ pioche-vide | choisir
+Q: Vous jouez une carte qui dit « Chaque joueur gagne 1 Progrès ». En gagnez-vous un ?
++ Oui : « chaque joueur » vous inclut
+- Non : seuls les autres joueurs en gagnent
+- Seulement si la carte porte l'icône d'Attaque
+W: « Tous les joueurs » ou « chaque joueur » vous inclut. Seul « tous les autres joueurs » vous exclut.
+q: You play a card that says "Each player gains 1 Progress". Do you gain one?
++ Yes: "each player" includes you
+- No: only the other players gain one
+- Only if the card has the Attack icon
+w: "All players" or "each player" includes you. Only "all other players" leaves you out.
+
+@ remplacer | acquerir
+Q: Vous Acquérez une carte Région visible au Marché. Prenez-vous une Instabilité avec elle ?
++ Non : il n'y a pas d'Instabilité sous une carte Région
+- Oui, comme pour toute carte Acquise
+- Oui, sauf si vous payez 1 Progrès
+W: Au Marché, une Instabilité se glisse sous chaque carte, sauf sous une carte Région.
+q: You Acquire a Region card from the Market. Do you take an Unrest with it?
++ No: there is no Unrest under a Region card
+- Yes, as with any Acquired card
+- Yes, unless you pay 1 Progress
+w: In the Market, an Unrest is tucked under every card, except under a Region card.
+
+@ marche-seul | innover
+Q: Une de vos cartes en jeu dit « Lorsque vous Acquérez une carte, gagnez 1 Matériau ». Vous Innovez une carte. Gagnez-vous le Matériau ?
++ Non : Innover n'est pas Acquérir
+- Oui : vous avez gagné une carte du Marché
+- Oui, si la carte Innovée était visible au Marché
+W: Quand vous Innovez, les effets « lorsque vous Acquérez » ne se déclenchent pas.
+q: One of your cards in play says "When you Acquire a card, gain 1 Materials". You Break through for a card. Do you gain the Materials?
++ No: Breaking through is not Acquiring
+- Yes: you gained a card from the Market
+- Yes, if the card was face up in the Market
+w: When you Break through, "when you Acquire" effects are not triggered.
+
+@ instabilites | pioche-vide
+Q: Vous Innovez une carte Vassal à l'aveugle. Où la cherchez-vous ?
++ Dans la pioche Principale : vous révélez ses cartes une à une jusqu'à la première carte Vassal
+- Dans la pioche Vassal
+- Nulle part : une carte Vassal ne s'Innove que visible au Marché
+W: Les cartes Vassal n'ont pas de pioche à elles. Vous prenez la première révélée, puis vous mélangez les autres cartes révélées dans la pioche Principale.
+q: You Break through blind for a Vassal card. Where do you look for it?
++ In the Main deck: you reveal its cards one by one until the first Vassal card
+- In the Vassal deck
+- Nowhere: you can only Break through for a Vassal card that is face up in the Market
+w: Vassal cards have no deck of their own. You take the first one revealed, then shuffle the other revealed cards into the Main deck.
+
+@ abandonner | remplacer
+Q: Un effet vous fait Acquérir deux cartes. Après la première, une nouvelle carte arrive au Marché pour la remplacer. Pouvez-vous la prendre en second ?
++ Oui : chaque acquisition se termine, remplacement compris, avant la suivante
+- Non : vous choisissez les deux cartes avant tout remplacement
+- Non : une carte qui vient d'arriver ne se prend qu'au tour suivant
+W: Plusieurs cartes à Acquérir : terminez chaque acquisition, remplacement compris, avant la suivante. Vous pouvez prendre la carte qui vient d'arriver.
+q: An effect makes you Acquire two cards. After the first, a new card enters the Market to replace it. Can you take it second?
++ Yes: each acquisition ends, refill included, before the next one
+- No: you choose both cards before any refill
+- No: a card that has just arrived can only be taken next turn
+w: Several cards to Acquire: finish each acquisition, refill included, before the next. You may take the card that has just arrived.
+
+@ reserver | pioche-vide
+Q: Vous fouillez la pioche Principale pour Innover une carte Vassal, et elle n'en contient aucune. Que gagnez-vous ?
++ 2 Progrès à la place
+- Rien
+- Une carte de votre choix parmi les cartes révélées
+W: Si la fouille ne trouve rien, vous gagnez 2 Progrès à la place.
+q: You search the Main deck to Break through for a Vassal card, and it has none. What do you gain?
++ 2 Progress instead
+- Nothing
+- A card of your choice among the revealed cards
+w: If the search finds nothing, you gain 2 Progress instead.
+
+@ histoire | instabilites
+Q: Une carte vous dit « Renvoyez une carte Instabilités ». Que payez-vous pour l'Instabilité renvoyée ?
++ Rien : vous ignorez le texte de l'Instabilité
+- 3 Matériaux, ou 1 Population, ou 2 cartes défaussées
+- Une Action de plus
+W: Renvoyée par un effet de carte, l'Instabilité retourne dans la pile sans coût : son texte est ignoré.
+q: A card tells you "Return an Unrest card". What do you pay for the returned Unrest?
++ Nothing: you ignore the Unrest card's text
+- 3 Materials, or 1 Population, or 2 discarded cards
+- One more Action
+w: Returned by a card effect, the Unrest goes back to the pile at no cost: its text is ignored.
+
+@ zone-seul | abandonner
+Q: Une carte Tradition permanente est en jeu devant vous. Un effet vous permet de Rappeler une carte. Pouvez-vous reprendre cette carte Tradition en main ?
++ Non : seules les cartes Région peuvent être Rappelées
+- Oui : toute carte en jeu peut être Rappelée
+- Oui, si elle ne porte pas de jeton Épuisé
+W: Seules les cartes Région peuvent être Abandonnées ou Rappelées.
+q: A permanent Uncivilised card is in play in front of you. An effect lets you Recall a card. Can you take that Uncivilised card back into your hand?
++ No: only Region cards can be Recalled
+- Yes: any card in play can be Recalled
+- Yes, if it has no Exhaust token on it
+w: Only Region cards can be Abandoned or Recalled.
+
+@ solstice | reserver
+Q: Vous Réservez une carte. D'où vient-elle, et où la mettez-vous ?
++ De votre main, face visible, sous la carte en jeu qui porte le mot-clé Réserver
+- De votre défausse, face cachée, sous votre carte État
+- Du Marché, sous une de vos cartes Région
+W: Réserver : une carte de votre main, glissée face visible sous la carte en jeu qui porte ce mot-clé.
+q: You Garrison a card. Where does it come from, and where does it go?
++ From your hand, face up, under the card in play that has the Garrison keyword
+- From your discard pile, face down, under your State card
+- From the Market, under one of your Region cards
+w: Garrison: a card from your hand, tucked face up under the card in play that has this keyword.
+
+@ familles | histoire
+Q: Votre adversaire a archivé plusieurs cartes dans son Histoire. Pouvez-vous les regarder ?
++ Non : vous consultez votre Histoire, pas celle des autres
+- Oui, à tout moment
+- Oui, une fois par manche
+W: Vous pouvez consulter votre Histoire, pas celle des autres.
+q: Your opponent has archived several cards in their History. Can you look at them?
++ No: you may look at your own History, not other players'
+- Yes, at any time
+- Yes, once per round
+w: You may look through your own History, not anyone else's.
+
+@ gloire | abandonner
+Q: Vous Abandonnez une carte Région qui porte un jeton Épuisé. Pouvez-vous reposer ce jeton sur une autre carte ce tour-ci ?
++ Non : il ne retourne pas sur votre carte État avant la fin du tour
+- Oui : il retourne aussitôt sur votre carte État
+- Oui, en dépensant une Action
+W: Un jeton Épuisé posé sur une carte Région Abandonnée ou Rappelée ne retourne pas sur votre carte État avant la fin du tour.
+q: You Abandon a Region card that has an Exhaust token on it. Can you put that token on another card this turn?
++ No: it doesn't go back to your State card before the end of the turn
+- Yes: it goes straight back to your State card
+- Yes, by spending an Action
+w: An Exhaust token on an Abandoned or Recalled Region card does not go back to your State card before the end of the turn.
+
+@ roi | solstice
+Q: Solstice. Un de vos effets Solstice ne vous arrange pas, et son texte ne contient pas « pouvez ». Pouvez-vous le passer ?
++ Non : il est obligatoire, à résoudre autant que possible
+- Oui : vous choisissez quels effets Solstice résoudre
+- Oui, si vous n'êtes pas le premier joueur
+W: Vous résolvez tous vos effets Solstice. Ils sont obligatoires, autant que possible, sauf mention « pouvez » ; vous ne décidez que de leur ordre.
+q: Solstice. One of your Solstice effects doesn't suit you, and its text does not say "may". Can you skip it?
++ No: it is mandatory, resolved as much as possible
+- Yes: you choose which Solstice effects to resolve
+- Yes, if you are not the first player
+w: You resolve all your Solstice effects. They are mandatory, as much as possible, unless they say "may"; you only decide their order.
+
+@ manche-seule | familles
+Q: Une de vos cartes en jeu porte un effet Solstice. Que devez-vous faire pour qu'il agisse ?
++ Rien : il est automatique en fin de manche
+- Poser un jeton Épuisé sur la carte
+- Dépenser une Action pendant votre tour
+W: Solstice : automatique en fin de manche. Épuiser : vous décidez, en posant un jeton. Passif : toujours actif tant que la carte est en jeu.
+q: One of your cards in play has a Solstice effect. What must you do for it to work?
++ Nothing: it is automatic at the end of the round
+- Place an Exhaust token on the card
+- Spend an Action during your turn
+w: Solstice: automatic at the end of the round. Exhaust: you decide, by placing a token. Passive: always on while the card is in play.
+
+@ decompte | gloire
+Q: Vous venez de jouer la carte Gloire et de gagner une carte Renommée. Où sont vos trois cartes Région ?
++ Dans votre défausse : vous les avez Abandonnées
+- Toujours en jeu devant vous
+- Dans votre main
+W: Gloire vous fait Abandonner trois cartes Région en jeu : elles vont dans votre défausse, et les rejouer vous coûtera des Actions.
+q: You have just played the Glory card and gained a Fame card. Where are your three Region cards?
++ In your discard pile: you Abandoned them
+- Still in play in front of you
+- In your hand
+w: Glory makes you Abandon three Region cards in play: they go to your discard pile, and playing them again will cost you Actions.
+
+@ effondrement | roi
+Q: Vous êtes le premier joueur à résoudre Roi des rois : sa face A est visible. Que faites-vous de la carte ensuite ?
++ Vous la retournez sur sa face B, ce qui déclenche la fin de partie
+- Vous la prenez dans votre main
+- Vous la laissez face A pour le joueur suivant
+W: On ne prend jamais Roi des rois. Face A résolue : la carte est retournée sur sa face B, et cela déclenche la fin de partie.
+q: You are the first player to resolve King of Kings: its A side is face up. What do you do with the card afterwards?
++ You flip it to its B side, which triggers the end of the game
+- You take it into your hand
+- You leave it on its A side for the next player
+w: You never take King of Kings. Once its A side is resolved, the card is flipped to its B side, and that triggers the end of the game.
+
+@ compter | roi
+Q: Vous avez déjà résolu la face A de Roi des rois. Plus tard, un effet vous fait Piocher une Renommée, et Roi des rois, face B, est la seule carte de la pioche. La résolvez-vous ?
++ Non : chaque joueur ne la résout qu'une seule fois par partie
+- Oui : la face B se résout à chaque fois
+- Oui, mais seulement si vous êtes en Empire
+W: Une seule fois par joueur et par partie : qui a résolu la face A ne résout pas la face B.
+q: You have already resolved the A side of King of Kings. Later, an effect makes you Draw a Fame card, and King of Kings, B side, is the only card left in the deck. Do you resolve it?
++ No: each player resolves it only once per game
+- Yes: the B side is resolved every time
+- Yes, but only if you are an Empire
+w: Once per player per game: whoever resolved the A side does not resolve the B side.
+
+@ decompte-seul | decompte
+Q: La pioche Principale vient de se vider. Que se passe-t-il ?
++ Le Décompte est déclenché : on termine la manche, puis on joue une dernière manche complète
+- C'est l'Effondrement : la partie s'arrête tout de suite
+- Rien : on mélange la pile Exil pour refaire la pioche
+W: Pioche Principale vide : c'est l'un des déclencheurs du Décompte. L'Effondrement, lui, vient de la pile Instabilités.
+q: The Main deck has just run out. What happens?
++ The Countdown is triggered: finish the round, then play one last full round
+- It's a Collapse: the game stops immediately
+- Nothing: the Exile pile is shuffled to form a new deck
+w: An empty Main deck is one of the Countdown triggers. The Collapse comes from the Unrest pile.
+
+@ epreuve | effondrement
+Q: Effondrement. Deux Instabilités sont archivées dans votre Histoire. Comptent-elles dans votre total d'Instabilités ?
++ Oui : main, zone de jeu, deck, défausse et Histoire
+- Non : l'Histoire est sortie du jeu
+- Non : seules la main et la défausse comptent
+W: Chacun compte ses Instabilités dans sa main, sa zone de jeu, son deck, sa défausse et son Histoire. Le plus petit total gagne.
+q: Collapse. Two Unrest cards are archived in your History. Do they count towards your Unrest total?
++ Yes: hand, play area, deck, discard pile and History
+- No: History is out of the game
+- No: only your hand and discard pile count
+w: Everyone counts their Unrest in their hand, play area, deck, discard pile and History. The lowest total wins.

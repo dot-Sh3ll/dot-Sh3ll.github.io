@@ -790,8 +790,10 @@ window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignor
  aide:{racine:()=>document.querySelector('#app-aide .wrap'),apres:'header.top',onglet:n=>{const a=document.querySelector('.lrmp-onglets [data-mode="'+(n==='aide'?'aide':'apprendre')+'"]');if(a)a.click()}}};
 /* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */
 const RAP={};
-function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
- return `<div class="panel rappel"><h2>{{rappel_titre}}</h2><p class="muted">{{rappel_pourquoi}}</p>${src.map((k,n)=>{const S=COURSE[k],q=S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
+/* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs */
+const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
+function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const NQ=rapQ(T.id),NK=NQ?COURSE.findIndex(t=>t.id===NQ.de):-1;const src=NQ&&NK>=0?[NK]:[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
+ return `<div class="panel rappel"><h2>{{rappel_titre}}</h2><p class="muted">{{rappel_pourquoi}}</p>${src.map((k,n)=>{const S=COURSE[k],q=NQ&&NK>=0?Object.assign({},NQ,{why:NQ.w}):S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
   return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rap="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?q.why:`{{rappel_faux}} <button data-topic="${k}">{{rappel_revoir}} « ${S.t} »</button>`}</p>`}</div>`}).join('')}</div>`}
 {const cours0=renderCourse;renderCourse=function(){cours0();$('#c-top').insertAdjacentHTML('afterbegin',rappelHtml())}}
 function render(){const free=CH==='free';

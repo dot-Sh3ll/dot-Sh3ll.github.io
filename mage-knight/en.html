@@ -1892,6 +1892,517 @@ PARC.l4={
    {k:"repos",q:"Next turn, no enemy in sight. Your hand: 2 Wounds and 3 other cards. You Rest.",o:[["You discard one non-Wound card, and the 2 Wounds if you like",1,"That is a Standard Rest."],["You discard a single Wound",0,"That is Slow Recovery, with a hand of Wounds only."],["You remove the 2 Wounds from the game",0,"They go to your discard pile and will come back."]]},
    {k:"manche",q:"Later, at the start of your turn: empty Deck, and no cards left in hand.",o:[["You must announce the end of the Round",1,"Empty deck and empty hand: the announcement is mandatory."],["You choose: play or announce",0,"The choice only exists if you still have cards in hand."],["You shuffle your discard pile",0,"Never before the end of the Round."]]},
    {k:"nuit",q:"Night falls. A Desert lies between you and an unconquered Mage Tower.",o:[["The Desert costs 3, and the Tower's garrison stays hidden until the assault",1,"At Night, Desert costs 3 instead of 5, and garrisons are no longer revealed by simply being adjacent."],["The Desert costs 5, and the garrison is revealed when you arrive next to it",0,"At Night it is the reverse: 3 for the Desert, garrison hidden."],["The Desert costs 3, and the garrison is revealed when you arrive next to it",0,"At Night, the garrison stays hidden until the assault."]]}]}};
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/mage-knight.txt, ne pas modifier ici */
+PARC.rap={
+"jouer-cartes": {
+"de": "but",
+"q": "You explore. On which tiles will you find the Cities?",
+"o": [
+"On the Core tiles (brown back), which come after the Countryside tiles",
+"On the Countryside tiles (green back)",
+"On the starting tile, from setup"
+],
+"a": 0,
+"w": "The map is built by exploring: first the Countryside tiles, then the Core tiles, where the Cities are."
+},
+"mana-source": {
+"de": "devant-vous",
+"q": "You want the bottom effect of a green Action card. What must you pay?",
+"o": [
+"One green mana",
+"Nothing: both effects are free",
+"One mana of any color"
+],
+"a": 0,
+"w": "The top effect is free; the bottom one, the stronger effect, costs one mana of the card's color."
+},
+"se-deplacer": {
+"de": "devant-vous",
+"q": "Are gold and black among the four basic mana colors?",
+"o": [
+"No: they are the two special colors; the basic ones are red, blue, white and green",
+"Yes, both of them",
+"Gold is, black isn't"
+],
+"a": 0,
+"w": "Four basic colors, two special ones. The difference matters for the Source and for Day and Night."
+},
+"interagir": {
+"de": "jouer-cartes",
+"q": "You have played two Movement cards, then change your mind. Nothing has been revealed yet. Can you take them back?",
+"o": [
+"Yes: you may undo your choices as long as nothing new has been revealed",
+"No: a card played is played",
+"Yes, but you lose 1 Movement point"
+],
+"a": 0,
+"w": "A tile, an enemy token, a drawn card or a rolled die closes the door to taking things back."
+},
+"le-tour": {
+"de": "mana-source",
+"q": "What happens to the Source die you used this turn?",
+"o": [
+"It is rerolled at the end of your turn",
+"It keeps its face until the end of the Round",
+"You keep it as a Crystal"
+],
+"a": 0,
+"w": "One die per turn, taken when you use it, rerolled at the end of your turn."
+},
+"premier-tour-seul": {
+"de": "se-deplacer",
+"q": "At the end of your turn, you have 1 unspent Movement point. What happens to it?",
+"o": [
+"It is lost",
+"It is added to your next turn's Movement",
+"It counts as 1 Influence"
+],
+"a": 0,
+"w": "Unspent Movement points are lost at the end of the turn."
+},
+"ennemis-errants": {
+"de": "interagir",
+"q": "You recruit a Unit at the Village. You need the Influence for its cost and the Village icon on its card. What else?",
+"o": [
+"A free Command token",
+"One mana of the Unit's color",
+"Nothing else"
+],
+"a": 0,
+"w": "Without a free Command token, you must disband a Unit to recruit another."
+},
+"combat-montre": {
+"de": "interagir",
+"q": "At a Village, how much Influence does one point of Healing cost?",
+"o": [
+"3",
+"2",
+"1"
+],
+"a": 0,
+"w": "3 Influence per point at a Village, 2 at a Monastery."
+},
+"attaquer": {
+"de": "le-tour",
+"q": "You have just recruited at the Village. A rampaging enemy is on a neighbouring space. Can you attack it this turn?",
+"o": [
+"No: a Normal turn has only one action",
+"Yes, if you haven't moved",
+"Yes, combat is not an action"
+],
+"a": 0,
+"w": "Optional Movement, then a single action: combat, interaction or entering an adventure site."
+},
+"parer": {
+"de": "ennemis-errants",
+"q": "A rampaging enemy blocks the shortest path. Can you cross its space without fighting it?",
+"o": [
+"No: its space is off-limits until it is defeated",
+"Yes, like an adventure site",
+"Yes, by paying 2 more Movement points"
+],
+"a": 0,
+"w": "An adventure site can be ignored; a rampaging enemy's space cannot."
+},
+"encaisser": {
+"de": "ennemis-errants",
+"q": "Which enemy token colors mean the most dangerous opponents?",
+"o": [
+"Red and white",
+"Green and brown",
+"Grey"
+],
+"a": 0,
+"w": "Tokens are sorted by back color: each color matches a kind of site or opponent, and red and white are the most dangerous."
+},
+"apres-combat": {
+"de": "attaquer",
+"q": "In phase 1, your Ranged Attack defeats the enemy. What happens next?",
+"o": [
+"It doesn't strike back: no Block to play, no Damage",
+"It still attacks in phase 2",
+"You must still attack it in phase 4"
+],
+"a": 0,
+"w": "Defeating the enemy in phase 1 spares you its attack."
+},
+"combat-seul": {
+"de": "parer",
+"q": "You play Block 6 against an Attack of 4. Do the 2 extra points count in the Attack phase?",
+"o": [
+"No: nothing carries over from one phase to another",
+"Yes, as 2 Attack points",
+"Yes, against another enemy"
+],
+"a": 0,
+"w": "A Block is for blocking, nothing else. Anything above is lost."
+},
+"se-reposer": {
+"de": "encaisser",
+"q": "You have a Wound card in hand. Can you play it sideways for 1 Movement point?",
+"o": [
+"No: a Wound can't be played, sideways or otherwise",
+"Yes, like any card",
+"Yes, but only for 1 Block"
+],
+"a": 0,
+"w": "A Wound stays in your hand: it can't be played, played sideways, or discarded at the end of the turn."
+},
+"se-soigner": {
+"de": "apres-combat",
+"q": "You defeat rampaging Orc Marauders. How much Reputation do you gain?",
+"o": [
+"+1",
+"+2",
+"None"
+],
+"a": 0,
+"w": "+1 Reputation per Orc Marauders, +2 per Draconum. Met in Ruins, they earn none."
+},
+"unites-activer": {
+"de": "apres-combat",
+"q": "You fail against a rampaging enemy. What happens to it?",
+"o": [
+"It stays on its space",
+"It is discarded",
+"It follows you onto your space"
+],
+"a": 0,
+"w": "On a failure, a rampaging enemy stays on its space. After a failed assault, you are the one who withdraws."
+},
+"unite-encaisse": {
+"de": "se-reposer",
+"q": "You choose to Rest. Can you move this turn?",
+"o": [
+"No: no Movement and no action",
+"Yes, before Resting",
+"Yes, one space"
+],
+"a": 0,
+"w": "Resting replaces the Normal turn: no Movement and no action. Special effects and Healing are still possible."
+},
+"unite-resistante": {
+"de": "se-soigner",
+"q": "You play Healing 1 with a Wound in hand. Where does that Wound go?",
+"o": [
+"It is removed for good",
+"Into your discard pile",
+"Under your Deck"
+],
+"a": 0,
+"w": "Each Healing point removes a Wound from your hand for good. A Rest, by contrast, sends it to the discard pile."
+},
+"recuperer-seul": {
+"de": "unites-activer",
+"q": "You recruit Peasants. Can they provide Influence to pay for their own recruitment?",
+"o": [
+"No: they arrive Ready, but not to pay for their own recruitment",
+"Yes, they arrive Ready",
+"No: they arrive Spent"
+],
+"a": 0,
+"w": "The new recruit can be used right away, except to pay for its own recruitment."
+},
+"jetons-cristaux": {
+"de": "unite-encaisse",
+"q": "Your Peasants (Armor 3) take an attack of 2 Damage. What happens?",
+"o": [
+"They are Wounded, and the 2 Damage are absorbed",
+"Nothing: 2 is below their Armor",
+"They are destroyed"
+],
+"a": 0,
+"w": "An assigned Unit becomes Wounded and absorbs up to its Armor. Only a Unit Resistant to the attack's type can absorb without being Wounded."
+},
+"niveaux": {
+"de": "unite-resistante",
+"q": "Your Resistant Golems took a first attack without being Wounded. A second enemy strikes. Can they take Damage again?",
+"o": [
+"No: a Unit takes Damage only once per combat",
+"Yes, as long as they aren't Wounded",
+"Yes, but they are Wounded automatically"
+],
+"a": 0,
+"w": "Resistant or not, a Unit takes Damage only once per combat."
+},
+"fin-du-tour": {
+"de": "unites-activer",
+"q": "You activate your Peasants. Until when do they stay Spent?",
+"o": [
+"Until the end of the Round",
+"Until the end of your turn",
+"Until you heal them"
+],
+"a": 0,
+"w": "Activating a Unit makes it Spent until the end of the Round."
+},
+"fin-de-manche": {
+"de": "jetons-cristaux",
+"q": "You have a red Crystal in your Inventory. When can you spend it as mana?",
+"o": [
+"Whenever you like",
+"Only at the end of the Round",
+"Only instead of the Source die"
+],
+"a": 0,
+"w": "A Crystal turns back into pure mana whenever you decide; the reverse needs an effect."
+},
+"nouvelle-manche": {
+"de": "niveaux",
+"q": "You are Level 10, and your Fame crosses another line of the track. What happens?",
+"o": [
+"Nothing more: Level 10 is the maximum",
+"You reach Level 11",
+"You receive an extra Skill"
+],
+"a": 0,
+"w": "One Level per line crossed, at the end of the turn, up to Level 10."
+},
+"nuit": {
+"de": "fin-du-tour",
+"q": "End of the turn, free discard step. Can you discard a Wound to draw one more card?",
+"o": [
+"No: the free discard never takes Wounds",
+"Yes, just one",
+"Yes, as many as you like"
+],
+"a": 0,
+"w": "Free discard, never Wounds, then draw up to your Hand Limit."
+},
+"manche-seule": {
+"de": "fin-de-manche",
+"q": "Mid-turn, an effect makes you draw, but your Deck is empty. Do you reshuffle your discard pile?",
+"o": [
+"No: you wait until the end of the Round",
+"Yes, as in other games",
+"Yes, if you have no cards left in hand"
+],
+"a": 0,
+"w": "When the Deck is empty, the discard pile is not reshuffled: you have to wait for the end of the Round."
+},
+"vif-brutal": {
+"de": "nouvelle-manche",
+"q": "New Round. What happens to the bottom card of the Spell Offer?",
+"o": [
+"It goes back under its deck, and a new card arrives at the top",
+"It stays: the Offer only changes once empty",
+"It goes to the player with the least Fame"
+],
+"a": 0,
+"w": "The Spell and Advanced Action Offers slide at every new Round."
+},
+"toxique": {
+"de": "nuit",
+"q": "It is Day. Can a black mana token pay for anything?",
+"o": [
+"No: black can't be used by Day",
+"Yes, as a wild color",
+"Yes, for a Spell's basic effect"
+],
+"a": 0,
+"w": "Black mana can't be used by Day, gold mana by Night, wherever they come from."
+},
+"feu-glace": {
+"de": "nouvelle-manche",
+"q": "You used a \"once per Round\" Skill: its tile is flipped. When can you use it again?",
+"o": [
+"At the start of the next Round",
+"At the start of your next turn",
+"Never: it is used up for the game"
+],
+"a": 0,
+"w": "At each new Round, flipped Skills come back, just like Spent Units."
+},
+"resistances": {
+"de": "vif-brutal",
+"q": "A Brutal enemy has Attack 4. What Block is enough to block it?",
+"o": [
+"Block 4: Brutal only doubles the Damage",
+"Block 8",
+"It can't be blocked"
+],
+"a": 0,
+"w": "Swift doubles the Attack for Blocking; Brutal doubles it for Damage."
+},
+"groupe-attaquer": {
+"de": "toxique",
+"q": "A Paralyze enemy is not blocked, and your Hero takes its Damage. What happens?",
+"o": [
+"You discard all your non-Wound cards",
+"You get one more Wound in your discard pile",
+"You skip your next turn"
+],
+"a": 0,
+"w": "Paralyze: a Hero who takes its Damage discards all their other cards; a Unit that would be Wounded is destroyed."
+},
+"groupe-parer": {
+"de": "feu-glace",
+"q": "A Cold Fire Attack targets you. Which Block is fully efficient?",
+"o": [
+"Only Cold Fire",
+"Fire or Ice",
+"Any Block"
+],
+"a": 0,
+"w": "Against Cold Fire, only Cold Fire is efficient; other Blocks are added up then halved."
+},
+"ennemi-seul": {
+"de": "resistances",
+"q": "An enemy resists Fire, but not Ice. Is your Cold Fire Attack reduced?",
+"o": [
+"No: only an enemy resisting both Fire and Ice reduces it",
+"Yes, by half",
+"Yes, the Fire part only"
+],
+"a": 0,
+"w": "Cold Fire is only reduced by an enemy that resists both Fire and Ice."
+},
+"assaut": {
+"de": "groupe-attaquer",
+"q": "Two enemies face you. In the Attack phase, can you attack one, then the other, with two separate attacks?",
+"o": [
+"Yes: several separate attacks are allowed in the same phase",
+"No: only one attack per phase",
+"No: you must target them together"
+],
+"a": 0,
+"w": "Target one or more enemies per attack, and make as many separate attacks as you like."
+},
+"tour-de-mage": {
+"de": "groupe-parer",
+"q": "Two enemies are neither defeated nor blocked. Who decides the order in which they strike?",
+"o": [
+"You",
+"The strongest strikes first",
+"The order of the tokens on the space"
+],
+"a": 0,
+"w": "In the Damage phase, each enemy neither defeated nor blocked strikes, in the order you choose."
+},
+"lancer-sort": {
+"de": "groupe-attaquer",
+"q": "You target two enemies together; one is Fortified. In the first phase, does your Ranged Attack work against the group?",
+"o": [
+"No: a single Fortified enemy forbids it; split your attacks",
+"Yes, against both",
+"Yes, but halved"
+],
+"a": 0,
+"w": "In a targeted group, a single Fortified enemy forbids Ranged Attacks in the first phase. Splitting your attacks avoids the penalty."
+},
+"village-monastere": {
+"de": "assaut",
+"q": "During your Movement, you enter an unconquered Keep. Can you keep moving?",
+"o": [
+"No: your Movement ends and the assault begins",
+"Yes, if you don't fight",
+"Yes, until your points run out"
+],
+"a": 0,
+"w": "Entering an unconquered fortified site ends your Movement and starts the assault (−1 Reputation)."
+},
+"site-aventures": {
+"de": "tour-de-mage",
+"q": "You buy a Spell in a conquered Mage Tower. Where does it go?",
+"o": [
+"On top of your Deck",
+"Into your hand",
+"Into your discard pile"
+],
+"a": 0,
+"w": "The Spell goes on top of your Deck, and the Offer is refilled from the top."
+},
+"antre-donjon": {
+"de": "lancer-sort",
+"q": "It is Day, outside any Dungeon. Can you cast a Spell's stronger effect?",
+"o": [
+"No: it needs a black mana, which can't be used by Day",
+"Yes, with a gold mana instead of black",
+"Yes, by paying two mana of its color"
+],
+"a": 0,
+"w": "Stronger effect: one mana of its color and one black mana. Only possible at Night, or in a Dungeon."
+},
+"ruines-artefacts": {
+"de": "village-monastere",
+"q": "How many times can you plunder a Village between two of your turns?",
+"o": [
+"Once",
+"Once per Village",
+"As many times as you like"
+],
+"a": 0,
+"w": "Only one plunder between two of your turns, and it is not an action."
+},
+"carte-seule": {
+"de": "site-aventures",
+"q": "You defeat the enemy of an adventure site. Do you gain Reputation?",
+"o": [
+"No: no Reputation to gain or lose",
+"Yes, +1",
+"No, and you lose 1"
+],
+"a": 0,
+"w": "Adventure sites don't affect Reputation. Once conquered, the site gets your Shield token, and the reward comes at the end of the turn."
+},
+"cite-assaut": {
+"de": "antre-donjon",
+"q": "You have already conquered this Dungeon. Can you go back in?",
+"o": [
+"Yes, but for Fame only",
+"No: a conquered site is closed",
+"Yes, with the same die reward"
+],
+"a": 0,
+"w": "A conquered Dungeon can be explored again, for Fame only."
+},
+"cite-conquise": {
+"de": "ruines-artefacts",
+"q": "The Ruins reveal an Altar. What does the reward take?",
+"o": [
+"Paying 3 mana of the shown color, for 7 Fame",
+"Defeating the enemy guarding it",
+"Nothing: you gain an Artifact"
+],
+"a": 0,
+"w": "Altar: 3 mana of the shown color, 7 Fame. Otherwise, the Ruins hide enemies guarding a treasure."
+},
+"score": {
+"de": "ruines-artefacts",
+"q": "You play an Artifact's basic effect. Where does it go afterwards?",
+"o": [
+"Into your discard pile, like a normal card",
+"It is removed from the game",
+"Under the Artifact deck"
+],
+"a": 0,
+"w": "Basic effect: a normal card. Only the stronger effect destroys it."
+},
+"cite-seule": {
+"de": "cite-assaut",
+"q": "Blue City: a defender has Ice Attack 3. What Attack does it make?",
+"o": [
+"Ice 5",
+"Ice 3",
+"Ice 4"
+],
+"a": 0,
+"w": "Blue City: +2 to Fire or Ice Attacks, +1 to Cold Fire Attacks."
+},
+"epreuve": {
+"de": "cite-conquise",
+"q": "In a conquered Green City, what can you buy, and at what price?",
+"o": [
+"Advanced Actions, for 6 Influence",
+"Artifacts, for 12 Influence",
+"Spells, as in a Mage Tower"
+],
+"a": 0,
+"w": "Red: Artifacts for 12. Blue: Spells. White: any Unit. Green: Advanced Actions for 6."
+}
+};
+/*/rap*/
 
 
 /* --- Cas pratiques : cartes d'exemple pour l'arène --- */
@@ -2452,8 +2963,10 @@ window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignor
  aide:{racine:()=>document.querySelector('#app-aide .wrap'),apres:'header.top',onglet:n=>{const a=document.querySelector('.lrmp-onglets [data-mode="'+(n==='aide'?'aide':'apprendre')+'"]');if(a)a.click()}}};
 /* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */
 const RAP={};
-function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
- return `<div class="panel rappel"><h2>Before you go on: do you remember?</h2><p class="muted">One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${src.map((k,n)=>{const S=COURSE[k],q=S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
+/* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs */
+const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
+function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const NQ=rapQ(T.id),NK=NQ?COURSE.findIndex(t=>t.id===NQ.de):-1;const src=NQ&&NK>=0?[NK]:[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
+ return `<div class="panel rappel"><h2>Before you go on: do you remember?</h2><p class="muted">One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.</p>${src.map((k,n)=>{const S=COURSE[k],q=NQ&&NK>=0?Object.assign({},NQ,{why:NQ.w}):S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
   return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rap="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?q.why:`Not quite. Try another answer. <button data-topic="${k}">Go back to « ${S.t} »</button>`}</p>`}</div>`}).join('')}</div>`}
 {const cours0=renderCourse;renderCourse=function(){cours0();$('#c-top').insertAdjacentHTML('afterbegin',rappelHtml())}}
 function render(){const free=CH==='free';

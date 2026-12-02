@@ -165,3 +165,371 @@ ep:{t:'Dernière épreuve : une manche, sans aide',h:'Partie à deux : vous joue
   {k:'m9',q:'Votre adversaire finit la manche. Solstice : une de vos cartes Région a une capacité Épuiser. L\'utilisez-vous ?',o:['Non : ni Action ni Épuiser pendant le Solstice','Oui, une dernière fois','Oui, si l\'adversaire est d\'accord'],a:0,w:'Pendant le Solstice, ni Action ni capacité Épuiser ; seuls les effets Solstice se résolvent.'},
   {k:'m10',q:'Pendant ce Solstice, un effet déclenche le Décompte. Combien de manches reste-t-il ?',o:['Une manche complète, Solstice compris','Aucune : on compte','Deux manches'],a:0,w:'On termine la manche en cours, ici son Solstice, puis on joue une dernière manche complète, Solstice compris. Ensuite on compte.'}]}
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/imperium.txt, ne pas modifier ici */
+PARC.rap={
+"tour-montre": {
+"de": "but",
+"q": "Qu'est-ce qui déclenche un Effondrement ?",
+"o": [
+"La pile Instabilités est vide",
+"Un joueur n'a plus de cartes dans son deck",
+"Un joueur a plus de cartes Instabilités que de cartes Région"
+],
+"a": 0,
+"w": "Pile Instabilités vide : la partie s'arrête net, et le joueur qui possède le moins de cartes Instabilités gagne."
+},
+"jouer": {
+"de": "ressources",
+"q": "Vous devez Payer 2 Population. Votre réserve : 1 Population, 4 Matériaux, 1 Progrès. Pouvez-vous payer ?",
+"o": [
+"Oui : 1 Population et 1 Progrès",
+"Oui : 1 Population et 2 Matériaux",
+"Non : il manque 1 Population"
+],
+"a": 0,
+"w": "1 Progrès vaut 1 Population. Les Matériaux ne remplacent rien : seul le Progrès remplace une autre ressource."
+},
+"epuiser": {
+"de": "ordres",
+"q": "Vous annoncez l'ordre Recherche avec deux bonnes cartes en main. Pouvez-vous les garder ?",
+"o": [
+"Non : toute votre main va dans votre défausse",
+"Oui : vous ne défaussez que les cartes dont vous ne voulez pas",
+"Oui, si vous n'Innovez pas de carte"
+],
+"a": 0,
+"w": "Recherche : vous mettez toute votre main dans votre défausse, puis vous Innovez une carte."
+},
+"gagner": {
+"de": "ressources",
+"q": "Vous devez gagner 2 Matériaux, mais il ne reste plus de jetons Matériaux dans le stock. Que se passe-t-il ?",
+"o": [
+"Vous les gagnez quand même : les jetons ne sont pas limités",
+"Vous ne gagnez rien",
+"Vous gagnez 1 Progrès à la place"
+],
+"a": 0,
+"w": "Les jetons ne sont pas limités : le stock ne vous prive jamais d'une ressource."
+},
+"nettoyage": {
+"de": "jouer",
+"q": "Vous jouez une carte dont le texte commence par « Passif ». Que se passe-t-il au moment où vous la posez ?",
+"o": [
+"Rien : elle reste en jeu, son effet servira plus tard",
+"Vous résolvez son texte une fois, puis elle va dans votre défausse",
+"Vous posez un jeton Épuisé dessus"
+],
+"a": 0,
+"w": "Une carte dont le texte commence par Épuiser, Passif ou Solstice ne fait rien quand vous la posez : c'est une carte permanente."
+},
+"melanger": {
+"de": "epuiser",
+"q": "Une carte en jeu dit « Épuiser : Payez 1 Population pour gagner 2 Matériaux ». Vous n'avez ni Population ni Progrès. Pouvez-vous utiliser cette capacité ?",
+"o": [
+"Non : sans pouvoir payer son coût, vous ne pouvez pas l'utiliser",
+"Oui : vous posez le jeton Épuisé et vous ne gagnez rien",
+"Oui, en payant 2 Matériaux à la place"
+],
+"a": 0,
+"w": "Si une capacité Épuiser a un coût que vous ne pouvez pas payer, vous ne pouvez pas l'utiliser."
+},
+"premier-tour": {
+"de": "gagner",
+"q": "Vous gagnez une carte du Marché. Où arrive-t-elle, presque toujours ?",
+"o": [
+"Dans votre main",
+"Dans votre défausse",
+"Sur le dessus de votre deck"
+],
+"a": 0,
+"w": "Les nouvelles cartes arrivent presque toujours dans votre main : vous pouvez les jouer dès que vous avez une Action."
+},
+"lire": {
+"de": "nettoyage",
+"q": "Nettoyage. Il vous reste en main 3 cartes dont vous ne voulez pas. Combien pouvez-vous en défausser ?",
+"o": [
+"Autant que vous voulez",
+"Une seule",
+"Aucune : on ne défausse que si l'on a plus de 5 cartes"
+],
+"a": 0,
+"w": "À l'étape 3 du Nettoyage, vous pouvez Défausser autant de cartes de votre main que vous voulez, avant de piocher jusqu'à 5."
+},
+"phrases": {
+"de": "melanger",
+"q": "Vous allez mélanger votre défausse. Votre pioche Nation est vide et un jeton Épuisé est disponible. Que pouvez-vous ajouter à votre défausse ?",
+"o": [
+"Une carte de votre zone de Développement, en la payant",
+"Rien : la pioche Nation est vide",
+"Une carte du Marché"
+],
+"a": 0,
+"w": "Pioche Nation vide : vous pouvez Payer une carte de votre zone de Développement pour la mettre dans votre défausse, un jeton Épuisé posé sur la zone."
+},
+"couts": {
+"de": "nettoyage",
+"q": "À votre Nettoyage, sur quelle carte du Marché posez-vous le Progrès ?",
+"o": [
+"Sur la carte de votre choix",
+"Sur la carte la plus à gauche",
+"Sur la carte qui porte le moins de Progrès"
+],
+"a": 0,
+"w": "1 Progrès du stock sur une carte du Marché de votre choix, à chaque Nettoyage."
+},
+"choisir": {
+"de": "lire",
+"q": "Vous avez une carte Région en main. Produit-elle des ressources ?",
+"o": [
+"Non : une carte Région ne produit que lorsqu'elle est en jeu devant vous",
+"Oui, une fois par tour",
+"Oui, si vous la montrez aux autres joueurs"
+],
+"a": 0,
+"w": "Une carte Région ne produit que lorsqu'elle est en jeu devant vous : il faut d'abord la jouer."
+},
+"gratuite": {
+"de": "phrases",
+"q": "Une carte dit « Gagnez 2 Population. Défaussez 2 cartes. » Il ne vous reste qu'une autre carte en main. Que faites-vous ?",
+"o": [
+"Vous gagnez 2 Population et vous défaussez votre carte",
+"Vous ne pouvez pas jouer la carte",
+"Vous gagnez 2 Population et vous ne défaussez rien"
+],
+"a": 0,
+"w": "Chaque phrase se résout séparément, autant que possible : vous défaussez ce que vous pouvez, ici 1 carte."
+},
+"resoudre-seul": {
+"de": "couts",
+"q": "Une carte dit « Payez 2 Matériaux. Gagnez 1 Progrès. » Vous avez 1 Matériau et aucun Progrès. Pouvez-vous jouer la carte ?",
+"o": [
+"Non : Payer est toujours un coût, et un coût se règle en entier",
+"Oui : vous payez 1 Matériau et vous gagnez 1 Progrès",
+"Oui : vous passez la première phrase et vous gagnez 1 Progrès"
+],
+"a": 0,
+"w": "Quand une carte vous fait Payer, c'est toujours un coût, même sans le mot « pour ». Un coût obligatoire impayable : vous ne jouez pas la carte."
+},
+"acquerir": {
+"de": "choisir",
+"q": "Une carte dit « Choisissez : gagnez 2 Matériaux OU gagnez 1 Population. Piochez une carte. » Vous prenez les Matériaux. Piochez-vous une carte ?",
+"o": [
+"Oui : la phrase placée après la liste s'applique quel que soit votre choix",
+"Non : elle va avec la seconde option",
+"Seulement si vous renoncez aux Matériaux"
+],
+"a": 0,
+"w": "Vous résolvez une seule option, mais une phrase complète placée après la liste s'applique quel que soit votre choix."
+},
+"innover": {
+"de": "gratuite",
+"q": "Vous avez encore vos 3 jetons Action, et un effet vous fait gagner une Action. Que faites-vous ?",
+"o": [
+"Vous prenez un jeton Action du stock : vous en avez 4",
+"Rien : 3 jetons Action est le maximum",
+"Vous échangez un jeton Épuisé contre un jeton Action"
+],
+"a": 0,
+"w": "Gagner une Action : un jeton Action du stock, même si vous dépassez trois. Vous revenez à trois au Nettoyage."
+},
+"pioche-vide": {
+"de": "choisir",
+"q": "Vous jouez une carte qui dit « Chaque joueur gagne 1 Progrès ». En gagnez-vous un ?",
+"o": [
+"Oui : « chaque joueur » vous inclut",
+"Non : seuls les autres joueurs en gagnent",
+"Seulement si la carte porte l'icône d'Attaque"
+],
+"a": 0,
+"w": "« Tous les joueurs » ou « chaque joueur » vous inclut. Seul « tous les autres joueurs » vous exclut."
+},
+"remplacer": {
+"de": "acquerir",
+"q": "Vous Acquérez une carte Région visible au Marché. Prenez-vous une Instabilité avec elle ?",
+"o": [
+"Non : il n'y a pas d'Instabilité sous une carte Région",
+"Oui, comme pour toute carte Acquise",
+"Oui, sauf si vous payez 1 Progrès"
+],
+"a": 0,
+"w": "Au Marché, une Instabilité se glisse sous chaque carte, sauf sous une carte Région."
+},
+"marche-seul": {
+"de": "innover",
+"q": "Une de vos cartes en jeu dit « Lorsque vous Acquérez une carte, gagnez 1 Matériau ». Vous Innovez une carte. Gagnez-vous le Matériau ?",
+"o": [
+"Non : Innover n'est pas Acquérir",
+"Oui : vous avez gagné une carte du Marché",
+"Oui, si la carte Innovée était visible au Marché"
+],
+"a": 0,
+"w": "Quand vous Innovez, les effets « lorsque vous Acquérez » ne se déclenchent pas."
+},
+"instabilites": {
+"de": "pioche-vide",
+"q": "Vous Innovez une carte Vassal à l'aveugle. Où la cherchez-vous ?",
+"o": [
+"Dans la pioche Principale : vous révélez ses cartes une à une jusqu'à la première carte Vassal",
+"Dans la pioche Vassal",
+"Nulle part : une carte Vassal ne s'Innove que visible au Marché"
+],
+"a": 0,
+"w": "Les cartes Vassal n'ont pas de pioche à elles. Vous prenez la première révélée, puis vous mélangez les autres cartes révélées dans la pioche Principale."
+},
+"abandonner": {
+"de": "remplacer",
+"q": "Un effet vous fait Acquérir deux cartes. Après la première, une nouvelle carte arrive au Marché pour la remplacer. Pouvez-vous la prendre en second ?",
+"o": [
+"Oui : chaque acquisition se termine, remplacement compris, avant la suivante",
+"Non : vous choisissez les deux cartes avant tout remplacement",
+"Non : une carte qui vient d'arriver ne se prend qu'au tour suivant"
+],
+"a": 0,
+"w": "Plusieurs cartes à Acquérir : terminez chaque acquisition, remplacement compris, avant la suivante. Vous pouvez prendre la carte qui vient d'arriver."
+},
+"reserver": {
+"de": "pioche-vide",
+"q": "Vous fouillez la pioche Principale pour Innover une carte Vassal, et elle n'en contient aucune. Que gagnez-vous ?",
+"o": [
+"2 Progrès à la place",
+"Rien",
+"Une carte de votre choix parmi les cartes révélées"
+],
+"a": 0,
+"w": "Si la fouille ne trouve rien, vous gagnez 2 Progrès à la place."
+},
+"histoire": {
+"de": "instabilites",
+"q": "Une carte vous dit « Renvoyez une carte Instabilités ». Que payez-vous pour l'Instabilité renvoyée ?",
+"o": [
+"Rien : vous ignorez le texte de l'Instabilité",
+"3 Matériaux, ou 1 Population, ou 2 cartes défaussées",
+"Une Action de plus"
+],
+"a": 0,
+"w": "Renvoyée par un effet de carte, l'Instabilité retourne dans la pile sans coût : son texte est ignoré."
+},
+"zone-seul": {
+"de": "abandonner",
+"q": "Une carte Tradition permanente est en jeu devant vous. Un effet vous permet de Rappeler une carte. Pouvez-vous reprendre cette carte Tradition en main ?",
+"o": [
+"Non : seules les cartes Région peuvent être Rappelées",
+"Oui : toute carte en jeu peut être Rappelée",
+"Oui, si elle ne porte pas de jeton Épuisé"
+],
+"a": 0,
+"w": "Seules les cartes Région peuvent être Abandonnées ou Rappelées."
+},
+"solstice": {
+"de": "reserver",
+"q": "Vous Réservez une carte. D'où vient-elle, et où la mettez-vous ?",
+"o": [
+"De votre main, face visible, sous la carte en jeu qui porte le mot-clé Réserver",
+"De votre défausse, face cachée, sous votre carte État",
+"Du Marché, sous une de vos cartes Région"
+],
+"a": 0,
+"w": "Réserver : une carte de votre main, glissée face visible sous la carte en jeu qui porte ce mot-clé."
+},
+"familles": {
+"de": "histoire",
+"q": "Votre adversaire a archivé plusieurs cartes dans son Histoire. Pouvez-vous les regarder ?",
+"o": [
+"Non : vous consultez votre Histoire, pas celle des autres",
+"Oui, à tout moment",
+"Oui, une fois par manche"
+],
+"a": 0,
+"w": "Vous pouvez consulter votre Histoire, pas celle des autres."
+},
+"gloire": {
+"de": "abandonner",
+"q": "Vous Abandonnez une carte Région qui porte un jeton Épuisé. Pouvez-vous reposer ce jeton sur une autre carte ce tour-ci ?",
+"o": [
+"Non : il ne retourne pas sur votre carte État avant la fin du tour",
+"Oui : il retourne aussitôt sur votre carte État",
+"Oui, en dépensant une Action"
+],
+"a": 0,
+"w": "Un jeton Épuisé posé sur une carte Région Abandonnée ou Rappelée ne retourne pas sur votre carte État avant la fin du tour."
+},
+"roi": {
+"de": "solstice",
+"q": "Solstice. Un de vos effets Solstice ne vous arrange pas, et son texte ne contient pas « pouvez ». Pouvez-vous le passer ?",
+"o": [
+"Non : il est obligatoire, à résoudre autant que possible",
+"Oui : vous choisissez quels effets Solstice résoudre",
+"Oui, si vous n'êtes pas le premier joueur"
+],
+"a": 0,
+"w": "Vous résolvez tous vos effets Solstice. Ils sont obligatoires, autant que possible, sauf mention « pouvez » ; vous ne décidez que de leur ordre."
+},
+"manche-seule": {
+"de": "familles",
+"q": "Une de vos cartes en jeu porte un effet Solstice. Que devez-vous faire pour qu'il agisse ?",
+"o": [
+"Rien : il est automatique en fin de manche",
+"Poser un jeton Épuisé sur la carte",
+"Dépenser une Action pendant votre tour"
+],
+"a": 0,
+"w": "Solstice : automatique en fin de manche. Épuiser : vous décidez, en posant un jeton. Passif : toujours actif tant que la carte est en jeu."
+},
+"decompte": {
+"de": "gloire",
+"q": "Vous venez de jouer la carte Gloire et de gagner une carte Renommée. Où sont vos trois cartes Région ?",
+"o": [
+"Dans votre défausse : vous les avez Abandonnées",
+"Toujours en jeu devant vous",
+"Dans votre main"
+],
+"a": 0,
+"w": "Gloire vous fait Abandonner trois cartes Région en jeu : elles vont dans votre défausse, et les rejouer vous coûtera des Actions."
+},
+"effondrement": {
+"de": "roi",
+"q": "Vous êtes le premier joueur à résoudre Roi des rois : sa face A est visible. Que faites-vous de la carte ensuite ?",
+"o": [
+"Vous la retournez sur sa face B, ce qui déclenche la fin de partie",
+"Vous la prenez dans votre main",
+"Vous la laissez face A pour le joueur suivant"
+],
+"a": 0,
+"w": "On ne prend jamais Roi des rois. Face A résolue : la carte est retournée sur sa face B, et cela déclenche la fin de partie."
+},
+"compter": {
+"de": "roi",
+"q": "Vous avez déjà résolu la face A de Roi des rois. Plus tard, un effet vous fait Piocher une Renommée, et Roi des rois, face B, est la seule carte de la pioche. La résolvez-vous ?",
+"o": [
+"Non : chaque joueur ne la résout qu'une seule fois par partie",
+"Oui : la face B se résout à chaque fois",
+"Oui, mais seulement si vous êtes en Empire"
+],
+"a": 0,
+"w": "Une seule fois par joueur et par partie : qui a résolu la face A ne résout pas la face B."
+},
+"decompte-seul": {
+"de": "decompte",
+"q": "La pioche Principale vient de se vider. Que se passe-t-il ?",
+"o": [
+"Le Décompte est déclenché : on termine la manche, puis on joue une dernière manche complète",
+"C'est l'Effondrement : la partie s'arrête tout de suite",
+"Rien : on mélange la pile Exil pour refaire la pioche"
+],
+"a": 0,
+"w": "Pioche Principale vide : c'est l'un des déclencheurs du Décompte. L'Effondrement, lui, vient de la pile Instabilités."
+},
+"epreuve": {
+"de": "effondrement",
+"q": "Effondrement. Deux Instabilités sont archivées dans votre Histoire. Comptent-elles dans votre total d'Instabilités ?",
+"o": [
+"Oui : main, zone de jeu, deck, défausse et Histoire",
+"Non : l'Histoire est sortie du jeu",
+"Non : seules la main et la défausse comptent"
+],
+"a": 0,
+"w": "Chacun compte ses Instabilités dans sa main, sa zone de jeu, son deck, sa défausse et son Histoire. Le plus petit total gagne."
+}
+};
+/*/rap*/

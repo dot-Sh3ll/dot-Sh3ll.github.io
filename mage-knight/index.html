@@ -1892,6 +1892,517 @@ PARC.l4={
    {k:"repos",q:"Tour suivant, aucun ennemi en vue. Votre main : 2 Blessures et 3 autres cartes. Vous vous Reposez.",o:[["Vous défaussez une carte autre que Blessure, et les 2 Blessures si vous voulez",1,"C'est un Repos Standard."],["Vous défaussez une seule Blessure",0,"Ça, c'est le Repos Prolongé, avec une main de Blessures seulement."],["Vous retirez les 2 Blessures du jeu",0,"Elles vont dans votre défausse et reviendront."]]},
    {k:"manche",q:"Plus tard, au début de votre tour : Deck vide, et plus aucune carte en main.",o:[["Vous devez annoncer la fin de la Manche",1,"Deck vide et main vide : l'annonce est obligatoire."],["Vous choisissez : jouer ou annoncer",0,"Le choix n'existe que s'il vous reste des cartes en main."],["Vous mélangez votre défausse",0,"Jamais avant la fin de la Manche."]]},
    {k:"nuit",q:"La Nuit tombe. Un Désert vous sépare d'une Tour de Mage non conquise.",o:[["Le Désert coûte 3, et la garnison de la Tour reste cachée jusqu'à l'assaut",1,"La Nuit, le Désert coûte 3 au lieu de 5, et les garnisons ne se révèlent plus par simple voisinage."],["Le Désert coûte 5, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, c'est l'inverse : 3 pour le Désert, garnison cachée."],["Le Désert coûte 3, et la garnison se révèle quand vous arrivez à côté",0,"La Nuit, la garnison reste cachée jusqu'à l'assaut."]]}]}};
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/mage-knight.txt, ne pas modifier ici */
+PARC.rap={
+"jouer-cartes": {
+"de": "but",
+"q": "Vous explorez. Sur quelles tuiles trouverez-vous les Cités ?",
+"o": [
+"Sur les tuiles Royaume (dos marron), qui viennent après les tuiles Campagne",
+"Sur les tuiles Campagne (dos vert)",
+"Sur la tuile de départ, dès la mise en place"
+],
+"a": 0,
+"w": "Le plateau se construit en explorant : d'abord les tuiles Campagne, puis les tuiles Royaume, où se trouvent les Cités."
+},
+"mana-source": {
+"de": "devant-vous",
+"q": "Vous voulez l'effet du bas d'une carte Action verte. Que devez-vous payer ?",
+"o": [
+"Un mana vert",
+"Rien : les deux effets sont gratuits",
+"Un mana de n'importe quelle couleur"
+],
+"a": 0,
+"w": "L'effet du haut est gratuit ; celui du bas, amélioré, coûte un mana de la couleur de la carte."
+},
+"se-deplacer": {
+"de": "devant-vous",
+"q": "L'or et le noir font-ils partie des quatre couleurs fondamentales du mana ?",
+"o": [
+"Non : ce sont les deux couleurs spéciales ; les fondamentales sont rouge, bleu, blanc et vert",
+"Oui, toutes les deux",
+"L'or oui, le noir non"
+],
+"a": 0,
+"w": "Quatre couleurs fondamentales, deux spéciales. La différence compte pour la Source et pour le Jour et la Nuit."
+},
+"interagir": {
+"de": "jouer-cartes",
+"q": "Vous avez joué deux cartes de Mouvement, puis vous changez d'avis. Rien n'a encore été révélé. Pouvez-vous les reprendre ?",
+"o": [
+"Oui : on peut revenir sur ses choix tant que rien de nouveau n'a été révélé",
+"Non : une carte jouée est jouée",
+"Oui, mais vous perdez 1 point de Mouvement"
+],
+"a": 0,
+"w": "Une tuile, un jeton Ennemi, une carte piochée ou un dé lancé ferment la porte au retour en arrière."
+},
+"le-tour": {
+"de": "mana-source",
+"q": "Que devient le dé de la Source que vous avez utilisé ce tour-ci ?",
+"o": [
+"Il est relancé à la fin de votre tour",
+"Il reste sur sa face jusqu'à la fin de la Manche",
+"Vous le gardez comme Cristal"
+],
+"a": 0,
+"w": "Un seul dé par tour, pris au moment de l'utiliser, relancé à la fin de votre tour."
+},
+"premier-tour-seul": {
+"de": "se-deplacer",
+"q": "À la fin de votre tour, il vous reste 1 point de Mouvement non dépensé. Que devient-il ?",
+"o": [
+"Il est perdu",
+"Il s'ajoute au Mouvement de votre prochain tour",
+"Il compte comme 1 Influence"
+],
+"a": 0,
+"w": "Les points de Mouvement non dépensés sont perdus en fin de tour."
+},
+"ennemis-errants": {
+"de": "interagir",
+"q": "Vous recrutez une Unité au Village. Il vous faut l'Influence de son coût et l'icône du Village sur sa carte. Quoi d'autre ?",
+"o": [
+"Un jeton Commandement libre",
+"Un mana de la couleur de l'Unité",
+"Rien d'autre"
+],
+"a": 0,
+"w": "Sans jeton Commandement libre, il faut renvoyer une Unité pour en recruter une autre."
+},
+"combat-montre": {
+"de": "interagir",
+"q": "Au Village, combien d'Influence coûte un point de Soin ?",
+"o": [
+"3",
+"2",
+"1"
+],
+"a": 0,
+"w": "3 Influence le point au Village, 2 au Monastère."
+},
+"attaquer": {
+"de": "le-tour",
+"q": "Vous venez de recruter au Village. Un ennemi errant est sur une case voisine. Pouvez-vous l'attaquer ce tour-ci ?",
+"o": [
+"Non : un Tour Normal ne compte qu'une seule action",
+"Oui, si vous n'avez pas bougé",
+"Oui, le combat n'est pas une action"
+],
+"a": 0,
+"w": "Un Mouvement facultatif, puis une seule action : combat, interaction ou entrée dans un site d'aventures."
+},
+"parer": {
+"de": "ennemis-errants",
+"q": "Un ennemi errant bloque le chemin le plus court. Pouvez-vous traverser sa case sans le combattre ?",
+"o": [
+"Non : sa case est interdite tant qu'il n'est pas vaincu",
+"Oui, comme un site d'aventures",
+"Oui, en payant 2 points de Mouvement de plus"
+],
+"a": 0,
+"w": "Un site d'aventures peut s'ignorer ; la case d'un ennemi errant, non."
+},
+"encaisser": {
+"de": "ennemis-errants",
+"q": "Quelles couleurs de jetons Ennemi annoncent les adversaires les plus dangereux ?",
+"o": [
+"Les rouges et les blancs",
+"Les verts et les marron",
+"Les gris"
+],
+"a": 0,
+"w": "Les jetons sont triés par couleur de dos : chaque couleur correspond à un type de lieu ou d'adversaire, et les rouges et les blancs sont les plus dangereux."
+},
+"apres-combat": {
+"de": "attaquer",
+"q": "En phase 1, votre Attaque à Distance vient à bout de l'ennemi. Que se passe-t-il ensuite ?",
+"o": [
+"Il ne riposte pas : pas de Parade à jouer, pas de Dégâts",
+"Il attaque quand même en phase 2",
+"Vous devez encore l'attaquer en phase 4"
+],
+"a": 0,
+"w": "Vaincre l'ennemi en phase 1 vous évite sa riposte."
+},
+"combat-seul": {
+"de": "parer",
+"q": "Vous jouez Parade 6 contre une Attaque de 4. Les 2 points en trop servent-ils en phase d'Attaque ?",
+"o": [
+"Non : rien ne se reporte d'une phase à l'autre",
+"Oui, comme 2 points d'Attaque",
+"Oui, contre un autre ennemi"
+],
+"a": 0,
+"w": "Une Parade sert à parer, rien d'autre. Ce qui dépasse est perdu."
+},
+"se-reposer": {
+"de": "encaisser",
+"q": "Vous avez une carte Blessure en main. Pouvez-vous l'incliner pour 1 point de Mouvement ?",
+"o": [
+"Non : une Blessure ne se joue pas et ne s'incline pas",
+"Oui, comme toute carte",
+"Oui, mais seulement pour 1 Parade"
+],
+"a": 0,
+"w": "Une Blessure reste en main : elle ne se joue pas, ne s'incline pas et ne se défausse pas en fin de tour."
+},
+"se-soigner": {
+"de": "apres-combat",
+"q": "Vous battez des Orques Maraudeurs errants. Que gagnez-vous en Réputation ?",
+"o": [
+"+1",
+"+2",
+"Rien"
+],
+"a": 0,
+"w": "+1 Réputation par Orques Maraudeurs, +2 par Draconien. Rencontrés dans des Ruines, ils n'en rapportent pas."
+},
+"unites-activer": {
+"de": "apres-combat",
+"q": "Vous échouez contre un ennemi errant. Que devient-il ?",
+"o": [
+"Il reste sur sa case",
+"Il est défaussé",
+"Il vous suit sur votre case"
+],
+"a": 0,
+"w": "En cas d'échec, un ennemi errant reste sur sa case. Après un assaut raté, c'est vous qui reculez."
+},
+"unite-encaisse": {
+"de": "se-reposer",
+"q": "Vous choisissez de vous Reposer. Pouvez-vous vous déplacer ce tour-ci ?",
+"o": [
+"Non : ni Mouvement ni action",
+"Oui, avant le Repos",
+"Oui, d'une case"
+],
+"a": 0,
+"w": "Le Repos remplace le Tour Normal : ni Mouvement ni action. Les effets spéciaux et le Soin restent possibles."
+},
+"unite-resistante": {
+"de": "se-soigner",
+"q": "Vous jouez Soin 1 avec une Blessure en main. Où va cette Blessure ?",
+"o": [
+"Elle est retirée définitivement",
+"Dans votre défausse",
+"Sous votre Deck"
+],
+"a": 0,
+"w": "Chaque point de Soin retire définitivement une Blessure de votre main. Un Repos, lui, l'envoie dans la défausse."
+},
+"recuperer-seul": {
+"de": "unites-activer",
+"q": "Vous recrutez des Villageois. Peuvent-ils fournir de l'Influence pour payer leur propre recrutement ?",
+"o": [
+"Non : ils arrivent Disponibles, mais pas pour payer leur propre recrutement",
+"Oui, ils arrivent Disponibles",
+"Non : ils arrivent Épuisés"
+],
+"a": 0,
+"w": "La recrue peut servir tout de suite, sauf pour payer son propre recrutement."
+},
+"jetons-cristaux": {
+"de": "unite-encaisse",
+"q": "Vos Villageois (Armure 3) encaissent une attaque de 2 Dégâts. Que se passe-t-il ?",
+"o": [
+"Ils sont Blessés, et les 2 Dégâts sont absorbés",
+"Rien : 2 est sous leur Armure",
+"Ils sont détruits"
+],
+"a": 0,
+"w": "Une Unité désignée devient Blessée et absorbe jusqu'à son Armure. Seule une Unité Résistante au type de l'attaque peut absorber sans être Blessée."
+},
+"niveaux": {
+"de": "unite-resistante",
+"q": "Vos Golems Résistants ont encaissé une première attaque sans être Blessés. Un second ennemi frappe. Peuvent-ils encaisser de nouveau ?",
+"o": [
+"Non : une Unité n'encaisse qu'une fois par combat",
+"Oui, tant qu'ils ne sont pas Blessés",
+"Oui, mais ils sont Blessés d'office"
+],
+"a": 0,
+"w": "Résistante ou non, une Unité n'encaisse qu'une fois par combat."
+},
+"fin-du-tour": {
+"de": "unites-activer",
+"q": "Vous activez vos Villageois. Jusqu'à quand restent-ils Épuisés ?",
+"o": [
+"Jusqu'à la fin de la Manche",
+"Jusqu'à la fin de votre tour",
+"Jusqu'à ce que vous les soigniez"
+],
+"a": 0,
+"w": "Activer une Unité l'Épuise jusqu'à la fin de la Manche."
+},
+"fin-de-manche": {
+"de": "jetons-cristaux",
+"q": "Vous avez un Cristal rouge dans votre Inventaire. Quand pouvez-vous le dépenser comme mana ?",
+"o": [
+"Quand vous voulez",
+"Seulement à la fin de la Manche",
+"Seulement à la place du dé de la Source"
+],
+"a": 0,
+"w": "Un Cristal redevient du mana pur quand vous le décidez ; l'inverse demande un effet."
+},
+"nouvelle-manche": {
+"de": "niveaux",
+"q": "Vous êtes Niveau 10, et votre Gloire franchit encore une ligne de l'Échelle. Que se passe-t-il ?",
+"o": [
+"Rien de plus : le Niveau 10 est le maximum",
+"Vous passez Niveau 11",
+"Vous recevez une Compétence supplémentaire"
+],
+"a": 0,
+"w": "Un Niveau par ligne franchie, à la fin du tour, jusqu'au Niveau 10."
+},
+"nuit": {
+"de": "fin-du-tour",
+"q": "Fin du tour, étape de la défausse libre. Pouvez-vous défausser une Blessure pour piocher une carte de plus ?",
+"o": [
+"Non : la défausse libre ne prend jamais de Blessure",
+"Oui, une seule",
+"Oui, autant que vous voulez"
+],
+"a": 0,
+"w": "La défausse libre ne prend jamais de Blessure ; ensuite, vous piochez jusqu'à votre Limite de cartes en main."
+},
+"manche-seule": {
+"de": "fin-de-manche",
+"q": "En plein tour, un effet vous fait piocher, mais votre Deck est vide. Remélangez-vous votre défausse ?",
+"o": [
+"Non : on attend la fin de la Manche",
+"Oui, comme dans d'autres jeux",
+"Oui, si vous n'avez plus de carte en main"
+],
+"a": 0,
+"w": "Quand le Deck est vide, on ne remélange pas la défausse : il faut attendre la fin de la Manche."
+},
+"vif-brutal": {
+"de": "nouvelle-manche",
+"q": "Nouvelle Manche. Que devient la carte du bas de l'Offre de Sorts ?",
+"o": [
+"Elle repart sous sa pioche, et une nouvelle carte arrive en haut",
+"Elle reste : l'Offre ne change qu'une fois vide",
+"Elle va au joueur le moins Glorieux"
+],
+"a": 0,
+"w": "Les Offres de Sorts et d'Actions Avancées glissent à chaque nouvelle Manche."
+},
+"toxique": {
+"de": "nuit",
+"q": "Il fait Jour. Un jeton de mana noir peut-il payer quelque chose ?",
+"o": [
+"Non : le noir est inutilisable le Jour",
+"Oui, comme joker",
+"Oui, pour l'effet de base d'un Sort"
+],
+"a": 0,
+"w": "Le mana noir est inutilisable le Jour, le mana or la Nuit, d'où qu'ils viennent."
+},
+"feu-glace": {
+"de": "nouvelle-manche",
+"q": "Vous avez utilisé une Compétence « une fois par Manche » : sa tuile est retournée. Quand redevient-elle utilisable ?",
+"o": [
+"Au début de la Manche suivante",
+"Au début de votre prochain tour",
+"Jamais : elle est épuisée pour la partie"
+],
+"a": 0,
+"w": "À chaque nouvelle Manche, les Compétences retournées reviennent, comme les Unités Épuisées."
+},
+"resistances": {
+"de": "vif-brutal",
+"q": "Un ennemi Brutal a une Attaque de 4. Quelle Parade suffit à le parer ?",
+"o": [
+"Parade 4 : Brutal ne double que les Dégâts",
+"Parade 8",
+"Il ne peut pas être paré"
+],
+"a": 0,
+"w": "Vif double l'Attaque pour la Parade ; Brutal la double pour les Dégâts."
+},
+"groupe-attaquer": {
+"de": "toxique",
+"q": "Un ennemi Paralysant n'est pas paré, et votre Héros prend ses Dégâts. Que se passe-t-il ?",
+"o": [
+"Vous défaussez toutes vos cartes autres que Blessure",
+"Vous recevez une Blessure de plus dans votre défausse",
+"Vous passez votre prochain tour"
+],
+"a": 0,
+"w": "Paralysant : le Héros qui prend ses Dégâts défausse toutes ses autres cartes ; une Unité qui devrait être Blessée est détruite."
+},
+"groupe-parer": {
+"de": "feu-glace",
+"q": "Une Attaque de Feu Glacé vous vise. Quelle Parade est pleinement efficace ?",
+"o": [
+"Seul le Feu Glacé",
+"Le Feu ou la Glace",
+"Toute Parade"
+],
+"a": 0,
+"w": "Contre le Feu Glacé, seul le Feu Glacé est efficace ; les autres Parades sont additionnées puis divisées par deux."
+},
+"ennemi-seul": {
+"de": "resistances",
+"q": "Un ennemi résiste au Feu, mais pas à la Glace. Votre Attaque de Feu Glacé est-elle réduite ?",
+"o": [
+"Non : seul un ennemi qui résiste au Feu et à la Glace la réduit",
+"Oui, de moitié",
+"Oui, la partie Feu seulement"
+],
+"a": 0,
+"w": "Le Feu Glacé n'est réduit que par un ennemi qui résiste à la fois au Feu et à la Glace."
+},
+"assaut": {
+"de": "groupe-attaquer",
+"q": "Deux ennemis face à vous. En phase d'Attaque, pouvez-vous attaquer l'un, puis l'autre, avec deux attaques séparées ?",
+"o": [
+"Oui : plusieurs attaques séparées sont permises dans la même phase",
+"Non : une seule attaque par phase",
+"Non : il faut les cibler ensemble"
+],
+"a": 0,
+"w": "Ciblez un ou plusieurs ennemis par attaque, et lancez autant d'attaques séparées que vous voulez."
+},
+"tour-de-mage": {
+"de": "groupe-parer",
+"q": "Deux ennemis ne sont ni vaincus ni parés. Qui décide de l'ordre dans lequel ils frappent ?",
+"o": [
+"Vous",
+"Le plus fort frappe d'abord",
+"L'ordre des jetons sur la case"
+],
+"a": 0,
+"w": "En phase de Dégâts, chaque ennemi ni vaincu ni paré frappe, dans l'ordre que vous choisissez."
+},
+"lancer-sort": {
+"de": "groupe-attaquer",
+"q": "Vous ciblez deux ennemis ensemble ; l'un est Fortifié. En première phase, votre Attaque à Distance vaut-elle contre le groupe ?",
+"o": [
+"Non : un seul Fortifié l'interdit ; séparez vos attaques",
+"Oui, contre les deux",
+"Oui, mais divisée par deux"
+],
+"a": 0,
+"w": "Dans un groupe ciblé, un seul Fortifié interdit les Attaques à Distance en première phase. Séparer ses attaques évite la pénalité."
+},
+"village-monastere": {
+"de": "assaut",
+"q": "En cours de Mouvement, vous entrez sur une Forteresse non conquise. Pouvez-vous continuer à vous déplacer ?",
+"o": [
+"Non : votre Mouvement s'arrête et l'assaut commence",
+"Oui, si vous ne combattez pas",
+"Oui, jusqu'à la fin de vos points"
+],
+"a": 0,
+"w": "Entrer sur un site fortifié non conquis arrête votre Mouvement et déclenche l'assaut (−1 Réputation)."
+},
+"site-aventures": {
+"de": "tour-de-mage",
+"q": "Vous achetez un Sort dans une Tour de Mage conquise. Où va-t-il ?",
+"o": [
+"Sur le dessus de votre Deck",
+"Dans votre main",
+"Dans votre défausse"
+],
+"a": 0,
+"w": "Le Sort rejoint le dessus de votre Deck, et l'Offre est complétée par le haut."
+},
+"antre-donjon": {
+"de": "lancer-sort",
+"q": "Il fait Jour, hors de tout Donjon. Pouvez-vous lancer l'effet amélioré d'un Sort ?",
+"o": [
+"Non : il demande un mana noir, inutilisable le Jour",
+"Oui, avec un mana or à la place du noir",
+"Oui, en payant deux manas de sa couleur"
+],
+"a": 0,
+"w": "Effet amélioré : un mana de sa couleur et un mana noir. Il n'est possible que la Nuit, ou dans un Donjon."
+},
+"ruines-artefacts": {
+"de": "village-monastere",
+"q": "Combien de fois pouvez-vous piller un Village entre deux de vos tours ?",
+"o": [
+"Une seule",
+"Une fois par Village",
+"Autant que vous voulez"
+],
+"a": 0,
+"w": "Un seul pillage entre deux de vos tours, et ce n'est pas une action."
+},
+"carte-seule": {
+"de": "site-aventures",
+"q": "Vous battez l'ennemi d'un site d'aventures. Gagnez-vous de la Réputation ?",
+"o": [
+"Non : aucune Réputation à gagner ni à perdre",
+"Oui, +1",
+"Non, et vous en perdez 1"
+],
+"a": 0,
+"w": "Un site d'aventures ne touche pas à la Réputation. Conquis, il reçoit votre jeton Bouclier, et la récompense arrive en fin de tour."
+},
+"cite-assaut": {
+"de": "antre-donjon",
+"q": "Vous avez déjà conquis ce Donjon. Pouvez-vous y retourner ?",
+"o": [
+"Oui, mais pour la Gloire seulement",
+"Non : un site conquis est fermé",
+"Oui, avec la même récompense au dé"
+],
+"a": 0,
+"w": "Un Donjon conquis peut être refait, pour la Gloire seulement."
+},
+"cite-conquise": {
+"de": "ruines-artefacts",
+"q": "Les Ruines révèlent un Autel. Que faut-il pour la récompense ?",
+"o": [
+"Payer 3 manas de la couleur indiquée, pour 7 Gloire",
+"Vaincre l'ennemi qui le garde",
+"Rien : vous gagnez un Artefact"
+],
+"a": 0,
+"w": "Autel : 3 manas de la couleur indiquée, 7 Gloire. Sinon, les Ruines cachent des ennemis qui gardent un trésor."
+},
+"score": {
+"de": "ruines-artefacts",
+"q": "Vous jouez l'effet de base d'un Artefact. Où va-t-il ensuite ?",
+"o": [
+"Dans votre défausse, comme une carte normale",
+"Il est retiré du jeu",
+"Sous la pioche Artefacts"
+],
+"a": 0,
+"w": "Effet de base : une carte normale. Seul l'effet amélioré le détruit."
+},
+"cite-seule": {
+"de": "cite-assaut",
+"q": "Cité Bleue : un défenseur a une Attaque de Glace 3. Quelle Attaque lance-t-il ?",
+"o": [
+"Glace 5",
+"Glace 3",
+"Glace 4"
+],
+"a": 0,
+"w": "Cité Bleue : +2 aux Attaques de Feu ou de Glace, +1 aux Attaques de Feu Glacé."
+},
+"epreuve": {
+"de": "cite-conquise",
+"q": "Dans une Cité Verte conquise, que pouvez-vous acheter, et à quel prix ?",
+"o": [
+"Des Actions Avancées, à 6 Influence",
+"Des Artefacts, à 12 Influence",
+"Des Sorts, comme dans une Tour de Mage"
+],
+"a": 0,
+"w": "Rouge : Artefacts à 12. Bleue : Sorts. Blanche : toute Unité. Verte : Actions Avancées à 6."
+}
+};
+/*/rap*/
 
 
 /* --- Cas pratiques : cartes d'exemple pour l'arène --- */
@@ -2452,8 +2963,10 @@ window.LRMP_RECH={champ:RECH,zone:$('#rech-zone'),lecture:$('.coursemain'),ignor
  aide:{racine:()=>document.querySelector('#app-aide .wrap'),apres:'header.top',onglet:n=>{const a=document.querySelector('.lrmp-onglets [data-mode="'+(n==='aide'?'aide':'apprendre')+'"]');if(a)a.click()}}};
 /* rappel à l'ouverture d'un chapitre : une question du chapitre lu 3 chapitres plus tôt, une autre 5 chapitres plus tôt (réponses non enregistrées) */
 const RAP={};
-function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const src=[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
- return `<div class="panel rappel"><h2>Avant de continuer : vous vous souvenez ?</h2><p class="muted">Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${src.map((k,n)=>{const S=COURSE[k],q=S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
+/* questions neuves du rappel (PARC.rap, outils/site/rappels.py ; demande de Paul, 02/12/2026) : une par étape, jamais posée ailleurs */
+const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
+function rappelHtml(){const T=COURSE[TI];if(T.hp||T.glo)return '';const NQ=rapQ(T.id),NK=NQ?COURSE.findIndex(t=>t.id===NQ.de):-1;const src=NQ&&NK>=0?[NK]:[TI-3,TI-5].filter(k=>k>=0&&!COURSE[k].hp&&COURSE[k].quiz&&COURSE[k].quiz.length).slice(0,1);if(!src.length)return '';
+ return `<div class="panel rappel"><h2>Avant de continuer : vous vous souvenez ?</h2><p class="muted">Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.</p>${src.map((k,n)=>{const S=COURSE[k],q=NQ&&NK>=0?Object.assign({},NQ,{why:NQ.w}):S.quiz[TI%S.quiz.length],a=RAP[TI+':'+n];
   return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rap="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?q.why:`Pas tout à fait. Essayez une autre réponse. <button data-topic="${k}">Revoir « ${S.t} »</button>`}</p>`}</div>`}).join('')}</div>`}
 {const cours0=renderCourse;renderCourse=function(){cours0();$('#c-top').insertAdjacentHTML('afterbegin',rappelHtml())}}
 function render(){const free=CH==='free';

@@ -170,3 +170,349 @@ entrepot:{q:`Vous avez un Petit Entrepôt occupé et 4 Café. Le navire de Café
 score:{q:`Fin de partie. Vous avez 23 PV en jetons, vos bâtiments portent 14 PV imprimés en tout, et votre Résidence est occupée avec 10 cases Parcelle remplies. Votre score ?`,o:[`42`,`37`,`46`],a:0,w:`Jetons (23) + PV imprimés de tous vos bâtiments, Résidence comprise (14) + bonus de la Résidence occupée, 10 cases remplies (5) = 42.`}
 }
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/puerto-rico.txt, ne pas modifier ici */
+PARC.rap={
+"tour-montre": {
+"de": "but",
+"q": "Vous choisissez le Producteur. Les autres joueurs produisent-ils aussi ?",
+"o": [
+"Oui : tout le monde fait l'action, vous seul avez le privilège",
+"Non : seul celui qui choisit agit",
+"Seulement ceux qui ont un bâtiment industriel"
+],
+"a": 0,
+"w": "Tout le monde fait l'action du personnage choisi ; seul celui qui l'a choisi profite de son privilège."
+},
+"paysan": {
+"de": "domaine",
+"q": "Sur votre plateau Domaine, où vont vos plantations, et où vont vos bâtiments ?",
+"o": [
+"Plantations et Carrières sur les 12 cases Parcelles en haut, bâtiments sur les 12 cases Ville en bas",
+"Tout sur les mêmes cases, dans l'ordre d'arrivée",
+"Les plantations sur le Portrait"
+],
+"a": 0,
+"w": "12 Parcelles en haut, 12 cases Ville en bas. Le Portrait garde vos Pesos, vos barils et les ouvriers sans place."
+},
+"recruteur": {
+"de": "tour",
+"q": "À votre tour de choisir, aucun personnage ne vous intéresse. Pouvez-vous ne rien choisir ?",
+"o": [
+"Non : choisir est obligatoire ; c'est faire l'action qui est facultatif (sauf pour le Capitaine)",
+"Oui, vous passez",
+"Oui, et vous prenez 1 Peso"
+],
+"a": 0,
+"w": "Choisir un personnage est obligatoire. Qui ne peut pas ou ne veut pas agir est simplement sauté, sauf au Capitaine."
+},
+"registre": {
+"de": "tour",
+"q": "À 4 joueurs, combien de personnages chaque joueur choisit-il par tour ?",
+"o": [
+"Un",
+"Deux",
+"Trois"
+],
+"a": 0,
+"w": "Un personnage par joueur et par tour. À deux joueurs seulement, chacun en choisit trois."
+},
+"producteur": {
+"de": "paysan",
+"q": "Il n'y a plus de Carrière. Que vous apporte le privilège du Paysan ?",
+"o": [
+"Rien : le Paysan perd son privilège",
+"Une deuxième plantation",
+"1 Peso à la place"
+],
+"a": 0,
+"w": "Le privilège du Paysan, c'est la Carrière. Plus de Carrière, plus de privilège."
+},
+"fin-du-tour": {
+"de": "recruteur",
+"q": "Phase du Recruteur. Pouvez-vous déplacer un ouvrier déjà posé sur une autre tuile de votre domaine ?",
+"o": [
+"Oui, librement, pendant cette phase",
+"Non : un ouvrier posé ne bouge plus",
+"Seulement vers un bâtiment"
+],
+"a": 0,
+"w": "Pendant la phase du Recruteur, chacun pose ses nouveaux ouvriers et peut déplacer librement les anciens."
+},
+"premier-tour": {
+"de": "registre",
+"q": "La réserve d'ouvriers est vide. Que reçoit le Recruteur pour son privilège ?",
+"o": [
+"Rien : il perd son privilège",
+"Un ouvrier pris sur le Registre",
+"1 Peso à la place"
+],
+"a": 0,
+"w": "L'ouvrier du privilège vient de la réserve. Réserve vide, plus de privilège."
+},
+"batisseur": {
+"de": "producteur",
+"q": "Vous êtes le Producteur, mais vous n'avez rien produit. Recevez-vous un baril de plus ?",
+"o": [
+"Non : pas de production, pas de privilège",
+"Oui, un Maïs",
+"Oui, de la marchandise de votre choix"
+],
+"a": 0,
+"w": "Le baril du privilège est d'une marchandise que le Producteur a produite pendant cette phase."
+},
+"carrieres": {
+"de": "fin-du-tour",
+"q": "Fin du tour. D'où viennent les Pesos que le Gouverneur pose sur les personnages non choisis ?",
+"o": [
+"De la Banque",
+"De sa propre réserve",
+"De celui qui a choisi l'Aventurier"
+],
+"a": 0,
+"w": "Le Gouverneur pose 1 Peso de la Banque sur chaque personnage non choisi."
+},
+"ville": {
+"de": "producteur",
+"q": "C'est à vous de produire, mais il n'y a plus de barils de Café dans la réserve. Que se passe-t-il ?",
+"o": [
+"Vous n'en recevez pas : l'ordre de production compte",
+"Vous recevez du Tabac à la place",
+"On prend des barils de Café sur les navires"
+],
+"a": 0,
+"w": "Si la réserve d'une marchandise est épuisée, les joueurs suivants n'en reçoivent plus."
+},
+"tuile": {
+"de": "batisseur",
+"q": "Vous construisez un bâtiment, sans École. Arrive-t-il avec un ouvrier ?",
+"o": [
+"Non : il arrive vide",
+"Oui, un ouvrier de la réserve",
+"Oui, si vous êtes le Bâtisseur"
+],
+"a": 0,
+"w": "Le nouveau bâtiment arrive sans ouvrier, sauf avec une École occupée. Il ne fonctionnera qu'une fois occupé."
+},
+"construire-seul": {
+"de": "carrieres",
+"q": "Vous avez 4 Carrières occupées et vous achetez un bâtiment de la 1re rangée, sans être Bâtisseur. Combien de Carrières font baisser le prix ?",
+"o": [
+"Une seule",
+"Les quatre",
+"Deux"
+],
+"a": 0,
+"w": "Plafond selon la rangée : 1 Carrière en 1re rangée, 2 en 2e, 3 en 3e, 4 pour les grands bâtiments."
+},
+"marchand": {
+"de": "ville",
+"q": "Vous voulez un grand bâtiment, mais vos cases Ville libres ne sont pas adjacentes. Pouvez-vous déplacer vos bâtiments pour faire de la place ?",
+"o": [
+"Oui : on peut les réarranger, jamais en retirer",
+"Non : un bâtiment posé ne bouge plus",
+"Oui, en défaussant un petit bâtiment"
+],
+"a": 0,
+"w": "Réarranger ses bâtiments pour un grand est permis ; en retirer, jamais."
+},
+"maison": {
+"de": "tuile",
+"q": "Une fois le bâtiment construit, à quoi sert le nombre inscrit dans son premier demi-cercle ?",
+"o": [
+"À rien : c'était son coût",
+"Ce sont ses PV de fin de partie",
+"C'est le nombre d'ouvriers qu'il accueille"
+],
+"a": 0,
+"w": "Le premier demi-cercle porte le coût ; les PV sont en haut à droite."
+},
+"aventurier": {
+"de": "tuile",
+"q": "Que vous indique l'icône d'un bâtiment beige ?",
+"o": [
+"La phase où sa fonction sert",
+"Son nombre de PV",
+"Le personnage qu'il faut choisir pour l'utiliser"
+],
+"a": 0,
+"w": "Les fonctions des bâtiments beiges sont facultatives ; leur icône dit à quelle phase elles servent."
+},
+"marchand-seul": {
+"de": "marchand",
+"q": "Vous n'êtes pas le Marchand et n'avez aucun bâtiment de vente. Vous vendez un baril de Sucre. Combien recevez-vous ?",
+"o": [
+"2 Pesos",
+"3 Pesos",
+"1 Peso"
+],
+"a": 0,
+"w": "Prix : Maïs 0, Fruits 1, Sucre 2, Tabac 3, Café 4. Le privilège du Marchand ajoute 1."
+},
+"capitaine": {
+"de": "marchand",
+"q": "Vous avez choisi le Marchand, mais vous ne vendez rien. Recevez-vous le Peso du privilège ?",
+"o": [
+"Non : pas de vente, pas de Peso",
+"Oui, il est acquis en choisissant",
+"Oui, si la Maison est pleine"
+],
+"a": 0,
+"w": "Le Peso du privilège s'ajoute au prix d'une vente. Si le Marchand ne vend rien, il ne le reçoit pas."
+},
+"navires": {
+"de": "aventurier",
+"q": "Vous choisissez l'Aventurier, sur lequel personne n'a posé de Peso. Que recevez-vous ?",
+"o": [
+"1 Peso de la Banque",
+"Rien : l'Aventurier n'a pas d'action",
+"Un ouvrier"
+],
+"a": 0,
+"w": "L'Aventurier rapporte 1 Peso, plus ceux posés sur la carte. Les autres joueurs ne font rien."
+},
+"stocker": {
+"de": "maison",
+"q": "Fin de la phase du Marchand : la Maison de Commerce est pleine. Que devient-elle ?",
+"o": [
+"Le Marchand la vide : les barils retournent à la réserve",
+"Elle reste pleine jusqu'à la prochaine phase du Marchand",
+"On retire seulement le baril le moins cher"
+],
+"a": 0,
+"w": "Pleine en fin de phase, la Maison est vidée. Sinon, ses barils restent pour la prochaine phase du Marchand."
+},
+"entrepots": {
+"de": "capitaine",
+"q": "Chaque joueur a chargé une fois, mais Ana a encore des barils qui peuvent partir. La phase du Capitaine est-elle finie ?",
+"o": [
+"Non : on tourne jusqu'à ce que plus personne ne puisse charger",
+"Oui : un chargement par joueur",
+"Oui, sauf pour le Capitaine"
+],
+"a": 0,
+"w": "Le Capitaine charge en premier, puis chacun dans le sens horaire, plusieurs tours de table si besoin."
+},
+"capitaine-seul": {
+"de": "navires",
+"q": "Le navire de 5 cales porte déjà 2 Maïs. Pouvez-vous y charger du Sucre ?",
+"o": [
+"Non : un navire ne transporte qu'un type de marchandise",
+"Oui, s'il reste de la place",
+"Oui, si vous êtes le Capitaine"
+],
+"a": 0,
+"w": "Un navire, un seul type. Et deux navires ne transportent jamais le même type."
+},
+"hacienda": {
+"de": "stocker",
+"q": "Pendant la phase du Producteur, vous avez 7 barils sur votre Portrait, sans Entrepôt. Devez-vous en rendre ?",
+"o": [
+"Non : le stockage ne se vérifie qu'à la fin de la phase du Capitaine",
+"Oui, tous sauf un",
+"Oui, au-delà de 5"
+],
+"a": 0,
+"w": "En dehors de la fin de la phase du Capitaine, vous pouvez avoir autant de barils que vous voulez."
+},
+"ouvrier-offert": {
+"de": "entrepots",
+"q": "Vous avez seulement un Grand Entrepôt occupé. Que gardez-vous en fin de phase du Capitaine ?",
+"o": [
+"Tous les barils de 2 types, plus le baril habituel",
+"Tous les barils de 2 types, sans le baril habituel",
+"Tous les barils de 3 types"
+],
+"a": 0,
+"w": "Petit Entrepôt : 1 type. Grand : 2 types. Les deux : 3 types. Toujours en plus du baril habituel."
+},
+"marches": {
+"de": "navires",
+"q": "Vous chargez un type absent des navires. Deux navires vides vous permettent de charger autant de barils l'un que l'autre. Qui choisit ?",
+"o": [
+"Vous",
+"Le Capitaine",
+"On prend le plus grand"
+],
+"a": 0,
+"w": "Plusieurs navires vides : celui qui permet de charger le plus. À chargement égal, vous choisissez."
+},
+"port": {
+"de": "hacienda",
+"q": "Avec l'Hacienda, vous tirez une plantation qui ne vous plaît pas. Pouvez-vous la défausser ?",
+"o": [
+"Non : vous la posez aussitôt",
+"Oui, et vous en tirez une autre",
+"Oui, et vous prenez 1 Peso à la place"
+],
+"a": 0,
+"w": "Hacienda : la plantation du dessus d'une pile face cachée, posée aussitôt, sans défausse possible. Puis votre action normale."
+},
+"domaine-seul": {
+"de": "ouvrier-offert",
+"q": "Hacienda et Hôpital occupés : en phase du Paysan, vous posez deux tuiles. Combien d'ouvriers l'Hôpital vous donne-t-il ?",
+"o": [
+"Un seul, sur l'une ou l'autre tuile",
+"Deux, un par tuile",
+"Aucun : l'Hacienda l'annule"
+],
+"a": 0,
+"w": "Avec l'Hacienda, l'ouvrier de l'Hôpital va sur l'une ou l'autre des deux tuiles, mais il n'y en a qu'un."
+},
+"fin": {
+"de": "marches",
+"q": "Grand Marché occupé, sans Petit Marché. Vous vendez un baril de Fruits, sans être le Marchand. Combien recevez-vous ?",
+"o": [
+"3 Pesos",
+"2 Pesos",
+"4 Pesos"
+],
+"a": 0,
+"w": "Fruits 1 Peso, +2 avec le Grand Marché (+3 s'il y avait aussi un Petit Marché occupé)."
+},
+"grands": {
+"de": "port",
+"q": "Port occupé : vous chargez deux fois pendant la phase du Capitaine. Combien de PV le Port vous ajoute-t-il ?",
+"o": [
+"2 : +1 à chaque chargement",
+"1, une fois par phase",
+"Aucun si vous n'êtes pas le Capitaine"
+],
+"a": 0,
+"w": "Le Port donne +1 PV à chaque chargement, y compris avec le Chantier Naval."
+},
+"bonus": {
+"de": "port",
+"q": "Usine occupée : en phase du Producteur, vous produisez 4 types de marchandise différents. Combien de Pesos ?",
+"o": [
+"3",
+"4",
+"5"
+],
+"a": 0,
+"w": "2 types : 1 Peso ; 3 : 2 ; 4 : 3 ; 5 : 5. Le nombre de barils par type ne compte pas."
+},
+"decompte": {
+"de": "fin",
+"q": "Fin de la phase du Recruteur : la réserve n'a pas assez d'ouvriers pour remplir le Registre. Que se passe-t-il ?",
+"o": [
+"La partie s'achèvera à la fin du tour",
+"La partie s'arrête tout de suite",
+"Rien : on remplit avec ce qui reste"
+],
+"a": 0,
+"w": "C'est l'une des trois conditions de fin. Le tour en cours se termine toujours."
+},
+"decompte-seul": {
+"de": "grands",
+"q": "Caserne de Pompiers occupée. Vous avez une Petite Raffinerie de Sucre et un Séchoir, occupés ou non. Quel bonus ?",
+"o": [
+"3 PV : 1 pour le petit bâtiment industriel, 2 pour le grand",
+"2 PV",
+"4 PV"
+],
+"a": 0,
+"w": "+1 PV par petit bâtiment industriel, +2 par grand, occupés ou non."
+}
+};
+/*/rap*/

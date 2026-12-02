@@ -1,0 +1,518 @@
+# Questions du rappel « Avant de continuer » (Nemesis), poussées à la demande de Paul le 02/12/2026.
+# Format : voir imperium.txt. Injecté par : python3 outils/site/rappels.py
+
+@ deux-actions | cadre
+Q: Combien d'objectifs cachés recevez-vous au départ, et combien devez-vous en accomplir pour gagner ?
++ Vous en recevez 2 et vous en gardez 1, que vous devez accomplir
+- Vous en recevez 2 et vous devez accomplir les deux
+- Vous en recevez 1, plus la mission de l'escouade à accomplir aussi
+W: Un objectif personnel et un objectif de mission. Une fois par partie, vous en choisissez un : c'est lui qu'il faut accomplir.
+q: How many hidden Objectives do you receive at the start, and how many must you complete to win?
++ You receive 2 and keep 1, which you must complete
+- You receive 2 and must complete both
+- You receive 1, and must complete the squad's Mission Task too
+w: One personal Objective and one mission Objective. Once per game, you choose one: that is the one you must complete.
+
+@ payer-jouer | devant-vous
+Q: Un effet vous fait regagner 2 points de santé. Vous préférez n'en regagner qu'1. Est-ce permis ?
++ Oui : vous pouvez toujours regagner moins que permis
+- Non : vous regagnez les 2
+- Seulement si votre cube est dans la section En forme
+W: Regagner de la santé déplace le cube vers la gauche, et vous pouvez choisir de regagner moins que permis.
+q: An effect lets you heal 2 Health. You'd rather heal only 1. Is that allowed?
++ Yes: you may always heal less than allowed
+- No: you heal both
+- Only if your marker is in the Healthy section
+w: Healing moves the marker to the left, and you may choose to heal less than allowed.
+
+@ explorer | devant-vous
+Q: Votre cube de santé atteint la case marquée d'un crâne. Que se passe-t-il ?
++ Votre personnage meurt : sa figurine et ses objets sont retirés, vous ne pouvez plus gagner
+- Vous recevez une blessure grave et le cube recule d'une case
+- Vous passez vos tours jusqu'à ce qu'un autre personnage vous soigne
+W: La case du crâne, c'est la mort du personnage, et avec elle toute chance de victoire.
+q: Your Health marker reaches the space with a skull. What happens?
++ Your Character dies: their miniature and Items are removed, you can no longer win
+- You take a Serious Wound and the marker moves back one space
+- You skip your Turns until another Character heals you
+w: The skull space means your Character's death, and with it any chance of winning.
+
+@ jet-de-bruit | deux-actions
+Q: Pouvez-vous faire deux fois la même action pendant votre tour, par exemple deux déplacements ?
++ Oui : rien ne l'interdit
+- Non : vos 2 actions doivent être différentes
+- Oui, mais la seconde coûte 1 carte de plus
+W: Vous devez faire 2 actions, et vous pouvez faire deux fois la même.
+q: Can you perform the same Action twice in your Turn, for example two Movements?
++ Yes: nothing forbids it
+- No: your 2 Actions must be different
+- Yes, but the second costs 1 more card
+w: You must perform 2 Actions, and you may perform the same one twice.
+
+@ fin-de-tour | payer-jouer
+Q: Vous défaussez une carte Fouille pour payer un déplacement. Son effet se résout-il ?
++ Non : une carte défaussée pour payer n'a aucun effet
+- Oui, après le déplacement
+- Oui, si la salle d'arrivée a des icônes Objet
+W: Pour payer, défaussez les cartes face visible : leurs effets ne sont pas résolus. Puis résolvez l'action.
+q: You discard a Search card to pay for a Movement. Is its effect resolved?
++ No: a card discarded to pay has no effect
+- Yes, after the Movement
+- Yes, if the Room you enter has Item icons
+w: To pay, discard the cards face up: their effects are not resolved. Then resolve the Action.
+
+@ premier-tour | explorer
+Q: Vous faites un déplacement prudent vers une salle déjà découverte. En arrivant, que faites-vous avant le jet de bruit ?
++ Vous posez un jeton Sécurisation dans la salle d'arrivée
+- Rien : le déplacement prudent vous dispense du jet de bruit
+- Vous piochez une carte Exploration
+W: En déplacement prudent, un jeton Sécurisation va dans la salle d'arrivée ; le jet de bruit a lieu quand même.
+q: You Move Cautiously into a Room that is already explored. When you arrive, what do you do before the Noise roll?
++ You place a Secure token in the Room you enter
+- Nothing: moving cautiously spares you the Noise roll
+- You draw an Exploration card
+w: When you Move Cautiously, a Secure token goes in the Room you enter; the Noise roll still happens.
+
+@ phases | jet-de-bruit
+Q: Le dé Bruit donne Danger. Que se passe-t-il ?
++ Vous piochez un jeton dans le sac Intrus et le résolvez dans la colonne « salle » : le plus souvent, un Intrus apparaît dans votre salle
+- Vous posez un marqueur Bruit dans chaque couloir adjacent
+- Rien : Danger ne désigne aucun couloir
+W: Danger : quelque chose tombe du plafond. On ignore le chiffre au dos du jeton, puis on le remet sous sa pile.
+q: The Noise die shows Hazard. What happens?
++ You draw a token from the Intruder bag and resolve it in the "Room" column: most often, an Intruder appears in your Room
+- You place a Noise marker in every adjacent Corridor
+- Nothing: Hazard points to no Corridor
+w: Hazard: something drops from the ceiling. Ignore the number on the back of the token, then put it back under its pile.
+
+@ evenement | fin-de-tour
+Q: Vous avez passé. Pendant le tour d'un autre joueur, pouvez-vous encore jouer une réaction ?
++ Oui : votre tour est ignoré, mais les réactions restent possibles
+- Non : une fois que vous avez passé, vous ne jouez plus rien de la manche
+- Seulement si vous avez gardé une carte en main en passant
+W: Après Passer, votre tour est ignoré jusqu'à la fin de la manche, mais vous pouvez encore jouer des réactions.
+q: You have Passed. During another player's Turn, can you still play a Reaction?
++ Yes: your Turn is skipped, but Reactions are still possible
+- No: once you have Passed, you play nothing more this Round
+- Only if you kept a card in hand when you Passed
+w: After Passing, your Turn is skipped until the end of the Round, but you can still play Reactions.
+
+@ compte-tours | jet-de-bruit
+Q: Vous faites 2 au dé Bruit, et aucun couloir adjacent à votre salle ne porte le numéro 2. Que se passe-t-il ?
++ Rien
+- Vous posez un marqueur Bruit dans le couloir le plus proche
+- Vous relancez le dé
+W: Aucun couloir de ce numéro : il ne se passe rien.
+q: You roll a 2 on the Noise die, and no Corridor adjacent to your Room is numbered 2. What happens?
++ Nothing
+- You place a Noise marker in the nearest Corridor
+- You roll again
+w: No Corridor with that number: nothing happens.
+
+@ manche-seule | phases
+Q: Une règle doit départager deux joueurs, et le premier joueur n'est pas l'un des deux. Qui a la priorité ?
++ Celui des deux qui est le plus proche du premier joueur, dans le sens horaire
+- Celui qui a le plus petit numéro d'aide de jeu
+- Celui qui a le moins de santé
+W: La priorité va au détenteur du jeton Premier joueur, ou à défaut au plus proche de lui dans le sens horaire.
+q: A rule must break a tie between two players, and the Starting Player is neither of them. Who has priority?
++ The one closer to the Starting Player, clockwise
+- The one with the lower Help sheet number
+- The one with less Health
+w: Priority goes to the holder of the Starting Player token or, failing that, to the closest player to them clockwise.
+
+@ intrus-arrive | evenement
+Q: Phase Événement, la Reine est en vie. Vous piochez un jeton Guerrier dans le sac. Qu'ajoutez-vous au sac ?
++ 2 jetons Reine
+- 2 jetons Guerrier
+- 2 jetons Larve
+W: Guerrier ou Adulte : ajoutez 2 Reines. Le jeton pioché retourne sous sa pile, hors du sac.
+q: Event Phase, the Queen is alive. You draw a Drone token from the bag. What do you add to the bag?
++ 2 Queen tokens
+- 2 Drone tokens
+- 2 Larva tokens
+w: Drone or Adult: add 2 Queens. The drawn token goes back under its pile, out of the bag.
+
+@ encaisser | compte-tours
+Q: Le jeton Autodestruction a été posé sur la piste. Au Nettoyage, le compte-tours avance sur sa case. Que se passe-t-il ?
++ Le complexe explose
+- Le vaisseau tente d'atterrir
+- Rien : seule la dernière case met fin à la partie
+W: Case du jeton Vaisseau : le vaisseau tente d'atterrir. Case du jeton Autodestruction : le complexe explose. Dernière case : fin de partie.
+q: The Autodestruction token has been placed on the track. During Cleanup, the Round track reaches its space. What happens?
++ The Facility explodes
+- The Lander tries to land
+- Nothing: only the last space ends the game
+w: Lander token space: the Lander tries to land. Autodestruction token space: the Facility explodes. Last space: end of the game.
+
+@ en-combat | evenement
+Q: Vous devez ajouter 2 jetons Reine au sac, mais il n'en reste qu'un sur la pile. Que faites-vous ?
++ Vous ajoutez celui qui reste
+- Vous n'ajoutez rien
+- Vous ajoutez un Guerrier pour compléter
+W: Si une pile est vide, ajoutez ce qui reste : le matériel est limité.
+q: You must add 2 Queen tokens to the bag, but only one is left on the pile. What do you do?
++ You add the one that is left
+- You add nothing
+- You add a Drone to make up the difference
+w: If a pile runs out, add what is left: components are limited.
+
+@ securiser | intrus-arrive
+Q: Un Intrus entre dans une salle où se trouvent Alice et Bruno. C'est le jet de bruit de Bruno qui l'a fait venir. Qui attaque-t-il ?
++ Bruno, qui a provoqué son arrivée
+- Alice, si elle est première dans l'ordre du tour
+- Celui qui a le moins de santé
+W: L'attaque vise le joueur qui a provoqué l'arrivée de l'Intrus ; sinon, le premier dans l'ordre du tour parmi ceux de la salle.
+q: An Intruder enters a Room with Alice and Bruno in it. Bruno's Noise roll brought it there. Whom does it attack?
++ Bruno, who caused its arrival
+- Alice, if she is first in turn order
+- Whoever has the least Health
+w: The attack targets the player who caused the Intruder's arrival; otherwise, the first in turn order among those in the Room.
+
+@ phase-intrus | encaisser
+Q: Votre cube de santé est déjà dans la section État critique. Vous trouvez une armure. Pouvez-vous l'équiper ?
++ Non : vous devez la défausser
+- Oui, elle vous protège du prochain point perdu
+- Oui, mais elle va dans votre sac à dos
+W: Cube déjà en État critique : impossible d'équiper une nouvelle armure. Elle ne va jamais dans le sac à dos.
+q: Your Health marker is already in the Heavily Injured section. You find an Armor. Can you equip it?
++ No: you must discard it
+- Yes, it protects you from the next point lost
+- Yes, but it goes in your Backpack
+w: Marker already Heavily Injured: you cannot equip a new Armor. It never goes in the Backpack.
+
+@ intrus-bougent | en-combat
+Q: Un Adulte est dans votre salle, et Bruno aussi. Pouvez-vous échanger des objets avec Bruno ?
++ Non : Échanger est une action hors combat
+- Oui, pour 1 carte
+- Oui, si Bruno est d'accord
+W: Les actions marquées hors combat sont impossibles dans une salle avec au moins 1 Intrus. Échanger en fait partie.
+q: An Adult is in your Room, and so is Bruno. Can you Trade Items with Bruno?
++ No: Trade is a Not in Combat Action
+- Yes, for 1 card
+- Yes, if Bruno agrees
+w: Not in Combat Actions are impossible in a Room with at least 1 Intruder. Trade is one of them.
+
+@ intrus-evenement | securiser
+Q: Un Adulte est déjà dans votre salle. Pouvez-vous y placer un jeton Sécurisation ?
++ Non : impossible si un Intrus s'y trouve
+- Oui, il arrêtera sa prochaine attaque
+- Oui, jusqu'à 3 jetons
+W: On ne sécurise pas une salle occupée par un Intrus. Et un jeton ne protège jamais des Intrus déjà présents.
+q: An Adult is already in your Room. Can you place a Secure token there?
++ No: not while an Intruder is in it
+- Yes, it will stop its next attack
+- Yes, up to 3 tokens
+w: You cannot secure a Room an Intruder is in. And a token never protects you from Intruders already there.
+
+@ rencontre | phase-intrus
+Q: Phase Intrus. Deux salles du complexe contiennent des Intrus et des personnages. Par laquelle commence-t-on ?
++ Par la salle en haut à gauche, puis rangée par rangée
+- Par la salle du premier joueur
+- Par la salle qui contient le plus d'Intrus
+W: On commence par la salle en haut à gauche, rangée par rangée ; dans chaque salle, les plus gros attaquent d'abord.
+q: Intruder Phase. Two Rooms in the Facility hold Intruders and Characters. Which one goes first?
++ The top-left Room, then row by row
+- The Starting Player's Room
+- The Room with the most Intruders
+w: Start with the top-left Room, row by row; in each Room, the largest Intruders attack first.
+
+@ le-tir | intrus-bougent
+Q: Un couloir contient un Guerrier et deux Adultes. Ils doivent entrer dans votre salle. Qui entre ?
++ Seul le Guerrier, le plus gros
+- Les trois
+- Un Adulte, le plus petit passant en premier
+W: Quand plusieurs Intrus doivent entrer d'un couloir dans une salle occupée, seul le plus gros y entre, et il attaque aussitôt.
+q: A Corridor holds a Drone and two Adults. They must enter your Room. Who enters?
++ Only the Drone, the largest
+- All three
+- An Adult, the smallest going first
+w: When several Intruders must enter an occupied Room from a Corridor, only the largest one enters, and it attacks at once.
+
+@ melee | intrus-evenement
+Q: Une carte Événement porte l'icône « salle ». Que font les Intrus seuls dans une salle, sans personnage ?
++ Ils sortent vers un couloir
+- Ils restent sur place
+- Ils se déplacent de deux cases vers le personnage le plus proche
+W: L'icône « salle » fait sortir tous les Intrus des salles vers un couloir, sauf ceux qui sont en combat avec un personnage.
+q: An Event card shows the "Room" icon. What do Intruders alone in a Room, with no Character, do?
++ They leave towards a Corridor
+- They stay where they are
+- They move two spaces towards the nearest Character
+w: The "Room" icon moves all Intruders out of Rooms into a Corridor, except those in Combat with a Character.
+
+@ la-rafale | intrus-bougent
+Q: Les Intrus cherchent le chemin le plus court vers vous. Une porte fermée se trouve sur ce chemin. En tiennent-ils compte pour le calculer ?
++ Non : ils ignorent les portes pour calculer le chemin
+- Oui : ils prennent un autre chemin
+- Oui : ils restent sur place
+W: Le chemin se calcule en ignorant les portes. Une porte fermée qu'ils doivent franchir, ils la détruisent au lieu de bouger.
+q: Intruders look for the shortest path to you. A closed Door is on that path. Do they take it into account?
++ No: they ignore Doors when working out the path
+- Yes: they take another path
+- Yes: they stay where they are
+w: The path is worked out ignoring Doors. A closed Door they must cross, they destroy instead of moving.
+
+@ grenade | le-tir
+Q: Vous tirez sur une Larve dans votre salle et le dé Tir donne 5. Que devient-elle ?
++ Elle meurt : 1 touche tue une Larve, quel que soit le dé
+- Elle survit : il lui faudrait 5 cubes
+- Elle survit, et vous dépensez des munitions
+W: Les Larves meurent à la première touche, quel que soit le dé.
+q: You Shoot a Larva in your Room and the Shooting die shows 5. What happens to it?
++ It dies: 1 Hit kills a Larva, whatever the die
+- It survives: it would need 5 Hit markers
+- It survives, and you spend Ammo
+w: Larvae die at the first Hit, whatever the die shows.
+
+@ la-reine | melee
+Q: En mêlée, l'Adulte survit à votre attaque. Pouvez-vous éviter sa riposte ?
++ Oui : en mettant un marqueur Panne sur l'une de vos armes pour la parer
+- Non : il riposte toujours
+- Oui : en défaussant 1 carte Action
+W: S'il survit, il riposte par une attaque d'Intrus, sauf si vous parez avec une arme qui reçoit un marqueur Panne.
+q: In Melee, the Adult survives your attack. Can you avoid its retaliation?
++ Yes: by putting a Malfunction marker on one of your Weapons to parry
+- No: it always retaliates
+- Yes: by discarding 1 Action card
+w: If it survives, it retaliates with an Intruder Attack, unless you parry with a Weapon that takes a Malfunction marker.
+
+@ combat-seul | la-rafale
+Q: Rafale : vous obtenez 1 touche. Le couloir ne contient qu'un Guerrier. Que se passe-t-il ?
++ La touche est perdue : un Guerrier doit en recevoir exactement 2
+- Le Guerrier garde 1 cube jusqu'à la prochaine rafale
+- Le Guerrier recule dans la salle voisine
+W: Exactement 2 touches par Guerrier. Les touches qu'on ne peut pas répartir sont perdues, et les Intrus des couloirs ne gardent pas leurs blessures.
+q: Burst: you get 1 Hit. The Corridor holds only a Drone. What happens?
++ The Hit is lost: a Drone must take exactly 2
+- The Drone keeps 1 Hit marker until the next Burst
+- The Drone retreats into the next Room
+w: Exactly 2 Hits per Drone. Hits that can't be assigned are lost, and Intruders in Corridors don't keep their wounds.
+
+@ lieux | grenade
+Q: Votre arme a un effet qui s'applique quand vous tirez une rafale. S'applique-t-il quand vous lancez une grenade ?
++ Non : une grenade n'est pas une rafale
+- Oui, la grenade passe par l'arme
+- Oui, si l'arme est chargée
+W: Grenade : dé Rafale + 2 touches dans un couloir adjacent. Ce n'est pas une rafale : les effets d'arme ne s'appliquent pas.
+q: Your Weapon has an effect that applies when you Burst. Does it apply when you throw a Grenade?
++ No: a Grenade is not a Burst
+- Yes, the Grenade goes through the Weapon
+- Yes, if the Weapon is loaded
+w: Grenade: Burst die + 2 Hits in an adjacent Corridor. It is not a Burst: Weapon effects do not apply.
+
+@ portes | la-reine
+Q: La Reine est activée, mais aucun personnage n'est dans sa salle. Que fait-elle ?
++ Elle se déplace une fois vers le personnage le plus proche
+- Rien : elle n'attaque qu'un personnage de sa salle
+- Elle pond 2 Larves dans le sac
+W: Activée, elle attaque un personnage de sa salle si possible ; sinon, elle se déplace une fois vers le plus proche.
+q: The Queen is activated, but no Character is in her Room. What does she do?
++ She moves once towards the nearest Character
+- Nothing: she only attacks a Character in her Room
+- She lays 2 Larvae into the bag
+w: When activated, she attacks a Character in her Room if possible; otherwise, she moves once towards the nearest one.
+
+@ utiliser-salle | la-reine
+Q: La Reine est dans un couloir. Combien d'autres Intrus ce couloir peut-il encore accueillir ?
++ 2
+- 5
+- Aucun
+W: Dans un couloir, la Reine compte pour 4 Intrus : avec elle, il ne peut y avoir que 2 autres Intrus.
+q: The Queen is in a Corridor. How many other Intruders can that Corridor still hold?
++ 2
+- 5
+- None
+w: In a Corridor, the Queen counts as 4 Intruders: with her, there can be only 2 other Intruders.
+
+@ feu-panne | lieux
+Q: Un couloir est à la frontière des sections A et B. À quelle section appartient-il ?
++ Aux deux
+- À celle de son plus petit numéro de référence
+- À aucune
+W: Un couloir à la frontière de 2 sections est dans les deux.
+q: A Corridor lies on the border between Sections A and B. Which Section does it belong to?
++ Both
+- The one with the lower reference number
+- Neither
+w: A Corridor on the border of 2 Sections is in both.
+
+@ complexe-seul | portes
+Q: Vous renforcez un couloir. Les Intrus peuvent-ils encore y passer ?
++ Oui : il ne fait plus de bruit, mais il reste ouvert
+- Non : il est fermé pour de bon
+- Seulement la Reine
+W: Un couloir renforcé vaut 0 : aucun jet de bruit n'y place plus de marqueur, mais les Intrus peuvent toujours y passer.
+q: You reinforce a Corridor. Can Intruders still move through it?
++ Yes: it makes no more noise, but it stays open
+- No: it is closed for good
+- Only the Queen
+w: A reinforced Corridor is worth 0: no Noise roll places a marker there any more, but Intruders can still move through.
+
+@ contaminations | utiliser-salle
+Q: Une salle propose deux effets séparés par OU. Que résolvez-vous avec une action de salle ?
++ Un seul des deux, au choix
+- Les deux, dans l'ordre
+- Le premier, puis le second pour 1 carte de plus
+W: Quand une salle propose deux effets séparés par OU, vous en choisissez un.
+q: A Room offers two effects separated by OR. What do you resolve with a Room action?
++ Only one of them, your choice
+- Both, in order
+- The first, then the second for 1 more card
+w: When a Room offers two effects separated by OR, you choose one.
+
+@ infection-eclosion | feu-panne
+Q: Un événement propage le feu d'une salle voisine vers la vôtre. Une porte fermée sépare les deux salles. Votre salle prend-elle feu ?
++ Non : une porte fermée arrête le feu
+- Oui : le feu passe sous les portes
+- Oui, si votre salle est en panne
+W: Certains événements propagent le feu aux salles adjacentes ; une porte fermée l'arrête.
+q: An Event spreads Fire from a neighbouring Room to yours. A closed Door separates the two Rooms. Does your Room catch Fire?
++ No: a closed Door stops Fire
+- Yes: Fire goes under Doors
+- Yes, if your Room has a Malfunction
+w: Some Events spread Fire to adjacent Rooms; a closed Door stops it.
+
+@ equipement | feu-panne
+Q: Votre fusil porte un marqueur Panne. Pouvez-vous encore utiliser les jetons tactiques posés dessus ?
++ Oui : seule l'arme ne peut plus servir
+- Non : ils sont bloqués tant que la panne reste
+- Non : ils sont défaussés
+W: En panne, un objet lourd ne peut plus servir du tout, mais ses jetons tactiques restent utilisables.
+q: Your rifle has a Malfunction marker. Can you still use the Tactical Gear tokens on it?
++ Yes: only the Weapon itself can no longer be used
+- No: they are blocked while the Malfunction stays
+- No: they are discarded
+w: With a Malfunction, a Heavy Item can no longer be used at all, but its Tactical Gear tokens remain usable.
+
+@ ceinture-tactique | contaminations
+Q: Un effet vous donne une carte Contamination. Où la mettez-vous ?
++ Dans votre défausse
+- Dans votre main
+- Sur le dessus de votre pioche
+W: Une carte Contamination reçue va dans votre défausse. Elle reviendra en main avec vos cartes Action.
+q: An effect gives you a Contamination card. Where do you put it?
++ In your discard pile
+- In your hand
+- On top of your deck
+w: A Contamination card you receive goes into your discard pile. It will come back into your hand with your Action cards.
+
+@ objectif | infection-eclosion
+Q: En cours de partie, une éclosion tue votre personnage. Que pose-t-on dans votre salle ?
++ 1 Adulte, qui attaque s'il y a un autre personnage
+- 1 Larve
+- Rien
+W: Éclosion en cours de partie : votre personnage est tué et 1 Adulte apparaît dans votre salle ; s'il y a un autre personnage, il l'attaque.
+q: During the game, a hatching kills your Character. What is placed in your Room?
++ 1 Adult, which attacks if another Character is there
+- 1 Larva
+- Nothing
+w: Hatching during the game: your Character is killed and 1 Adult appears in your Room; if another Character is there, it attacks them.
+
+@ reactions | equipement
+Q: Vos deux mains tiennent déjà un objet lourd chacune. Vous trouvez une arme. Comment la prendre ?
++ En défaussant l'un des objets que vous portez
+- En la mettant dans votre sac à dos
+- Impossible tant qu'une main n'est pas libre
+W: Un objet lourd par main. Mains pleines : défaussez un objet porté pour prendre le nouveau. Le sac à dos ne prend que les objets communs.
+q: Each of your hands already holds a Heavy Item. You find a Weapon. How do you take it?
++ By discarding one of the Items you carry
+- By putting it in your Backpack
+- You can't until a hand is free
+w: One Heavy Item per hand. Hands full: discard a carried Item to take the new one. The Backpack only takes regular Items.
+
+@ tenir-seul | ceinture-tactique
+Q: Avec l'action Utiliser un équipement tactique, pouvez-vous passer un jeton Munitions d'une arme à une autre ?
++ Non : on réorganise ses jetons, sauf d'une arme vers une autre arme
+- Oui, librement
+- Oui, si les deux armes sont dans vos mains
+W: Vous pouvez réorganiser vos jetons entre emplacements, sauf d'une arme vers une autre arme.
+q: With the Use any Tactical Gear action, can you move an Ammo token from one Weapon to another?
++ No: you may rearrange your tokens, except from one Weapon to another
+- Yes, freely
+- Yes, if both Weapons are in your hands
+w: You may rearrange your tokens between slots, except from one Weapon to another.
+
+@ vaisseau | objectif
+Q: Vous choisissez votre objectif. Que faites-vous de l'autre carte ?
++ Vous la retirez, sans la montrer
+- Vous la révélez aux autres joueurs
+- Vous la gardez en réserve jusqu'à la fin
+W: Gardez 1 carte Objectif, retirez l'autre sans la montrer. Ce n'est pas une action.
+q: You choose your Objective. What do you do with the other card?
++ You remove it, without showing it
+- You reveal it to the other players
+- You keep it aside until the end
+w: Keep 1 Objective card, remove the other without showing it. This is not an Action.
+
+@ navette | reactions
+Q: La carte « À couvert » demande de défausser 1 carte de plus. Vous n'avez pas d'autre carte en main. Pouvez-vous la jouer ?
++ Non : on ne choisit un effet que si on peut le résoudre entièrement
+- Oui, sans défausser
+- Oui, en perdant 1 point de santé
+W: Vous ne pouvez choisir un effet que si vous pouvez le résoudre entièrement.
+q: The "Duck and Cover" card asks you to discard 1 more card. You have no other card in hand. Can you play it?
++ No: you may only choose an effect you can resolve in full
+- Yes, without discarding
+- Yes, by losing 1 Health
+w: You may only choose an effect if you can resolve it in full.
+
+@ autodestruction | reactions
+Q: À quel moment la carte Robot est-elle révélée ?
++ Quand une salle est reliée à l'hibernatorium pour la première fois
+- Dès la mise en place
+- Quand un personnage entre dans la salle de contrôle du recycleur A
+W: Une fois la carte révélée, le robot peut être activé. Une seule des 6 cartes Robot sert par partie.
+q: When is the Robot card revealed?
++ When a Room is connected to the Hibernatorium for the first time
+- During setup
+- When a Character enters Life Support Control A
+w: Once the card is revealed, the Robot can be activated. Only one of the 6 Robot cards is used per game.
+
+@ fin-de-partie | vaisseau
+Q: Au Contrôle du recycleur B, vous regardez les jetons DCA. Pouvez-vous les montrer aux autres ?
++ Non : vous pouvez dire ce que vous avez vu, ou mentir, mais pas les montrer
+- Oui, si tous les joueurs sont d'accord
+- Non, et vous n'avez pas le droit d'en parler
+W: Vous les consultez en secret et pouvez les réordonner. Ce que vous en dites, vrai ou faux, n'engage que vous.
+q: At Life Support Control B, you look at the Anti-Aircraft tokens. Can you show them to the others?
++ No: you may say what you saw, or lie, but not show them
+- Yes, if all players agree
+- No, and you may not talk about them
+w: You check them in secret and may reorder them. What you say about them, true or false, is up to you.
+
+@ objectif-revele | navette
+Q: Deux personnages veulent partir avec la navette d'évacuation. Combien peuvent y entrer ?
++ Un seul
+- Deux
+- Tous ceux qui réussissent leur jet de bruit
+W: La navette n'a qu'une seule place.
+q: Two Characters want to leave with the Escape Shuttle. How many can get in?
++ Only one
+- Two
+- Everyone who passes their Noise roll
+w: The Shuttle has only one seat.
+
+@ sortir-seul | autodestruction
+Q: Vous lancez l'autodestruction pendant la manche 6. Sur quelle case posez-vous le jeton ?
++ Sur la case de la manche 11 : 5 manches plus loin, 4 cases entre les deux
+- Sur la dernière case du compte-tours
+- Sur la case suivante
+W: Le jeton se pose à 5 manches de la manche en cours, ou après la dernière case s'il en reste moins. Seul le Réacteur peut l'arrêter.
+q: You start the Autodestruction during Round 6. On which space do you place the token?
++ On the Round 11 space: 5 Rounds later, 4 spaces in between
+- On the last space of the Round track
+- On the next space
+w: The token goes 5 Rounds after the current one, or after the last space if fewer are left. Only the Reactor can stop it.
+
+@ epreuve | fin-de-partie
+Q: Fin de partie, sans Larve sur votre plateau. Avant la procédure d'infection, que prenez-vous en main ?
++ Votre pioche et votre défausse
+- 4 cartes de votre pioche
+- Rien : vous scannez seulement votre main
+W: Sans Larve : prenez en main votre pioche et votre défausse, puis résolvez une procédure d'infection ; si une Larve apparaît, suit une éclosion.
+q: End of the game, no Larva on your board. Before the Infection procedure, what do you take into your hand?
++ Your deck and your discard pile
+- 4 cards from your deck
+- Nothing: you only scan your hand
+w: No Larva: take your deck and discard pile into your hand, then resolve an Infection procedure; if a Larva appears, a hatching follows.

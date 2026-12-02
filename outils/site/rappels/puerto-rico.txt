@@ -1,0 +1,374 @@
+# Questions du rappel « Avant de continuer » (Puerto Rico 1897), poussées à la demande de Paul le 02/12/2026.
+# Format : voir imperium.txt. Injecté par : python3 outils/site/rappels.py
+
+@ tour-montre | but
+Q: Vous choisissez le Producteur. Les autres joueurs produisent-ils aussi ?
++ Oui : tout le monde fait l'action, vous seul avez le privilège
+- Non : seul celui qui choisit agit
+- Seulement ceux qui ont un bâtiment industriel
+W: Tout le monde fait l'action du personnage choisi ; seul celui qui l'a choisi profite de son privilège.
+q: You choose the Craftsman. Do the other players produce too?
++ Yes: everyone performs the action, only you get the advantage
+- No: only the player who chose acts
+- Only those with a Production Building
+w: Everyone performs the chosen role's action; only the player who chose it gets its advantage.
+
+@ paysan | domaine
+Q: Sur votre plateau Domaine, où vont vos plantations, et où vont vos bâtiments ?
++ Plantations et Carrières sur les 12 cases Parcelles en haut, bâtiments sur les 12 cases Ville en bas
+- Tout sur les mêmes cases, dans l'ordre d'arrivée
+- Les plantations sur le Portrait
+W: 12 Parcelles en haut, 12 cases Ville en bas. Le Portrait garde vos Pesos, vos barils et les ouvriers sans place.
+q: On your Island board, where do your Estates go, and where do your Buildings go?
++ Estates and Quarries on the 12 Countryside spaces at the top, Buildings on the 12 City spaces at the bottom
+- Everything on the same spaces, in order of arrival
+- Estates on the Portrait
+w: 12 Countryside spaces at the top, 12 City spaces at the bottom. The Portrait holds your coins, your barrels and workers with no room.
+
+@ recruteur | tour
+Q: À votre tour de choisir, aucun personnage ne vous intéresse. Pouvez-vous ne rien choisir ?
++ Non : choisir est obligatoire ; c'est faire l'action qui est facultatif (sauf pour le Capitaine)
+- Oui, vous passez
+- Oui, et vous prenez 1 Peso
+W: Choisir un personnage est obligatoire. Qui ne peut pas ou ne veut pas agir est simplement sauté, sauf au Capitaine.
+q: It's your turn to choose, and no role interests you. Can you choose nothing?
++ No: choosing is mandatory; performing the action is optional (except for the Captain)
+- Yes, you pass
+- Yes, and you take 1 coin
+w: Choosing a role is mandatory. Anyone who can't or won't act is simply skipped, except with the Captain.
+
+@ registre | tour
+Q: À 4 joueurs, combien de personnages chaque joueur choisit-il par tour ?
++ Un
+- Deux
+- Trois
+W: Un personnage par joueur et par tour. À deux joueurs seulement, chacun en choisit trois.
+q: With 4 players, how many roles does each player choose per round?
++ One
+- Two
+- Three
+w: One role per player per round. Only with two players does each choose three.
+
+@ producteur | paysan
+Q: Il n'y a plus de Carrière. Que vous apporte le privilège du Paysan ?
++ Rien : le Paysan perd son privilège
+- Une deuxième plantation
+- 1 Peso à la place
+W: Le privilège du Paysan, c'est la Carrière. Plus de Carrière, plus de privilège.
+q: There are no Quarries left. What does the Planter's advantage give you?
++ Nothing: the Planter loses the advantage
+- A second Estate
+- 1 coin instead
+w: The Planter's advantage is the Quarry. No more Quarries, no more advantage.
+
+@ fin-du-tour | recruteur
+Q: Phase du Recruteur. Pouvez-vous déplacer un ouvrier déjà posé sur une autre tuile de votre domaine ?
++ Oui, librement, pendant cette phase
+- Non : un ouvrier posé ne bouge plus
+- Seulement vers un bâtiment
+W: Pendant la phase du Recruteur, chacun pose ses nouveaux ouvriers et peut déplacer librement les anciens.
+q: Recruitment phase. Can you move a worker already placed to another tile on your Island?
++ Yes, freely, during this phase
+- No: a placed worker never moves again
+- Only to a Building
+w: During the Recruitment phase, everyone places their new workers and may freely move the old ones.
+
+@ premier-tour | registre
+Q: La réserve d'ouvriers est vide. Que reçoit le Recruteur pour son privilège ?
++ Rien : il perd son privilège
+- Un ouvrier pris sur le Registre
+- 1 Peso à la place
+W: L'ouvrier du privilège vient de la réserve. Réserve vide, plus de privilège.
+q: The worker supply is empty. What does the Recruiter get for the advantage?
++ Nothing: the Recruiter loses the advantage
+- A worker taken from the Work Register
+- 1 coin instead
+w: The advantage worker comes from the supply. Empty supply, no more advantage.
+
+@ batisseur | producteur
+Q: Vous êtes le Producteur, mais vous n'avez rien produit. Recevez-vous un baril de plus ?
++ Non : pas de production, pas de privilège
+- Oui, un Maïs
+- Oui, de la marchandise de votre choix
+W: Le baril du privilège est d'une marchandise que le Producteur a produite pendant cette phase.
+q: You are the Craftsman, but you produced nothing. Do you get an extra barrel?
++ No: no production, no advantage
+- Yes, a Corn
+- Yes, of the good of your choice
+w: The advantage barrel is of a good the Craftsman produced during this phase.
+
+@ carrieres | fin-du-tour
+Q: Fin du tour. D'où viennent les Pesos que le Gouverneur pose sur les personnages non choisis ?
++ De la Banque
+- De sa propre réserve
+- De celui qui a choisi l'Aventurier
+W: Le Gouverneur pose 1 Peso de la Banque sur chaque personnage non choisi.
+q: End of the round. Where do the coins the Governor places on unchosen roles come from?
++ From the Bank
+- From the Governor's own coins
+- From whoever chose the Adventurer
+w: The Governor places 1 coin from the Bank on each unchosen role.
+
+@ ville | producteur
+Q: C'est à vous de produire, mais il n'y a plus de barils de Café dans la réserve. Que se passe-t-il ?
++ Vous n'en recevez pas : l'ordre de production compte
+- Vous recevez du Tabac à la place
+- On prend des barils de Café sur les navires
+W: Si la réserve d'une marchandise est épuisée, les joueurs suivants n'en reçoivent plus.
+q: It's your turn to produce, but there are no Coffee barrels left in the supply. What happens?
++ You don't get any: production order matters
+- You get Tobacco instead
+- Coffee barrels are taken from the ships
+w: If a good runs out in the supply, the following players get none.
+
+@ tuile | batisseur
+Q: Vous construisez un bâtiment, sans École. Arrive-t-il avec un ouvrier ?
++ Non : il arrive vide
+- Oui, un ouvrier de la réserve
+- Oui, si vous êtes le Bâtisseur
+W: Le nouveau bâtiment arrive sans ouvrier, sauf avec une École occupée. Il ne fonctionnera qu'une fois occupé.
+q: You build a Building, without a School. Does it come with a worker?
++ No: it arrives empty
+- Yes, a worker from the supply
+- Yes, if you are the Builder
+w: The new Building arrives without a worker, except with an occupied School. It only works once occupied.
+
+@ construire-seul | carrieres
+Q: Vous avez 4 Carrières occupées et vous achetez un bâtiment de la 1re rangée, sans être Bâtisseur. Combien de Carrières font baisser le prix ?
++ Une seule
+- Les quatre
+- Deux
+W: Plafond selon la rangée : 1 Carrière en 1re rangée, 2 en 2e, 3 en 3e, 4 pour les grands bâtiments.
+q: You have 4 occupied Quarries and buy a Building from the first section, without being the Builder. How many Quarries lower the price?
++ Only one
+- All four
+- Two
+w: Cap by section: 1 Quarry in the first section, 2 in the second, 3 in the third, 4 for Large Buildings.
+
+@ marchand | ville
+Q: Vous voulez un grand bâtiment, mais vos cases Ville libres ne sont pas adjacentes. Pouvez-vous déplacer vos bâtiments pour faire de la place ?
++ Oui : on peut les réarranger, jamais en retirer
+- Non : un bâtiment posé ne bouge plus
+- Oui, en défaussant un petit bâtiment
+W: Réarranger ses bâtiments pour un grand est permis ; en retirer, jamais.
+q: You want a Large Building, but your free City spaces aren't adjacent. Can you move your Buildings to make room?
++ Yes: you may rearrange them, never remove any
+- No: a placed Building never moves
+- Yes, by discarding a small Building
+w: Rearranging your Buildings for a Large one is allowed; removing one, never.
+
+@ maison | tuile
+Q: Une fois le bâtiment construit, à quoi sert le nombre inscrit dans son premier demi-cercle ?
++ À rien : c'était son coût
+- Ce sont ses PV de fin de partie
+- C'est le nombre d'ouvriers qu'il accueille
+W: Le premier demi-cercle porte le coût ; les PV sont en haut à droite.
+q: Once the Building is built, what is the number in its first semicircle for?
++ Nothing: it was its cost
+- Its end-of-game VP
+- The number of workers it holds
+w: The first semicircle shows the cost; the VP are at the top right.
+
+@ aventurier | tuile
+Q: Que vous indique l'icône d'un bâtiment beige ?
++ La phase où sa fonction sert
+- Son nombre de PV
+- Le personnage qu'il faut choisir pour l'utiliser
+W: Les fonctions des bâtiments beiges sont facultatives ; leur icône dit à quelle phase elles servent.
+q: What does a Commercial Building's icon tell you?
++ The phase in which its function applies
+- Its VP value
+- The role you must choose to use it
+w: Commercial Building functions are optional; their icon tells you in which phase they apply.
+
+@ marchand-seul | marchand
+Q: Vous n'êtes pas le Marchand et n'avez aucun bâtiment de vente. Vous vendez un baril de Sucre. Combien recevez-vous ?
++ 2 Pesos
+- 3 Pesos
+- 1 Peso
+W: Prix : Maïs 0, Fruits 1, Sucre 2, Tabac 3, Café 4. Le privilège du Marchand ajoute 1.
+q: You are not the Trader and have no selling Building. You sell a Sugar barrel. How much do you get?
++ 2 coins
+- 3 coins
+- 1 coin
+w: Prices: Corn 0, Fruit 1, Sugar 2, Tobacco 3, Coffee 4. The Trader's advantage adds 1.
+
+@ capitaine | marchand
+Q: Vous avez choisi le Marchand, mais vous ne vendez rien. Recevez-vous le Peso du privilège ?
++ Non : pas de vente, pas de Peso
+- Oui, il est acquis en choisissant
+- Oui, si la Maison est pleine
+W: Le Peso du privilège s'ajoute au prix d'une vente. Si le Marchand ne vend rien, il ne le reçoit pas.
+q: You chose the Trader, but you sell nothing. Do you get the advantage coin?
++ No: no sale, no coin
+- Yes, you earn it by choosing
+- Yes, if the Trading House is full
+w: The advantage coin is added to a sale's price. If the Trader sells nothing, they don't get it.
+
+@ navires | aventurier
+Q: Vous choisissez l'Aventurier, sur lequel personne n'a posé de Peso. Que recevez-vous ?
++ 1 Peso de la Banque
+- Rien : l'Aventurier n'a pas d'action
+- Un ouvrier
+W: L'Aventurier rapporte 1 Peso, plus ceux posés sur la carte. Les autres joueurs ne font rien.
+q: You choose the Adventurer, with no coins on it. What do you get?
++ 1 coin from the Bank
+- Nothing: the Adventurer has no action
+- A worker
+w: The Adventurer earns 1 coin, plus any coins on the card. The other players do nothing.
+
+@ stocker | maison
+Q: Fin de la phase du Marchand : la Maison de Commerce est pleine. Que devient-elle ?
++ Le Marchand la vide : les barils retournent à la réserve
+- Elle reste pleine jusqu'à la prochaine phase du Marchand
+- On retire seulement le baril le moins cher
+W: Pleine en fin de phase, la Maison est vidée. Sinon, ses barils restent pour la prochaine phase du Marchand.
+q: End of the Trade phase: the Trading House is full. What happens to it?
++ The Trader empties it: the barrels go back to the supply
+- It stays full until the next Trade phase
+- Only the cheapest barrel is removed
+w: Full at the end of the phase, the Trading House is emptied. Otherwise, its barrels stay for the next Trade phase.
+
+@ entrepots | capitaine
+Q: Chaque joueur a chargé une fois, mais Ana a encore des barils qui peuvent partir. La phase du Capitaine est-elle finie ?
++ Non : on tourne jusqu'à ce que plus personne ne puisse charger
+- Oui : un chargement par joueur
+- Oui, sauf pour le Capitaine
+W: Le Capitaine charge en premier, puis chacun dans le sens horaire, plusieurs tours de table si besoin.
+q: Every player has loaded once, but Ana still has barrels that can be shipped. Is the Shipment phase over?
++ No: it goes around until nobody can load any more
+- Yes: one load per player
+- Yes, except for the Captain
+w: The Captain loads first, then everyone clockwise, going around several times if needed.
+
+@ capitaine-seul | navires
+Q: Le navire de 5 cales porte déjà 2 Maïs. Pouvez-vous y charger du Sucre ?
++ Non : un navire ne transporte qu'un type de marchandise
+- Oui, s'il reste de la place
+- Oui, si vous êtes le Capitaine
+W: Un navire, un seul type. Et deux navires ne transportent jamais le même type.
+q: The 5-hold ship already carries 2 Corn. Can you load Sugar on it?
++ No: a ship carries only one kind of good
+- Yes, if there's room left
+- Yes, if you are the Captain
+w: One ship, one kind of good. And two ships never carry the same kind.
+
+@ hacienda | stocker
+Q: Pendant la phase du Producteur, vous avez 7 barils sur votre Portrait, sans Entrepôt. Devez-vous en rendre ?
++ Non : le stockage ne se vérifie qu'à la fin de la phase du Capitaine
+- Oui, tous sauf un
+- Oui, au-delà de 5
+W: En dehors de la fin de la phase du Capitaine, vous pouvez avoir autant de barils que vous voulez.
+q: During the Production phase, you have 7 barrels on your Portrait, with no Warehouse. Must you return any?
++ No: storage is only checked at the end of the Shipment phase
+- Yes, all but one
+- Yes, any above 5
+w: Outside the end of the Shipment phase, you may have as many barrels as you like.
+
+@ ouvrier-offert | entrepots
+Q: Vous avez seulement un Grand Entrepôt occupé. Que gardez-vous en fin de phase du Capitaine ?
++ Tous les barils de 2 types, plus le baril habituel
+- Tous les barils de 2 types, sans le baril habituel
+- Tous les barils de 3 types
+W: Petit Entrepôt : 1 type. Grand : 2 types. Les deux : 3 types. Toujours en plus du baril habituel.
+q: You have only an occupied Large Warehouse. What do you keep at the end of the Shipment phase?
++ All barrels of 2 kinds, plus the usual barrel
+- All barrels of 2 kinds, without the usual barrel
+- All barrels of 3 kinds
+w: Small Warehouse: 1 kind. Large: 2 kinds. Both: 3 kinds. Always on top of the usual barrel.
+
+@ marches | navires
+Q: Vous chargez un type absent des navires. Deux navires vides vous permettent de charger autant de barils l'un que l'autre. Qui choisit ?
++ Vous
+- Le Capitaine
+- On prend le plus grand
+W: Plusieurs navires vides : celui qui permet de charger le plus. À chargement égal, vous choisissez.
+q: You load a good no ship carries. Two empty ships let you load the same number of barrels. Who chooses?
++ You
+- The Captain
+- The larger ship must be used
+w: Several empty ships: the one that lets you load the most. If the load is the same, you choose.
+
+@ port | hacienda
+Q: Avec l'Hacienda, vous tirez une plantation qui ne vous plaît pas. Pouvez-vous la défausser ?
++ Non : vous la posez aussitôt
+- Oui, et vous en tirez une autre
+- Oui, et vous prenez 1 Peso à la place
+W: Hacienda : la plantation du dessus d'une pile face cachée, posée aussitôt, sans défausse possible. Puis votre action normale.
+q: With the Hacienda, you draw an Estate you don't like. Can you discard it?
++ No: you place it at once
+- Yes, and you draw another
+- Yes, and you take 1 coin instead
+w: Hacienda: the top Estate of a face-down pile, placed at once, with no discard allowed. Then your normal action.
+
+@ domaine-seul | ouvrier-offert
+Q: Hacienda et Hôpital occupés : en phase du Paysan, vous posez deux tuiles. Combien d'ouvriers l'Hôpital vous donne-t-il ?
++ Un seul, sur l'une ou l'autre tuile
+- Deux, un par tuile
+- Aucun : l'Hacienda l'annule
+W: Avec l'Hacienda, l'ouvrier de l'Hôpital va sur l'une ou l'autre des deux tuiles, mais il n'y en a qu'un.
+q: Occupied Hacienda and Hospital: in the Planting phase, you place two tiles. How many workers does the Hospital give you?
++ Just one, on either tile
+- Two, one per tile
+- None: the Hacienda cancels it
+w: With the Hacienda, the Hospital's worker goes on either of the two tiles, but there is only one.
+
+@ fin | marches
+Q: Grand Marché occupé, sans Petit Marché. Vous vendez un baril de Fruits, sans être le Marchand. Combien recevez-vous ?
++ 3 Pesos
+- 2 Pesos
+- 4 Pesos
+W: Fruits 1 Peso, +2 avec le Grand Marché (+3 s'il y avait aussi un Petit Marché occupé).
+q: Occupied Large Market, no Small Market. You sell a Fruit barrel, without being the Trader. How much do you get?
++ 3 coins
+- 2 coins
+- 4 coins
+w: Fruit 1 coin, +2 with the Large Market (+3 if there were also an occupied Small Market).
+
+@ grands | port
+Q: Port occupé : vous chargez deux fois pendant la phase du Capitaine. Combien de PV le Port vous ajoute-t-il ?
++ 2 : +1 à chaque chargement
+- 1, une fois par phase
+- Aucun si vous n'êtes pas le Capitaine
+W: Le Port donne +1 PV à chaque chargement, y compris avec le Chantier Naval.
+q: Occupied Harbor: you load twice during the Shipment phase. How many VP does the Harbor add?
++ 2: +1 for each load
+- 1, once per phase
+- None if you are not the Captain
+w: The Harbor gives +1 VP for each load, including with the Wharf.
+
+@ bonus | port
+Q: Usine occupée : en phase du Producteur, vous produisez 4 types de marchandise différents. Combien de Pesos ?
++ 3
+- 4
+- 5
+W: 2 types : 1 Peso ; 3 : 2 ; 4 : 3 ; 5 : 5. Le nombre de barils par type ne compte pas.
+q: Occupied Factory: in the Production phase, you produce 4 different kinds of goods. How many coins?
++ 3
+- 4
+- 5
+w: 2 kinds: 1 coin; 3: 2; 4: 3; 5: 5. The number of barrels per kind doesn't matter.
+
+@ decompte | fin
+Q: Fin de la phase du Recruteur : la réserve n'a pas assez d'ouvriers pour remplir le Registre. Que se passe-t-il ?
++ La partie s'achèvera à la fin du tour
+- La partie s'arrête tout de suite
+- Rien : on remplit avec ce qui reste
+W: C'est l'une des trois conditions de fin. Le tour en cours se termine toujours.
+q: End of the Recruitment phase: the supply doesn't have enough workers to refill the Work Register. What happens?
++ The game will end at the end of the round
+- The game stops at once
+- Nothing: you refill with what's left
+w: This is one of the three end conditions. The current round is always finished.
+
+@ decompte-seul | grands
+Q: Caserne de Pompiers occupée. Vous avez une Petite Raffinerie de Sucre et un Séchoir, occupés ou non. Quel bonus ?
++ 3 PV : 1 pour le petit bâtiment industriel, 2 pour le grand
+- 2 PV
+- 4 PV
+W: +1 PV par petit bâtiment industriel, +2 par grand, occupés ou non.
+q: Occupied Fire Station. You have a Small Sugar Mill and a Tobacco Storage, occupied or not. What bonus?
++ 3 VP: 1 for the small Production Building, 2 for the large one
+- 2 VP
+- 4 VP
+w: +1 VP per small Production Building, +2 per large one, occupied or not.

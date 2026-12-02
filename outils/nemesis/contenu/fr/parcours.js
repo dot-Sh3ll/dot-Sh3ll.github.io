@@ -102,3 +102,481 @@ e:{
 'sortir-seul':{t:"Sortir, seul",l:"Le vaisseau arrive. Reste à monter dedans, et à savoir qui décide du départ."},
 'epreuve':{t:"La dernière épreuve",l:"Une manche entière, sans guidage. Le résultat s'affiche règle par règle, avec les étapes à revoir."}
 }};
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */
+PARC.rap={
+"deux-actions": {
+"de": "cadre",
+"q": "Combien d'objectifs cachés recevez-vous au départ, et combien devez-vous en accomplir pour gagner ?",
+"o": [
+"Vous en recevez 2 et vous en gardez 1, que vous devez accomplir",
+"Vous en recevez 2 et vous devez accomplir les deux",
+"Vous en recevez 1, plus la mission de l'escouade à accomplir aussi"
+],
+"a": 0,
+"w": "Un objectif personnel et un objectif de mission. Une fois par partie, vous en choisissez un : c'est lui qu'il faut accomplir."
+},
+"payer-jouer": {
+"de": "devant-vous",
+"q": "Un effet vous fait regagner 2 points de santé. Vous préférez n'en regagner qu'1. Est-ce permis ?",
+"o": [
+"Oui : vous pouvez toujours regagner moins que permis",
+"Non : vous regagnez les 2",
+"Seulement si votre cube est dans la section En forme"
+],
+"a": 0,
+"w": "Regagner de la santé déplace le cube vers la gauche, et vous pouvez choisir de regagner moins que permis."
+},
+"explorer": {
+"de": "devant-vous",
+"q": "Votre cube de santé atteint la case marquée d'un crâne. Que se passe-t-il ?",
+"o": [
+"Votre personnage meurt : sa figurine et ses objets sont retirés, vous ne pouvez plus gagner",
+"Vous recevez une blessure grave et le cube recule d'une case",
+"Vous passez vos tours jusqu'à ce qu'un autre personnage vous soigne"
+],
+"a": 0,
+"w": "La case du crâne, c'est la mort du personnage, et avec elle toute chance de victoire."
+},
+"jet-de-bruit": {
+"de": "deux-actions",
+"q": "Pouvez-vous faire deux fois la même action pendant votre tour, par exemple deux déplacements ?",
+"o": [
+"Oui : rien ne l'interdit",
+"Non : vos 2 actions doivent être différentes",
+"Oui, mais la seconde coûte 1 carte de plus"
+],
+"a": 0,
+"w": "Vous devez faire 2 actions, et vous pouvez faire deux fois la même."
+},
+"fin-de-tour": {
+"de": "payer-jouer",
+"q": "Vous défaussez une carte Fouille pour payer un déplacement. Son effet se résout-il ?",
+"o": [
+"Non : une carte défaussée pour payer n'a aucun effet",
+"Oui, après le déplacement",
+"Oui, si la salle d'arrivée a des icônes Objet"
+],
+"a": 0,
+"w": "Pour payer, défaussez les cartes face visible : leurs effets ne sont pas résolus. Puis résolvez l'action."
+},
+"premier-tour": {
+"de": "explorer",
+"q": "Vous faites un déplacement prudent vers une salle déjà découverte. En arrivant, que faites-vous avant le jet de bruit ?",
+"o": [
+"Vous posez un jeton Sécurisation dans la salle d'arrivée",
+"Rien : le déplacement prudent vous dispense du jet de bruit",
+"Vous piochez une carte Exploration"
+],
+"a": 0,
+"w": "En déplacement prudent, un jeton Sécurisation va dans la salle d'arrivée ; le jet de bruit a lieu quand même."
+},
+"phases": {
+"de": "jet-de-bruit",
+"q": "Le dé Bruit donne Danger. Que se passe-t-il ?",
+"o": [
+"Vous piochez un jeton dans le sac Intrus et le résolvez dans la colonne « salle » : le plus souvent, un Intrus apparaît dans votre salle",
+"Vous posez un marqueur Bruit dans chaque couloir adjacent",
+"Rien : Danger ne désigne aucun couloir"
+],
+"a": 0,
+"w": "Danger : quelque chose tombe du plafond. On ignore le chiffre au dos du jeton, puis on le remet sous sa pile."
+},
+"evenement": {
+"de": "fin-de-tour",
+"q": "Vous avez passé. Pendant le tour d'un autre joueur, pouvez-vous encore jouer une réaction ?",
+"o": [
+"Oui : votre tour est ignoré, mais les réactions restent possibles",
+"Non : une fois que vous avez passé, vous ne jouez plus rien de la manche",
+"Seulement si vous avez gardé une carte en main en passant"
+],
+"a": 0,
+"w": "Après Passer, votre tour est ignoré jusqu'à la fin de la manche, mais vous pouvez encore jouer des réactions."
+},
+"compte-tours": {
+"de": "jet-de-bruit",
+"q": "Vous faites 2 au dé Bruit, et aucun couloir adjacent à votre salle ne porte le numéro 2. Que se passe-t-il ?",
+"o": [
+"Rien",
+"Vous posez un marqueur Bruit dans le couloir le plus proche",
+"Vous relancez le dé"
+],
+"a": 0,
+"w": "Aucun couloir de ce numéro : il ne se passe rien."
+},
+"manche-seule": {
+"de": "phases",
+"q": "Une règle doit départager deux joueurs, et le premier joueur n'est pas l'un des deux. Qui a la priorité ?",
+"o": [
+"Celui des deux qui est le plus proche du premier joueur, dans le sens horaire",
+"Celui qui a le plus petit numéro d'aide de jeu",
+"Celui qui a le moins de santé"
+],
+"a": 0,
+"w": "La priorité va au détenteur du jeton Premier joueur, ou à défaut au plus proche de lui dans le sens horaire."
+},
+"intrus-arrive": {
+"de": "evenement",
+"q": "Phase Événement, la Reine est en vie. Vous piochez un jeton Guerrier dans le sac. Qu'ajoutez-vous au sac ?",
+"o": [
+"2 jetons Reine",
+"2 jetons Guerrier",
+"2 jetons Larve"
+],
+"a": 0,
+"w": "Guerrier ou Adulte : ajoutez 2 Reines. Le jeton pioché retourne sous sa pile, hors du sac."
+},
+"encaisser": {
+"de": "compte-tours",
+"q": "Le jeton Autodestruction a été posé sur la piste. Au Nettoyage, le compte-tours avance sur sa case. Que se passe-t-il ?",
+"o": [
+"Le complexe explose",
+"Le vaisseau tente d'atterrir",
+"Rien : seule la dernière case met fin à la partie"
+],
+"a": 0,
+"w": "Case du jeton Vaisseau : le vaisseau tente d'atterrir. Case du jeton Autodestruction : le complexe explose. Dernière case : fin de partie."
+},
+"en-combat": {
+"de": "evenement",
+"q": "Vous devez ajouter 2 jetons Reine au sac, mais il n'en reste qu'un sur la pile. Que faites-vous ?",
+"o": [
+"Vous ajoutez celui qui reste",
+"Vous n'ajoutez rien",
+"Vous ajoutez un Guerrier pour compléter"
+],
+"a": 0,
+"w": "Si une pile est vide, ajoutez ce qui reste : le matériel est limité."
+},
+"securiser": {
+"de": "intrus-arrive",
+"q": "Un Intrus entre dans une salle où se trouvent Alice et Bruno. C'est le jet de bruit de Bruno qui l'a fait venir. Qui attaque-t-il ?",
+"o": [
+"Bruno, qui a provoqué son arrivée",
+"Alice, si elle est première dans l'ordre du tour",
+"Celui qui a le moins de santé"
+],
+"a": 0,
+"w": "L'attaque vise le joueur qui a provoqué l'arrivée de l'Intrus ; sinon, le premier dans l'ordre du tour parmi ceux de la salle."
+},
+"phase-intrus": {
+"de": "encaisser",
+"q": "Votre cube de santé est déjà dans la section État critique. Vous trouvez une armure. Pouvez-vous l'équiper ?",
+"o": [
+"Non : vous devez la défausser",
+"Oui, elle vous protège du prochain point perdu",
+"Oui, mais elle va dans votre sac à dos"
+],
+"a": 0,
+"w": "Cube déjà en État critique : impossible d'équiper une nouvelle armure. Elle ne va jamais dans le sac à dos."
+},
+"intrus-bougent": {
+"de": "en-combat",
+"q": "Un Adulte est dans votre salle, et Bruno aussi. Pouvez-vous échanger des objets avec Bruno ?",
+"o": [
+"Non : Échanger est une action hors combat",
+"Oui, pour 1 carte",
+"Oui, si Bruno est d'accord"
+],
+"a": 0,
+"w": "Les actions marquées hors combat sont impossibles dans une salle avec au moins 1 Intrus. Échanger en fait partie."
+},
+"intrus-evenement": {
+"de": "securiser",
+"q": "Un Adulte est déjà dans votre salle. Pouvez-vous y placer un jeton Sécurisation ?",
+"o": [
+"Non : impossible si un Intrus s'y trouve",
+"Oui, il arrêtera sa prochaine attaque",
+"Oui, jusqu'à 3 jetons"
+],
+"a": 0,
+"w": "On ne sécurise pas une salle occupée par un Intrus. Et un jeton ne protège jamais des Intrus déjà présents."
+},
+"rencontre": {
+"de": "phase-intrus",
+"q": "Phase Intrus. Deux salles du complexe contiennent des Intrus et des personnages. Par laquelle commence-t-on ?",
+"o": [
+"Par la salle en haut à gauche, puis rangée par rangée",
+"Par la salle du premier joueur",
+"Par la salle qui contient le plus d'Intrus"
+],
+"a": 0,
+"w": "On commence par la salle en haut à gauche, rangée par rangée ; dans chaque salle, les plus gros attaquent d'abord."
+},
+"le-tir": {
+"de": "intrus-bougent",
+"q": "Un couloir contient un Guerrier et deux Adultes. Ils doivent entrer dans votre salle. Qui entre ?",
+"o": [
+"Seul le Guerrier, le plus gros",
+"Les trois",
+"Un Adulte, le plus petit passant en premier"
+],
+"a": 0,
+"w": "Quand plusieurs Intrus doivent entrer d'un couloir dans une salle occupée, seul le plus gros y entre, et il attaque aussitôt."
+},
+"melee": {
+"de": "intrus-evenement",
+"q": "Une carte Événement porte l'icône « salle ». Que font les Intrus seuls dans une salle, sans personnage ?",
+"o": [
+"Ils sortent vers un couloir",
+"Ils restent sur place",
+"Ils se déplacent de deux cases vers le personnage le plus proche"
+],
+"a": 0,
+"w": "L'icône « salle » fait sortir tous les Intrus des salles vers un couloir, sauf ceux qui sont en combat avec un personnage."
+},
+"la-rafale": {
+"de": "intrus-bougent",
+"q": "Les Intrus cherchent le chemin le plus court vers vous. Une porte fermée se trouve sur ce chemin. En tiennent-ils compte pour le calculer ?",
+"o": [
+"Non : ils ignorent les portes pour calculer le chemin",
+"Oui : ils prennent un autre chemin",
+"Oui : ils restent sur place"
+],
+"a": 0,
+"w": "Le chemin se calcule en ignorant les portes. Une porte fermée qu'ils doivent franchir, ils la détruisent au lieu de bouger."
+},
+"grenade": {
+"de": "le-tir",
+"q": "Vous tirez sur une Larve dans votre salle et le dé Tir donne 5. Que devient-elle ?",
+"o": [
+"Elle meurt : 1 touche tue une Larve, quel que soit le dé",
+"Elle survit : il lui faudrait 5 cubes",
+"Elle survit, et vous dépensez des munitions"
+],
+"a": 0,
+"w": "Les Larves meurent à la première touche, quel que soit le dé."
+},
+"la-reine": {
+"de": "melee",
+"q": "En mêlée, l'Adulte survit à votre attaque. Pouvez-vous éviter sa riposte ?",
+"o": [
+"Oui : en mettant un marqueur Panne sur l'une de vos armes pour la parer",
+"Non : il riposte toujours",
+"Oui : en défaussant 1 carte Action"
+],
+"a": 0,
+"w": "S'il survit, il riposte par une attaque d'Intrus, sauf si vous parez avec une arme qui reçoit un marqueur Panne."
+},
+"combat-seul": {
+"de": "la-rafale",
+"q": "Rafale : vous obtenez 1 touche. Le couloir ne contient qu'un Guerrier. Que se passe-t-il ?",
+"o": [
+"La touche est perdue : un Guerrier doit en recevoir exactement 2",
+"Le Guerrier garde 1 cube jusqu'à la prochaine rafale",
+"Le Guerrier recule dans la salle voisine"
+],
+"a": 0,
+"w": "Exactement 2 touches par Guerrier. Les touches qu'on ne peut pas répartir sont perdues, et les Intrus des couloirs ne gardent pas leurs blessures."
+},
+"lieux": {
+"de": "grenade",
+"q": "Votre arme a un effet qui s'applique quand vous tirez une rafale. S'applique-t-il quand vous lancez une grenade ?",
+"o": [
+"Non : une grenade n'est pas une rafale",
+"Oui, la grenade passe par l'arme",
+"Oui, si l'arme est chargée"
+],
+"a": 0,
+"w": "Grenade : dé Rafale + 2 touches dans un couloir adjacent. Ce n'est pas une rafale : les effets d'arme ne s'appliquent pas."
+},
+"portes": {
+"de": "la-reine",
+"q": "La Reine est activée, mais aucun personnage n'est dans sa salle. Que fait-elle ?",
+"o": [
+"Elle se déplace une fois vers le personnage le plus proche",
+"Rien : elle n'attaque qu'un personnage de sa salle",
+"Elle pond 2 Larves dans le sac"
+],
+"a": 0,
+"w": "Activée, elle attaque un personnage de sa salle si possible ; sinon, elle se déplace une fois vers le plus proche."
+},
+"utiliser-salle": {
+"de": "la-reine",
+"q": "La Reine est dans un couloir. Combien d'autres Intrus ce couloir peut-il encore accueillir ?",
+"o": [
+"2",
+"5",
+"Aucun"
+],
+"a": 0,
+"w": "Dans un couloir, la Reine compte pour 4 Intrus : avec elle, il ne peut y avoir que 2 autres Intrus."
+},
+"feu-panne": {
+"de": "lieux",
+"q": "Un couloir est à la frontière des sections A et B. À quelle section appartient-il ?",
+"o": [
+"Aux deux",
+"À celle de son plus petit numéro de référence",
+"À aucune"
+],
+"a": 0,
+"w": "Un couloir à la frontière de 2 sections est dans les deux."
+},
+"complexe-seul": {
+"de": "portes",
+"q": "Vous renforcez un couloir. Les Intrus peuvent-ils encore y passer ?",
+"o": [
+"Oui : il ne fait plus de bruit, mais il reste ouvert",
+"Non : il est fermé pour de bon",
+"Seulement la Reine"
+],
+"a": 0,
+"w": "Un couloir renforcé vaut 0 : aucun jet de bruit n'y place plus de marqueur, mais les Intrus peuvent toujours y passer."
+},
+"contaminations": {
+"de": "utiliser-salle",
+"q": "Une salle propose deux effets séparés par OU. Que résolvez-vous avec une action de salle ?",
+"o": [
+"Un seul des deux, au choix",
+"Les deux, dans l'ordre",
+"Le premier, puis le second pour 1 carte de plus"
+],
+"a": 0,
+"w": "Quand une salle propose deux effets séparés par OU, vous en choisissez un."
+},
+"infection-eclosion": {
+"de": "feu-panne",
+"q": "Un événement propage le feu d'une salle voisine vers la vôtre. Une porte fermée sépare les deux salles. Votre salle prend-elle feu ?",
+"o": [
+"Non : une porte fermée arrête le feu",
+"Oui : le feu passe sous les portes",
+"Oui, si votre salle est en panne"
+],
+"a": 0,
+"w": "Certains événements propagent le feu aux salles adjacentes ; une porte fermée l'arrête."
+},
+"equipement": {
+"de": "feu-panne",
+"q": "Votre fusil porte un marqueur Panne. Pouvez-vous encore utiliser les jetons tactiques posés dessus ?",
+"o": [
+"Oui : seule l'arme ne peut plus servir",
+"Non : ils sont bloqués tant que la panne reste",
+"Non : ils sont défaussés"
+],
+"a": 0,
+"w": "En panne, un objet lourd ne peut plus servir du tout, mais ses jetons tactiques restent utilisables."
+},
+"ceinture-tactique": {
+"de": "contaminations",
+"q": "Un effet vous donne une carte Contamination. Où la mettez-vous ?",
+"o": [
+"Dans votre défausse",
+"Dans votre main",
+"Sur le dessus de votre pioche"
+],
+"a": 0,
+"w": "Une carte Contamination reçue va dans votre défausse. Elle reviendra en main avec vos cartes Action."
+},
+"objectif": {
+"de": "infection-eclosion",
+"q": "En cours de partie, une éclosion tue votre personnage. Que pose-t-on dans votre salle ?",
+"o": [
+"1 Adulte, qui attaque s'il y a un autre personnage",
+"1 Larve",
+"Rien"
+],
+"a": 0,
+"w": "Éclosion en cours de partie : votre personnage est tué et 1 Adulte apparaît dans votre salle ; s'il y a un autre personnage, il l'attaque."
+},
+"reactions": {
+"de": "equipement",
+"q": "Vos deux mains tiennent déjà un objet lourd chacune. Vous trouvez une arme. Comment la prendre ?",
+"o": [
+"En défaussant l'un des objets que vous portez",
+"En la mettant dans votre sac à dos",
+"Impossible tant qu'une main n'est pas libre"
+],
+"a": 0,
+"w": "Un objet lourd par main. Mains pleines : défaussez un objet porté pour prendre le nouveau. Le sac à dos ne prend que les objets communs."
+},
+"tenir-seul": {
+"de": "ceinture-tactique",
+"q": "Avec l'action Utiliser un équipement tactique, pouvez-vous passer un jeton Munitions d'une arme à une autre ?",
+"o": [
+"Non : on réorganise ses jetons, sauf d'une arme vers une autre arme",
+"Oui, librement",
+"Oui, si les deux armes sont dans vos mains"
+],
+"a": 0,
+"w": "Vous pouvez réorganiser vos jetons entre emplacements, sauf d'une arme vers une autre arme."
+},
+"vaisseau": {
+"de": "objectif",
+"q": "Vous choisissez votre objectif. Que faites-vous de l'autre carte ?",
+"o": [
+"Vous la retirez, sans la montrer",
+"Vous la révélez aux autres joueurs",
+"Vous la gardez en réserve jusqu'à la fin"
+],
+"a": 0,
+"w": "Gardez 1 carte Objectif, retirez l'autre sans la montrer. Ce n'est pas une action."
+},
+"navette": {
+"de": "reactions",
+"q": "La carte « À couvert » demande de défausser 1 carte de plus. Vous n'avez pas d'autre carte en main. Pouvez-vous la jouer ?",
+"o": [
+"Non : on ne choisit un effet que si on peut le résoudre entièrement",
+"Oui, sans défausser",
+"Oui, en perdant 1 point de santé"
+],
+"a": 0,
+"w": "Vous ne pouvez choisir un effet que si vous pouvez le résoudre entièrement."
+},
+"autodestruction": {
+"de": "reactions",
+"q": "À quel moment la carte Robot est-elle révélée ?",
+"o": [
+"Quand une salle est reliée à l'hibernatorium pour la première fois",
+"Dès la mise en place",
+"Quand un personnage entre dans la salle de contrôle du recycleur A"
+],
+"a": 0,
+"w": "Une fois la carte révélée, le robot peut être activé. Une seule des 6 cartes Robot sert par partie."
+},
+"fin-de-partie": {
+"de": "vaisseau",
+"q": "Au Contrôle du recycleur B, vous regardez les jetons DCA. Pouvez-vous les montrer aux autres ?",
+"o": [
+"Non : vous pouvez dire ce que vous avez vu, ou mentir, mais pas les montrer",
+"Oui, si tous les joueurs sont d'accord",
+"Non, et vous n'avez pas le droit d'en parler"
+],
+"a": 0,
+"w": "Vous les consultez en secret et pouvez les réordonner. Ce que vous en dites, vrai ou faux, n'engage que vous."
+},
+"objectif-revele": {
+"de": "navette",
+"q": "Deux personnages veulent partir avec la navette d'évacuation. Combien peuvent y entrer ?",
+"o": [
+"Un seul",
+"Deux",
+"Tous ceux qui réussissent leur jet de bruit"
+],
+"a": 0,
+"w": "La navette n'a qu'une seule place."
+},
+"sortir-seul": {
+"de": "autodestruction",
+"q": "Vous lancez l'autodestruction pendant la manche 6. Sur quelle case posez-vous le jeton ?",
+"o": [
+"Sur la case de la manche 11 : 5 manches plus loin, 4 cases entre les deux",
+"Sur la dernière case du compte-tours",
+"Sur la case suivante"
+],
+"a": 0,
+"w": "Le jeton se pose à 5 manches de la manche en cours, ou après la dernière case s'il en reste moins. Seul le Réacteur peut l'arrêter."
+},
+"epreuve": {
+"de": "fin-de-partie",
+"q": "Fin de partie, sans Larve sur votre plateau. Avant la procédure d'infection, que prenez-vous en main ?",
+"o": [
+"Votre pioche et votre défausse",
+"4 cartes de votre pioche",
+"Rien : vous scannez seulement votre main"
+],
+"a": 0,
+"w": "Sans Larve : prenez en main votre pioche et votre défausse, puis résolvez une procédure d'infection ; si une Larve apparaît, suit une éclosion."
+}
+};
+/*/rap*/

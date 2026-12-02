@@ -102,3 +102,481 @@ e:{
 'sortir-seul':{t:"Getting out, on your own",l:"The Lander is coming. You still have to get on board, and to know who decides when it leaves."},
 'epreuve':{t:"The final test",l:"A whole Round, with no guidance. The result is shown rule by rule, with the steps to review."}
 }};
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/nemesis.txt, ne pas modifier ici */
+PARC.rap={
+"deux-actions": {
+"de": "cadre",
+"q": "How many hidden Objectives do you receive at the start, and how many must you complete to win?",
+"o": [
+"You receive 2 and keep 1, which you must complete",
+"You receive 2 and must complete both",
+"You receive 1, and must complete the squad's Mission Task too"
+],
+"a": 0,
+"w": "One personal Objective and one mission Objective. Once per game, you choose one: that is the one you must complete."
+},
+"payer-jouer": {
+"de": "devant-vous",
+"q": "An effect lets you heal 2 Health. You'd rather heal only 1. Is that allowed?",
+"o": [
+"Yes: you may always heal less than allowed",
+"No: you heal both",
+"Only if your marker is in the Healthy section"
+],
+"a": 0,
+"w": "Healing moves the marker to the left, and you may choose to heal less than allowed."
+},
+"explorer": {
+"de": "devant-vous",
+"q": "Your Health marker reaches the space with a skull. What happens?",
+"o": [
+"Your Character dies: their miniature and Items are removed, you can no longer win",
+"You take a Serious Wound and the marker moves back one space",
+"You skip your Turns until another Character heals you"
+],
+"a": 0,
+"w": "The skull space means your Character's death, and with it any chance of winning."
+},
+"jet-de-bruit": {
+"de": "deux-actions",
+"q": "Can you perform the same Action twice in your Turn, for example two Movements?",
+"o": [
+"Yes: nothing forbids it",
+"No: your 2 Actions must be different",
+"Yes, but the second costs 1 more card"
+],
+"a": 0,
+"w": "You must perform 2 Actions, and you may perform the same one twice."
+},
+"fin-de-tour": {
+"de": "payer-jouer",
+"q": "You discard a Search card to pay for a Movement. Is its effect resolved?",
+"o": [
+"No: a card discarded to pay has no effect",
+"Yes, after the Movement",
+"Yes, if the Room you enter has Item icons"
+],
+"a": 0,
+"w": "To pay, discard the cards face up: their effects are not resolved. Then resolve the Action."
+},
+"premier-tour": {
+"de": "explorer",
+"q": "You Move Cautiously into a Room that is already explored. When you arrive, what do you do before the Noise roll?",
+"o": [
+"You place a Secure token in the Room you enter",
+"Nothing: moving cautiously spares you the Noise roll",
+"You draw an Exploration card"
+],
+"a": 0,
+"w": "When you Move Cautiously, a Secure token goes in the Room you enter; the Noise roll still happens."
+},
+"phases": {
+"de": "jet-de-bruit",
+"q": "The Noise die shows Hazard. What happens?",
+"o": [
+"You draw a token from the Intruder bag and resolve it in the \"Room\" column: most often, an Intruder appears in your Room",
+"You place a Noise marker in every adjacent Corridor",
+"Nothing: Hazard points to no Corridor"
+],
+"a": 0,
+"w": "Hazard: something drops from the ceiling. Ignore the number on the back of the token, then put it back under its pile."
+},
+"evenement": {
+"de": "fin-de-tour",
+"q": "You have Passed. During another player's Turn, can you still play a Reaction?",
+"o": [
+"Yes: your Turn is skipped, but Reactions are still possible",
+"No: once you have Passed, you play nothing more this Round",
+"Only if you kept a card in hand when you Passed"
+],
+"a": 0,
+"w": "After Passing, your Turn is skipped until the end of the Round, but you can still play Reactions."
+},
+"compte-tours": {
+"de": "jet-de-bruit",
+"q": "You roll a 2 on the Noise die, and no Corridor adjacent to your Room is numbered 2. What happens?",
+"o": [
+"Nothing",
+"You place a Noise marker in the nearest Corridor",
+"You roll again"
+],
+"a": 0,
+"w": "No Corridor with that number: nothing happens."
+},
+"manche-seule": {
+"de": "phases",
+"q": "A rule must break a tie between two players, and the Starting Player is neither of them. Who has priority?",
+"o": [
+"The one closer to the Starting Player, clockwise",
+"The one with the lower Help sheet number",
+"The one with less Health"
+],
+"a": 0,
+"w": "Priority goes to the holder of the Starting Player token or, failing that, to the closest player to them clockwise."
+},
+"intrus-arrive": {
+"de": "evenement",
+"q": "Event Phase, the Queen is alive. You draw a Drone token from the bag. What do you add to the bag?",
+"o": [
+"2 Queen tokens",
+"2 Drone tokens",
+"2 Larva tokens"
+],
+"a": 0,
+"w": "Drone or Adult: add 2 Queens. The drawn token goes back under its pile, out of the bag."
+},
+"encaisser": {
+"de": "compte-tours",
+"q": "The Autodestruction token has been placed on the track. During Cleanup, the Round track reaches its space. What happens?",
+"o": [
+"The Facility explodes",
+"The Lander tries to land",
+"Nothing: only the last space ends the game"
+],
+"a": 0,
+"w": "Lander token space: the Lander tries to land. Autodestruction token space: the Facility explodes. Last space: end of the game."
+},
+"en-combat": {
+"de": "evenement",
+"q": "You must add 2 Queen tokens to the bag, but only one is left on the pile. What do you do?",
+"o": [
+"You add the one that is left",
+"You add nothing",
+"You add a Drone to make up the difference"
+],
+"a": 0,
+"w": "If a pile runs out, add what is left: components are limited."
+},
+"securiser": {
+"de": "intrus-arrive",
+"q": "An Intruder enters a Room with Alice and Bruno in it. Bruno's Noise roll brought it there. Whom does it attack?",
+"o": [
+"Bruno, who caused its arrival",
+"Alice, if she is first in turn order",
+"Whoever has the least Health"
+],
+"a": 0,
+"w": "The attack targets the player who caused the Intruder's arrival; otherwise, the first in turn order among those in the Room."
+},
+"phase-intrus": {
+"de": "encaisser",
+"q": "Your Health marker is already in the Heavily Injured section. You find an Armor. Can you equip it?",
+"o": [
+"No: you must discard it",
+"Yes, it protects you from the next point lost",
+"Yes, but it goes in your Backpack"
+],
+"a": 0,
+"w": "Marker already Heavily Injured: you cannot equip a new Armor. It never goes in the Backpack."
+},
+"intrus-bougent": {
+"de": "en-combat",
+"q": "An Adult is in your Room, and so is Bruno. Can you Trade Items with Bruno?",
+"o": [
+"No: Trade is a Not in Combat Action",
+"Yes, for 1 card",
+"Yes, if Bruno agrees"
+],
+"a": 0,
+"w": "Not in Combat Actions are impossible in a Room with at least 1 Intruder. Trade is one of them."
+},
+"intrus-evenement": {
+"de": "securiser",
+"q": "An Adult is already in your Room. Can you place a Secure token there?",
+"o": [
+"No: not while an Intruder is in it",
+"Yes, it will stop its next attack",
+"Yes, up to 3 tokens"
+],
+"a": 0,
+"w": "You cannot secure a Room an Intruder is in. And a token never protects you from Intruders already there."
+},
+"rencontre": {
+"de": "phase-intrus",
+"q": "Intruder Phase. Two Rooms in the Facility hold Intruders and Characters. Which one goes first?",
+"o": [
+"The top-left Room, then row by row",
+"The Starting Player's Room",
+"The Room with the most Intruders"
+],
+"a": 0,
+"w": "Start with the top-left Room, row by row; in each Room, the largest Intruders attack first."
+},
+"le-tir": {
+"de": "intrus-bougent",
+"q": "A Corridor holds a Drone and two Adults. They must enter your Room. Who enters?",
+"o": [
+"Only the Drone, the largest",
+"All three",
+"An Adult, the smallest going first"
+],
+"a": 0,
+"w": "When several Intruders must enter an occupied Room from a Corridor, only the largest one enters, and it attacks at once."
+},
+"melee": {
+"de": "intrus-evenement",
+"q": "An Event card shows the \"Room\" icon. What do Intruders alone in a Room, with no Character, do?",
+"o": [
+"They leave towards a Corridor",
+"They stay where they are",
+"They move two spaces towards the nearest Character"
+],
+"a": 0,
+"w": "The \"Room\" icon moves all Intruders out of Rooms into a Corridor, except those in Combat with a Character."
+},
+"la-rafale": {
+"de": "intrus-bougent",
+"q": "Intruders look for the shortest path to you. A closed Door is on that path. Do they take it into account?",
+"o": [
+"No: they ignore Doors when working out the path",
+"Yes: they take another path",
+"Yes: they stay where they are"
+],
+"a": 0,
+"w": "The path is worked out ignoring Doors. A closed Door they must cross, they destroy instead of moving."
+},
+"grenade": {
+"de": "le-tir",
+"q": "You Shoot a Larva in your Room and the Shooting die shows 5. What happens to it?",
+"o": [
+"It dies: 1 Hit kills a Larva, whatever the die",
+"It survives: it would need 5 Hit markers",
+"It survives, and you spend Ammo"
+],
+"a": 0,
+"w": "Larvae die at the first Hit, whatever the die shows."
+},
+"la-reine": {
+"de": "melee",
+"q": "In Melee, the Adult survives your attack. Can you avoid its retaliation?",
+"o": [
+"Yes: by putting a Malfunction marker on one of your Weapons to parry",
+"No: it always retaliates",
+"Yes: by discarding 1 Action card"
+],
+"a": 0,
+"w": "If it survives, it retaliates with an Intruder Attack, unless you parry with a Weapon that takes a Malfunction marker."
+},
+"combat-seul": {
+"de": "la-rafale",
+"q": "Burst: you get 1 Hit. The Corridor holds only a Drone. What happens?",
+"o": [
+"The Hit is lost: a Drone must take exactly 2",
+"The Drone keeps 1 Hit marker until the next Burst",
+"The Drone retreats into the next Room"
+],
+"a": 0,
+"w": "Exactly 2 Hits per Drone. Hits that can't be assigned are lost, and Intruders in Corridors don't keep their wounds."
+},
+"lieux": {
+"de": "grenade",
+"q": "Your Weapon has an effect that applies when you Burst. Does it apply when you throw a Grenade?",
+"o": [
+"No: a Grenade is not a Burst",
+"Yes, the Grenade goes through the Weapon",
+"Yes, if the Weapon is loaded"
+],
+"a": 0,
+"w": "Grenade: Burst die + 2 Hits in an adjacent Corridor. It is not a Burst: Weapon effects do not apply."
+},
+"portes": {
+"de": "la-reine",
+"q": "The Queen is activated, but no Character is in her Room. What does she do?",
+"o": [
+"She moves once towards the nearest Character",
+"Nothing: she only attacks a Character in her Room",
+"She lays 2 Larvae into the bag"
+],
+"a": 0,
+"w": "When activated, she attacks a Character in her Room if possible; otherwise, she moves once towards the nearest one."
+},
+"utiliser-salle": {
+"de": "la-reine",
+"q": "The Queen is in a Corridor. How many other Intruders can that Corridor still hold?",
+"o": [
+"2",
+"5",
+"None"
+],
+"a": 0,
+"w": "In a Corridor, the Queen counts as 4 Intruders: with her, there can be only 2 other Intruders."
+},
+"feu-panne": {
+"de": "lieux",
+"q": "A Corridor lies on the border between Sections A and B. Which Section does it belong to?",
+"o": [
+"Both",
+"The one with the lower reference number",
+"Neither"
+],
+"a": 0,
+"w": "A Corridor on the border of 2 Sections is in both."
+},
+"complexe-seul": {
+"de": "portes",
+"q": "You reinforce a Corridor. Can Intruders still move through it?",
+"o": [
+"Yes: it makes no more noise, but it stays open",
+"No: it is closed for good",
+"Only the Queen"
+],
+"a": 0,
+"w": "A reinforced Corridor is worth 0: no Noise roll places a marker there any more, but Intruders can still move through."
+},
+"contaminations": {
+"de": "utiliser-salle",
+"q": "A Room offers two effects separated by OR. What do you resolve with a Room action?",
+"o": [
+"Only one of them, your choice",
+"Both, in order",
+"The first, then the second for 1 more card"
+],
+"a": 0,
+"w": "When a Room offers two effects separated by OR, you choose one."
+},
+"infection-eclosion": {
+"de": "feu-panne",
+"q": "An Event spreads Fire from a neighbouring Room to yours. A closed Door separates the two Rooms. Does your Room catch Fire?",
+"o": [
+"No: a closed Door stops Fire",
+"Yes: Fire goes under Doors",
+"Yes, if your Room has a Malfunction"
+],
+"a": 0,
+"w": "Some Events spread Fire to adjacent Rooms; a closed Door stops it."
+},
+"equipement": {
+"de": "feu-panne",
+"q": "Your rifle has a Malfunction marker. Can you still use the Tactical Gear tokens on it?",
+"o": [
+"Yes: only the Weapon itself can no longer be used",
+"No: they are blocked while the Malfunction stays",
+"No: they are discarded"
+],
+"a": 0,
+"w": "With a Malfunction, a Heavy Item can no longer be used at all, but its Tactical Gear tokens remain usable."
+},
+"ceinture-tactique": {
+"de": "contaminations",
+"q": "An effect gives you a Contamination card. Where do you put it?",
+"o": [
+"In your discard pile",
+"In your hand",
+"On top of your deck"
+],
+"a": 0,
+"w": "A Contamination card you receive goes into your discard pile. It will come back into your hand with your Action cards."
+},
+"objectif": {
+"de": "infection-eclosion",
+"q": "During the game, a hatching kills your Character. What is placed in your Room?",
+"o": [
+"1 Adult, which attacks if another Character is there",
+"1 Larva",
+"Nothing"
+],
+"a": 0,
+"w": "Hatching during the game: your Character is killed and 1 Adult appears in your Room; if another Character is there, it attacks them."
+},
+"reactions": {
+"de": "equipement",
+"q": "Each of your hands already holds a Heavy Item. You find a Weapon. How do you take it?",
+"o": [
+"By discarding one of the Items you carry",
+"By putting it in your Backpack",
+"You can't until a hand is free"
+],
+"a": 0,
+"w": "One Heavy Item per hand. Hands full: discard a carried Item to take the new one. The Backpack only takes regular Items."
+},
+"tenir-seul": {
+"de": "ceinture-tactique",
+"q": "With the Use any Tactical Gear action, can you move an Ammo token from one Weapon to another?",
+"o": [
+"No: you may rearrange your tokens, except from one Weapon to another",
+"Yes, freely",
+"Yes, if both Weapons are in your hands"
+],
+"a": 0,
+"w": "You may rearrange your tokens between slots, except from one Weapon to another."
+},
+"vaisseau": {
+"de": "objectif",
+"q": "You choose your Objective. What do you do with the other card?",
+"o": [
+"You remove it, without showing it",
+"You reveal it to the other players",
+"You keep it aside until the end"
+],
+"a": 0,
+"w": "Keep 1 Objective card, remove the other without showing it. This is not an Action."
+},
+"navette": {
+"de": "reactions",
+"q": "The \"Duck and Cover\" card asks you to discard 1 more card. You have no other card in hand. Can you play it?",
+"o": [
+"No: you may only choose an effect you can resolve in full",
+"Yes, without discarding",
+"Yes, by losing 1 Health"
+],
+"a": 0,
+"w": "You may only choose an effect if you can resolve it in full."
+},
+"autodestruction": {
+"de": "reactions",
+"q": "When is the Robot card revealed?",
+"o": [
+"When a Room is connected to the Hibernatorium for the first time",
+"During setup",
+"When a Character enters Life Support Control A"
+],
+"a": 0,
+"w": "Once the card is revealed, the Robot can be activated. Only one of the 6 Robot cards is used per game."
+},
+"fin-de-partie": {
+"de": "vaisseau",
+"q": "At Life Support Control B, you look at the Anti-Aircraft tokens. Can you show them to the others?",
+"o": [
+"No: you may say what you saw, or lie, but not show them",
+"Yes, if all players agree",
+"No, and you may not talk about them"
+],
+"a": 0,
+"w": "You check them in secret and may reorder them. What you say about them, true or false, is up to you."
+},
+"objectif-revele": {
+"de": "navette",
+"q": "Two Characters want to leave with the Escape Shuttle. How many can get in?",
+"o": [
+"Only one",
+"Two",
+"Everyone who passes their Noise roll"
+],
+"a": 0,
+"w": "The Shuttle has only one seat."
+},
+"sortir-seul": {
+"de": "autodestruction",
+"q": "You start the Autodestruction during Round 6. On which space do you place the token?",
+"o": [
+"On the Round 11 space: 5 Rounds later, 4 spaces in between",
+"On the last space of the Round track",
+"On the next space"
+],
+"a": 0,
+"w": "The token goes 5 Rounds after the current one, or after the last space if fewer are left. Only the Reactor can stop it."
+},
+"epreuve": {
+"de": "fin-de-partie",
+"q": "End of the game, no Larva on your board. Before the Infection procedure, what do you take into your hand?",
+"o": [
+"Your deck and your discard pile",
+"4 cards from your deck",
+"Nothing: you only scan your hand"
+],
+"a": 0,
+"w": "No Larva: take your deck and discard pile into your hand, then resolve an Infection procedure; if a Larva appears, a hatching follows."
+}
+};
+/*/rap*/

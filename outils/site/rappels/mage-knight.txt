@@ -1,0 +1,554 @@
+# Questions du rappel « Avant de continuer » (Mage Knight), poussées à la demande de Paul le 02/12/2026.
+# Format : voir imperium.txt. Injecté par : python3 outils/site/rappels.py
+
+@ jouer-cartes | but
+Q: Vous explorez. Sur quelles tuiles trouverez-vous les Cités ?
++ Sur les tuiles Royaume (dos marron), qui viennent après les tuiles Campagne
+- Sur les tuiles Campagne (dos vert)
+- Sur la tuile de départ, dès la mise en place
+W: Le plateau se construit en explorant : d'abord les tuiles Campagne, puis les tuiles Royaume, où se trouvent les Cités.
+q: You explore. On which tiles will you find the Cities?
++ On the Core tiles (brown back), which come after the Countryside tiles
+- On the Countryside tiles (green back)
+- On the starting tile, from setup
+w: The map is built by exploring: first the Countryside tiles, then the Core tiles, where the Cities are.
+
+@ mana-source | devant-vous
+Q: Vous voulez l'effet du bas d'une carte Action verte. Que devez-vous payer ?
++ Un mana vert
+- Rien : les deux effets sont gratuits
+- Un mana de n'importe quelle couleur
+W: L'effet du haut est gratuit ; celui du bas, amélioré, coûte un mana de la couleur de la carte.
+q: You want the bottom effect of a green Action card. What must you pay?
++ One green mana
+- Nothing: both effects are free
+- One mana of any color
+w: The top effect is free; the bottom one, the stronger effect, costs one mana of the card's color.
+
+@ se-deplacer | devant-vous
+Q: L'or et le noir font-ils partie des quatre couleurs fondamentales du mana ?
++ Non : ce sont les deux couleurs spéciales ; les fondamentales sont rouge, bleu, blanc et vert
+- Oui, toutes les deux
+- L'or oui, le noir non
+W: Quatre couleurs fondamentales, deux spéciales. La différence compte pour la Source et pour le Jour et la Nuit.
+q: Are gold and black among the four basic mana colors?
++ No: they are the two special colors; the basic ones are red, blue, white and green
+- Yes, both of them
+- Gold is, black isn't
+w: Four basic colors, two special ones. The difference matters for the Source and for Day and Night.
+
+@ interagir | jouer-cartes
+Q: Vous avez joué deux cartes de Mouvement, puis vous changez d'avis. Rien n'a encore été révélé. Pouvez-vous les reprendre ?
++ Oui : on peut revenir sur ses choix tant que rien de nouveau n'a été révélé
+- Non : une carte jouée est jouée
+- Oui, mais vous perdez 1 point de Mouvement
+W: Une tuile, un jeton Ennemi, une carte piochée ou un dé lancé ferment la porte au retour en arrière.
+q: You have played two Movement cards, then change your mind. Nothing has been revealed yet. Can you take them back?
++ Yes: you may undo your choices as long as nothing new has been revealed
+- No: a card played is played
+- Yes, but you lose 1 Movement point
+w: A tile, an enemy token, a drawn card or a rolled die closes the door to taking things back.
+
+@ le-tour | mana-source
+Q: Que devient le dé de la Source que vous avez utilisé ce tour-ci ?
++ Il est relancé à la fin de votre tour
+- Il reste sur sa face jusqu'à la fin de la Manche
+- Vous le gardez comme Cristal
+W: Un seul dé par tour, pris au moment de l'utiliser, relancé à la fin de votre tour.
+q: What happens to the Source die you used this turn?
++ It is rerolled at the end of your turn
+- It keeps its face until the end of the Round
+- You keep it as a Crystal
+w: One die per turn, taken when you use it, rerolled at the end of your turn.
+
+@ premier-tour-seul | se-deplacer
+Q: À la fin de votre tour, il vous reste 1 point de Mouvement non dépensé. Que devient-il ?
++ Il est perdu
+- Il s'ajoute au Mouvement de votre prochain tour
+- Il compte comme 1 Influence
+W: Les points de Mouvement non dépensés sont perdus en fin de tour.
+q: At the end of your turn, you have 1 unspent Movement point. What happens to it?
++ It is lost
+- It is added to your next turn's Movement
+- It counts as 1 Influence
+w: Unspent Movement points are lost at the end of the turn.
+
+@ ennemis-errants | interagir
+Q: Vous recrutez une Unité au Village. Il vous faut l'Influence de son coût et l'icône du Village sur sa carte. Quoi d'autre ?
++ Un jeton Commandement libre
+- Un mana de la couleur de l'Unité
+- Rien d'autre
+W: Sans jeton Commandement libre, il faut renvoyer une Unité pour en recruter une autre.
+q: You recruit a Unit at the Village. You need the Influence for its cost and the Village icon on its card. What else?
++ A free Command token
+- One mana of the Unit's color
+- Nothing else
+w: Without a free Command token, you must disband a Unit to recruit another.
+
+@ combat-montre | interagir
+Q: Au Village, combien d'Influence coûte un point de Soin ?
++ 3
+- 2
+- 1
+W: 3 Influence le point au Village, 2 au Monastère.
+q: At a Village, how much Influence does one point of Healing cost?
++ 3
+- 2
+- 1
+w: 3 Influence per point at a Village, 2 at a Monastery.
+
+@ attaquer | le-tour
+Q: Vous venez de recruter au Village. Un ennemi errant est sur une case voisine. Pouvez-vous l'attaquer ce tour-ci ?
++ Non : un Tour Normal ne compte qu'une seule action
+- Oui, si vous n'avez pas bougé
+- Oui, le combat n'est pas une action
+W: Un Mouvement facultatif, puis une seule action : combat, interaction ou entrée dans un site d'aventures.
+q: You have just recruited at the Village. A rampaging enemy is on a neighbouring space. Can you attack it this turn?
++ No: a Normal turn has only one action
+- Yes, if you haven't moved
+- Yes, combat is not an action
+w: Optional Movement, then a single action: combat, interaction or entering an adventure site.
+
+@ parer | ennemis-errants
+Q: Un ennemi errant bloque le chemin le plus court. Pouvez-vous traverser sa case sans le combattre ?
++ Non : sa case est interdite tant qu'il n'est pas vaincu
+- Oui, comme un site d'aventures
+- Oui, en payant 2 points de Mouvement de plus
+W: Un site d'aventures peut s'ignorer ; la case d'un ennemi errant, non.
+q: A rampaging enemy blocks the shortest path. Can you cross its space without fighting it?
++ No: its space is off-limits until it is defeated
+- Yes, like an adventure site
+- Yes, by paying 2 more Movement points
+w: An adventure site can be ignored; a rampaging enemy's space cannot.
+
+@ encaisser | ennemis-errants
+Q: Quelles couleurs de jetons Ennemi annoncent les adversaires les plus dangereux ?
++ Les rouges et les blancs
+- Les verts et les marron
+- Les gris
+W: Les jetons sont triés par couleur de dos : chaque couleur correspond à un type de lieu ou d'adversaire, et les rouges et les blancs sont les plus dangereux.
+q: Which enemy token colors mean the most dangerous opponents?
++ Red and white
+- Green and brown
+- Grey
+w: Tokens are sorted by back color: each color matches a kind of site or opponent, and red and white are the most dangerous.
+
+@ apres-combat | attaquer
+Q: En phase 1, votre Attaque à Distance vient à bout de l'ennemi. Que se passe-t-il ensuite ?
++ Il ne riposte pas : pas de Parade à jouer, pas de Dégâts
+- Il attaque quand même en phase 2
+- Vous devez encore l'attaquer en phase 4
+W: Vaincre l'ennemi en phase 1 vous évite sa riposte.
+q: In phase 1, your Ranged Attack defeats the enemy. What happens next?
++ It doesn't strike back: no Block to play, no Damage
+- It still attacks in phase 2
+- You must still attack it in phase 4
+w: Defeating the enemy in phase 1 spares you its attack.
+
+@ combat-seul | parer
+Q: Vous jouez Parade 6 contre une Attaque de 4. Les 2 points en trop servent-ils en phase d'Attaque ?
++ Non : rien ne se reporte d'une phase à l'autre
+- Oui, comme 2 points d'Attaque
+- Oui, contre un autre ennemi
+W: Une Parade sert à parer, rien d'autre. Ce qui dépasse est perdu.
+q: You play Block 6 against an Attack of 4. Do the 2 extra points count in the Attack phase?
++ No: nothing carries over from one phase to another
+- Yes, as 2 Attack points
+- Yes, against another enemy
+w: A Block is for blocking, nothing else. Anything above is lost.
+
+@ se-reposer | encaisser
+Q: Vous avez une carte Blessure en main. Pouvez-vous l'incliner pour 1 point de Mouvement ?
++ Non : une Blessure ne se joue pas et ne s'incline pas
+- Oui, comme toute carte
+- Oui, mais seulement pour 1 Parade
+W: Une Blessure reste en main : elle ne se joue pas, ne s'incline pas et ne se défausse pas en fin de tour.
+q: You have a Wound card in hand. Can you play it sideways for 1 Movement point?
++ No: a Wound can't be played, sideways or otherwise
+- Yes, like any card
+- Yes, but only for 1 Block
+w: A Wound stays in your hand: it can't be played, played sideways, or discarded at the end of the turn.
+
+@ se-soigner | apres-combat
+Q: Vous battez des Orques Maraudeurs errants. Que gagnez-vous en Réputation ?
++ +1
+- +2
+- Rien
+W: +1 Réputation par Orques Maraudeurs, +2 par Draconien. Rencontrés dans des Ruines, ils n'en rapportent pas.
+q: You defeat rampaging Orc Marauders. How much Reputation do you gain?
++ +1
+- +2
+- None
+w: +1 Reputation per Orc Marauders, +2 per Draconum. Met in Ruins, they earn none.
+
+@ unites-activer | apres-combat
+Q: Vous échouez contre un ennemi errant. Que devient-il ?
++ Il reste sur sa case
+- Il est défaussé
+- Il vous suit sur votre case
+W: En cas d'échec, un ennemi errant reste sur sa case. Après un assaut raté, c'est vous qui reculez.
+q: You fail against a rampaging enemy. What happens to it?
++ It stays on its space
+- It is discarded
+- It follows you onto your space
+w: On a failure, a rampaging enemy stays on its space. After a failed assault, you are the one who withdraws.
+
+@ unite-encaisse | se-reposer
+Q: Vous choisissez de vous Reposer. Pouvez-vous vous déplacer ce tour-ci ?
++ Non : ni Mouvement ni action
+- Oui, avant le Repos
+- Oui, d'une case
+W: Le Repos remplace le Tour Normal : ni Mouvement ni action. Les effets spéciaux et le Soin restent possibles.
+q: You choose to Rest. Can you move this turn?
++ No: no Movement and no action
+- Yes, before Resting
+- Yes, one space
+w: Resting replaces the Normal turn: no Movement and no action. Special effects and Healing are still possible.
+
+@ unite-resistante | se-soigner
+Q: Vous jouez Soin 1 avec une Blessure en main. Où va cette Blessure ?
++ Elle est retirée définitivement
+- Dans votre défausse
+- Sous votre Deck
+W: Chaque point de Soin retire définitivement une Blessure de votre main. Un Repos, lui, l'envoie dans la défausse.
+q: You play Healing 1 with a Wound in hand. Where does that Wound go?
++ It is removed for good
+- Into your discard pile
+- Under your Deck
+w: Each Healing point removes a Wound from your hand for good. A Rest, by contrast, sends it to the discard pile.
+
+@ recuperer-seul | unites-activer
+Q: Vous recrutez des Villageois. Peuvent-ils fournir de l'Influence pour payer leur propre recrutement ?
++ Non : ils arrivent Disponibles, mais pas pour payer leur propre recrutement
+- Oui, ils arrivent Disponibles
+- Non : ils arrivent Épuisés
+W: La recrue peut servir tout de suite, sauf pour payer son propre recrutement.
+q: You recruit Peasants. Can they provide Influence to pay for their own recruitment?
++ No: they arrive Ready, but not to pay for their own recruitment
+- Yes, they arrive Ready
+- No: they arrive Spent
+w: The new recruit can be used right away, except to pay for its own recruitment.
+
+@ jetons-cristaux | unite-encaisse
+Q: Vos Villageois (Armure 3) encaissent une attaque de 2 Dégâts. Que se passe-t-il ?
++ Ils sont Blessés, et les 2 Dégâts sont absorbés
+- Rien : 2 est sous leur Armure
+- Ils sont détruits
+W: Une Unité désignée devient Blessée et absorbe jusqu'à son Armure. Seule une Unité Résistante au type de l'attaque peut absorber sans être Blessée.
+q: Your Peasants (Armor 3) take an attack of 2 Damage. What happens?
++ They are Wounded, and the 2 Damage are absorbed
+- Nothing: 2 is below their Armor
+- They are destroyed
+w: An assigned Unit becomes Wounded and absorbs up to its Armor. Only a Unit Resistant to the attack's type can absorb without being Wounded.
+
+@ niveaux | unite-resistante
+Q: Vos Golems Résistants ont encaissé une première attaque sans être Blessés. Un second ennemi frappe. Peuvent-ils encaisser de nouveau ?
++ Non : une Unité n'encaisse qu'une fois par combat
+- Oui, tant qu'ils ne sont pas Blessés
+- Oui, mais ils sont Blessés d'office
+W: Résistante ou non, une Unité n'encaisse qu'une fois par combat.
+q: Your Resistant Golems took a first attack without being Wounded. A second enemy strikes. Can they take Damage again?
++ No: a Unit takes Damage only once per combat
+- Yes, as long as they aren't Wounded
+- Yes, but they are Wounded automatically
+w: Resistant or not, a Unit takes Damage only once per combat.
+
+@ fin-du-tour | unites-activer
+Q: Vous activez vos Villageois. Jusqu'à quand restent-ils Épuisés ?
++ Jusqu'à la fin de la Manche
+- Jusqu'à la fin de votre tour
+- Jusqu'à ce que vous les soigniez
+W: Activer une Unité l'Épuise jusqu'à la fin de la Manche.
+q: You activate your Peasants. Until when do they stay Spent?
++ Until the end of the Round
+- Until the end of your turn
+- Until you heal them
+w: Activating a Unit makes it Spent until the end of the Round.
+
+@ fin-de-manche | jetons-cristaux
+Q: Vous avez un Cristal rouge dans votre Inventaire. Quand pouvez-vous le dépenser comme mana ?
++ Quand vous voulez
+- Seulement à la fin de la Manche
+- Seulement à la place du dé de la Source
+W: Un Cristal redevient du mana pur quand vous le décidez ; l'inverse demande un effet.
+q: You have a red Crystal in your Inventory. When can you spend it as mana?
++ Whenever you like
+- Only at the end of the Round
+- Only instead of the Source die
+w: A Crystal turns back into pure mana whenever you decide; the reverse needs an effect.
+
+@ nouvelle-manche | niveaux
+Q: Vous êtes Niveau 10, et votre Gloire franchit encore une ligne de l'Échelle. Que se passe-t-il ?
++ Rien de plus : le Niveau 10 est le maximum
+- Vous passez Niveau 11
+- Vous recevez une Compétence supplémentaire
+W: Un Niveau par ligne franchie, à la fin du tour, jusqu'au Niveau 10.
+q: You are Level 10, and your Fame crosses another line of the track. What happens?
++ Nothing more: Level 10 is the maximum
+- You reach Level 11
+- You receive an extra Skill
+w: One Level per line crossed, at the end of the turn, up to Level 10.
+
+@ nuit | fin-du-tour
+Q: Fin du tour, étape de la défausse libre. Pouvez-vous défausser une Blessure pour piocher une carte de plus ?
++ Non : la défausse libre ne prend jamais de Blessure
+- Oui, une seule
+- Oui, autant que vous voulez
+W: La défausse libre ne prend jamais de Blessure ; ensuite, vous piochez jusqu'à votre Limite de cartes en main.
+q: End of the turn, free discard step. Can you discard a Wound to draw one more card?
++ No: the free discard never takes Wounds
+- Yes, just one
+- Yes, as many as you like
+w: Free discard, never Wounds, then draw up to your Hand Limit.
+
+@ manche-seule | fin-de-manche
+Q: En plein tour, un effet vous fait piocher, mais votre Deck est vide. Remélangez-vous votre défausse ?
++ Non : on attend la fin de la Manche
+- Oui, comme dans d'autres jeux
+- Oui, si vous n'avez plus de carte en main
+W: Quand le Deck est vide, on ne remélange pas la défausse : il faut attendre la fin de la Manche.
+q: Mid-turn, an effect makes you draw, but your Deck is empty. Do you reshuffle your discard pile?
++ No: you wait until the end of the Round
+- Yes, as in other games
+- Yes, if you have no cards left in hand
+w: When the Deck is empty, the discard pile is not reshuffled: you have to wait for the end of the Round.
+
+@ vif-brutal | nouvelle-manche
+Q: Nouvelle Manche. Que devient la carte du bas de l'Offre de Sorts ?
++ Elle repart sous sa pioche, et une nouvelle carte arrive en haut
+- Elle reste : l'Offre ne change qu'une fois vide
+- Elle va au joueur le moins Glorieux
+W: Les Offres de Sorts et d'Actions Avancées glissent à chaque nouvelle Manche.
+q: New Round. What happens to the bottom card of the Spell Offer?
++ It goes back under its deck, and a new card arrives at the top
+- It stays: the Offer only changes once empty
+- It goes to the player with the least Fame
+w: The Spell and Advanced Action Offers slide at every new Round.
+
+@ toxique | nuit
+Q: Il fait Jour. Un jeton de mana noir peut-il payer quelque chose ?
++ Non : le noir est inutilisable le Jour
+- Oui, comme joker
+- Oui, pour l'effet de base d'un Sort
+W: Le mana noir est inutilisable le Jour, le mana or la Nuit, d'où qu'ils viennent.
+q: It is Day. Can a black mana token pay for anything?
++ No: black can't be used by Day
+- Yes, as a wild color
+- Yes, for a Spell's basic effect
+w: Black mana can't be used by Day, gold mana by Night, wherever they come from.
+
+@ feu-glace | nouvelle-manche
+Q: Vous avez utilisé une Compétence « une fois par Manche » : sa tuile est retournée. Quand redevient-elle utilisable ?
++ Au début de la Manche suivante
+- Au début de votre prochain tour
+- Jamais : elle est épuisée pour la partie
+W: À chaque nouvelle Manche, les Compétences retournées reviennent, comme les Unités Épuisées.
+q: You used a "once per Round" Skill: its tile is flipped. When can you use it again?
++ At the start of the next Round
+- At the start of your next turn
+- Never: it is used up for the game
+w: At each new Round, flipped Skills come back, just like Spent Units.
+
+@ resistances | vif-brutal
+Q: Un ennemi Brutal a une Attaque de 4. Quelle Parade suffit à le parer ?
++ Parade 4 : Brutal ne double que les Dégâts
+- Parade 8
+- Il ne peut pas être paré
+W: Vif double l'Attaque pour la Parade ; Brutal la double pour les Dégâts.
+q: A Brutal enemy has Attack 4. What Block is enough to block it?
++ Block 4: Brutal only doubles the Damage
+- Block 8
+- It can't be blocked
+w: Swift doubles the Attack for Blocking; Brutal doubles it for Damage.
+
+@ groupe-attaquer | toxique
+Q: Un ennemi Paralysant n'est pas paré, et votre Héros prend ses Dégâts. Que se passe-t-il ?
++ Vous défaussez toutes vos cartes autres que Blessure
+- Vous recevez une Blessure de plus dans votre défausse
+- Vous passez votre prochain tour
+W: Paralysant : le Héros qui prend ses Dégâts défausse toutes ses autres cartes ; une Unité qui devrait être Blessée est détruite.
+q: A Paralyze enemy is not blocked, and your Hero takes its Damage. What happens?
++ You discard all your non-Wound cards
+- You get one more Wound in your discard pile
+- You skip your next turn
+w: Paralyze: a Hero who takes its Damage discards all their other cards; a Unit that would be Wounded is destroyed.
+
+@ groupe-parer | feu-glace
+Q: Une Attaque de Feu Glacé vous vise. Quelle Parade est pleinement efficace ?
++ Seul le Feu Glacé
+- Le Feu ou la Glace
+- Toute Parade
+W: Contre le Feu Glacé, seul le Feu Glacé est efficace ; les autres Parades sont additionnées puis divisées par deux.
+q: A Cold Fire Attack targets you. Which Block is fully efficient?
++ Only Cold Fire
+- Fire or Ice
+- Any Block
+w: Against Cold Fire, only Cold Fire is efficient; other Blocks are added up then halved.
+
+@ ennemi-seul | resistances
+Q: Un ennemi résiste au Feu, mais pas à la Glace. Votre Attaque de Feu Glacé est-elle réduite ?
++ Non : seul un ennemi qui résiste au Feu et à la Glace la réduit
+- Oui, de moitié
+- Oui, la partie Feu seulement
+W: Le Feu Glacé n'est réduit que par un ennemi qui résiste à la fois au Feu et à la Glace.
+q: An enemy resists Fire, but not Ice. Is your Cold Fire Attack reduced?
++ No: only an enemy resisting both Fire and Ice reduces it
+- Yes, by half
+- Yes, the Fire part only
+w: Cold Fire is only reduced by an enemy that resists both Fire and Ice.
+
+@ assaut | groupe-attaquer
+Q: Deux ennemis face à vous. En phase d'Attaque, pouvez-vous attaquer l'un, puis l'autre, avec deux attaques séparées ?
++ Oui : plusieurs attaques séparées sont permises dans la même phase
+- Non : une seule attaque par phase
+- Non : il faut les cibler ensemble
+W: Ciblez un ou plusieurs ennemis par attaque, et lancez autant d'attaques séparées que vous voulez.
+q: Two enemies face you. In the Attack phase, can you attack one, then the other, with two separate attacks?
++ Yes: several separate attacks are allowed in the same phase
+- No: only one attack per phase
+- No: you must target them together
+w: Target one or more enemies per attack, and make as many separate attacks as you like.
+
+@ tour-de-mage | groupe-parer
+Q: Deux ennemis ne sont ni vaincus ni parés. Qui décide de l'ordre dans lequel ils frappent ?
++ Vous
+- Le plus fort frappe d'abord
+- L'ordre des jetons sur la case
+W: En phase de Dégâts, chaque ennemi ni vaincu ni paré frappe, dans l'ordre que vous choisissez.
+q: Two enemies are neither defeated nor blocked. Who decides the order in which they strike?
++ You
+- The strongest strikes first
+- The order of the tokens on the space
+w: In the Damage phase, each enemy neither defeated nor blocked strikes, in the order you choose.
+
+@ lancer-sort | groupe-attaquer
+Q: Vous ciblez deux ennemis ensemble ; l'un est Fortifié. En première phase, votre Attaque à Distance vaut-elle contre le groupe ?
++ Non : un seul Fortifié l'interdit ; séparez vos attaques
+- Oui, contre les deux
+- Oui, mais divisée par deux
+W: Dans un groupe ciblé, un seul Fortifié interdit les Attaques à Distance en première phase. Séparer ses attaques évite la pénalité.
+q: You target two enemies together; one is Fortified. In the first phase, does your Ranged Attack work against the group?
++ No: a single Fortified enemy forbids it; split your attacks
+- Yes, against both
+- Yes, but halved
+w: In a targeted group, a single Fortified enemy forbids Ranged Attacks in the first phase. Splitting your attacks avoids the penalty.
+
+@ village-monastere | assaut
+Q: En cours de Mouvement, vous entrez sur une Forteresse non conquise. Pouvez-vous continuer à vous déplacer ?
++ Non : votre Mouvement s'arrête et l'assaut commence
+- Oui, si vous ne combattez pas
+- Oui, jusqu'à la fin de vos points
+W: Entrer sur un site fortifié non conquis arrête votre Mouvement et déclenche l'assaut (−1 Réputation).
+q: During your Movement, you enter an unconquered Keep. Can you keep moving?
++ No: your Movement ends and the assault begins
+- Yes, if you don't fight
+- Yes, until your points run out
+w: Entering an unconquered fortified site ends your Movement and starts the assault (−1 Reputation).
+
+@ site-aventures | tour-de-mage
+Q: Vous achetez un Sort dans une Tour de Mage conquise. Où va-t-il ?
++ Sur le dessus de votre Deck
+- Dans votre main
+- Dans votre défausse
+W: Le Sort rejoint le dessus de votre Deck, et l'Offre est complétée par le haut.
+q: You buy a Spell in a conquered Mage Tower. Where does it go?
++ On top of your Deck
+- Into your hand
+- Into your discard pile
+w: The Spell goes on top of your Deck, and the Offer is refilled from the top.
+
+@ antre-donjon | lancer-sort
+Q: Il fait Jour, hors de tout Donjon. Pouvez-vous lancer l'effet amélioré d'un Sort ?
++ Non : il demande un mana noir, inutilisable le Jour
+- Oui, avec un mana or à la place du noir
+- Oui, en payant deux manas de sa couleur
+W: Effet amélioré : un mana de sa couleur et un mana noir. Il n'est possible que la Nuit, ou dans un Donjon.
+q: It is Day, outside any Dungeon. Can you cast a Spell's stronger effect?
++ No: it needs a black mana, which can't be used by Day
+- Yes, with a gold mana instead of black
+- Yes, by paying two mana of its color
+w: Stronger effect: one mana of its color and one black mana. Only possible at Night, or in a Dungeon.
+
+@ ruines-artefacts | village-monastere
+Q: Combien de fois pouvez-vous piller un Village entre deux de vos tours ?
++ Une seule
+- Une fois par Village
+- Autant que vous voulez
+W: Un seul pillage entre deux de vos tours, et ce n'est pas une action.
+q: How many times can you plunder a Village between two of your turns?
++ Once
+- Once per Village
+- As many times as you like
+w: Only one plunder between two of your turns, and it is not an action.
+
+@ carte-seule | site-aventures
+Q: Vous battez l'ennemi d'un site d'aventures. Gagnez-vous de la Réputation ?
++ Non : aucune Réputation à gagner ni à perdre
+- Oui, +1
+- Non, et vous en perdez 1
+W: Un site d'aventures ne touche pas à la Réputation. Conquis, il reçoit votre jeton Bouclier, et la récompense arrive en fin de tour.
+q: You defeat the enemy of an adventure site. Do you gain Reputation?
++ No: no Reputation to gain or lose
+- Yes, +1
+- No, and you lose 1
+w: Adventure sites don't affect Reputation. Once conquered, the site gets your Shield token, and the reward comes at the end of the turn.
+
+@ cite-assaut | antre-donjon
+Q: Vous avez déjà conquis ce Donjon. Pouvez-vous y retourner ?
++ Oui, mais pour la Gloire seulement
+- Non : un site conquis est fermé
+- Oui, avec la même récompense au dé
+W: Un Donjon conquis peut être refait, pour la Gloire seulement.
+q: You have already conquered this Dungeon. Can you go back in?
++ Yes, but for Fame only
+- No: a conquered site is closed
+- Yes, with the same die reward
+w: A conquered Dungeon can be explored again, for Fame only.
+
+@ cite-conquise | ruines-artefacts
+Q: Les Ruines révèlent un Autel. Que faut-il pour la récompense ?
++ Payer 3 manas de la couleur indiquée, pour 7 Gloire
+- Vaincre l'ennemi qui le garde
+- Rien : vous gagnez un Artefact
+W: Autel : 3 manas de la couleur indiquée, 7 Gloire. Sinon, les Ruines cachent des ennemis qui gardent un trésor.
+q: The Ruins reveal an Altar. What does the reward take?
++ Paying 3 mana of the shown color, for 7 Fame
+- Defeating the enemy guarding it
+- Nothing: you gain an Artifact
+w: Altar: 3 mana of the shown color, 7 Fame. Otherwise, the Ruins hide enemies guarding a treasure.
+
+@ score | ruines-artefacts
+Q: Vous jouez l'effet de base d'un Artefact. Où va-t-il ensuite ?
++ Dans votre défausse, comme une carte normale
+- Il est retiré du jeu
+- Sous la pioche Artefacts
+W: Effet de base : une carte normale. Seul l'effet amélioré le détruit.
+q: You play an Artifact's basic effect. Where does it go afterwards?
++ Into your discard pile, like a normal card
+- It is removed from the game
+- Under the Artifact deck
+w: Basic effect: a normal card. Only the stronger effect destroys it.
+
+@ cite-seule | cite-assaut
+Q: Cité Bleue : un défenseur a une Attaque de Glace 3. Quelle Attaque lance-t-il ?
++ Glace 5
+- Glace 3
+- Glace 4
+W: Cité Bleue : +2 aux Attaques de Feu ou de Glace, +1 aux Attaques de Feu Glacé.
+q: Blue City: a defender has Ice Attack 3. What Attack does it make?
++ Ice 5
+- Ice 3
+- Ice 4
+w: Blue City: +2 to Fire or Ice Attacks, +1 to Cold Fire Attacks.
+
+@ epreuve | cite-conquise
+Q: Dans une Cité Verte conquise, que pouvez-vous acheter, et à quel prix ?
++ Des Actions Avancées, à 6 Influence
+- Des Artefacts, à 12 Influence
+- Des Sorts, comme dans une Tour de Mage
+W: Rouge : Artefacts à 12. Bleue : Sorts. Blanche : toute Unité. Verte : Actions Avancées à 6.
+q: In a conquered Green City, what can you buy, and at what price?
++ Advanced Actions, for 6 Influence
+- Artifacts, for 12 Influence
+- Spells, as in a Mage Tower
+w: Red: Artifacts for 12. Blue: Spells. White: any Unit. Green: Advanced Actions for 6.
