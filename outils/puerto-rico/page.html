@@ -323,7 +323,7 @@ const STEPS=[
 {id:'hacienda',b:5,pos:2,src:[['petits',[1,2]]],cas:[['petits',0]]},
 {id:'ouvrier-offert',b:5,pos:14,src:[['petits',[4,9]]],cas:[['petits',2]],quiz:[['petits',0]]},
 {id:'marches',b:5,pos:8,src:[['petits',[0,5,6]]],cas:[['marchand',1]],quiz:[['marchand',1]]},
-{id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],lab:'cards',quiz:[['petits',1],['stockage',1]]},
+{id:'port',b:5,pos:15,src:[['petits',[8,10,11]]],ref:[['petits',[3,7]]],html:['stockage'],quiz:[['petits',1],['stockage',1]]},
 {id:'domaine-seul',b:5,pos:13,src:[],lab:'c6'},
 {id:'fin',b:6,pos:12,src:[['fin',[0,3]]],ref:[['fin',[1,2]]],lab:'endsim',cas:[['fin',0]],quiz:[['fin',0]]},
 {id:'grands',b:6,pos:12,src:[['grands',[1,2,3]]],ref:[['grands',[0]]],cas:[['grands',0]]},
@@ -494,7 +494,7 @@ finLab=function(id){const c=CH.find(x=>x.id===id);
 /* simulateurs repliés : la personne choisit de les ouvrir ou non (demande de Paul, 02/12/2026, pour le chargement des navires) */
 const PLIE=new Set(['ship']);
 /* une question où l'on vend un baril rappelle les prix de la Maison de Commerce : ils sont imprimés sur le plateau, on ne les fait pas connaître par cœur (Paul, 02/12/2026) */
-function prixN(t){return /(?<!ne )\bvend(ez|ent)?\b(?! rien)|\b(you|he|she|and) sells? (a|an|1|his|her|your)\b|what do(es)? \w+ sell\b/i.test(t)?`<p class="small muted qprix">${PARC.tb.prixT} ${GOODS.map(k=>`${G[k]} ${PRICE[k]}`).join(' · ')}</p>`:''}
+function prixN(t){return /(?<!ne )\bvend(ez|ent)?\b(?! rien)|(?<!can )\b(you|he|she|and) sells? (a|an|1|his|her|your)\b|what do(es)? \w+ sell\b/i.test(t)?`<p class="small muted qprix">${PARC.tb.prixT} ${GOODS.map(k=>`${G[k]} ${PRICE[k]}`).join(' · ')}</p>`:''}
 function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
 function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
 /* encarts placés sous l'introduction : raccourcis sur la première étape, défi d'entrée du chapitre, questions de retour */
