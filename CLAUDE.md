@@ -341,6 +341,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   le combat et l'anglais sont une extension de ma part, signalée). Dessin `rangSvg` (tour montré, « Votre premier tour, seul ») : case Village sur fond vert comme la Plaine, légende « H : votre Héros. » (`PARC.tm.leg`, `.mkd-leg`).
   Tour montré et combat montré : les cartes en main et jouées sont de petites cartes (`carteM` / `cartesM`, `.mkd-cartes.mini` : nom, Base, Amélioré, textes `bt` / `st` de `C`), plus des pastilles au nom seul.
   Plateau simulé (`plateau.js`, mini-jeux et « S'entraîner ») : le pion du joueur est un H, plus un bouclier. **Règle : le Héros est toujours un pion « H ».**
+  « Votre premier tour, seul » (`psHtml`) : message et boutons (Recruter, Terminer mon tour, Recommencer) au-dessus des cartes, pour ne pas les manquer sans faire défiler (demande de Paul, 02/12/2026, 13 h 58).
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).

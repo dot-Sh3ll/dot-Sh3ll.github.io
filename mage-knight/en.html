@@ -2826,8 +2826,8 @@ function psHtml(){const P=PARC.ps;if(!PS)psNew();
  return `<div class="mkd"><p class="mkd-t">${P.situation}</p><p class="muted">${P.limites}</p>
   <div class="mkd-plateau">${svg}</div>${PS.fin?'':clic}
   <div class="mkd-etat"><span><b>${PARC.tm.mvt}</b> ${PS.m}</span><span><b>${PARC.tm.inf}</b> ${PS.i}</span><span><b>${PARC.tm.source}</b> ${PSD.map((d,k)=>`<i class="mkd-de ${DCOL[d.c]} ${PS.de===k?'pris':''}" title="${COL[d.c]}"></i>`).join('')}</span>${PS.gl?`<span><b>${PARC.cm.gloire}</b> +${PS.gl}</span>`:''}${PS.u?`<span><b>${PARC.tm.unite}</b> ${UNITS.villageois.n}</span>`:''}</div>
-  ${PS.fin?'':`<div class="mkd-cartes">${cartes}</div>`}
-  ${PS.msg?`<p class="mkd-msg">${PS.msg}</p>`:''}${bas}</div>`}
+  ${PS.msg?`<p class="mkd-msg">${PS.msg}</p>`:''}${bas}
+  ${PS.fin?'':`<div class="mkd-cartes">${cartes}</div>`}</div>`}
 Object.assign(CASES,{'x-tour':{type:'demo',k:'tm'},'x-combat':{type:'demo',k:'cm'},'x-seul':{type:'seul'}});
 ['x-tour','x-combat','x-seul'].forEach((id,i)=>CASES[id].title=PARC[['tm','cm','ps'][i]].titre);
 function dmAct(v){const [k,n]=v.split(':');if(k==='tm'){TMI=Math.max(0,Math.min(TM.length-1,TMI+(+n)));if(TMI===TM.length-1)winCase('x-tour')}
