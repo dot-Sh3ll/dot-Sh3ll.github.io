@@ -555,7 +555,7 @@ const STEPS=[
 {id:'epuiser',b:1,pos:2,src:[['tour','epuiser','lorsque','lab-jetons']],sc:[['tour',1]],n:['deuxfois']},
 {id:'gagner',b:1,pos:6,src:[['bases','gagner']],quiz:[['marche',0]]},
 {id:'nettoyage',b:1,pos:3,src:[['deck','intro','n1','n2','n3','n4','conseil']],ref:[['deck','suivant']],quiz:[['deck',0]],sc:[['marche',1]],n:['cinq']},
-{id:'melanger',b:1,pos:4,src:[/* fragment ['bases','deck'] retiré le 02/12/2026 (Paul : texte trop long, redondant avec l'introduction et la liste) */['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible','lab-deck']],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
+{id:'melanger',b:1,pos:4,src:[/* fragment ['bases','deck'] retiré le 02/12/2026 (Paul : texte trop long, redondant avec l'introduction et la liste) */['deck','mel','m1','m2','m3','m4','m5','temoin','sipossible'/* 'lab-deck' retiré le 02/12/2026 (Paul) */]],quiz:[['deck',1],['deck',2],['bases',2]],sc:[['marche',2]],n:['sipossible']},
 {id:'premier-tour',b:1,pos:9,src:[],lab:'ps'},
 {id:'lire',b:2,pos:0,src:[['cartes','lab-intro','lab-anat','cat','etat']],quiz:[['cartes',1]],sc:[['decouvrir',1]]},
 {id:'phrases',b:2,pos:5,src:[['resoudre','intro','p1','p2','p3','p4']],quiz:[['resoudre',1]]},

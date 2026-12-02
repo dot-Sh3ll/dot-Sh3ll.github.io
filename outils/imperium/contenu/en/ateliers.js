@@ -318,6 +318,7 @@ function labMarket(){
   $('#mReset').onclick=init;init();
 }
 function labDeck(){
+  if(!$('#dTurn'))return;/* mini-jeu retiré de l'étape « melanger » le 02/12/2026 (Paul : inutile en l'état) */
   let S;const log=t=>{const li=document.createElement('li');li.innerHTML=t;$('#dLog').prepend(li)};
   const init=()=>{S={deck:5,hand:5,disc:0,nat:3,adv:true,dev:4,emp:false,turn:0,end:false};$('#dLog').innerHTML='';draw()};
   const draw=()=>{$('#dDeck').textContent=S.deck;$('#dHand').textContent=S.hand;$('#dDisc').textContent=S.disc;$('#dNat').textContent=S.nat+(S.adv?' + Acc.':'');$('#dDev').textContent=S.dev;$('#dState').textContent=S.emp?'Empire':'Barbarian';
