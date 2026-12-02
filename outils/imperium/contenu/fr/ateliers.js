@@ -207,7 +207,7 @@ function labGuided(){
     <div class="row gstat"><span>Actions : <b>${G.a}</b></span><span>Jetons Épuisé : <b>${G.e}</b></span><span><b>${G.mat}</b> ${R.mat}</span><span><b>${G.pop}</b> ${R.pop}</span><span><b>${G.prog}</b> ${R.prog}</span><span>Deck : <b>${G.deck}</b> cartes</span></div>
     <p><b>En jeu :</b> ${G.play.join(', ')}${G.tent?' (Tentes épuisées)':''}<br><b>En main :</b> ${G.hand.length?G.hand.map(c=>c.n).join(', '):'aucune carte'}<br>
     <b>Marché :</b> Vassal, Tradition, Civilisé (${G.civ} Progrès dessus), Tradition, Région. Une Instabilités sous chaque carte sauf la Région.</p>
-    <details><summary>Texte des cartes</summary><ul>${TXT.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join('')}</ul></details>
+    <div class="nd-txt"><b>Texte des cartes</b><ul>${TXT.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join('')}</ul></div>
     <div class="out ${G.cls}" style="margin-top:10px">${G.msg}</div><div class="row" id="gbtn" style="margin-top:10px"></div>`;
     const add=(l,f,k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(k)b.className=k;b.onclick=()=>{f();draw()};$('#gbtn').append(b)};
     if(G.ph==='order'){
