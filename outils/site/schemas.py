@@ -469,7 +469,7 @@ FIGS["imperium"]["fr"] += [
     "eff": "Effondrement", "effs": [("Pile Instabilités vide", "à l'instant même"), ("Arrêt immédiat", "l'action en cours s'arrête"), ("On compte", "le moins d'Instabilités gagne")],
     "note": "L'Effondrement l'emporte, même si un Décompte est déjà lancé.",
     "alt": "Deux fins. Décompte : une fois déclenché, on finit la manche, Solstice compris, on joue une manche entière de plus, puis on compte ; le plus de points gagne. Effondrement : dès que la pile Instabilités est vide, la partie s'arrête, l'action en cours est interrompue, et le joueur qui a le moins d'Instabilités gagne."}),
-  "cap": "Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné face cachée, ou par un effet. Égalité à l'Effondrement : on départage aux points du Décompte."},
+  "cap": "Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné sur sa face B, ou par un effet. Égalité à l'Effondrement : on départage aux points du Décompte."},
 ]
 FIGS["imperium"]["en"] += [
  {"anchor": "Acquire", "svg": imp_marche({"acq": "Acquire", "inn": "Break through", "marche": "Market", "prend": "you take", "main": "Hand", "pile": "Unrest pile",
@@ -497,7 +497,7 @@ FIGS["imperium"]["en"] += [
     "eff": "Collapse", "effs": [("Unrest pile empty", "at that very moment"), ("Immediate stop", "the Action in progress ends"), ("Count", "fewest Unrest wins")],
     "note": "Collapse wins out, even if a Countdown is already under way.",
     "alt": "Two endings. Countdown: once triggered, finish the round, Solstice included, play one more full round, then count; most points wins. Collapse: as soon as the Unrest pile is empty, the game stops, the Action in progress is interrupted, and the player with the fewest Unrest wins."}),
-  "cap": "The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by an effect. Tie at Collapse: break it with Countdown points."},
+  "cap": "The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped to side B, or by an effect. Tie at Collapse: break it with Countdown points."},
 ]
 FIGS["puerto-rico"]["fr"] += [
   {"anchor": "carrieres", "svg": pr_carrieres({"titre": "Vous avez 3 Carrières occupées. Combien comptent ?",

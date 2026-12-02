@@ -355,6 +355,7 @@ function labCount(){
     o.textContent=g+' sur '+CNT.length+'. À retenir : pioche Nation, Développements non payés et ressources posées sur des cartes ne rapportent rien, sauf carte qui dit le contraire.'};
 }
 function labScore(){
+  if(!$('#sOut'))return;
   const f=()=>{const v=i=>+$('#'+i).value||0;const tot=v('s1')+v('s2')-v('s3')+v('s4');
     $('#sOut').innerHTML=`Total : <b>${tot} points</b> (${v('s1')} + ${v('s2')} − ${v('s3')} + ${v('s4')} pour le Progrès). Matériaux et Population ne valent rien par eux-mêmes.`};
   ['s1','s2','s3','s4'].forEach(i=>$('#'+i).addEventListener('input',f));f();
@@ -372,7 +373,7 @@ function labNations(){
 lancerParcours();
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
- const EXTRA={'Décompte':'Fin de partie normale. Déclenché quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand Roi des rois est retournée face cachée ou par un effet de carte. En solo, aussi quand la pioche Dynastie de la C.I.V. est épuisée ou qu\'elle gagne Roi des rois. On termine la manche, on en joue une dernière, puis on compte les points.',
+ const EXTRA={'Décompte':'Fin de partie normale. Déclenché quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand Roi des rois est retournée sur sa face B ou par un effet de carte. En solo, aussi quand la pioche Dynastie de la C.I.V. est épuisée ou qu\'elle gagne Roi des rois. On termine la manche, on en joue une dernière, puis on compte les points.',
   'Effondrement':'Fin de partie immédiate dès que la pile Instabilités est vide. À plusieurs, le joueur qui possède le moins d\'Instabilités gagne. En solo, vous perdez automatiquement.',
   'Pioche Dynastie':'La réserve de cartes de la C.I.V. : ses cartes Nation, puis son Avènement, puis ses Développements du plus fort au plus faible. Une carte en sort chaque fois que son deck est vide. Quand elle est épuisée, le Décompte est déclenché.',
   'Roi des rois':'Dernière carte de la pioche Renommée. Quand il ne reste qu\'elle, gagner une Renommée la fait résoudre à la place, une seule fois par joueur. La C.I.V. gagne 6 Progrès si elle est Barbare ; Empire, elle gagne 3 Progrès et une carte de sa pioche Dynastie, et la fin de partie est déclenchée.'};

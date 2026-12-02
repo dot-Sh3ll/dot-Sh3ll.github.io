@@ -218,9 +218,9 @@ quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region card to gain Mate
 <ul><li>The King of Kings card always stays at the very bottom of the Fame deck. While face-down cards remain, Looking at, gaining or Drawing a Fame card only concerns those.</li>
 <li>A card put back into this deck goes on top, without shuffling.</li>
 <li>When King of Kings is the only card left, any effect that makes you gain or Draw a Fame card makes you <b>resolve King of Kings</b> instead: you do not take the card, you apply the text of its visible side.</li>
-<li>The card has two sides, A and B. It starts the game with side A showing. The first player to resolve it applies side A, then flips the card to side B: later players will apply side B.</li>
-<li>Each player can only resolve it once per game: whoever resolved side A does not resolve side B. As a reminder, each player has a King of Kings token next to their reserve and flips it when they resolve the card. Token flipped: already done.</li>
-<li>That first flip, from side A to side B, triggers the Countdown. This is what the rules call “King of Kings flipped face down”.</li></ul>`,
+<li>The card has two sides, A and B, and starts the game with side A showing. The first player to resolve it applies side A, then flips the card to side B: this triggers the Countdown.</li>
+<li>After that, the card stays on side B: a player who has to resolve it applies side B and leaves the card as it is.</li>
+<li>Each player can only resolve it once per game: whoever resolved side A does not resolve side B.</li></ul>`,
 quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost you?',o:['Nothing','An Action, plus 3 Materials or 1 Population or 2 discarded cards','Only 2 discarded cards'],a:1,w:'You need the Action to play the card, then the cost written on it.'},
 {q:'You Abandon a Region card carrying 2 Materials with a Garrisoned card under it. What happens to them?',o:['Everything is lost','The Materials go to my reserve, the Garrisoned card is discarded with the Region card','Everything stays in play'],a:1,w:'The resources return to the reserve and the Garrisoned card shares the Region card\'s fate.'},
 {q:'Does a card in your History count for scoring?',o:['Yes','No'],a:0,w:'It is no longer in play, but its victory points count.'}]},
@@ -228,7 +228,7 @@ quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost 
 {id:'fin',part:'Play',t:'End of the game and scoring',html:`
 <!--f:intro--><p class="lead">Two possible endings, with two ways of naming the winner.</p>
 <!--f:x-grid--><div class="grid2">
-<!--f:dec--><div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped face down;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
+<!--f:dec--><div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped to side B;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
 <!--f:eff--><div class="nat"><h3>Collapse</h3><p>Triggered the moment <b>the Unrest pile is empty</b>, even if a Countdown was already under way.</p><p>The game stops immediately, the Action in progress is interrupted. Everyone counts their Unrest in hand, play area, deck, discard pile and History. The lowest total wins. Tie: break it with Countdown points.</p></div>
 <!--f:x-grid2--></div>
 <!--f:h-compter--><h2>Counting points</h2>

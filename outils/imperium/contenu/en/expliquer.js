@@ -62,7 +62,7 @@ ecrans:[
  piege:'The resources placed on an Abandoned Region aren’t lost: they return to your reserve.'},
 {t:'The end of the game',
  dire:'“All that’s left is knowing when it all stops. The normal case is the Countdown: it is triggered, for example, when the Main deck is empty, or when a player Develops their last card. You then finish the current round, play one last round, and count the points. But I told you the game could also stop dead, and to keep an eye on the Unrest pile. Well, here it is: the moment that pile is empty, it is the Collapse. The game stops immediately, and points are no longer compared: whoever has the fewest Unrest cards wins. Yes: when everything collapses, the least unstable nation is the one left standing.”',
- html:`<div class="trio"><div><h3>Countdown</h3><p>Main deck empty, a player's last Development, King of Kings flipped face down, or a card effect.</p></div><div><h3>One more round</h3><p>You finish the current round, play one last round, then count.</p></div><div><h3>Collapse</h3><p>Unrest pile empty: the game stops immediately. The fewest Unrest cards wins.</p></div></div>
+ html:`<div class="trio"><div><h3>Countdown</h3><p>Main deck empty, a player's last Development, King of Kings flipped to side B, or a card effect.</p></div><div><h3>One more round</h3><p>You finish the current round, play one last round, then count.</p></div><div><h3>Collapse</h3><p>Unrest pile empty: the game stops immediately. The fewest Unrest cards wins.</p></div></div>
  <p>Your score is the points on your cards, plus 1 point per Progress in your reserve.</p>`,
  pl:'Watch out',
  piege:'The Collapse comes before everything: the game stops instantly, even if a Countdown had already started.'}],

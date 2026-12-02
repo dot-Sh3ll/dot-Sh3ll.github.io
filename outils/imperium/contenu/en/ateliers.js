@@ -355,6 +355,7 @@ function labCount(){
     o.textContent=g+' of '+CNT.length+'. Remember: the Nation deck, unpaid Developments and resources placed on cards are worth nothing, unless a card says otherwise.'};
 }
 function labScore(){
+  if(!$('#sOut'))return;
   const f=()=>{const v=i=>+$('#'+i).value||0;const tot=v('s1')+v('s2')-v('s3')+v('s4');
     $('#sOut').innerHTML=`Total: <b>${tot} points</b> (${v('s1')} + ${v('s2')} − ${v('s3')} + ${v('s4')} for Progress). Materials and Population are worth nothing by themselves.`};
   ['s1','s2','s3','s4'].forEach(i=>$('#'+i).addEventListener('input',f));f();
@@ -372,7 +373,7 @@ function labNations(){
 lancerParcours();
 })();
 (function(){const $=s=>document.querySelector(s),L='(?<![\\p{L}])';
- const EXTRA={'Countdown':'Normal end of the game. Triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped face down, or by a card effect. In solo, also when the Bot\'s Dynasty deck runs out or it gains King of Kings. Finish the round, play one last round, then count the points.',
+ const EXTRA={'Countdown':'Normal end of the game. Triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped to side B, or by a card effect. In solo, also when the Bot\'s Dynasty deck runs out or it gains King of Kings. Finish the round, play one last round, then count the points.',
   'Collapse':'Immediate end of the game as soon as the Unrest pile is empty. In multiplayer, the player with the fewest Unrest wins. In solo, you lose automatically.',
   'Dynasty deck':'The Bot\'s card reserve: its Nation cards, then its Accession, then its Developments from strongest to weakest. A card comes out each time its deck is empty. When it runs out, the Countdown is triggered.',
   'King of Kings':'Last card of the Fame deck. When it is the only one left, gaining a Fame card makes you resolve it instead, only once per player. The Bot gains 6 Progress if it is Barbarian; as an Empire, it gains 3 Progress and a card from its Dynasty deck, and the end of the game is triggered.'};

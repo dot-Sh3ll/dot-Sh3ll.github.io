@@ -63,7 +63,7 @@ solstice:{t:'Le Solstice',l:'Le Solstice ferme chaque manche, quand le dernier j
  p:[['On Épuise pendant le Solstice.','C\'est faux : pendant le Solstice, ni Action ni capacité Épuiser. Seules les capacités Passif restent actives.'],
     ['On résout ses effets Solstice dans l\'ordre où ils sont posés.','C\'est faux : quand vous avez plusieurs effets Solstice, vous décidez de leur ordre.']]},
 familles:{t:'Épuiser, Passif, Solstice',l:'Trois sortes d\'effets durables, qui se distinguent par le moment où ils agissent.'},
-gloire:{t:'Gloire et Renommée',l:'Les cartes Renommée sont celles qui valent le plus de points. Pour en gagner une, jouez la carte Gloire : elle vous fait Abandonner trois cartes Région que vous avez en jeu.'},
+gloire:{t:'Gloire et Renommée',l:'Les cartes Renommée sont celles qui valent le plus de points de victoire. La carte Gloire vous permet d\'Abandonner trois cartes Région pour obtenir une carte Renommée.'},
 roi:{t:'Le Roi des rois',l:'La carte tout en bas de la pioche Renommée. On ne la gagne pas : on la résout, une seule fois par joueur.'},
 'manche-seule':{t:'Une manche, seul',l:'Du dernier tour de la manche au Solstice, puis la Gloire : six décisions sans guidage.'},
 decompte:{t:'Le Décompte',l:'La fin normale : quatre déclencheurs, puis encore un peu de jeu.',

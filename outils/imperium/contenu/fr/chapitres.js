@@ -218,9 +218,9 @@ quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une carte Région pour gag
 <ul><li>La carte Roi des rois reste toujours tout en bas de la pioche Renommée. Tant qu'il reste des cartes face cachée, Regarder, gagner ou Piocher une Renommée ne concerne que celles-là.</li>
 <li>Une carte remise dans cette pioche se replace dessus, sans mélanger.</li>
 <li>Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou Piocher une Renommée vous fait <b>résoudre Roi des rois</b> à la place : vous ne prenez pas la carte, vous appliquez le texte de sa face visible.</li>
-<li>La carte a deux faces, A et B. Elle commence la partie face A visible. Le premier joueur qui la résout applique la face A, puis retourne la carte sur sa face B : les joueurs suivants appliqueront la face B.</li>
-<li>Chaque joueur ne peut la résoudre qu'une seule fois par partie : qui a résolu la face A ne résout pas la face B. Pour s'en souvenir, chaque joueur a un jeton Roi des rois près de sa réserve et le retourne quand il résout la carte. Jeton retourné : c'est déjà fait.</li>
-<li>Ce premier retournement, de la face A vers la face B, déclenche le Décompte. C'est ce que les règles appellent « Roi des rois retournée face cachée ».</li></ul>`,
+<li>La carte a deux faces, A et B, et commence la partie face A visible. Le premier joueur qui la résout applique la face A, puis retourne la carte sur sa face B : cela déclenche le Décompte.</li>
+<li>Ensuite, la carte reste sur sa face B : un joueur qui doit la résoudre applique la face B et laisse la carte comme elle est.</li>
+<li>Chaque joueur ne peut la résoudre qu'une seule fois par partie : qui a résolu la face A ne résout pas la face B.</li></ul>`,
 quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Que vous coûte-t-elle ?',o:['Rien','Une Action, plus 3 Matériaux ou 1 Population ou 2 cartes défaussées','Seulement 2 cartes défaussées'],a:1,w:'Il faut l\'Action pour jouer la carte, puis le coût écrit dessus.'},
 {q:'Vous Abandonnez une carte Région qui porte 2 Matériaux et une carte Réservée dessous. Que deviennent-ils ?',o:['Tout est perdu','Les Matériaux vont dans ma réserve, la carte Réservée est défaussée avec la carte Région','Tout reste en jeu'],a:1,w:'Les ressources reviennent en réserve et la carte Réservée subit le même sort que la carte Région.'},
 {q:'Une carte archivée dans votre Histoire compte-t-elle au score ?',o:['Oui','Non'],a:0,w:'Elle n\'est plus en jeu, mais ses points de victoire comptent.'}]},
@@ -228,7 +228,7 @@ quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Q
 {id:'fin',part:'Jouer',t:'Fin de partie et score',html:`
 <!--f:intro--><p class="lead">Deux fins possibles, avec deux façons de désigner le vainqueur.</p>
 <!--f:x-grid--><div class="grid2">
-<!--f:dec--><div class="nat"><h3>Décompte</h3><p>Déclenché quand :</p><ul><li>la pioche Principale est vide ;</li><li>un joueur Développe la dernière carte de sa zone de Développement, ou remplit la condition propre à sa nation ;</li><li>la carte Roi des rois est retournée face cachée ;</li><li>un effet dit qu'il déclenche la fin de partie.</li></ul><p>On termine la manche en cours, Solstice compris, puis on joue <b>une dernière manche complète</b>, Solstice compris. Ensuite on compte.</p></div>
+<!--f:dec--><div class="nat"><h3>Décompte</h3><p>Déclenché quand :</p><ul><li>la pioche Principale est vide ;</li><li>un joueur Développe la dernière carte de sa zone de Développement, ou remplit la condition propre à sa nation ;</li><li>la carte Roi des rois est retournée sur sa face B ;</li><li>un effet dit qu'il déclenche la fin de partie.</li></ul><p>On termine la manche en cours, Solstice compris, puis on joue <b>une dernière manche complète</b>, Solstice compris. Ensuite on compte.</p></div>
 <!--f:eff--><div class="nat"><h3>Effondrement</h3><p>Déclenché à l'instant où <b>la pile Instabilités est vide</b>, même si un Décompte était déjà lancé.</p><p>La partie s'arrête immédiatement, l'Action en cours est interrompue. Chacun compte ses Instabilités dans sa main, sa zone de jeu, son deck, sa défausse et son Histoire. Le plus petit total gagne. Égalité : on départage aux points du Décompte.</p></div>
 <!--f:x-grid2--></div>
 <!--f:h-compter--><h2>Compter ses points</h2>

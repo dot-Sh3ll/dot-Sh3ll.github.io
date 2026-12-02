@@ -63,7 +63,7 @@ solstice:{t:'The Solstice',l:'The Solstice closes every round, when the last pla
  p:[['You Exhaust during the Solstice.','Wrong: during the Solstice, no Action and no Exhaust ability. Only Passive abilities stay active.'],
     ['You resolve your Solstice effects in the order they were placed.','Wrong: when you have several Solstice effects, you decide their order.']]},
 familles:{t:'Exhaust, Passive, Solstice',l:'Three kinds of lasting effects, told apart by when they act.'},
-gloire:{t:'Glory and Fame',l:'Fame cards are the ones worth the most points. To gain one, play the Glory card: it makes you Abandon three Region cards you have in play.'},
+gloire:{t:'Glory and Fame',l:'Fame cards are the ones worth the most victory points. The Glory card lets you Abandon three Region cards to gain a Fame card.'},
 roi:{t:'King of Kings',l:'The card at the very bottom of the Fame deck. You do not gain it: you resolve it, once per player.'},
 'manche-seule':{t:'A round, on your own',l:'From the last turn of the round to the Solstice, then Glory: six decisions without guidance.'},
 decompte:{t:'The Countdown',l:'The normal ending: four triggers, then a little more play.',
