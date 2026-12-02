@@ -395,6 +395,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Encart de soutien dans le sommaire, parcours terminé (demande de Paul sur capture, 02/12/2026, 16 h 41 ; s'ajoute à l'encart de l'étape de l'épreuve, qui reste)** : dans les quatre
   tutoriels, entre « n chapitres terminés sur N » et le champ de recherche, un encart compact (type `'fin'`, `.lrmp-soutien-c`) quand **toutes les étapes du parcours** sont terminées :
   « Tutoriel terminé. Il vous a servi ? », « Offrir un café », et en français « Il vous manque la boîte ? Acheter <jeu> chez Ludum (lien affilié pour soutenir mon travail) ».
+  Le titre tient toujours sur une ligne (demande de Paul, 16 h 52) : `white-space:nowrap` et taille `min(1em,6.5cqw)`, l'encart étant un conteneur (`container-type:inline-size`) ; un titre plus long demande de baisser `6.5cqw`.
   Nemesis, Puerto Rico, Imperium : `<div id="lrmp-fin" data-lrmp-soutien="fin" hidden>` dans `page.html`, affiché par `progress()` ; Mage Knight : posé par `renderNav()` quand `done===PARCOURS.length`.
   Clics : `clic-don-fin-<dossier>`, `clic-achat-fin-<dossier>`.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
