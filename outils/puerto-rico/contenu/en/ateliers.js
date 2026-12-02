@@ -1,3 +1,5 @@
+/* case à cocher qui dit ce que fait la chose cochée (demande de Paul, 02/12/2026 : « je coche mais je ne sais pas ce qu'il fait ») */
+function chkB(id,nom,fx,ck){return `<label class="chkc"><input type="checkbox" id="${id}"${ck?' checked':''}><span><b>${nom}</b><small>${fx}</small></span></label>`}
 
 /* ---------- labs ---------- */
 const NAMES=['Ana','Bruno','Carla','Diego','Elena'];
@@ -96,7 +98,7 @@ init(r){const go=()=>{const b=BI[$('#bd-b',r).value],q=num(r,'bd-q'),pri=$('#bd-
 LABS.prod={html:()=>`<div class="lab"><h3>Mini-game: what do I produce?</h3><p class="hint">For each Good: occupied Estates, and workers in Production Buildings of that type.</p>
 <div class="tw"><table><tr><th>Good</th><th>Occupied Estates</th><th>Workers in Buildings</th><th class="c">Barrels</th></tr>
 ${GOODS.map(g=>`<tr><td>${G[g]}</td><td>${numIn('pd-p'+g,g==='c'?2:g==='s'?3:g==='t'?2:0,0,12)}</td><td>${g==='c'?'<span class="muted">no Building</span>':numIn('pd-b'+g,g==='s'?3:g==='t'?1:0,0,4)}</td><td class="c" id="pd-o${g}"></td></tr>`).join('')}</table></div>
-<div class="row"><label class="chk"><input type="checkbox" id="pd-fac"> Occupied Factory</label><label class="chk"><input type="checkbox" id="pd-art" checked> I am the Craftsman</label></div><div class="out" id="pd-out"></div></div>`,
+<div class="row">${chkB('pd-fac',`Occupied Factory`,BI.fac.fx)}${chkB('pd-art',`I am the Craftsman`,PARC.tb.rdef.art[1],1)}</div><div class="out" id="pd-out"></div></div>`,
 init(r){const go=()=>{let types=0,tot=0;const made=[];GOODS.forEach(g=>{const p=num(r,'pd-p'+g),b=g==='c'?p:num(r,'pd-b'+g),n=Math.min(p,b);$('#pd-o'+g,r).innerHTML=n?`<b>${n}</b>`:'0';if(n){types++;tot+=n;made.push(g)}});
  const fac=$('#pd-fac',r).checked,art=$('#pd-art',r).checked,fc=[0,0,1,2,3,5][types];
  let t=`You produce <b>${tot}</b> barrel${tot>1?'s':''} of ${types} type${types>1?'s':''}.`;
@@ -107,7 +109,7 @@ init(r){const go=()=>{let types=0,tot=0;const made=[];GOODS.forEach(g=>{const p=
 /* --- Trader --- */
 LABS.trade={html:()=>`<div class="lab"><h3>Mini-game: the Trading House</h3><p class="hint">Choose your Buildings, then click a barrel to sell. Each click is a different player selling 1 barrel.</p>
 <div class="house" id="tr-h"></div>
-<div class="row"><label class="chk"><input type="checkbox" id="tr-pri"> Trader (advantage)</label><label class="chk"><input type="checkbox" id="tr-off"> Office</label><label class="chk"><input type="checkbox" id="tr-sm"> Small Market</label><label class="chk"><input type="checkbox" id="tr-lm"> Large Market</label></div>
+<div class="row">${chkB('tr-pri',`Trader (advantage)`,PARC.tb.rdef.neg[1])}${chkB('tr-off',`Office`,BI.off.fx)}${chkB('tr-sm',`Small Market`,BI.smk.fx)}${chkB('tr-lm',`Large Market`,BI.lmk.fx)}</div>
 <div class="row" style="margin-top:8px">${GOODS.map(g=>`<button type="button" data-g="${g}">Sell ${G[g]}</button>`).join('')}</div>
 <div class="row" style="margin-top:8px"><button type="button" id="tr-end">End of the phase</button><button type="button" id="tr-new">New situation</button></div><ul class="log" id="tr-log"></ul></div>`,
 init(r){let H=[],L=[];
@@ -125,7 +127,7 @@ init(r){let H=[],L=[];
 
 /* --- storage --- */
 LABS.store={html:()=>`<div class="lab"><h3>Mini-game: what may I keep?</h3><p class="hint">End of the Shipment phase. Enter how many barrels of each type you keep, then check.</p>
-<div class="row"><label class="chk"><input type="checkbox" id="st-sw"> Occupied Small Warehouse</label><label class="chk"><input type="checkbox" id="st-lw"> Occupied Large Warehouse</label><button type="button" id="st-new">New situation</button></div>
+<div class="row">${chkB('st-sw',`Occupied Small Warehouse`,BI.swh.fx)}${chkB('st-lw',`Occupied Large Warehouse`,BI.lwh.fx)}<button type="button" id="st-new">New situation</button></div>
 <div class="tw" style="margin-top:8px"><table id="st-t"></table></div><div class="row"><button type="button" class="pri" id="st-ok">Check</button></div><div class="out" id="st-out"></div></div>`,
 init(r){let H;
  const W=()=>($('#st-sw',r).checked?1:0)+($('#st-lw',r).checked?2:0);

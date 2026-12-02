@@ -593,7 +593,7 @@ const STEPS=[
 {id:'manche-seule',b:5,pos:10,src:[],lab:'c6'},
 {id:'decompte',b:6,pos:8,src:[['fin','intro','dec']],quiz:[['fin',0]],sc:[['manche',1]]},
 {id:'effondrement',b:6,pos:8,src:[['fin','eff']],quiz:[['fin',1]]},
-{id:'compter',b:6,pos:8,src:[['cartes','points'],['fin','compter','lab-cnt'/* 'lab-score' retiré */]],quiz:[['cartes',0]],sc:[['decouvrir',2]],n:['progres']},
+{id:'compter',b:6,pos:8,src:[['cartes','points'],['fin','compter','lab-cnt'/* 'lab-score' retiré */]],sc:[['decouvrir',2]],n:['progres']},
 {id:'decompte-seul',b:6,pos:8,src:[],lab:'c7'},
 {id:'epreuve',b:6,pos:10,src:[],lab:'epreuve'},
 {id:'installer',hp:1,src:[['depart','livret','boite','suivre'],['mise-en-place','_']],quiz:[['depart',0],['mise-en-place',1]],sc:[['installer',0],['installer',1],['installer',2]]},
@@ -634,6 +634,8 @@ IMP=(()=>{
   Object.keys(OLD).forEach(k=>delete store.done[k]);if(ALIAS[store.step])store.step=ALIAS[store.step];store.v2=1;save()}
  /* 02/12/2026 (demande de Paul) : question « 4 Matériaux » retirée de l'étape ressources, redondante avec la situation qui la précède ;
     les réponses suivent leur question (q2 → q1), une seule fois */
+ /* 02/12/2026 (Paul : deux calculs au plus par étape) : quiz ['cartes',0] (« 14 points… combien marquez-vous ? ») retiré de l'étape compter, il redisait le plafond de 10 de la situation ; réponse effacée une fois (store.vCalc). */
+ if(!store.vCalc){delete store.q['compter:q0'];store.vCalc=1;save()}
  if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;
  /* au chargement, on ne rouvre jamais un raccourci « Vous avez déjà joué à ce jeu ? » (reprise, mini-quiz) resté ouvert à la dernière visite : on reprend à la première étape non terminée du parcours (demande de Paul, 02/12/2026) ; */

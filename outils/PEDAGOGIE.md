@@ -64,6 +64,8 @@ Aeon's End n'a pas de partie « Apprendre » : pas concerné.
   tentante vit dans les mauvaises réponses des questions. Chaque bon réflexe se lit seul.
 - **Deux calculs au plus par étape.**
 - Un mini-jeu ou un simulateur qui n'apporte rien se retire.
+- Un bon réflexe ne parle que de l'idée de son étape.
+- Dans un exercice, tout ce qu'on coche, choisit ou joue (bâtiment, carte, privilège) affiche ce qu'il fait.
 
 ## 4. Lot 4 (modèle Nemesis)
 

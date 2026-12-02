@@ -1,3 +1,5 @@
+/* case à cocher qui dit ce que fait la chose cochée (demande de Paul, 02/12/2026 : « je coche mais je ne sais pas ce qu'il fait ») */
+function chkB(id,nom,fx,ck){return `<label class="chkc"><input type="checkbox" id="${id}"${ck?' checked':''}><span><b>${nom}</b><small>${fx}</small></span></label>`}
 
 /* ---------- ateliers ---------- */
 const NAMES=['Ana','Bruno','Carla','Diego','Elena'];
@@ -96,7 +98,7 @@ init(r){const go=()=>{const b=BI[$('#bd-b',r).value],q=num(r,'bd-q'),pri=$('#bd-
 LABS.prod={html:()=>`<div class="lab"><h3>Mini-jeu : qu'est-ce que je produis ?</h3><p class="hint">Pour chaque marchandise : plantations occupées, et ouvriers dans les bâtiments industriels de ce type.</p>
 <div class="tw"><table><tr><th>Marchandise</th><th>Plantations occupées</th><th>Ouvriers dans les bâtiments</th><th class="c">Barils</th></tr>
 ${GOODS.map(g=>`<tr><td>${G[g]}</td><td>${numIn('pd-p'+g,g==='c'?2:g==='s'?3:g==='t'?2:0,0,12)}</td><td>${g==='c'?'<span class="muted">aucun bâtiment</span>':numIn('pd-b'+g,g==='s'?3:g==='t'?1:0,0,4)}</td><td class="c" id="pd-o${g}"></td></tr>`).join('')}</table></div>
-<div class="row"><label class="chk"><input type="checkbox" id="pd-fac"> Usine occupée</label><label class="chk"><input type="checkbox" id="pd-art" checked> Je suis le Producteur</label></div><div class="out" id="pd-out"></div></div>`,
+<div class="row">${chkB('pd-fac',`Usine occupée`,BI.fac.fx)}${chkB('pd-art',`Je suis le Producteur`,PARC.tb.rdef.art[1],1)}</div><div class="out" id="pd-out"></div></div>`,
 init(r){const go=()=>{let types=0,tot=0;const made=[];GOODS.forEach(g=>{const p=num(r,'pd-p'+g),b=g==='c'?p:num(r,'pd-b'+g),n=Math.min(p,b);$('#pd-o'+g,r).innerHTML=n?`<b>${n}</b>`:'0';if(n){types++;tot+=n;made.push(g)}});
  const fac=$('#pd-fac',r).checked,art=$('#pd-art',r).checked,fc=[0,0,1,2,3,5][types];
  let t=`Vous produisez <b>${tot}</b> baril${tot>1?'s':''} de ${types} type${types>1?'s':''}.`;
@@ -107,7 +109,7 @@ init(r){const go=()=>{let types=0,tot=0;const made=[];GOODS.forEach(g=>{const p=
 /* --- Marchand --- */
 LABS.trade={html:()=>`<div class="lab"><h3>Mini-jeu : la Maison de Commerce</h3><p class="hint">Choisissez vos bâtiments, puis cliquez sur un baril à vendre. Chaque clic est un joueur différent qui vend 1 baril.</p>
 <div class="house" id="tr-h"></div>
-<div class="row"><label class="chk"><input type="checkbox" id="tr-pri"> Marchand (privilège)</label><label class="chk"><input type="checkbox" id="tr-off"> Comptoir</label><label class="chk"><input type="checkbox" id="tr-sm"> Petit Marché</label><label class="chk"><input type="checkbox" id="tr-lm"> Grand Marché</label></div>
+<div class="row">${chkB('tr-pri',`Marchand (privilège)`,PARC.tb.rdef.neg[1])}${chkB('tr-off',`Comptoir`,BI.off.fx)}${chkB('tr-sm',`Petit Marché`,BI.smk.fx)}${chkB('tr-lm',`Grand Marché`,BI.lmk.fx)}</div>
 <div class="row" style="margin-top:8px">${GOODS.map(g=>`<button type="button" data-g="${g}">Vendre ${G[g]}</button>`).join('')}</div>
 <div class="row" style="margin-top:8px"><button type="button" id="tr-end">Fin de la phase</button><button type="button" id="tr-new">Nouvelle situation</button></div><ul class="log" id="tr-log"></ul></div>`,
 init(r){let H=[],L=[];
@@ -125,7 +127,7 @@ init(r){let H=[],L=[];
 
 /* --- stockage --- */
 LABS.store={html:()=>`<div class="lab"><h3>Mini-jeu : qu'ai-je le droit de garder ?</h3><p class="hint">Fin de la phase du Capitaine. Indiquez combien de barils vous gardez de chaque type, puis vérifiez.</p>
-<div class="row"><label class="chk"><input type="checkbox" id="st-sw"> Petit Entrepôt occupé</label><label class="chk"><input type="checkbox" id="st-lw"> Grand Entrepôt occupé</label><button type="button" id="st-new">Nouvelle situation</button></div>
+<div class="row">${chkB('st-sw',`Petit Entrepôt occupé`,BI.swh.fx)}${chkB('st-lw',`Grand Entrepôt occupé`,BI.lwh.fx)}<button type="button" id="st-new">Nouvelle situation</button></div>
 <div class="tw" style="margin-top:8px"><table id="st-t"></table></div><div class="row"><button type="button" class="pri" id="st-ok">Vérifier</button></div><div class="out" id="st-out"></div></div>`,
 init(r){let H;
  const W=()=>($('#st-sw',r).checked?1:0)+($('#st-lw',r).checked?2:0);
