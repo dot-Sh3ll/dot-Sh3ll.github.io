@@ -443,7 +443,7 @@ function maisonD(e){const U=PARC.tb;let g=`<text x="4" y="18" class="ftm">${U.ma
  e.pl.forEach((q,i)=>{const y=48+i*34;g+=`<rect x="2" y="${y}" width="336" height="28" rx="6" class="${e.act===i?'f-renf':'f-room'}"/><text x="10" y="${y+19}" class="ftm">${NAMES[q.n]}${q.mar?' · '+U.roles.neg:''}</text>`;
   (q.g||[]).forEach((t,j)=>{g+=`<rect x="${130+j*14}" y="${y+6}" width="10" height="16" rx="3" style="fill:${GCOL[t]};stroke:rgba(0,0,0,.45)"/>`});
   g+=`<text x="${200}" y="${y+19}" class="fts">${(q.b||[]).map(b=>U.bat[b]).join(', ')}</text><circle cx="${300}" cy="${y+14}" r="6" class="f-coin"/><text x="310" y="${y+19}" class="fts">${q.pes}</text>`});
- return `<figure class="fig planfig"><svg viewBox="0 0 340 ${48+e.pl.length*34+4}" role="img" aria-label="${U.maisonAlt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.maisonLeg}</p>`}
+ return `<figure class="fig planfig"><svg viewBox="0 0 340 ${48+e.pl.length*34+4}" role="img" aria-label="${U.maisonAlt}">${g}</svg></figure><p class="small muted" style="margin:0 0 8px">${U.maisonLeg}</p><div class="sc-note"><p><b>${U.prixT}</b> ${GOODS.map(k=>`${G[k]} ${PRICE[k]}`).join(' · ')}</p>${[...new Set(e.pl.flatMap(q=>q.b||[]))].map(x=>`<p><b>${BI[x].fr}.</b> ${BI[x].fx}</p>`).join('')}</div>`}
 const dup=(a,f)=>{const o=[];a.forEach(e=>{o.push(e);o.push(f?f(e):e)});return o};
 /* consolidation du chapitre 3 : cinq achats ; votre domaine a 3 Carrières occupées */
 const DOM3={pes:7,parc:[{g:'q',w:1},{g:'q',w:1},{g:'q',w:1},{g:'c',w:1},{g:'s',w:1}],ville:[{id:'smk',w:1},{id:'ssm',w:1}]};

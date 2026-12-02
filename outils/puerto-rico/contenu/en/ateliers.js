@@ -108,7 +108,7 @@ init(r){const go=()=>{let types=0,tot=0;const made=[];GOODS.forEach(g=>{const p=
 
 /* --- Trader --- */
 LABS.trade={html:()=>`<div class="lab"><h3>Mini-game: the Trading House</h3><p class="hint">Choose your Buildings, then click a barrel to sell. Each click is a different player selling 1 barrel.</p>
-<div class="house" id="tr-h"></div>
+<div class="house" id="tr-h"></div><p class="small muted" style="margin:6px 0">${PARC.tb.prixT} ${GOODS.map(k=>`${G[k]} ${PRICE[k]}`).join(' · ')}</p>
 <div class="row">${chkB('tr-pri',`Trader (advantage)`,PARC.tb.rdef.neg[1])}${chkB('tr-off',`Office`,BI.off.fx)}${chkB('tr-sm',`Small Market`,BI.smk.fx)}${chkB('tr-lm',`Large Market`,BI.lmk.fx)}</div>
 <div class="row" style="margin-top:8px">${GOODS.map(g=>`<button type="button" data-g="${g}">Sell ${G[g]}</button>`).join('')}</div>
 <div class="row" style="margin-top:8px"><button type="button" id="tr-end">End of the phase</button><button type="button" id="tr-new">New situation</button></div><ul class="log" id="tr-log"></ul></div>`,

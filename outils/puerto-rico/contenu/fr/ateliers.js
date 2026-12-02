@@ -108,7 +108,7 @@ init(r){const go=()=>{let types=0,tot=0;const made=[];GOODS.forEach(g=>{const p=
 
 /* --- Marchand --- */
 LABS.trade={html:()=>`<div class="lab"><h3>Mini-jeu : la Maison de Commerce</h3><p class="hint">Choisissez vos bâtiments, puis cliquez sur un baril à vendre. Chaque clic est un joueur différent qui vend 1 baril.</p>
-<div class="house" id="tr-h"></div>
+<div class="house" id="tr-h"></div><p class="small muted" style="margin:6px 0">${PARC.tb.prixT} ${GOODS.map(k=>`${G[k]} ${PRICE[k]}`).join(' · ')}</p>
 <div class="row">${chkB('tr-pri',`Marchand (privilège)`,PARC.tb.rdef.neg[1])}${chkB('tr-off',`Comptoir`,BI.off.fx)}${chkB('tr-sm',`Petit Marché`,BI.smk.fx)}${chkB('tr-lm',`Grand Marché`,BI.lmk.fx)}</div>
 <div class="row" style="margin-top:8px">${GOODS.map(g=>`<button type="button" data-g="${g}">Vendre ${G[g]}</button>`).join('')}</div>
 <div class="row" style="margin-top:8px"><button type="button" id="tr-end">Fin de la phase</button><button type="button" id="tr-new">Nouvelle situation</button></div><ul class="log" id="tr-log"></ul></div>`,

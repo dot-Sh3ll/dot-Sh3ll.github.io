@@ -65,6 +65,7 @@ Aeon's End n'a pas de partie « Apprendre » : pas concerné.
 - **Deux calculs au plus par étape.**
 - Un mini-jeu ou un simulateur qui n'apporte rien se retire.
 - Un bon réflexe ne parle que de l'idée de son étape.
+- Ce que le matériel affiche (prix, coûts, pistes) est rappelé à l'écran dans tout exercice qui en a besoin : on ne le fait jamais deviner.
 - Dans un exercice, tout ce qu'on coche, choisit ou joue (bâtiment, carte, privilège) affiche ce qu'il fait.
 
 ## 4. Lot 4 (modèle Nemesis)
