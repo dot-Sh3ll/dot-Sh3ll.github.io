@@ -25,14 +25,12 @@ e:{
  "Provoking it: moving directly from one space next to it to another space next to it provokes it. It attacks and your Movement stops."],p:[
  ["Orc Marauders stand beside your route: as long as you don't enter their space, nothing happens.","Wrong. Moving from one space next to them to another space next to them provokes them. Exploring from a space next to them, however, does not."]]},
 "attaquer":{t:"Attacking: phases 1 and 4",pos:"Combat: phase 1, Ranged and Siege, and phase 4, Attack",p:[
- ["Armor 5: 3 points in phase 1, then 3 in phase 4, that makes 6.","No. You must reach the Armor in a single attack: nothing carries over from one phase to the next, or from one turn to the next."],
  ["Your Ranged Attack is 1 point short: a sideways card will make up the difference.","No. A sideways card always gives one physical point, never Ranged Attack or Siege. It will only count in phase 4."]]},
 "parer":{t:"Blocking: all or nothing",pos:"Combat: phase 2, Block",p:[
  ["Block 3 against Attack 4: you would only take 1 Damage.","No. Block is all or nothing: you must match or exceed the Attack, otherwise it reduces nothing and you take the 4 Damage."]]},
 "encaisser":{t:"Taking Damage: from Damage to Wounds",pos:"Combat: phase 3, Damage",p:[
  ["5 Damage against Armor 2: 3 would be left.","No. Armor is not subtracted: each Armor step, even incomplete, gives one Wound card. 5 Damage against Armor 2 makes 3 Wounds."]]},
-"apres-combat":{t:"After the combat",pos:"Your turn: after the four phases",p:[
- ["The Orcs are defeated: your Hero takes their space.","No. Defeating a rampaging enemy does not move you onto its space: you stay where you are."]]},
+"apres-combat":{t:"After the combat",pos:"Your turn: after the four phases",p:[]},
 "se-reposer":{t:"Resting",pos:"Your turn: Rest, instead of Movement and action",p:[
  ["Resting heals: the discarded Wounds are gone.","No. They go to your discard pile and will come back at the next shuffle. Only Healing and the Magical Glade remove a Wound for good."]]},
 "se-soigner":{t:"Healing",pos:"Your turn, at any time except in combat",r:[

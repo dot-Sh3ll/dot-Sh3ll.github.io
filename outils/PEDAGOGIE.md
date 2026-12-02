@@ -43,6 +43,7 @@ Aeon's End n'a pas de partie « Apprendre » : pas concerné.
    les menaces → le reste → sortir / fin de partie. Ne pré-enseigner que ce dont le tour montré a besoin.
 4. **Une étape = une idée de règle et son exercice** : 5 points de règle au plus, 3 termes nouveaux au plus, la position dans le tour sous le
    titre, les pièges en encadré (« Piège. » + l'erreur + la réfutation en deux phrases), la référence et les précisions de FAQ dans un bloc replié.
+   **Rien qui a déjà été dit dans une étape précédente** (règle de Paul, 02/12/2026) : seulement les points qui concernent strictement l'étape ; la redite passe en référence repliée ou disparaît, et la mémoire s'entretient par les questions.
 5. **Ne pas réécrire les règles** : sur Nemesis, les points de règle et les questions restent dans `chapitres.js` ; `STEPS` (dans `page.html`)
    les redistribue par leur rang. Les titres, introductions, pièges et exercices neufs vont dans `parcours.js` (`PARC`).
 6. **Une consolidation sans guidage à la fin de chaque chapitre** (DEC-3, MFT-3) : aucun contenu nouveau, 5 décisions sur un dessin qui évolue,

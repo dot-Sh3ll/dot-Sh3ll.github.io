@@ -1718,14 +1718,12 @@ e:{
  "Le provoquer : passer directement d'une case voisine de lui à une autre case voisine de lui le provoque. Il attaque et votre Mouvement s'arrête."],p:[
  ["Des Orques Maraudeurs bordent votre chemin : tant que vous n'entrez pas sur leur case, rien ne se passe.","Faux. Passer d'une case voisine d'eux à une autre case voisine d'eux les provoque. Explorer depuis une case voisine, en revanche, ne les provoque pas."]]},
 "attaquer":{t:"Attaquer : phases 1 et 4",pos:"Combat : phase 1, Distance et Siège, et phase 4, Attaque",p:[
- ["Armure 5 : 3 points en phase 1, puis 3 en phase 4, cela fait 6.","Non. Il faut atteindre l'Armure en une seule attaque : rien ne se reporte d'une phase à l'autre, ni d'un tour à l'autre."],
  ["Il manque 1 point à votre Attaque à Distance : une carte inclinée fera l'appoint.","Non. Une carte inclinée donne toujours un point physique, jamais d'Attaque à Distance ni de Siège. Elle ne comptera qu'en phase 4."]]},
 "parer":{t:"Parer : tout ou rien",pos:"Combat : phase 2, Parade",p:[
  ["Parade 3 contre Attaque 4 : vous ne prendriez plus que 1 Dégât.","Non. La Parade est tout ou rien : il faut égaler ou dépasser l'Attaque, sinon elle ne réduit rien et vous subissez les 4 Dégâts."]]},
 "encaisser":{t:"Encaisser : des Dégâts aux Blessures",pos:"Combat : phase 3, Dégâts",p:[
  ["5 Dégâts contre une Armure de 2 : il en resterait 3.","Non. L'Armure ne se soustrait pas : chaque tranche d'Armure, même incomplète, donne une carte Blessure. 5 Dégâts contre Armure 2 font 3 Blessures."]]},
-"apres-combat":{t:"Après le combat",pos:"Votre tour : après les quatre phases",p:[
- ["Les Orques sont vaincus : votre Héros prend leur case.","Non. Vaincre un ennemi errant ne vous fait pas entrer sur sa case : vous restez où vous êtes."]]},
+"apres-combat":{t:"Après le combat",pos:"Votre tour : après les quatre phases",p:[]},
 "se-reposer":{t:"Se reposer",pos:"Votre tour : le Repos, à la place du Mouvement et de l'action",p:[
  ["Se reposer soigne : les Blessures défaussées ont disparu.","Non. Elles vont dans votre défausse et reviendront au prochain mélange. Seuls le Soin et la Clairière Magique retirent une Blessure pour de bon."]]},
 "se-soigner":{t:"Se soigner",pos:"Votre tour, à tout moment sauf en combat",r:[
@@ -2646,14 +2644,14 @@ const STEPS=[
 {id:'premier-tour-seul',c:1,src:[],cases:['x-seul']},
 {id:'ennemis-errants',c:2,src:[['but',[6]],['mouvement',[[3,1]]]],cases:['L9'],quiz:['epineux:8']},
 {id:'combat-montre',c:2,src:[],cases:['x-combat']},
-{id:'attaquer',c:2,src:[['combat',[0,3,4]],['elements',[4]]],quiz:['combat:0','cartes:1']},
+{id:'attaquer',c:2,src:[['combat',[0,3,4]]],quiz:['combat:0','cartes:1']},
 {id:'parer',c:2,src:[['combat',[1]]],quiz:['combat:1','n:parade-seuil']},
 {id:'encaisser',c:2,src:[['combat',[2]],['blessures',[1,2,3]],['cartes',[6]]],cases:['t-tour'],quiz:['n:tranches']},
 {id:'apres-combat',c:2,src:[['combat',[5,6,7]],['aventures',[5]]],faq:[['combat',[0,1]],['mouvement',[2]]],cases:['L4'],quiz:['epineux:0']},
 {id:'combat-seul',c:2,src:[],cases:['c3']},
-{id:'se-reposer',c:3,src:[['tour',[1,2]],['blessures',[4]]],faq:[['blessures',[2]]],cases:['s-repos1','s-repos2'],quiz:['tour:0','tour:1','blessures:1']},
+{id:'se-reposer',c:3,src:[['tour',[1,[2,0]]]],faq:[['blessures',[2]]],cases:['s-repos1','s-repos2'],quiz:['tour:0','tour:1','blessures:1']},
 {id:'se-soigner',c:3,src:[['blessures',[5,6]],['interaction',[4]]],faq:[['blessures',[4]]],quiz:['n:soin']},
-{id:'unites-activer',c:3,src:[['unites',[1,2,3,4]]],quiz:['n:epuisee']},
+{id:'unites-activer',c:3,src:[['unites',[3,4]]],ref:[['unites',[1,2]]],quiz:['n:epuisee']},
 {id:'unite-encaisse',c:3,src:[['blessures',[0]]],vis:[['blessures',[0]]],ref:[['unites',[5]]],quiz:['blessures:0','unites:2']},
 {id:'unite-resistante',c:3,src:[['unites',[6]]],faq:[['unites',[0]]],cases:['a-unit'],quiz:['unites:0','unites:1']},
 {id:'recuperer-seul',c:3,src:[],cases:['c4']},
@@ -2662,7 +2660,7 @@ const STEPS=[
 {id:'fin-du-tour',c:4,src:[['tour',[6]],['mouvement',[7]]],quiz:['mouvement:1','n:fin-ordre']},
 {id:'fin-de-manche',c:4,src:[['manche',[5]],['cartes',[5]]],quiz:['manche:0','manche:2','epineux:3']},
 {id:'nouvelle-manche',c:4,src:[['manche',[0,1,2,3,4]]],ref:[['unites',[0]]],faq:[['manche',[1,2]]],cases:['t-manche'],quiz:['manche:1']},
-{id:'nuit',c:4,src:[['journuit',[0,1,2]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','n:noir-joker']},
+{id:'nuit',c:4,src:[['journuit',[0,2]]],ref:[['journuit',[1]]],faq:[['journuit',[0]]],cases:['L8'],quiz:['journuit:0','n:noir-joker']},
 {id:'manche-seule',c:4,src:[],cases:['c5']},
 {id:'vif-brutal',c:5,src:[['capacites',[1,2]]],cases:['a-vif','L5'],quiz:['capacites:0']},
 {id:'toxique',c:5,src:[['capacites',[3,4,5]]],vis:[['blessures',[3]]],ref:[['capacites',[6]]],faq:[['capacites',[0]],['blessures',[1]]],quiz:['capacites:1','epineux:9']},
@@ -2671,9 +2669,9 @@ const STEPS=[
 {id:'groupe-attaquer',c:5,src:[['plusieurs',[0,2,3]]],ref:[['plusieurs',[1]]],faq:[['plusieurs',[0,1,2]]],quiz:['plusieurs:0']},
 {id:'groupe-parer',c:5,src:[['plusieurs',[4,5]]],cases:['a-multi'],quiz:['plusieurs:1','epineux:1']},
 {id:'ennemi-seul',c:5,src:[],cases:['c6']},
-{id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]],['interaction',[5]]],ref:[['plusieurs',[6]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
+{id:'assaut',c:6,src:[['mouvement',[[3,0]]],['capacites',[0]],['habites',[4]]],ref:[['plusieurs',[6]],['interaction',[5]]],faq:[['interaction',[2]],['combat',[2]]],cases:['L6','a-fort'],quiz:['capacites:2','habites:1','epineux:5','n:conquete-interaction']},
 {id:'tour-de-mage',c:6,src:[['habites',[6]],['journuit',[3]],['sorts',[5]]],faq:[['journuit',[1]],['sorts',[0]]],quiz:['journuit:1']},
-{id:'lancer-sort',c:6,src:[['sorts',[0,1,2,3]]],ref:[['sorts',[4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
+{id:'lancer-sort',c:6,src:[['sorts',[0,1,2]]],ref:[['sorts',[3,4]]],cases:['s-sort','a-sort'],quiz:['sorts:0','sorts:1']},
 {id:'village-monastere',c:6,src:[['habites',[1,2,3]]],ref:[['habites',[0]]],faq:[['habites',[0,1]]],cases:['t-monastere'],quiz:['habites:0','habites:2']},
 {id:'site-aventures',c:6,src:[['aventures',[0]],['mouvement',[4]]],faq:[['aventures',[0]],['plusieurs',[2]]],quiz:['mouvement:0']},
 {id:'antre-donjon',c:6,src:[['aventures',[1,2]]],ref:[['aventures',[4]],['journuit',[5]]],faq:[['aventures',[1]],['mana',[0]],['journuit',[2]],['unites',[1]]],cases:['a-donjon','t-antre'],quiz:['aventures:0','aventures:1','epineux:6','epineux:10']},

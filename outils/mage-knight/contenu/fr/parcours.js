@@ -25,14 +25,12 @@ e:{
  "Le provoquer : passer directement d'une case voisine de lui à une autre case voisine de lui le provoque. Il attaque et votre Mouvement s'arrête."],p:[
  ["Des Orques Maraudeurs bordent votre chemin : tant que vous n'entrez pas sur leur case, rien ne se passe.","Faux. Passer d'une case voisine d'eux à une autre case voisine d'eux les provoque. Explorer depuis une case voisine, en revanche, ne les provoque pas."]]},
 "attaquer":{t:"Attaquer : phases 1 et 4",pos:"Combat : phase 1, Distance et Siège, et phase 4, Attaque",p:[
- ["Armure 5 : 3 points en phase 1, puis 3 en phase 4, cela fait 6.","Non. Il faut atteindre l'Armure en une seule attaque : rien ne se reporte d'une phase à l'autre, ni d'un tour à l'autre."],
  ["Il manque 1 point à votre Attaque à Distance : une carte inclinée fera l'appoint.","Non. Une carte inclinée donne toujours un point physique, jamais d'Attaque à Distance ni de Siège. Elle ne comptera qu'en phase 4."]]},
 "parer":{t:"Parer : tout ou rien",pos:"Combat : phase 2, Parade",p:[
  ["Parade 3 contre Attaque 4 : vous ne prendriez plus que 1 Dégât.","Non. La Parade est tout ou rien : il faut égaler ou dépasser l'Attaque, sinon elle ne réduit rien et vous subissez les 4 Dégâts."]]},
 "encaisser":{t:"Encaisser : des Dégâts aux Blessures",pos:"Combat : phase 3, Dégâts",p:[
  ["5 Dégâts contre une Armure de 2 : il en resterait 3.","Non. L'Armure ne se soustrait pas : chaque tranche d'Armure, même incomplète, donne une carte Blessure. 5 Dégâts contre Armure 2 font 3 Blessures."]]},
-"apres-combat":{t:"Après le combat",pos:"Votre tour : après les quatre phases",p:[
- ["Les Orques sont vaincus : votre Héros prend leur case.","Non. Vaincre un ennemi errant ne vous fait pas entrer sur sa case : vous restez où vous êtes."]]},
+"apres-combat":{t:"Après le combat",pos:"Votre tour : après les quatre phases",p:[]},
 "se-reposer":{t:"Se reposer",pos:"Votre tour : le Repos, à la place du Mouvement et de l'action",p:[
  ["Se reposer soigne : les Blessures défaussées ont disparu.","Non. Elles vont dans votre défausse et reviendront au prochain mélange. Seuls le Soin et la Clairière Magique retirent une Blessure pour de bon."]]},
 "se-soigner":{t:"Se soigner",pos:"Votre tour, à tout moment sauf en combat",r:[
