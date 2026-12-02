@@ -1363,8 +1363,7 @@ e:{
 'sortir-seul':{t:"Getting out, on your own",l:"The Lander is coming. You still have to get on board, and to know who decides when it leaves."},
 'epreuve':{t:"The final test",l:"A whole Round, with no guidance. The result is shown rule by rule, with the steps to review."}
 }};
-PARC.q={droite:{q:`An Attack makes you lose 1 Health. Which way do you move your marker on the Health track?`,o:[`To the left`,`To the right`,`It does not move: you draw a Serious Wound`],a:1,w:`Losing Health moves the marker right; regaining Health moves it left.`},
-avance:{q:`At what point of the Round does the Round track move forward?`,o:[`At the start of the Player Phase`,`In the Cleanup Phase, by one space`,`After each Event card`],a:1,w:`The Round track moves forward one space at every Cleanup: it is the last step of the Round.`},
+PARC.q={
 couloir:{q:`An Adult has 1 Hit in your Room. It goes into a Corridor. What happens to its Hit?`,o:[`It keeps it until it comes back into a Room`,`It is discarded: in a Corridor, an Intruder does not keep its wounds`,`It is doubled: the next Hit kills it`],a:1,w:`Intruders in Corridors do not keep their wounds: a wounded Intruder that goes into a Corridor discards its Hit markers.`},
 effet:{q:`You are in a discovered Room, with no Intruder. What does it take to get its effect?`,o:[`Nothing: the effect applies as soon as you enter`,`Performing the Use the Room Action: it is what resolves the effect`,`Waiting for the Event Phase`],a:1,w:`Using a Room is an Action: the Use the Room Action is what resolves its effect.`},
 deux:{q:`You have performed a first Action and no other tempts you. Can you end your Turn after a single Action?`,o:[`Yes, the second Action is optional`,`No: you must perform 2 Actions; the second may be Pass`,`Yes, by discarding 1 card`],a:1,w:`You must perform 2 Actions. If you want or can perform no other, you perform the Pass Action.`}};
@@ -1859,7 +1858,7 @@ const roomCard=x=>`<div class="rcard" style="--rc:${SC_COL[x.s]}"><div class="hd
    pos = position dans la manche (PARC.pos). Titres, introductions et pièges : contenu/<langue>/parcours.js. Rien n'est traduit deux fois. */
 const STEPS=[
 {id:'cadre',b:0,pos:0,src:[['but',[0,1,3,4]],['mep-joueurs',[2]]],ref:[['but',[2,5]]],quiz:[['but',0],['but',1],['but',2]]},
-{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]],quiz:[['n','droite']]},
+{id:'devant-vous',b:1,pos:0,src:[['sante',[0,1,2]]]},
 {id:'tour-montre',b:1,pos:1,src:[],lab:'tour'},
 {id:'deux-actions',b:1,pos:1,fig:'actions',src:[['actions',[0,1,2,3]]],quiz:[['n','deux']]},
 {id:'payer-jouer',de:'deux-actions',b:1,pos:1,src:[['actions',[5]],['cartes',[0]],['objets',[0]]],cas:[['actions',0]],quiz:[['objets',0]]},
@@ -1869,7 +1868,7 @@ const STEPS=[
 {id:'premier-tour',b:1,pos:1,src:[],lab:'premier'},
 {id:'phases',b:2,pos:3,fig:'manche',html:'manche',src:[['manche',[0,1,2,3,5]]],quiz:[['manche',2]]},
 {id:'evenement',b:2,pos:5,src:[['sac',[0,1,2]]],ref:[['sac',[3,4]]],quiz:[['manche',1],['sac',2]]},/* simulateur « la colonie grandit » (LABS.sac) mis de côté et quiz ['sac',0] retiré (Paul, 02/12/2026 : ce qu'on ajoute au sac est écrit sur l'aide de jeu) */
-{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]],quiz:[['n','avance']]},
+{id:'compte-tours',b:2,pos:6,src:[['manche',[4]]],ref:[['fin',[0]]]},
 {id:'manche-seule',b:2,pos:3,src:[],lab:'manche'},
 {id:'intrus-arrive',b:3,pos:1,fig:'attaques',src:[['bruit',[[3,0],4]],['attaques',[0,1]]],ref:[['attaques',[4]]],quiz:[['bruit',0]]},
 {id:'encaisser',b:3,pos:8,fig:'sante',src:[['sante',[3,5]],['attaques',[3]]],ref:[['sante',[4]]],cas:[['sante',0]],quiz:[['sante',0],['sante',1],['attaques',0]]},
@@ -1948,6 +1947,8 @@ if(!ST.vObj){delete ST.q['objectif:c0'];ST.vObj=1;saveST()}
 /* 02/12/2026 (Paul : rien à connaître par cœur de ce que le matériel affiche) : quiz du coût de la rafale (plateau Personnage) remplacé par PARC.q.deux à l'étape deux-actions ; les trois quiz « quelle salle fait quoi » (fiche des salles) retirés de utiliser-salle, qui n'a plus de question et se termine à la lecture ; réponses effacées une fois (ST.vMat2). */
 /* 02/12/2026, 18 h 31 (Paul : visibles sur le matériel) : retirés le cadran d'oxygène et les recycleurs au départ (devant-vous), la case du jeton Vaisseau (compte-tours), le coût du robot à distance (reactions), les touches d'une grenade (grenade) ; réponses effacées une fois (ST.vMat3). */
 if(!ST.vMat3){['devant-vous:q0','devant-vous:q1','compte-tours:q0','reactions:q1','grenade:c0'].forEach(k=>delete ST.q[k]);ST.vMat3=1;saveST()}
+/* 02/12/2026, 22 h (Paul : questions trop évidentes) : questions neuves `droite` (devant-vous) et `avance` (compte-tours) retirées, ces deux étapes se terminent de nouveau à la lecture ; réponses effacées une fois (ST.vSimple). */
+if(!ST.vSimple){['devant-vous:q0','compte-tours:q0'].forEach(k=>delete ST.q[k]);ST.vSimple=1;saveST()}
 if(!ST.vMat2){['deux-actions:q0','utiliser-salle:q0','utiliser-salle:q1','utiliser-salle:q2'].forEach(k=>delete ST.q[k]);ST.vMat2=1;saveST()}
 /* ---------- plan miniature, main et cadran : le dessin commun au tour montré et au premier tour joué seul ----------
    e = {ou:0|1 (zone d'atterrissage ou salle découverte), k:rang du couloir emprunté (ou null), bruit:[couloirs marqués], main:[cartes], oxy, sel:[couloirs cochés], clic:bool}

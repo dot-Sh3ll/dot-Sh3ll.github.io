@@ -80,7 +80,6 @@ epreuve:{t:'Final test: a round, without help',l:'Ten moments of a two-player ro
 qsit:{'marche:1':'A visible Uncivilised in the Market has 2 Progress on it and an Unrest under it.'},
 /* new questions, named in STEPS by their key */
 q:{
-jouee:{q:'You play an Unrest as an Action and pay its cost. Where does it go next?',o:['It goes back to the common pile','Into your discard pile','It stays in play in front of you'],a:0,w:'Played as an Action, an Unrest goes back to the pile.'},
 jouer:{q:'You play Carpathians, a Region card, with an Action. Where does the card go once its text is resolved?',o:['It stays in play in front of you','Into your discard pile','Into your History'],a:0,w:'Regions are permanent cards: they stay in your play area until an effect takes them out.'},
 deuxfois:{q:'If you have already Exhausted a card, can you Exhaust it a second time in the same turn?',o:['No: once per turn and per card','Yes, with another Exhaust token','Yes, by spending an Action'],a:0,w:'A card that already carries an Exhaust token cannot be Exhausted again this turn.'},
 cinq:{q:'Cleanup. You have 6 cards in hand and nothing to discard. What do you do at step 4?',o:['Nothing: you do not draw, and you keep your 6 cards','You discard down to 5','You draw 1 card anyway'],a:0,w:'Step 4: draw up to 5 cards. With 5 or more, you do not draw, and nothing forces you to discard.'},

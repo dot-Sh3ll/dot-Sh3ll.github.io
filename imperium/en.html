@@ -1142,7 +1142,6 @@ epreuve:{t:'Final test: a round, without help',l:'Ten moments of a two-player ro
 qsit:{'marche:1':'A visible Uncivilised in the Market has 2 Progress on it and an Unrest under it.'},
 /* new questions, named in STEPS by their key */
 q:{
-jouee:{q:'You play an Unrest as an Action and pay its cost. Where does it go next?',o:['It goes back to the common pile','Into your discard pile','It stays in play in front of you'],a:0,w:'Played as an Action, an Unrest goes back to the pile.'},
 jouer:{q:'You play Carpathians, a Region card, with an Action. Where does the card go once its text is resolved?',o:['It stays in play in front of you','Into your discard pile','Into your History'],a:0,w:'Regions are permanent cards: they stay in your play area until an effect takes them out.'},
 deuxfois:{q:'If you have already Exhausted a card, can you Exhaust it a second time in the same turn?',o:['No: once per turn and per card','Yes, with another Exhaust token','Yes, by spending an Action'],a:0,w:'A card that already carries an Exhaust token cannot be Exhausted again this turn.'},
 cinq:{q:'Cleanup. You have 6 cards in hand and nothing to discard. What do you do at step 4?',o:['Nothing: you do not draw, and you keep your 6 cards','You discard down to 5','You draw 1 card anyway'],a:0,w:'Step 4: draw up to 5 cards. With 5 or more, you do not draw, and nothing forces you to discard.'},
@@ -1629,7 +1628,7 @@ const STEPS=[
 {id:'pioche-vide',b:3,pos:6,src:[['marche','vassaux','vide','rien']],quiz:[['marche',2]]},
 {id:'remplacer',b:3,pos:6,src:[['marche','remplacer']],ref:[['marche','exil']],quiz:[['mise-en-place',0]]},
 {id:'marche-seul',b:3,pos:6,src:[],lab:'c4'},
-{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']],n:['jouee']},
+{id:'instabilites',b:4,pos:2,src:[['gloire','ins','ins1','ins2','ins3','recup']]},
 {id:'abandonner',b:4,pos:2,src:[['gloire','aband','deuxcas']],ref:[['gloire','perm']],quiz:[['gloire',1]]},
 {id:'reserver',b:4,pos:2,src:[['gloire','reserver']],n:['reservee']},
 {id:'histoire',b:4,pos:0,src:[['gloire','hist']],quiz:[['gloire',2]]},
@@ -1685,6 +1684,8 @@ IMP=(()=>{
  /* 02/12/2026 (Paul : deux calculs au plus par étape) : quiz ['cartes',0] (« 14 points… combien marquez-vous ? ») retiré de l'étape compter, il redisait le plafond de 10 de la situation ; réponse effacée une fois (store.vCalc). */
  /* 02/12/2026 (Paul : le coût d'une Instabilité est écrit sur la carte) : quiz ['gloire',0] retiré de l'étape instabilites, qui n'a plus de question et se termine à la lecture ; reprise à 13 situations ; réponse effacée une fois (store.vIns). */
  if(!store.vIns){delete store.q['instabilites:q0'];store.vIns=1;save()}
+ /* 02/12/2026, 22 h (Paul : question trop évidente) : question neuve `jouee` retirée de l'étape instabilites, qui se termine de nouveau à la lecture ; réponse effacée une fois (store.vSimple). */
+ if(!store.vSimple){delete store.q['instabilites:q0'];store.vSimple=1;save()}
  if(!store.vCalc){delete store.q['compter:q0'];store.vCalc=1;save()}
  if(!store.vRes){const q=store.q;if(q['ressources:q2'])q['ressources:q1']=q['ressources:q2'];else delete q['ressources:q1'];delete q['ressources:q2'];store.vRes=1;save()}
  const cur=()=>S(store.step)?store.step:steps[0].id;

@@ -103,8 +103,7 @@ e:{
 'sortir-seul':{t:"Getting out, on your own",l:"The Lander is coming. You still have to get on board, and to know who decides when it leaves."},
 'epreuve':{t:"The final test",l:"A whole Round, with no guidance. The result is shown rule by rule, with the steps to review."}
 }};
-PARC.q={droite:{q:`An Attack makes you lose 1 Health. Which way do you move your marker on the Health track?`,o:[`To the left`,`To the right`,`It does not move: you draw a Serious Wound`],a:1,w:`Losing Health moves the marker right; regaining Health moves it left.`},
-avance:{q:`At what point of the Round does the Round track move forward?`,o:[`At the start of the Player Phase`,`In the Cleanup Phase, by one space`,`After each Event card`],a:1,w:`The Round track moves forward one space at every Cleanup: it is the last step of the Round.`},
+PARC.q={
 couloir:{q:`An Adult has 1 Hit in your Room. It goes into a Corridor. What happens to its Hit?`,o:[`It keeps it until it comes back into a Room`,`It is discarded: in a Corridor, an Intruder does not keep its wounds`,`It is doubled: the next Hit kills it`],a:1,w:`Intruders in Corridors do not keep their wounds: a wounded Intruder that goes into a Corridor discards its Hit markers.`},
 effet:{q:`You are in a discovered Room, with no Intruder. What does it take to get its effect?`,o:[`Nothing: the effect applies as soon as you enter`,`Performing the Use the Room Action: it is what resolves the effect`,`Waiting for the Event Phase`],a:1,w:`Using a Room is an Action: the Use the Room Action is what resolves its effect.`},
 deux:{q:`You have performed a first Action and no other tempts you. Can you end your Turn after a single Action?`,o:[`Yes, the second Action is optional`,`No: you must perform 2 Actions; the second may be Pass`,`Yes, by discarding 1 card`],a:1,w:`You must perform 2 Actions. If you want or can perform no other, you perform the Pass Action.`}};
