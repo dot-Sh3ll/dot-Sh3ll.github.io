@@ -481,6 +481,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Imperium : `melanger` (deck vide en plein tour), `decompte` (tours restants), `solstice` (Épuiser pendant le Solstice), tous trois doublons de la situation de l'étape, et `choisir` (« tous les autres joueurs ») ; `store.vAlleg` ; la reprise prend la question `choisir` pour cette étape.
   Mage Knight : `but:1` (`devant-vous`, matériel de départ) et `epineux:6` (`antre-donjon`, doublon du dé or) dans `RETIREES`.
   Sources inchangées (`chapitres.js`) : seules les listes `quiz` / `cas` de `STEPS` changent. **Avant d'ajouter une question : une seule par règle et par étape, jamais une question dont la réponse est dans l'énoncé ou le titre.**
+  Nemesis 8.4 (`fin-de-partie`) : simulateur « survivre à l'éclosion » retiré (Paul, 22 h 39 ; `lab:'fin'` ôté de `STEPS`, `LABS.fin` reste dans `ateliers.js`, non affiché) ; l'étape garde sa question.
   Question 6 (mise en place d'Imperium `installer`) : Paul s'en moque, on n'y touche pas. **Firefox : toujours non testé** (pas de Firefox installable dans l'environnement) ; la règle des flèches est préfixée WebKit, donc sans effet sur lui.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
