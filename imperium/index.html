@@ -917,9 +917,10 @@ quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une carte Région pour gag
 <!--f:rdr--><h3>La pioche Renommée et le Roi des rois</h3>
 <ul><li>La carte Roi des rois reste toujours tout en bas de la pioche Renommée. Tant qu'il reste des cartes face cachée, Regarder, gagner ou Piocher une Renommée ne concerne que celles-là.</li>
 <li>Une carte remise dans cette pioche se replace dessus, sans mélanger.</li>
-<li>Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou Piocher une Renommée vous fait <b>résoudre Roi des rois</b> à la place. La première fois dans la partie, on la retourne sur sa face B.</li>
-<li>Chaque joueur ne peut la résoudre qu'une seule fois par partie, quelle que soit la face.</li>
-<li>Quand la carte finit retournée face cachée, le Décompte est déclenché.</li></ul>`,
+<li>Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou Piocher une Renommée vous fait <b>résoudre Roi des rois</b> à la place : vous ne prenez pas la carte, vous appliquez le texte de sa face visible.</li>
+<li>La carte a deux faces, A et B. Elle commence la partie face A visible. Le premier joueur qui la résout applique la face A, puis retourne la carte sur sa face B : les joueurs suivants appliqueront la face B.</li>
+<li>Chaque joueur ne peut la résoudre qu'une seule fois par partie : qui a résolu la face A ne résout pas la face B. Pour s'en souvenir, chaque joueur a un jeton Roi des rois près de sa réserve et le retourne quand il résout la carte. Jeton retourné : c'est déjà fait.</li>
+<li>Ce premier retournement, de la face A vers la face B, déclenche le Décompte. C'est ce que les règles appellent « Roi des rois retournée face cachée ».</li></ul>`,
 quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Que vous coûte-t-elle ?',o:['Rien','Une Action, plus 3 Matériaux ou 1 Population ou 2 cartes défaussées','Seulement 2 cartes défaussées'],a:1,w:'Il faut l\'Action pour jouer la carte, puis le coût écrit dessus.'},
 {q:'Vous Abandonnez une carte Région qui porte 2 Matériaux et une carte Réservée dessous. Que deviennent-ils ?',o:['Tout est perdu','Les Matériaux vont dans ma réserve, la carte Réservée est défaussée avec la carte Région','Tout reste en jeu'],a:1,w:'Les ressources reviennent en réserve et la carte Réservée subit le même sort que la carte Région.'},
 {q:'Une carte archivée dans votre Histoire compte-t-elle au score ?',o:['Oui','Non'],a:0,w:'Elle n\'est plus en jeu, mais ses points de victoire comptent.'}]},
@@ -1100,8 +1101,8 @@ solstice:{t:'Le Solstice',l:'Le Solstice ferme chaque manche, quand le dernier j
  p:[['On Épuise pendant le Solstice.','C\'est faux : pendant le Solstice, ni Action ni capacité Épuiser. Seules les capacités Passif restent actives.'],
     ['On résout ses effets Solstice dans l\'ordre où ils sont posés.','C\'est faux : quand vous avez plusieurs effets Solstice, vous décidez de leur ordre.']]},
 familles:{t:'Épuiser, Passif, Solstice',l:'Trois sortes d\'effets durables, qui se distinguent par le moment où ils agissent.'},
-gloire:{t:'Gloire et Renommée',l:'Les cartes Renommée rapportent le plus de points. La carte Gloire en est le chemin le plus court, mais elle se paie.'},
-roi:{t:'Le Roi des rois',l:'La dernière carte de la pioche Renommée, avec ses règles propres.'},
+gloire:{t:'Gloire et Renommée',l:'Les cartes Renommée sont celles qui valent le plus de points. Pour en gagner une, jouez la carte Gloire : elle vous fait Abandonner trois cartes Région que vous avez en jeu.'},
+roi:{t:'Le Roi des rois',l:'La carte tout en bas de la pioche Renommée. On ne la gagne pas : on la résout, une seule fois par joueur.'},
 'manche-seule':{t:'Une manche, seul',l:'Du dernier tour de la manche au Solstice, puis la Gloire : six décisions sans guidage.'},
 decompte:{t:'Le Décompte',l:'La fin normale : quatre déclencheurs, puis encore un peu de jeu.',
  p:[['On arrête la partie dès que le Décompte est déclenché.','C\'est faux : on termine la manche en cours, Solstice compris, puis on joue une manche complète, Solstice compris.']]},

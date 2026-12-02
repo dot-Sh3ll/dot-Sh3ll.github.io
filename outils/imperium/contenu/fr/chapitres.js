@@ -217,9 +217,10 @@ quiz:[{q:'Pendant le Solstice, vous aimeriez Épuiser une carte Région pour gag
 <!--f:rdr--><h3>La pioche Renommée et le Roi des rois</h3>
 <ul><li>La carte Roi des rois reste toujours tout en bas de la pioche Renommée. Tant qu'il reste des cartes face cachée, Regarder, gagner ou Piocher une Renommée ne concerne que celles-là.</li>
 <li>Une carte remise dans cette pioche se replace dessus, sans mélanger.</li>
-<li>Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou Piocher une Renommée vous fait <b>résoudre Roi des rois</b> à la place. La première fois dans la partie, on la retourne sur sa face B.</li>
-<li>Chaque joueur ne peut la résoudre qu'une seule fois par partie, quelle que soit la face.</li>
-<li>Quand la carte finit retournée face cachée, le Décompte est déclenché.</li></ul>`,
+<li>Quand Roi des rois est la seule carte restante, tout effet qui vous fait gagner ou Piocher une Renommée vous fait <b>résoudre Roi des rois</b> à la place : vous ne prenez pas la carte, vous appliquez le texte de sa face visible.</li>
+<li>La carte a deux faces, A et B. Elle commence la partie face A visible. Le premier joueur qui la résout applique la face A, puis retourne la carte sur sa face B : les joueurs suivants appliqueront la face B.</li>
+<li>Chaque joueur ne peut la résoudre qu'une seule fois par partie : qui a résolu la face A ne résout pas la face B. Pour s'en souvenir, chaque joueur a un jeton Roi des rois près de sa réserve et le retourne quand il résout la carte. Jeton retourné : c'est déjà fait.</li>
+<li>Ce premier retournement, de la face A vers la face B, déclenche le Décompte. C'est ce que les règles appellent « Roi des rois retournée face cachée ».</li></ul>`,
 quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Que vous coûte-t-elle ?',o:['Rien','Une Action, plus 3 Matériaux ou 1 Population ou 2 cartes défaussées','Seulement 2 cartes défaussées'],a:1,w:'Il faut l\'Action pour jouer la carte, puis le coût écrit dessus.'},
 {q:'Vous Abandonnez une carte Région qui porte 2 Matériaux et une carte Réservée dessous. Que deviennent-ils ?',o:['Tout est perdu','Les Matériaux vont dans ma réserve, la carte Réservée est défaussée avec la carte Région','Tout reste en jeu'],a:1,w:'Les ressources reviennent en réserve et la carte Réservée subit le même sort que la carte Région.'},
 {q:'Une carte archivée dans votre Histoire compte-t-elle au score ?',o:['Oui','Non'],a:0,w:'Elle n\'est plus en jeu, mais ses points de victoire comptent.'}]},

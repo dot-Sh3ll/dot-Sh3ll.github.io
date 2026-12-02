@@ -217,9 +217,10 @@ quiz:[{q:'During the Solstice, you\'d like to Exhaust a Region card to gain Mate
 <!--f:rdr--><h3>The Fame deck and King of Kings</h3>
 <ul><li>The King of Kings card always stays at the very bottom of the Fame deck. While face-down cards remain, Looking at, gaining or Drawing a Fame card only concerns those.</li>
 <li>A card put back into this deck goes on top, without shuffling.</li>
-<li>When King of Kings is the only card left, any effect that makes you gain or Draw a Fame card makes you <b>resolve King of Kings</b> instead. The first time in the game, it is flipped to side B.</li>
-<li>Each player can only resolve it once per game, whichever side.</li>
-<li>When the card ends up flipped face down, the Countdown is triggered.</li></ul>`,
+<li>When King of Kings is the only card left, any effect that makes you gain or Draw a Fame card makes you <b>resolve King of Kings</b> instead: you do not take the card, you apply the text of its visible side.</li>
+<li>The card has two sides, A and B. It starts the game with side A showing. The first player to resolve it applies side A, then flips the card to side B: later players will apply side B.</li>
+<li>Each player can only resolve it once per game: whoever resolved side A does not resolve side B. As a reminder, each player has a King of Kings token next to their reserve and flips it when they resolve the card. Token flipped: already done.</li>
+<li>That first flip, from side A to side B, triggers the Countdown. This is what the rules call “King of Kings flipped face down”.</li></ul>`,
 quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost you?',o:['Nothing','An Action, plus 3 Materials or 1 Population or 2 discarded cards','Only 2 discarded cards'],a:1,w:'You need the Action to play the card, then the cost written on it.'},
 {q:'You Abandon a Region card carrying 2 Materials with a Garrisoned card under it. What happens to them?',o:['Everything is lost','The Materials go to my reserve, the Garrisoned card is discarded with the Region card','Everything stays in play'],a:1,w:'The resources return to the reserve and the Garrisoned card shares the Region card\'s fate.'},
 {q:'Does a card in your History count for scoring?',o:['Yes','No'],a:0,w:'It is no longer in play, but its victory points count.'}]},
