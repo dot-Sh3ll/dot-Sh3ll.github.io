@@ -12,6 +12,7 @@ function xgather(E,b){ // trésors gagnés après une victoire au combat b
   return t?{tier:t,n:t===2?3:5}:null;
 }
 const mageOwned=m=>owned.has(m[1]), nemOwned=n=>owned.has(n[1]);
+let xboxes=false; // liste des boîtes dépliée dans le formulaire d'une nouvelle expédition
 let exps=[], xstate="loading", xd=null, xkey="", xbusy=false, xconfirm="";
 let xq=Promise.resolve();
 function xsave(E){ const data=JSON.parse(JSON.stringify(E)); delete data.id;
@@ -119,10 +120,12 @@ function renderExp(){
       +'<label class="fld"><span>Durée</span><select id="x-var"><option value="std">Standard, 4 combats</option><option value="short">Courte, 3 combats</option><option value="long">Longue, 8 combats</option></select></label>'
       +'<label class="fld"><span>Joueurs</span><select id="x-pl"><option>2</option><option>3</option><option>4</option></select></label></div>'
       +'<div class="xmages"><label><input type="checkbox" id="x-endless"> Réserve sans fin : les cartes non choisies restent dans la caserne au lieu d\'être bannies</label></div>'
-      +'<p class="muted">La caserne de départ est tirée dans les boîtes cochées de l\'onglet Nouveau marché : 3 gemmes, 2 reliques, 4 sorts et 4 mages. Les trésors restent des cartes physiques : l\'appli vous dit combien en piocher.</p>'
+      +'<details class="boxes" id="x-boxes"'+(xboxes?" open":"")+'><summary><b>Boîtes utilisées</b> · <span id="x-boxsum"></span></summary><div class="boxlist" id="x-boxlist"></div></details>'
+      +'<p class="muted">La caserne de départ est tirée dans ces boîtes : 3 gemmes, 2 reliques, 4 sorts et 4 mages. Les trésors restent des cartes physiques : l\'appli vous dit combien en piocher.</p>'
       +msg+'<div class="xbtns"><button class="btn primary" type="button" id="x-create">Lancer l\'expédition</button></div></div>'
       +(past.length?'<div class="xpanel"><h3>Expéditions passées</h3><ul class="xpast" style="list-style:none;margin:0;padding:0">'+past.map(e=>'<li><span>'+esc(e.name)+' · '+esc(XVAR[e.variant].name)+(e.status==="abandoned"?" · abandonnée au combat "+e.battle:"")+'</span><b style="color:var(--gold)">'+(e.score||0)+' pts</b></li>').join("")+'</ul></div>':"");
     const b=$("x-create"); if(b) b.onclick=createExp;
+    renderBoxes(); const xb=$("x-boxes"); if(xb) xb.ontoggle=()=>{ xboxes=xb.open };
     return;
   }
   const V=XVAR[E.variant], L=xlevel(E,E.battle);

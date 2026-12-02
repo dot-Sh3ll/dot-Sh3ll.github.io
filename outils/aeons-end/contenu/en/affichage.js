@@ -246,8 +246,10 @@ function renderDist(){
     f.appendChild(l);
   });
 }
-function renderBoxes(){
-  const bl=$("boxlist"); bl.innerHTML="";
+/* la liste des boîtes est posée deux fois : onglet Nouveau marché (#boxlist) et formulaire d'une nouvelle expédition (#x-boxlist, préfixe "x-") */
+function renderBoxes(){ boxesInto($("boxlist"),""); const x=$("x-boxlist"); if(x) boxesInto(x,"x-"); boxSum(); }
+function boxesInto(bl,pre){
+  bl.innerHTML="";
   const tools=document.createElement("div"); tools.className="boxtools";
   tools.innerHTML='<button type="button" class="linkbtn" data-all="1">Select all</button><button type="button" class="linkbtn" data-all="0">Clear all</button>'
     +'<label class="spoil"><input type="checkbox"'+(spoil?" checked":"")+'> <span>Show Legacy boxes (spoilers: their cards, mages and nemeses unlock during the campaign)</span></label>';
@@ -267,11 +269,11 @@ function renderBoxes(){
       grid=document.createElement("div"); grid.className="boxgrid"; bl.appendChild(grid); }
     const cs=CARDS.filter(c=>c.box===k), n=t=>cs.filter(c=>c.type===t).length;
     const l=document.createElement("label");
-    l.innerHTML='<input type="checkbox" id="box-'+k+'"'+(owned.has(k)?" checked":"")+'><span>'+esc(name)+' <small>'+[["Gem","gem"],["Relic","relic"],["Spell","spell"]].filter(x=>n(x[0])).map(x=>n(x[0])+" "+x[1]+(n(x[0])>1?"s":"")).join(" · ")+'</small></span>';
-    l.querySelector("input").onchange=e=>{ e.target.checked?owned.add(k):owned.delete(k); saveBoxes(); };
+    l.innerHTML='<input type="checkbox" id="'+pre+'box-'+k+'" data-box="'+k+'"'+(owned.has(k)?" checked":"")+'><span>'+esc(name)+' <small>'+[["Gem","gem"],["Relic","relic"],["Spell","spell"]].filter(x=>n(x[0])).map(x=>n(x[0])+" "+x[1]+(n(x[0])>1?"s":"")).join(" · ")+'</small></span>';
+    l.querySelector("input").onchange=e=>{ e.target.checked?owned.add(k):owned.delete(k); saveBoxes();
+      document.querySelectorAll('input[data-box="'+k+'"]').forEach(i=>{ i.checked=owned.has(k) }); };
     grid.appendChild(l);
   });
-  boxSum();
 }
 function saveBoxes(){
   try{localStorage.setItem("ae-boxes2",JSON.stringify([...owned]))}catch(err){}
@@ -279,7 +281,8 @@ function saveBoxes(){
 }
 function boxSum(){
   const n=CARDS.filter(c=>owned.has(c.box)).length;
-  $("boxsum").textContent=owned.size+" of "+BOXES.filter(b=>shown(b[0])).length+" · "+n+" cards";
+  const s=owned.size+" of "+BOXES.filter(b=>shown(b[0])).length+" · "+n+" cards";
+  $("boxsum").textContent=s; const x=$("x-boxsum"); if(x) x.textContent=s;
 }
 
 /* trois étapes, puis « C'est parti ! » quand tout est choisi */

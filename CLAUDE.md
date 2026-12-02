@@ -380,6 +380,10 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   Textes de ma rédaction, poussés sans relecture (Paul corrige en ligne). Proposition 3 (« Acheter l'extension ») **non faite** : les extensions des tutoriels sont dans la boîte de base
   (Mage Knight Ultimate, Puerto Rico 1897), signalé à Paul. Proposition 7 (lien « Acheter le jeu » sur les cartes de l'accueil) : texte à lui soumettre avant de pousser.
   Après une modification de `commun/soutien.js` : `build.sh` des cinq applis puis `seo.py` ; du CSS : `chrome.py` sur chaque appli puis `seo.py`. Tests : fin de partie jouée dans le compagnon de Mage Knight ; solo d'Imperium et journal d'Aeon's End non joués jusqu'au bout.
+- **Aeon's End, Expédition : choix des boîtes sur place (demande de Paul, 02/12/2026, 16 h 11)** : le formulaire « Nouvelle expédition » contient la liste repliable « Boîtes utilisées »
+  (`#x-boxes`, `#x-boxlist`, `#x-boxsum`), la même que dans « Nouveau marché » ; la phrase dit « La caserne de départ est tirée dans ces boîtes : … ». `renderBoxes()` pose la liste aux deux endroits
+  par `boxesInto(conteneur, préfixe)` (`affichage.js` ; cases `data-box`, jumelles tenues à jour), `boxSum()` écrit les deux compteurs ; `renderExp()` la repose et garde l'état déplié (`xboxes`).
+  Même clé `ae-boxes2`, rien de neuf d'enregistré. FR et EN.
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).
