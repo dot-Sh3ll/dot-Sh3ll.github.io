@@ -230,3 +230,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .lrmp-soutien .lrmp-soutien-n{font-size:.8rem;opacity:.75;margin:0}
 .lrmp-soutien-l{margin:14px 0 0;font-size:.85rem;line-height:1.4;opacity:.8}
 .lrmp-soutien-l a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.lrmp-soutien.lrmp-soutien-c{margin:10px 0 12px;padding:10px 12px;font-size:.9rem}
+.lrmp-soutien-c .lrmp-soutien-b{margin-bottom:8px}
+.lrmp-soutien-c a.lrmp-soutien-don{padding:6px 14px}
+.lrmp-soutien-c .lrmp-soutien-n{opacity:.85}
+.lrmp-soutien-c .lrmp-soutien-n a{display:inline;padding:0;margin:0;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+[data-lrmp-soutien][hidden]{display:none}

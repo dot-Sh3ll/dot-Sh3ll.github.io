@@ -618,7 +618,7 @@ button.natb.sel small{color:inherit}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
+<link rel="stylesheet" href="../commun/composants.css?v=1fb3f197">
 <!--/commun-->
 <style id="sitehead-css-imp">
 html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
@@ -682,6 +682,7 @@ header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(
   <p class="brand">Learn the rules<small>Based on the Imperium: Horizons rulebook (19 July 2026 version)</small></p>
   <div class="bar"><i id="bar"></i></div>
   <p class="barlabel" id="barlabel"></p>
+    <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
   <div id="rech"></div>
   <button class="menu" id="menu" type="button">Show contents</button>
   <ol id="toc"></ol>
@@ -1715,7 +1716,7 @@ IMP=(()=>{
   $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
   $$('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.id)})}
  function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
-  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB)}
+  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB);const F=$('#lrmp-fin');if(F)F.hidden=n<NP}
  function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
   $('#nav').classList.remove('open');toc()}
@@ -3507,7 +3508,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=84dfb2c135" defer></script>
+<script src="../commun/soutien.js?v=8a7cf3d19a" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>

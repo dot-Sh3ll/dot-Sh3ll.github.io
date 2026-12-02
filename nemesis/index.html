@@ -404,7 +404,7 @@ h1{font-weight:700;text-transform:uppercase}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
+<link rel="stylesheet" href="../commun/composants.css?v=1fb3f197">
 <!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -447,6 +447,7 @@ h1{font-weight:700;text-transform:uppercase}
     <p class="merci">Avec les précisions de la FAQ officielle (v1.2).</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
+    <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
     <div id="rech"></div>
     <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Afficher le sommaire</button>
     <ol id="toclist"></ol>
@@ -2111,7 +2112,7 @@ LABS.sortir=sceneLab('sortir-seul','st',['dca','embarquer','bord','decoller','hi
  g+=`<rect x="290" y="66" width="190" height="96" rx="10" class="${e.ship?'f-renf':'f-vide'}"/><text x="385" y="88" text-anchor="middle" class="fth">${X.l.ship[e.ship]}</text>${e.bord.map((v,i)=>pion(v,350+i*40,124)).join('')}`;
  return `<figure class="fig planfig"><svg viewBox="0 0 520 170" role="img" aria-label="${X.alt}">${g}</svg></figure>`},
  [{ct:9,ship:0,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2,'A'],bord:[]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:2,zone:[],bord:[1,2]},{ct:13,ship:2,zone:[],bord:[1,2]},{ct:13,ship:2,zone:[],bord:[1,2],boom:1}]);
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARTS.filter(p=>CH.some(c=>c.part===p&&!c.hp)&&CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} chapitre${ch>1?'s':''} terminé${ch>1?'s':''} sur ${NB}`}
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARTS.filter(p=>CH.some(c=>c.part===p&&!c.hp)&&CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} chapitre${ch>1?'s':''} terminé${ch>1?'s':''} sur ${NB}`;const F=$('#lrmp-fin');if(F)F.hidden=d<NP}
 const OUV=new Set(),FERM=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
 const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
 /* « Vous y avez déjà joué ? » (reprise, avant de jouer) s'affiche en tête du sommaire, replié par défaut (demande de Paul, 02/12/2026 ; l'encart de la première étape y mène). Seul l'ordre d'affichage change : numéros des chapitres et progression inchangés. */
@@ -2209,7 +2210,7 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entie
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=84dfb2c135" defer></script>
+<script src="../commun/soutien.js?v=8a7cf3d19a" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Awaken Realms ni ses éditeurs partenaires. Nemesis: Retaliation © Awaken Realms. Règles résumées d'après le livret de règles français et l'aide de jeu Salles. Merci à <a href="https://boardgamegeek.com/profile/Bernaar" rel="noopener">Bernaar</a> pour <a href="https://boardgamegeek.com/thread/3718303/article/48230420#48230420" rel="noopener">son recensement des questions de règles</a> et à <a href="https://boardgamegeek.com/profile/_Tiberias_" rel="noopener">Antoine Prono</a> pour <a href="https://boardgamegeek.com/thread/3697212/faq-francaise-pour-nemesis-retaliation" rel="noopener">la FAQ française</a> sur BoardGameGeek.</footer>
 <footer class="lrmp-pied">

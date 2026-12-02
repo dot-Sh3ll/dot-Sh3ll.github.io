@@ -367,7 +367,7 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=2eccaa8c">
+<link rel="stylesheet" href="../commun/composants.css?v=1fb3f197">
 <!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -408,6 +408,7 @@ details.grp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mu
     <p class="brand">Learn the rules<small>Based on the English rulebook (2023 corrected edition)</small></p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
+    <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
     <div id="rech"></div>
     <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show contents</button>
     <ol id="toclist"></ol>
@@ -1997,7 +1998,7 @@ if(!ST.vCafe){delete ST.q['paysan:c2'];ST.vCafe=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=[...new Set(CH.filter(c=>!c.hp).map(c=>c.part))].filter(p=>CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length,NBC=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} of ${NBC} chapters completed`}
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=[...new Set(CH.filter(c=>!c.hp).map(c=>c.part))].filter(p=>CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length,NBC=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent=`${ch} of ${NBC} chapters completed`;const F=$('#lrmp-fin');if(F)F.hidden=d<NP}
 /* sommaire par chapitres (comme Nemesis) : chapitres repliables, seul le premier chapitre est ouvert au départ (demande de Paul, 01/12/2026), étapes numérotées dans leur chapitre */
 const OUV=new Set(),FERM=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
 const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
@@ -2078,7 +2079,7 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=84dfb2c135" defer></script>
+<script src="../commun/soutien.js?v=8a7cf3d19a" defer></script>
 <footer class="page small muted" style="padding-top:0">Free, unofficial fan-made game aid, not affiliated with Ravensburger or alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Rules summarised from the English rulebook.</footer>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>

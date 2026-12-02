@@ -2,6 +2,7 @@
    Source unique des textes et des liens. Les pages appellent window.lrmpSoutien(type) et posent le HTML rendu :
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
+     'fin'     : encart compact dans le sommaire d'« Apprendre », entre la progression et la recherche, une fois tout le parcours terminé ;
      'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu chez Ludum, en français seulement).
    Les pages posent <div data-lrmp-soutien="type"></div> : il est rempli au chargement et à chaque nouvel affichage (MutationObserver).
    Rien n'est enregistré dans le navigateur. Chaque clic est compté par GoatCounter (événement « clic-<quoi>-<jeu> »). */
@@ -18,16 +19,21 @@
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{
     epreuve:['Did this tutorial help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
+    fin:'Tutorial finished. Did it help?',
     partie:['Did this companion help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
     don:'Buy me a coffee', gratuit:'This tool is free.'
   }:{
     epreuve:['Ce tutoriel vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
+    fin:'Tutoriel terminé. Il vous a servi ?',
     partie:['Ce compagnon vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} chez Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} chez Ludum',
-    affilie:'Lien affilié : Ludum me reverse une commission sur votre achat.'
+    affilie:'Lien affilié : en achetant par ce lien, vous soutenez mon travail. Ludum me reverse une commission sur votre achat.'
   };
   var jeu=location.pathname.split('/').filter(Boolean)[0]||'';
   window.lrmpSoutien=function(type){
+    if(type==='fin'){ var f=JEUX[jeu]; return '<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.fin+'</p>'
+      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin">'+T.don+'</a></p>'
+      +(!EN&&f?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+f[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin">'+T.achat.replace('{j}',f[0])+'</a> '+T.aff+'</p>':'')+'</aside>'; }
     if(type==='ligne-don') return '<p class="lrmp-soutien-l">'+T.gratuit+' <a href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-ligne">'+T.don+'</a></p>';
     if(type==='ligne-gamme'){ var g=GAMMES[jeu]; return EN||!g?'':'<p class="lrmp-soutien-l">'+T.manque+' <a href="'+g[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-gamme">'+T.gamme.replace('{j}',g[0])+'</a> '+T.aff+'</p>'; }
     var t=T[type]; if(!t) return '';
