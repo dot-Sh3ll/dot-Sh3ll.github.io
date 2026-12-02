@@ -436,6 +436,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Puerto Rico, prix de la Maison de Commerce (Paul, 02/12/2026, 18 h 11 : « c'est écrit sur le plateau, là tu demandes de connaître le prix par cœur »)** : sous le dessin `maisonD` (consolidation `marchand-seul`,
   et partout où ce dessin sert), un encadré donne les cinq prix (`PARC.tb.prixT`, valeurs de `PRICE`) et l'effet de chaque bâtiment présent chez les joueurs (`BI[…].fx`) ; même ligne de prix dans le mini-jeu « La Maison de Commerce » (4.2).
   **Règle générale : ce que le plateau affiche (prix, pistes, coûts) est rappelé à l'écran dans tout exercice qui en a besoin.**
+  Cases `.chkc` rangées sur une grille de deux colonnes égales, même hauteur par ligne, une colonne sous 560 px (`.row:has(>.chkc)` ; capture de Paul, 18 h 12 : « toutes les tailles, placées au hasard »).
 - **Points clos par Paul le 02/12/2026 midi** : Roi des rois, texte anglais des deux cartes : il n'a pas la carte anglaise, on garde la traduction maison, ne plus en reparler ; aide du solo d'Imperium
   (« La face A déclenche la fin de partie ») : **ne rien toucher**.
 - **Retour d'une réponse de la couleur du bouton choisi (demande de Paul, 02/12/2026)** : Nemesis, Puerto Rico, Imperium : `.q:has(.opts button.right|.wrong) .why` (texte vert ou rouge, fond `--ok-soft` / `--bad-soft`, trait à gauche) et `.sc .out.ok|.bad` (Imperium : `.good|.warn`) pour les suites de décisions ; Mage Knight l'avait déjà (`.fb.good`, `.fb.bad`).
