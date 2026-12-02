@@ -494,5 +494,7 @@ Pax Pamir : ne pas en parler à Paul ni le proposer ; il le relancera lui-même.
 3. **Kingdom Come** : à voir s'il y a besoin d'un tutoriel, selon le livre de règles.
 4. **Brass Birmingham**.
 
+État au 02/12/2026 (rien de construit) : **Spirit Island** : plan soumis à Paul dans le Claude Doc « Spirit Island · plan du tutoriel » (https://claude.ai/artifact/Xdzg7oNDnrteKHxC4Y9TmE ; 7 chapitres, 34 étapes, 24 pièges, 8 décisions à valider : livret VF et tirage, esprit du tour montré, photos du matériel…). **Greenwood** : avis donné, un tutoriel court du jeu de base se justifie (il faut le livret VF). **Kingdom Come** : avis donné, pas de tutoriel (le livret et les exemples de l'éditeur suffisent, anglais seulement pour l'instant) ; peut-être « Expliquer le jeu » et aide-mémoire plus tard. Paul n'a pas encore répondu sur ces trois points.
+
 Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À venir » (02/12/2026, à confirmer par Paul) ; ne pas annoncer les autres sans sa demande.
 **Pax Pamir** (automatiser le Wakhan) : Paul le relancera lui-même ; ne pas en parler.
