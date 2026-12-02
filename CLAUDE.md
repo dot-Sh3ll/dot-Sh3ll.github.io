@@ -295,6 +295,9 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   tutoriels, la section reste en tête du sommaire mais repliée ; si la dernière étape ouverte était `reprise` ou `avant-de-jouer`, le chargement reprend à la
   première étape non terminée du parcours (la sauvegarde n'est pas modifiée avant la première navigation ; aucune clé ni format changé). Une adresse `#reprise` /
   `#avant-de-jouer` (Nemesis, Puerto Rico) et l'encart de la première étape y mènent toujours. Mage Knight : test sur `hp===4` (les étapes de `COURSE` n'ont pas de champ `libre`).
+- **Sommaire qui suit la lecture (demande de Paul, 02/12/2026)** : dans les quatre tutoriels, quand « étape suivante » fait entrer dans un nouveau chapitre du parcours,
+  le sommaire replie le chapitre quitté et déplie le nouveau (`OUV` / `FERM` dans `show()` de Nemesis et Puerto Rico, `go()` d'Imperium ; `MKOUV` / `MKFERM` au clic `data-topic` de Mage Knight).
+  Seulement pour l'étape qui suit immédiatement, hors « hors parcours » ; un clic dans le sommaire ou « précédent » ne replie rien. Au chargement, la règle du 01/12 reste (chapitre 1 ouvert).
 - **Ligne de durée d'« Expliquer le jeu » (02/12/2026, demande de Paul)** : elle dit aussi que le jeu doit être installé avant d'expliquer :
   « Durée estimée de l'explication : environ N minutes, une fois le jeu entièrement mis en place. » (EN « …, once the game is fully set up. »), dans les quatre jeux.
 - **Encart « Vous avez déjà joué à ce jeu ? » (01/12/2026, demande de Paul)** : identique dans Nemesis, Puerto Rico, Mage Knight et Imperium : titre en gras, « Deux raccourcis, sans refaire tout le parcours. » à la ligne, boutons groupés (`.defi-b`). Les boutons doivent pouvoir revenir à la ligne (Mage Knight débordait sur téléphone avec `flex:0 0 auto`, corrigé le 02/12/2026 : `flex:0 1 auto;min-width:0;max-width:100%;white-space:normal`).

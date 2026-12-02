@@ -807,7 +807,7 @@ APPROOT.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-hex]');if(!t||t.disabled)return;const d=t.dataset;
   if(d.chap){const m=d.chap==='free'?'libre':'apprendre';const a=document.querySelector('.modes a[data-mode="'+m+'"]');if(a)a.click();return}
   if(d.part!==undefined){const p=mkParts().PN[+d.part];if(t.getAttribute('aria-expanded')==='true'){MKOUV.delete(p);MKFERM.add(p)}else{MKFERM.delete(p);MKOUV.add(p)}return renderNav()}
-  if(d.topic!==undefined){TI=+d.topic;CH='course';persist();render();return $('#courselay').scrollIntoView({block:'start'})}
+  if(d.topic!==undefined){const av=COURSE[TI],c=COURSE[+d.topic];/* étape suivante qui ouvre un nouveau chapitre : le sommaire replie le chapitre quitté et déplie le nouveau (demande de Paul, 02/12/2026) */if(av&&c&&+d.topic===TI+1&&av.part!==c.part&&!av.hp&&!c.hp){MKOUV.delete(av.part);MKFERM.add(av.part);MKFERM.delete(c.part);MKOUV.add(c.part)}TI=+d.topic;CH='course';persist();render();return $('#courselay').scrollIntoView({block:'start'})}
   if(d.case){ACT[TI]=d.case;const c=CASES[d.case];if(c.type==='board'){BOARD=c.li;setupBoard(c.li)}return render()}
   if(d.rap){const [n,x]=d.rap.split(':');RAP[TI+':'+n]=+x;return render()}
   if(d.ans){const [q,k]=d.ans.split('|');QA[q]=+k;persist();return render()}

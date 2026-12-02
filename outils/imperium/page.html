@@ -676,7 +676,8 @@ IMP=(()=>{
  function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
   $('#nav').classList.remove('open');toc()}
- function go(id){store.step=id;save();show();window.scrollTo(0,0)}
+ /* passage à l'étape suivante qui ouvre un nouveau chapitre : le sommaire replie le chapitre quitté et déplie le nouveau (demande de Paul, 02/12/2026) */
+ function go(id){const av=S(store.step),c=S(id);if(av&&c&&steps.indexOf(c)===steps.indexOf(av)+1&&av.part!==c.part&&!av.hp&&!c.hp){OUV.delete(av.part);FERM.add(av.part);FERM.delete(c.part);OUV.add(c.part)}store.step=id;save();show();window.scrollTo(0,0)}
  function start(){progress();show();window.IMP_TUTO={STEPS:steps,go,cur}}
  return {build,start,fin,rate,S,steps}})();
 /* ---------- dessins : votre nation (carte État et jetons, réserve, cartes en jeu et en main, piles) et le Marché ----------

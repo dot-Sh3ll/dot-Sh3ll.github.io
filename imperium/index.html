@@ -604,6 +604,23 @@ button.natb.sel small{color:inherit}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
+<link rel="stylesheet" href="../commun/composants.css?v=5d22113d">
+<!--/commun-->
+<style id="sitehead-css-imp">
+html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
+header.top{top:var(--sitehead-h)!important}
+@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
+.fpanel{top:calc(62px + var(--sitehead-h))!important}
+.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
+#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
+.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (max-width:860px){main{padding-left:0!important}}
+header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -628,23 +645,6 @@ button.natb.sel small{color:inherit}
 </style>
 <script>try{var t=localStorage.getItem("imp-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=1bab0365">
-<link rel="stylesheet" href="../commun/composants.css?v=5d22113d">
-<!--/commun-->
-<style id="sitehead-css-imp">
-html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
-header.top{top:var(--sitehead-h)!important}
-@media (min-width:861px){nav{top:var(--sitehead-h)!important;height:calc(100vh - var(--sitehead-h))!important}}
-.fpanel{top:calc(62px + var(--sitehead-h))!important}
-.app{max-width:var(--site-w);margin:0 auto;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-main{padding-left:clamp(16px,3vw,32px)!important;padding-right:0!important}
-#hd,.wrap,#tab-solo.dig .wrap,.mp{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-#tab-solo.dig #dg-market{max-width:var(--site-w)!important;width:calc(100% - 2*var(--site-pad))!important}
-.aide{max-width:var(--site-w)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-@media (max-width:860px){main{padding-left:0!important}}
-header.top{padding-left:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important;padding-right:max(var(--site-pad),calc((100% - var(--site-w))/2 + var(--site-pad)))!important}
-</style>
 </head>
 <body>
 <header class="sitehead">
@@ -1336,7 +1336,8 @@ IMP=(()=>{
  function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
   $('#nav').classList.remove('open');toc()}
- function go(id){store.step=id;save();show();window.scrollTo(0,0)}
+ /* passage à l'étape suivante qui ouvre un nouveau chapitre : le sommaire replie le chapitre quitté et déplie le nouveau (demande de Paul, 02/12/2026) */
+ function go(id){const av=S(store.step),c=S(id);if(av&&c&&steps.indexOf(c)===steps.indexOf(av)+1&&av.part!==c.part&&!av.hp&&!c.hp){OUV.delete(av.part);FERM.add(av.part);FERM.delete(c.part);OUV.add(c.part)}store.step=id;save();show();window.scrollTo(0,0)}
  function start(){progress();show();window.IMP_TUTO={STEPS:steps,go,cur}}
  return {build,start,fin,rate,S,steps}})();
 /* ---------- dessins : votre nation (carte État et jetons, réserve, cartes en jeu et en main, piles) et le Marché ----------
