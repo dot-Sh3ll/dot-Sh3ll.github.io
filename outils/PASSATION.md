@@ -1,9 +1,9 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 03/12/2026, 17 h 10)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 03/12/2026, 22 h 35)
 
 À lire avec `CLAUDE.md` (il suffit pour travailler ; ses entrées datées du 03/12/2026 en fin de fichier décrivent la journée).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul : celles de sa mémoire (vouvoiement partout, pousser sur `main` sans demander, avis franc, etc.).
 
-## Où on en est (03/12/2026, soir)
+## Où on en est (03/12/2026, 22 h 35)
 
 - **Spirit Island est en ligne, sans bêta** (FR, EN) : tutoriel de 7 chapitres (34 étapes), reprise « Vous avez déjà joué à ce jeu ? », rappels « Avant de continuer »,
   « Expliquer le jeu » (11 écrans, corrigés par Paul), aide-mémoire, **aide de jeu A5 recto verso** (`fiches/spirit-island-aide-de-jeu.pdf`, `spirit-island-game-aid.pdf`).
@@ -11,33 +11,40 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
 - Accueil : carte Spirit Island au même niveau de détail que les autres ; « Quoi de neuf » : « Spirit Island arrive. » ; « À venir » : « Prochain jeu : Brass Birmingham. ».
 - Publications Reddit et BGG : Spirit Island rédigée (Paul la poste) ; Imperium et Puerto Rico : faites. **Toute publication finit par**
   « If you found this post helpful, a thumbs up helps more players find it. Thanks! 👍 ». Liens vers l'accueil filtré (`https://lessrulesmoreplay.com/en/?jeu=si`).
-- Worker Cloudflare de récupération : **abandonné** (plus personne ne passe par paulmoussard.com), ne plus le proposer.
+- Worker Cloudflare de récupération : **abandonné**, ne plus le proposer.
 
-## Demain (04/12/2026) : le chantier décidé par Paul
+## Fait ce soir (03/12/2026, 17 h 15 à 22 h 35)
 
-**Spirit Island : passer les consolidations des chapitres 2 à 6 au gabarit mini-jeu compact** (règle de Paul du 02/12 : modèle « Votre premier tour »
-de Mage Knight, `mjHtml()` dans `outils/mage-knight/page.html` : une situation en deux phrases, un petit dessin, les cartes en main avec leur texte,
-des gestes vérifiés, la règle au moment de l'erreur et à la réussite). Aujourd'hui ce sont des quiz de décisions sur un dessin (moteur `suite()`,
-scènes `C3`, `C4`… de `outils/spirit-island/page.html`, textes `PARC.cs` et `PARC.cs.ps` de `contenu/<langue>/parcours.js`).
-Plan proposé à Paul : **commencer par le chapitre 2** (`premier-tour` : choisir une Croissance, payer et jouer une carte, viser une terre à portée),
-le lui montrer, puis les chapitres 3 à 6. Garder : terminé à 70 %, titres « À vous de jouer : … », compteur juste au-dessus de la question, carte de l'île
-affichée dès qu'on parle de terres numérotées, rien à connaître par cœur de ce que le matériel affiche, défis d'entrée et reprise qui réutilisent ces consolidations
-(`DEFI`, `RPSEL` : à adapter si le format change). Sauvegarde `si-tuto` : ne rien renommer.
-
-**Chantier abandonné le 03/12/2026 au soir** : le mini-jeu du chapitre 2 a été essayé puis retiré à la demande de Paul (retour au quiz d'origine). Ne pas reprendre les chapitres 3 à 6 sans nouvelle demande.
+- **Consolidations de Spirit Island au mini-jeu compact : essai du chapitre 2, retiré** (Paul : « revient à l'ancien exercice »). `premier-tour` est de nouveau
+  le quiz de cinq décisions dessinées. Le code du mini-jeu essayé (`mjTour`) reste dans l'historique, commit `23889fc`. **Ne pas repasser les autres
+  consolidations au mini-jeu sans nouvelle demande de Paul** : le chantier « chapitres 2 à 6 » prévu pour le 04/12 est abandonné.
+- **Un seul vrai mini-jeu, à sa demande : l'étape 5.6 `agir-seul`** « À vous de jouer : sauver une terre » (`mjSauver()` dans `outils/spirit-island/page.html`,
+  textes `PARC.mj.c5`, FR et EN ; détail dans `CLAUDE.md`). Sauver le Désert 7 avant son Ravage avec Énergie 2, deux cartes au plus et trois cartes en main ;
+  seule solution : Résilience de la nature sur la terre 7 depuis le Marais 5, puis bien répartir la riposte des Dahan. Bilan sur cinq règles, terminé à 4 sur 5
+  si le but est atteint. Le quiz d'origine (`PARC.cs.c5`) sert encore à la reprise. Liseré turquoise léger autour de « Jouer », « Utiliser » et « Recommencer »
+  (demande de Paul, 22 h 33). **Choix de ma part, signalés, sans réponse** : Crues subites frappe d'abord l'Explorateur (pas de choix de la pièce) ; la Cité de la
+  terre 2 et le Village de la terre 8 ne servent que de décor. Thème sombre du liseré non vérifié à l'écran (même couleur d'accent, devrait ressortir).
+- **Search Console** (rapport de couverture du 30/11, détail des adresses donné par Paul) : rien à corriger, sitemap à jour (32 adresses).
+  `?app=` = lien « Signaler un problème » du pied (formulaire), `?jeu=` = accueil filtré : canonique vers l'accueil, voulu ; `aeons-end/de.html` : redirection voulue ;
+  PDF et `aeons-end/en.html` : « détectée, non indexée », normal pour un domaine d'une semaine. Conseil donné : « Demander une indexation » de `/en/`,
+  `imperium/en.html` et `puerto-rico/en.html` (« explorée, non indexée » au 1er décembre). À revoir dans deux ou trois semaines.
 
 ## Ensuite
 
 1. **Brass Birmingham**, prochain jeu (Paul a la boîte). Lui demander le livret de règles VF et des photos du matériel ; puis plan du tutoriel
    dans un Claude Doc, à faire valider avant de construire (procédure « Ajouter un jeu » de `CLAUDE.md`, modèle de plan : celui de Spirit Island).
+   Les exercices de fin de chapitre : **demander à Paul** s'il veut des quiz de décisions dessinées (comme Spirit Island) ou des mini-jeux (comme 5.6),
+   au lieu de supposer ; il a retiré le mini-jeu du chapitre 2 mais demandé celui du 5.6.
 2. **Durée d'« Expliquer le jeu » de Spirit Island** (`ex_duree`) : quand Paul aura fini sa relecture et donné la durée.
 3. **Tri des 20 schémas restants** (interactif ou fixe) : liste avec une recommandation pour chacun, à soumettre à Paul.
 4. **Anciennes fiches au gabarit** : Mage Knight FR (PDF d'images, 4 Mo), Imperium (bleu au lieu du corail), Puerto Rico (polices).
-5. **Vers le 24/12/2026** : relire les clics GoatCounter d'achat (`clic-achat-sommaire-…`, `-fin-…`, `-epreuve-…`) et proposer l'emplacement à garder.
+5. **Vers le 24/12/2026** : relire les clics GoatCounter d'achat (`clic-achat-sommaire-…`, `-fin-…`, `-epreuve-…`) et proposer l'emplacement à garder ;
+   relire aussi la couverture Search Console.
 6. Spirit Island en vrai français le jour d'une boîte VF : 9 photos listées dans `CLAUDE.md`.
 
 ## Points ouverts avec Paul
 
+- Mini-jeu 5.6 de Spirit Island : ses deux choix de simplification (ci-dessus) attendent son avis.
 - Fiche Spirit Island, verso : la tournure de Paul « une terre sur laquelle une Présence à vous est présente » répète « présent » ; j'ai proposé
   « une terre où se trouve l'une de vos Présences », sans rien changer. Ses corrections sont dans `outils/spirit-island-fiches/fr/` mais **pas reportées
   dans le Design** (https://claude.ai/artifact/Br3dFdQRCzB9WdfrmWKynf) : s'il retouche la fiche dans le Design, repartir de sa version, puis `pdf.py` et `seo.py`.
