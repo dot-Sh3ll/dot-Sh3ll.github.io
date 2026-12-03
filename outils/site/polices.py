@@ -23,6 +23,7 @@ FICHIERS = {
     "Source Sans 3": "source-sans-3-latin.woff2",
     "Fraunces": "fraunces-latin.woff2",
     "Rajdhani": "rajdhani-700-latin.woff2",
+    "Alegreya": "alegreya-latin.woff2",
 }
 RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 GOOGLE = [r'\n?<link rel="preconnect" href="https://fonts\.googleapis\.com"[^>]*>',

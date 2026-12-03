@@ -47,6 +47,13 @@
     "nemr-theme",
     "nemr-tuto"
    ]
+  },
+  "spirit-island": {
+   "cles": [
+    "si-tab",
+    "si-theme",
+    "si-tuto"
+   ]
   }
  }
 }

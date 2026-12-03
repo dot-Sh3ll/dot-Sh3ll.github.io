@@ -1,7 +1,7 @@
 {
   "name": "Less Rules, More Play",
   "short_name": "Less Rules",
-  "description": "Tutoriels interactifs, compagnons solo et fiches pour Mage Knight, Imperium Antique, Aeon's End, Puerto Rico 1897 et Nemesis: Retaliation.",
+  "description": "Tutoriels interactifs, compagnons solo et fiches pour Mage Knight, Imperium Antique, Aeon's End, Puerto Rico 1897, Nemesis: Retaliation et Spirit Island.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -70,6 +70,16 @@
     {
       "name": "Nemesis: Retaliation",
       "url": "nemesis/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Spirit Island",
+      "url": "spirit-island/",
       "icons": [
         {
           "src": "icons/icon-192.png",

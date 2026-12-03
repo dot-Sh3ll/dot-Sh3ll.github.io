@@ -1,0 +1,32 @@
+{
+ "dossier": "spirit-island",
+ "jeu": "si",
+ "glyphe": "🌊",
+ "cree": "2026-12-03",
+ "nom": {
+  "fr": "Spirit Island",
+  "en": "Spirit Island"
+ },
+ "texte": {
+  "fr": "Apprenez Spirit Island pas à pas avec un tutoriel interactif, puis gardez l'aide-mémoire sous la main.",
+  "en": "Learn Spirit Island step by step with an interactive tutorial, then keep the reference sheet at hand."
+ },
+ "tags": [
+  {
+   "fr": "Tutoriel",
+   "en": "Tutorial"
+  },
+  {
+   "fr": "Aide-mémoire",
+   "en": "Reference"
+  }
+ ],
+ "langues": "FR · EN",
+ "nouveau_jeu": {
+  "chip": "Spirit Island",
+  "recherche": "spirit island",
+  "accent": "#3fc9b0",
+  "c1": "#1c5a4f",
+  "c2": "#071815"
+ }
+}

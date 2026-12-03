@@ -25,6 +25,7 @@
   --jeu-ae:#c495f5;   /* Aeon's End : violet */
   --jeu-pr:#e2cc9f;   /* Puerto Rico 1897 : sable */
   --jeu-nr:#9bd33a;   /* Nemesis: Retaliation : vert acide */
+  --jeu-si:#3fc9b0;   /* Spirit Island */
 
   /* typographie du site (les applis gardent leur police de titre) */
   --font-site:"Fraunces",Georgia,serif;

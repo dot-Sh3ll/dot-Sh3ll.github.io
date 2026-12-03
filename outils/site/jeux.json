@@ -126,5 +126,30 @@
    "Les règles pas à pas, aide-mémoire, salles",
    "Rules step by step, reference, rooms"
   ]
+ },
+ "spirit-island": {
+  "code": "si",
+  "formulaire": "Spirit Island",
+  "couleur": "#3fc9b0",
+  "police": "Alegreya",
+  "jeu": {
+   "fr": "Spirit Island",
+   "en": "Spirit Island"
+  },
+  "seo": {
+   "fr": [
+    "Spirit Island : apprendre les règles pas à pas",
+    "Apprenez Spirit Island pas à pas avec un tutoriel interactif, puis gardez l'aide-mémoire sous la main. Gratuit."
+   ],
+   "en": [
+    "Spirit Island: learn the rules step by step",
+    "Learn Spirit Island step by step with an interactive tutorial, then keep the reference sheet at hand. Free."
+   ]
+  },
+  "og": [
+   "Spirit Island",
+   "Les règles pas à pas, aide-mémoire",
+   "Rules step by step, reference"
+  ]
  }
 }

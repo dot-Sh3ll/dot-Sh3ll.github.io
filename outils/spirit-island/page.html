@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="{{_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre_page}}</title>
+<!--polices:{{_police}},Source Sans 3--><!--/polices-->
+<style>
+/* Spirit Island : sommaire par chapitres à gauche, colonne de lecture à droite (même plan que Puerto Rico et Nemesis).
+   Couleurs : brume claire, turquoise du jeu, ocre pour les repères. Les quatre terrains gardent les couleurs des plateaux d'île. */
+:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f1f5f2; --surface:#ffffff; --sunk:#e3ebe6; --ink:#17231f; --muted:#51625b; --line:#cfdad4;
+  --accent:{{_accent_clair}}; --accent-ink:#ffffff; --terra:#9a4f1c; --terra-soft:#f5e6d8;
+  --ok:#2c7a3f; --ok-soft:#e1f1e3; --bad:#b3372f; --bad-soft:#f8e1dd;
+  --tj:#74b874; --tm:#a9abb2; --ts:#e6bd68; --tw:#a5dbe2; --oc:#4b8fd0; --tink:#16211d;
+  --display:"{{_police}}",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#101614; --surface:#18211e; --sunk:#131b18; --ink:#e6efea; --muted:#9db0a8; --line:#2c3a35;
+  --accent:#3fc9b0; --accent-ink:#06201b; --terra:#e9a26c; --terra-soft:#36261a;
+  --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
+  --tj:#4f9455; --tm:#83868f; --ts:#c79d4a; --tw:#6fb5bf; --oc:#2f65a0;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#101614; --surface:#18211e; --sunk:#131b18; --ink:#e6efea; --muted:#9db0a8; --line:#2c3a35;
+  --accent:#3fc9b0; --accent-ink:#06201b; --terra:#e9a26c; --terra-soft:#36261a;
+  --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
+  --tj:#4f9455; --tm:#83868f; --ts:#c79d4a; --tw:#6fb5bf; --oc:#2f65a0;}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.ghost{background:transparent}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
+.apphead .lrmp-onglets{margin-left:auto;width:auto}
+.themebtn{border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .in{gap:8px;padding-top:8px;padding-bottom:8px}.themebtn{margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
+.tab{display:none}.tab.on{display:block}
+.learn{max-width:var(--site-w,1080px);margin:0 auto;padding:0 var(--site-pad,20px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;max-height:calc(100vh - var(--sitehead-h,0px) - 76px);overflow:auto;padding:22px 4px 20px 0}
+.toc .brand{font-family:var(--display);font-size:20px;font-weight:700;margin:0 6px 2px}
+.toc .brand small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.bar{height:6px;background:var(--sunk);border-radius:3px;margin:12px 6px 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.barlabel{font-size:13px;color:var(--muted);margin:0 6px 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--sunk)}
+.toc a.on{background:var(--accent);color:var(--accent-ink)}
+.toc a .n{font-variant-numeric:tabular-nums;font-size:12px;width:18px;color:var(--muted);flex:none}
+.toc a.on .n{color:inherit}
+.toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
+.toc a.on .tick{color:inherit}
+.toc .part{margin:6px 0 2px}.toc .part button,.toc .part .venir{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font:inherit;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);font-weight:700;cursor:pointer}
+.toc .part .venir{cursor:default;color:var(--muted);font-weight:600}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}.toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
+.tocbtn{display:none;width:100%;margin:10px 0 0}
+@media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc ol{display:none}.toc.open ol{display:flex}.toc:not(.open) #lrmp-achat{display:none}.tocbtn{display:block}}
+main.read{padding:26px 0 90px;min-width:0}
+.readcol{min-width:0}
+.lrmp-rech-q .toc #toclist,.lrmp-rech-q .toc .tocbtn,.lrmp-rech-q .toc #lrmp-achat{display:none}
+#lrmp-achat{padding:0 4px 10px}#lrmp-achat:empty{display:none}#lrmp-achat a{display:inline;padding:0;margin:0;background:none;border:0;border-radius:0}
+.lrmp-rech-r #read{display:none}
+@media (max-width:860px){nav #lrmp-rech .lrmp-rech-bilan,nav #lrmp-rech .lrmp-rech-chaps{display:none}}
+section.ch{max-width:760px}
+.eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:23px;margin:34px 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 4px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+ol.rules{list-style:none;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:8px}
+ol.rules>li{counter-increment:r;position:relative;padding:10px 14px 10px 50px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:0}
+ol.rules>li::before{content:counter(r);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sunk);color:var(--terra);font-weight:700;font-size:14px;display:grid;place-items:center}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--ok);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}
+.fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
+.leg{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
+.pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
+.chantier{font-size:14.5px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:18px 0 0}
+.lab{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:9px;padding:16px 18px;margin:20px 0}
+.lab>h3:first-child{margin-top:0;font-family:var(--display);font-weight:700;font-size:21px}
+.lab .hint{font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.choix button{text-align:left}@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
+.out{margin-top:12px;padding:10px 12px;background:var(--sunk);border-radius:7px;min-height:22px}
+.out.ok{background:var(--ok-soft)}.out.bad{background:var(--bad-soft)}
+.sc .out.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink))}.sc .out.bad{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}ul.bilan li .revoir{margin-left:8px}
+.small{font-size:14px}.muted{color:var(--muted)}
+/* cartes dessinées (même dessin que les autres tutoriels) */
+.cjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:0 0 10px}
+.cj{border:1px solid var(--line);border-top:9px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;text-align:left}
+.cj.lent{border-top-color:#4d6fc4}.cj.rapide{border-top-color:#c8463a}.cj.innee{border-top-color:var(--terra)}
+.cj-n{font-weight:700;font-size:16.5px}.cj-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}.cj-x{margin:0}
+.cj-m{font-size:12.5px;background:var(--sunk);border-radius:4px;padding:1px 6px;align-self:flex-start;margin-top:3px}
+.cj.x{opacity:.45;border-style:dashed}.cj.act{outline:3px solid var(--terra);outline-offset:1px}
+.cj-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.cj-t span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+/* fiche d'Esprit : Croissance et pistes de Présence */
+.fiche{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 12px;margin:10px 0}
+.fiche h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}@media(max-width:560px){.crs{grid-template-columns:1fr}}
+.cr{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13.5px;line-height:1.35}.cr.act{border-color:var(--terra);box-shadow:inset 0 0 0 2px var(--terra)}.cr b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.piste{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0;font-size:13.5px}.piste>b{flex:0 0 100%;font-weight:600;color:var(--muted)}
+.rond{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--accent);background:var(--surface);line-height:1;text-align:center}
+.rond.c{border-style:dashed;border-color:var(--line);background:var(--sunk);color:var(--muted);font-weight:400}.rond.h{background:var(--accent);color:var(--accent-ink)}.rond.l{font-size:9px}
+.etat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}.etat span{background:var(--sunk);border-radius:999px;padding:2px 10px}.etat b{font-weight:700}
+.inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.inv div{border:1px dashed var(--line);border-radius:7px;padding:5px 8px;font-size:13.5px;min-height:52px}.inv b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.inv .plein{border-style:solid;background:var(--sunk);font-weight:600}
+/* île */
+.i-l{stroke:var(--tink);stroke-width:1.2;stroke-linejoin:round}.i-hl{stroke:var(--terra);stroke-width:4}
+.i-n{fill:var(--tink);font-size:13px;font-weight:700}.i-t{fill:var(--tink);font-size:9.5px}
+.i-p{font-size:9.5px;font-weight:700}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:9px;padding:13px 15px}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;padding:8px 12px}
+.opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.why{margin-top:9px;font-size:15.5px;padding:8px 11px;border-radius:7px;background:var(--sunk)}
+.q:has(.opts button.wrong) .why{color:color-mix(in srgb,var(--bad) 78%,var(--ink));background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 7px 7px 0}
+.q:has(.opts button.right) .why{color:color-mix(in srgb,var(--ok) 78%,var(--ink));background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 7px 7px 0}
+.done-banner{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.page{max-width:var(--site-w,1080px);margin:0 auto;padding:22px var(--site-pad,20px) 90px}
+.page>*{max-width:760px}
+ul.quand{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.quand>li{margin:0;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:0 8px 8px 0}
+ol.phases{list-style:none;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:6px}
+ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
+@media print{.apphead,nav.toc,.pager{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="apphead"><div class="in">
+  <p class="title">{{nom_jeu}}</p>
+  <div class="lrmp-onglets" role="tablist" aria-label="{{sections}}">
+    <button type="button" role="tab" data-tab="learn" aria-selected="true">{{apprendre}}</button>
+    <button type="button" role="tab" data-tab="aide" aria-selected="false">{{aide_memoire}}</button>
+  </div>
+  <button type="button" class="themebtn ghost" id="theme" aria-label="{{theme}}">◐</button>
+</div></header>
+
+<div class="tab on" id="tab-learn"><div class="learn">
+  <nav class="toc" id="toc" aria-label="{{sommaire}}">
+    <p class="brand">{{apprendre_les_regles}}<small>{{source}}</small></p>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="barlabel" id="barlabel"></p>
+    <p class="lrmp-elan" id="lrmp-elan"></p>
+    <script><!--PARTAGE:elan.js--></script>
+    <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
+    <div id="rech"></div>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">{{afficher_sommaire}}</button>
+    <ol id="toclist"></ol>
+    <div id="lrmp-achat" data-lrmp-soutien="ligne-achat"></div>
+  </nav>
+  <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
+</div></div>
+<div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
+
+<script>
+(function(){
+"use strict";
+<!--CONTENU:parcours-->
+/* ---------- Spirit Island : moteur du tutoriel ----------
+   Tout le contenu est dans contenu/<langue>/parcours.js (PARC) : chapitres (blocs), étapes (e : id, b, pos, t, l, r points de règle,
+   p [[erreur jamais affichée, bon réflexe]], ref, fig, lab, q questions), tour montré (tm), consolidations (cs), textes des dessins (tb), aide-mémoire (aide).
+   PARC.venir = chapitres pas encore écrits : affichés grisés dans le sommaire, comptés dans « n chapitres terminés sur N ».
+   Sauvegarde : si-tuto = {done:{id:1}, cur:id, q:{'étape:qN':{picked,ok,first}}, fin:{}, rate:{}, connu:{}} (identifiants d'étape, jamais de rang). */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const U=PARC.ui,TB=PARC.tb;
+const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e));
+const ST=Object.assign({done:{},cur:CH[0].id,q:{},fin:{},rate:{},connu:{}},LS.get('si-tuto',{}));
+['done','q','fin','rate','connu'].forEach(k=>ST[k]=ST[k]||{});if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;
+const saveST=()=>LS.set('si-tuto',ST);
+const NP=CH.length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
+
+/* ---------- dessins ----------
+   île : plateau A (face équilibrée), schéma des huit terres ; les voisinages sont ceux du plateau.
+   e.L = {terre:{x explorateurs, t villages, c cités, d dahans, dd dahans endommagés, b désolations, p présences}}, e.hl = [terres mises en avant] */
+const TERRES={1:['m','70,8 160,8 160,95 70,95',78,24],2:['w','14,60 70,60 70,150 14,150',19,76],3:['j','14,150 110,150 110,215 14,215',19,166],
+ 4:['s','70,95 160,95 160,215 110,215 110,150 70,150',78,111],5:['w','160,70 250,70 250,95 225,95 225,215 160,215',166,86],
+ 6:['m','160,8 250,8 250,70 160,70',168,24],7:['s','225,95 335,95 335,215 225,215',233,111],8:['j','250,8 335,8 335,95 250,95',258,24]};
+const PCS=[['p','var(--accent)','var(--accent-ink)'],['x','#f4f1ea','#16211d'],['t','#f4f1ea','#16211d'],['c','#f4f1ea','#16211d'],['d','#7a5230','#fff'],['dd','#7a5230','#fff'],['b','#3a3338','#fff']];
+function ile(e){let g=`<polygon points="0,0 340,0 340,222 0,222" style="fill:var(--oc)" opacity=".28"/><polygon points="0,0 70,0 70,60 14,60 14,222 0,222" style="fill:var(--oc)"/><text x="10" y="135" class="i-t" transform="rotate(-90 10 135)" text-anchor="middle" style="fill:#fff;font-weight:700">${TB.ocean}</text>`;
+ Object.keys(TERRES).forEach(n=>{const [t,pts,x,y]=TERRES[n],L=(e.L||{})[n]||{},hl=(e.hl||[]).includes(+n);
+  g+=`<polygon points="${pts}" class="i-l${hl?' i-hl':''}" style="fill:var(--t${t})"/><text x="${x}" y="${y}" class="i-n">${n}</text><text x="${x+12}" y="${y-1}" class="i-t">${TB.terr[t]}</text>`;
+  let k=0;PCS.forEach(([p,f,ink])=>{for(let i=0;i<(L[p]||0);i++){const px=x+(k%3)*26,py=y+8+Math.floor(k/3)*20;k++;
+   g+=`<rect x="${px}" y="${py}" width="23" height="16" rx="${p==='p'?8:3}" style="fill:${f};stroke:${p==='dd'?'var(--bad)':'rgba(0,0,0,.55)'};stroke-width:${p==='dd'?2:1}"/><text x="${px+11.5}" y="${py+12}" text-anchor="middle" class="i-p" style="fill:${ink}">${TB.pc[p]}</text>`}})});
+ return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${TB.ileLeg}</p>`}
+/* fiche d'Esprit : e.g = option de Croissance choisie, e.en / e.cp = nombre de cases découvertes sur chaque piste */
+function fiche(e){const P=(titre,l,n)=>`<div class="piste"><b>${titre}</b>${l.map((v,i)=>{const d=i<n,h=d&&i===n-1&&typeof v==='number'||(d&&i===n-2&&typeof l[n-1]!=='number');return `<span class="rond${d?'':' c'}${h?' h':''}${typeof v==='number'?'':' l'}">${v}</span>`}).join('')}</div>`;
+ return `<div class="fiche">${e.sansG?'':`<h4>${TB.crT}</h4><div class="crs">${TB.cr.map((x,i)=>`<div class="cr${e.g===i?' act':''}"><b>${TB.option} ${i+1}</b>${x}</div>`).join('')}</div>`}<h4>${TB.pistesT}</h4>${P(TB.pEn,[1,2,2,3,4,4,5],e.en||1)}${P(TB.pCp,[1,2,2,3,TB.recl,4,5],e.cp||1)}<p class="leg" style="margin:6px 0 0">${TB.pistesLeg}</p></div>`}
+/* cartes Pouvoir de l'Esprit et pouvoir inné : toujours dessinées avec leur texte */
+function carte(id,cls,note){const c=TB.cartes[id];return `<div class="cj ${c.v}${cls?' '+cls:''}"><span class="cj-n">${c.n}</span><div class="cj-t"><span>${c.v==='innee'?TB.innee:TB.cout+' '+c.c}</span><span>${c.v==='rapide'?TB.rapide:TB.lent}</span><span>${TB.portee} ${c.r}</span></div><span class="cj-l">${TB.elem}</span><p class="cj-x">${c.e}</p><span class="cj-l">${TB.effet}</span><p class="cj-x">${c.x}</p>${note?`<span class="cj-m">${note}</span>`:''}</div>`}
+const cartes=(l,f)=>`<div class="cjs">${l.map(id=>carte(id,f&&f[id]&&f[id][0],f&&f[id]&&f[id][1])).join('')}</div>`;
+const etat=e=>`<div class="etat"><span>${TB.energie} : <b>${e.energie}</b></span>${e.el?`<span>${TB.elem} : <b>${e.el}</b></span>`:''}</div>`;
+const envah=e=>`<div class="inv">${['rav','con','exp'].map(k=>`<div class="${e.inv[k]?'plein':''}"><b>${TB.inv[k]}</b>${e.inv[k]?TB.terrN[e.inv[k]]:TB.vide}</div>`).join('')}</div>`;
+/* un état du tour montré ou d'une consolidation : e.v = panneaux à montrer, dans l'ordre */
+function scene(e){return (e.v||[]).map(v=>v==='ile'?ile(e):v==='fiche'?fiche(e):v==='etat'?etat(e):v==='inv'?envah(e):v==='main'?cartes(e.main||[],e.mf):v==='jeu'?cartes(e.jeu||[],e.jf):'').join('')}
+
+/* ---------- le tour montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
+   Solo, plateau A, Jaillissement de la rivière étincelante. Mise en place : Présence en 5 ; les Envahisseurs explorent le Désert (4 et 7). */
+const D0={L:{2:{c:1,d:1},3:{d:2},4:{b:1,x:1},5:{p:1},6:{d:1},7:{d:2,x:1},8:{t:1}},inv:{con:'s'},energie:0,en:1,cp:1,main:['boon','flash','bounty','wash'],jeu:[]};
+const TM=[];{let e=copie(D0,e=>{e.v=['ile','inv'];e.hl=[4,7]});TM.push(e);
+ e=copie(e,e=>{e.v=['fiche','ile'];e.g=1;e.en=2;e.cp=2;e.L[7].p=1;e.L[4].p=1;e.hl=[7,4]});TM.push(e);
+ e=copie(e,e=>{e.v=['fiche','etat'];e.energie=2;e.hl=[]});TM.push(e);
+ e=copie(e,e=>{e.v=['main','etat'];e.energie=0;e.el=TB.el1;e.jeu=['flash','bounty'];e.mf={flash:['act',TB.jouee],bounty:['act',TB.jouee]}});TM.push(e);
+ e=copie(e,e=>{e.v=['jeu','ile'];e.jf={flash:['act',TB.resolue]};e.L[4].x=0;e.hl=[4]});TM.push(e);
+ e=copie(e,e=>{e.v=['inv','ile'];e.jf={};e.L[7].t=1;e.L[1]={x:1};e.L[6].x=1;e.inv={rav:'s',con:'m'};e.hl=[7,1,6]});TM.push(e);
+ e=copie(e,e=>{e.v=['jeu','ile','etat'];e.jeu=['bounty','inne'];e.jf={bounty:['act',TB.resolue],inne:['act',TB.seuil]};e.L[7].d=3;e.L[7].t=0;e.L[8].t=2;e.energie=1;e.hl=[7,8]});TM.push(e);
+ e=copie(e,e=>{e.v=['etat','main'];e.el='';e.jeu=[];e.main=['boon','flash','bounty','wash'];e.mf={flash:['x',TB.defaussee],bounty:['x',TB.defaussee]};e.hl=[]});TM.push(e);
+ e=copie(e,e=>{e.v=['inv','ile'];e.L[7].x=0;e.L[7].d=2;e.L[7].dd=1;e.hl=[7]});TM.push(e)}
+const LABS={};
+LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div id="tm"></div></div>`,
+ init:h=>{let k=0;const X=PARC.tm,d=()=>{const f=X.pas[k];
+  $('#tm',h).innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(TM[k])}<div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" id="tm-s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab('tour-montre')};d()}};
+
+/* ---------- consolidations : suites de décisions sans guidage ; terminées à partir de 70 % de règles sans erreur ----------
+   X = {t,h,bravo,pas:[{k,q,o:[bonne réponse en premier],w}],b:{clé:[libellé, étape à revoir]}} ; E = un état par décision, passé à scene(). */
+function finLab(id){const c=CH.find(x=>x.id===id);
+ /* défi d'entrée : consolidation réussie au premier essai → chapitre tenu pour connu */
+ if(c&&DEFI[c.b]===id&&!ST.rate[id]){const ch=CH.filter(x=>x.b===c.b&&x.id!==id);if(ch.some(x=>!ST.done[x.id])){ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
+ ST.fin[id]=1;saveST();if(c){check(c);connu(c)}toc();progress()}
+const seuil=t=>Math.ceil(t*.7-1e-9);
+function verdict(n,t,bravo){const r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1]:n>=seuil(t)?[r(U.assez),1]:[r(U.court),0]}
+function suite(id,X0,E){return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+ init:h=>{const X=X0(),R=$('.sc',h),n=X.pas.length,K=[...new Set(X.pas.map(q=>q.k))];let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
+   const b=fin?`<button type="button" data-r="re">${U.re}</button>`:fait?`<button type="button" class="pri" data-r="suite">${k===n-1?U.voir:U.suite}</button>`:ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   R.innerHTML=`${fin?'':`<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p>${E&&E[k]?scene(E[k]):''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===0;bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':U.non+' ')+p.w;cls=ok?'ok':'bad';d()});
+   $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
+  neuf();d()}}}
+/* « Votre premier tour, seul » : le tour 2 de la même partie, cinq décisions */
+const P0={energie:1,en:2,cp:2,sansG:0,main:['boon','wash']};
+const PS=[copie(P0,e=>{e.v=['fiche'];e.g=1}),copie(P0,e=>{e.v=['fiche','etat'];e.sansG=1;e.en=4}),copie(P0,e=>{e.v=['fiche','main','etat'];e.sansG=1;e.en=4;e.energie=4}),
+ copie(P0,e=>{e.v=['main'];e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}}),copie(P0,e=>{e.v=['main','etat'];e.energie=3;e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}})];
+LABS.ps=suite('premier-tour',()=>PARC.cs.ps,PS);
+const DEFI={1:'premier-tour'};
+
+/* ---------- affichage d'une étape ---------- */
+const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
+const FIGS={ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),main:()=>cartes(['boon','flash','bounty','wash']),flash:()=>cartes(['flash'])};
+function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
+function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
+ return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div><div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
+const OUV=new Set(),FERM=new Set();let DEPC;
+function toc(){let h='';if(DEPC===undefined){const f=CH.find(c=>!ST.done[c.id]),cc=CH.find(c=>c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
+ PARC.blocs.forEach((part,k)=>{const l=CH.filter(c=>c.b===k),dn=l.filter(c=>ST.done[c.id]).length,o=(k===DEPC&&!FERM.has(k))||OUV.has(k);
+  h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${k+1}. ${part}</span><span class="pn${dn===l.length?' ok':''}">${dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+  if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${j+1}</span><span>${c.t}</span>${ST.done[c.id]?`<span class="tick" aria-label="${U.termine}">✓</span>`:''}</a></li>`})});
+ (PARC.venir||[]).forEach((part,k)=>{h+=`<li class="part"><span class="venir"><span>${PARC.blocs.length+k+1}. ${part}</span><span class="pn">${U.bientot}</span></span></li>`});
+ $('#toclist').innerHTML=h;
+ $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
+ $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent=U.sommaireOn})}
+function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
+ $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace('{t}',NBC);
+ const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(Math.min(ch,NBC-3),NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1];
+ if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
+ const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
+ if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
+ if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
+ h+=brH(c.p);
+ if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+ if(c.lab)h+=`<div id="labhost">${LABS[c.lab].html()}</div>`;
+ if(c.q&&c.q.length)h+=`<h2>${U.quiz}</h2>${qBlock(c)}`;
+ h+=`<div id="donebox"></div><div id="connubox"></div>${DEFI[c.b]===c.id?`<p class="pause">${U.pause.replace('{b}',c.part)}</p>`:''}${!next&&(PARC.venir||[]).length?`<p class="chantier">${U.chantier}</p>`:''}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">${U.versAide} →</button>`}</div></section>`;
+ const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
+ $$('.q',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
+  b.classList.add(j===0?'right':'wrong');if(j===0){st.ok=true;if(st.picked.length===1)st.first=true}const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w;saveST();check(c)}));
+ $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+ check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
+/* une étape est terminée quand ses questions ont reçu leur bonne réponse, ou son exercice est allé au bout ; une étape sans question ni exercice se termine à la lecture */
+function check(c){const all=(c.q||[]).map((_,i)=>`${c.id}:q${i}`),ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length;
+ if(!ST.done[c.id]&&(c.lab?ST.fin[c.id]:ok===all.length)){ST.done[c.id]=1;saveST();toc();progress()}
+ const z=$('#donebox');if(z)z.innerHTML=ST.done[c.id]&&(c.lab||all.length)?`<div class="done-banner">${U.fait}</div>`:''}
+$('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?U.sommaireOff:U.sommaireOn};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+
+/* ---------- aide-mémoire, onglets, thème, démarrage ---------- */
+$('#aide').innerHTML=PARC.aide;
+function tab(t){$$('.lrmp-onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='tab-'+t));LS.set('si-tab',t);window.scrollTo(0,0)}
+$$('.lrmp-onglets button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const TH=['auto','dark','light'];let th=LS.get('si-theme','auto');
+const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);$('#theme').title=U.theme[th]};
+$('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('si-theme',th);applyTh()};applyTh();
+const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:ST.cur,false);
+if(!CH.some(c=>c.id===h0)){const t=LS.get('si-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
+/* recherche dans le tutoriel et l'aide-mémoire (commun/recherche.js) */
+window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.l}</p><ol>${(c.r||[]).map(x=>`<li>${x}</li>`).join('')}</ol>${(c.p||[]).map(x=>`<p><b>${U.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ aide:{racine:()=>$('#aide'),onglet:n=>tab(n==='aide'?'aide':'learn')}};
+})();
+</script>
+<!--COMMUN:recherche.js-->
+<!--COMMUN:soutien.js-->
+</body>
+</html>
