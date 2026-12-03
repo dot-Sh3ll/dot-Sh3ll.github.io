@@ -1,0 +1,291 @@
+# Questions du rappel « Avant de continuer » (Spirit Island), 03/12/2026. Une par étape d'arrivée, hors exercices et épreuve.
+# Chacune porte sur une étape lue 3 à 5 étapes plus tôt, sur une facette qu'aucune autre question ne pose.
+# Format : voir imperium.txt. Injecté par : python3 outils/site/rappels.py spirit-island
+
+@ croissance | ile
+Q: Deux terres de deux plateaux différents se touchent seulement par un coin. Sont-elles adjacentes ?
++ Oui : un coin suffit, même d'un plateau à l'autre
+- Non : il faut un bord commun
+- Seulement si elles sont sur le même plateau
+W: Deux terres sont adjacentes dès qu'elles se touchent, même par un coin, même d'un plateau à l'autre.
+q: Two lands on two different boards touch only at a corner. Are they adjacent?
++ Yes: a corner is enough, even across two boards
+- No: they need a shared edge
+- Only if they are on the same board
+w: Two lands are adjacent as soon as they touch, even at a corner, even across two boards.
+
+@ energie | esprit
+Q: Au début de la partie, où se trouvent vos jetons Présence qui ne sont pas sur l'île ?
++ Sur vos deux pistes, un par case, sauf la case la plus à gauche de chacune
+- Dans la réserve, à côté de votre plateau d'Esprit
+- Sur la piste Énergie seulement
+W: Le reste de votre Présence couvre les deux pistes, sauf la case la plus à gauche de chacune.
+q: At the start of the game, where are the Presence tokens that are not on the island?
++ On your two tracks, one per space, except the leftmost space of each
+- In the supply, next to your Spirit panel
+- On the Energy track only
+w: The rest of your Presence covers both tracks, except the leftmost space of each.
+
+@ carte | ile
+Q: Un Pouvoir vous propose de pousser une pièce vers l'Océan. Est-ce possible ?
++ Non : l'Océan n'est pas une terre, on n'y pose rien
+- Oui, si la terre de départ est côtière
+- Oui, mais la pièce est alors retirée du jeu
+W: L'Océan n'est pas une terre : rien n'y va jamais.
+q: A Power would have you Push a piece into the Ocean. Is that possible?
++ No: the Ocean is not a land, nothing is ever placed there
+- Yes, if the land it leaves is Coastal
+- Yes, but the piece is then removed from play
+w: The Ocean is not a land: nothing ever goes there.
+
+@ rapide-lent | croissance
+Q: Vous ajoutez une Présence à portée 1. Depuis où compte-t-on cette portée ?
++ Depuis une terre où vous avez déjà une Présence
+- Depuis le Marais de départ de votre Esprit
+- Depuis la piste d'où vous prenez le jeton
+W: La portée se compte depuis une terre où vous avez déjà une Présence.
+q: You add a Presence at range 1. Where is that range counted from?
++ From a land where you already have Presence
+- From your Spirit's starting Wetland
+- From the track you take the token from
+w: Range is counted from a land where you already have Presence.
+
+@ trois-cartes | energie
+Q: À la fin du tour, il vous reste 2 Énergies que vous n'avez pas dépensées. Que deviennent-elles ?
++ Vous les gardez pour le tour suivant
+- Elles sont perdues quand le Temps passe
+- Elles retournent sur votre piste Énergie
+W: L'Énergie non dépensée se garde d'un tour à l'autre.
+q: At the end of the turn, you have 2 unspent Energy left. What happens to it?
++ You keep it for next turn
+- It is lost when Time Passes
+- It goes back to your Energy track
+w: Unspent Energy carries over from turn to turn.
+
+@ explorer | rapide-lent
+Q: Vous renoncez à l'effet d'une carte que vous avez jouée et payée. Que gardez-vous ?
++ Ses éléments, mais pas l'Énergie payée
+- L'Énergie payée, qui vous est rendue
+- Rien : la carte n'est pas jouée
+W: Vous pouvez toujours renoncer à l'effet d'un Pouvoir : vous gardez ses éléments, l'Énergie n'est pas rendue.
+q: You skip the effect of a card you played and paid for. What do you keep?
++ Its Elements, but not the Energy you paid
+- The Energy you paid, which is given back
+- Nothing: the card does not count as played
+w: You may always skip a Power's effect: you keep its Elements, the Energy is not given back.
+
+@ construire | rapide-lent
+Q: Vous n'avez pas utilisé un Pouvoir Rapide pendant la phase des Pouvoirs Rapides. Pouvez-vous l'utiliser en phase des Pouvoirs Lents ?
++ Non : il est perdu pour ce tour
+- Oui : il attend la phase suivante
+- Oui, en payant 1 Énergie de plus
+W: Un Pouvoir Rapide s'utilise pendant la phase des Pouvoirs Rapides, ou pas du tout.
+q: You did not use a Fast Power during the Fast phase. Can you use it in the Slow phase?
++ No: it is lost for the turn
+- Yes: it waits for the next phase
+- Yes, by paying 1 more Energy
+w: A Fast Power is used in the Fast phase, or not at all.
+
+@ ravager | trois-cartes
+Q: Dans quel ordre les Envahisseurs agissent-ils pendant leur phase ?
++ Ravage, puis Construction, puis Exploration
+- Exploration, puis Construction, puis Ravage
+- Dans l'ordre que les joueurs choisissent
+W: La phase des Envahisseurs résout Ravage, Construction, Exploration, puis les cartes glissent vers la gauche.
+q: In what order do the Invaders act during their phase?
++ Ravage, then Build, then Explore
+- Explore, then Build, then Ravage
+- In whatever order the players choose
+w: The Invader phase resolves Ravage, Build, Explore, then the cards slide left.
+
+@ riposte | explorer
+Q: Exploration : une terre contient une Cité et touche aussi l'Océan. Combien d'Explorateurs y arrivent ?
++ Un seul
+- Deux : un par raison
+- Trois : la Cité compte pour 2
+W: Jamais plus de 1 Explorateur par terre, même si plusieurs raisons s'additionnent.
+q: Explore: a land holds a City and also touches the Ocean. How many Explorers arrive?
++ Just one
+- Two: one per reason
+- Three: the City counts double
+w: Never more than 1 Explorer per land, even if several reasons add up.
+
+@ desolation | construire
+Q: Construction dans une terre qui contient un Explorateur. Qu'advient-il de l'Explorateur ?
++ Il reste : le Village vient de la réserve, en plus
+- Il est remplacé par le Village
+- Il part explorer une terre voisine
+W: La nouvelle pièce vient de la réserve : rien n'est remplacé.
+q: Build in a land holding an Explorer. What happens to the Explorer?
++ It stays: the Town comes from the supply, in addition
+- It is replaced by the Town
+- It goes off to explore a neighbouring land
+w: The new piece comes from the supply: nothing is replaced.
+
+@ cascade | riposte
+Q: Les Envahisseurs ravagent une terre où vous avez 2 Présences, sans aucun Dahan. Que font vos Présences ?
++ Rien : la Présence ne riposte pas
+- Elles infligent 2 Dégâts chacune
+- Elles infligent 1 Dégât chacune
+W: Votre Présence ne riposte pas : les Envahisseurs n'attaquent pas les Esprits.
+q: The Invaders Ravage a land where you have 2 Presence and no Dahan. What does your Presence do?
++ Nothing: Presence does not fight back
+- 2 Damage each
+- 1 Damage each
+w: Your Presence does not fight back: the Invaders do not attack Spirits.
+
+@ ile-desolee | ravager
+Q: Ravage dans une terre avec un seul Explorateur et un Dahan. Que se passe-t-il, avant la riposte ?
++ 1 Dégât : pas de Désolation, le Dahan est seulement blessé
+- 1 Désolation, et le Dahan est détruit
+- Rien : un Explorateur seul ne ravage pas
+W: Il faut 2 Dégâts pour une Désolation et 2 pour détruire un Dahan ; 1 Dégât blesse seulement le Dahan.
+q: Ravage in a land with a single Explorer and one Dahan. What happens, before fighting back?
++ 1 Damage: no Blight, the Dahan is just Damaged
+- 1 Blight, and the Dahan is destroyed
+- Nothing: a lone Explorer does not Ravage
+w: It takes 2 Damage for a Blight and 2 to destroy a Dahan; 1 Damage only Damages the Dahan.
+
+@ degats | desolation
+Q: Les Désolations posées sur l'île à la mise en place détruisent-elles de la Présence ?
++ Non : ces effets ne valent qu'une fois la partie commencée
+- Oui, une Présence par Esprit dans la terre
+- Oui, et elles font cascade
+W: Les Désolations de la mise en place n'ont rien détruit : les effets valent une fois la partie commencée.
+q: Does the Blight placed on the island during setup destroy Presence?
++ No: these effects only apply once the game has begun
+- Yes, one Presence per Spirit in the land
+- Yes, and it cascades
+w: Setup Blight destroys nothing: the effects apply once the game has begun.
+
+@ defense | ile-desolee
+Q: Un Pouvoir vous fait Retirer une Désolation de l'île. Où va-t-elle ?
++ Sur l'emplacement Désolation du plateau Envahisseurs
+- Dans la boîte
+- Dans une terre adjacente
+W: Une Désolation retirée de l'île retourne sur l'emplacement Désolation.
+q: A Power has you Remove a Blight from the island. Where does it go?
++ Back on the Blight space of the Invader board
+- Into the box
+- Into an adjacent land
+w: A Blight removed from the island goes back to the Blight space.
+
+@ deplacer | ile-desolee
+Q: Partie avec une carte Désolation. Sa dernière Désolation est prise. Que faites-vous ?
++ Vous suivez la carte : soit vous perdez, soit vous la retournez sur sa face Île désolée
+- Vous perdez toujours
+- Vous regarnissez la carte avec la boîte
+W: Quand la carte Désolation est vide, on suit ce qu'elle dit : la défaite, ou la retourner sur sa face Île désolée.
+q: Game with a Blight card. Its last Blight is taken. What do you do?
++ You follow the card: either you lose, or you flip it to its Blighted Island side
+- You always lose
+- You refill the card from the box
+w: When the Blight card is empty, you follow what it says: defeat, or flip it to its Blighted Island side.
+
+@ portee | degats
+Q: Deux Pouvoirs infligent chacun 1 Dégât au même Village, dans le même tour. Que devient-il ?
++ Il est détruit : les Dégâts s'additionnent dans le tour
+- Il reste blessé : chaque Pouvoir compte à part
+- Il est détruit au tour suivant
+W: Les Dégâts de plusieurs Pouvoirs s'additionnent dans le même tour ; un Village a 2 de Santé.
+q: Two Powers each deal 1 Damage to the same Town, in the same turn. What happens to it?
++ It is destroyed: Damage adds up within the turn
+- It stays Damaged: each Power counts separately
+- It is destroyed next turn
+w: Damage from several Powers adds up within a turn; a Town has 2 Health.
+
+@ principes | defense
+Q: Une terre reçoit Défense 2, puis Défense 3 d'un autre Pouvoir. Quelle Défense a-t-elle ?
++ Défense 5 : elles s'additionnent
+- Défense 3 : la plus forte seulement
+- Défense 2 : la première posée
+W: Plusieurs Défenses dans la même terre s'additionnent.
+q: A land gets Defend 2, then Defend 3 from another Power. What Defend does it have?
++ Defend 5: they add up
+- Defend 3: only the strongest
+- Defend 2: the first one
+w: Several Defend effects in the same land add up.
+
+@ peur | deplacer
+Q: Un Pouvoir vous fait Rassembler 2 Dahan dans la terre ciblée. D'où peuvent-ils venir ?
++ Des terres adjacentes à la cible
+- De n'importe quelle terre à portée de votre Présence
+- De la réserve
+W: Rassembler fait venir des pièces dans la terre ciblée depuis des terres qui lui sont adjacentes.
+q: A Power has you Gather 2 Dahan into the target land. Where can they come from?
++ From lands adjacent to the target
+- From any land within range of your Presence
+- From the supply
+w: Gather brings pieces into the target land from lands adjacent to it.
+
+@ cartes-peur | principes
+Q: Un Pouvoir dit : « Les Envahisseurs ne construisent pas dans la terre ciblée. » Jusqu'à quand ?
++ Ce tour seulement
+- Jusqu'à la fin de la partie
+- Jusqu'à la prochaine Construction dans cette terre, quel que soit le tour
+W: Un effet qui ne change rien sur le plateau ne dure que ce tour.
+q: A Power says: “Invaders do not Build in target land.” For how long?
++ This turn only
+- Until the end of the game
+- Until the next Build in that land, whenever it comes
+w: An effect that changes nothing on the board lasts this turn only.
+
+@ terreur | portee
+Q: Vous avez 2 Présences dans le Désert 7. Est-ce un Site Sacré ?
++ Oui : un Site Sacré est une terre avec au moins deux de vos Présences
+- Non : seuls les Marais peuvent être des Sites Sacrés
+- Non : il en faut trois
+W: Un Site Sacré est une terre où vous avez au moins deux Présences ; pour la Rivière, une seule suffit dans un Marais.
+q: You have 2 Presence in Sands 7. Is it a Sacred Site?
++ Yes: a Sacred Site is a land with at least two of your Presence
+- No: only Wetlands can be Sacred Sites
+- No: it takes three
+w: A Sacred Site is a land where you have at least two Presence; for the River, one is enough in a Wetland.
+
+@ inne | cartes-peur
+Q: Vous avez gagné deux cartes Peur ce tour. Dans quel ordre les résolvez-vous ?
++ Dans l'ordre où vous les avez gagnées
+- Dans l'ordre que vous préférez
+- La plus récente d'abord
+W: Les cartes Peur gagnées se résolvent une à une, dans l'ordre où elles ont été gagnées.
+q: You earned two Fear cards this turn. In what order do you resolve them?
++ In the order you earned them
+- In whatever order you like
+- The most recent first
+w: Earned Fear cards are resolved one at a time, in the order they were earned.
+
+@ gagner-carte | terreur
+Q: Vous gagnez la dernière carte de la pioche Peur. Que se passe-t-il ?
++ Vous gagnez la partie, quel que soit l'état de l'île
+- Vous remélangez la défausse Peur
+- Le niveau de Terreur repasse à 1
+W: La dernière carte Peur gagnée découvre « Victoire » : c'est gagné.
+q: You earn the last card of the Fear deck. What happens?
++ You win the game, whatever the state of the island
+- You reshuffle the Fear discard
+- The Terror Level goes back to 1
+w: Earning the last Fear card reveals “Victory”: you win.
+
+@ recuperer | terreur
+Q: Une carte Peur gagnée découvre un séparateur de Terreur. Où le posez-vous ?
++ Sur le niveau de Terreur en cours
+- Sous la pioche Peur
+- Dans la défausse Peur
+W: Le séparateur découvert se pose sur le niveau de Terreur en cours : le nouveau niveau s'applique aussitôt.
+q: An earned Fear card reveals a Terror Level divider. Where do you put it?
++ Over the current Terror Level
+- Under the Fear deck
+- In the Fear discard
+w: The revealed divider goes over the current Terror Level: the new level applies at once.
+
+@ temps | inne
+Q: Vos éléments atteignent un seuil de votre pouvoir inné que vous préférez éviter. Que pouvez-vous faire ?
++ Faire comme si vous aviez moins d'éléments
+- Rien : un seuil atteint s'applique toujours
+- Défausser une carte pour perdre ses éléments
+W: Vous pouvez toujours faire comme si vous aviez moins d'éléments, pour éviter un seuil.
+q: Your Elements meet a threshold of your Innate Power that you would rather avoid. What can you do?
++ Act as if you had fewer Elements
+- Nothing: a threshold met always applies
+- Discard a card to lose its Elements
+w: You may always act as if you had fewer Elements, to avoid a threshold.

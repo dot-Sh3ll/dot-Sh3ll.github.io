@@ -91,6 +91,7 @@ details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.p
 .fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
 .leg{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.rappel{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;background:var(--surface)}.rappel-t{margin:0;font-weight:700}.rappel-p{margin:2px 0 8px;font-size:13.5px;color:var(--muted)}.rap-rev{margin-top:8px}.defi-b{display:flex;flex-wrap:wrap;gap:6px}.defi-b button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
 .defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
 .pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
 .chantier{font-size:14.5px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:18px 0 0}
@@ -193,11 +194,13 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const U=PARC.ui,TB=PARC.tb;
-const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e));
+const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e)));
 const ST=Object.assign({done:{},cur:CH[0].id,q:{},fin:{},rate:{},connu:{}},LS.get('si-tuto',{}));
 ['done','q','fin','rate','connu'].forEach(k=>ST[k]=ST[k]||{});if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;
+/* la reprise n'est jamais rouverte au chargement : on reprend à la première étape non terminée (sauvegarde inchangée avant la première navigation) */
+let CUR0=ST.cur;if((CH.find(c=>c.id===CUR0)||{}).hp)CUR0=(CH.find(c=>!c.hp&&!ST.done[c.id])||CH[0]).id;
 const saveST=()=>LS.set('si-tuto',ST);
-const NP=CH.length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
+const NP=CH.filter(c=>!c.hp).length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
 const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
 
@@ -268,7 +271,7 @@ function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div cla
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    if(fin&&O.libre&&!document.getElementById('ep-sout'))R.insertAdjacentHTML('beforeend','<div id="ep-sout" data-lrmp-soutien="epreuve"></div>');
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(O.libre){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok';finLab(id)}else if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
+    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(O.hp){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok'}else if(O.libre){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok';finLab(id)}else if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
   neuf();d()}}}
 /* « Votre premier tour » : le tour 2 de la même partie, cinq décisions */
 const P0={energie:1,en:2,cp:2,sansG:0,main:['boon','wash']};
@@ -297,6 +300,14 @@ LABS.c6=suite('peur-seule',()=>PARC.cs.c6,C6);
 /* épreuve finale : dix moments, terminée quel que soit le score */
 const EP=[{v:['fiche'],g:0,en:1,cp:1},{v:['fiche'],sansG:1,en:4,cp:1},{v:['main'],main:['resil','wash']},{},{},{},P6({gag:1}),{v:['jeu'],jeu:['inne']},{},{}];
 LABS.ep=suite('epreuve',()=>PARC.cs.ep,EP,{libre:1});
+/* « Vous avez déjà joué à ce jeu ? » : reprise (14 situations des consolidations, avec leurs dessins) et mini-quiz (6 questions d'étape) ; rien n'est enregistré */
+const CONS={ps:PS,c3:C3,c4:C4,c5:C5,c6:C6};
+const RPSEL=[['ps','cr'],['ps','pay'],['ps','vit'],['c3','rav'],['c3','con'],['c3','exp'],['c4','aj'],['c4','df'],['c5','por'],['c5','def'],['c5','pou'],['c6','gen'],['c6','niv'],['c6','vic']];
+const RP=()=>{const X=Object.assign({},PARC.rp,{pas:[],b:{}});RPSEL.forEach(([c,k])=>{const Y=PARC.cs[c],i=Y.pas.findIndex(p=>p.k===k);X.pas.push(Object.assign({},Y.pas[i],{k:c+'-'+k}));X.b[c+'-'+k]=Y.b[k]});return X};
+const RPE=RPSEL.map(([c,k])=>CONS[c][PARC.cs[c].pas.findIndex(p=>p.k===k)]);
+const AVSEL=['energie','rapide-lent','ravager','cascade','portee','cartes-peur'];
+const AV=()=>{const X=Object.assign({},PARC.av,{pas:[],b:{}});AVSEL.forEach(id=>{const c=CH.find(x=>x.id===id),q=c.q[0];X.pas.push({k:id,q:q.q,o:q.o,w:q.w});X.b[id]=[c.t,id]});return X};
+LABS.rp=suite('reprise',RP,RPE,{hp:1});LABS.av=suite('avant-de-jouer',AV,[],{hp:1});
 const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule',4:'agir-seul',5:'peur-seule'};
 
 /* ---------- affichage d'une étape ---------- */
@@ -306,22 +317,27 @@ function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.inv?envah({inv:x.inv}):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
 const OUV=new Set(),FERM=new Set();let DEPC;
-function toc(){let h='';if(DEPC===undefined){const f=CH.find(c=>!ST.done[c.id]),cc=CH.find(c=>c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
+let HPO=false;
+function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
  PARC.blocs.forEach((part,k)=>{const l=CH.filter(c=>c.b===k),dn=l.filter(c=>ST.done[c.id]).length,o=(k===DEPC&&!FERM.has(k))||OUV.has(k);
   h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${k+1}. ${part}</span><span class="pn${dn===l.length?' ok':''}">${dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
   if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${j+1}</span><span>${c.t}</span>${ST.done[c.id]?`<span class="tick" aria-label="${U.termine}">✓</span>`:''}</a></li>`})});
  (PARC.venir||[]).forEach((part,k)=>{h+=`<li class="part"><span class="venir"><span>${PARC.blocs.length+k+1}. ${part}</span><span class="pn">${U.bientot}</span></span></li>`});
  $('#toclist').innerHTML=h;
+ const ho=$('#toclist [data-hpo]');if(ho)ho.onclick=()=>{HPO=!HPO;toc()};
  $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent=U.sommaireOn})}
 function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
  $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace('{t}',NBC);
  const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(Math.min(ch,NBC-3),NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
-function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1];
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
  if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
  const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
- let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
  if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
+ if(c.id===CH[0].id)h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
+ const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
+  h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
  if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
  if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
  h+=brH(c.p);
@@ -331,7 +347,9 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  if(c.q&&c.q.length)h+=`<h2>${U.quiz}</h2>${qBlock(c)}`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${DEFI[c.b]===c.id?`<p class="pause">${U.pause.replace('{b}',c.part)}</p>`:''}${!next&&(PARC.venir||[]).length?`<p class="chantier">${U.chantier}</p>`:''}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">${U.versAide} →</button>`}</div></section>`;
  const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
- $$('.q',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
+ $$('.q.rap',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);b.classList.add(j===0?'right':'wrong');if(j===0)st.ok=true;
+  const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+PARC.rap[c.id].w;if(j){const rv=$('.rap-rev',q);if(rv)rv.hidden=false}saveST()}));
+ $$('.q:not(.rap)',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
   b.classList.add(j===0?'right':'wrong');if(j===0){st.ok=true;if(st.picked.length===1)st.first=true}const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w;saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
@@ -349,7 +367,7 @@ $$('.lrmp-onglets button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 const TH=['auto','dark','light'];let th=LS.get('si-theme','auto');
 const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);$('#theme').title=U.theme[th]};
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('si-theme',th);applyTh()};applyTh();
-const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:ST.cur,false);
+const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:CUR0,false);
 if(!CH.some(c=>c.id===h0)){const t=LS.get('si-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
 /* recherche dans le tutoriel et l'aide-mémoire (commun/recherche.js) */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),

@@ -8,7 +8,9 @@ const PARC={
 blocs:["Le cadre","Votre premier tour","Les Envahisseurs","Désolation et Présence","Agir sur l'île","Peur et Terreur","Grandir"],
 venir:[],
 pos:["Avant la partie","Phase des Esprits · Croissance","Phase des Esprits · Énergie et cartes","Phase des Esprits · Jouer des cartes","Phases des Pouvoirs Rapides et Lents","Un tour entier","Phase des Envahisseurs","Phase des Envahisseurs · Exploration","Phase des Envahisseurs · Construction","Phase des Envahisseurs · Ravage","Chaque fois qu'une Désolation est ajoutée","Phases des Pouvoirs · Résoudre un Pouvoir","Chaque fois que vous générez de la Peur","Phase des Envahisseurs · Peur","Phase des Esprits","Le Temps passe"],
-ui:{pos:"Où dans le tour",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
+ui:{
+ hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.",rapRev:"Revoir « {t} »",
+pos:"Où dans le tour",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
  etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitres terminés sur {t}",bientot:"bientôt",
  chantier:"",versAide:"Ouvrir l'aide-mémoire",
  sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
@@ -46,6 +48,10 @@ tb:{ocean:"OCÉAN",terr:{j:"Jungle",m:"Montagne",s:"Désert",w:"Marais"},terrN:{
   pull:{n:"Pull Beneath the Hungry Earth",c:1,v:"lent",r:"1 · n'importe quelle terre",e:"⚪ 🔵 ⚫",x:"Si votre Présence est là, 1 Peur et 1 Dégât. Si la terre ciblée est un Désert ou un Marais, 1 Dégât."},
   ward:{n:"Encompassing Ward",c:1,v:"rapide",r:"aucune · n'importe quel Esprit",e:"🟡 🔵 ⚫",x:"L'Esprit ciblé fournit Défense 2 dans chacune de ses terres."},
   inne:{n:"Inondation de masse",v:"innee",r:"1 depuis un Site Sacré · n'importe quelle terre",e:"Des seuils, pas un gain",x:"<b>🟡 🔵🔵 :</b> Repoussez 1 Explorateur / Village. <b>🟡🟡 🔵🔵🔵 :</b> à la place, 2 Dégâts, Repoussez jusqu'à 3 Explorateurs / Villages. <b>🟡🟡🟡 🔵🔵🔵🔵 ⚫ :</b> à la place, 2 Dégâts à chaque Envahisseur.<br><i>River's Domain : votre Présence dans un Marais compte comme un Site Sacré.</i>"}}},
+hp:[{id:"reprise",t:"Oui, et j'ai besoin de me rafraîchir la mémoire",l:"Quatorze situations tirées de tout le tutoriel, avec leurs dessins. Une erreur ? La ligne du bilan vous renvoie à l'étape à relire.",lab:"rp"},
+ {id:"avant-de-jouer",t:"Mini-quiz avant d'y rejouer",l:"Six questions pour vérifier que les règles qu'on oublie le plus sont bien là. Rien n'est enregistré.",lab:"av"}],
+rp:{t:"Parcours de reprise",h:"Quatorze situations, sans aide. Rien n'est enregistré : refaites-le quand vous voulez.",bravo:"Tout est revenu, sans faute. Bonne partie !",revoir:"Reprise terminée. Chaque ligne marquée ✗ ouvre l'étape à relire avant de jouer."},
+av:{t:"Six questions avant la partie",h:"Les règles les plus souvent oubliées. Rien n'est enregistré.",bravo:"Six sur six : vous êtes prêt. Bonne partie !",revoir:"Quiz terminé. Chaque ligne marquée ✗ ouvre l'étape à relire avant de jouer."},
 e:[
 {id:"role",b:0,pos:0,t:"Votre rôle, la victoire et les trois défaites",l:"Vous incarnez les Esprits d'une île. Des colons, les Envahisseurs, débarquent et la ravagent : ensemble, vous allez les chasser.",
  r:["<b>Un jeu coopératif.</b> Chaque joueur incarne un Esprit. Vous gagnez ou vous perdez tous ensemble. Dans chaque phase du tour, tout le monde joue en même temps, et vous pouvez vous parler librement : discutez de vos plans !",
@@ -345,3 +351,272 @@ aide:`<h1>Aide-mémoire</h1>
 <p><b>Exploration</b> : les terres qui contiennent un Village ou une Cité, ou adjacentes à un Village, à une Cité ou à l'Océan. <b>Construction</b> : les terres qui contiennent des Envahisseurs ; une Cité s'il y a plus de Villages que de Cités, sinon un Village.</p>
 `
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/spirit-island.txt, ne pas modifier ici */
+PARC.rap={
+"croissance": {
+"de": "ile",
+"q": "Deux terres de deux plateaux différents se touchent seulement par un coin. Sont-elles adjacentes ?",
+"o": [
+"Oui : un coin suffit, même d'un plateau à l'autre",
+"Non : il faut un bord commun",
+"Seulement si elles sont sur le même plateau"
+],
+"a": 0,
+"w": "Deux terres sont adjacentes dès qu'elles se touchent, même par un coin, même d'un plateau à l'autre."
+},
+"energie": {
+"de": "esprit",
+"q": "Au début de la partie, où se trouvent vos jetons Présence qui ne sont pas sur l'île ?",
+"o": [
+"Sur vos deux pistes, un par case, sauf la case la plus à gauche de chacune",
+"Dans la réserve, à côté de votre plateau d'Esprit",
+"Sur la piste Énergie seulement"
+],
+"a": 0,
+"w": "Le reste de votre Présence couvre les deux pistes, sauf la case la plus à gauche de chacune."
+},
+"carte": {
+"de": "ile",
+"q": "Un Pouvoir vous propose de pousser une pièce vers l'Océan. Est-ce possible ?",
+"o": [
+"Non : l'Océan n'est pas une terre, on n'y pose rien",
+"Oui, si la terre de départ est côtière",
+"Oui, mais la pièce est alors retirée du jeu"
+],
+"a": 0,
+"w": "L'Océan n'est pas une terre : rien n'y va jamais."
+},
+"rapide-lent": {
+"de": "croissance",
+"q": "Vous ajoutez une Présence à portée 1. Depuis où compte-t-on cette portée ?",
+"o": [
+"Depuis une terre où vous avez déjà une Présence",
+"Depuis le Marais de départ de votre Esprit",
+"Depuis la piste d'où vous prenez le jeton"
+],
+"a": 0,
+"w": "La portée se compte depuis une terre où vous avez déjà une Présence."
+},
+"trois-cartes": {
+"de": "energie",
+"q": "À la fin du tour, il vous reste 2 Énergies que vous n'avez pas dépensées. Que deviennent-elles ?",
+"o": [
+"Vous les gardez pour le tour suivant",
+"Elles sont perdues quand le Temps passe",
+"Elles retournent sur votre piste Énergie"
+],
+"a": 0,
+"w": "L'Énergie non dépensée se garde d'un tour à l'autre."
+},
+"explorer": {
+"de": "rapide-lent",
+"q": "Vous renoncez à l'effet d'une carte que vous avez jouée et payée. Que gardez-vous ?",
+"o": [
+"Ses éléments, mais pas l'Énergie payée",
+"L'Énergie payée, qui vous est rendue",
+"Rien : la carte n'est pas jouée"
+],
+"a": 0,
+"w": "Vous pouvez toujours renoncer à l'effet d'un Pouvoir : vous gardez ses éléments, l'Énergie n'est pas rendue."
+},
+"construire": {
+"de": "rapide-lent",
+"q": "Vous n'avez pas utilisé un Pouvoir Rapide pendant la phase des Pouvoirs Rapides. Pouvez-vous l'utiliser en phase des Pouvoirs Lents ?",
+"o": [
+"Non : il est perdu pour ce tour",
+"Oui : il attend la phase suivante",
+"Oui, en payant 1 Énergie de plus"
+],
+"a": 0,
+"w": "Un Pouvoir Rapide s'utilise pendant la phase des Pouvoirs Rapides, ou pas du tout."
+},
+"ravager": {
+"de": "trois-cartes",
+"q": "Dans quel ordre les Envahisseurs agissent-ils pendant leur phase ?",
+"o": [
+"Ravage, puis Construction, puis Exploration",
+"Exploration, puis Construction, puis Ravage",
+"Dans l'ordre que les joueurs choisissent"
+],
+"a": 0,
+"w": "La phase des Envahisseurs résout Ravage, Construction, Exploration, puis les cartes glissent vers la gauche."
+},
+"riposte": {
+"de": "explorer",
+"q": "Exploration : une terre contient une Cité et touche aussi l'Océan. Combien d'Explorateurs y arrivent ?",
+"o": [
+"Un seul",
+"Deux : un par raison",
+"Trois : la Cité compte pour 2"
+],
+"a": 0,
+"w": "Jamais plus de 1 Explorateur par terre, même si plusieurs raisons s'additionnent."
+},
+"desolation": {
+"de": "construire",
+"q": "Construction dans une terre qui contient un Explorateur. Qu'advient-il de l'Explorateur ?",
+"o": [
+"Il reste : le Village vient de la réserve, en plus",
+"Il est remplacé par le Village",
+"Il part explorer une terre voisine"
+],
+"a": 0,
+"w": "La nouvelle pièce vient de la réserve : rien n'est remplacé."
+},
+"cascade": {
+"de": "riposte",
+"q": "Les Envahisseurs ravagent une terre où vous avez 2 Présences, sans aucun Dahan. Que font vos Présences ?",
+"o": [
+"Rien : la Présence ne riposte pas",
+"Elles infligent 2 Dégâts chacune",
+"Elles infligent 1 Dégât chacune"
+],
+"a": 0,
+"w": "Votre Présence ne riposte pas : les Envahisseurs n'attaquent pas les Esprits."
+},
+"ile-desolee": {
+"de": "ravager",
+"q": "Ravage dans une terre avec un seul Explorateur et un Dahan. Que se passe-t-il, avant la riposte ?",
+"o": [
+"1 Dégât : pas de Désolation, le Dahan est seulement blessé",
+"1 Désolation, et le Dahan est détruit",
+"Rien : un Explorateur seul ne ravage pas"
+],
+"a": 0,
+"w": "Il faut 2 Dégâts pour une Désolation et 2 pour détruire un Dahan ; 1 Dégât blesse seulement le Dahan."
+},
+"degats": {
+"de": "desolation",
+"q": "Les Désolations posées sur l'île à la mise en place détruisent-elles de la Présence ?",
+"o": [
+"Non : ces effets ne valent qu'une fois la partie commencée",
+"Oui, une Présence par Esprit dans la terre",
+"Oui, et elles font cascade"
+],
+"a": 0,
+"w": "Les Désolations de la mise en place n'ont rien détruit : les effets valent une fois la partie commencée."
+},
+"defense": {
+"de": "ile-desolee",
+"q": "Un Pouvoir vous fait Retirer une Désolation de l'île. Où va-t-elle ?",
+"o": [
+"Sur l'emplacement Désolation du plateau Envahisseurs",
+"Dans la boîte",
+"Dans une terre adjacente"
+],
+"a": 0,
+"w": "Une Désolation retirée de l'île retourne sur l'emplacement Désolation."
+},
+"deplacer": {
+"de": "ile-desolee",
+"q": "Partie avec une carte Désolation. Sa dernière Désolation est prise. Que faites-vous ?",
+"o": [
+"Vous suivez la carte : soit vous perdez, soit vous la retournez sur sa face Île désolée",
+"Vous perdez toujours",
+"Vous regarnissez la carte avec la boîte"
+],
+"a": 0,
+"w": "Quand la carte Désolation est vide, on suit ce qu'elle dit : la défaite, ou la retourner sur sa face Île désolée."
+},
+"portee": {
+"de": "degats",
+"q": "Deux Pouvoirs infligent chacun 1 Dégât au même Village, dans le même tour. Que devient-il ?",
+"o": [
+"Il est détruit : les Dégâts s'additionnent dans le tour",
+"Il reste blessé : chaque Pouvoir compte à part",
+"Il est détruit au tour suivant"
+],
+"a": 0,
+"w": "Les Dégâts de plusieurs Pouvoirs s'additionnent dans le même tour ; un Village a 2 de Santé."
+},
+"principes": {
+"de": "defense",
+"q": "Une terre reçoit Défense 2, puis Défense 3 d'un autre Pouvoir. Quelle Défense a-t-elle ?",
+"o": [
+"Défense 5 : elles s'additionnent",
+"Défense 3 : la plus forte seulement",
+"Défense 2 : la première posée"
+],
+"a": 0,
+"w": "Plusieurs Défenses dans la même terre s'additionnent."
+},
+"peur": {
+"de": "deplacer",
+"q": "Un Pouvoir vous fait Rassembler 2 Dahan dans la terre ciblée. D'où peuvent-ils venir ?",
+"o": [
+"Des terres adjacentes à la cible",
+"De n'importe quelle terre à portée de votre Présence",
+"De la réserve"
+],
+"a": 0,
+"w": "Rassembler fait venir des pièces dans la terre ciblée depuis des terres qui lui sont adjacentes."
+},
+"cartes-peur": {
+"de": "principes",
+"q": "Un Pouvoir dit : « Les Envahisseurs ne construisent pas dans la terre ciblée. » Jusqu'à quand ?",
+"o": [
+"Ce tour seulement",
+"Jusqu'à la fin de la partie",
+"Jusqu'à la prochaine Construction dans cette terre, quel que soit le tour"
+],
+"a": 0,
+"w": "Un effet qui ne change rien sur le plateau ne dure que ce tour."
+},
+"terreur": {
+"de": "portee",
+"q": "Vous avez 2 Présences dans le Désert 7. Est-ce un Site Sacré ?",
+"o": [
+"Oui : un Site Sacré est une terre avec au moins deux de vos Présences",
+"Non : seuls les Marais peuvent être des Sites Sacrés",
+"Non : il en faut trois"
+],
+"a": 0,
+"w": "Un Site Sacré est une terre où vous avez au moins deux Présences ; pour la Rivière, une seule suffit dans un Marais."
+},
+"inne": {
+"de": "cartes-peur",
+"q": "Vous avez gagné deux cartes Peur ce tour. Dans quel ordre les résolvez-vous ?",
+"o": [
+"Dans l'ordre où vous les avez gagnées",
+"Dans l'ordre que vous préférez",
+"La plus récente d'abord"
+],
+"a": 0,
+"w": "Les cartes Peur gagnées se résolvent une à une, dans l'ordre où elles ont été gagnées."
+},
+"gagner-carte": {
+"de": "terreur",
+"q": "Vous gagnez la dernière carte de la pioche Peur. Que se passe-t-il ?",
+"o": [
+"Vous gagnez la partie, quel que soit l'état de l'île",
+"Vous remélangez la défausse Peur",
+"Le niveau de Terreur repasse à 1"
+],
+"a": 0,
+"w": "La dernière carte Peur gagnée découvre « Victoire » : c'est gagné."
+},
+"recuperer": {
+"de": "terreur",
+"q": "Une carte Peur gagnée découvre un séparateur de Terreur. Où le posez-vous ?",
+"o": [
+"Sur le niveau de Terreur en cours",
+"Sous la pioche Peur",
+"Dans la défausse Peur"
+],
+"a": 0,
+"w": "Le séparateur découvert se pose sur le niveau de Terreur en cours : le nouveau niveau s'applique aussitôt."
+},
+"temps": {
+"de": "inne",
+"q": "Vos éléments atteignent un seuil de votre pouvoir inné que vous préférez éviter. Que pouvez-vous faire ?",
+"o": [
+"Faire comme si vous aviez moins d'éléments",
+"Rien : un seuil atteint s'applique toujours",
+"Défausser une carte pour perdre ses éléments"
+],
+"a": 0,
+"w": "Vous pouvez toujours faire comme si vous aviez moins d'éléments, pour éviter un seuil."
+}
+};
+/*/rap*/

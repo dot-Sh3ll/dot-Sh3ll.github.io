@@ -12,7 +12,7 @@ usage (depuis la racine du dépôt) : python3 outils/site/rappels.py [appli …]
 import json, re, sys, pathlib
 
 RACINE = pathlib.Path('outils')
-APPLIS = ['imperium', 'nemesis', 'mage-knight', 'puerto-rico']
+APPLIS = ['imperium', 'nemesis', 'mage-knight', 'puerto-rico', 'spirit-island']
 
 
 def lire(appli):
@@ -44,6 +44,8 @@ def lire(appli):
 def etapes(appli):
     s = (RACINE / appli / 'page.html').read_text(encoding='utf-8')
     m = re.search(r'const STEPS=\[(.*?)\];', s, re.S)
+    if not m:  # Spirit Island : les étapes sont dans PARC.e de contenu/fr/parcours.js
+        return set(re.findall(r'\{id:"([^"]+)"', (RACINE / appli / 'contenu' / 'fr' / 'parcours.js').read_text(encoding='utf-8')))
     return set(re.findall(r"\{id:'([^']+)'", m.group(1)))
 
 

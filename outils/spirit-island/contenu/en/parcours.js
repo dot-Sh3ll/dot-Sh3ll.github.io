@@ -4,7 +4,9 @@ const PARC={
 blocs:["The frame","Your first turn","The Invaders","Blight and Presence","Acting on the island","Fear and Terror","Growing"],
 venir:[],
 pos:["Before the game","Spirit phase · Growth","Spirit phase · Energy and cards","Spirit phase · Play cards","Fast and Slow Power phases","A whole turn","Invader phase","Invader phase · Explore","Invader phase · Build","Invader phase · Ravage","Whenever a Blight is added","Power phases · Resolving a Power","Whenever you generate Fear","Invader phase · Fear","Spirit phase","Time Passes"],
-ui:{pos:"Where in the turn",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
+ui:{
+ hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Go back to “{t}”",
+pos:"Where in the turn",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapters finished out of {t}",bientot:"soon",
  chantier:"",versAide:"Open the reference sheet",
  sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
@@ -42,6 +44,10 @@ tb:{ocean:"OCEAN",terr:{j:"Jungle",m:"Mountain",s:"Sands",w:"Wetland"},terrN:{j:
   pull:{n:"Pull Beneath the Hungry Earth",c:1,v:"lent",r:"1 · any land",e:"⚪ 🔵 ⚫",x:"If your Presence is present, 1 Fear and 1 Damage. If target land is Sands or Wetland, 1 Damage."},
   ward:{n:"Encompassing Ward",c:1,v:"rapide",r:"none · any Spirit",e:"🟡 🔵 ⚫",x:"Target Spirit provides Defend 2 in each of its lands."},
   inne:{n:"Massive Flooding",v:"innee",r:"1 from a Sacred Site · any land",e:"Thresholds, not gained",x:"<b>🟡 🔵🔵:</b> Push 1 Explorer / Town. <b>🟡🟡 🔵🔵🔵:</b> instead, 2 Damage, Push up to 3 Explorers / Towns. <b>🟡🟡🟡 🔵🔵🔵🔵 ⚫:</b> instead, 2 Damage to each Invader.<br><i>River's Domain: your Presence in Wetlands counts as a Sacred Site.</i>"}}},
+hp:[{id:"reprise",t:"Yes, and I need a refresher",l:"Fourteen situations drawn from the whole tutorial, with their drawings. A mistake? The summary line sends you back to the step to reread.",lab:"rp"},
+ {id:"avant-de-jouer",t:"Mini-quiz before you play again",l:"Six questions to check that the most often forgotten rules are still there. Nothing is saved.",lab:"av"}],
+rp:{t:"Refresher course",h:"Fourteen situations, unaided. Nothing is saved: do it again whenever you like.",bravo:"It all came back, without a mistake. Enjoy your game!",revoir:"Refresher finished. Each line marked ✗ opens the step to reread before you play."},
+av:{t:"Six questions before the game",h:"The rules most often forgotten. Nothing is saved.",bravo:"Six out of six: you are ready. Enjoy your game!",revoir:"Quiz finished. Each line marked ✗ opens the step to reread before you play."},
 e:[
 {id:"role",b:0,pos:0,t:"Your role, victory and the three defeats",l:"You play the Spirits of an island. Settlers, the Invaders, land on it and ravage it: together, you will drive them off.",
  r:["<b>A cooperative game.</b> Every player is a Spirit. You win or lose together. Within each phase of the turn, everyone plays at the same time, and you may talk freely: share your plans!",
@@ -341,3 +347,272 @@ aide:`<h1>Reference sheet</h1>
 <p><b>Explore</b>: lands holding a Town or a City, or adjacent to a Town, a City or the Ocean. <b>Build</b>: lands holding Invaders; a City if more Towns than Cities, otherwise a Town.</p>
 `
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/spirit-island.txt, ne pas modifier ici */
+PARC.rap={
+"croissance": {
+"de": "ile",
+"q": "Two lands on two different boards touch only at a corner. Are they adjacent?",
+"o": [
+"Yes: a corner is enough, even across two boards",
+"No: they need a shared edge",
+"Only if they are on the same board"
+],
+"a": 0,
+"w": "Two lands are adjacent as soon as they touch, even at a corner, even across two boards."
+},
+"energie": {
+"de": "esprit",
+"q": "At the start of the game, where are the Presence tokens that are not on the island?",
+"o": [
+"On your two tracks, one per space, except the leftmost space of each",
+"In the supply, next to your Spirit panel",
+"On the Energy track only"
+],
+"a": 0,
+"w": "The rest of your Presence covers both tracks, except the leftmost space of each."
+},
+"carte": {
+"de": "ile",
+"q": "A Power would have you Push a piece into the Ocean. Is that possible?",
+"o": [
+"No: the Ocean is not a land, nothing is ever placed there",
+"Yes, if the land it leaves is Coastal",
+"Yes, but the piece is then removed from play"
+],
+"a": 0,
+"w": "The Ocean is not a land: nothing ever goes there."
+},
+"rapide-lent": {
+"de": "croissance",
+"q": "You add a Presence at range 1. Where is that range counted from?",
+"o": [
+"From a land where you already have Presence",
+"From your Spirit's starting Wetland",
+"From the track you take the token from"
+],
+"a": 0,
+"w": "Range is counted from a land where you already have Presence."
+},
+"trois-cartes": {
+"de": "energie",
+"q": "At the end of the turn, you have 2 unspent Energy left. What happens to it?",
+"o": [
+"You keep it for next turn",
+"It is lost when Time Passes",
+"It goes back to your Energy track"
+],
+"a": 0,
+"w": "Unspent Energy carries over from turn to turn."
+},
+"explorer": {
+"de": "rapide-lent",
+"q": "You skip the effect of a card you played and paid for. What do you keep?",
+"o": [
+"Its Elements, but not the Energy you paid",
+"The Energy you paid, which is given back",
+"Nothing: the card does not count as played"
+],
+"a": 0,
+"w": "You may always skip a Power's effect: you keep its Elements, the Energy is not given back."
+},
+"construire": {
+"de": "rapide-lent",
+"q": "You did not use a Fast Power during the Fast phase. Can you use it in the Slow phase?",
+"o": [
+"No: it is lost for the turn",
+"Yes: it waits for the next phase",
+"Yes, by paying 1 more Energy"
+],
+"a": 0,
+"w": "A Fast Power is used in the Fast phase, or not at all."
+},
+"ravager": {
+"de": "trois-cartes",
+"q": "In what order do the Invaders act during their phase?",
+"o": [
+"Ravage, then Build, then Explore",
+"Explore, then Build, then Ravage",
+"In whatever order the players choose"
+],
+"a": 0,
+"w": "The Invader phase resolves Ravage, Build, Explore, then the cards slide left."
+},
+"riposte": {
+"de": "explorer",
+"q": "Explore: a land holds a City and also touches the Ocean. How many Explorers arrive?",
+"o": [
+"Just one",
+"Two: one per reason",
+"Three: the City counts double"
+],
+"a": 0,
+"w": "Never more than 1 Explorer per land, even if several reasons add up."
+},
+"desolation": {
+"de": "construire",
+"q": "Build in a land holding an Explorer. What happens to the Explorer?",
+"o": [
+"It stays: the Town comes from the supply, in addition",
+"It is replaced by the Town",
+"It goes off to explore a neighbouring land"
+],
+"a": 0,
+"w": "The new piece comes from the supply: nothing is replaced."
+},
+"cascade": {
+"de": "riposte",
+"q": "The Invaders Ravage a land where you have 2 Presence and no Dahan. What does your Presence do?",
+"o": [
+"Nothing: Presence does not fight back",
+"2 Damage each",
+"1 Damage each"
+],
+"a": 0,
+"w": "Your Presence does not fight back: the Invaders do not attack Spirits."
+},
+"ile-desolee": {
+"de": "ravager",
+"q": "Ravage in a land with a single Explorer and one Dahan. What happens, before fighting back?",
+"o": [
+"1 Damage: no Blight, the Dahan is just Damaged",
+"1 Blight, and the Dahan is destroyed",
+"Nothing: a lone Explorer does not Ravage"
+],
+"a": 0,
+"w": "It takes 2 Damage for a Blight and 2 to destroy a Dahan; 1 Damage only Damages the Dahan."
+},
+"degats": {
+"de": "desolation",
+"q": "Does the Blight placed on the island during setup destroy Presence?",
+"o": [
+"No: these effects only apply once the game has begun",
+"Yes, one Presence per Spirit in the land",
+"Yes, and it cascades"
+],
+"a": 0,
+"w": "Setup Blight destroys nothing: the effects apply once the game has begun."
+},
+"defense": {
+"de": "ile-desolee",
+"q": "A Power has you Remove a Blight from the island. Where does it go?",
+"o": [
+"Back on the Blight space of the Invader board",
+"Into the box",
+"Into an adjacent land"
+],
+"a": 0,
+"w": "A Blight removed from the island goes back to the Blight space."
+},
+"deplacer": {
+"de": "ile-desolee",
+"q": "Game with a Blight card. Its last Blight is taken. What do you do?",
+"o": [
+"You follow the card: either you lose, or you flip it to its Blighted Island side",
+"You always lose",
+"You refill the card from the box"
+],
+"a": 0,
+"w": "When the Blight card is empty, you follow what it says: defeat, or flip it to its Blighted Island side."
+},
+"portee": {
+"de": "degats",
+"q": "Two Powers each deal 1 Damage to the same Town, in the same turn. What happens to it?",
+"o": [
+"It is destroyed: Damage adds up within the turn",
+"It stays Damaged: each Power counts separately",
+"It is destroyed next turn"
+],
+"a": 0,
+"w": "Damage from several Powers adds up within a turn; a Town has 2 Health."
+},
+"principes": {
+"de": "defense",
+"q": "A land gets Defend 2, then Defend 3 from another Power. What Defend does it have?",
+"o": [
+"Defend 5: they add up",
+"Defend 3: only the strongest",
+"Defend 2: the first one"
+],
+"a": 0,
+"w": "Several Defend effects in the same land add up."
+},
+"peur": {
+"de": "deplacer",
+"q": "A Power has you Gather 2 Dahan into the target land. Where can they come from?",
+"o": [
+"From lands adjacent to the target",
+"From any land within range of your Presence",
+"From the supply"
+],
+"a": 0,
+"w": "Gather brings pieces into the target land from lands adjacent to it."
+},
+"cartes-peur": {
+"de": "principes",
+"q": "A Power says: “Invaders do not Build in target land.” For how long?",
+"o": [
+"This turn only",
+"Until the end of the game",
+"Until the next Build in that land, whenever it comes"
+],
+"a": 0,
+"w": "An effect that changes nothing on the board lasts this turn only."
+},
+"terreur": {
+"de": "portee",
+"q": "You have 2 Presence in Sands 7. Is it a Sacred Site?",
+"o": [
+"Yes: a Sacred Site is a land with at least two of your Presence",
+"No: only Wetlands can be Sacred Sites",
+"No: it takes three"
+],
+"a": 0,
+"w": "A Sacred Site is a land where you have at least two Presence; for the River, one is enough in a Wetland."
+},
+"inne": {
+"de": "cartes-peur",
+"q": "You earned two Fear cards this turn. In what order do you resolve them?",
+"o": [
+"In the order you earned them",
+"In whatever order you like",
+"The most recent first"
+],
+"a": 0,
+"w": "Earned Fear cards are resolved one at a time, in the order they were earned."
+},
+"gagner-carte": {
+"de": "terreur",
+"q": "You earn the last card of the Fear deck. What happens?",
+"o": [
+"You win the game, whatever the state of the island",
+"You reshuffle the Fear discard",
+"The Terror Level goes back to 1"
+],
+"a": 0,
+"w": "Earning the last Fear card reveals “Victory”: you win."
+},
+"recuperer": {
+"de": "terreur",
+"q": "An earned Fear card reveals a Terror Level divider. Where do you put it?",
+"o": [
+"Over the current Terror Level",
+"Under the Fear deck",
+"In the Fear discard"
+],
+"a": 0,
+"w": "The revealed divider goes over the current Terror Level: the new level applies at once."
+},
+"temps": {
+"de": "inne",
+"q": "Your Elements meet a threshold of your Innate Power that you would rather avoid. What can you do?",
+"o": [
+"Act as if you had fewer Elements",
+"Nothing: a threshold met always applies",
+"Discard a card to lose its Elements"
+],
+"a": 0,
+"w": "You may always act as if you had fewer Elements, to avoid a threshold."
+}
+};
+/*/rap*/
