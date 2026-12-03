@@ -153,6 +153,12 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .piste{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0;font-size:13.5px}.piste>b{flex:0 0 100%;font-weight:600;color:var(--muted)}
 .rond{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--accent);background:var(--surface);line-height:1;text-align:center}
 .rond.c{border-style:dashed;border-color:var(--line);background:var(--sunk);color:var(--muted);font-weight:400}.rond.h{background:var(--accent);color:var(--accent-ink)}.rond.l{font-size:9px}
+.mj-sit{margin:0 0 10px;line-height:1.5}
+.mj-ph{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:0 0 10px;font-size:12.5px}.mj-ph li{margin:0;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.mj-ph li.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.mj .fig{margin:0}.mj-q{margin:12px 0 6px;font-weight:700}.mj-b{margin:8px 0 14px}.mj-b>span{font-weight:600}.mj-n{min-width:40px;padding:7px 0;font-weight:700}.mj-re{margin-left:auto}
+.mj .out{margin:10px 0 0}.mj .out.ok{background:var(--ok-soft);color:color-mix(in srgb,var(--ok) 78%,var(--ink))}.mj .out.bad{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
+button.cr.clic{cursor:pointer;text-align:left;border:1px solid var(--line);border-left:3px solid var(--terra);border-radius:7px;padding:6px 10px;background:var(--surface);color:var(--ink)}button.cr.clic:hover{border-color:var(--accent)}
+.cj>button{margin-top:6px}
 .etat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}.etat span{background:var(--sunk);border-radius:999px;padding:2px 10px}.etat b{font-weight:700}
 .inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.inv div{border:1px dashed var(--line);border-radius:7px;padding:5px 8px;font-size:13.5px;min-height:52px}.inv b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.inv .plein{border-style:solid;background:var(--sunk);font-weight:600}
 /* île */
@@ -569,7 +575,7 @@ e:[
  q:[{q:"Two players. You played Flash Floods, a Fast card, to destroy an Explorer in land 4. But the other Spirit has just removed it. Fast phase: what can you do with your card?",
   o:["Aim it at another land in range: the target is only chosen now.","Nothing: its target was set when you played it.","Keep it for the Slow phase, after the Invaders have Explored."],
   w:"The target is chosen when the Power resolves, so any land in range will do. But a Fast Power is used in the Fast phase, or not at all."}]},
-{id:"premier-tour",b:1,pos:5,t:"Over to you: your first turn",l:"Your turn! Nothing new here: it is the turn after the one you watched, and this time, you decide.",lab:"ps"},
+{id:"premier-tour",b:1,pos:5,t:"Over to you: your first turn",l:"Your turn! Nothing new here: the same game starts again, and this time, you decide. Nothing tells you what to choose: each move is checked against the rule.",lab:"ps"},
 {id:"trois-cartes",b:2,pos:6,t:"Three cards that slide",l:"Good news: the Invaders decide nothing. Three cards say where they will act, and you can read them in advance to plan your answer.",
  r:["The Invader board has three spaces: <b>Ravage, Build, Explore</b>. Each one acts only in the lands of the terrain shown on its card. At the start of the game, some spaces are still empty: no card, no action.",
     "Every Invader phase resolves them in that order. For Explore, a new card is turned up from the Invader deck.",
@@ -748,6 +754,31 @@ tm:{t:"One turn, moment by moment",h:"Solo game, board A, River Surges in Sunlig
   ["Slow Powers", "River's Bounty is a Slow Power: it resolves now, once the Invader phase is over. Here, you target land 7, since you have a Presence there: this Power has range 0, it acts on the spot. The land already holds 2 Dahan, so you add 1 Dahan and gain 1 Energy. Your innate Power, Massive Flooding, is Slow too. It works by thresholds: its effect depends on how many elements you gathered from the cards you played. With 🟡🟡 🔵🔵, its first threshold, 🟡 🔵🔵, is met: from Wetland 5, which counts as a Sacred Site for this Spirit (you will see later what that is), it Pushes the Town out of land 7 into land 8."],
   ["Time Passes", "The two cards you played go to your discard pile. All leftover Damage is cleared. You keep your 1 Energy."],
   ["Next turn · Ravage","The Sands card is now on the Ravage space. In land 7, the lone Explorer deals 1 Damage. It takes 2 to add a Blight to the land and 2 to destroy a Dahan: the land holds, one Dahan is only Damaged. Then the 3 Dahan fight back, 2 Damage each: the Explorer is destroyed. Land 4 has no Invader: no Ravage there."]]},
+mj:{ph:["Spirit phase","Fast Powers","Invaders","Slow Powers","Time Passes"],terre:"Land",pEn:"Energy track",pCp:"Card Plays track",cj:"Cards played: {n} of {m}",
+ jouer:"Play",util:"Use",utilisee:"Used",nonJ:"Not played",annuler:"Cancel",reussi:"Done",aRefaire:"Try again",
+ ps:{t:"Over to you: your first turn",
+  sit:"A new game begins, with the same setup: your Presence is in land 5, and the Invaders are about to Build in the Sands, so in lands 4 and 7. <b>Your goal this turn: stop the Build in land 7, and add a Dahan there.</b>",
+  note:"To keep to the essentials, this exercise leaves your innate Power aside.",
+  qCr:"Choose a Growth option.",qPiste:"Presence {n} of {t}: which track do you take it from?",qPiste1:"Which track do you take the Presence from?",qTerre:"Which land do you place it in?",qCible:"{c}: choose a target in range.",
+  bRap:"Go to Fast Powers",bInv:"Go to the Invader phase",bLent:"Go to Slow Powers",bFin:"End the turn",
+  opt1:"Your discard pile is empty: no card to Reclaim. You gain a Power Card (chapter 7 will tell you how to choose it; it is not shown here) and 1 Energy.",
+  opt3:"You gain a Power Card: chapter 7 will tell you how to choose it; it is not shown here.",
+  horsP:"Land {n} is out of range. Range is counted from a land where you already have a Presence: here, within {p} land{s}.",
+  pose:"Presence placed in land {n}.",gain:"You gain {n} Energy: the highest uncovered number of your Energy track.",
+  lim:"Your Card Plays track shows {m}: you play no more cards this turn, even with Energy left.",
+  pasE:"{c} costs {k} Energy and you have {e}. Each card is paid for when it is played.",joue:"{c} is played, and paid for at once.",
+  lentTot:"{c} is a Slow Power: it resolves after the Invader phase.",rapTard:"{c} is a Fast Power: you use it during the Fast phase, or not at all this turn.",
+  horsC:"Land {n} is out of range of {c}. Range 1: the target is within 1 land of a land where you have a Presence.",horsC0:"Land {n} is out of range of {c}. Range 0: the target is a land where you have a Presence.",
+  boon:"{c} targets you: you gain 1 Energy.",flashX:"Flash Floods deals 1 Damage in land {n}: the Explorer, who has 1 Health, is destroyed.",flash0:"Flash Floods destroys nothing in land {n}.",
+  con2:"Build in the Sands: a Town is added in land 4 and in land 7.",con1:"Build in the Sands: a Town is added in land {n}.",conVide:"Land {n} has no Invader left: nothing is built there.",
+  exp:"Explore: the card turned up shows Mountain, an Explorer lands in lands 1 and 6.",
+  bounty:"River's Bounty resolves in land {n}.",bRas:"You Gather {g} Dahan there.",bPlus:"The land holds at least 2 Dahan: you add 1 Dahan and gain 1 Energy.",bMoins:"The land holds fewer than 2 Dahan: nothing more.",
+  wash:"Wash Away Pushes {g} Invader{s} from land {a} into land {b}.",wash0:"Wash Away has nothing to Push in land {a}.",
+  koA:"A Town was built in land 7. Only a Fast Power acts before the Invaders: Flash Floods could have destroyed the Explorer there.",
+  koB:"Land 7 received no Dahan. River's Bounty has range 0: it needs one of your Presence in land 7. And to play it on top of Flash Floods, your Card Plays track must show 2.",
+  ok:"No Town in land 7, and one more Dahan. One Presence taken from each track gave you 2 Energy and two cards to play; Flash Floods acted before the Invaders, River's Bounty after.",
+  bravo:"A clean turn: every rule applied.",
+  b:{cr:["Growth: each Presence within range of one of yours","croissance"],en:["Energy: the highest uncovered number, each card paid for when played","energie"],lim:["Card Plays: no more than the number on the track","energie"],vit:["Fast before the Invaders, Slow after","rapide-lent"],por:["A Power's target: within range of one of your Presence","carte"]}}},
 cs:{ps:{t:"Over to you: your first turn",h:"Turn 2 of the same game. Five decisions, no help; each answer is checked against the rule.",bravo:"A clean turn: every rule applied.",
  b:{cr:["Growth: one option, all of it","croissance"],en:["Energy: the highest uncovered number","energie"],pay:["Cards: paid for when played","energie"],el:["Elements: yours when the card is played","carte"],vit:["Fast before the Invaders, Slow after","rapide-lent"]},
  pas:[{k:"cr",q:"Growth. You choose option 2 and place a first Presence, taken from the Energy track. What about the second?",o:["You must place it too: you do everything the option shows.","It is optional: one Presence is enough.","You may swap it for the 1 Energy of option 1."],w:"One option, and everything it shows. The second Presence comes from the track you choose."},
@@ -1126,12 +1157,12 @@ function ile(e){let g=`<polygon points="0,0 340,0 340,222 0,222" style="fill:var
  return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${TB.ileLeg}</p>`}
 /* fiche d'Esprit : e.g = option de Croissance choisie, e.en / e.cp = nombre de cases découvertes sur chaque piste */
 function fiche(e){const P=(titre,l,n)=>`<div class="piste"><b>${titre}</b>${l.map((v,i)=>{const d=i<n,h=d&&i===n-1&&typeof v==='number'||(d&&i===n-2&&typeof l[n-1]!=='number');return `<span class="rond${d?'':' c'}${h?' h':''}${typeof v==='number'?'':' l'}">${v}</span>`}).join('')}</div>`;
- return `<div class="fiche">${e.sansG?'':`<h4>${TB.crT}</h4><div class="crs">${TB.cr.map((x,i)=>`<div class="cr${e.g===i?' act':''}"><b>${TB.option} ${i+1}</b>${x}</div>`).join('')}</div>`}<h4>${TB.pistesT}</h4>${P(TB.pEn,[1,2,2,3,4,4,5],e.en||1)}${P(TB.pCp,[1,2,2,3,TB.recl,4,5],e.cp||1)}<p class="leg" style="margin:6px 0 0">${TB.pistesLeg}</p></div>`}
+ return `<div class="fiche">${e.sansG?'':`<h4>${TB.crT}</h4><div class="crs">${TB.cr.map((x,i)=>e.gb?`<button type="button" class="cr clic" data-a="cr:${i}"><b>${TB.option} ${i+1}</b>${x}</button>`:`<div class="cr${e.g===i?' act':''}"><b>${TB.option} ${i+1}</b>${x}</div>`).join('')}</div>`}<h4>${TB.pistesT}</h4>${P(TB.pEn,[1,2,2,3,4,4,5],e.en||1)}${P(TB.pCp,[1,2,2,3,TB.recl,4,5],e.cp||1)}<p class="leg" style="margin:6px 0 0">${TB.pistesLeg}</p></div>`}
 /* plateau d'Esprit complet, sans rien de cliquable : Croissance, pistes, pouvoir inné, règle spéciale */
 function plateau(){const c=TB.cartes.inne,seuils=c.x.split('<br>')[0].split(/ (?=<b>)/);
  return `<div class="fiche plat"><p class="plat-t">${TB.plT}</p>${fiche({en:1,cp:1,nu:1}).replace(/^<div class="fiche">|<\/div>$/g,'')}<h4>${TB.plIn} · ${c.n}</h4><p class="pl">${TB.lent} · ${TB.portee} ${c.r}</p><ul class="inn">${seuils.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${TB.plSp} · ${TB.spN}</h4><p class="pl">${TB.spX}</p><p class="elleg">${TB.elLeg}</p></div>`}
 /* cartes Pouvoir de l'Esprit et pouvoir inné : toujours dessinées avec leur texte */
-function carte(id,cls,note){const c=TB.cartes[id];return `<div class="cj ${c.v}${cls?' '+cls:''}"><span class="cj-n">${c.n}</span><div class="cj-t"><span>${c.v==='innee'?TB.innee:TB.cout+' '+c.c}</span><span>${c.v==='rapide'?TB.rapide:TB.lent}</span><span>${TB.portee} ${c.r}</span></div><span class="cj-l">${TB.elem}</span><p class="cj-x">${c.e}</p><span class="cj-l">${TB.effet}</span><p class="cj-x">${c.x}</p>${note?`<span class="cj-m">${note}</span>`:''}</div>`}
+function carte(id,cls,note,btn){const c=TB.cartes[id];return `<div class="cj ${c.v}${cls?' '+cls:''}"><span class="cj-n">${c.n}</span><div class="cj-t"><span>${c.v==='innee'?TB.innee:TB.cout+' '+c.c}</span><span>${c.v==='rapide'?TB.rapide:TB.lent}</span><span>${TB.portee} ${c.r}</span></div><span class="cj-l">${TB.elem}</span><p class="cj-x">${c.e}</p><span class="cj-l">${TB.effet}</span><p class="cj-x">${c.x}</p>${note?`<span class="cj-m">${note}</span>`:''}${btn||''}</div>`}
 const cartes=(l,f)=>`<div class="cjs">${l.map(id=>carte(id,f&&f[id]&&f[id][0],f&&f[id]&&f[id][1])).join('')}</div>`;
 const etat=e=>`<div class="etat"><span>${TB.energie} : <b>${e.energie}</b></span>${e.el?`<span>${TB.elem} : <b>${e.el}</b></span>`:''}</div>`;
 const envah=e=>`<div class="inv">${['rav','con','exp'].map(k=>`<div class="${e.inv[k]?'plein':''}"><b>${TB.inv[k]}</b>${e.inv[k]?TB.terrN[e.inv[k]]:TB.vide}</div>`).join('')}</div><p class="leg" style="margin:0 0 8px">${TB.invLeg}</p>`;
@@ -1188,7 +1219,63 @@ function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div cla
 const P0={energie:1,en:2,cp:2,sansG:0,main:['boon','wash']};
 const PS=[copie(P0,e=>{e.v=['fiche'];e.g=1}),copie(P0,e=>{e.v=['fiche','etat'];e.sansG=1;e.en=4}),copie(P0,e=>{e.v=['fiche','main','etat'];e.sansG=1;e.en=4;e.energie=4}),
  copie(P0,e=>{e.v=['main'];e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}}),copie(P0,e=>{e.v=['main','etat'];e.energie=3;e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}})];
-LABS.ps=suite('premier-tour',()=>PARC.cs.ps,PS);
+/* ---------- mini-jeux compacts (gabarit de Paul, 02/12/2026 ; modèle : « Votre premier tour » de Mage Knight) ----------
+   Une situation en deux phrases, un petit dessin, les cartes avec leur texte, des gestes vérifiés, la règle dite à l'erreur et à la réussite.
+   Chapitre 2 (04/12/2026) : le tour 1 d'une partie, mêmes pièces que le tour montré. But : pas de Construction dans la terre 7, un Dahan de plus dans la terre 7.
+   Seule solution : option 2, une Présence de chaque piste (2 Énergies, 2 cartes), l'une dans la terre 7 ; Crues subites sur la terre 7 (Rapide), Don de la rivière sur la terre 7 (Lent).
+   Textes : PARC.mj (communs) et PARC.mj.ps. Le quiz d'origine (PARC.cs.ps, états PS ci-dessus) ne sert plus qu'à la reprise (RPSEL). */
+const ADJ={1:[2,4,5,6],2:[1,3,4],3:[2,4],4:[1,2,3,5],5:[1,4,6,7,8],6:[1,5,8],7:[5,8],8:[5,6,7]};
+const aPortee=(L,n,p)=>{const z=new Set(Object.keys(L).filter(k=>L[k].p).map(Number));for(let i=0;i<p;i++)[...z].forEach(k=>ADJ[k].forEach(v=>z.add(v)));return z.has(n)};
+function mjTour(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+ init:h=>{const X=X0(),M=PARC.mj,Z=$('.mjz',h),C=TB.cartes,K=['cr','en','lim','vit','por'],PI=[1,2,2,3];let S;
+  const R=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]),pl=n=>n>1?'s':'';
+  const neuf=()=>{S={ph:'cr',L:JSON.parse(JSON.stringify(D0.L)),en:1,cp:1,e:0,g:null,reste:0,tot:0,por:1,piste:null,j:[],u:[],cible:null,f:{},msg:'',bad:0,vil7:0,fin:null}};
+  const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
+  const gain=()=>{const n=PI[S.en-1];S.e+=n;S.ph='jo';return R(X.gain,{n,s:pl(n)})};
+  const T=n=>S.L[n]||(S.L[n]={});
+  const effet=(c,n)=>{const l=T(n);
+   if(c==='flash'){if(l.x){l.x--;return R(X.flashX,{n})}return R(X.flash0,{n})}
+   if(c==='bounty'){let g=0;ADJ[n].forEach(v=>{while(g<2&&T(v).d){T(v).d--;g++}});l.d=(l.d||0)+g;let m=R(X.bounty,{n})+(g?' '+R(X.bRas,{g}):'');
+    if(l.d>=2){l.d++;S.e++;m+=' '+X.bPlus}else m+=' '+X.bMoins;return m}
+   const b=ADJ[n][0];let g=0;['x','t'].forEach(k=>{while(g<3&&l[k]){l[k]--;T(b)[k]=(T(b)[k]||0)+1;g++}});return g?R(X.wash,{g,s:pl(g),a:n,b}):R(X.wash0,{a:n})};
+  const A={
+   cr:i=>{S.g=i;if(i===0){S.e++;return dit(X.opt1+' '+gain())}S.reste=S.tot=i===1?2:1;S.por=i;S.ph='pr';dit(i===2?X.opt3:'')},
+   pi:k=>{S.piste=k;dit('')},
+   t:n=>{if(S.ph==='pr'){if(!aPortee(S.L,n,S.por))return dit(R(X.horsP,{n,p:S.por,s:pl(S.por)}),'cr');
+     T(n).p=(T(n).p||0)+1;S[S.piste]++;S.piste=null;S.reste--;return dit(R(X.pose,{n})+(S.reste?'':' '+gain()))}
+    const c=S.cible,p=c==='bounty'?0:1;if(!aPortee(S.L,n,p))return dit(R(p?X.horsC:X.horsC0,{n,c:C[c].n}),'por');
+    S.u.push(c);S.cible=null;dit(effet(c,n))},
+   j:c=>{const m=PI[S.cp-1];if(S.j.length>=m)return dit(R(X.lim,{m}),'lim');if(S.e<C[c].c)return dit(R(X.pasE,{c:C[c].n,k:C[c].c,e:S.e}),'en');S.e-=C[c].c;S.j.push(c);dit(R(X.joue,{c:C[c].n}))},
+   u:c=>{if(S.ph==='ra'&&C[c].v==='lent')return dit(R(X.lentTot,{c:C[c].n}),'vit');if(S.ph==='le'&&C[c].v==='rapide')return dit(R(X.rapTard,{c:C[c].n}),'vit');
+    if(c==='boon'){S.e++;S.u.push(c);return dit(R(X.boon,{c:C[c].n}))}S.cible=c;dit('')},
+   an:()=>{S.cible=null;dit('')},
+   ph:()=>{S.cible=null;
+    if(S.ph==='jo'){S.ph='ra';return dit('')}
+    if(S.ph==='ra'){const ou=[4,7].filter(n=>T(n).x||T(n).t||T(n).c),non=[4,7].filter(n=>!ou.includes(n));ou.forEach(n=>T(n).t=(T(n).t||0)+1);S.vil7=ou.includes(7);
+     T(1).x=(T(1).x||0)+1;T(6).x=(T(6).x||0)+1;S.ph='inv';return dit((ou.length?R(ou.length>1?X.con2:X.con1,{n:ou[0]}):'')+non.map(n=>' '+R(X.conVide,{n})).join('')+' '+X.exp)}
+    if(S.ph==='inv'){S.ph='le';return dit('')}
+    const a=!S.vil7,b=(T(7).d||0)>=3,n=K.filter(k=>!S.f[k]).length;S.ph='fin';S.msg='';
+    if(a&&b){const v=verdict(n,K.length,X.bravo);S.fin=[v[1],X.ok+' '+v[0]];if(v[1])return finLab(id)}else S.fin=[0,(a?'':X.koA+' ')+(b?'':X.koB)];
+    ST.rate[id]=1;saveST()},
+   re:()=>neuf()};
+  const d=()=>{const fin=S.ph==='fin',ix={cr:0,pr:0,jo:0,ra:1,inv:2,le:3,fin:4}[S.ph],avant=ix===0&&S.ph!=='jo',pw=S.ph==='ra'||S.ph==='le';
+   const terres=`<span>${M.terre}</span>${[1,2,3,4,5,6,7,8].map(n=>`<button type="button" class="mj-n" data-a="t:${n}" aria-label="${M.terre} ${n}, ${TB.terrN[TERRES[n][0]]}">${n}</button>`).join('')}`;
+   let q='',b='';
+   if(S.ph==='cr')q=X.qCr;
+   else if(S.ph==='pr'){if(S.piste){q=X.qTerre;b=terres}else{q=S.tot>1?R(X.qPiste,{n:S.tot-S.reste+1,t:S.tot}):X.qPiste1;b=`<button type="button" data-a="pi:en">${M.pEn}</button><button type="button" data-a="pi:cp">${M.pCp}</button>`}}
+   else if(S.cible){q=R(X.qCible,{c:C[S.cible].n});b=terres+`<button type="button" class="ghost" data-a="an">${M.annuler}</button>`}
+   else if(!fin)b=`<button type="button" class="pri" data-a="ph">${{jo:X.bRap,ra:X.bInv,inv:X.bLent,le:X.bFin}[S.ph]}</button>`;
+   const cs=['boon','flash','bounty','wash'].map(c=>{const jo=S.j.includes(c),ut=S.u.includes(c),ap=!avant&&S.ph!=='jo';
+    return carte(c,ut?'':jo?'act':ap?'x':'',ut?M.utilisee:jo?TB.jouee:ap?M.nonJ:'',fin||S.cible?'':S.ph==='jo'&&!jo?`<button type="button" data-a="j:${c}">${M.jouer}</button>`:pw&&jo&&!ut?`<button type="button" data-a="u:${c}">${M.util}</button>`:'')}).join('');
+   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${M.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${ile({L:S.L,hl:[7]})}${avant?fiche({g:S.g,gb:S.ph==='cr',en:S.en,cp:S.cp}):''}
+    <div class="etat"><span>${TB.energie} : <b>${S.e}</b></span>${avant?'':`<span>${R(M.cj,{n:S.j.length,m:PI[S.cp-1]})}</span>`}</div>
+    <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}"><b>${S.fin[0]?M.reussi:M.aRefaire}.</b> ${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
+    ${q?`<p class="mj-q">${q}</p>`:''}<div class="row mj-b">${b}<button type="button" class="ghost mj-re" data-a="re">${U.re}</button></div>
+    <div class="cjs mj-c">${cs}</div><p class="leg">${X.note}</p>`;
+   $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]===undefined||isNaN(a[1])?a[1]:+a[1]);d()});
+   $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
+  neuf();d()}}}
+LABS.ps=mjTour('premier-tour',()=>PARC.mj.ps);
 /* consolidation du chapitre 3 : une phase des Envahisseurs sur le plateau A (Ravage Montagne, Construction Jungle, Exploration Marais) */
 const I3={v:['inv','ile'],inv:{rav:'m',con:'j'},L:{2:{c:1,d:1},3:{d:2,x:1},4:{b:1},5:{p:2},6:{d:2,x:1,t:1},7:{d:2,p:1},8:{t:2,x:1}}};
 const C3=[copie(I3,e=>{e.hl=[6]}),copie(I3,e=>{e.hl=[6];e.L[6]={dd:1,x:1,t:1,b:1}}),copie(I3,e=>{e.hl=[3,8];e.L[6]={dd:1,x:1,b:1}}),

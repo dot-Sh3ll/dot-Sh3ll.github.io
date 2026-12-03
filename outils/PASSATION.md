@@ -24,6 +24,9 @@ le lui montrer, puis les chapitres 3 à 6. Garder : terminé à 70 %, titres « 
 affichée dès qu'on parle de terres numérotées, rien à connaître par cœur de ce que le matériel affiche, défis d'entrée et reprise qui réutilisent ces consolidations
 (`DEFI`, `RPSEL` : à adapter si le format change). Sauvegarde `si-tuto` : ne rien renommer.
 
+**Fait le 03/12/2026 au soir : chapitre 2** (`mjTour`, `PARC.mj.ps` ; détail dans `CLAUDE.md`, dernière entrée Spirit Island). Montré à Paul : **attendre son avis avant les chapitres 3 à 6**.
+Search Console (rapport de couverture du 30/11, joint par Paul) : 7 pages indexées, 28 non indexées, surtout « détectée, non indexée » ; le sitemap est à jour (32 adresses, Spirit Island compris), rien à corriger.
+
 ## Ensuite
 
 1. **Brass Birmingham**, prochain jeu (Paul a la boîte). Lui demander le livret de règles VF et des photos du matériel ; puis plan du tutoriel
