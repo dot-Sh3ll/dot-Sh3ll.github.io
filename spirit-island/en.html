@@ -480,7 +480,7 @@ pos:["Before the game","Spirit phase · Growth","Spirit phase · Energy and card
 ui:{
  hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Go back to “{t}”",
 pos:"Where in the turn",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
- etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapters finished out of {t}",bientot:"soon",
+ etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
  chantier:"",versAide:"Open the reference sheet",
  sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
  pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the result",re:"Start again",non:"No.",revoir:"Review “{t}”",
@@ -781,7 +781,7 @@ c5:{t:"Over to you: saving a land",h:"The Ravage card shows Sands: land 7 is abo
   {k:"ret",q:"Another Spirit Removes the City from land 2. How much Fear?",o:["None: Remove generates no Fear.","2: one City fewer on the island.","1: it isn't destroyed, so the Fear is reduced."],w:"Only a destroyed Town or City generates Fear. Removed, the City leaves without frightening anyone."}]},
 c6:{t:"Over to you: Fear",h:"Solo game: the Fear Pool holds 4 markers. Five decisions, unaided. Fear: 1 per destroyed Town, 2 per destroyed City.",bravo:"All the Fear followed without a mistake.",
  b:{gen:["Each Fear moves one marker","peur"],car:["Empty Pool: a Fear card earned, the markers come back","peur"],qua:["An earned card waits for the next Invader phase","cartes-peur"],niv:["Apply the effect of the current Terror Level","cartes-peur"],vic:["A new level applies at once, with its victory","terreur"]},
- pas:[{k:"gen",q:"Pool: 3 markers; Generated Fear: 1. A Power destroys a City. How many markers are left in the Pool?",o:["1: the City generates 2 Fear, two markers move.","2: one marker per destroyed piece.","3: Fear only moves in the Invader phase."],w:"Each Fear generated moves one marker, right away. A destroyed City is 2 Fear."},
+ pas:[{k:"gen",q:"A Power destroys a City. How many markers are left in the Pool?",o:["1: the City generates 2 Fear, two markers move.","2: one marker per destroyed piece.","3: Fear only moves in the Invader phase."],w:"Each Fear generated moves one marker, right away. A destroyed City is 2 Fear."},
   {k:"car",q:"Then the Dahan, fighting back, destroy a Town. What happens?",o:["The last marker moves: you earn a Fear card, and the 4 markers return to the Pool.","The last marker moves; the Fear card arrives at the end of the turn.","Nothing more: the Pool is empty, further Fear is lost."],w:"When the Pool empties, the top card of the Fear deck goes to Earned Fear Cards, and the markers return to the Pool."},
   {k:"qua",q:"You earned that card during the Invader phase, while Ravaging. When do you resolve it?",o:["At the start of next turn's Invader phase.","Right away, before the Build.","At this turn's Time Passes."],w:"Fear cards are resolved at the start of the Invader phase, before the Ravage: this turn's has already gone by."},
   {k:"niv",q:"When you resolve it, it is Demoralized, and the Terror Level has risen to 2 in the meantime. Which effect do you apply?",o:["Defend 2 in all lands.","Defend 1 in all lands: the level when it was earned.","Defend 1, then Defend 2: the effects add up."],w:"Only the effect of the current Terror Level applies, at the moment you resolve the card."},
@@ -1247,8 +1247,8 @@ function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expan
  $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent=U.sommaireOn})}
 function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
- $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace('{t}',NBC);
- const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(Math.min(ch,NBC-3),NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
+ $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace(/\{s\}/g,ch>1||(ch===0&&document.documentElement.lang.slice(0,2)==='en')?'s':'').replace('{t}',NBC);
+ const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(ch,NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
  if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
  const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
