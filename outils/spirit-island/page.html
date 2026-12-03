@@ -239,7 +239,7 @@ function peurD(e){const tot=e.tot||4,gen=e.gen||0,R=n=>Array.from({length:n},()=
  return `<div class="pd"><div><b>${TB.peurT.niv}</b><span class="pn2">${['I','II','III'][e.niv-1]}</span></div><div><b>${TB.peurT.res}</b><span class="mks">${R(tot-gen)||'—'}</span></div><div><b>${TB.peurT.gen}</b><span class="mks">${R(gen)||'—'}</span></div><div><b>${TB.peurT.gag}</b><span class="pn2">${e.gag||0}</span></div></div><p class="leg" style="margin:0 0 8px">${TB.peurT.leg}</p>`}
 function peurC(id,niv){const c=TB.peurs[id];return `<div class="cjs"><div class="cj peur"><span class="cj-l">${TB.carteP}</span><span class="cj-n">${c.n}</span>${c.l.map((x,i)=>`<p class="cj-x pl${niv===i+1?' on':''}"><b>${TB.niveau} ${['I','II','III'][i]}</b> ${x}</p>`).join('')}</div></div>`}
 /* un état du tour montré ou d'une consolidation : e.v = panneaux à montrer, dans l'ordre */
-function scene(e){return (e.v||[]).map(v=>v==='ile'?ile(e):v==='fiche'?fiche(e):v==='etat'?etat(e):v==='inv'?envah(e):v==='main'?cartes(e.main||[],e.mf):v==='jeu'?cartes(e.jeu||[],e.jf):v==='peur'?peurD(e.pd):v==='cp'?peurC(e.cp,e.cpn):'').join('')}
+function scene(e){const C=v=>v==='jeu'||v==='main';return [...(e.v||[]).filter(v=>!C(v)),...(e.v||[]).filter(C)].map(v=>v==='ile'?ile(e):v==='fiche'?fiche(e):v==='etat'?etat(e):v==='inv'?envah(e):v==='main'?cartes(e.main||[],e.mf):v==='jeu'?cartes(e.jeu||[],e.jf):v==='peur'?peurD(e.pd):v==='cp'?peurC(e.cp,e.cpn):'').join('')}
 
 /* ---------- le tour montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Solo, plateau A, Jaillissement de la rivière étincelante. Mise en place : Présence en 5 ; les Envahisseurs explorent le Désert (4 et 7). */
@@ -254,10 +254,18 @@ const TM=[];{let e=copie(D0,e=>{e.v=['ile','inv'];e.hl=[4,7]});TM.push(e);
  e=copie(e,e=>{e.v=['etat','main'];e.el='';e.jeu=[];e.main=['boon','flash','bounty','wash'];e.mf={flash:['x',TB.defaussee],bounty:['x',TB.defaussee]};e.hl=[]});TM.push(e);
  e=copie(e,e=>{e.v=['inv','ile'];e.L[7].x=0;e.L[7].d=2;e.L[7].dd=1;e.hl=[7]});TM.push(e)}
 const LABS={};
-LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div id="tm"></div></div>`,
- init:h=>{let k=0;const X=PARC.tm,d=()=>{const f=X.pas[k];
-  $('#tm',h).innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(TM[k])}<div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" id="tm-s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
-  $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab('tour-montre')};d()}};
+function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="tmz"></div></div>`},
+ init:h=>{let k=0;const X=X0(),Z=$('.tmz',h),d=()=>{const f=X.pas[k];
+  Z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(ET[k])}<div class="row" style="margin-top:10px"><button type="button" data-m="p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-m="s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $('[data-m="p"]',Z).onclick=()=>{k--;d()};$('[data-m="s"]',Z).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab(id)};d()}}}
+LABS.tm=montre('tour-montre',()=>PARC.tm,TM);
+/* exemple montré de la Peur (étape « peur ») : solo, niveau I, 2 Peurs déjà générées ; Ravage en 7, riposte, Uncanny Melting en 4 */
+const TP=[];{let e={v:['peur','inv','ile'],pd:{niv:1,tot:4,gen:2,gag:0},inv:{rav:'s',con:'j'},L:{2:{c:1,d:1},3:{d:2},4:{b:1,x:1},5:{p:1},6:{d:1},7:{t:1,d:2},8:{t:1}},hl:[7]};TP.push(e);
+ e=copie(e,e=>{e.v=['peur','ile'];e.L[7].d=1;e.L[7].b=1});TP.push(e);
+ e=copie(e,e=>{e.L[7].t=0;e.pd.gen=3});TP.push(e);
+ e=copie(e,e=>{e.v=['peur','ile','jeu'];e.jeu=['melt'];e.jf={melt:['act',TB.resolue]};e.L[4].b=0;e.pd.gen=4;e.hl=[4,5]});TP.push(e);
+ e=copie(e,e=>{e.v=['peur'];e.pd={niv:1,tot:4,gen:0,gag:1};e.hl=[]});TP.push(e)}
+LABS.tmp=montre('peur',()=>Object.assign({},PARC.tm,PARC.tmp),TP);
 
 /* ---------- consolidations : suites de décisions sans guidage ; terminées à partir de 70 % de règles sans erreur ----------
    X = {t,h,bravo,pas:[{k,q,o:[bonne réponse en premier],w}],b:{clé:[libellé, étape à revoir]}} ; E = un état par décision, passé à scene(). */
