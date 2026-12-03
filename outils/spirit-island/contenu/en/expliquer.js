@@ -20,8 +20,8 @@ ecrans:[
  html:`<div class="flow ligne"><div>Spirits<small>Growth, Energy, cards</small></div><span aria-hidden="true">→</span><div>Fast Powers</div><span aria-hidden="true">→</span><div>Invaders</div><span aria-hidden="true">→</span><div>Slow Powers</div><span aria-hidden="true">→</span><div>Time Passes</div></div>
  <p class="big1">Everyone plays at the same time.</p>`},
 {t:'The Spirit phase',
- dire:'“You start by choosing one Growth option, and you do all of it: place a Presence on the island, take your discarded cards back into your hand, gain a new Power card… Then you gain the highest uncovered number on your Energy track. Note that any Energy you don’t spend stays yours from one turn to the next. Finally, you play your cards, at most as many as the uncovered number on your Card Plays track, and you pay for them right away, even the ones that only act at the end of the turn.”',
- html:`<ol class="steps etiq"><li data-l="1">Growth: one option, carried out in full.</li><li data-l="2">Gain Energy: the highest uncovered number.</li><li data-l="3">Play cards: as many as your Card Plays track, and pay for them.</li></ol>`,
+ dire:'“You start with Growth. Your panel says how many options to choose, just one for the River, and each option is done in full: place a Presence on the island, take your discarded cards back into your hand, gain a new Power card… Then you gain the highest uncovered number on your Energy track. Note that any Energy you don’t spend stays yours from one turn to the next. Finally, you play your cards, at most as many as the uncovered number on your Card Plays track, and you pay for them right away, even the ones that only act at the end of the turn.”',
+ html:`<ol class="steps etiq"><li data-l="1">Growth: as many options as your panel says, each carried out in full.</li><li data-l="2">Gain Energy: the highest uncovered number.</li><li data-l="3">Play cards: as many as your Card Plays track, and pay for them.</li></ol>`,
  pl:'Quick reminder',
  piege:'Every card is paid for now, before any effect: Energy that a Power brings in this turn will pay for next turn’s cards.'},
 {t:'Your Power cards',
