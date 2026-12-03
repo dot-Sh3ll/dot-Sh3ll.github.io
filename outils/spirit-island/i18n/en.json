@@ -8,5 +8,7 @@
  "theme": "Change theme",
  "apprendre_les_regles": "Learn the rules",
  "source": "From the rulebook",
- "afficher_sommaire": "Show the contents"
+ "afficher_sommaire": "Show the contents",
+ "beta": "Beta",
+ "beta_note": "Tutorial in beta: four chapters out of seven are written, the others are on their way."
 }

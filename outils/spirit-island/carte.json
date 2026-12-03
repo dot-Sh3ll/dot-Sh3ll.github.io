@@ -8,10 +8,14 @@
   "en": "Spirit Island"
  },
  "texte": {
-  "fr": "Apprenez Spirit Island pas à pas avec un tutoriel interactif, puis gardez l'aide-mémoire sous la main.",
-  "en": "Learn Spirit Island step by step with an interactive tutorial, then keep the reference sheet at hand."
+  "fr": "Bêta : tutoriel en cours d'écriture, quatre chapitres sur sept en ligne. Apprenez Spirit Island pas à pas, puis gardez l'aide-mémoire sous la main.",
+  "en": "Beta: tutorial in progress, four chapters out of seven online. Learn Spirit Island step by step, then keep the reference sheet at hand."
  },
  "tags": [
+  {
+   "fr": "Bêta",
+   "en": "Beta"
+  },
   {
    "fr": "Tutoriel",
    "en": "Tutorial"

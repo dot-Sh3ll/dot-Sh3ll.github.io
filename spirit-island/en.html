@@ -68,6 +68,8 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 .apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
 .apphead .lrmp-onglets{margin-left:auto;width:auto}
+.beta{display:inline-block;vertical-align:middle;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--terra);color:#fff;margin-left:6px}
+.betanote{font-size:13px;line-height:1.4;color:var(--muted);border-left:3px solid var(--terra);padding:4px 8px;margin:8px 6px 0}
 .themebtn{border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center}
 @media (max-width:640px){.apphead .title{font-size:19px}.apphead .in{gap:8px;padding-top:8px;padding-bottom:8px}.themebtn{margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
 .tab{display:none}.tab.on{display:block}
@@ -205,7 +207,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 </div>
 </header><!--/sitehead-->
 <header class="apphead"><div class="in">
-  <p class="title">Spirit Island</p>
+  <p class="title">Spirit Island <span class="beta">Beta</span></p>
   <div class="lrmp-onglets" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
     <button type="button" role="tab" data-tab="aide" aria-selected="false">Reference</button>
@@ -216,6 +218,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Tutorial contents">
     <p class="brand">Learn the rules<small>From the rulebook</small></p>
+    <p class="betanote">Tutorial in beta: four chapters out of seven are written, the others are on their way.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
