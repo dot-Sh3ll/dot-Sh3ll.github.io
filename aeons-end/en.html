@@ -1960,13 +1960,13 @@ $("f-fresh").onchange=e=>{ avoidRecent=e.target.checked };
 fillSelects(); renderBoxes(); renderDist(); renderJournal(); renderExp(); showView();
 </script>
 <script src="../commun/soutien.js?v=0c803f0635" defer></script>
+<script id="theme-js">(function(){var M=['dark','light'],K='ae-theme',N={auto:'automatic',dark:'dark',light:'light'},b=document.getElementById('lrmp-theme'),d=document.documentElement,t;try{t=localStorage.getItem(K)}catch(e){}if(M.indexOf(t)<0)t=M[0];function a(){if(t==='auto'||(t==='dark'&&M[0]==='dark'))d.removeAttribute('data-theme');else d.setAttribute('data-theme',t);b.title='Theme: '+N[t]}b.addEventListener('click',function(){t=M[(M.indexOf(t)+1)%M.length];try{localStorage.setItem(K,t)}catch(e){}a()});a()})();</script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>
 <a href="../?app=Aeon%27s%20End#avis">💌 Report a problem</a>
-<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">☕ Enjoyed this tool? Buy me a coffee</a>
+<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Enjoyed this tool? Buy me a coffee ❤️</a>
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
 <small>Unofficial, free fan-made tool, not affiliated with the game's publisher.</small>
 </footer>
-<script id="theme-js">(function(){var M=['dark','light'],K='ae-theme',N={auto:'automatic',dark:'dark',light:'light'},b=document.getElementById('lrmp-theme'),d=document.documentElement,t;try{t=localStorage.getItem(K)}catch(e){}if(M.indexOf(t)<0)t=M[0];function a(){if(t==='auto'||(t==='dark'&&M[0]==='dark'))d.removeAttribute('data-theme');else d.setAttribute('data-theme',t);b.title='Theme: '+N[t]}b.addEventListener('click',function(){t=M[(M.indexOf(t)+1)%M.length];try{localStorage.setItem(K,t)}catch(e){}a()});a()})();</script>
 </body>
 </html>
