@@ -734,13 +734,14 @@ e:[
     "Damage left on pieces clears: stand Damaged pieces back up. The Elements go away.",
     "Single-turn effects end: a Defend, “Invaders do not Build here”…"]},
 {id:"epreuve",b:6,pos:5,t:"Final test: a turn, unaided",l:"Ten moments of a game, drawn from the whole tutorial. The reference sheet is allowed. Go all the way: each line of the summary sends you back to the step to review.",lab:"ep"}],
-tmp:{t:"A worked example: Fear",h:"Solo game, Terror Level I, a few turns in. Follow the Fear markers; move on when you're ready.",
- fini:"Your earned Fear card waits, face down. When to resolve it and what it does: that's the next step.",
- pas:[["Where Fear stands","In a solo game, the Fear Pool holds 4 markers. Two have already moved to Generated Fear in earlier turns, so 2 are left in the Pool. This turn, the Ravage card shows Sands: land 7, with its Town and 2 Dahan, will be ravaged."],
-  ["Invader phase · Ravage","The Town in land 7 deals 2 Damage. The land gets a Blight, and one Dahan is destroyed. No Fear yet: the Invaders are the ones dealing the blows, not the ones falling."],
-  ["The Dahan fight back","The surviving Dahan deals 2 Damage: exactly the Town's Health, so it is destroyed. A destroyed Town generates 1 Fear, even when the Dahan destroy it. Move one marker: only one is left in the Pool."],
-  ["Slow Powers · Uncanny Melting","You played Uncanny Melting: range 1 from a Sacred Site, and your Presence in Wetland 5 is one, thanks to River's Domain. Choose land 4, 1 land from Wetland 5: it holds an Explorer, so 1 Fear. Move the marker: it's the last one in the Pool. And since land 4 is Sands, you also Remove its Blight, which goes back to the Invader board."],
-  ["A Fear card earned","The Pool is empty: the top card of the Fear deck goes, face down, to Earned Fear Cards. Then the 4 markers go back to the Pool. Had a City been destroyed instead, its 2 Fear would have emptied the Pool, and the second one would have moved at once into the Pool, back at 4."]]},
+tmp:{t:"A worked example: Fear",h:"Solo game. Follow only the Fear markers; move on when you're ready.",
+ fini:"Your earned Fear cards wait, face down: the next step says when to resolve them.",
+ pas:[["At the start","In a solo game, the Fear Pool holds 4 markers. Here, 2 have already moved to Generated Fear."],
+  ["1 Fear","A Town is destroyed: 1 Fear. One marker moves from the Pool to Generated Fear."],
+  ["1 more Fear","A Power generates 1 Fear. The last marker moves: the Pool is empty."],
+  ["A Fear card earned","Pool empty: draw the top Fear card and place it, face down, in Earned Fear Cards. The 4 markers go back to the Pool."],
+  ["Later","3 markers have moved. A City is destroyed: 2 Fear. The first one empties the Pool."],
+  ["The extra Fear","A second Fear card is earned, the 4 markers come back, and the second Fear moves at once."]]},
 tm:{t:"One turn, moment by moment",h:"Solo game, board A, River Surges in Sunlight. The app plays; you move on when you are ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"That is a whole turn, and the start of the next. If not everything is clear yet, that is normal: the following steps take its parts one at a time.",
  pas:[["Setup","The back of your Spirit panel says: 1 Presence in the highest-numbered Wetland of its island board, here land 5. Then the Invaders take their starting action: a Sands card is turned up, and an Explorer lands in each Sands land next to a Town, a City or the Ocean. Land 4 is next to the City of land 2, land 7 next to the Town of land 8. The card goes to the Build space."],
@@ -1164,12 +1165,8 @@ function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab"
   Z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(ET[k])}<div class="row" style="margin-top:10px"><button type="button" data-m="p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-m="s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $('[data-m="p"]',Z).onclick=()=>{k--;d()};$('[data-m="s"]',Z).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab(id)};d()}}}
 LABS.tm=montre('tour-montre',()=>PARC.tm,TM);
-/* exemple montré de la Peur (étape « peur ») : solo, niveau I, 2 Peurs déjà générées ; Ravage en 7, riposte, Uncanny Melting en 4 */
-const TP=[];{let e={v:['peur','inv','ile'],pd:{niv:1,tot:4,gen:2,gag:0},inv:{rav:'s',con:'j'},L:{2:{c:1,d:1},3:{d:2},4:{b:1,x:1},5:{p:1},6:{d:1},7:{t:1,d:2},8:{t:1}},hl:[7]};TP.push(e);
- e=copie(e,e=>{e.v=['peur','ile'];e.L[7].d=1;e.L[7].b=1});TP.push(e);
- e=copie(e,e=>{e.L[7].t=0;e.pd.gen=3});TP.push(e);
- e=copie(e,e=>{e.v=['peur','ile','jeu'];e.jeu=['melt'];e.jf={melt:['act',TB.resolue]};e.L[4].b=0;e.pd.gen=4;e.hl=[4,5]});TP.push(e);
- e=copie(e,e=>{e.v=['peur'];e.pd={niv:1,tot:4,gen:0,gag:1};e.hl=[]});TP.push(e)}
+/* exemple montré de la Peur (étape « peur ») : solo, seulement les marqueurs Peur et les cartes gagnées */
+const TP=[[2,0],[3,0],[4,0],[0,1],[4,1],[1,2]].map(([gen,gag])=>({v:['peur'],pd:{niv:1,tot:4,gen,gag}}));
 LABS.tmp=montre('peur',()=>Object.assign({},PARC.tm,PARC.tmp),TP);
 
 /* ---------- consolidations : suites de décisions sans guidage ; terminées à partir de 70 % de règles sans erreur ----------
