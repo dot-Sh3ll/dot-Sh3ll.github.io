@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spirit Island · front · The turn, nothing forgotten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+p,li{margin:0 0 2px}
+ul{margin:0;padding-left:14px}
+</style>
+</helmet>
+<div style="width:559px;height:794px;box-sizing:border-box;padding:26px 30px 18px;background:#fff;color:#1c1d22;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.32;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1c1d22;padding-bottom:6px">
+<div>
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{accent}}">Spirit Island</div>
+<h1 style="margin:2px 0 0;font-family:Alegreya,serif;font-weight:500;font-size:26px;line-height:1.05">The turn, nothing forgotten</h1>
+</div>
+<div style="font-size:11.5px;color:#4b4e58;text-align:right">Game aid · front</div>
+</div>
+
+<p style="margin:0;font-style:italic;color:#4b4e58">What nothing on the table reminds you of, phase by phase.</p>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:2px solid {{accent}};border-radius:8px;padding:5px 9px;background:{{teinte}}">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASE 1</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Spirit phase</h2></div>
+<ul>
+<li><b>Growth</b>: one option only, carried out in full.</li>
+<li><b>Play one or more cards</b>: pay their Energy cost.</li>
+</ul>
+</div>
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:1px solid {{filet}};border-radius:8px;padding:5px 9px">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASES 2 AND 4</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Fast Powers, then Slow</h2></div>
+<ul>
+<li>Choose the target of each of your Powers now, then apply its effects.</li>
+<li>A Fast Power not used in phase 2 is lost.</li>
+</ul>
+</div>
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:2px solid {{accent}};border-radius:8px;padding:5px 9px;background:{{teinte}}">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASE 3</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Invader phase</h2></div>
+<ul>
+<li><b>Fear</b>: resolve earned Fear cards, in order, at the current Terror Level.</li>
+<li><b>Ravage</b>: the same total of Invader Damage hits the land (2 or more: 1 Blight) and the Dahan (2 Damage destroy one). <br>Then every surviving Dahan deals 2 Damage.</li>
+<li><b>Build</b>: in each land holding Invaders. A City if there are more Towns than Cities, otherwise a Town.</li>
+<li><b>Explore</b>: 1 Explorer at most per land, if it holds or touches a Town or a City, or if it touches the Ocean.</li>
+
+</ul>
+</div>
+
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:2px solid {{accent}};border-radius:8px;padding:5px 9px;background:{{teinte}}">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASE 5</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Time Passes</h2></div>
+<ul>
+<li>Played cards go to your discard pile.</li>
+<li>Damage, elements and one-turn effects (Defend…) are cleared.</li>
+<li>Your unspent Energy is kept for the next turn.</li>
+</ul>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="border:1px solid #1c1d22;border-radius:6px;padding:6px 9px">
+<h3 style="margin:0 0 3px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}}">When a Blight is added</h3>
+<ul>
+<li>One Presence of each Spirit there is destroyed.</li>
+<li>The land already had one? <b>Cascade</b>: one more Blight in an adjacent land of your choice.</li>
+</ul>
+</div>
+<div style="border:1px solid #1c1d22;border-radius:6px;padding:6px 9px">
+<h3 style="margin:0 0 3px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}}">Fear</h3>
+<ul>
+<li>Only <b>Destroying</b> a Town or a City generates it. Remove, Replace: none.</li>
+<li>Fear Pool empty: one Fear card earned, face down. The markers come back, leftover Fear moves at once.</li>
+<li>A Terror Level divider revealed: the new level and its victory apply at once.</li>
+</ul>
+</div>
+</div>
+
+
+<div style="flex:1"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid {{accent}};padding-top:5px;font-size:11px;color:{{accent}}">
+<span style="font-weight:600">Less Rules, More Play · lessrulesmoreplay.com</span>
+<span>Game aid · 1/2</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#288272","options":["#288272","#1f6b5e","#2f6f8f"]},"$preview":{"width":559,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.accent ?? '#288272';
+const mix = (h, t) => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
+return { accent: a, teinte: mix(a, 0.92), filet: mix(a, 0.65) };
+}
+}
+</script>
+</body>
+</html>

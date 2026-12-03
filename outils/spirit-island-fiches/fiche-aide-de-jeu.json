@@ -1,0 +1,19 @@
+{
+ "jeu": "si",
+ "icone": "🌿",
+ "pdf_fr": "spirit-island-aide-de-jeu.pdf",
+ "pdf_en": "spirit-island-game-aid.pdf",
+ "cree": "2026-12-03",
+ "titre": {
+  "fr": "Spirit Island · Aide de jeu",
+  "en": "Spirit Island · Game aid"
+ },
+ "texte": {
+  "fr": "Le tour phase par phase, avec ce que rien sur la table ne rappelle, puis comment jouer un Pouvoir : portée, Site Sacré, glossaire des cartes, pouvoir inné. Recto verso.",
+  "en": "The turn phase by phase, with what nothing on the table reminds you of, then how to use a Power: range, Sacred Site, card glossary, Innate Powers. Front and back."
+ },
+ "meta": {
+  "fr": "PDF · format A5 · français ou anglais",
+  "en": "PDF · A5 · English or French"
+ }
+}

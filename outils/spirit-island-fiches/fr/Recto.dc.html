@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Spirit Island · recto · Le tour, sans oubli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+p,li{margin:0 0 2px}
+ul{margin:0;padding-left:14px}
+</style>
+</helmet>
+<div style="width:559px;height:794px;box-sizing:border-box;padding:26px 30px 18px;background:#fff;color:#1c1d22;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.32;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1c1d22;padding-bottom:6px">
+<div>
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{accent}}">Spirit Island</div>
+<h1 style="margin:2px 0 0;font-family:Alegreya,serif;font-weight:500;font-size:26px;line-height:1.05">Le tour, sans oubli</h1>
+</div>
+<div style="font-size:11.5px;color:#4b4e58;text-align:right">Aide de jeu · recto</div>
+</div>
+
+<p style="margin:0;font-style:italic;color:#4b4e58">Ce que rien sur la table ne vous rappelle, phase par phase.</p>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:2px solid {{accent}};border-radius:8px;padding:5px 9px;background:{{teinte}}">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASE 1</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Phase des Esprits</h2></div>
+<ul>
+<li><b>Croissance</b> : une seule option, réalisée en entier.</li>
+<li><b>Jouer une ou plusieurs cartes</b> : payez leur coût en Énergie.</li>
+</ul>
+</div>
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:1px solid {{filet}};border-radius:8px;padding:5px 9px">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASES 2 ET 4</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Pouvoirs Rapides, puis Lents</h2></div>
+<ul>
+<li>Choisissez la ou les cibles de vos Pouvoirs maintenant, puis appliquez leur effet.</li>
+<li>Un Pouvoir Rapide non utilisé en phase 2 est perdu.</li>
+</ul>
+</div>
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:2px solid {{accent}};border-radius:8px;padding:5px 9px;background:{{teinte}}">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASE 3</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Phase des Envahisseurs</h2></div>
+<ul>
+<li><b>Peur</b> : résolvez les cartes Peur gagnées, dans l'ordre, au niveau de Terreur en cours.</li>
+<li><b>Ravage</b> : le même total de Dégâts des Envahisseurs frappe la terre (2 ou plus : 1 Désolation) et les Dahan (2 Dégâts en détruisent un). <br>Puis chaque Dahan survivant inflige 2 Dégâts.</li>
+<li><b>Construction</b> : dans chaque terre qui contient des Envahisseurs. Une Cité s'il y a plus de Villages que de Cités, sinon un Village.</li>
+<li><b>Exploration</b> : 1 Explorateur au plus par terre, si elle contient ou touche un Village ou une Cité, ou si elle touche l'Océan.</li>
+
+</ul>
+</div>
+
+
+<div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:2px solid {{accent}};border-radius:8px;padding:5px 9px;background:{{teinte}}">
+<div><div style="font-size:11px;font-weight:700;color:{{accent}}">PHASE 5</div><h2 style="margin:0;font-family:Alegreya,serif;font-weight:500;font-size:15px;line-height:1.1;color:{{accent}}">Le Temps passe</h2></div>
+<ul>
+<li>Les cartes jouées vont dans votre défausse.</li>
+<li>Dégâts, éléments et effets d'un seul tour (Défense…) s'effacent.</li>
+<li>Votre Énergie non dépensée est gardée pour le prochain tour.</li>
+</ul>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="border:1px solid #1c1d22;border-radius:6px;padding:6px 9px">
+<h3 style="margin:0 0 3px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}}">Quand une Désolation arrive</h3>
+<ul>
+<li>Une Présence de chaque Esprit y est détruite.</li>
+<li>La terre en avait déjà une ? <b>Cascade</b> : une Désolation de plus dans une terre adjacente au choix.</li>
+</ul>
+</div>
+<div style="border:1px solid #1c1d22;border-radius:6px;padding:6px 9px">
+<h3 style="margin:0 0 3px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}}">La Peur</h3>
+<ul>
+<li>Seul <b>Détruire</b> un Village ou une Cité en rapporte. Retirer, Remplacer : aucune.</li>
+<li>Réserve vide : une carte Peur gagnée, face cachée. Les marqueurs reviennent, la Peur en trop avance aussitôt.</li>
+<li>Un séparateur de Terreur découvert : le nouveau niveau et sa victoire s'appliquent aussitôt.</li>
+</ul>
+</div>
+</div>
+
+
+<div style="flex:1"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid {{accent}};padding-top:5px;font-size:11px;color:{{accent}}">
+<span style="font-weight:600">Less Rules, More Play · lessrulesmoreplay.com</span>
+<span>Aide de jeu · 1/2</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#288272","options":["#288272","#1f6b5e","#2f6f8f"]},"$preview":{"width":559,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.accent ?? '#288272';
+const mix = (h, t) => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
+return { accent: a, teinte: mix(a, 0.92), filet: mix(a, 0.65) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Spirit Island · verso · Jouer un Pouvoir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+p,li{margin:0 0 2px}
+ul{margin:0;padding-left:14px}
+</style>
+</helmet>
+<div style="width:559px;height:794px;box-sizing:border-box;padding:26px 30px 18px;background:#fff;color:#1c1d22;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.32;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1c1d22;padding-bottom:6px">
+<div>
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{accent}}">Spirit Island</div>
+<h1 style="margin:2px 0 0;font-family:Alegreya,serif;font-weight:500;font-size:26px;line-height:1.05">Jouer un Pouvoir</h1>
+</div>
+<div style="font-size:11.5px;color:#4b4e58;text-align:right">Aide de jeu · verso</div>
+</div>
+
+<div>
+<h2 style="margin:0 0 4px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}};border-bottom:1px solid {{filet}};padding-bottom:1px">Viser une terre</h2>
+<ul>
+<li><b>Portée X</b>&nbsp;: jusqu'à X terres de l'une de vos Présences (portée 0 : une terre sur laquelle une Présence à vous est présente). Choisir une cible plus près est toujours permis.</li>
+<li><b>Site Sacré</b> : une terre où vous avez au moins deux Présences. Certains Pouvoirs ne partent que de là. Certaines règles spéciales d'Esprit peuvent changer ce point de règle.</li>
+<li><b>Terre Cible</b> : elle peut exiger un terrain, une terre côtière, ou des pièces présentes.</li>
+</ul>
+</div>
+
+
+<p style="margin:0;font-style:italic;color:#4b4e58">Faites le maximum : sautez ce qui ne s'applique pas, faites le reste. Vous pouvez aussi renoncer aux effets : vous gardez les éléments, pas l'Énergie payée.</p>
+
+<div>
+<h2 style="margin:0 0 4px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}};border-bottom:1px solid {{filet}};padding-bottom:1px">Glossaire des cartes</h2>
+<table style="width:100%;border-collapse:collapse;font-size:12px">
+<tbody>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;width:92px;background:{{teinte}};font-weight:700">Dégâts</td><td style="border:1px solid #9c9ca6;padding:2px 6px">Aux Envahisseurs de la terre ciblée, répartis comme vous voulez. Ils s'additionnent dans le tour.</td></tr>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;background:{{teinte}};font-weight:700">Détruire</td><td style="border:1px solid #9c9ca6;padding:2px 6px">La pièce retourne à la réserve. Un Village ou une Cité <b>rapporte de la Peur</b>.</td></tr>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;background:{{teinte}};font-weight:700">Retirer</td><td style="border:1px solid #9c9ca6;padding:2px 6px">La pièce retourne à la réserve. <b>Aucune Peur.</b></td></tr>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;background:{{teinte}};font-weight:700">Remplacer</td><td style="border:1px solid #9c9ca6;padding:2px 6px">Échangez la pièce contre une autre, qui garde ses Dégâts. <b>Aucune Peur.</b></td></tr>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;background:{{teinte}};font-weight:700">Défense X</td><td style="border:1px solid #9c9ca6;padding:2px 6px">Les Dégâts des Envahisseurs à la terre et aux Dahan baissent de X durant le tour en cours. Plusieurs Défenses s'additionnent.</td></tr>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;background:{{teinte}};font-weight:700">Rassembler</td><td style="border:1px solid #9c9ca6;padding:2px 6px">Des terres adjacentes vers la terre ciblée.</td></tr>
+<tr><td style="border:1px solid #9c9ca6;padding:2px 6px;background:{{teinte}};font-weight:700">Repousser</td><td style="border:1px solid #9c9ca6;padding:2px 6px">De la terre ciblée vers des terres adjacentes, chaque pièce où vous voulez. Jamais dans l'Océan, ce serait trop facile !&nbsp;</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="border:1px solid #1c1d22;border-radius:6px;padding:6px 9px">
+<h3 style="margin:0 0 3px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}}">Pouvoir inné</h3>
+<ul>
+<li>Gratuit : il suffit d'avoir les éléments d'un seuil.</li>
+<li>Les seuils atteints s'additionnent, <br>sauf si mention « à la place ».</li>
+<li>Il vérifie vos éléments sans les dépenser ni les partager.</li>
+</ul>
+</div>
+<div style="border:1px solid #1c1d22;border-radius:6px;padding:6px 9px">
+<h3 style="margin:0 0 3px;font-family:Alegreya,serif;font-weight:500;font-size:15px;color:{{accent}}">Grandir</h3>
+<ul>
+<li><b>Gagner une carte</b> : Mineurs ou Majeurs, piochez 4, gardez-en 1.</li>
+<li>Après un Majeur, oubliez une de vos cartes.</li>
+<li><b>Récupérer vos cartes</b> (Croissance) : toute la défausse revient en main.</li>
+</ul>
+</div>
+</div>
+
+<div style="flex:1"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid {{accent}};padding-top:5px;font-size:11px;color:{{accent}}">
+<span style="font-weight:600">Less Rules, More Play · lessrulesmoreplay.com</span>
+<span>Aide de jeu · 2/2</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#288272","options":["#288272","#1f6b5e","#2f6f8f"]},"$preview":{"width":559,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.accent ?? '#288272';
+const mix = (h, t) => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
+return { accent: a, teinte: mix(a, 0.92), filet: mix(a, 0.65) };
+}
+}
+</script>
+</body>
+</html>

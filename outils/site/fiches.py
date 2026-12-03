@@ -24,6 +24,7 @@ CONF = {
     "imperium": {"aide": "#aide h1", "fin": [".endnav button[data-fin]", ".endnav"]},
     "mage-knight": {"aide": "#app-aide header.top", "fin": ['#c-bot button.primary[data-chap="free"]', ".row"]},
     "nemesis": {"aide": "#aide h1", "fin": ['.pager button[data-tab="aide"]', ".pager"]},
+    "spirit-island": {"aide": "#aide h1", "fin": ['.pager button[data-tab="aide"]', ".pager"]},
     "aeons-end": None,  # pas de tutoriel ni d'aide-mémoire : rien à poser pour l'instant
 }
 

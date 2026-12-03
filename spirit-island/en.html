@@ -1297,5 +1297,22 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
 <small>Unofficial, free fan-made tool, not affiliated with the game's publisher.</small>
 </footer>
+<!--fiches-->
+<script>
+(function(){var F=[{"t": "Game aid", "d": "The turn phase by phase, with what nothing on the table reminds you of, then how to use a Power: range, Sacred Site, card glossary, Innate Powers. Front and back.", "u": "../fiches/spirit-island-game-aid.pdf", "x": ""}],C={"aide": "#aide h1", "fin": [".pager button[data-tab=\"aide\"]", ".pager"]},T={"k": "To print", "aide": "Prefer paper? These A5 sheets sit next to the board while you play.", "fin_t": "Ready for your first game?", "fin": "Print the sheets and keep them next to the board:", "dl": "PDF", "frtag": " (French)"};
+function box(kind){var a=document.createElement('aside');a.className='lrmp-fiches';a.dataset.kind=kind;
+ a.innerHTML='<p class="k">'+(kind==='fin'?T.fin_t:T.k)+'</p><p class="t">'+(kind==='fin'?T.fin:T.aide)+'</p><ul>'+F.map(function(f){
+  return '<li><span class="n">'+f.t+'<small>'+f.d+'</small></span><a class="d" href="'+f.u+'" download>⬇ '+T.dl+f.x+'</a></li>'}).join('')+'</ul>';return a}
+function place(){var e=C.aide&&document.querySelector(C.aide);
+ /* le champ de recherche de l'aide-mémoire (recherche.js) se pose juste sous le titre : l'encart vient après lui, une seule fois */
+ var r=e&&e.nextElementSibling;if(r&&r.id==='lrmp-rech-aide'){e=r;r=r.nextElementSibling}
+ if(e&&!(r&&r.dataset&&r.dataset.kind==='aide'))e.insertAdjacentElement('afterend',box('aide'));
+ var b=C.fin&&document.querySelector(C.fin[0]),c=b&&b.closest(C.fin[1]);
+ if(c&&!(c.previousElementSibling&&c.previousElementSibling.dataset&&c.previousElementSibling.dataset.kind==='fin'))c.insertAdjacentElement('beforebegin',box('fin'))}
+var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}
+run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!--/fiches-->
 </body>
 </html>
