@@ -20,7 +20,7 @@ def ligne(e):
 actu = (f'<section class="actu" id="actu" aria-labelledby="actu-t">\n'
         f'    <div class="actu-c"><h3 id="actu-t">{deux("Quoi de neuf", "What\'s new")}</h3><ul>{"".join(ligne(e) for e in D["neuf"][:2])}</ul></div>\n'
         f'    <div class="actu-c avenir"><h3>{deux("À venir", "What\'s next")}</h3><ul>{"".join(ligne(e) for e in D["avenir"][:2])}</ul>'
-        f'<p>{deux("Une idée, un jeu à proposer ?", "An idea, a game to suggest?")} <a href="#avis">{deux("Dites-le-moi", "Tell me")}</a>.</p></div>\n  </section>')
+        f'<p>{deux("Une idée, un jeu à proposer ?", "An idea, a game to suggest?")} <a href="#avis">{deux("Je vous écoute !", "I'm listening!")}</a></p></div>\n  </section>')
 p = R / "index.html"; s = p.read_text(encoding="utf-8")
 # les deux cartes sont sous l'accroche (choix de Paul, 30/11/2026 : elles remplacent la pastille « Nouveau ») ; le repère <!--actu--> du bas reste vide
 for nom, bloc in (("neuf", actu), ("actu", "")):
