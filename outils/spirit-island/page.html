@@ -116,7 +116,8 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .fiche{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 12px;margin:10px 0}
 .fiche h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}@media(max-width:560px){.crs{grid-template-columns:1fr}}
-.cr{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13.5px;line-height:1.35}.cr.act{border-color:var(--terra);box-shadow:inset 0 0 0 2px var(--terra)}.cr b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.cr{border:0;border-left:3px solid var(--line);border-radius:0;padding:2px 10px;font-size:13.5px;line-height:1.35;cursor:default}.cr.act{border-left-color:var(--terra);background:var(--sunk)}.cr b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.plat-t{margin:0 0 10px;font-weight:700;font-size:15px}.plat h4{margin-top:12px}.plat .inn{margin:0;padding-left:18px;font-size:13.5px;line-height:1.45}.plat .inn li{margin:3px 0}.plat p.pl{margin:0;font-size:13.5px;line-height:1.45}.elleg{font-size:12.5px;color:var(--muted);margin:6px 0 0}
 .piste{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0;font-size:13.5px}.piste>b{flex:0 0 100%;font-weight:600;color:var(--muted)}
 .rond{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--accent);background:var(--surface);line-height:1;text-align:center}
 .rond.c{border-style:dashed;border-color:var(--line);background:var(--sunk);color:var(--muted);font-weight:400}.rond.h{background:var(--accent);color:var(--accent-ink)}.rond.l{font-size:9px}
@@ -214,6 +215,9 @@ function ile(e){let g=`<polygon points="0,0 340,0 340,222 0,222" style="fill:var
 /* fiche d'Esprit : e.g = option de Croissance choisie, e.en / e.cp = nombre de cases découvertes sur chaque piste */
 function fiche(e){const P=(titre,l,n)=>`<div class="piste"><b>${titre}</b>${l.map((v,i)=>{const d=i<n,h=d&&i===n-1&&typeof v==='number'||(d&&i===n-2&&typeof l[n-1]!=='number');return `<span class="rond${d?'':' c'}${h?' h':''}${typeof v==='number'?'':' l'}">${v}</span>`}).join('')}</div>`;
  return `<div class="fiche">${e.sansG?'':`<h4>${TB.crT}</h4><div class="crs">${TB.cr.map((x,i)=>`<div class="cr${e.g===i?' act':''}"><b>${TB.option} ${i+1}</b>${x}</div>`).join('')}</div>`}<h4>${TB.pistesT}</h4>${P(TB.pEn,[1,2,2,3,4,4,5],e.en||1)}${P(TB.pCp,[1,2,2,3,TB.recl,4,5],e.cp||1)}<p class="leg" style="margin:6px 0 0">${TB.pistesLeg}</p></div>`}
+/* plateau d'Esprit complet, sans rien de cliquable : Croissance, pistes, pouvoir inné, règle spéciale */
+function plateau(){const c=TB.cartes.inne,seuils=c.x.split('<br>')[0].split(/ (?=<b>)/);
+ return `<div class="fiche plat"><p class="plat-t">${TB.plT}</p>${fiche({en:1,cp:1,nu:1}).replace(/^<div class="fiche">|<\/div>$/g,'')}<h4>${TB.plIn} · ${c.n}</h4><p class="pl">${TB.lent} · ${TB.portee} ${c.r}</p><ul class="inn">${seuils.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${TB.plSp} · ${TB.spN}</h4><p class="pl">${TB.spX}</p><p class="elleg">${TB.elLeg}</p></div>`}
 /* cartes Pouvoir de l'Esprit et pouvoir inné : toujours dessinées avec leur texte */
 function carte(id,cls,note){const c=TB.cartes[id];return `<div class="cj ${c.v}${cls?' '+cls:''}"><span class="cj-n">${c.n}</span><div class="cj-t"><span>${c.v==='innee'?TB.innee:TB.cout+' '+c.c}</span><span>${c.v==='rapide'?TB.rapide:TB.lent}</span><span>${TB.portee} ${c.r}</span></div><span class="cj-l">${TB.elem}</span><p class="cj-x">${c.e}</p><span class="cj-l">${TB.effet}</span><p class="cj-x">${c.x}</p>${note?`<span class="cj-m">${note}</span>`:''}</div>`}
 const cartes=(l,f)=>`<div class="cjs">${l.map(id=>carte(id,f&&f[id]&&f[id][0],f&&f[id]&&f[id][1])).join('')}</div>`;
@@ -278,7 +282,7 @@ const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),main:()=>cartes(['boon','flash','bounty','wash']),flash:()=>cartes(['flash'])};
+const FIGS={ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),plateau:()=>plateau(),main:()=>cartes(['boon','flash','bounty','wash'])+`<p class="elleg">${TB.elLeg}</p>`,flash:()=>cartes(['flash'])};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div><div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
