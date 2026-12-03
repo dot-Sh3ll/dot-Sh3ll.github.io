@@ -181,6 +181,88 @@ ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:rel
 ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
 @media print{.apphead,nav.toc,.pager{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.css-->).
+   Chaque appli peut régler --ex-surface, --ex-sunk, --ex-line, --ex-ink, --ex-muted, --ex-accent, --ex-accent-ink, --ex-display ;
+   sinon on reprend ses variables habituelles (--surface, --sunk, --line, --ink, --muted, --app-accent, --app-accent-ink, --display). */
+.lrmp-ex{--xs:var(--ex-surface,var(--surface,#fff));--xk:var(--ex-sunk,var(--sunk,#eee));--xl:var(--ex-line,var(--line,#ccc));
+  --xi:var(--ex-ink,var(--ink,#222));--xm:var(--ex-muted,var(--muted,#666));--xa:var(--ex-accent,var(--app-accent,#555));
+  --xai:var(--ex-accent-ink,var(--app-accent-ink,#fff));--xd:var(--ex-display,var(--display,inherit));color:var(--xi)}
+.lrmp-ex-tete{max-width:1000px;margin:0 auto 14px}
+.lrmp-ex-tete h1{font-family:var(--xd);margin:0 0 4px;font-size:clamp(24px,3vw,32px)}
+.lrmp-ex-tete p{margin:0;color:var(--xm);max-width:70ch}
+.lrmp-ex-tete .lrmp-ex-duree{margin-top:6px;font-size:.9em;font-weight:600}
+.lrmp-ex-boite{max-width:1000px;margin:0 auto}
+.lrmp-ex-boite:fullscreen{max-width:none;background:var(--xk);padding:2vh 3vw;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.ex-stage{background:var(--xs);border:1px solid var(--xl);border-radius:16px;padding:clamp(18px,4vw,44px);min-height:min(66vh,600px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ex-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--xa)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:84vh;font-size:1.2em}
+.ex-num{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--xa);font-weight:700}
+.ex-stage h2{font-family:var(--xd);font-size:clamp(26px,4.2vw,44px);line-height:1.15;margin:6px 0 18px}
+.ex-corps{flex:1;font-size:clamp(17px,1.8vw,22px);line-height:1.5}
+.ex-corps p{margin:0 0 10px}
+.ex-corps h3{font-family:var(--xd);font-size:1.08em;margin:0 0 6px;color:var(--xa)}
+.ex-corps .big1{font-size:1.12em;max-width:46ch}
+.ex-corps .duo,.ex-corps .trio,.ex-corps .quad{display:grid;gap:12px;margin:12px 0 16px}
+.ex-corps .duo{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ex-corps .trio{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ex-corps .quad{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.ex-corps .duo>div,.ex-corps .trio>div,.ex-corps .quad>div{background:var(--xk);border-radius:12px;padding:14px 16px}
+.ex-corps .duo>div p,.ex-corps .trio>div p,.ex-corps .quad>div p{margin:0;font-size:.92em}
+.ex-corps .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
+.ex-corps .flow>div{background:var(--xk);border:1px solid var(--xl);border-radius:10px;padding:10px 14px;font-weight:600}
+.ex-corps .flow>span{font-size:1.3em;color:var(--xa)}
+.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}
+@media (max-width:640px){.ex-corps .flow.ligne{flex-wrap:wrap}}
+.ex-corps .flow small{display:block;font-weight:400;font-size:.75em;color:var(--xm);margin-top:2px}
+.ex-corps ol.steps{counter-reset:k;list-style:none;padding:0;margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ex-corps ol.steps li{counter-increment:k;background:var(--xk);border-radius:12px;padding:42px 16px 14px;position:relative;margin:0;font-size:.92em}
+.ex-corps ol.steps li::before{content:counter(k);position:absolute;left:16px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--xa);color:var(--xai);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ex-corps ol.steps.etiq li{padding-top:46px}
+.ex-corps ol.steps.etiq li::before{content:attr(data-l);width:auto;height:auto;padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ex-corps .ex-cadre{border:1px solid var(--xl);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px}
+.ex-corps .ex-cadre h4{margin:0 0 2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--xm)}
+.ex-corps .ex-cadre .duo,.ex-corps .ex-cadre .trio{margin:8px 0 12px}
+.ex-corps .hl{outline:2px solid var(--xa);outline-offset:-2px}
+.ex-corps .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:0;list-style:none}
+.ex-corps .tags li{background:var(--xk);border-radius:999px;padding:6px 14px;font-size:.9em}
+.ex-corps .tags b{color:var(--xa)}
+.ex-piege{margin:14px 0 0;padding:12px 16px;border-radius:12px;border:2px solid var(--xa);background:color-mix(in srgb,var(--xa) 10%,transparent);font-size:clamp(15px,1.5vw,18px)}
+.ex-piege b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--xa);margin-bottom:2px}
+.ex-piege p{margin:0}
+.ex-cite{margin:-6px 0 18px;max-width:66ch;font-style:italic;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--xm)}
+.ex-plus{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.ex-plus li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;background:var(--xk);border-radius:10px;padding:10px 14px;font-size:.88em}
+.ex-plus span{color:var(--xm)}
+@media (max-width:640px){.ex-plus li{grid-template-columns:1fr}}
+.ex-ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;font-size:.82em}
+.ex-ref>div{background:var(--xk);border-radius:12px;padding:12px 16px}
+.ex-ref h3{font-size:1em;margin:0 0 6px}
+.ex-ref ul,.ex-ref ol{margin:0;padding-left:20px}.ex-ref li{margin-bottom:4px}
+.ex-points{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.ex-points i{width:8px;height:8px;border-radius:50%;background:var(--xl)}
+.ex-points i.fin{border-radius:2px}.ex-points i.on{background:var(--xa)}
+.ex-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ex-nav button{min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--xl);background:var(--xs);color:var(--xi);font:inherit;font-weight:600;cursor:pointer}
+.ex-nav button.pri{background:var(--xa);border-color:var(--xa);color:var(--xai)}
+.ex-nav button:disabled{opacity:.45;cursor:default}
+.ex-nav button:focus-visible{outline:2px solid var(--xa);outline-offset:2px}
+.ex-clavier{margin:0 0 0 auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--xm)}
+.ex-touches{display:inline-flex;gap:4px}
+.ex-clavier kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border:1px solid var(--xl);border-bottom-width:2px;border-radius:6px;background:var(--xs);color:var(--xi);font:600 13px/1 system-ui,sans-serif}
+@media (hover:none),(pointer:coarse){.ex-clavier{display:none}}
+.ex-astuce{font-size:13px;color:var(--xm)}
+@media (max-width:640px){.ex-astuce,.ex-clavier{display:none}.ex-nav button{flex:1 1 40%}}
+.lrmp-ex-boite:fullscreen .ex-nav{justify-content:center}
+.lrmp-ex-boite:fullscreen .ex-clavier{margin-left:16px}
+.lrmp-ex-boite:fullscreen{justify-content:safe center}
+.lrmp-ex-boite:fullscreen .ex-stage{flex-shrink:0}
+.lrmp-ex-boite:fullscreen .ex-plus{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.lrmp-ex-boite:fullscreen .ex-plus li{grid-template-columns:1fr;align-content:start;gap:2px;padding:8px 14px}
+.ex-chantier{min-height:auto;padding-bottom:clamp(24px,4vw,44px)}
+/* Plein écran : le contenu se resserre (--ex-z, posé par ajuster() dans expliquer.js, de 1 à 0,76) pour que la carte et les boutons tiennent dans l'écran. */
+.lrmp-ex-boite:fullscreen .ex-stage>*{zoom:var(--ex-z,1)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
+.lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=30fb77f6">
@@ -214,6 +296,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
   <p class="title">Spirit Island <span class="beta">Bêta</span></p>
   <div class="lrmp-onglets" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">Apprendre</button>
+    <button type="button" role="tab" data-tab="expliquer" aria-selected="false">Expliquer le jeu</button>
     <button type="button" role="tab" data-tab="aide" aria-selected="false">Aide-mémoire</button>
   </div>
   <button type="button" class="themebtn ghost" id="theme" aria-label="Changer de thème">◐</button>
@@ -253,6 +336,136 @@ function lrmpElan(ch,nb){
   </nav>
   <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
+<div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>Expliquer le jeu</h1><p>Un fil rouge pour présenter le jeu à la table en une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<script>/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.js-->).
+   lrmpExpliquer(boite, D) : D = {ecrans:[{t, html, dire?, piege?, pl?}], aide:html, plus?:[[quoi, quand]], ui:{…}}
+   dire : la phrase à dire, en italique sous le titre ; piege : encadré, titré pl (sinon ui.piege).
+   chantier : {k, t, p} = écran d'attente « Section en chantier » à la place des écrans (mode pas encore validé).
+   Ordre : les écrans, puis l'aide-mémoire, puis « Pour plus tard » (si D.plus). Boutons : Précédent, Suivant (jusqu'au dernier écran), Plein écran ; flèches du clavier quand la boîte est visible.
+   Astuce « ← → pour passer d'un écran à l'autre » à droite des boutons (texte : ui.clavier, sinon selon la langue de la page), masquée sur écran tactile ou étroit. */
+window.lrmpExpliquer=function(boite,D){
+  if(D.chantier){const c=D.chantier;boite.innerHTML=`<div class="ex-stage ex-chantier"><div class="ex-num">${c.k}</div><h2>${c.t}</h2><div class="ex-corps"><p class="big1">${c.p}</p></div></div>`;return}
+  const u=D.ui,N=D.ecrans.length,P=D.plus&&D.plus.length?1:0,T=N+1+P;
+  let i=0;
+  const CL={fr:'pour passer d\'un écran à l\'autre',en:'to move between screens',de:'zum Blättern'},
+    LB={fr:'Flèches gauche et droite du clavier',en:'Left and right arrow keys',de:'Pfeiltasten links und rechts'},
+    lg=(document.documentElement.lang||'fr').slice(0,2),clavier=u.clavier||CL[lg]||CL.en,
+    astuce=`<p class="ex-clavier"><span class="ex-touches" role="img" aria-label="${u.clavierTouches||LB[lg]||LB.en}"><kbd>←</kbd><kbd>→</kbd></span>${clavier}</p>`;
+  function contenu(){
+    if(i<N){const e=D.ecrans[i];
+      return {num:u.ecran.replace('{n}',i+1).replace('{t}',N),titre:e.t,cite:e.dire||'',
+        corps:e.html+(e.piege?`<div class="ex-piege"><b>${e.pl||u.piege}</b><p>${e.piege}</p></div>`:'')}}
+    if(i===N)return {num:u.aide,titre:u.aideTitre,cite:'',corps:`<div class="ex-ref">${D.aide}</div>`};
+    return {num:u.plus,titre:u.plusTitre,cite:'',
+      corps:`<p class="big1">${u.plusIntro}</p><ul class="ex-plus">${D.plus.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`}}
+  function dessiner(){
+    const c=contenu(),fin=i===T-1;
+    boite.innerHTML=`<div class="ex-stage">
+      <div class="ex-num">${c.num}</div><h2>${c.titre}</h2>${c.cite?`<p class="ex-cite">${c.cite}</p>`:''}<div class="ex-corps">${c.corps}</div>
+      <div class="ex-points" aria-hidden="true">${Array.from({length:T},(_,k)=>`<i class="${k===i?'on':''}${k>=N?' fin':''}"></i>`).join('')}</div></div>
+      <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>${u.precedent}</button><button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight" ${fin?'disabled':''}>${u.suivant}</button>
+      ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
+    const b=k=>boite.querySelector(`[data-x="${k}"]`);
+    b('prec').onclick=()=>aller(i-1);b('suiv').onclick=()=>aller(i+1);
+    ajuster();
+    if(b('fs'))b('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():boite.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+  /* Plein écran : resserrer le contenu par pas de 4 % (jusqu'à 76 %) tant que la boîte dépasse l'écran. */
+  function ajuster(){const s=boite.querySelector('.ex-stage');if(!s)return;s.style.removeProperty('--ex-z');
+    if(document.fullscreenElement!==boite)return;
+    for(let z=.96;z>=.76&&boite.scrollHeight>boite.clientHeight+1;z-=.04)s.style.setProperty('--ex-z',z.toFixed(2))}
+  function aller(k){i=Math.max(0,Math.min(T-1,k));dessiner();const s=boite.querySelector('.ex-stage');if(s&&!document.fullscreenElement&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})}
+  document.addEventListener('keydown',e=>{if(!boite.offsetParent&&document.fullscreenElement!==boite)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;
+    if(e.key==='ArrowRight'||e.key===' '){aller(i+1);e.preventDefault()}else if(e.key==='ArrowLeft')aller(i-1)});
+  document.addEventListener('fullscreenchange',ajuster);addEventListener('resize',ajuster);
+  dessiner();
+};
+const EXPL={
+ui:{ecran:'Écran {n} sur {t}',precedent:'Précédent',suivant:'Suivant',voirPlus:'Pour plus tard',voirAide:'Afficher l\'aide-mémoire',debut:'Revenir au début',
+  aide:'Aide-mémoire',aideTitre:'Résumé de ce que vous pouvez faire en un tour',plus:'Pour plus tard',plusTitre:'Gardez-le pour plus tard',
+  plusIntro:'Inutile d\'en parler avant le premier tour. Expliquez chaque point quand la partie le rencontre.',
+  pleinEcran:'Plein écran',fleches:'Flèches du clavier pour avancer.',dire:'À dire',piege:'Piège à signaler'},
+ecrans:[
+{t:'Spirit Island en une phrase',
+ dire:'« Vous incarnez chacun un Esprit de l\'île. Des Envahisseurs débarquent, s\'installent et abîment la terre, et vous allez les chasser, avec l\'aide des Dahan, les habitants de l\'île. C\'est un jeu coopératif : on gagne tous ensemble, ou on perd tous ensemble. Pour gagner, il faut qu\'il ne reste plus aucun Envahisseur sur l\'île. Ça paraît beaucoup ? Rassurez-vous : en cours de partie, la victoire va devenir plus facile… je vous dirai comment tout à la fin. Et il y a trois façons de perdre : je vous les donnerai au fur et à mesure. »',
+ html:`<div class="trio"><div><h3>Coopératif</h3><p>Tout le monde gagne ou perd ensemble.</p></div><div><h3>Gagner</h3><p>Plus aucun Envahisseur sur l'île : ni Explorateur, ni Village, ni Cité.</p></div><div><h3>Perdre</h3><p>Trois façons, présentées au fil de l'explication.</p></div></div>`},
+{t:'L\'île',
+ dire:'« Chaque plateau d\'île compte huit terres, deux de chaque terrain : Jungle, Montagne, Désert et Marais. Retenez bien les terrains : ce sont eux qui disent où les Envahisseurs vont agir. Une terre qui touche l\'Océan est côtière : les Envahisseurs y explorent volontiers, je vous expliquerai pourquoi le moment venu. Sur l\'île, il y a déjà des Envahisseurs, des Dahan, et parfois une Désolation : la Désolation, c\'est la terre abîmée, je vous en parle un peu plus loin. »',
+ html:`<div class="quad"><div><h3>Jungle</h3></div><div><h3>Montagne</h3></div><div><h3>Désert</h3></div><div><h3>Marais</h3></div></div>
+ <div class="duo"><div><h3>Adjacentes</h3><p>Deux terres qui se touchent, même par un coin.</p></div><div><h3>Côtière</h3><p>Une terre qui touche l'Océan. L'Océan n'est pas une terre.</p></div></div>`},
+{t:'Votre Esprit',
+ dire:'« Devant vous, le plateau de votre Esprit. En haut, vos trois options de Croissance : on y revient dans un instant. Dessous, deux pistes couvertes de jetons Présence : l\'Énergie que vous gagnez à chaque tour, et le nombre de cartes que vous pouvez jouer. Chaque fois qu\'une Présence quitte une piste pour aller sur l\'île, elle découvre un chiffre plus élevé. Autrement dit : plus vous vous étendez sur l\'île, plus vous devenez puissant. Et vous avez en main vos quatre cartes Pouvoir uniques, propres à votre Esprit. »',
+ html:`<p class="big1">Ce qu'il faut retenir : chaque Présence posée sur l'île découvre un chiffre plus élevé sur votre plateau.</p>
+ <div class="trio"><div><h3>Croissance</h3><p>Trois options, en haut du plateau.</p></div><div><h3>Deux pistes</h3><p>Énergie par tour, Cartes jouées.</p></div><div><h3>Présence</h3><p>Les terres que vous occupez.</p></div></div>`},
+{t:'Le tour',
+ dire:'« Dans chaque phase, tout le monde joue en même temps, et vous pouvez vous parler librement : n\'hésitez pas à vous mettre d\'accord sur un plan. D\'abord, la phase des Esprits : vous grandissez, vous gagnez de l\'Énergie et vous choisissez vos cartes. Puis vos Pouvoirs Rapides agissent. Puis les Envahisseurs. Puis vos Pouvoirs Lents. Et enfin, le Temps passe : on range, et on recommence. »',
+ html:`<div class="flow ligne"><div>Esprits<small>Croissance, Énergie, cartes</small></div><span aria-hidden="true">→</span><div>Pouvoirs Rapides</div><span aria-hidden="true">→</span><div>Envahis<div>Envahisseurs</div><span aria-hidden="true">→</span><div>Pouvoirs Lentsshy;seurs</div><span aria-hidden="true">→</span><div>Pouvoirs Lents</div><span aria-hidden="true">→</span><div>Le Temps passe</div></div>
+ <p class="big1">Tout le monde joue en même temps.</p>`},
+{t:'La phase des Esprits',
+ dire:'« Vous commencez par choisir une option de Croissance, et vous la faites en entier : poser une Présence sur l\'île, reprendre en main vos cartes défaussées, gagner une nouvelle carte Pouvoir… Ensuite, vous gagnez le chiffre découvert le plus élevé de votre piste Énergie. Sachez que l\'Énergie que vous ne dépensez pas reste à vous, d\'un tour à l\'autre. Enfin, vous jouez vos cartes, au plus autant que le chiffre découvert de votre piste Cartes jouées, et vous les payez tout de suite, même celles qui n\'agiront qu\'à la fin du tour. »',
+ html:`<ol class="steps etiq"><li data-l="1">Croissance : une option, en entier.</li><li data-l="2">Gagner de l'Énergie : le chiffre découvert le plus élevé.</li><li data-l="3">Jouer des cartes : autant que la piste Cartes jouées, et les payer.</li></ol>`,
+ pl:'Petit rappel',
+ piege:'Toutes les cartes se paient maintenant, avant tout effet : l\'Énergie qu\'un Pouvoir rapporte ce tour paiera les cartes du tour suivant.'},
+{t:'Vos cartes Pouvoir',
+ dire:'« Sur chaque carte, vous lisez son coût en Énergie, sa vitesse, sa portée et sa cible. Une carte Rapide agit avant les Envahisseurs ; une carte Lente, après. Petite chose coquine : vous ne choisissez pas la cible en jouant la carte, mais au moment où elle agit. Une carte Lente peut donc attendre de voir ce que les Envahisseurs ont fait. Et sur chaque carte, il y a de petites icônes de couleur, des éléments. Ils ne se dépensent pas, ils se comptent : avec assez d\'éléments, le pouvoir inné de votre Esprit se déclenche, gratuitement. Le détail, je vous l\'expliquerai le moment venu. »',
+ html:`<div class="duo"><div><h3>Rapide</h3><p>Agit avant les Envahisseurs.</p></div><div><h3>Lent</h3><p>Agit après les Envahisseurs.</p></div></div>
+ <div class="duo"><div><h3>La cible</h3><p>Choisie quand la carte agit, à portée de l'une de vos Présences.</p></div><div><h3>Les éléments</h3><p>Ils se comptent pour votre pouvoir inné.</p></div></div>`,
+ pl:'Attention',
+ piege:'Un Pouvoir Rapide que vous n\'utilisez pas pendant la phase des Pouvoirs Rapides est perdu pour ce tour : il n\'attend pas les Pouvoirs Lents.'},
+{t:'Les Envahisseurs',
+ dire:'« Les Envahisseurs peuvent faire trois choses : explorer, ce qui les fait se répandre sur l\'île ; construire des Villages et des Cités ; et ravager ce qu\'il y a autour d\'eux. Sur leur plateau, trois emplacements, avec chacun une carte qui montre un terrain : ils n\'agissent que dans les terres de ce terrain. À chaque phase des Envahisseurs, on fait le Ravage, puis la Construction, puis on retourne une nouvelle carte pour l\'Exploration. Et ensuite, les cartes glissent vers la gauche. Autrement dit : ce qui est exploré aujourd\'hui sera construit demain, et ravagé après-demain. Vous voyez venir le danger, profitez-en ! Et voici la première façon de perdre : s\'il faut retourner une carte pour explorer et que la pioche est vide, c\'est perdu. »',
+ html:`<div class="flow ligne"><div>Ravage</div><span aria-hidden="true">←</span><div>Construction</div><span aria-hidden="true">←</span><div>Exploration<small>nouvelle carte</small></div></div>
+ <p class="big1">Ce qui est exploré aujourd'hui est construit demain, puis ravagé après-demain.</p>`,
+ pl:'Première défaite',
+ piege:'Il faut retourner une carte Envahisseurs pour l\'Exploration, et la pioche est vide : vous avez perdu.'},
+{t:'Le Ravage et les Dahan',
+ dire:'« Le Ravage, c\'est le moment où ça fait mal. Dans chaque terre ravagée, vous additionnez les Dégâts des Envahisseurs : 1 par Explorateur, 2 par Village, 3 par Cité. Ce total frappe la terre : à partir de 2 Dégâts, elle reçoit une Désolation. Et le même total frappe les Dahan : chaque tranche de 2 Dégâts en détruit un. Mais les Dahan ne se laissent pas faire : ensuite, chaque Dahan encore debout riposte et inflige 2 Dégâts aux Envahisseurs de sa terre. »',
+ html:`<div class="trio"><div><h3>Les Dégâts</h3><p>Explorateur 1, Village 2, Cité 3, additionnés.</p></div><div><h3>La terre</h3><p>2 Dégâts ou plus : 1 Désolation.</p></div><div><h3>Les Dahan</h3><p>2 Dégâts en détruisent un. Les survivants ripostent : 2 Dégâts chacun.</p></div></div>`,
+ pl:'Petit piège à signaler',
+ piege:'Le total des Dégâts ne se partage pas : il s\'applique en entier à la terre, et en entier aux Dahan.'},
+{t:'La Désolation',
+ dire:'« Je vous avais dit qu\'on reparlerait de la Désolation. Chaque Désolation posée sur l\'île est prise sur le plateau Envahisseurs, et voici la deuxième façon de perdre : si cet emplacement est vide, c\'est perdu. Chose que je ne vous ai pas encore dite : quand une Désolation arrive dans une terre, chaque Esprit qui y a une Présence en perd une, et elle est perdue pour de bon. Et la troisième façon de perdre, la voilà : un Esprit qui n\'a plus aucune Présence sur l\'île fait perdre tout le monde. Pire encore : si la terre avait déjà une Désolation, la nouvelle fait cascade, et une Désolation de plus part dans une terre voisine. »',
+ html:`<div class="trio"><div><h3>Une Présence perdue</h3><p>Chaque Esprit présent dans la terre en perd une.</p></div><div><h3>La cascade</h3><p>Déjà une Désolation ? Une de plus dans une terre adjacente.</p></div><div><h3>Deux défaites</h3><p>Plus de Désolation sur le plateau Envahisseurs, ou un Esprit sans Présence sur l'île.</p></div></div>`,
+ pl:'Petit rappel',
+ piege:'Avant un Ravage, repérez les terres qui contiennent déjà une Désolation : c\'est là que la prochaine fera cascade.'},
+{t:'Agir sur l\'île',
+ dire:'« Alors, comment on se défend ? Avec vos Pouvoirs. Certains infligent des Dégâts aux Envahisseurs : un Explorateur tombe à 1 Dégât, un Village à 2, une Cité à 3. D\'autres donnent une Défense, qui réduit les Dégâts du prochain Ravage. D\'autres encore déplacent des pièces : repousser des Envahisseurs vers une terre voisine, ou rassembler des Dahan là où ils seront utiles. Un Pouvoir agit sur une seule terre, sa cible, à portée de l\'une de vos Présences. Et chaque Village ou Cité détruit fait peur aux Envahisseurs… gardez ça en tête. »',
+ html:`<div class="trio"><div><h3>Dégâts</h3><p>Explorateur 1, Village 2, Cité 3.</p></div><div><h3>Défense</h3><p>Moins de Dégâts pour la terre et les Dahan, tout le tour.</p></div><div><h3>Repousser, Rassembler</h3><p>Vers ou depuis une terre adjacente.</p></div></div>
+ <p class="big1">Un Pouvoir, une terre : sa cible, à portée de l'une de vos Présences.</p>`},
+{t:'La Peur et la victoire',
+ dire:'« Vous vous souvenez, je vous avais dit que la victoire deviendrait plus facile ? Eh bien, c\'est la Peur. Chaque Village détruit rapporte 1 Peur, chaque Cité 2, et certains Pouvoirs en génèrent aussi. Quand assez de Peur s\'est accumulée, vous gagnez une carte Peur, qui affaiblit les Envahisseurs au tour suivant. Et plus vous gagnez de cartes Peur, plus le niveau de Terreur monte. Au niveau 1, il faut chasser tous les Envahisseurs. Au niveau 2, il suffit qu\'il ne reste ni Village ni Cité. Au niveau 3, il suffit qu\'il ne reste aucune Cité. Et si vous gagnez la toute dernière carte Peur, c\'est gagné, quel que soit l\'état de l\'île. »',
+ html:`<ol class="steps etiq"><li data-l="Terreur 1">Plus aucun Envahisseur.</li><li data-l="Terreur 2">Plus aucun Village ni Cité.</li><li data-l="Terreur 3">Plus aucune Cité.</li></ol>
+ <p class="big1">Dernière carte Peur gagnée : victoire.</p>`,
+ pl:'Les trois défaites',
+ piege:'Plus de Désolation sur le plateau Envahisseurs ; un Esprit sans Présence sur l\'île ; une carte Envahisseurs à retourner pour l\'Exploration et la pioche vide.'}
+],
+plus:[
+['Où les Envahisseurs explorent','À la première Exploration.'],
+['Village ou Cité : ce qui se construit','À la première Construction.'],
+['Un Dahan endommagé, qui se rétablit','Au premier Ravage qui fait 1 seul Dégât aux Dahan.'],
+['La portée, la case Cible et les Sites Sacrés','Au premier Pouvoir qui part d\'un Site Sacré ou limite sa cible.'],
+['River\'s Domain, la règle spéciale de la Rivière','Si quelqu\'un joue cet Esprit, avant sa première carte.'],
+['Les seuils du pouvoir inné','Quand quelqu\'un approche de son premier seuil.'],
+['Renoncer à un Pouvoir et garder ses éléments','Au premier Pouvoir qui ne sert à rien.'],
+['Détruire, Retirer, Remplacer','Au premier Pouvoir qui en parle.'],
+['La Réserve de Peur et les cartes Peur','À la première Peur générée.'],
+['Les séparateurs de Terreur','À la première carte Peur qui en découvre un.'],
+['Gagner une carte Pouvoir, Mineure ou Majeure','À la première Croissance qui en fait gagner une.'],
+['Oublier une carte après un Pouvoir Majeur','Au premier Pouvoir Majeur gagné.'],
+['Récupérer ses cartes','Quand quelqu\'un n\'a presque plus de cartes en main.'],
+['Une terre, un tour, une fois ; faire le maximum','Au premier doute sur un Pouvoir.'],
+['La carte Désolation et l\'Île désolée','Quand vous serez à l\'aise, pas pour la première partie.']],
+aide:`<div><h3>Le tour</h3><ul><li>Phase des Esprits : Croissance, Énergie, jouer et payer ses cartes.</li><li>Pouvoirs Rapides, Envahisseurs, Pouvoirs Lents.</li><li>Le Temps passe.</li></ul></div>
+<div><h3>Vos cartes</h3><ul><li>Payées en les jouant ; cible choisie quand elles agissent.</li><li>Rapide non utilisé : perdu pour le tour.</li><li>Énergie non dépensée : gardée.</li></ul></div>
+<div><h3>Envahisseurs</h3><ul><li>Ravage, puis Construction, puis Exploration.</li><li>Puis les cartes glissent vers la gauche.</li></ul></div>
+<div><h3>Ravage</h3><ul><li>Dégâts : Explorateur 1, Village 2, Cité 3.</li><li>Terre : 2 ou plus, 1 Désolation. Dahan : 2 en détruisent un.</li><li>Chaque Dahan survivant : 2 Dégâts.</li></ul></div>
+<div><h3>Désolation</h3><ul><li>Une Présence de chaque Esprit détruite dans la terre.</li><li>Déjà une Désolation : cascade dans une terre adjacente.</li></ul></div>
+<div><h3>Peur</h3><ul><li>Village détruit 1, Cité 2.</li><li>Cartes Peur gagnées : résolues au début de la phase des Envahisseurs suivante.</li></ul></div>
+<div><h3>Victoire</h3><ul><li>Terreur 1 : plus d'Envahisseurs. 2 : ni Village ni Cité. 3 : plus de Cité.</li><li>Dernière carte Peur gagnée.</li></ul></div>
+<div><h3>Défaites</h3><ul><li>Plus de Désolation sur le plateau Envahisseurs.</li><li>Un Esprit sans Présence sur l'île.</li><li>Pioche Envahisseurs vide au moment d'explorer.</li></ul></div>`,
+chantier:{k:'…',t:'Section en chantier',p:'Les écrans de cette section sont en relecture. Ils arrivent très bientôt !'}
+};
+
+lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 <div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
 
 <script>

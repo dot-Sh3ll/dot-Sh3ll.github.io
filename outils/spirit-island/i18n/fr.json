@@ -10,5 +10,7 @@
  "source": "D'après le livret de règles",
  "afficher_sommaire": "Afficher le sommaire",
  "beta": "Bêta",
- "beta_note": "Tutoriel en bêta : les sept chapitres sont écrits, la reprise et « Expliquer le jeu » arrivent. Noms et textes des cartes provisoires, en attendant l'édition française."
+ "beta_note": "Tutoriel en bêta : les sept chapitres sont écrits, la reprise et « Expliquer le jeu » arrivent. Noms et textes des cartes provisoires, en attendant l'édition française.",
+ "ex_titre": "Expliquer le jeu",
+ "ex_intro": "Un fil rouge pour présenter le jeu à la table en une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard."
 }
