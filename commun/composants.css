@@ -7,6 +7,10 @@
      --app-onglet-font   police des onglets (par défaut la police d'interface du site)
    Sans ces variables, les composants prennent les couleurs du site (doré sur fond sombre). */
 
+/* Place de la barre de défilement toujours réservée : la barre du site ne bouge pas d'une page longue à une page courte (03/12/2026). */
+html{scrollbar-gutter:stable}
+
+
 /* ---------- barre du haut du site (posée par outils/site/chrome.py) ---------- */
 html{scroll-padding-top:calc(var(--sitehead-h) + 8px)}
 .sitehead{position:sticky;top:0;z-index:9;background:var(--site-bg);border-bottom:1px solid var(--site-line);color:var(--site-ink);font:500 15px/1.2 var(--font-ui);-webkit-font-smoothing:antialiased}
