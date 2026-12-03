@@ -94,13 +94,13 @@ e:{
 'ceinture-tactique':{t:'La ceinture tactique et l\'oxygène',l:'Quatre emplacements à gauche de votre plateau, pour les jetons qui vous sauvent : munitions, oxygène, medpack, grenade.'},
 'objectif-revele':{t:'Révéler son objectif',l:'Si vous êtes encore en vie après l\'infection et l\'éclosion, il reste une seule question : avez-vous fait ce que vous deviez faire ?',
  p:[['On range « parti » et « en hibernation » dans la même case.','Un personnage échappé compte comme échappé même s\'il meurt à l\'éclosion ; un personnage en hibernation n\'est pas échappé.']]},
-'premier-tour':{t:'Votre premier tour, seul',l:'Personne ne vous dit quoi faire : explorez une salle, fouillez-la, puis terminez votre tour. À la table, vous n\'aurez pas plus d\'aide.'},
-'rencontre':{t:"Une rencontre, seul",l:"Un marqueur Bruit, un Adulte, deux jetons Sécurisation et Bruno : à vous de dire ce qui se passe, coup après coup."},
-'combat-seul':{t:"Un combat, seul",l:"Un Adulte dans votre salle, une arme chargée, 2 actions. Personne ne lit le dé à votre place."},
-'manche-seule':{t:"Une manche, seul",l:"De la fin de votre tour au compte-tours : à vous de dire ce qui se passe à chaque phase."},
-'complexe-seul':{t:"Le complexe, seul",l:"Une salle en feu, une porte fermée, une panne : le complexe ne vous aide pas."},
-'tenir-seul':{t:"Tenir, seul",l:"Contamination, oxygène, infection : les règles qui décident si vous serez encore là à la fin."},
-'sortir-seul':{t:"Sortir, seul",l:"Le vaisseau arrive. Reste à monter dedans, et à savoir qui décide du départ."},
+'premier-tour':{t:'Votre premier tour',l:'Personne ne vous dit quoi faire : explorez une salle, fouillez-la, puis terminez votre tour. À la table, vous n\'aurez pas plus d\'aide.'},
+'rencontre':{t:"Une rencontre",l:"Un marqueur Bruit, un Adulte, deux jetons Sécurisation et Bruno : à vous de dire ce qui se passe, coup après coup."},
+'combat-seul':{t:"Un combat",l:"Un Adulte dans votre salle, une arme chargée, 2 actions. Personne ne lit le dé à votre place."},
+'manche-seule':{t:"Une manche",l:"De la fin de votre tour au compte-tours : à vous de dire ce qui se passe à chaque phase."},
+'complexe-seul':{t:"Le complexe",l:"Une salle en feu, une porte fermée, une panne : le complexe ne vous aide pas."},
+'tenir-seul':{t:"Tenir",l:"Contamination, oxygène, infection : les règles qui décident si vous serez encore là à la fin."},
+'sortir-seul':{t:"Sortir",l:"Le vaisseau arrive. Reste à monter dedans, et à savoir qui décide du départ."},
 'epreuve':{t:"La dernière épreuve",l:"Une manche entière, sans guidage. Le résultat s'affiche règle par règle, avec les étapes à revoir."}
 }};
 PARC.q={

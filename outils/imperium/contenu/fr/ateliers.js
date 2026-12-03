@@ -171,7 +171,7 @@ function labGuided(){
   const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tentes'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
     hand:[{n:'Carpates',k:'reg'},{n:'Conquête',k:'conq'},{n:'Progrès',k:'prog'},{n:'Instabilités',k:'ins'},{n:'Instabilités',k:'ins'}],
     msg:'Vous jouez les Scythes, encore Barbares. Les Tentes sont déjà en jeu. Commencez par annoncer votre ordre.'};draw()};
-  /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
+  /* sans guidage (consolidation « Votre premier tour ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
   const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
   const payPop=n=>{if(G.pop+G.prog<n)return false;const u=Math.min(G.pop,n);G.pop-=u;G.prog-=n-u;return true};
   const payMat=n=>{if(G.mat+2*G.prog<n)return false;const u=Math.min(G.mat,n);G.mat-=u;G.prog-=Math.ceil((n-u)/2);return true};

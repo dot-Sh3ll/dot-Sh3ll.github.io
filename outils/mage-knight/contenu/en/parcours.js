@@ -103,7 +103,7 @@ q:{
 /* ---------- release 2 (01/12/2026): turn shown, combat shown, first turn on your own ---------- */
 Object.assign(PARC.e,{
 "tour-montre":{t:"A full turn shown",pos:"Your turn, from start to finish"},
-"premier-tour-seul":{t:"Your first turn, on your own",pos:"Your turn, from start to finish"},
+"premier-tour-seul":{t:"Your first turn",pos:"Your turn, from start to finish"},
 "combat-montre":{t:"A full combat shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
 PARC.tm={leg:"H: your Hero.",bless:"Wound",blessT:"Unplayable. It takes up a place in your hand.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
@@ -125,7 +125,7 @@ PARC.cm={titre:"A full combat shown",phases:["Ranged and Siege","Block","Damage"
  {t:"Phase 4, Attack. You play the other Rage for its stronger effect, paid with the red die: Attack 4, against Armor 3. The Prowlers are defeated.",r:"In this phase, all your Attacks count. You must reach the enemy Armor in a single attack."},
  {t:"You score 2 Fame at once, and 1 Reputation for defeated Orc Marauders. You stay on your space. If the Fame changes your Level, that happens at the end of the turn.",r:"An enemy's Fame is scored at once. The Level only changes at the end of the turn."},
  {t:"A combat is always these four phases, in this order, each played once. The next steps go over them one by one."}]};
-PARC.ps={titre:"Your first turn, on your own",
+PARC.ps={titre:"Your first turn",
  situation:"You stand on a Plains space, at the edge of an unexplored area. Just behind it lies a Village. This turn, recruit Peasants there (4 Influence). Nobody tells you what to do: play your cards, move, act, then end your turn.",
  limites:"What this exercise simplifies: the revealed tile is known in advance, your Reputation is 0, and the Source shows a white, a green and a red die.",
  lieux:["Plains","Village"],alt:"Your space, then two unexplored spaces; once revealed: a Plains and the Village.",
@@ -140,10 +140,10 @@ PARC.ps={titre:"Your first turn, on your own",
  reussi:"Solved",aRefaire:"Try again",bravo:"Turn played without a mistake. That is exactly what you will do at the table.",revoir:"Look at the lines marked ✗, then start again: a turn without a mistake completes this step.",voir:"Review the step"};
 /* ---------- release 3 (01/12/2026): consolidations of chapters 3 to 8 ---------- */
 Object.assign(PARC.e,{
-"combat-seul":{t:"Your first combat, on your own",pos:"Combat: the four phases"},
+"combat-seul":{t:"Your first combat",pos:"Combat: the four phases"},
 "recuperer-seul":{t:"Taking Damage and recovering, unaided",pos:"Combat, then the following turns"},
 "manche-seule":{t:"A whole Round, unaided",pos:"From the end of a turn to the next Round"},
-"ennemi-seul":{t:"Reading an enemy, on your own",pos:"Combat: the four phases"},
+"ennemi-seul":{t:"Reading an enemy",pos:"Combat: the four phases"},
 "carte-seule":{t:"On the map, unaided",pos:"Your turn: from Movement to the action"},
 "cite-seule":{t:"Taking a City, unaided",pos:"From the assault to the end of the game"}});
 PARC.mj={lieux:{plaine:"Plains",foret:"Forest",village:"Village",portail:"Portal",colline:"Hills"},orques:"Orcs",aller:"Enter the {l} space ({n} points)",
@@ -156,8 +156,8 @@ PARC.mj={lieux:{plaine:"Plains",foret:"Forest",village:"Village",portail:"Portal
  "m-orques":{titre:"Go around the Orcs",sit:"Orc Marauders are camped on the Hills next to you. Moving directly from a space adjacent to them to another space adjacent to them provokes them. With no mana this turn, reach the Village without a combat.",alt:"Four spaces: your Plains, the Orcs' Hills next to it, a Forest (3) and the Village (2) below. The Village touches the Orcs' space, the Forest does not.",ok:"You are in the Village without a combat: the Forest doesn't touch the Orcs' space.",ko:"The Orcs attack and your Movement stops: your Plains and the Village are both adjacent to their space. Start again."},
  "m-nuit":{titre:"The Forest at Night",sit:"It is Night: Forest costs 5 instead of 3. The Source shows a gold, a red and a blue die. Enter the Forest.",alt:"Two spaces: your Plains, then a Forest that costs 5 at Night.",ok:"You are in the Forest: March for 2 points and three sideways cards. At Night, the gold die was no use to you."}};
 PARC.cs={ui:{revoir:"Look at the lines marked ✗, then start again: a run without a mistake completes this step.",suite:"Continue",bilan:"See the summary"},
-c3:{t:"Your first combat, on your own",e:"Bridge Guard",i:"A Bridge Guard (Armor 4, Attack 4) blocks your way. You challenge it. No solution is offered: play the four phases and win, without a Wound.",k:"You took {n} Wound(s). Start again: there is a way to block exactly."},
-c6:{t:"Reading an enemy, on your own",e:["Wild Wolves","Stone Golems"],i:"Two enemies at once. Read their abilities before you play: nothing will be whispered to you. Defeat them both, without a Wound.",k:"You took {n} Wound(s). Read each enemy's abilities again, then start again."},
+c3:{t:"Your first combat",e:"Bridge Guard",i:"A Bridge Guard (Armor 4, Attack 4) blocks your way. You challenge it. No solution is offered: play the four phases and win, without a Wound.",k:"You took {n} Wound(s). Start again: there is a way to block exactly."},
+c6:{t:"Reading an enemy",e:["Wild Wolves","Stone Golems"],i:"Two enemies at once. Read their abilities before you play: nothing will be whispered to you. Defeat them both, without a Wound.",k:"You took {n} Wound(s). Read each enemy's abilities again, then start again."},
 c4:{t:"Taking Damage and recovering, unaided",i:"A combat that goes wrong, then the turns that follow: five moments, unaided.",bravo:"Five decisions, no mistake: you know how to take Damage and recover.",
  b:{blessures:["Turning Damage into Wounds","encaisser"],unite:["What a Wounded Unit can still do","unites-activer"],repos:["Standard Rest","se-reposer"],clairiere:["The Magical Glade","se-soigner"],soin:["Healing a Unit","se-soigner"]},
  pas:[{k:"blessures",q:"Brutes deal you 8 unblocked Damage. Your Peasants (Armor 3) take it first; your Hero has Armor 2. How many Wounds for your Hero?",o:[["3",1,"8 − 3 = 5 Damage left: three steps of Armor 2, the last one incomplete."],["5",0,"Armor is not subtracted: each step of 2 Damage, even incomplete, gives a Wound. 5 left makes 3 Wounds."],["2",0,"5 Damage are left after the Peasants: three steps of Armor 2."]]},

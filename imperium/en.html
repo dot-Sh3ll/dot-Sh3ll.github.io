@@ -1093,7 +1093,7 @@ melanger:{t:'Shuffle and grow your nation',l:'When your deck is empty and you mu
  p:[['You shuffle your discard pile without adding anything, or you add two cards.','Before shuffling, you may add a single card per turn, and you need an available Exhaust token, placed as a marker.'],
     ['A “Draw, if possible” effect triggers a shuffle.','“Draw, if possible” never triggers a shuffle: with an empty deck, you simply do not draw.'],
     ['You forget to flip your State card when the Accession arrives.','The Accession in your discard pile: flip your State card, you are now Empire.']]},
-'premier-tour':{t:'Your first turn, on your own',l:'The Scythians’ turn, yours to play, without guidance: no message tells you whether a move is right before the review.'},
+'premier-tour':{t:'Your first turn',l:'The Scythians’ turn, yours to play, without guidance: no message tells you whether a move is right before the review.'},
 lire:{t:'Reading a card',l:'Everything a card does is written on it. You still need to know where to look.',
  p:[['You play an Empire card while still Barbarian.','The State icon only limits playing from your hand: as a Barbarian, you can still Acquire or Break through for an Empire card.'],
     ['Once Empire, you stop using your Barbarian cards in play.','Already in play, a Barbarian card keeps its Exhaust ability, even once you are an Empire.']]},
@@ -1106,7 +1106,7 @@ choisir:{t:'Choose, all players, Attacks',l:'Three things to read on a card: “
     ['You resolve two options of a Choose.','In a Choose, you resolve only one option; if it asks for a payment you cannot make, you must choose another.']]},
 gratuite:{t:'Free Action, gaining an Action',l:'Two exceptions to the count of your 3 Action tokens.',
  p:[['A free Action costs nothing.','A free Action costs no Action token, but the costs written on the card are still due.']]},
-'resoudre-seul':{t:'Resolving, on your own',l:'Six card texts, without guidance. For each one, say what the rules require.'},
+'resoudre-seul':{t:'Resolving',l:'Six card texts, without guidance. For each one, say what the rules require.'},
 acquerir:{t:'Acquire',l:'To Acquire is to take a visible card from the Market, with everything that comes with it.',
  p:[['You Acquire a card without taking the Unrest tucked under it.','Acquiring gives you the card, its resources and its Unrest. To avoid the Unrest, you must Break through.']]},
 innover:{t:'Break through',l:'Breaking through avoids the Unrest, and lets you take a face-down card.',
@@ -1114,7 +1114,7 @@ innover:{t:'Break through',l:'Breaking through avoids the Unrest, and lets you t
 'pioche-vide':{t:'When the deck is empty',l:'Tributaries have no deck of their own, and a deck can run out. The search rule.',
  p:[['You search the Main deck as soon as no visible card suits you.','You search the Main deck only if the deck of that category is empty, or for a Tributary card.']]},
 remplacer:{t:'The Market refills',l:'The Market always holds five cards. Any emptied slot is refilled at once.'},
-'marche-seul':{t:'The Market, on your own',l:'Six decisions on a drawn Market, without guidance.'},
+'marche-seul':{t:'The Market',l:'Six decisions on a drawn Market, without guidance.'},
 instabilites:{t:'Getting rid of Unrest',l:'Unrest clogs your deck. Three ways to get rid of it.',
  p:[['You play an Unrest card for free.','Playing an Unrest takes an Action, then 3 Materials, or 1 Population, or 2 discarded cards.'],
     ['You take the last Unrest from the pile without thinking.','Taking the last Unrest of the pile triggers the Collapse: the game stops at once.']]},
@@ -1123,14 +1123,14 @@ abandonner:{t:'Abandon and Recall',l:'Your Region cards stay in play. Two verbs 
 reserver:{t:'Garrison',l:'A way to slim down your deck: tuck a card under another.',
  p:[['You forget to count a Garrisoned card, or you play it.','A Garrisoned card is no longer in play: you do not play it. But it scores.']]},
 histoire:{t:'History',l:'Some cards leave the game for good, without losing their points.'},
-'zone-seul':{t:'Unrest and Regions, on your own',l:'Six decisions about your play area, without guidance.'},
+'zone-seul':{t:'Unrest and Regions',l:'Six decisions about your play area, without guidance.'},
 solstice:{t:'The Solstice',l:'The Solstice closes every round, when the last player has finished their turn.',
  p:[['You Exhaust during the Solstice.','During the Solstice, no Action and no Exhaust ability. Only Passive abilities stay active.'],
     ['You resolve your Solstice effects in the order they were placed.','When you have several Solstice effects, you decide their order.']]},
 familles:{t:'Exhaust, Passive, Solstice',l:'Three kinds of lasting effects, told apart by when they act.'},
 gloire:{t:'Glory and Fame',l:'Fame cards are the ones worth the most victory points. The Glory card lets you Abandon three Region cards to gain a Fame card.'},
 roi:{t:'King of Kings',l:'The card at the very bottom of the Fame deck. You do not gain it: you resolve it, once per player.'},
-'manche-seule':{t:'A round, on your own',l:'From the last turn of the round to the Solstice, then Glory: six decisions without guidance.'},
+'manche-seule':{t:'A round',l:'From the last turn of the round to the Solstice, then Glory: six decisions without guidance.'},
 decompte:{t:'The Countdown',l:'The normal ending: four triggers, then a little more play.',
  p:[['You stop the game as soon as the Countdown is triggered.','Countdown triggered: you finish the current round, Solstice included, then play one full round, Solstice included.']]},
 effondrement:{t:'The Collapse',l:'The sudden ending: when the Unrest pile is empty.',
@@ -1138,7 +1138,7 @@ effondrement:{t:'The Collapse',l:'The sudden ending: when the Unrest pile is emp
 compter:{t:'Counting points',l:'Four kinds of points, and a few counting rules.',
  p:[['A star card scores everything its text says.','A variable value is capped at 10 points per card, Power card included.'],
     ['You forget the Progress in your reserve, or count the Progress placed on cards.','Each Progress in your reserve is worth 1 point. Placed on a card, it does not count.']]},
-'decompte-seul':{t:'The end of the game, on your own',l:'Six end-of-game moments, without guidance.'},
+'decompte-seul':{t:'The end of the game',l:'Six end-of-game moments, without guidance.'},
 epreuve:{t:'Final test: a round, without help',l:'Ten moments of a two-player round, with cases you have not seen yet. The reference sheet is allowed, as at the table.'}
 },
 /* context added to a question of the original chapters that referred to the previous question (“the same card”) */
@@ -2021,7 +2021,7 @@ function labGuided(){
   const init=()=>{G={err:[],ph:'order',a:3,e:5,mat:3,pop:2,prog:1,tent:false,win:false,play:['Tents'],deck:2,good:0,bad:0,sub:null,civ:1,cls:'',
     hand:[{n:'Carpathians',k:'reg'},{n:'Conquer',k:'conq'},{n:'Advance',k:'prog'},{n:'Unrest',k:'ins'},{n:'Unrest',k:'ins'}],
     msg:'You play the Scythians, still Barbarians. The Tents are already in play. Start by announcing your order.'};draw()};
-  /* sans guidage (consolidation « Votre premier tour, seul ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
+  /* sans guidage (consolidation « Votre premier tour ») : aucun message ne dit si un geste est juste ; les erreurs vont au bilan */
   const ok=t=>{G.good++;G.msg=PARC.ps.neutre;G.cls=''},ko=t=>{G.bad++;(G.err=G.err||[]).push(t);G.msg=PARC.ps.refus;G.cls=''},info=t=>{G.msg=t;G.cls=''};
   const payPop=n=>{if(G.pop+G.prog<n)return false;const u=Math.min(G.pop,n);G.pop-=u;G.prog-=n-u;return true};
   const payMat=n=>{if(G.mat+2*G.prog<n)return false;const u=Math.min(G.mat,n);G.mat-=u;G.prog-=Math.ceil((n-u)/2);return true};

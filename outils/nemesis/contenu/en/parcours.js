@@ -94,13 +94,13 @@ e:{
 'ceinture-tactique':{t:'The Tactical Belt and Oxygen',l:'Four slots on the left of your board, for the tokens that save you: Ammo, Oxygen, Medpack, Grenade.'},
 'objectif-revele':{t:'Revealing your Objective',l:'If you are still alive after infection and hatching, one question remains: did you do what you had to do?',
  p:[['People put "escaped" and "hibernating" in the same box.','A Character who escaped counts as escaped even if they die during hatching; a hibernating Character has not escaped.']]},
-'premier-tour':{t:'Your first Turn, on your own',l:'Nobody tells you what to do: explore a Room, search it, then end your Turn. At the table, you will get no more help than this.'},
-'rencontre':{t:"An Encounter, on your own",l:"A Noise marker, an Adult, two Secure tokens and Bruno: it is up to you to say what happens, move after move."},
-'combat-seul':{t:"A Combat, on your own",l:"An Adult in your Room, a loaded Weapon, 2 Actions. Nobody reads the die for you."},
-'manche-seule':{t:"A Round, on your own",l:"From the end of your Turn to the Round track: it is up to you to say what happens in each Phase."},
-'complexe-seul':{t:"The Facility, on your own",l:"A Room with Fire, a closed Door, a Malfunction: the Facility is not on your side."},
-'tenir-seul':{t:"Holding on, on your own",l:"Contamination, Oxygen, infection: the rules that decide whether you will still be there at the end."},
-'sortir-seul':{t:"Getting out, on your own",l:"The Lander is coming. You still have to get on board, and to know who decides when it leaves."},
+'premier-tour':{t:'Your first Turn',l:'Nobody tells you what to do: explore a Room, search it, then end your Turn. At the table, you will get no more help than this.'},
+'rencontre':{t:"An Encounter",l:"A Noise marker, an Adult, two Secure tokens and Bruno: it is up to you to say what happens, move after move."},
+'combat-seul':{t:"A Combat",l:"An Adult in your Room, a loaded Weapon, 2 Actions. Nobody reads the die for you."},
+'manche-seule':{t:"A Round",l:"From the end of your Turn to the Round track: it is up to you to say what happens in each Phase."},
+'complexe-seul':{t:"The Facility",l:"A Room with Fire, a closed Door, a Malfunction: the Facility is not on your side."},
+'tenir-seul':{t:"Holding on",l:"Contamination, Oxygen, infection: the rules that decide whether you will still be there at the end."},
+'sortir-seul':{t:"Getting out",l:"The Lander is coming. You still have to get on board, and to know who decides when it leaves."},
 'epreuve':{t:"The final test",l:"A whole Round, with no guidance. The result is shown rule by rule, with the steps to review."}
 }};
 PARC.q={

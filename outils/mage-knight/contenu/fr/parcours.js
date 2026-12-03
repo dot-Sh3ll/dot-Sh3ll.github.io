@@ -103,7 +103,7 @@ q:{
 /* ---------- mise en ligne 2 (01/12/2026) : tour montré, combat montré, premier tour seul ---------- */
 Object.assign(PARC.e,{
 "tour-montre":{t:"Un tour complet montré",pos:"Votre tour, du début à la fin"},
-"premier-tour-seul":{t:"Votre premier tour, seul",pos:"Votre tour, du début à la fin"},
+"premier-tour-seul":{t:"Votre premier tour",pos:"Votre tour, du début à la fin"},
 "combat-montre":{t:"Un combat complet montré",pos:"Combat : les quatre phases"}});
 PARC.q.ordre={q:"Dans quel ordre se joue un Tour Normal ?",o:["Le Mouvement, puis une seule action, puis la fin du tour","Une action, puis le Mouvement, puis la fin du tour","Mouvements et actions, dans l'ordre que vous voulez"],a:0,why:"Tout le Mouvement se fait avant l'action, et il n'y a qu'une action par tour."};
 PARC.tm={leg:"H : votre Héros.",bless:"Blessure",blessT:"Injouable. Elle prend une place dans votre main.",ex:"Exemple",titre:"Un tour complet montré",etape:"Moment {n} sur {m}",etapeR:"Étape {n} sur {m}",mvt:"Mouvement",inf:"Influence",source:"Source",dePris:"dé blanc pris",deRelance:"dé relancé",deLibre:"dé blanc",unite:"Unité",main:"En main",jouees:"Jouées",pioche:"4 nouvelles cartes",regle:"Règle :",prec:"Précédent",suiv:"Suivant",
@@ -125,7 +125,7 @@ PARC.cm={titre:"Un combat complet montré",phases:["Distance et Siège","Parade"
  {t:"Phase 4, Attaque. Vous jouez l'autre Rage en effet amélioré, payé avec le dé rouge : Attaque 4, contre une Armure de 3. Les Rôdeurs sont vaincus.",r:"Dans cette phase, toutes vos Attaques comptent. Il faut atteindre l'Armure ennemie en une seule attaque."},
  {t:"Vous marquez aussitôt 2 points de Gloire, et 1 point de Réputation pour des Orques Maraudeurs vaincus. Vous restez sur votre case. Si la Gloire vous fait changer de Niveau, ce sera à la fin du tour.",r:"La Gloire d'un ennemi vaincu se marque aussitôt. Le Niveau, lui, ne change qu'en fin de tour."},
  {t:"Un combat, ce sont toujours ces quatre phases, dans cet ordre, une seule fois chacune. Les étapes suivantes les reprennent une à une."}]};
-PARC.ps={titre:"Votre premier tour, seul",
+PARC.ps={titre:"Votre premier tour",
  situation:"Vous êtes sur une Plaine, au bord d'une zone inconnue. Juste derrière se trouve un Village. Ce tour-ci, recrutez-y des Villageois (4 Influence). Personne ne vous dit quoi faire : jouez vos cartes, déplacez-vous, agissez, puis terminez votre tour.",
  limites:"Ce que l'exercice simplifie : la tuile révélée est connue d'avance, votre Réputation est à 0, et la Source montre un dé blanc, un vert et un rouge.",
  lieux:["Plaine","Village"],alt:"Votre case, puis deux cases inconnues ; une fois révélées : une Plaine et le Village.",
@@ -140,10 +140,10 @@ PARC.ps={titre:"Votre premier tour, seul",
  reussi:"Réussi",aRefaire:"À refaire",bravo:"Tour joué sans faute. C'est exactement ce que vous ferez à la table.",revoir:"Regardez les lignes marquées ✗, puis recommencez : un tour sans faute termine cette étape.",voir:"Revoir l'étape"};
 /* ---------- mise en ligne 3 (01/12/2026) : consolidations des chapitres 3 à 8 ---------- */
 Object.assign(PARC.e,{
-"combat-seul":{t:"Votre premier combat, seul",pos:"Combat : les quatre phases"},
+"combat-seul":{t:"Votre premier combat",pos:"Combat : les quatre phases"},
 "recuperer-seul":{t:"Encaisser et récupérer, sans aide",pos:"Combat, puis les tours suivants"},
 "manche-seule":{t:"Une Manche entière, sans aide",pos:"De la fin d'un tour à la Manche suivante"},
-"ennemi-seul":{t:"Lire un ennemi, seul",pos:"Combat : les quatre phases"},
+"ennemi-seul":{t:"Lire un ennemi",pos:"Combat : les quatre phases"},
 "carte-seule":{t:"Sur la carte, sans aide",pos:"Votre tour : du Mouvement à l'action"},
 "cite-seule":{t:"Prendre une Cité, sans aide",pos:"De l'assaut à la fin de partie"}});
 PARC.mj={lieux:{plaine:"Plaine",foret:"Forêt",village:"Village",portail:"Portail",colline:"Collines"},orques:"Orques",aller:"Entrer dans la case {l} ({n} points)",
@@ -156,8 +156,8 @@ PARC.mj={lieux:{plaine:"Plaine",foret:"Forêt",village:"Village",portail:"Portai
  "m-orques":{titre:"Contourner les Orques",sit:"Des Orques Maraudeurs campent sur les Collines voisines. Passer directement d'une case voisine d'eux à une autre case voisine d'eux les provoque. Sans mana ce tour-ci, rejoignez le Village sans combat.",alt:"Quatre cases : votre Plaine, les Collines des Orques à côté, une Forêt (3) et le Village (2) en dessous. Le Village touche la case des Orques, la Forêt non.",ok:"Vous êtes au Village sans combat : la Forêt ne touche pas la case des Orques.",ko:"Les Orques vous attaquent et votre Mouvement s'arrête : votre Plaine et le Village sont tous deux voisins de leur case. Recommencez."},
  "m-nuit":{titre:"La Forêt, de Nuit",sit:"C'est la Nuit : la Forêt coûte 5 au lieu de 3. La Source montre un dé or, un rouge et un bleu. Entrez dans la Forêt.",alt:"Deux cases : votre Plaine, puis une Forêt qui coûte 5 la Nuit.",ok:"Vous êtes dans la Forêt : Marche pour 2 points et trois cartes inclinées. De Nuit, le dé or ne vous servait à rien."}};
 PARC.cs={ui:{revoir:"Regardez les lignes marquées ✗, puis recommencez : un passage sans faute termine cette étape.",suite:"Continuer",bilan:"Voir le bilan"},
-c3:{t:"Votre premier combat, seul",e:"Garde du pont",i:"Un Garde du pont (Armure 4, Attaque 4) vous barre la route. Vous le défiez. Aucune solution n'est proposée : jouez les quatre phases et sortez vainqueur, sans Blessure.",k:"Vous avez pris {n} Blessure(s). Recommencez : il existe une façon de parer exactement."},
-c6:{t:"Lire un ennemi, seul",e:["Loups enragés","Golems de pierre"],i:"Deux ennemis à la fois. Lisez leurs capacités avant de jouer : rien ne vous sera soufflé. Battez-les tous les deux, sans Blessure.",k:"Vous avez pris {n} Blessure(s). Relisez les capacités de chaque ennemi, puis recommencez."},
+c3:{t:"Votre premier combat",e:"Garde du pont",i:"Un Garde du pont (Armure 4, Attaque 4) vous barre la route. Vous le défiez. Aucune solution n'est proposée : jouez les quatre phases et sortez vainqueur, sans Blessure.",k:"Vous avez pris {n} Blessure(s). Recommencez : il existe une façon de parer exactement."},
+c6:{t:"Lire un ennemi",e:["Loups enragés","Golems de pierre"],i:"Deux ennemis à la fois. Lisez leurs capacités avant de jouer : rien ne vous sera soufflé. Battez-les tous les deux, sans Blessure.",k:"Vous avez pris {n} Blessure(s). Relisez les capacités de chaque ennemi, puis recommencez."},
 c4:{t:"Encaisser et récupérer, sans aide",i:"Un combat qui tourne mal, puis les tours qui suivent : cinq moments, sans aide.",bravo:"Cinq décisions, aucune erreur : vous savez encaisser et récupérer.",
  b:{blessures:["Convertir les Dégâts en Blessures","encaisser"],unite:["Ce qu'une Unité Blessée peut encore faire","unites-activer"],repos:["Le Repos Standard","se-reposer"],clairiere:["La Clairière Magique","se-soigner"],soin:["Le Soin d'une Unité","se-soigner"]},
  pas:[{k:"blessures",q:"Des Brutes vous infligent 8 Dégâts non parés. Vos Villageois (Armure 3) encaissent d'abord ; votre Héros a une Armure de 2. Combien de Blessures pour votre Héros ?",o:[["3",1,"8 − 3 = 5 Dégâts restants : trois tranches d'Armure 2, la dernière incomplète."],["5",0,"L'Armure ne se soustrait pas : chaque tranche de 2 Dégâts, même incomplète, donne une Blessure. 5 restants font 3 Blessures."],["2",0,"Il reste 5 Dégâts après les Villageois : trois tranches d'Armure 2."]]},

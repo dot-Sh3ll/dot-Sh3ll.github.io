@@ -257,13 +257,13 @@ function suite(id,X0,E){return{html:()=>{const X=X0();return `<div class="lab"><
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
    const b=fin?`<button type="button" data-r="re">${U.re}</button>`:fait?`<button type="button" class="pri" data-r="suite">${k===n-1?U.voir:U.suite}</button>`:ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
-   R.innerHTML=`${fin?'':`<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p>${E&&E[k]?scene(E[k]):''}<p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   R.innerHTML=`${fin?'':`${E&&E[k]?scene(E[k]):''}<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===0;bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':U.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
     if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
   neuf();d()}}}
-/* « Votre premier tour, seul » : le tour 2 de la même partie, cinq décisions */
+/* « Votre premier tour » : le tour 2 de la même partie, cinq décisions */
 const P0={energie:1,en:2,cp:2,sansG:0,main:['boon','wash']};
 const PS=[copie(P0,e=>{e.v=['fiche'];e.g=1}),copie(P0,e=>{e.v=['fiche','etat'];e.sansG=1;e.en=4}),copie(P0,e=>{e.v=['fiche','main','etat'];e.sansG=1;e.en=4;e.energie=4}),
  copie(P0,e=>{e.v=['main'];e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}}),copie(P0,e=>{e.v=['main','etat'];e.energie=3;e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}})];
@@ -275,7 +275,7 @@ const C3=[copie(I3,e=>{e.hl=[6]}),copie(I3,e=>{e.hl=[6];e.L[6]={dd:1,x:1,t:1,b:1
 LABS.c3=suite('envahisseurs-seul',()=>PARC.cs.c3,C3);
 /* consolidation du chapitre 4 : un Ravage dans le Désert 4, qui contient déjà une Désolation et une de vos Présences */
 const I4={v:['inv','ile'],inv:{rav:'s',con:'m'},L:{2:{c:1,d:1,b:1},3:{d:2},4:{b:1,x:1,t:1,p:1},5:{p:2},7:{p:1,d:2}}};
-const C4=[copie(I4,e=>{e.hl=[4]}),copie(I4,e=>{e.hl=[4];e.L[4]={b:2,x:1,t:1}}),copie(I4,e=>{e.hl=[1,2,3,5];e.L[4]={b:2,x:1,t:1}}),
+const C4=[copie(I4,e=>{e.hl=[4]}),copie(I4,e=>{e.hl=[1,2,3,5];e.L[4]={b:2,x:1,t:1}}),
  copie(I4,e=>{e.hl=[1];e.L[4]={b:2,x:1,t:1};e.L[1]={b:1}}),copie(I4,e=>{e.hl=[];e.L[4]={b:2,x:1,t:1};e.L[1]={b:1}})];
 LABS.c4=suite('desolation-seule',()=>PARC.cs.c4,C4);
 const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule'};

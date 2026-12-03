@@ -584,7 +584,7 @@ LABS.rencontre={html:()=>`<div class="lab"><h3>${PARC.ren.t}</h3><p class="hint"
    if(fin)b=`<button type="button" data-r="re">${X.re}</button>`;
    else if(fait)b=`<button type="button" class="pri" data-r="suite">${k===X.pas.length-1?X.voir:X.suite}</button>`;
    else b=ordre.map(i=>`<button type="button" data-o="${i}">${T(p.o[i])}</button>`).join('');
-   $('#rc',h).innerHTML=`${scene(E[Math.min(k+(fait?1:0),5)])}${fin?'':`<p style="margin:0 0 6px"><b>${T(p.q)}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?bilanHtml(K,bil,X.b):''}`;
+   $('#rc',h).innerHTML=`${scene(E[Math.min(k+(fait?1:0),5)])}${fin?'':`<p class="small muted" style="margin:0 0 4px">${PARC.ui.pas.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><p style="margin:0 0 6px"><b>${T(p.q)}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?bilanHtml(K,bil,X.b):''}`;
    $$('[data-o]',h).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===p.a;if(!(K[k] in bil))bil[K[k]]=ok;if(ok){fait=1;msg=T(p.w);cls='ok'}else{msg=X.non+' '+T(p.w);cls='bad';fait=1}d()});
    $$('[data-r]',h).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;ordre=melange([0,1,2]);msg='';cls='';
     if(k>=X.pas.length){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';clore('rencontre',v)}d()})};
