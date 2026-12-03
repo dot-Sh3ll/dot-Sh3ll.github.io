@@ -484,7 +484,7 @@ footer p{margin:0 0 6px}
   /* --- « Acheter le jeu sur Ludum » sous chaque carte d'appli, en français seulement (demande de Paul, 02/12/2026).
      La carte entière est déjà un lien : la ligne est un faux lien (role="link") qui ouvre la boutique sans ouvrir l'appli.
      Posée ici, et non dans les cartes, pour qu'une carte régénérée par accueil.py la garde. Lien affilié : ?aff=72. --- */
-  var ACHAT={nr:"conquete-affrontement/nemesis-retaliation-12169",pr:"gestion-optimisation/puerto-rico-1897-3455",mk:"narratif-immersif/mage-knight-ultimate-edition-1673",imp:"gestion-optimisation/imperium-antique-1741",ae:"jeux-de-strategie-inities/aeon-s-end-486"};
+  var ACHAT={nr:"conquete-affrontement/nemesis-retaliation-12169",pr:"gestion-optimisation/puerto-rico-1897-3455",mk:"narratif-immersif/mage-knight-ultimate-edition-1673",imp:"gestion-optimisation/imperium-antique-1741",ae:"jeux-de-strategie-inities/aeon-s-end-486",si:"8496-gamme-spirit-island"};
   document.querySelectorAll(".card[data-game]").forEach(function(c){
     var u=ACHAT[c.getAttribute("data-game")], b=c.querySelector(".body"); if(!u||!b||c.querySelector(".achat")) return;
     var p=document.createElement("div"); p.className="achat fr";

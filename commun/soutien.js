@@ -16,7 +16,8 @@
     'puerto-rico':['Puerto Rico 1897','https://www.ludum.fr/gestion-optimisation/puerto-rico-1897-3455'],
     'nemesis':['Nemesis : Retaliation','https://www.ludum.fr/conquete-affrontement/nemesis-retaliation-12169'],
     'imperium':['Imperium Antique','https://www.ludum.fr/gestion-optimisation/imperium-antique-1741'],
-    'aeons-end':['Aeon’s End','https://www.ludum.fr/jeux-de-strategie-inities/aeon-s-end-486']
+    'aeons-end':['Aeon’s End','https://www.ludum.fr/jeux-de-strategie-inities/aeon-s-end-486'],
+    'spirit-island':['Spirit Island','https://www.ludum.fr/8496-gamme-spirit-island']
   };
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{
