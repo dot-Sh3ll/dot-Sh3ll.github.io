@@ -250,7 +250,7 @@ function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():
 const stVal=(v)=>typeof v==='function'?v(ST.x):v;
 function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="lab">Réussi</div>Vous avez déroulé tout l'exemple.</div><div class="row"><button data-st="restart">Rejouer l'exemple</button></div>`;
   const s=d.steps[ST.i],o=stVal(s.o),p=ST.pick;
-  return `<div class="story"><div class="step">Étape ${ST.i+1} sur ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
+  return `<div class="story"><div class="step">Décision ${ST.i+1} sur ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
    <div class="opts2">${o.map((x,k)=>`<button data-st="${k}" class="${p===k?(x[1]?'right':'wrong'):''}" ${p!==null&&o[p][1]?'disabled':''}>${x[0]}</button>`).join('')}</div>
    ${p===null?'':`<p class="fb ${o[p][1]?'good':'bad'}">${o[p][2]}</p>`}${p!==null&&o[p][1]?`<div class="row"><button class="primary" data-st="next">${ST.i+1<d.steps.length?'Continuer':'Terminer'}</button></div>`:''}</div>`}
 function slStart(id){SL={id,d:CASES[id],sel:new Set(),fb:null}}

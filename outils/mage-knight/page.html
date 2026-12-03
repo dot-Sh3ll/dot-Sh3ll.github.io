@@ -744,7 +744,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
- return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${(X.rp?PARC.tm.etapeR:PARC.tm.etape).replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
+ return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${PARC.tm.dec.replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);

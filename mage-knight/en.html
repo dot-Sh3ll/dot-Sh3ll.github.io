@@ -1824,7 +1824,7 @@ Object.assign(PARC.e,{
 "premier-tour-seul":{t:"Your first turn",pos:"Your turn, from start to finish"},
 "combat-montre":{t:"A full combat shown",pos:"Combat: the four phases"}});
 PARC.q.ordre={q:"In what order is a Regular Turn played?",o:["Movement, then a single action, then the end of the turn","An action, then Movement, then the end of the turn","Movement and actions, in any order you like"],a:0,why:"All Movement happens before the action, and there is only one action per turn."};
-PARC.tm={leg:"H: your Hero.",bless:"Wound",blessT:"Unplayable. It takes up a place in your hand.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
+PARC.tm={leg:"H: your Hero.",bless:"Wound",blessT:"Unplayable. It takes up a place in your hand.",ex:"Worked example",titre:"A full turn shown",etape:"Moment {n} of {m}",etapeR:"Step {n} of {m}",dec:"Decision {n} of {m}",mvt:"Move",inf:"Influence",source:"Source",dePris:"white die taken",deRelance:"die rerolled",deLibre:"white die",unite:"Unit",main:"In hand",jouees:"Played",pioche:"4 new cards",regle:"Rule:",prec:"Previous",suiv:"Next",
  lieux:["Portal","Plains","Village"],alt:"A row of four spaces: the Portal, two Plains, the Village.",
  pas:[{t:"First Round, by Day. You are on the Portal with 5 cards in hand. A Village is three Plains spaces away. Your goal this turn: recruit Peasants there. Move the example forward with \"Next\"."},
  {t:"You play March, Stamina and Swiftness for their basic effect: Move 2 each, so 6 points.",r:"Effects of the same kind add up: play as many cards as you like."},
@@ -2655,7 +2655,7 @@ function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():
 const stVal=(v)=>typeof v==='function'?v(ST.x):v;
 function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="lab">Solved</div>You have gone through the whole example.</div><div class="row"><button data-st="restart">Replay the example</button></div>`;
   const s=d.steps[ST.i],o=stVal(s.o),p=ST.pick;
-  return `<div class="story"><div class="step">Step ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
+  return `<div class="story"><div class="step">Decision ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
    <div class="opts2">${o.map((x,k)=>`<button data-st="${k}" class="${p===k?(x[1]?'right':'wrong'):''}" ${p!==null&&o[p][1]?'disabled':''}>${x[0]}</button>`).join('')}</div>
    ${p===null?'':`<p class="fb ${o[p][1]?'good':'bad'}">${o[p][2]}</p>`}${p!==null&&o[p][1]?`<div class="row"><button class="primary" data-st="next">${ST.i+1<d.steps.length?'Continue':'Finish'}</button></div>`:''}</div>`}
 function slStart(id){SL={id,d:CASES[id],sel:new Set(),fb:null}}
@@ -2905,7 +2905,7 @@ function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.u
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];
- return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${(X.rp?PARC.tm.etapeR:PARC.tm.etape).replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
+ return `<div class="mkd">${X.i?`<p class="mkd-t">${X.i}</p>`:''}<div class="mkd-etape">${PARC.tm.dec.replace('{n}',DC.i+1).replace('{m}',X.pas.length)}</div>
   <p class="mkd-sit">${p.q}</p><div class="opts2">${DC.ord[DC.i].map(k=>`<button data-dc="o:${k}" class="${DC.pick===k?(p.o[k][1]?'right':'wrong'):''}" ${o&&o[1]?'disabled':''}>${p.o[k][0]}</button>`).join('')}</div>
   ${o?`<p class="fb ${o[1]?'good':'bad'}">${o[1]?PARC.ui.exact:PARC.ui.non} ${o[2]}</p>`:''}${o&&o[1]?`<div class="row"><button class="primary" data-dc="suite">${DC.i+1<X.pas.length?U.suite:U.bilan}</button></div>`:''}${id==='ep'&&chapDone(COURSE.findIndex(x=>x.id==='epreuve'))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
 function dcAct(v){const X=PARC.cs[DC.id];if(v==='re')dcNew(DC.id);

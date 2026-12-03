@@ -477,7 +477,7 @@ LABS.tour={html:()=>`<div class="lab"><h3>${PARC.ui.tourT}</h3><p class="hint">$
  init:h=>{let k=0;const T=PARC.tour,U=PARC.ui,
   E=[{ou:0,k:null,bruit:[],x:0,oxy:7},{ou:0,k:null,bruit:[],x:1,oxy:7},{ou:1,k:1,bruit:[],x:1,oxy:7},{ou:1,k:1,bruit:[3],x:1,oxy:7},{ou:1,k:1,bruit:[3],x:1,f:1,oxy:7},{ou:1,k:1,bruit:[3],x:1,f:1,oxy:6},{ou:1,k:1,bruit:[3],x:1,f:1,oxy:6}],
   d=()=>{const f=T[k],e=E[k],m=main5();if(e.x)m[0].x=1;if(e.f)m[4].x=1;
-   $('#tm',h).innerHTML=`<p class="small muted">${U.pas.replace('{n}',k+1).replace('{t}',T.length)}</p>${plan({ou:e.ou,k:e.k,bruit:e.bruit,main:m,oxy:e.oxy})}<div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
+   $('#tm',h).innerHTML=`<p class="small muted">${U.mom.replace('{n}',k+1).replace('{t}',T.length)}</p>${plan({ou:e.ou,k:e.k,bruit:e.bruit,main:m,oxy:e.oxy})}<div class="out"><b>${f[0]}${/[?!]$/.test(f[0])?'':'.'}</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${U.prec}</button><button type="button" class="pri" id="tm-s"${k<T.length-1?'':' disabled'}>${U.suiv}</button></div>${k===T.length-1?`<p class="small" style="margin:10px 0 0">${U.fini}</p>`:''}`;
    $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};
    if(k===T.length-1)finLab('tour-montre')};d()}};
 function finLab(id){ST.fin=ST.fin||{};const c=CH.find(x=>x.id===id);

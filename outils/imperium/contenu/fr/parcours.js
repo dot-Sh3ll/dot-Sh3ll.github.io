@@ -92,7 +92,7 @@ roi:{q:'Il ne reste que Roi des rois dans la pioche Renommée, et un effet vous 
 progres:{q:'Fin de partie : 3 Progrès dans votre réserve, 2 posés sur une de vos cartes. Combien de points ces Progrès rapportent-ils ?',o:['3','5','0'],a:0,w:'Chaque Progrès de votre réserve vaut 1 point. Ceux posés sur une carte ne comptent pas, sauf si la carte dit le contraire.'}
 },
 /* le tour montré : [titre, texte] par pas ; le dessin de chaque pas est dans page.html (TM) */
-tm:{t:'Un tour complet, pas à pas',h:'Vous ne décidez rien : faites avancer le tour et regardez ce que coûte chaque geste. Les choix sont permis, pas forcément les meilleurs.',n:'Pas {n} sur {t}',prec:'Précédent',suiv:'Suivant',fini:'Tour montré en entier. Les étapes suivantes reprennent chaque geste.',
+tm:{t:'Un tour complet, pas à pas',h:'Vous ne décidez rien : faites avancer le tour et regardez ce que coûte chaque geste. Les choix sont permis, pas forcément les meilleurs.',n:'Moment {n} sur {t}',prec:'Précédent',suiv:'Suivant',fini:'Tour montré en entier. Les étapes suivantes reprennent chaque geste.',
  pas:[['Le début du tour','Vous jouez les Scythes, encore Barbares. Les Tentes sont en jeu. Réserve : 3 Matériaux, 2 Population, 1 Progrès. Main : Carpates, Conquête, Progrès et deux Instabilités. 3 jetons Action et 5 jetons Épuisé sur votre carte État.'],
   ['L\'ordre','Vous annoncez Activation : vous avez des cartes à jouer et une capacité Épuiser en jeu.'],
   ['Action 1 : Carpates','Vous retirez un jeton Action et jouez Carpates. C\'est une carte Région : elle reste en jeu et vous donne 1 Population. Son texte vous permet de Réserver une carte : vous glissez une Instabilité dessous.'],
@@ -107,7 +107,7 @@ tb:{effet:'Effet',quelc:'Carte quelconque : son texte ne compte pas ici.',epuise
  cat:{reg:'Région',tra:'Tradition',civ:'Civilisé',vas:'Vassal',ren:'Renommée'},sous:'Dessous :',unMat:'1 Matériau posé',slots:'Deux emplacements de la pioche Principale, puis Civilisé, Tradition, Région.',
  n:{tentes:'Tentes',carpates:'Carpates',conquete:'Conquête',progres:'Progrès',ins:'Instabilités',region:'Région',vassal:'Vassal',tradition:'Tradition',civilise:'Civilisé',carte:'?'},
  cc:{tentes:'reg',conquete:'tra',progres:'tra',ins:'ins',region:'reg',carpates:'reg',vassal:'vas',tradition:'tra',civilise:'civ',carte:'x'}},
-sc:{pas:'Moment {n} sur {t}',non:'Non.',suite:'Continuer',voir:'Voir le bilan',re:'Recommencer',revoir:'Revoir « {t} »',revoir2:'Regardez les lignes marquées ✗, puis recommencez : un passage sans erreur termine cette étape.'},
+sc:{pas:'Décision {n} sur {t}',non:'Non.',suite:'Continuer',voir:'Voir le bilan',re:'Recommencer',revoir:'Revoir « {t} »',revoir2:'Regardez les lignes marquées ✗, puis recommencez : un passage sans erreur termine cette étape.'},
 cs:{
  c3:{t:'À vous : six textes de carte, sans guidage',h:'Pour chaque carte, dites ce que la règle impose. Votre réserve est indiquée sous la carte.',bravo:'Six cartes lues sans erreur : vous savez résoudre un texte.',
   b:{payer:['Le Progrès remplace : 1 pour 1 Population ou 2 Matériaux','ressources'],pouvoir:['Seul « pouvoir » rend facultatif','phrases'],cout:['Un coût se paie en entier, ou la carte ne se joue pas','couts'],choisir:['Choisir : une seule option, payable','choisir'],tous:['« Tous les autres joueurs » ne vous inclut pas','choisir'],gratuite:['Action gratuite : sans jeton, pas sans coût','gratuite']},
