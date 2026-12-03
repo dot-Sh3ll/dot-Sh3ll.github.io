@@ -202,14 +202,14 @@ const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
 /* ---------- dessins ----------
    île : plateau A (face équilibrée), schéma des huit terres ; les voisinages sont ceux du plateau.
    e.L = {terre:{x explorateurs, t villages, c cités, d dahans, dd dahans endommagés, b désolations, p présences}}, e.hl = [terres mises en avant] */
-const TERRES={1:['m','70,8 160,8 160,95 70,95',78,24],2:['w','14,60 70,60 70,150 14,150',19,76],3:['j','14,150 110,150 110,215 14,215',19,166],
- 4:['s','70,95 160,95 160,215 110,215 110,150 70,150',78,111],5:['w','160,70 250,70 250,95 225,95 225,215 160,215',166,86],
+const TERRES={1:['m','70,8 160,8 160,95 70,95',78,24],2:['w','14,60 70,60 70,150 14,150',19,76,2],3:['j','14,150 110,150 110,215 14,215',19,166],
+ 4:['s','70,95 160,95 160,215 110,215 110,150 70,150',78,108,3,18],5:['w','160,70 250,70 250,95 225,95 225,215 160,215',166,86,2],
  6:['m','160,8 250,8 250,70 160,70',168,24],7:['s','225,95 335,95 335,215 225,215',233,111],8:['j','250,8 335,8 335,95 250,95',258,24]};
 const PCS=[['p','var(--accent)','var(--accent-ink)'],['x','#f4f1ea','#16211d'],['t','#f4f1ea','#16211d'],['c','#f4f1ea','#16211d'],['d','#7a5230','#fff'],['dd','#7a5230','#fff'],['b','#3a3338','#fff']];
 function ile(e){let g=`<polygon points="0,0 340,0 340,222 0,222" style="fill:var(--oc)" opacity=".28"/><polygon points="0,0 70,0 70,60 14,60 14,222 0,222" style="fill:var(--oc)"/><text x="10" y="135" class="i-t" transform="rotate(-90 10 135)" text-anchor="middle" style="fill:#fff;font-weight:700">${TB.ocean}</text>`;
- Object.keys(TERRES).forEach(n=>{const [t,pts,x,y]=TERRES[n],L=(e.L||{})[n]||{},hl=(e.hl||[]).includes(+n);
+ Object.keys(TERRES).forEach(n=>{const [t,pts,x,y,co=3,rs=20]=TERRES[n],L=(e.L||{})[n]||{},hl=(e.hl||[]).includes(+n);
   g+=`<polygon points="${pts}" class="i-l${hl?' i-hl':''}" style="fill:var(--t${t})"/><text x="${x}" y="${y}" class="i-n">${n}</text><text x="${x+12}" y="${y-1}" class="i-t">${TB.terr[t]}</text>`;
-  let k=0;PCS.forEach(([p,f,ink])=>{for(let i=0;i<(L[p]||0);i++){const px=x+(k%3)*26,py=y+8+Math.floor(k/3)*20;k++;
+  let k=0;PCS.forEach(([p,f,ink])=>{for(let i=0;i<(L[p]||0);i++){const px=x+(k%co)*26,py=y+8+Math.floor(k/co)*rs;k++;
    g+=`<rect x="${px}" y="${py}" width="23" height="16" rx="${p==='p'?8:3}" style="fill:${f};stroke:${p==='dd'?'var(--bad)':'rgba(0,0,0,.55)'};stroke-width:${p==='dd'?2:1}"/><text x="${px+11.5}" y="${py+12}" text-anchor="middle" class="i-p" style="fill:${ink}">${TB.pc[p]}</text>`}})});
  return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${TB.ileLeg}</p>`}
 /* fiche d'Esprit : e.g = option de Croissance choisie, e.en / e.cp = nombre de cases découvertes sur chaque piste */
