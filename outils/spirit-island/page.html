@@ -313,7 +313,7 @@ const RP=()=>{const X=Object.assign({},PARC.rp,{pas:[],b:{}});RPSEL.forEach(([c,
 const RPE=RPSEL.map(([c,k])=>CONS[c][PARC.cs[c].pas.findIndex(p=>p.k===k)]);
 const AVSEL=['energie','rapide-lent','ravager','cascade','portee','cartes-peur'];
 const AV=()=>{const X=Object.assign({},PARC.av,{pas:[],b:{}});AVSEL.forEach(id=>{const c=CH.find(x=>x.id===id),q=c.q[0];X.pas.push({k:id,q:q.q,o:q.o,w:q.w});X.b[id]=[c.t,id]});return X};
-LABS.rp=suite('reprise',RP,RPE,{hp:1});LABS.av=suite('avant-de-jouer',AV,[],{hp:1});
+LABS.rp=suite('reprise',RP,RPE,{hp:1});LABS.av=suite('avant-de-jouer',AV,AVSEL.map(id=>{const q=(CH.find(x=>x.id===id)||{q:[{}]}).q[0];return q.ile?Object.assign({v:['ile']},q.ile):q.inv?{v:['inv'],inv:q.inv}:null}),{hp:1});
 const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule',4:'agir-seul',5:'peur-seule'};
 
 /* ---------- affichage d'une étape ---------- */
@@ -321,7 +321,7 @@ const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${
 const FIGS={ward:()=>cartes(['ward'])+`<p class="elleg">${TB.elLeg}</p>`,deplacer:()=>cartes(['wash','bounty']),resil:()=>cartes(['resil']),pull:()=>cartes(['pull']),inne:()=>cartes(['inne'])+`<p class="elleg">${TB.elLeg}</p>`,peurE:()=>peurD({niv:1,tot:4,gen:3,gag:0}),peurC:()=>peurC('dem',0),ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),plateau:()=>plateau(),main:()=>cartes(['boon','flash','bounty','wash'])+`<p class="elleg">${TB.elLeg}</p>`,flash:()=>cartes(['flash'])};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
- return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.inv?envah({inv:x.inv}):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
+ return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.inv?envah({inv:x.inv}):''}${x.ile?ile(x.ile):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
 const OUV=new Set(),FERM=new Set();let DEPC;
 let HPO=false;
 function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
