@@ -257,12 +257,12 @@ function lrmpElan(ch,nb){
    À confirmer sur le matériel français : les quatre terrains (surtout « Marais »), « le Temps passe », « Cartes jouées », « Santé », « Dégât ».
    Chaque question donne la bonne réponse en premier ; le moteur change l'ordre. p = [[erreur, jamais affichée], bon réflexe affiché]. */
 const PARC={
-blocs:["Le cadre","Votre premier tour"],
-venir:["Les Envahisseurs","Désolation et Présence","Agir sur l'île","Peur et Terreur","Grandir"],
-pos:["Avant la partie","Phase des Esprits · Croissance","Phase des Esprits · Énergie et cartes","Phase des Esprits · Jouer des cartes","Phases des Pouvoirs Rapides et Lents","Un tour entier"],
+blocs:["Le cadre","Votre premier tour","Les Envahisseurs","Désolation et Présence"],
+venir:["Agir sur l'île","Peur et Terreur","Grandir"],
+pos:["Avant la partie","Phase des Esprits · Croissance","Phase des Esprits · Énergie et cartes","Phase des Esprits · Jouer des cartes","Phases des Pouvoirs Rapides et Lents","Un tour entier","Phase des Envahisseurs","Phase des Envahisseurs · Exploration","Phase des Envahisseurs · Construction","Phase des Envahisseurs · Ravage","Chaque fois qu'une Désolation est ajoutée"],
 ui:{pos:"Où dans le tour",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
  etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitres terminés sur {t}",bientot:"bientôt",
- chantier:"Les chapitres 3 à 7 sont en cours d'écriture. Le prochain : les Envahisseurs.",versAide:"Ouvrir l'aide-mémoire",
+ chantier:"Les chapitres 5 à 7 sont en cours d'écriture. Le prochain : agir sur l'île.",versAide:"Ouvrir l'aide-mémoire",
  sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
  pas:"Décision {n} sur {t}",suite:"Décision suivante",voir:"Voir le bilan",re:"Recommencer",non:"Non.",revoir:"Revoir « {t} »",
  assez:"Bilan : {n} sur {t} sans erreur. C'est suffisant : étape terminée. Chaque ligne marquée ✗ ouvre l'étape à revoir.",
@@ -341,7 +341,72 @@ e:[
  q:[{q:"Partie à deux. Vous avez joué Flash Floods (Rapide) en visant un Explorateur de la terre 4, mais l'autre Esprit vient de le retirer. Phase des Pouvoirs Rapides : que pouvez-vous faire de votre carte ?",
   o:["Viser une autre terre à portée : la cible ne se choisit que maintenant.","Rien : sa cible a été fixée quand vous l'avez jouée.","La garder pour la phase des Pouvoirs Lents, après l'Exploration."],
   w:"La cible se choisit quand le Pouvoir se résout : toute terre à portée convient. Mais un Pouvoir Rapide s'utilise pendant la phase des Pouvoirs Rapides, ou pas du tout."}]},
-{id:"premier-tour",b:1,pos:5,t:"Votre premier tour, seul",l:"Rien de nouveau ici : le tour qui suit celui que vous avez regardé, et c'est vous qui décidez.",lab:"ps"}],
+{id:"premier-tour",b:1,pos:5,t:"Votre premier tour, seul",l:"Rien de nouveau ici : le tour qui suit celui que vous avez regardé, et c'est vous qui décidez.",lab:"ps"},
+{id:"trois-cartes",b:2,pos:6,t:"Trois cartes qui glissent",l:"Les Envahisseurs ne décident rien : trois cartes disent où ils agissent, et vous pouvez les lire à l'avance.",
+ r:["Le plateau Envahisseurs a trois emplacements : <b>Ravage, Construction, Exploration</b>. Chacun n'agit que dans les terres du terrain montré par sa carte. Pas de carte sur un emplacement, pas d'action.",
+    "Chaque phase des Envahisseurs les résout dans cet ordre. Pour l'Exploration, une nouvelle carte est retournée depuis la pioche Envahisseurs.",
+    "Puis les cartes <b>glissent vers la gauche</b> : la carte Exploration passe en Construction, la carte Construction en Ravage, la carte Ravage à la défausse."],
+ ref:["Avant ces trois actions, la phase des Envahisseurs a deux temps, l'Île désolée et la Peur : des chapitres plus loin les expliquent.","Plus loin dans la pioche, certaines cartes montrent deux terrains (l'action touche les terres des deux) ou les terres côtières."],
+ q:[{q:"Ce tour, l'emplacement Ravage porte la Jungle et l'emplacement Construction le Marais ; la carte retournée pour l'Exploration est le Désert. Où les Envahisseurs ravageront-ils au tour suivant ?",
+  o:["Dans les Marais : la carte Construction glisse sur l'emplacement Ravage.","Dans les Jungles encore : la carte Ravage reste en place.","Dans les Déserts : la carte la plus récente agit en premier."],
+  w:"Les cartes glissent vers la gauche à la fin de la phase : ce qui a reçu la Construction ce tour est ravagé au tour suivant, ce qui a été exploré reçoit la Construction."}]},
+{id:"explorer",b:2,pos:7,t:"L'Exploration",l:"C'est ainsi que les Envahisseurs se répandent.",
+ r:["Retournez la première carte de la pioche Envahisseurs. Dans chaque terre de ce terrain qui remplit la condition, ajoutez <b>1 Explorateur</b>, pris dans la réserve.",
+    "La condition : la terre <b>contient</b> un Village ou une Cité, ou elle est <b>adjacente</b> à un Village, à une Cité ou à l'Océan.",
+    "Jamais plus de 1 Explorateur par terre, quel que soit le nombre de sources. Un Explorateur n'est pas une source."],fig:"depart",figL:"Le plateau A au début de la partie.",
+ q:[{q:"Le plateau A au début de la partie (dessin). La carte Exploration est la Jungle : terres 3 et 8. Où arrive un Explorateur ?",
+  o:["Dans les deux : la terre 3 est côtière, la terre 8 contient un Village.","Dans la terre 8 seulement : les Explorateurs partent d'un Village ou d'une Cité.","Dans la terre 3 seulement : une terre qui contient déjà un Village n'est pas explorée."],
+  w:"La condition : contenir un Village ou une Cité, ou toucher un Village, une Cité ou l'Océan. Une seule raison suffit."}]},
+{id:"construire",b:2,pos:8,t:"La Construction",l:"Là où les Envahisseurs ont posé le pied, ils s'installent.",
+ r:["Dans chaque terre du terrain de la carte Construction qui <b>contient des Envahisseurs</b>, même un seul Explorateur, ajoutez 1 Village ou 1 Cité.",
+    "Plus de Villages que de Cités dans cette terre : ajoutez une <b>Cité</b>. Dans tous les autres cas : ajoutez un <b>Village</b>.",
+    "La nouvelle pièce vient de la réserve : rien n'est remplacé."],
+ p:[["Construire dans toutes les terres du terrain","Le Ravage et la Construction ne touchent que les terres qui contiennent déjà des Envahisseurs : une terre vide est laissée tranquille."]],
+ q:[{q:"Construction dans les Jungles. La terre 8 contient 2 Villages et 1 Explorateur, aucune Cité. Qu'est-ce qui est ajouté ?",
+  o:["Une Cité : la terre contient plus de Villages que de Cités.","Un Village : les Cités n'arrivent qu'après un Ravage.","Rien : une terre contient 2 Villages au plus."],
+  w:"Plus de Villages que de Cités, ici 2 contre 0 : une Cité est ajoutée, et les deux Villages restent."}]},
+{id:"ravager",b:2,pos:9,t:"Le Ravage : la terre et les Dahan",l:"Un Ravage frappe deux choses à la fois : la terre elle-même, et les Dahan qui y vivent.",
+ r:["Dans chaque terre du terrain de la carte Ravage qui contient des Envahisseurs, additionnez leurs Dégâts : <b>1 par Explorateur, 2 par Village, 3 par Cité</b>.",
+    "<b>La terre</b> : 2 Dégâts ou plus ajoutent 1 Désolation, une seule, quel que soit le total. Moins de 2 : rien.",
+    "<b>Les Dahan</b> : chaque tranche de 2 Dégâts détruit un Dahan. Vous ne pouvez pas répartir les Dégâts pour les épargner ; un Dégât restant endommage seulement un Dahan, qui se rétablit quand le Temps passe."],
+ p:[["Partager les Dégâts entre la terre et les Dahan","Le total des Dégâts ne se partage pas : il s'applique en entier à la terre, et en entier aux Dahan."]],
+ q:[{q:"Ravage dans une terre avec 1 Village, 1 Explorateur et 2 Dahan : 2 + 1 = 3 Dégâts. Que se passe-t-il, avant toute riposte ?",
+  o:["1 Désolation est ajoutée, 1 Dahan est détruit, l'autre est endommagé.","1 Désolation est ajoutée et les Dahan sont épargnés : il ne restait que 1 Dégât pour eux.","1 Désolation est ajoutée et les deux Dahan sont endommagés : les Dégâts se répartissent."],
+  w:"Les 3 Dégâts s'appliquent en entier à la terre (2 ou plus : 1 Désolation) et en entier aux Dahan (2 en détruisent un, le dernier endommage l'autre)."}]},
+{id:"riposte",b:2,pos:9,t:"La riposte des Dahan",l:"Les Dahan n'attaquent jamais les premiers. Ravagés, ils rendent les coups.",
+ r:["Une fois les Dégâts des Envahisseurs résolus dans une terre, chaque Dahan <b>survivant</b> de cette terre, endommagé ou non, inflige <b>2 Dégâts</b> aux Envahisseurs de la terre. Vous les répartissez comme vous voulez.",
+    "Un Envahisseur est détruit par des Dégâts égaux à sa Santé : <b>Explorateur 1, Village 2, Cité 3</b>. Un Village détruit rapporte 1 Peur, une Cité 2 Peurs.",
+    "Les Dahan ripostent même si le Ravage n'a infligé aucun Dégât. Ils ne ripostent pas si le Ravage n'a pas eu lieu du tout."],
+ ref:["Votre Présence ne riposte pas : les Envahisseurs n'attaquent pas les Esprits."],
+ q:[{q:"Ravage dans une terre avec 1 Cité, 1 Explorateur et 3 Dahan : 3 + 1 = 4 Dégâts. Comment les Dahan ripostent-ils ?",
+  o:["1 Dahan, 2 Dégâts : les 4 Dégâts ont d'abord détruit les deux autres.","3 Dahan, 6 Dégâts : les deux camps frappent en même temps.","Personne : un Ravage avec une Cité ne laisse aucun survivant."],
+  w:"Les Dégâts des Envahisseurs passent d'abord : 4 Dégâts détruisent 2 Dahan. Seul le survivant riposte, avec 2 Dégâts."}]},
+{id:"envahisseurs-seul",b:2,pos:6,t:"Une phase des Envahisseurs, seul",l:"Rien de nouveau : trois cartes, le plateau A après quelques tours, et vous résolvez la phase.",lab:"c3"},
+{id:"desolation",b:3,pos:10,t:"Ajouter une Désolation",l:"Une Désolation blesse la terre, et vous avec.",
+ r:["Chaque Désolation ajoutée à l'île est prise sur l'<b>emplacement Désolation</b> du plateau Envahisseurs.",
+    "Chaque fois qu'une Désolation est ajoutée à une terre, chaque Esprit qui y a une Présence en voit <b>une détruite</b>.",
+    "Une Présence détruite est posée à côté de l'île : elle ne retourne <b>pas</b> sur vos pistes."],
+ ref:["Les Désolations posées sur l'île à la mise en place n'ont rien détruit : ces effets valent une fois la partie commencée."],
+ q:[{q:"Un Ravage ajoute une Désolation à la terre 7, où vous avez 2 Présences. Que deviennent-elles ?",
+  o:["L'une est détruite et posée à côté de l'île ; l'autre reste.","Les deux sont détruites : une terre désolée ne garde aucune Présence.","L'une retourne couvrir la case libre la plus à gauche d'une piste."],
+  w:"Une Désolation ajoutée détruit une Présence par Esprit dans cette terre. Détruite, elle sort du jeu : elle ne retourne pas sur la fiche."}]},
+{id:"cascade",b:3,pos:10,t:"La cascade",l:"Une Désolation dans une terre, c'est une blessure. La deuxième se propage.",
+ r:["Si la terre <b>contenait déjà une Désolation</b>, la nouvelle fait cascade : vous devez ajouter une Désolation de plus dans <b>une terre adjacente</b>, de votre choix.",
+    "Si cette terre contenait elle aussi une Désolation, la cascade repart de là, et ainsi de suite.",
+    "Chaque Désolation ajoutée par une cascade détruit de la Présence comme les autres."],
+ p:[["Oublier la cascade","Avant un Ravage, repérez les terres qui contiennent déjà une Désolation : c'est là que la prochaine fera cascade."]],
+ q:[{q:"Un Ravage ajoute une Désolation à la terre 4, qui en contient déjà une. Aucune terre adjacente n'en contient. Que se passe-t-il ensuite ?",
+  o:["Vous ajoutez une Désolation de plus dans une terre adjacente, que vous choisissez.","Rien : une terre peut contenir plusieurs Désolations sans conséquence.","Vous ajoutez une Désolation de plus dans chaque terre adjacente."],
+  w:"Une Désolation ajoutée à une terre qui en contenait déjà une fait cascade : une de plus, dans une seule terre adjacente de votre choix."}]},
+{id:"ile-desolee",b:3,pos:10,t:"Trop de Désolation : la défaite",l:"L'emplacement Désolation est un compte à rebours.",
+ r:["Pour vos premières parties, utilisez l'emplacement Désolation imprimé sur le plateau Envahisseurs : <b>s'il est vide à un moment, vous perdez</b>.",
+    "Une Désolation retirée de l'île retourne sur cet emplacement.",
+    "Plus tard, une <b>carte Désolation</b> couvre l'emplacement. Quand sa dernière Désolation est prise, vous suivez la carte : soit vous perdez, soit vous la retournez sur sa face Île désolée et vous faites ce qu'elle dit. Elle ne se retourne plus jamais."],
+ ref:["Une fois la carte sur sa face Île désolée, sa consigne s'applique au début de chaque phase des Envahisseurs."],
+ q:[{q:"Première partie, sans carte Désolation. L'emplacement Désolation contient 1 Désolation. Un Ravage ajoute une Désolation à une terre. Que se passe-t-il ?",
+  o:["Vous perdez aussitôt : l'emplacement est vide.","Rien encore : vous ne perdez que s'il faut une autre Désolation.","Vous regarnissez l'emplacement avec la boîte."],
+  w:"Avec l'emplacement imprimé, la partie est perdue dès qu'il ne reste plus aucune Désolation dessus."}]},
+{id:"desolation-seule",b:3,pos:10,t:"Une terre désolée, seul",l:"Rien de nouveau : un Ravage sur le plateau A, et ses conséquences.",lab:"c4"}],
 tm:{t:"Un tour, moment par moment",h:"Partie solo, plateau A, River Surges in Sunlight. L'appli joue ; vous avancez quand vous êtes prêt.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Voilà un tour entier, et le début du suivant. Les étapes qui viennent reprennent ses parties une à une.",
  pas:[["Mise en place","Votre fiche le dit : 1 Présence dans le Marais de plus grand numéro, la terre 5. Puis les Envahisseurs font leur action de départ : une carte Désert est retournée, et un Explorateur arrive dans chaque Désert voisin d'un Village, d'une Cité ou de l'Océan. La terre 4 touche la Cité de la terre 2, la terre 7 touche le Village de la terre 8. La carte va sur l'emplacement Construction."],
@@ -359,7 +424,21 @@ cs:{ps:{t:"Votre premier tour, seul",h:"Le tour 2 de la même partie. Cinq déci
   {k:"en",q:"Vous avez pris les deux Présences sur la piste Énergie : elle montre maintenant 1, 2, 2, 3. Il vous restait 1 Énergie. Combien d'Énergie avez-vous après le gain d'Énergie ?",o:["4 : vous gagnez 3, le chiffre le plus élevé.","9 : vous gagnez 1 + 2 + 2 + 3.","3 : l'Énergie gardée du tour précédent est perdue."],w:"Vous gagnez le chiffre découvert le plus élevé, 3, en plus de l'Énergie gardée."},
   {k:"pay",q:"La piste Cartes jouées montre 2. Vous jouez Boon of Vigor (0) et Wash Away (1, Lente). Quand payez-vous Wash Away ?",o:["Maintenant, en phase des Esprits, comme toute carte jouée.","En phase des Pouvoirs Lents, quand elle se résout.","Jamais, si vous renoncez finalement à son effet."],w:"Chaque carte se paie au moment où elle est jouée, quelle que soit sa vitesse."},
   {k:"el",q:"Les deux cartes sont jouées. Quand recevez-vous l'Eau et la Terre de Wash Away, une carte Lente ?",o:["Aussitôt : les éléments viennent avec la carte jouée.","En phase des Pouvoirs Lents, quand elle se résout.","Au tour suivant : les éléments d'une carte Lente arrivent en retard."],w:"Les éléments sont à vous dès que la carte est jouée, et jusqu'à ce que le Temps passe."},
-  {k:"vit",q:"Phase des Pouvoirs Rapides : Boon of Vigor, sur vous-même, vous donne 1 Énergie. Les Envahisseurs vont construire dans une terre à portée de Wash Away. Wash Away peut-elle les Repousser avant la Construction ?",o:["Non : Wash Away est Lente, elle se résout après la phase des Envahisseurs.","Oui : vous choisissez quand chacun de vos Pouvoirs se résout.","Oui, en payant 1 Énergie de plus."],w:"Les Pouvoirs Lents se résolvent après les Envahisseurs. Wash Away agira sur ce que la Construction aura laissé."}]}},
+  {k:"vit",q:"Phase des Pouvoirs Rapides : Boon of Vigor, sur vous-même, vous donne 1 Énergie. Les Envahisseurs vont construire dans une terre à portée de Wash Away. Wash Away peut-elle les Repousser avant la Construction ?",o:["Non : Wash Away est Lente, elle se résout après la phase des Envahisseurs.","Oui : vous choisissez quand chacun de vos Pouvoirs se résout.","Oui, en payant 1 Énergie de plus."],w:"Les Pouvoirs Lents se résolvent après les Envahisseurs. Wash Away agira sur ce que la Construction aura laissé."}]},
+c3:{t:"Une phase des Envahisseurs, seul",h:"Ravage dans les Montagnes, Construction dans les Jungles, puis Exploration. Cinq décisions, sans aide. Dégâts : Explorateur 1, Village 2, Cité 3. Santé : Explorateur 1, Village 2, Cité 3, Dahan 2.",bravo:"Une phase sans faute : chaque règle appliquée.",
+ b:{rav:["Ravage : les mêmes Dégâts à la terre et aux Dahan","ravager"],rip:["Les Dahan survivants ripostent, 2 Dégâts chacun","riposte"],con:["Construction : Village ou Cité, seulement là où il y a des Envahisseurs","construire"],exp:["Exploration : une source dans la terre ou à côté","explorer"],gli:["Les cartes glissent vers la gauche","trois-cartes"]},
+ pas:[{k:"rav",q:"Ravage dans les Montagnes. Terre 6 : 1 Village, 1 Explorateur, 2 Dahan, donc 3 Dégâts. Que se passe-t-il d'abord ?",o:["1 Désolation est ajoutée, 1 Dahan est détruit, l'autre est endommagé.","1 Désolation est ajoutée ; les Dahan sont épargnés, les Dégâts sont allés à la terre.","1 Dahan est détruit ; pas de Désolation, les Dégâts sont allés aux Dahan."],w:"Les 3 Dégâts s'appliquent en entier à la terre (1 Désolation) et en entier aux Dahan (un détruit, un endommagé)."},
+  {k:"rip",q:"Un Dahan survit dans la terre 6, endommagé. Que fait-il ?",o:["Il inflige 2 Dégâts : de quoi détruire le Village, pour 1 Peur.","Rien : un Dahan endommagé ne riposte pas.","Il inflige 1 Dégât : il est endommagé."],w:"Chaque Dahan survivant, endommagé ou non, inflige 2 Dégâts. Un Village a 2 de Santé ; le détruire rapporte 1 Peur."},
+  {k:"con",q:"Construction dans les Jungles. La terre 3 contient 1 Explorateur ; la terre 8 contient 2 Villages et 1 Explorateur. Qu'est-ce qui est ajouté ?",o:["Un Village dans la terre 3, une Cité dans la terre 8.","Un Village dans chacune.","Rien dans la terre 3 : un Explorateur seul ne construit pas."],w:"N'importe quel Envahisseur suffit pour construire. Plus de Villages que de Cités, comme dans la terre 8 : une Cité. Sinon : un Village."},
+  {k:"exp",q:"Exploration : la carte retournée est le Marais. La terre 5 ne contient que votre Présence. Un Explorateur y arrive-t-il ?",o:["Oui : elle touche la terre 8, qui contient des Villages et une Cité.","Non : votre Présence tient les Explorateurs à distance.","Non : la terre 5 n'est pas côtière."],w:"Une terre est explorée si elle contient un Village ou une Cité, ou si elle en touche un, ou l'Océan. Votre Présence n'arrête rien."},
+  {k:"gli",q:"La phase se termine et les cartes glissent. Où les Envahisseurs ravageront-ils au tour suivant ?",o:["Dans les Jungles : la carte Construction glisse en Ravage.","Dans les Montagnes encore.","Dans les Marais : la carte qui vient d'être retournée."],w:"La Construction glisse en Ravage, l'Exploration en Construction : les Jungles sont ravagées au tour suivant, les Marais reçoivent la Construction."}]},
+c4:{t:"Une terre désolée, seul",h:"Ravage dans les Déserts. Premières parties : pas de carte Désolation, l'emplacement imprimé. Cinq décisions, sans aide.",bravo:"Rien d'oublié : chaque conséquence de cette Désolation.",
+ b:{aj:["Une Désolation ajoutée détruit 1 Présence par Esprit","desolation"],cas:["Une deuxième Désolation fait cascade vers une terre adjacente","cascade"],ch:["Choisir où va la cascade","cascade"],pr:["Une Présence détruite sort du jeu","desolation"],df:["Emplacement Désolation vide : la défaite","ile-desolee"]},
+ pas:[{k:"aj",q:"Ravage dans la terre 4 : 1 Village et 1 Explorateur, 3 Dégâts. La terre contient déjà 1 Désolation et 1 de vos Présences. Que se passe-t-il dans la terre 4 ?",o:["Une Désolation est ajoutée et votre Présence y est détruite.","Une Désolation est ajoutée ; votre Présence ne risque rien, les Envahisseurs n'attaquent pas les Esprits.","Pas de Désolation : la terre en contient déjà une."],w:"2 Dégâts ou plus : une Désolation est ajoutée. Et chaque Désolation ajoutée détruit une Présence de chaque Esprit dans la terre."},
+  {k:"cas",q:"La terre 4 contenait déjà une Désolation. Quoi d'autre ?",o:["Une Désolation de plus dans une terre adjacente, que vous choisissez.","Rien d'autre : le Ravage est terminé.","Une Désolation de plus dans chaque terre adjacente."],w:"Une Désolation ajoutée à une terre qui en contenait déjà une fait cascade vers une seule terre adjacente, de votre choix."},
+  {k:"ch",q:"Les terres adjacentes : 1 (vide), 2 (1 Désolation, une Cité), 3 (2 Dahan), 5 (2 de vos Présences). Lequel de ces choix vous coûte le moins ?",o:["La terre 1 : aucune Présence perdue, pas de nouvelle cascade.","La terre 2 : elle contient déjà une Désolation, une de plus ne change rien.","La terre 5 : deux Présences ensemble tiennent bon."],w:"Dans la terre 2, la Désolation ferait cascade à nouveau ; dans la terre 5, elle détruirait une de vos Présences. La terre 1 ne perd rien."},
+  {k:"pr",q:"La Présence détruite dans la terre 4 : où va-t-elle ?",o:["À côté de l'île : elle est hors du jeu.","Sur une piste, sur la case libre la plus à gauche.","Dans la terre 5, avec vos autres Présences."],w:"Une Présence détruite est posée à côté de l'île. Elle ne retourne pas sur la fiche."},
+  {k:"df",q:"Avant ce Ravage, l'emplacement Désolation du plateau contenait 2 Désolations. Vous venez d'en prendre deux. Et maintenant ?",o:["Vous perdez : l'emplacement est vide.","Vous prenez les suivantes dans la boîte.","Vous perdez à la fin du tour, si aucune Désolation n'est revenue."],w:"Avec l'emplacement imprimé, la partie est perdue dès qu'il ne reste plus aucune Désolation dessus."}]}},
 aide:`<h1>Aide-mémoire</h1>
 <h2>Le tour</h2>
 <ol class="phases"><li><b>Phase des Esprits.</b> Croissance (une option, en entier) · Gagner de l'Énergie · Jouer des cartes et les payer.</li>
@@ -370,7 +449,13 @@ aide:`<h1>Aide-mémoire</h1>
 <h2>À ne pas oublier</h2>
 <ul class="quand"><li><b>Quand vous jouez une carte :</b> payez-la maintenant, prenez ses éléments maintenant, ne choisissez pas encore de cible.</li>
 <li><b>Quand la phase des Pouvoirs Rapides se termine :</b> un Pouvoir Rapide non utilisé est perdu pour le tour.</li>
-<li><b>Quand le Temps passe :</b> votre Énergie non dépensée reste à vous.</li></ul>
+<li><b>Quand le Temps passe :</b> votre Énergie non dépensée reste à vous.</li>
+<li><b>Quand une terre est ravagée :</b> les mêmes Dégâts frappent la terre (2 ou plus : 1 Désolation) et les Dahan (2 en détruisent un) ; puis chaque Dahan survivant inflige 2 Dégâts.</li>
+<li><b>Quand une Désolation est ajoutée à une terre :</b> une Présence de chaque Esprit y est détruite ; si la terre contenait déjà une Désolation, une de plus va dans une terre adjacente.</li>
+<li><b>Quand un Village ou une Cité est détruit :</b> 1 Peur pour un Village, 2 pour une Cité.</li></ul>
+<h2>Les pièces</h2>
+<p><b>Explorateur</b> : 1 de Santé, 1 Dégât. <b>Village</b> : 2 de Santé, 2 Dégâts. <b>Cité</b> : 3 de Santé, 3 Dégâts. <b>Dahan</b> : 2 de Santé, 2 Dégâts en riposte.</p>
+<p><b>Exploration</b> : les terres qui contiennent un Village ou une Cité, ou adjacentes à un Village, à une Cité ou à l'Océan. <b>Construction</b> : les terres qui contiennent des Envahisseurs ; une Cité s'il y a plus de Villages que de Cités, sinon un Village.</p>
 <p class="chantier">Cet aide-mémoire grandit avec chaque chapitre du tutoriel.</p>`
 };
 
@@ -456,7 +541,17 @@ const P0={energie:1,en:2,cp:2,sansG:0,main:['boon','wash']};
 const PS=[copie(P0,e=>{e.v=['fiche'];e.g=1}),copie(P0,e=>{e.v=['fiche','etat'];e.sansG=1;e.en=4}),copie(P0,e=>{e.v=['fiche','main','etat'];e.sansG=1;e.en=4;e.energie=4}),
  copie(P0,e=>{e.v=['main'];e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}}),copie(P0,e=>{e.v=['main','etat'];e.energie=3;e.mf={boon:['act',TB.jouee],wash:['act',TB.jouee]}})];
 LABS.ps=suite('premier-tour',()=>PARC.cs.ps,PS);
-const DEFI={1:'premier-tour'};
+/* consolidation du chapitre 3 : une phase des Envahisseurs sur le plateau A (Ravage Montagne, Construction Jungle, Exploration Marais) */
+const I3={v:['inv','ile'],inv:{rav:'m',con:'j'},L:{2:{c:1,d:1},3:{d:2,x:1},4:{b:1},5:{p:2},6:{d:2,x:1,t:1},7:{d:2,p:1},8:{t:2,x:1}}};
+const C3=[copie(I3,e=>{e.hl=[6]}),copie(I3,e=>{e.hl=[6];e.L[6]={dd:1,x:1,t:1,b:1}}),copie(I3,e=>{e.hl=[3,8];e.L[6]={dd:1,x:1,b:1}}),
+ copie(I3,e=>{e.hl=[5];e.inv.exp='w';e.L[6]={dd:1,x:1,b:1};e.L[3].t=1;e.L[8].c=1}),copie(I3,e=>{e.hl=[];e.inv.exp='w';e.L[6]={dd:1,x:1,b:1};e.L[3].t=1;e.L[8].c=1;e.L[2].x=1;e.L[5].x=1})];
+LABS.c3=suite('envahisseurs-seul',()=>PARC.cs.c3,C3);
+/* consolidation du chapitre 4 : un Ravage dans le Désert 4, qui contient déjà une Désolation et une de vos Présences */
+const I4={v:['inv','ile'],inv:{rav:'s',con:'m'},L:{2:{c:1,d:1,b:1},3:{d:2},4:{b:1,x:1,t:1,p:1},5:{p:2},7:{p:1,d:2}}};
+const C4=[copie(I4,e=>{e.hl=[4]}),copie(I4,e=>{e.hl=[4];e.L[4]={b:2,x:1,t:1}}),copie(I4,e=>{e.hl=[1,2,3,5];e.L[4]={b:2,x:1,t:1}}),
+ copie(I4,e=>{e.hl=[1];e.L[4]={b:2,x:1,t:1};e.L[1]={b:1}}),copie(I4,e=>{e.hl=[];e.L[4]={b:2,x:1,t:1};e.L[1]={b:1}})];
+LABS.c4=suite('desolation-seule',()=>PARC.cs.c4,C4);
+const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
