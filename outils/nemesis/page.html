@@ -84,12 +84,14 @@ nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;
   .learn{grid-template-columns:1fr}
   nav.toc{position:static;max-height:none;padding:16px 0 0}
   .toc ol{display:none}.toc.open ol{display:flex}
+  .toc:not(.open) #lrmp-achat{display:none}
   .tocbtn{display:block}
 }
 main.read{padding:26px 0 90px;min-width:0}
 /* recherche (commun/recherche.js) : le sommaire laisse la place aux chapitres trouvés, les résultats remplacent le chapitre */
 .readcol{min-width:0}
-.lrmp-rech-q .toc #toclist,.lrmp-rech-q .toc .tocbtn{display:none}
+.lrmp-rech-q .toc #toclist,.lrmp-rech-q .toc .tocbtn,.lrmp-rech-q .toc #lrmp-achat{display:none}
+#lrmp-achat{padding:0 4px 10px}#lrmp-achat:empty{display:none}#lrmp-achat a{display:inline;padding:0;margin:0;background:none;border:0;border-radius:0}
 .lrmp-rech-r #read{display:none}
 @media (max-width:860px){nav #lrmp-rech .lrmp-rech-bilan,nav #lrmp-rech .lrmp-rech-chaps{display:none}}
 section.ch{display:none;max-width:760px}
@@ -320,6 +322,7 @@ h1{font-weight:700;text-transform:uppercase}
     <div id="rech"></div>
     <button type="button" class="tocbtn" id="tocbtn" {{bouton_sommaire}}
     <ol id="toclist"></ol>
+    <div id="lrmp-achat" data-lrmp-soutien="ligne-achat"></div>
   </nav>
   <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
@@ -655,7 +658,7 @@ LABS.sortir=sceneLab('sortir-seul','st',['dca','embarquer','bord','decoller','hi
  g+=`<rect x="290" y="66" width="190" height="96" rx="10" class="${e.ship?'f-renf':'f-vide'}"/><text x="385" y="88" text-anchor="middle" class="fth">${X.l.ship[e.ship]}</text>${e.bord.map((v,i)=>pion(v,350+i*40,124)).join('')}`;
  return `<figure class="fig planfig"><svg viewBox="0 0 520 170" role="img" aria-label="${X.alt}">${g}</svg></figure>`},
  [{ct:9,ship:0,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2],bord:[]},{ct:9,ship:1,zone:[1,2,'A'],bord:[]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:1,zone:[],bord:[1,2]},{ct:10,ship:2,zone:[],bord:[1,2]},{ct:13,ship:2,zone:[],bord:[1,2]},{ct:13,ship:2,zone:[],bord:[1,2],boom:1}]);
-function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARTS.filter(p=>CH.some(c=>c.part===p&&!c.hp)&&CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length;$('#bar').style.width=(100*d/NP)+'%';{{progression}};{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=d<NP}
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARTS.filter(p=>CH.some(c=>c.part===p&&!c.hp)&&CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length;$('#bar').style.width=(100*d/NP)+'%';{{progression}};{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=d<NP;const A=$('#lrmp-achat');if(A)A.hidden=d>=NP}
 const OUV=new Set(),FERM=new Set(),PARTS=[...new Set(CH.map(c=>c.part))],NB=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;
 const rang=c=>CH.filter(x=>x.part===c.part).indexOf(c)+1,taille=c=>CH.filter(x=>x.part===c.part).length;
 /* « Vous y avez déjà joué ? » (reprise, avant de jouer) s'affiche en tête du sommaire, replié par défaut (demande de Paul, 02/12/2026 ; l'encart de la première étape y mène). Seul l'ordre d'affichage change : numéros des chapitres et progression inchangés. */

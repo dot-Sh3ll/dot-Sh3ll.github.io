@@ -3,7 +3,9 @@
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
      'fin'     : encart compact dans le sommaire d'« Apprendre », entre la progression et la recherche, une fois tout le parcours terminé ;
-     'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu sur Ludum, en français seulement).
+     'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu sur Ludum, en français seulement) ;
+     'ligne-achat' : une ligne discrète en bas du sommaire d'« Apprendre » tant que le parcours n'est pas terminé (achat du jeu, en français seulement ;
+                     parcours terminé, la page la masque : l'encart 'fin' prend le relais).
    Les pages posent <div data-lrmp-soutien="type"></div> : il est rempli au chargement et à chaque nouvel affichage (MutationObserver).
    Rien n'est enregistré dans le navigateur. Chaque clic est compté par GoatCounter (événement « clic-<quoi>-<jeu> »). */
 (function(){
@@ -35,6 +37,7 @@
       +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin">'+T.don+' \u2764\uFE0F</a></p>'
       +(!EN&&f?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+f[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin">'+T.achat.replace('{j}',f[0])+'</a> '+T.aff+'</p>':'')+'</aside>'; }
     if(type==='ligne-don') return '<p class="lrmp-soutien-l">'+T.gratuit+' <a href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-ligne">'+T.don+'</a></p>';
+    if(type==='ligne-achat'){ var b=JEUX[jeu]; return EN||!b?'':'<p class="lrmp-soutien-l">'+T.boite+' <a href="'+b[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-sommaire">'+T.achat.replace('{j}',b[0])+'</a> '+T.aff+'</p>'; }
     if(type==='ligne-gamme'){ var g=GAMMES[jeu]; return EN||!g?'':'<p class="lrmp-soutien-l">'+T.manque+' <a href="'+g[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-gamme">'+T.gamme.replace('{j}',g[0])+'</a> '+T.aff+'</p>'; }
     var t=T[type]; if(!t) return '';
     var j=JEUX[jeu], achat=!EN&&type==='epreuve'&&j;

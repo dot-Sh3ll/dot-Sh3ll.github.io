@@ -170,7 +170,8 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto #side-nav[hidden],.app-tuto #c-top[hidden],.app-tuto #c-bot[hidden]{display:none}
 /* recherche (commun/recherche.js) : le sommaire laisse la place aux chapitres trouvés, les résultats remplacent le chapitre */
 .app-tuto #side-nav #lrmp-rech{margin:8px 0 6px;flex:1 0 100%}
-.lrmp-rech-q .app-tuto #side-nav>.part,.lrmp-rech-q .app-tuto #side-nav>button{display:none}
+.lrmp-rech-q .app-tuto #side-nav>.part,.lrmp-rech-q .app-tuto #side-nav>button,.lrmp-rech-q .app-tuto #side-nav>.mk-achat{display:none}
+.app-tuto #side-nav>.mk-achat{flex:1 0 100%;padding:0 8px}.app-tuto #side-nav>.mk-achat:empty{display:none}
 .lrmp-rech-r .app-tuto .coursemain>:not(#lrmp-rech-zone){display:none!important}
 .app-tuto #lrmp-rech-zone .lrmp-rech-res{padding-top:8px}
 @media (max-width:900px){.app-tuto #side-nav #lrmp-rech .lrmp-rech-bilan,.app-tuto #side-nav #lrmp-rech .lrmp-rech-chaps{display:none}}
@@ -3022,6 +3023,8 @@ function renderNav(){if(MKDEP===undefined){const f=PARCOURS.find(i=>!chapDone(i)
   ORD.forEach(k=>{const p=M.PN[k];const l=COURSE.map((t,i)=>[t,i]).filter(x=>x[0].part===p),hp=l[0][0].hp,dn=l.filter(x=>chapDone(x[1])).length,o=(p===MKDEP&&!MKFERM.has(p))||MKOUV.has(p);
    h+=`<button type="button" class="part" data-part="${k}" aria-expanded="${o}"><span>${hp?p:(k+1)+'. '+p}</span><span class="pn${!hp&&dn===l.length?' ok':''}">${hp?'':dn===l.length?'✓':dn+'/'+l.length}</span></button>`;
    if(o)l.forEach(([t,i],j)=>{h+=`<button data-topic="${i}" class="${i===TI?'cur':''}"><span class="n">${hp?'':j+1}</span>${t.t}${chapDone(i)?'<span class="tick">✓</span>':''}</button>`})});
+  /* achat du jeu : une ligne discrète en bas du sommaire tant que le parcours n'est pas terminé (demande de Paul, 03/12/2026) */
+  if(done<PARCOURS.length)h+='<div class="mk-achat" data-lrmp-soutien="ligne-achat"></div>';
   $('#side-nav').innerHTML=h}
 window.mkChap=c=>{if(CH!==c){CH=c;render()}};
 /* recherche dans le tutoriel (commun/recherche.js). Le sommaire est réécrit à chaque affichage : le champ y est reposé, sous la progression. */
@@ -3782,7 +3785,7 @@ S=load()||blank();render();
 
 })();</script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=9c2a667565" defer></script>
+<script src="../commun/soutien.js?v=2221354893" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

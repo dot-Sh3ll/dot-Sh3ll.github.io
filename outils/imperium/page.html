@@ -210,7 +210,8 @@ dl.glo dd{margin:2px 0 0}
 .hpnote{font-size:15px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:0 0 14px}
 #toc li.hp{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:14px 8px 3px}
 /* recherche (commun/recherche.js) : le sommaire laisse la place aux étapes trouvées, les résultats remplacent l'étape */
-.lrmp-rech-q #nav #toc,.lrmp-rech-q #nav .menu{display:none!important}
+.lrmp-rech-q #nav #toc,.lrmp-rech-q #nav .menu,.lrmp-rech-q #nav #lrmp-achat{display:none!important}
+#lrmp-achat{padding:0 10px 12px}#lrmp-achat:empty{display:none}#lrmp-achat a{display:inline;padding:0;margin:0;background:none;border:0;border-radius:0}
 .lrmp-rech-r #main>section.ch{display:none!important}
 #nav #lrmp-rech{margin:12px 0 10px}
 @media (max-width:860px){#nav #lrmp-rech .lrmp-rech-bilan,#nav #lrmp-rech .lrmp-rech-chaps{display:none}}
@@ -218,6 +219,7 @@ dl.glo dd{margin:2px 0 0}
   .app{grid-template-columns:1fr}
   nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
   nav ol{display:none}nav.open ol{display:flex}
+  nav:not(.open) #lrmp-achat{display:none}
   .menu{display:inline-block;margin:0 6px}
   .zones{grid-template-columns:repeat(2,1fr)}
   .anat{grid-template-columns:1fr}
@@ -533,6 +535,7 @@ button.natb.sel small{color:inherit}
   <div id="rech"></div>
   <button class="menu" id="menu" type="button">{{afficher_sommaire}}</button>
   <ol id="toc"></ol>
+  <div id="lrmp-achat" data-lrmp-soutien="ligne-achat"></div>
 </nav>
 <main id="main"><div id="rech-zone"></div></main>
 </div></div>
@@ -701,7 +704,7 @@ function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui
   $$('#toc [data-part]').forEach(b=>b.onclick=()=>{const p=PARTS[+b.dataset.part];if(b.getAttribute('aria-expanded')==='true'){OUV.delete(p);FERM.add(p)}else{FERM.delete(p);OUV.add(p)}toc()});
   $$('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.id)})}
  function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
-  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB);{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=n<NP}
+  $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB);{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=n<NP;const A=$('#lrmp-achat');if(A)A.hidden=n>=NP}
  function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
   $('#nav').classList.remove('open');toc()}
