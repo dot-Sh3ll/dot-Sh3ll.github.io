@@ -125,7 +125,8 @@ body:not(.filtre) .tout,body.filtre .une,body:not(.parjeu) .tout.jeu{display:non
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent) .9px,transparent 1.5px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 15%,transparent 36%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 15%,transparent 36%)}
 .card>*{position:relative}
 .banner{height:78px;position:relative;display:flex;align-items:flex-end;padding:16px 22px 0;background:none}
-.banner .badge{position:absolute;left:16px;top:14px}
+.banner .badges{position:absolute;left:16px;top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.badge.beta{color:#ffbe04}
 .banner h3{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:0;color:#fff;line-height:1.15}
 .body{padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body p{margin:0;color:var(--muted);font-size:.96rem}
@@ -278,7 +279,7 @@ footer p{margin:0 0 6px}
       <div class="body">
         <p class="fr">Bêta : tutoriel en cours d'écriture, quatre chapitres sur sept en ligne. Apprenez Spirit Island pas à pas, puis gardez l'aide-mémoire sous la main.</p>
         <p class="en">Beta: tutorial in progress, four chapters out of seven online. Learn Spirit Island step by step, then keep the reference sheet at hand.</p>
-        <ul class="tags"><li class="fr">Bêta</li><li class="en">Beta</li><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li>FR · EN</li></ul>
+        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li>FR · EN</li></ul>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-si">Open</span></span><span class="date"></span></div>
       </div>
     </a>
@@ -495,18 +496,22 @@ footer p{margin:0 0 6px}
     var s=p.firstChild; s.addEventListener("click",go); s.addEventListener("keydown",function(ev){ if(ev.key==="Enter") go(ev) });
     b.appendChild(p);
   });
+  var BETA={si:1};
   function decorate(){
     document.querySelectorAll("[data-created]").forEach(function(el){
       /* badge seulement sur ce qui a été ajouté ou mis à jour en dernier sur le site (même date), sinon tout paraît neuf (demande de Paul, 01/12/2026) */
       var last=[].slice.call(document.querySelectorAll("[data-created]")).map(function(e){ return e.dataset.updated||e.dataset.created }).sort().pop();
       var c=el.dataset.created, u=el.dataset.updated||c, recent=u===last&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH, isNew=recent&&u===c,
           isUpd=recent&&u!==c;
-      var old=el.querySelector(".badge"); if(old) old.remove();
+      [].slice.call(el.querySelectorAll(".badge,.badges")).forEach(function(o){ o.remove() });
+      /* tutoriel en bêta : étiquette à côté de « Nouveau » (demande de Paul, 03/12/2026) */
+      var beta=BETA[el.getAttribute("data-game")], spot=el.querySelector(".banner")||el.querySelector("h3"), box=spot;
+      if(el.querySelector(".banner")&&(isNew||isUpd||beta)){ box=document.createElement("span"); box.className="badges"; spot.appendChild(box) }
       if(isNew||isUpd){
         var b=document.createElement("span"); b.className="badge "+(isNew?"new":"upd");
-        b.textContent=isNew?W("new"):W("upd");
-        var spot=el.querySelector(".banner")||el.querySelector("h3"); spot.appendChild(b);
+        b.textContent=isNew?W("new"):W("upd"); box.appendChild(b);
       }
+      if(beta){ var bb=document.createElement("span"); bb.className="badge beta"; bb.textContent=lang==="fr"?"Bêta":"Beta"; box.appendChild(bb) }
       var dt=el.querySelector(".date");
       if(dt) dt.textContent=(u!==c?W("updOn"):W("added"))+fmt(u);
     });
