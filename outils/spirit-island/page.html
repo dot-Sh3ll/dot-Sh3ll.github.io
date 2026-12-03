@@ -113,6 +113,8 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .cj.x{opacity:.45;border-style:dashed}.cj.act{outline:3px solid var(--terra);outline-offset:1px}
 .cj-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.cj-t span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px}
 /* fiche d'Esprit : Croissance et pistes de Présence */
+.pd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}@media(max-width:560px){.pd{grid-template-columns:repeat(2,minmax(0,1fr))}}.pd>div{border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--surface);font-size:13.5px}.pd b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.pn2{font-weight:700;font-size:16px}.mks{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.mk{width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block}
+.cj.peur .pl{padding:4px 6px;border-radius:5px;margin:3px 0}.cj.peur .pl.on{background:var(--sunk);box-shadow:inset 3px 0 0 var(--accent)}.cj.peur .pl b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .fiche{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px 12px;margin:10px 0}
 .fiche h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}@media(max-width:560px){.crs{grid-template-columns:1fr}}
@@ -223,8 +225,12 @@ function carte(id,cls,note){const c=TB.cartes[id];return `<div class="cj ${c.v}$
 const cartes=(l,f)=>`<div class="cjs">${l.map(id=>carte(id,f&&f[id]&&f[id][0],f&&f[id]&&f[id][1])).join('')}</div>`;
 const etat=e=>`<div class="etat"><span>${TB.energie} : <b>${e.energie}</b></span>${e.el?`<span>${TB.elem} : <b>${e.el}</b></span>`:''}</div>`;
 const envah=e=>`<div class="inv">${['rav','con','exp'].map(k=>`<div class="${e.inv[k]?'plein':''}"><b>${TB.inv[k]}</b>${e.inv[k]?TB.terrN[e.inv[k]]:TB.vide}</div>`).join('')}</div><p class="leg" style="margin:0 0 8px">${TB.invLeg}</p>`;
+/* Peur : e = {niv, tot, gen (marqueurs déjà avancés), gag (cartes gagnées)} ; carte Peur : trois effets, celui du niveau en cours encadré */
+function peurD(e){const tot=e.tot||4,gen=e.gen||0,R=n=>Array.from({length:n},()=>'<span class="mk"></span>').join('');
+ return `<div class="pd"><div><b>${TB.peurT.niv}</b><span class="pn2">${['I','II','III'][e.niv-1]}</span></div><div><b>${TB.peurT.res}</b><span class="mks">${R(tot-gen)||'—'}</span></div><div><b>${TB.peurT.gen}</b><span class="mks">${R(gen)||'—'}</span></div><div><b>${TB.peurT.gag}</b><span class="pn2">${e.gag||0}</span></div></div><p class="leg" style="margin:0 0 8px">${TB.peurT.leg}</p>`}
+function peurC(id,niv){const c=TB.peurs[id];return `<div class="cjs"><div class="cj peur"><span class="cj-l">${TB.carteP}</span><span class="cj-n">${c.n}</span>${c.l.map((x,i)=>`<p class="cj-x pl${niv===i+1?' on':''}"><b>${TB.niveau} ${['I','II','III'][i]}</b> ${x}</p>`).join('')}</div></div>`}
 /* un état du tour montré ou d'une consolidation : e.v = panneaux à montrer, dans l'ordre */
-function scene(e){return (e.v||[]).map(v=>v==='ile'?ile(e):v==='fiche'?fiche(e):v==='etat'?etat(e):v==='inv'?envah(e):v==='main'?cartes(e.main||[],e.mf):v==='jeu'?cartes(e.jeu||[],e.jf):'').join('')}
+function scene(e){return (e.v||[]).map(v=>v==='ile'?ile(e):v==='fiche'?fiche(e):v==='etat'?etat(e):v==='inv'?envah(e):v==='main'?cartes(e.main||[],e.mf):v==='jeu'?cartes(e.jeu||[],e.jf):v==='peur'?peurD(e.pd):v==='cp'?peurC(e.cp,e.cpn):'').join('')}
 
 /* ---------- le tour montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Solo, plateau A, Jaillissement de la rivière étincelante. Mise en place : Présence en 5 ; les Envahisseurs explorent le Désert (4 et 7). */
@@ -252,7 +258,7 @@ function finLab(id){const c=CH.find(x=>x.id===id);
  ST.fin[id]=1;saveST();if(c){check(c);connu(c)}toc();progress()}
 const seuil=t=>Math.ceil(t*.7-1e-9);
 function verdict(n,t,bravo){const r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1]:n>=seuil(t)?[r(U.assez),1]:[r(U.court),0]}
-function suite(id,X0,E){return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
  init:h=>{const X=X0(),R=$('.sc',h),n=X.pas.length,K=[...new Set(X.pas.map(q=>q.k))];let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
@@ -260,8 +266,9 @@ function suite(id,X0,E){return{html:()=>{const X=X0();return `<div class="lab"><
    R.innerHTML=`${fin?'':`${E&&E[k]?scene(E[k]):''}<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
    $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===0;bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':U.non+' ')+p.w;cls=ok?'ok':'bad';d()});
    $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
+   if(fin&&O.libre&&!document.getElementById('ep-sout'))R.insertAdjacentHTML('beforeend','<div id="ep-sout" data-lrmp-soutien="epreuve"></div>');
    $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
-    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
+    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(O.libre){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok';finLab(id)}else if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
   neuf();d()}}}
 /* « Votre premier tour » : le tour 2 de la même partie, cinq décisions */
 const P0={energie:1,en:2,cp:2,sansG:0,main:['boon','wash']};
@@ -278,11 +285,23 @@ const I4={v:['inv','ile'],inv:{rav:'s',con:'m'},L:{2:{c:1,d:1,b:1},3:{d:2},4:{b:
 const C4=[copie(I4,e=>{e.hl=[4]}),copie(I4,e=>{e.hl=[1,2,3,5];e.L[4]={b:2,x:1,t:1}}),
  copie(I4,e=>{e.hl=[1];e.L[4]={b:2,x:1,t:1};e.L[1]={b:1}}),copie(I4,e=>{e.hl=[];e.L[4]={b:2,x:1,t:1};e.L[1]={b:1}})];
 LABS.c4=suite('desolation-seule',()=>PARC.cs.c4,C4);
-const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule'};
+/* chapitre 5 : sauver le Désert 7 avant son Ravage ; la carte Ravage montre le Désert */
+const I5={v:['jeu','ile'],inv:{rav:'s',con:'j'},jeu:['resil'],L:{2:{c:1,d:1},3:{d:2},4:{b:1},5:{p:1},6:{d:1},7:{p:1,t:1,x:1,d:2},8:{t:1,x:1}},hl:[5,7]};
+const C5=[I5,copie(I5,e=>{e.v=['inv','ile'];e.hl=[7]}),copie(I5,e=>{e.v=['ile'];e.hl=[7]}),
+ copie(I5,e=>{e.jeu=['wash'];e.L[7]={p:1,d:2};e.hl=[8]}),copie(I5,e=>{e.v=['ile'];e.L[7]={p:1,d:2};e.hl=[2]})];
+LABS.c5=suite('agir-seul',()=>PARC.cs.c5,C5);
+/* chapitre 6 : la Peur d'une partie solo, de la Réserve à la victoire */
+const P6=g=>({v:['peur'],pd:Object.assign({niv:1,tot:4,gen:0,gag:0},g)});
+const C6=[P6({gen:1}),P6({gen:3}),P6({gen:0,gag:1}),Object.assign(P6({niv:2,gag:1}),{v:['cp','peur'],cp:'dem',cpn:2}),P6({niv:2,gag:1})];
+LABS.c6=suite('peur-seule',()=>PARC.cs.c6,C6);
+/* épreuve finale : dix moments, terminée quel que soit le score */
+const EP=[{v:['fiche'],g:0,en:1,cp:1},{v:['fiche'],sansG:1,en:4,cp:1},{v:['main'],main:['resil','wash']},{},{},{},P6({gag:1}),{v:['jeu'],jeu:['inne']},{},{}];
+LABS.ep=suite('epreuve',()=>PARC.cs.ep,EP,{libre:1});
+const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule',4:'agir-seul',5:'peur-seule'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),plateau:()=>plateau(),main:()=>cartes(['boon','flash','bounty','wash'])+`<p class="elleg">${TB.elLeg}</p>`,flash:()=>cartes(['flash'])};
+const FIGS={ward:()=>cartes(['ward'])+`<p class="elleg">${TB.elLeg}</p>`,deplacer:()=>cartes(['wash','bounty']),resil:()=>cartes(['resil']),pull:()=>cartes(['pull']),inne:()=>cartes(['inne'])+`<p class="elleg">${TB.elLeg}</p>`,peurE:()=>peurD({niv:1,tot:4,gen:3,gag:0}),peurC:()=>peurC('dem',0),ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),plateau:()=>plateau(),main:()=>cartes(['boon','flash','bounty','wash'])+`<p class="elleg">${TB.elLeg}</p>`,flash:()=>cartes(['flash'])};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.inv?envah({inv:x.inv}):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
@@ -308,6 +327,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  h+=brH(c.p);
  if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
  if(c.lab)h+=`<div id="labhost">${LABS[c.lab].html()}</div>`;
+ if(c.id==='epreuve'&&ST.fin.epreuve)h+=`<div id="ep-sout" data-lrmp-soutien="epreuve"></div>`;
  if(c.q&&c.q.length)h+=`<h2>${U.quiz}</h2>${qBlock(c)}`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${DEFI[c.b]===c.id?`<p class="pause">${U.pause.replace('{b}',c.part)}</p>`:''}${!next&&(PARC.venir||[]).length?`<p class="chantier">${U.chantier}</p>`:''}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">${U.versAide} →</button>`}</div></section>`;
  const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
