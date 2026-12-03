@@ -1248,7 +1248,7 @@ function mjSauver(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3>
   const SS=()=>Object.keys(S.L).map(Number).filter(n=>(S.L[n].p||0)>=2||((S.L[n].p||0)>=1&&TERRES[n][0]==='w'));
   const port=(c,n)=>{const src=c==='resil'?SS():Object.keys(S.L).map(Number).filter(k=>S.L[k].p);return src.some(k=>k===n||ADJ[k].includes(n))};
   const ravage=()=>{const l=S.L[7];S.t0=l.t||0;S.x0=l.x||0;S.dT=S.fl||0;let d=Math.max(0,2*S.t0+S.x0-S.def),m=[R(X.ravD,{d:2*S.t0+S.x0,v:S.def?R(X.ravDef,{n:S.def}):'',r:d})];
-   if(d>=2){l.b=(l.b||0)+1;l.p=0;m.push(X.ravB)}const tu=Math.min(l.d,Math.floor(d/2));l.d-=tu;if(tu)m.push(tu>1?X.ravDa2:X.ravDa);if(d%2&&l.d){l.d--;l.dd=1;m.push(X.ravDd)}if(!d)m.push(X.rav0);
+   if(d>=2){l.b=(l.b||0)+1;l.p=0;m.push(X.ravB)}const nd=Math.min(l.d,Math.floor(d/2));l.d-=nd;if(nd)m.push(nd>1?X.ravDa2:X.ravDa);if(d%2&&l.d){l.d--;l.dd=1;m.push(X.ravDd)}if(!d)m.push(X.rav0);
    S.rip=S.ripT=2*((l.d||0)+(l.dd||0));m.push(S.rip?R(X.rip,{n:S.rip}):X.rip0);S.ph=S.rip&&(S.t0||S.x0)?'ri':'fin';const mm=m.join(' ');if(S.ph==='fin'){S.msg=mm;clore();return S.msg}return mm};
   const clore=()=>{const l=S.L[7],tD=S.dT>=2&&S.t0,xD=S.dX>=1&&S.x0;if(((S.t0&&!tD)||(S.x0&&!xD))&&S.ripT+(S.fl||0)>=2*S.t0+S.x0)S.f.deg=1;
    if(tD)l.t=0;if(xD)l.x=0;if(S.def<6)S.f.def=1;const peur=tD?1:0,b=!l.b,inv=!(l.t||l.x),n=K.filter(k=>!S.f[k]).length;
