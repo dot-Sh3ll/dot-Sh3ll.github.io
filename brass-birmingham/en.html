@@ -114,7 +114,9 @@ details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;paddin
 details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}
 .fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
-.leg{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.pi-c{fill:var(--sunk);stroke:var(--line)}.pi-c.pi-on{stroke:var(--accent);stroke-width:1.6}.pi-n{font-size:12px;fill:var(--muted);text-anchor:middle;font-weight:600}.pi-br{fill:none;stroke:var(--muted);stroke-width:1}.pi-coin{fill:color-mix(in srgb,var(--accent) 22%,var(--surface));stroke:var(--accent);stroke-width:1}.pi-cn{font-size:11px;font-weight:700;fill:var(--ink);text-anchor:middle}.pi-m{stroke:var(--ink);stroke-width:1}.pi-rv{fill:var(--accent)}.pi-pv{fill:var(--terra)}.pi-m.pi-g{fill:none;stroke:var(--accent);stroke-dasharray:2 2}.pi-fl{fill:none;stroke:var(--accent);stroke-width:1.5;marker-end:none}.pi-ft{font-size:13px;font-weight:700;fill:var(--accent);text-anchor:middle}
+.mj-rap{display:block;font-weight:400;font-size:14.5px;margin-bottom:4px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 6px 6px 0}
+.leg{font-size:14.5px;color:var(--ink);margin:2px 0 12px}.cle{font-size:12.5px;font-style:italic;color:var(--muted);line-height:1.45;margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line)}
 .rappel{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;background:var(--surface)}.rappel-t{margin:0;font-weight:700}.rappel-p{margin:2px 0 8px;font-size:13.5px;color:var(--muted)}.rap-rev{margin-top:8px}.defi-b{display:flex;flex-wrap:wrap;gap:6px}.defi-b button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
 .defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
 .pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
@@ -230,9 +232,9 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
    lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
 function lrmpElan(ch,nb){
   var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
-  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! Going well!',
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! You are making good progress!',
     m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
-   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Ça avance bien !',
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Vous avancez bien !',
     m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
   if(r<=0)return '';
   if(ch<=0)return T.z;
@@ -283,7 +285,7 @@ tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"P
  lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham",ox:"Oxford"},merVide:"empty",caseRev:"Income space",bonusOx:"Bonus: +2 income spaces",
  tm2:{recto:"Front",biere:"Needs 1 beer barrel to be sold",verso:"Back",pv:"3 VP",rev:"Income: +5 spaces",leg:"The level 1 Manufacturer, front and back. The front says how many barrels its sale needs; the back, its VP and the income it brings."},
  planAlt:"Four locations of the board, their spaces and the canals between them",
- mainT:"Your hand",planLeg:{hl:"Purple frame: the location we're talking about.",mar:"Oxford: a Merchant location. Its Merchant tiles show what they buy; brown circle: the Merchant's beer barrel.",base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level.",cub:"Small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
+ mainT:"Your hand",pis:{alt:"A section of the Progress Track.",cases:"+{n} spaces",base:"Each space shows its number. The coin under a group of spaces gives the income level of those spaces.",rv:"Copper disc: your Income marker.",pv:"Purple disc: your VP marker.",fl:"Dotted circle: its starting space."},planLeg:{hl:"Purple frame: the location we're talking about.",mar:"Oxford: a Merchant location. Its Merchant tiles show what they buy; brown circle: the Merchant's beer barrel.",base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level.",cub:"Small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
  tl:{empT:"On your player mat",cout:"Cost printed on the left: £5",recto:"Front",recoit:"Receives 2 coal cubes when built",verso:"Back",lia:"⬡⬡",pv:"1 VP",rev:"Income: +4 spaces",
   leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and, top right, two icons that count for adjacent Links."},
  carteL:"Location card",carteI:"Industry card",
@@ -307,7 +309,7 @@ e:[
     "<b>Merchants</b> sit on the edges of the board: Warrington, Nottingham, Shrewsbury, Oxford and Gloucester. Nothing is built there: their Merchant tiles buy your goods. That's chapter 4.",
     "<b>The Coal Market and the Iron Market</b> sell and buy cubes. We'll talk about them in more detail in chapter 3.",
     "<b>All around the board</b>, the Progress Track carries your VP marker and your Income marker. In a corner, the Turn Order Track carries the character tiles: it shows who plays first. <b>Be careful not to mix up your two markers</b> on the Progress Track: when you move your income or your VP, check you're moving the right one. It happens fast."],
- fig:"carte",figL:"In this tutorial, we'll mostly look at these four locations, in the middle of the board.",
+ fig:"carte",figL:"In this tutorial, we'll mostly look at these four locations, in the middle of the board.",fig2:"pisteDep",fig2L:"The Progress Track at the start of the game: your VP marker on space 0, your Income marker on space 10.",
  q:[{q:"Look at the drawing. Can you build a Coal Mine in Wolverhampton?",
   o:["Yes, on the space that shows a Manufacturer and a Coal Mine.","No: that space also shows a Manufacturer, it's reserved for it.","Yes, on any empty space in Wolverhampton."],
   w:"A tile goes on a space that shows its industry, even if it shows another one too. The Manufacturer-only space can't take a Coal Mine."}]},
@@ -418,13 +420,13 @@ e:[
   o:["No: Walsall isn't connected to Birmingham. If it were your Brewery, you could have.","Yes: beer never needs a connection.","Yes, by paying your opponent £1."],
   w:"An opponent's beer must be connected to the location that needs it. Yours travels with no connection."}]},
 {id:"charbon-seul",b:2,pos:3,t:"Over to you: consuming coal",l:"A real mini-game: place what's needed, in the right order, and find the right coal. Each move is checked against the rule.",lab:"c3"},
-{id:"retourner",b:3,pos:8,t:"Flipping a tile and raising your income",l:"I promised in chapter 1: here are flipped tiles. A flipped tile is a tile that starts paying off.",
+{id:"retourner",b:3,pos:8,t:"Flipping a tile and raising your income",l:"I promised in chapter 1: here are flipped tiles! A flipped tile is a tile that starts paying off.",
  r:["<b>Two ways to flip a tile.</b> A Coal Mine, an Iron Works or a Brewery flips when its last cube or barrel leaves it: you saw that in chapter 3. A Cotton Mill, a Manufacturer or a Pottery flips through the Sell action: that's what this chapter is about.",
     "<b>A flipped tile shows its back</b>, with the black top half. It's still yours, and it stays on the board.",
     "<b>As soon as you flip it, move your Income marker</b> along the Progress Track by the number of spaces shown by the arrow, bottom right of the back.",
     "<b>Your income level</b> is the coin printed next to the space where your marker stands. The higher it is, the more money you'll receive at the end of each round: you'll see that in chapter 6.",
     "<b>The VP on the back</b>, bottom left, only count at the end of the era. An unflipped tile scores no VP."],
- fig:"tuileMa",
+ fig:"tuileMa",fig2:"pisteRet",
  p:[["Moving up income levels instead of spaces","Income you gain moves your marker by spaces, along the Progress Track."]],
  ref:["Your income level can't go above 30."],
  q:[{q:"You flip a Manufacturer whose back shows +5. Your Income marker is on space 10. Where does it go?",
@@ -433,7 +435,7 @@ e:[
 {id:"vente",b:3,pos:7,t:"The Sell action",l:"Sell flips your Cotton Mills, Manufacturers and Potteries. You need a Merchant who buys, and often some beer.",
  r:["<b>Discard any card.</b>",
     "<b>Choose one of your unflipped tiles</b> (Cotton Mill, Manufacturer or Pottery) <b>connected to a Merchant tile</b> that shows that industry's icon. Merchant tiles are drawn at random at the start of the game and placed in the Merchant locations, on the edges of the board.",
-    "<b>Consume the beer barrels</b> shown top right of the tile's front, from the sources you saw in chapter 3.",
+    "<b>Consume the beer barrels</b> shown top right of the tile's front.",
     "<b>Flip the tile</b> and move your Income marker, as in the previous step."],
  fig:"oxford",figL:"Oxford has two Merchant tiles. The left one buys Manufacturers; the right one, Cotton Mills, Manufacturers and Potteries.",
  p:[["Selling to a Merchant who doesn't buy that industry, or without a connection","The Merchant must show your industry's icon, and your tile must be connected to it."]],
@@ -441,7 +443,7 @@ e:[
  q:[{q:"Your Manufacturer in Birmingham is connected to Oxford. Both Oxford Merchants only buy Cotton Mills. Can you sell it?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['co'],['co']],b:[1,1]},hl:['ox']},
   o:["No: no Oxford Merchant shows the Manufacturer.","Yes: it's connected to a Merchant, that's enough.","Yes, by consuming one more barrel."],
   w:"The Merchant must show your industry's icon."}]},
-{id:"bonus",b:3,pos:7,t:"Merchant beer",l:"Next to each Merchant tile, a beer barrel is often waiting. It rewards whoever sells to that Merchant.",
+{id:"bonus",b:3,pos:7,t:"Merchant beer",l:"Next to each Merchant tile, a beer barrel is often waiting. It's the reward for whoever sells that Merchant what it wants.",
  r:["<b>The barrel next to a Merchant tile</b> can be used for a sale made to that Merchant, and only that one.",
     "<b>By taking it, you also gain the bonus printed by that location</b>: depending on the location, a free Develop (Gloucester), +2 income spaces (Oxford), VP (Nottingham, Shrewsbury) or £5 (Warrington).",
     "<b>It's optional</b>: you can consume beer from a Brewery instead.",
@@ -458,7 +460,7 @@ e:[
  q:[{q:"Your two Manufacturers, each needing 1 barrel, are connected to Oxford. Only one barrel is available to you on the whole board. How many do you sell with this action?",
   o:["Only one: each sale needs its own beer.","Both: a Sell action shares its beer.","None: you need beer for both at once."],
   w:"Each tile sold needs its own barrels. The second one will wait for more beer."}]},
-{id:"vendre-seul",b:3,pos:7,t:"Over to you: selling",l:"A real mini-game: choose the tile, the Merchant and the beer, then move your income. Each move is checked against the rule.",lab:"c4"}],
+{id:"vendre-seul",b:3,pos:7,t:"Over to you: selling",l:"A real mini-game: choose the tile, the Merchant and the beer, then move your income.",lab:"c4"}],
 mj:{c3:{t:"Over to you: consuming coal",
  sit:"You want to build your level 1 Iron Works in Birmingham, with the Iron Works Industry card. It costs £5 and 1 coal. Your Coal Mine in Dudley is flipped: it has no coal left. Your opponent's Coal Mine, in Wolverhampton, has 2.",
  ph:["Prepare the ground","Build and take the coal"],
@@ -484,7 +486,7 @@ mj:{c3:{t:"Over to you: consuming coal",
  qB:"Where does the beer barrel come from?",bie:{v:"From your opponent's Brewery, in Walsall",m:"From this Oxford Merchant's barrel",achat:"You buy it from the bank"},
  errAchat:"Beer can never be bought.",okBm:"You take the Merchant's barrel, and its bonus: +2 income spaces.",
  okBv:"You take your opponent's beer: their Brewery is connected to Birmingham. It empties: they flip it and move their income.",
- qR:"The Manufacturer is flipped. Where does your Income marker go?",caseN:"Space {n}",niv:"5 income levels further",
+ rapR:"Back of the Manufacturer I: +5 income spaces.",rapB:"Oxford bonus: +2 spaces.",qR:"The Manufacturer is flipped. Where does your Income marker go?",caseN:"Space {n}",niv:"5 income levels further",
  errNiv:"The marker moves by spaces, not income levels.",errBonus:"Don't forget the Oxford bonus: +2 spaces on top of the tile's 5.",errCase:"The tile gives +5 spaces: 10 + 5 = 15.",okR:"Your marker lands on space {n}.",
  ok:"Manufacturer sold.",bravo:"Spot on: the right tile, the right Merchant, the right beer and the right income.",reussi:"Success",aRefaire:"Try again",
  b:{rel:["A tile connected to a Merchant","vente"],ico:["A Merchant showing your industry","vente"],bie:["Beer can never be bought","biere"],rev:["Income spaces, bonus included","retourner"]}}},
@@ -594,7 +596,7 @@ function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc|
    (ic.length?ic.map((z,j)=>`<text x="${x+30}" y="${262+(46-(ic.length-1)*12)/2+4+j*12}" text-anchor="middle" class="p-ic">${TB.ab[z]}</text>`).join(''):`<text x="${x+30}" y="289" text-anchor="middle" class="p-ic">${TB.merVide}</text>`)+
    (O.b&&O.b[i]?`<circle cx="${x+61}" cy="${271}" r="6" style="fill:#8a5a2b;stroke:rgba(0,0,0,.6)"/>`:'')});
   g+=`<rect x="196" y="312" width="144" height="17" rx="3" class="p-ban" style="fill:${hl.includes('ox')?'var(--terra-soft)':'color-mix(in srgb,#c79a3d 30%,var(--surface))'};${hl.includes('ox')?'stroke:var(--terra);stroke-width:2':''}"/><text x="268" y="324.5" text-anchor="middle" class="p-nom">${TB.lieux.ox.toUpperCase()} ⇄</text>`+(O.bonus?`<text x="268" y="344" text-anchor="middle" class="p-ic">${O.bonus}</text>`:'')}
- return `<figure class="fig"><svg viewBox="-4 -4 368 ${e.ox?(e.ox.bonus?360:342):228}" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
+ return `<figure class="fig"><svg viewBox="-4 -4 368 ${e.ox?(e.ox.bonus?360:342):228}" role="img" aria-label="${TB.planAlt}">${g}</svg><figcaption class="cle">${leg}</figcaption></figure>`}
 /* une tuile Industrie, recto et verso, à côté de son emplacement sur le plateau de joueur (valeurs lues sur les photos de Paul, 04/12/2026) */
 function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span class="tl-l">${t.empT}</span><b>${TB.ind.ch} I</b>${t.cout}</div>
  <div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ch}</b><span>${t.recoit}</span></div></div>
@@ -603,6 +605,19 @@ function tuileMa(){const t=TB.tm2;return `<div class="tls"><div class="tl"><div 
  <div class="tl vs"><div class="tl-h"><span>I</span><span>⬡⬡</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
 /* cartes en main : TB.cartes[clé] = [type 'l' lieu | 'i' industrie, couleur de bannière, nom] ; f = {clé:[classe, note]} */
 const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
+const niv=c=>c<=10?c-10:c<=30?Math.ceil((c-10)/2):c<=60?10+Math.ceil((c-30)/3):c<=96?20+Math.ceil((c-60)/4):30;
+function piste(o){const P=TB.pis,a=o.de,b=o.a,n=b-a+1,W=26,y0=o.fl?34:12,H=34,x=c=>(c-a)*W;let g='';
+ for(let c=a;c<=b;c++)g+=`<rect x="${x(c)+1}" y="${y0}" width="${W-2}" height="${H}" rx="3" class="pi-c${o.fl&&c===o.fl[1]?' pi-on':''}"/><text x="${x(c)+W/2}" y="${y0+13}" class="pi-n">${c}</text>`;
+ const gr={};for(let c=a;c<=b;c++)(gr[niv(c)]=gr[niv(c)]||[]).push(c);
+ Object.keys(gr).forEach(k=>{const L=gr[k],x1=x(L[0])+3,x2=x(L[L.length-1])+W-3,cx=(x1+x2)/2,yb=y0+H+5;
+  g+=`<path d="M${x1} ${yb}v4H${x2}v-4" class="pi-br"/><circle cx="${cx}" cy="${yb+19}" r="11.5" class="pi-coin"/><text x="${cx}" y="${yb+23}" class="pi-cn">${(+k>0?'+':+k<0?'−':'')+Math.abs(k)}</text>`});
+ const disc=(c,cl,ghost)=>`<circle cx="${x(c)+W/2}" cy="${y0+24}" r="6.5" class="pi-m ${cl}${ghost?' pi-g':''}"/>`;
+ if(o.pv!=null)g+=disc(o.pv,'pi-pv');
+ if(o.fl){g+=disc(o.fl[0],'pi-rv',1)+disc(o.fl[1],'pi-rv');const x1=x(o.fl[0])+W/2,x2=x(o.fl[1])+W/2;
+  g+=`<path d="M${x1} ${y0-2}Q${(x1+x2)/2} ${y0-30} ${x2} ${y0-2}" class="pi-fl"/><text x="${(x1+x2)/2}" y="${y0-19}" class="pi-ft">${P.cases.replace('{n}',o.fl[1]-o.fl[0])}</text>`}
+ else if(o.rv!=null)g+=disc(o.rv,'pi-rv');
+ const cle=[P.base,o.rv!=null||o.fl?P.rv:'',o.pv!=null?P.pv:'',o.fl?P.fl:''].filter(Boolean).join(' ');
+ return `<figure class="fig"><svg viewBox="-2 0 ${n*W+4} ${y0+H+40}" style="max-width:${Math.round((n*W+4)*1.25)}px" role="img" aria-label="${P.alt}">${g}</svg><figcaption class="cle">${cle}</figcaption></figure>`}
 const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.cs!=null?`<span>${TB.caseRev} : <b>${e.cs}</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
 const ordre=e=>`<div class="etat">${e.or.map(([q,d])=>`<span>${q==='v'?TB.vous:TB.adv} : <b>${d} £</b> ${TB.depenses}</span>`).join('')}</div>`;
 const marL=(t,rows,plein,vide,cl)=>`<div class="mar"><b>${t}</b>${rows.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p '+cl:''}"></i>`).join('')}</span>`).join('')}<span class="vd" style="grid-column:span ${8-rows.length}">${rows.length<plein?'…':TB.vide.replace('{p}',vide)}</span></div>`;
@@ -706,8 +721,8 @@ function mjVente(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><
    if(S.ph==='t'){q=X.qT;b=`<button type="button" data-a="t:bi">${X.tuv.bi}</button><button type="button" data-a="t:wo">${X.tuv.wo}</button>`}
    else if(S.ph==='m'){q=X.qM;b=`<button type="button" data-a="m:0">${X.mer[0]}</button><button type="button" data-a="m:1">${X.mer[1]}</button>`}
    else if(S.ph==='b'){q=X.qB;b=['v','m','achat'].map(k=>`<button type="button" data-a="b:${k}">${X.bie[k]}</button>`).join('')}
-   else if(S.ph==='r'){q=X.qR;b=S.opts.map((o,i)=>`<button type="button" data-a="r:${i}">${o[0]==='n'?X.niv:X.caseN.replace('{n}',o[0])}</button>`).join('')}
-   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${plan({T:S.T,Li:S.Li.concat([['bi','ox','v']]),ox:{t:[['ma'],[]],b:S.ob,bonus:X.bonus},hl:['bi']})}${etat({ar:7,nv:0,cs:S.cs})}
+   else if(S.ph==='r'){q=`<span class="mj-rap">${X.rapR}${S.bonus?' '+X.rapB:''}</span> `+X.qR;b=S.opts.map((o,i)=>`<button type="button" data-a="r:${i}">${o[0]==='n'?X.niv:X.caseN.replace('{n}',o[0])}</button>`).join('')}
+   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${plan({T:S.T,Li:S.Li.concat([['bi','ox','v']]),ox:{t:[['ma'],[]],b:S.ob,bonus:X.bonus},hl:['bi']})}${etat({ar:7,nv:niv(S.cs),cs:S.cs})}${S.ph==='r'||fin?piste(fin&&S.cs!==10?{de:9,a:18,fl:[10,S.cs]}:{de:9,a:18,rv:S.cs}):''}
     <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}"><b>${S.fin[0]?X.reussi:X.aRefaire}.</b> ${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
     ${q?`<p class="mj-q">${q}</p>`:''}<div class="row choix mj-b">${b}</div><div class="row"><button type="button" class="ghost mj-re" data-a="re">${U.re}</button></div>`;
    $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]);d()});
@@ -719,7 +734,7 @@ const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul'};
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
 const OX={T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1]}};
-const FIGS={tuileMa:()=>tuileMa(),oxford:()=>plan(Object.assign({},OX,{ox:Object.assign({},OX.ox,{bonus:TB.bonusOx})})),relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
+const FIGS={pisteDep:()=>piste({de:0,a:12,pv:0,rv:10}),pisteRet:()=>piste({de:7,a:18,fl:[10,15]}),tuileMa:()=>tuileMa(),oxford:()=>plan(Object.assign({},OX,{ox:Object.assign({},OX.ox,{bonus:TB.bonusOx})})),relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.mch||x.mfe?marche(x):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
@@ -746,7 +761,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
  if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
- if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
+ if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');if(c.fig2)h+=FIGS[c.fig2]()+(c.fig2L?`<p class="leg">${c.fig2L}</p>`:'');
  h+=brH(c.p);
  if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
  if(c.lab)h+=`<div id="labhost">${LABS[c.lab].html()}</div>`;

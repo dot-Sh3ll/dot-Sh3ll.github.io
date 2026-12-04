@@ -406,6 +406,10 @@ h1{font-weight:700;text-transform:uppercase}
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=7b8ff2f4">
+<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -418,10 +422,6 @@ h1{font-weight:700;text-transform:uppercase}
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=30fb77f6">
-<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -456,9 +456,9 @@ h1{font-weight:700;text-transform:uppercase}
    lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
 function lrmpElan(ch,nb){
   var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
-  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! Going well!',
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! You are making good progress!',
     m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
-   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Ça avance bien !',
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Vous avancez bien !',
     m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
   if(r<=0)return '';
   if(ch<=0)return T.z;
@@ -2256,6 +2256,13 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entie
 <script src="../commun/soutien.js?v=0c803f0635" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Awaken Realms ni ses éditeurs partenaires. Nemesis: Retaliation © Awaken Realms. Règles résumées d'après le livret de règles français et l'aide de jeu Salles. Merci à <a href="https://boardgamegeek.com/profile/Bernaar" rel="noopener">Bernaar</a> pour <a href="https://boardgamegeek.com/thread/3718303/article/48230420#48230420" rel="noopener">son recensement des questions de règles</a> et à <a href="https://boardgamegeek.com/profile/_Tiberias_" rel="noopener">Antoine Prono</a> pour <a href="https://boardgamegeek.com/thread/3697212/faq-francaise-pour-nemesis-retaliation" rel="noopener">la FAQ française</a> sur BoardGameGeek.</footer>
+<footer class="lrmp-pied">
+<a href="../">← Toutes les aides de jeu</a>
+<a href="../?app=Nemesis%3A%20Retaliation#avis">💌 Signaler un problème</a>
+<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Cet outil vous a plu ? Offrez-moi un café ❤️</a>
+<script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
+<small>Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu.</small>
+</footer>
 <!--fiches-->
 <script>
 (function(){var F=[{"t": "Aide de jeu", "d": "Les 4 phases d&#x27;une manche, les actions, le jet de bruit, le sac Intrus, les objets, le combat, l&#x27;évasion et la fin de partie. 3 pages.", "u": "../fiches/nemesis-aide-de-jeu.pdf", "x": ""}, {"t": "Salles", "d": "Les 25 salles : section, icônes Objet, effet et précisions, FAQ officielle comprise. 3 pages.", "u": "../fiches/nemesis-salles.pdf", "x": ""}],C={"aide": "#aide h1", "fin": [".pager button[data-tab=\"aide\"]", ".pager"]},T={"k": "À imprimer", "aide": "Vous préférez le papier ? Ces fiches A5 se gardent près du plateau pendant la partie.", "fin_t": "Prêt pour votre première partie ?", "fin": "Imprimez les fiches et gardez-les près du plateau :", "dl": "PDF", "frtag": ""};
@@ -2273,12 +2280,5 @@ run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(docum
 })();
 </script>
 <!--/fiches-->
-<footer class="lrmp-pied">
-<a href="../">← Toutes les aides de jeu</a>
-<a href="../?app=Nemesis%3A%20Retaliation#avis">💌 Signaler un problème</a>
-<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Cet outil vous a plu ? Offrez-moi un café ❤️</a>
-<script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
-<small>Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu.</small>
-</footer>
 </body>
 </html>
