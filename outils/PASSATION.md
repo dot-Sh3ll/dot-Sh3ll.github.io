@@ -1,9 +1,28 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 03/12/2026, 22 h 35)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 04/12/2026, 14 h 30)
 
 À lire avec `CLAUDE.md` (il suffit pour travailler ; ses entrées datées du 03/12/2026 en fin de fichier décrivent la journée).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul : celles de sa mémoire (vouvoiement partout, pousser sur `main` sans demander, avis franc, etc.).
 
-## Où on en est (03/12/2026, 22 h 35)
+## Où on en est (04/12/2026, 14 h 30) : Brass Birmingham, correction des chapitres 3 et 4
+
+- **Brass Birmingham en ligne en bêta, chapitres 1 à 4 sur 7** (FR, EN). Chapitres 1 et 2 corrigés par Paul (voir `CLAUDE.md`, entrée « corrections de Paul sur les chapitres 1 et 2 ») ;
+  **chapitres 3 « Charbon, fer et bière » et 4 « Vendre » écrits par moi, pas encore relus par Paul : c'est le chantier du prochain chat.**
+  Il enverra ses corrections étape par étape, comme pour les chapitres 1 et 2 : les appliquer dans `outils/brass-birmingham/contenu/fr/parcours.js`, reporter dans `en/parcours.js`,
+  `sh outils/brass-birmingham/build.sh`, `python3 outils/site/seo.py`, tester (Playwright, FR et EN, 1280 et 390 px, mini-jeux joués jusqu'au bout), `verifier.py`, pousser.
+- Étapes à relire : chapitre 3 `relies`, `charbon`, `fer`, `vendre-cubes`, `biere`, mini-jeu `charbon-seul` (`mjCharbon`, `PARC.mj.c3`) ;
+  chapitre 4 `retourner`, `vente`, `bonus`, `plusieurs`, mini-jeu `vendre-seul` (`mjVente`, `PARC.mj.c4`). Défis d'entrée `DEFI` des chapitres 3 et 4.
+- **Confirmé par Paul le 04/12/2026 (14 h 27)** : canal Birmingham–Oxford ; Marchés (photo) : charbon 1 à 7 £, 2 cases par prix, vide 8 £ ; fer 1 à 5 £, 2 cases par prix, vide 6 £ ;
+  les cases à point (une case à 1 £ du charbon, les deux du fer) sont celles laissées vides à la mise en place, ce que dessinent déjà `MCH` et `MFE` ;
+  photo de la tuile Manufacture I : je lis 1 Tonneau, +5, 3 PV, comme dans `tuileMa()`.
+- Reste à confirmer : « parfois deux » industries par case (aucune case n'en montre plus sur la photo) ; coûts du tour montré (Mine I 5 £ ; Usine sidérurgique I 5 £ + 1 charbon).
+- Ensuite : chapitre 5 « Les autres actions » (Emprunt, Développement, Prospection et Jokers, remplacer une tuile ; règles relevées dans le livret, résumé plus bas), puis 6 et 7,
+  reprise et mini-quiz, rappels, épreuve finale, « Expliquer le jeu », fiche A5, entrée « Quoi de neuf » (texte à soumettre), lien Ludum dans `JEUX`. Mettre à jour `beta_note` à chaque chapitre.
+- **Règles relevées pour le chapitre 5** (livret VF) : Emprunt : 30 £, le marqueur de Revenu recule de 3 Niveaux (pas de cases), sur la case la plus haute du nouveau Niveau ; interdit s'il ferait passer sous −10.
+  Développement : retirer 1 ou 2 tuiles de son plateau, chacune la plus basse de son industrie, 1 fer chacune ; pas les Usines de céramique à ampoule.
+  Prospection : défausser 3 cartes, prendre 1 Joker Lieu et 1 Joker Industrie ; interdit si l'on a déjà un Joker. Remplacer : sa propre tuile, toujours ; celle d'un adversaire seulement
+  une Mine ou une Usine sidérurgique, et s'il ne reste ni charbon ni fer nulle part, Marché compris ; la tuile remplacée sort sans PV, le revenu gagné reste.
+
+## État du 03/12/2026 (22 h 35)
 
 - **Spirit Island est en ligne, sans bêta** (FR, EN) : tutoriel de 7 chapitres (34 étapes), reprise « Vous avez déjà joué à ce jeu ? », rappels « Avant de continuer »,
   « Expliquer le jeu » (11 écrans, corrigés par Paul), aide-mémoire, **aide de jeu A5 recto verso** (`fiches/spirit-island-aide-de-jeu.pdf`, `spirit-island-game-aid.pdf`).
