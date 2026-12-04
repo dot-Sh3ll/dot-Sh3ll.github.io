@@ -45,7 +45,7 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
 ## Brass Birmingham (04/12/2026)
 
 - Paul a envoyé le livret VF (Funforge, v2018.11, pages 1 et 4 à 12 ; les pages 2 et 3 sont de l'histoire, sans règle), le plateau central, le plateau de joueur
-  et une vingtaine de cartes. Photos non versées au dépôt : à lui redemander en pièce jointe. Attendue : l'aide de jeu recto verso.
+  et une vingtaine de cartes. Photos non versées au dépôt : à lui redemander en pièce jointe. Tout est reçu.
 - **Verso des tuiles Industrie, lus sur ses photos du 04/12 (12 h 40)**, au format niveau : PV, cases de revenu, icônes de Liaison.
   Usine de céramique I : 10, +5, 1 · II : 1, +1, 1 · III : 11, +5, 1 · IV : 1, +1, 1 · V : 20, +5, 1.
   Brasserie I : 4, +4, 2 · II : 5, +5, 2 · III : 7, +5, 2 · IV : 10, +5, 2.
@@ -57,6 +57,12 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
 - **Les 9 tuiles Marchand, lues sur sa photo du 04/12 (12 h 44)**, avec le nombre de joueurs imprimé en haut : Manufacture (2, 3, 4) ; vide (2, 3, 4) ;
   Manufacture + Usine de céramique + Filature de coton (2, 3, 4) ; Filature de coton (2, 3, 4) ; vide (2, 3, 4) ; vide (3, 4) ; Usine de céramique (3, 4) ;
   Manufacture (4) ; Filature de coton (4). Les tuiles vides ne portent pas l'icône de flèches. Carte Joker Industrie vue aussi (les six industries).
+- **Aide de jeu de la boîte (une seule face, photo du 04/12, 12 h 45)** : elle imprime la définition de « Votre Réseau » et des « Lieux reliés », les sources de charbon
+  (Mine reliée la plus proche ; Marché si relié à un Marchand), de fer (n'importe quelle Usine sidérurgique ; Marché ; aucune Liaison nécessaire) et de bière
+  (vos Brasseries reliées ou non ; Brasserie adverse reliée ; case du Marchand relié, seulement en Vente), les étapes des six actions, cartes Industrie / Lieu,
+  une tuile par joueur et par lieu aux canaux, les deux remplacements, « Emprunt : 30 £, reculer de 3 Niveaux, à la plus grande valeur de ce Niveau »,
+  Prospection interdite avec un Joker en main, 2 Liaisons ferroviaires : bière d'une Brasserie. **Donc, règle de Paul : aucune question de récitation sur ces points ;
+  questions de situation, extrait de l'aide de jeu rappelé à l'écran** (proposé dans le plan, à valider). Elle écrit « marqueur de revenus » et « ère » : garder les mots du livret.
 - Fins de chapitre, choix de Paul : **quiz de décisions dessinées, plus deux vrais mini-jeux** (acheminer du charbon, vendre avec de la bière).
 - **Plan soumis, en attente de sa validation** : Claude Doc « Brass Birmingham · plan du tutoriel » (https://claude.ai/artifact/DJSTvdpwG4MJFCjKNdKXgm) :
   7 chapitres, 35 étapes, tour montré (Mine de charbon à Dudley, canal Dudley-Birmingham, Usine sidérurgique), 18 bons réflexes, huit points à valider
