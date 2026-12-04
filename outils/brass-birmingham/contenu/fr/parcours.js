@@ -3,14 +3,14 @@
    Mise en scène (de ma part) : partie à 2 joueurs ; quatre lieux du plateau dessinés, cases et canaux lus sur la photo du plateau, à confirmer.
    Chaque question donne la bonne réponse en premier ; le moteur change l'ordre. p = [[erreur, jamais affichée], bon réflexe affiché]. */
 const PARC={
-blocs:["Le cadre","Votre premier tour","Charbon, fer et bière"],
-venir:["Vendre","Les autres actions","La Manche et la fin des canaux","Les chemins de fer et la fin"],
-pos:["Avant la partie","Deux Manches","À votre tour · chaque action","Action Construction","Action Réseau","Quand vous construisez ou vendez","Action Construction · payer le coût"],
+blocs:["Le cadre","Votre premier tour","Charbon, fer et bière","Vendre"],
+venir:["Les autres actions","La Manche et la fin des canaux","Les chemins de fer et la fin"],
+pos:["Avant la partie","Deux Manches","À votre tour · chaque action","Action Construction","Action Réseau","Quand vous construisez ou vendez","Action Construction · payer le coût","Action Vente","Quand une tuile est retournée"],
 ui:{
  hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.",rapRev:"Revoir « {t} »",
  pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
  etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitre{s} terminé{s} sur {t}",bientot:"bientôt",
- chantier:"La suite arrive : les chapitres 4 à 7 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
+ chantier:"La suite arrive : les chapitres 5 à 7 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
  sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
  pas:"Décision {n} sur {t}",suite:"Décision suivante",voir:"Voir le bilan",re:"Recommencer",non:"Non.",revoir:"Revoir « {t} »",
  assez:"Bilan : {n} sur {t} sans erreur. C'est suffisant : étape terminée. Chaque ligne marquée ✗ ouvre l'étape à revoir.",
@@ -21,9 +21,10 @@ ui:{
  theme:{dark:"Thème : sombre",light:"Thème : clair"}},
 tb:{ind:{co:"Filature de coton",ch:"Mine de charbon",fe:"Usine sidérurgique",ma:"Manufacture",ce:"Usine de céramique",br:"Brasserie"},
  ab:{co:"Filature",ch:"Mine",fe:"Usine sid.",ma:"Manuf.",ce:"Céramique",br:"Brasserie"},
- lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
+ lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham",ox:"Oxford"},merVide:"vide",caseRev:"Case de revenu",bonusOx:"Bonus : +2 cases de revenu",
+ tm2:{recto:"Recto",biere:"Demande 1 Tonneau de bière pour être vendue",verso:"Verso",pv:"3 PV",rev:"Revenu : +5 cases",leg:"La Manufacture I, recto et verso. Le recto dit combien de Tonneaux demande sa vente ; le verso, ses PV et le revenu qu'elle rapporte."},
  planAlt:"Quatre lieux du plateau, leurs cases et les canaux qui les relient",
- mainT:"Votre main",planLeg:{hl:"Cadre violet : le lieu dont on parle.",base:"Quatre lieux du plateau, dessinés simplement.",can:"Pointillés bleus : canal libre.",lia:"Bande pleine : tuile Liaison posée.",v:"Tuile cuivre : à vous.",a:"Tuile grise : à votre adversaire.",niv:"Chiffre romain : niveau.",cub:"Petits carrés : cubes sur la tuile.",res:"Bannière cuivre : lieu de votre Réseau."},
+ mainT:"Votre main",planLeg:{hl:"Cadre violet : le lieu dont on parle.",mar:"Oxford : lieu de Marchand. Ses tuiles Marchand montrent ce qu'elles achètent ; rond brun : Tonneau de bière du Marchand.",base:"Quatre lieux du plateau, dessinés simplement.",can:"Pointillés bleus : canal libre.",lia:"Bande pleine : tuile Liaison posée.",v:"Tuile cuivre : à vous.",a:"Tuile grise : à votre adversaire.",niv:"Chiffre romain : niveau.",cub:"Petits carrés : cubes sur la tuile.",res:"Bannière cuivre : lieu de votre Réseau."},
  tl:{empT:"Sur votre plateau",cout:"Coût imprimé à gauche : 5 £",recto:"Recto",recoit:"Reçoit 2 cubes de charbon à sa construction",verso:"Verso",lia:"⬡⬡",pv:"1 PV",rev:"Revenu : +4 cases",
   leg:"La Mine de charbon I, sur votre plateau, puis la tuile de ses deux côtés. Au verso : 1 PV, +4 cases de revenu, et, en haut à droite, deux icônes qui comptent pour les Liaisons voisines."},
  carteL:"Carte Lieu",carteI:"Carte Industrie",
@@ -157,7 +158,48 @@ e:[
  q:[{q:"La Brasserie de votre adversaire, à Walsall, a 1 Tonneau. Vous avez besoin d'une bière à Birmingham. Pouvez-vous la prendre ?",plan:{T:{wa:[0,['br',1,'a',0,1]],du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v']],hl:['wa','bi']},
   o:["Non : Walsall n'est pas relié à Birmingham. Si c'était votre Brasserie, vous pourriez.","Oui : la bière n'a jamais besoin de lien.","Oui, en payant 1 £ à votre adversaire."],
   w:"La bière d'un adversaire doit être reliée au lieu qui la demande. La vôtre, elle, voyage sans lien."}]},
-{id:"charbon-seul",b:2,pos:3,t:"À vous de jouer : acheminer du charbon",l:"Un vrai mini-jeu : posez ce qu'il faut, dans le bon ordre, et trouvez le bon charbon. Chaque geste est vérifié contre la règle.",lab:"c3"}],
+{id:"charbon-seul",b:2,pos:3,t:"À vous de jouer : acheminer du charbon",l:"Un vrai mini-jeu : posez ce qu'il faut, dans le bon ordre, et trouvez le bon charbon. Chaque geste est vérifié contre la règle.",lab:"c3"},
+{id:"retourner",b:3,pos:8,t:"Retourner une tuile et avancer son revenu",l:"Je vous l'avais promis au chapitre 1 : voici les tuiles retournées. Une tuile retournée, c'est une tuile qui commence à rapporter.",
+ r:["<b>Deux façons de retourner une tuile.</b> Une Mine de charbon, une Usine sidérurgique ou une Brasserie se retourne quand son dernier cube ou Tonneau la quitte : vous l'avez vu au chapitre 3. Une Filature de coton, une Manufacture ou une Usine de céramique se retourne grâce à l'action Vente : c'est le sujet de ce chapitre.",
+    "<b>Une tuile retournée montre son verso</b>, à la moitié supérieure noire. Elle reste à vous, et elle reste sur le plateau.",
+    "<b>Dès que vous la retournez, avancez votre marqueur de Revenu</b> sur la piste Progression, du nombre de cases indiqué par la flèche en bas à droite du verso.",
+    "<b>Votre Niveau de revenu</b>, c'est la pièce imprimée à côté de la case où se trouve votre marqueur. Plus il est haut, plus vous recevrez d'argent à la fin de chaque Manche : vous le verrez au chapitre 6.",
+    "<b>Les PV du verso</b>, en bas à gauche, ne se comptent qu'à la fin de la Période. Une tuile non retournée ne rapporte aucun PV."],
+ fig:"tuileMa",
+ p:[["Avancer de Niveaux de revenu au lieu de cases","Un revenu gagné fait avancer votre marqueur de cases, sur la piste Progression."]],
+ ref:["Votre Niveau de revenu ne peut pas dépasser 30."],
+ q:[{q:"Vous retournez une Manufacture dont le verso indique +5. Votre marqueur de Revenu est sur la case 10. Où va-t-il ?",
+  o:["Sur la case 15.","5 Niveaux de revenu plus loin.","Nulle part pour l'instant : il n'avance qu'à la fin de la Manche."],
+  w:"Le marqueur avance aussitôt, du nombre de cases indiqué : 10 + 5 = 15."}]},
+{id:"vente",b:3,pos:7,t:"L'action Vente",l:"La Vente retourne vos Filatures de coton, vos Manufactures et vos Usines de céramique. Il vous faut un Marchand qui achète, et souvent de la bière.",
+ r:["<b>Défaussez n'importe quelle carte.</b>",
+    "<b>Choisissez une de vos tuiles non retournées</b> (Filature de coton, Manufacture ou Usine de céramique) <b>reliée à une tuile Marchand</b> qui montre l'icône de cette industrie. Les tuiles Marchand sont tirées au hasard au début de la partie et posées dans les lieux de Marchand, au bord du plateau.",
+    "<b>Fournissez les Tonneaux de bière</b> indiqués en haut à droite du recto de la tuile, depuis les sources vues au chapitre 3.",
+    "<b>Retournez la tuile</b> et avancez votre marqueur de Revenu, comme à l'étape précédente."],
+ fig:"oxford",figL:"Oxford a deux tuiles Marchand. Celle de gauche achète les Manufactures ; celle de droite, les Filatures de coton, les Manufactures et les Usines de céramique.",
+ p:[["Vendre à un Marchand qui n'achète pas cette industrie, ou sans être relié","Le Marchand doit montrer l'icône de votre industrie, et votre tuile doit lui être reliée."]],
+ ref:["Une tuile Marchand vide n'achète rien.","Dans une partie à 2 ou 3 joueurs, les tuiles Marchand prévues pour plus de joueurs restent dans la boîte."],
+ q:[{q:"Votre Manufacture de Birmingham est reliée à Oxford. Les deux Marchands d'Oxford n'achètent que des Filatures de coton. Pouvez-vous la vendre ?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['co'],['co']],b:[1,1]},hl:['ox']},
+  o:["Non : aucun Marchand d'Oxford ne montre la Manufacture.","Oui : elle est reliée à un Marchand, cela suffit.","Oui, en fournissant un Tonneau de plus."],
+  w:"Le Marchand doit montrer l'icône de votre industrie."}]},
+{id:"bonus",b:3,pos:7,t:"La bière des Marchands",l:"À côté de chaque tuile Marchand, un Tonneau de bière attend souvent. Il récompense celui qui vend à ce Marchand.",
+ r:["<b>Le Tonneau posé près d'une tuile Marchand</b> peut servir à une Vente conclue avec ce Marchand, et seulement avec lui.",
+    "<b>En le prenant, vous gagnez aussi le Bonus imprimé près de ce lieu</b> : selon le lieu, un Développement gratuit (Gloucester), +2 cases de revenu (Oxford), des PV (Nottingham, Shrewsbury) ou 5 £ (Warrington).",
+    "<b>C'est facultatif</b> : vous pouvez fournir la bière d'une Brasserie à la place.",
+    "Ces Tonneaux ne servent qu'à l'action Vente. Une fois pris, ils ne reviennent qu'à la fin de la Période des canaux."],
+ p:[["Prendre le Tonneau d'un autre Marchand que celui à qui l'on vend","Le Tonneau d'un Marchand ne sert qu'à une Vente conclue avec ce Marchand, et vous pouvez vous en passer."]],
+ ref:["Bonus de Gloucester : retirez de votre plateau de joueur la tuile de plus bas niveau d'une industrie, sans payer de fer ; jamais une Usine de céramique qui porte l'icône d'ampoule.","Deux Marchands du même lieu montrent votre industrie : vous choisissez librement à qui vendre."],
+ q:[{q:"Vous vendez votre Manufacture au Marchand de gauche, qui n'achète que les Manufactures. Pouvez-vous prendre le Tonneau du Marchand de droite, encadré ?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1],bonus:"Bonus : +2 cases de revenu",hc:[1]},hl:['ox']},
+  o:["Non : seulement le Tonneau du Marchand à qui vous vendez.","Oui : les deux Tonneaux sont à Oxford.","Oui, mais sans le Bonus."],
+  w:"Une vente se conclut avec un seul Marchand, et seul son Tonneau peut servir."}]},
+{id:"plusieurs",b:3,pos:7,t:"Plusieurs ventes en une action",l:"Une seule action Vente peut retourner plusieurs tuiles.",
+ r:["<b>Après une vente, recommencez</b> avec une autre de vos tuiles non retournées, même d'une autre industrie, autant de fois que vous le voulez et le pouvez.",
+    "<b>Chaque vente se conclut avec un seul Marchand</b>, et demande ses propres Tonneaux.",
+    "Si vous ne pouvez pas fournir la bière d'une tuile, elle n'est pas vendue."],
+ q:[{q:"Vos deux Manufactures, qui demandent chacune 1 Tonneau, sont reliées à Oxford. Un seul Tonneau est disponible pour vous sur tout le plateau. Combien en vendez-vous avec cette action ?",
+  o:["Une seule : chaque vente demande sa bière.","Les deux : une action Vente partage sa bière.","Aucune : il faut la bière des deux d'un coup."],
+  w:"Chaque tuile vendue demande ses propres Tonneaux. La seconde attendra une autre bière."}]},
+{id:"vendre-seul",b:3,pos:7,t:"À vous de jouer : vendre",l:"Un vrai mini-jeu : choisissez la tuile, le Marchand et la bière, puis avancez votre revenu. Chaque geste est vérifié contre la règle.",lab:"c4"}],
 mj:{c3:{t:"À vous de jouer : acheminer du charbon",
  sit:"Vous voulez construire votre Usine sidérurgique I à Birmingham, avec la carte Industrie Usine sidérurgique. Elle coûte 5 £ et 1 charbon. Votre Mine de Dudley est retournée : elle n'a plus de charbon. La Mine de votre adversaire, à Wolverhampton, en a 2.",
  ph:["Préparer le terrain","Construire et prendre le charbon"],
@@ -173,7 +215,20 @@ mj:{c3:{t:"À vous de jouer : acheminer du charbon",
  qP:"Combien payez-vous ce cube de charbon ?",pay:{"0":"Rien","1":"1 £ à votre adversaire","m":"Le prix du Marché"},
  errGra:"Le charbon pris sur une Mine est gratuit, à qui qu'elle soit.",okGra:"Rien : le charbon d'une Mine ne coûte rien. Votre adversaire est même content, sa Mine se vide.",
  ok:"Usine construite.",bravo:"Tout juste : le bon canal, dans le bon ordre, et le bon charbon.",reussi:"Réussi",aRefaire:"À refaire",
- b:{res:["Un canal qui touche votre Réseau","canal"],rel:["Relier avant de construire","charbon"],src:["La Mine reliée non retournée, à qui qu'elle soit","charbon"],gra:["Le charbon d'une Mine est gratuit","charbon"]}}},
+ b:{res:["Un canal qui touche votre Réseau","canal"],rel:["Relier avant de construire","charbon"],src:["La Mine reliée non retournée, à qui qu'elle soit","charbon"],gra:["Le charbon d'une Mine est gratuit","charbon"]}},c4:{t:"À vous de jouer : vendre",
+ sit:"Vos deux Manufactures I demandent chacune 1 Tonneau de bière (en haut à droite du recto) ; leur verso indique +5 cases de revenu. Celle de Birmingham est reliée à Oxford par vos canaux. La Brasserie de votre adversaire, à Walsall, a 1 Tonneau. Votre marqueur de Revenu est sur la case 10.",
+ ph:["Choisir la vente","Fournir la bière","Avancer le revenu"],bonus:"Bonus : +2 cases de revenu",
+ qT:"Quelle Manufacture vendez-vous ?",tuv:{bi:"Celle de Birmingham",wo:"Celle de Wolverhampton"},
+ errRel:"La Manufacture de Wolverhampton n'est reliée à aucun Marchand : elle ne peut pas être vendue.",okT:"Bien : Birmingham est relié à Oxford.",
+ qM:"À quel Marchand d'Oxford vendez-vous ?",mer:["Celui qui montre la Manufacture","La tuile Marchand vide"],
+ errIco:"Une tuile Marchand vide n'achète rien : il faut l'icône de votre industrie.",okM:"Ce Marchand achète les Manufactures.",
+ qB:"D'où vient le Tonneau de bière ?",bie:{v:"De la Brasserie de votre adversaire, à Walsall",m:"Du Tonneau de ce Marchand d'Oxford",achat:"Vous l'achetez à la banque"},
+ errAchat:"La bière ne s'achète jamais.",okBm:"Vous prenez le Tonneau du Marchand, et son Bonus : +2 cases de revenu.",
+ okBv:"Vous prenez la bière de votre adversaire : sa Brasserie est reliée à Birmingham. Elle se vide : c'est lui qui la retourne et avance son revenu.",
+ qR:"La Manufacture est retournée. Où va votre marqueur de Revenu ?",caseN:"Case {n}",niv:"5 Niveaux de revenu plus loin",
+ errNiv:"Le marqueur avance de cases, pas de Niveaux de revenu.",errBonus:"N'oubliez pas le Bonus d'Oxford : +2 cases en plus des 5 de la tuile.",errCase:"La tuile donne +5 cases : 10 + 5 = 15.",okR:"Votre marqueur arrive sur la case {n}.",
+ ok:"Manufacture vendue.",bravo:"Tout juste : la bonne tuile, le bon Marchand, la bonne bière et le bon revenu.",reussi:"Réussi",aRefaire:"À refaire",
+ b:{rel:["Une tuile reliée à un Marchand","vente"],ico:["Un Marchand qui montre votre industrie","vente"],bie:["La bière ne s'achète jamais","biere"],rev:["Des cases de revenu, Bonus compris","retourner"]}}},
 tm:{t:"Deux Manches, moment par moment",h:"Partie à 2 joueurs, Période des canaux. L'appli joue pour vous ; avancez quand vous êtes prêt.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Voilà vos deux premières Manches. Si tout n'est pas encore clair, c'est normal : les étapes qui suivent reprennent chaque moment.",
  pas:[["Le départ","Vous avez 17 £, 8 cartes en main, et votre marqueur de Revenu sur la case 10 de la piste Progression, celle du Niveau de revenu 0. Le plateau est vide."],
@@ -201,7 +256,7 @@ cs:{ps:{t:"À vous de jouer : votre premier tour",h:"Cinq décisions, sans aide 
    o:["Une action Réseau : une carte défaussée, 3 £, et le canal est posé.","Deux actions Réseau : un canal en demande deux.","Une action Réseau à 5 £."],
    w:"Pendant la Période des canaux, une action Réseau pose un canal pour 3 £. Ici, il touche Birmingham, dans votre Réseau."}]}},
 aide:`<h1>Aide-mémoire</h1>
-<p class="chantier">Bêta : cet aide-mémoire couvre les trois premiers chapitres. Il grandira avec le tutoriel.</p>
+<p class="chantier">Bêta : cet aide-mémoire couvre les quatre premiers chapitres. Il grandira avec le tutoriel.</p>
 <h2>Votre tour</h2>
 <ol class="phases"><li><b>Deux actions</b>, chacune contre une carte défaussée face visible. Une seule action à la toute première Manche de la Période des canaux.</li>
 <li><b>L'argent dépensé</b> va sur votre tuile Personnage.</li>
@@ -219,10 +274,13 @@ aide:`<h1>Aide-mémoire</h1>
 <li><b>Quand il vous faut du fer :</b> n'importe quelle Usine sidérurgique non retournée, sans lien, gratuitement. Aucune : le Marché du fer, sans lien (vide : 6 £ le cube).</li>
 <li><b>Quand il vous faut de la bière :</b> vos Brasseries, sans lien ; celle d'un adversaire, si elle est reliée ; le Tonneau du Marchand à qui vous vendez. Elle ne s'achète jamais.</li>
 <li><b>Quand vous construisez une Mine ou une Usine sidérurgique :</b> remplissez aussitôt les cases vides du Marché, les plus chères d'abord (Mine : seulement si elle est reliée à un Marchand). Plus jamais ensuite.</li>
-<li><b>Quand le dernier cube ou Tonneau quitte une tuile :</b> son propriétaire la retourne et avance son marqueur de Revenu.</li></ul>
+<li><b>Quand le dernier cube ou Tonneau quitte une tuile :</b> son propriétaire la retourne et avance son marqueur de Revenu.</li>
+<li><b>Quand vous retournez une tuile :</b> avancez votre marqueur de Revenu du nombre de cases indiqué, aussitôt.</li>
+<li><b>Quand vous prenez le Tonneau d'un Marchand :</b> seulement celui du Marchand à qui vous vendez, et vous gagnez son Bonus.</li></ul>
 <h2>Les actions vues jusqu'ici</h2>
 <ul class="quand"><li><b>Construction :</b> la carte qui convient · la tuile de plus bas niveau · la case · le coût imprimé sur votre plateau.</li>
 <li><b>Réseau, Période des canaux :</b> n'importe quelle carte · 3 £ · un canal libre qui touche votre Réseau · un seul canal par action.</li>
+<li><b>Vente :</b> n'importe quelle carte · une de vos Filatures de coton, Manufactures ou Usines de céramique, reliée à un Marchand qui montre son icône · les Tonneaux indiqués sur la tuile · retournez-la, avancez votre revenu · recommencez avec une autre tuile si vous voulez.</li>
 <li><b>Passer :</b> une carte défaussée.</li></ul>
 <h2>Mise en place d'un joueur</h2>
 <ol><li>Un plateau de joueur, 17 £, une tuile Personnage, et les tuiles Liaison et Industrie de votre couleur, empilées côté recto sur votre plateau.</li>

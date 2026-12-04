@@ -212,8 +212,8 @@ const LIEUX={wo:{x:16,y:12,c:[['ma'],['ma','ch']]},wa:{x:196,y:12,c:[['fe','ma']
 const LIGNES={'wa-wo':[160,29,196,29],'du-wo':[60,66,60,150],'bi-wa':[300,66,300,120],'bi-du':[160,171,196,171]};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
 const cle=(a,b)=>[a,b].sort().join('-');
-function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc||[]).map(x=>x.join(':'));let g='';
- Object.keys(LIGNES).forEach(k=>{const [x1,y1,x2,y2]=LIGNES[k],l=Li.find(x=>cle(x[0],x[1])===k);
+function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc||[]).map(x=>x.join(':')),LG=e.ox?Object.assign({},LIGNES,{'bi-ox':[300,219,300,256]}):LIGNES;let g='';
+ Object.keys(LG).forEach(k=>{const [x1,y1,x2,y2]=LG[k],l=Li.find(x=>cle(x[0],x[1])===k);
   g+=l?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="p-lia" style="stroke:${l[2]==='v'?'var(--accent)':'var(--adv)'}"/>`:`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="p-can"/>`});
  Object.keys(LIEUX).forEach(k=>{const L=LIEUX[k],n=L.c.length,cols=n>2?2:n;
   L.c.forEach((ic,i)=>{const x=L.x+(i%cols)*74,y=L.y+Math.floor(i/cols)*38,t=(T[k]||[])[i];
@@ -226,15 +226,22 @@ function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc|
   const by=L.y+Math.ceil(n/cols)*38;
   g=`<rect x="${L.x-6}" y="${L.y-6}" width="156" height="${by-L.y+29}" rx="7" class="p-cad"/>`+g;
   g+=`<rect x="${L.x}" y="${by}" width="144" height="17" rx="3" class="p-ban${res.includes(k)?' res':''}" style="fill:${hl.includes(k)?'var(--terra-soft)':'var(--surface)'};${hl.includes(k)?'stroke:var(--terra);stroke-width:2':''}"/><text x="${L.x+72}" y="${by+12.5}" text-anchor="middle" class="p-nom">${TB.lieux[k].toUpperCase()}</text>`});
- const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LIGNES).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',res.length?P.res:'',hl.length?P.hl:''].filter(Boolean).join(' ');
- return `<figure class="fig"><svg viewBox="-4 -4 368 228" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
+ const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LG).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',res.length?P.res:'',hl.length?P.hl:'',e.ox?P.mar:''].filter(Boolean).join(' ');
+ if(e.ox){const O=e.ox;g+=`<rect x="190" y="256" width="156" height="${O.bonus?96:78}" rx="7" class="p-cad"/>`;
+  [0,1].forEach(i=>{const x=196+i*74,ic=O.t[i]||[],hc2=(O.hc||[]).includes(i);g+=`<rect x="${x}" y="262" width="70" height="46" rx="12" class="p-case${hc2?' hl':''}" style="fill:color-mix(in srgb,#c79a3d 18%,var(--sunk))"/>`+
+   (ic.length?ic.map((z,j)=>`<text x="${x+30}" y="${262+(46-(ic.length-1)*12)/2+4+j*12}" text-anchor="middle" class="p-ic">${TB.ab[z]}</text>`).join(''):`<text x="${x+30}" y="289" text-anchor="middle" class="p-ic">${TB.merVide}</text>`)+
+   (O.b&&O.b[i]?`<circle cx="${x+61}" cy="${271}" r="6" style="fill:#8a5a2b;stroke:rgba(0,0,0,.6)"/>`:'')});
+  g+=`<rect x="196" y="312" width="144" height="17" rx="3" class="p-ban" style="fill:${hl.includes('ox')?'var(--terra-soft)':'color-mix(in srgb,#c79a3d 30%,var(--surface))'};${hl.includes('ox')?'stroke:var(--terra);stroke-width:2':''}"/><text x="268" y="324.5" text-anchor="middle" class="p-nom">${TB.lieux.ox.toUpperCase()} ⇄</text>`+(O.bonus?`<text x="268" y="344" text-anchor="middle" class="p-ic">${O.bonus}</text>`:'')}
+ return `<figure class="fig"><svg viewBox="-4 -4 368 ${e.ox?(e.ox.bonus?360:342):228}" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
 /* une tuile Industrie, recto et verso, à côté de son emplacement sur le plateau de joueur (valeurs lues sur les photos de Paul, 04/12/2026) */
 function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span class="tl-l">${t.empT}</span><b>${TB.ind.ch} I</b>${t.cout}</div>
  <div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ch}</b><span>${t.recoit}</span></div></div>
  <div class="tl vs"><div class="tl-h"><span>I</span><span>${t.lia}</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
+function tuileMa(){const t=TB.tm2;return `<div class="tls"><div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ma}</b><span>${t.biere}</span></div></div>
+ <div class="tl vs"><div class="tl-h"><span>I</span><span>⬡⬡</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
 /* cartes en main : TB.cartes[clé] = [type 'l' lieu | 'i' industrie, couleur de bannière, nom] ; f = {clé:[classe, note]} */
 const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
-const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
+const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.cs!=null?`<span>${TB.caseRev} : <b>${e.cs}</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
 const ordre=e=>`<div class="etat">${e.or.map(([q,d])=>`<span>${q==='v'?TB.vous:TB.adv} : <b>${d} £</b> ${TB.depenses}</span>`).join('')}</div>`;
 const marL=(t,rows,plein,vide,cl)=>`<div class="mar"><b>${t}</b>${rows.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p '+cl:''}"></i>`).join('')}</span>`).join('')}<span>${rows.length<plein?'…':TB.vide.replace('{p}',vide)}</span></div>`;
 const MCH=[[1,1],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2]],MFE=[[1,0],[2,2],[3,2],[4,2],[5,2]];
@@ -317,11 +324,40 @@ function mjCharbon(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3
    $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
   neuf();d()}}}
 LABS.c3=mjCharbon('charbon-seul',()=>PARC.mj.c3);
-const DEFI={1:'premier-tour',2:'charbon-seul'};
+/* chapitre 4, mini-jeu (plan validé par Paul) : vendre une Manufacture à Oxford.
+   Vos Manufactures I : Birmingham (reliée à Oxford par vos canaux) et Wolverhampton (reliée à rien). Oxford : un Marchand Manufacture avec son Tonneau, un Marchand vide.
+   La Brasserie de votre adversaire, à Walsall, a 1 Tonneau et elle est reliée à Birmingham par son canal : elle sert, gratuitement. Chaque Manufacture demande 1 Tonneau ; verso : +5 cases de revenu.
+   Bilan : rel (tuile reliée à un Marchand), ico (icône du Marchand), bie (bière : Brasserie adverse reliée, ou le Tonneau de ce Marchand ; jamais achetée),
+   rev (cases, pas Niveaux ; bonus d'Oxford +2 cases si son Tonneau est pris). Textes : PARC.mj.c4. */
+function mjVente(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+ init:h=>{const X=X0(),Z=$('.mjz',h),K=['rel','ico','bie','rev'];let S;
+  const neuf=()=>{S={ph:'t',cs:10,T:{bi:[0,['ma',1,'v',0,0],0,0],wo:[['ma',1,'v',0,0],0],wa:[0,['br',1,'a',0,1]]},Li:[['du','bi','v'],['bi','wa','a']],ob:[1,0],bonus:0,f:{},msg:'',bad:0,fin:null,opts:null}};
+  const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
+  const clore=()=>{const n=K.filter(k=>!S.f[k]).length,v=verdict(n,K.length,X.bravo);S.ph='fin';S.fin=[v[1],X.ok+' '+v[0]];if(v[1])return finLab(id);ST.rate[id]=1;saveST()};
+  const A={
+   t:k=>{if(k==='wo')return dit(X.errRel,'rel');S.ph='m';dit(X.okT)},
+   m:k=>{if(k==='1')return dit(X.errIco,'ico');S.ph='b';dit(X.okM)},
+   b:k=>{if(k==='achat')return dit(X.errAchat,'bie');if(k==='m'){S.ob[0]=0;S.bonus=1;dit(X.okBm)}else{S.T.wa[1][4]=0;S.T.wa[1][3]=1;dit(X.okBv)}S.T.bi[1][3]=1;S.ph='r';const ok=10+5+(S.bonus?2:0);S.opts=melange([[ok,1],[S.bonus?15:16,0],['n',0]])},
+   r:k=>{const o=S.opts[+k];if(!o[1])return dit(o[0]==='n'?X.errNiv:(S.bonus?X.errBonus:X.errCase),'rev');S.cs=o[0];dit(X.okR.replace('{n}',o[0]));clore()},
+   re:()=>neuf()};
+  const d=()=>{const fin=S.ph==='fin',ix={t:0,m:0,b:1,r:2,fin:2}[S.ph];let q='',b='';
+   if(S.ph==='t'){q=X.qT;b=`<button type="button" data-a="t:bi">${X.tuv.bi}</button><button type="button" data-a="t:wo">${X.tuv.wo}</button>`}
+   else if(S.ph==='m'){q=X.qM;b=`<button type="button" data-a="m:0">${X.mer[0]}</button><button type="button" data-a="m:1">${X.mer[1]}</button>`}
+   else if(S.ph==='b'){q=X.qB;b=['v','m','achat'].map(k=>`<button type="button" data-a="b:${k}">${X.bie[k]}</button>`).join('')}
+   else if(S.ph==='r'){q=X.qR;b=S.opts.map((o,i)=>`<button type="button" data-a="r:${i}">${o[0]==='n'?X.niv:X.caseN.replace('{n}',o[0])}</button>`).join('')}
+   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${plan({T:S.T,Li:S.Li.concat([['bi','ox','v']]),ox:{t:[['ma'],[]],b:S.ob,bonus:X.bonus},hl:['bi']})}${etat({ar:7,nv:0,cs:S.cs})}
+    <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}"><b>${S.fin[0]?X.reussi:X.aRefaire}.</b> ${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
+    ${q?`<p class="mj-q">${q}</p>`:''}<div class="row choix mj-b">${b}</div><div class="row"><button type="button" class="ghost mj-re" data-a="re">${U.re}</button></div>`;
+   $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]);d()});
+   $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
+  neuf();d()}}}
+LABS.c4=mjVente('vendre-seul',()=>PARC.mj.c4);
+const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
+const OX={T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1]}};
+const FIGS={tuileMa:()=>tuileMa(),oxford:()=>plan(Object.assign({},OX,{ox:Object.assign({},OX.ox,{bonus:TB.bonusOx})})),relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.mch||x.mfe?marche(x):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}

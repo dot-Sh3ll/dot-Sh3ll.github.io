@@ -222,7 +222,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Sommaire du tutoriel">
-    <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p><p class="betanote">Bêta : trois chapitres sur sept sont écrits. Les suivants arrivent très vite.</p>
+    <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p><p class="betanote">Bêta : quatre chapitres sur sept sont écrits. Les suivants arrivent très vite.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -263,14 +263,14 @@ function lrmpElan(ch,nb){
    Mise en scène (de ma part) : partie à 2 joueurs ; quatre lieux du plateau dessinés, cases et canaux lus sur la photo du plateau, à confirmer.
    Chaque question donne la bonne réponse en premier ; le moteur change l'ordre. p = [[erreur, jamais affichée], bon réflexe affiché]. */
 const PARC={
-blocs:["Le cadre","Votre premier tour","Charbon, fer et bière"],
-venir:["Vendre","Les autres actions","La Manche et la fin des canaux","Les chemins de fer et la fin"],
-pos:["Avant la partie","Deux Manches","À votre tour · chaque action","Action Construction","Action Réseau","Quand vous construisez ou vendez","Action Construction · payer le coût"],
+blocs:["Le cadre","Votre premier tour","Charbon, fer et bière","Vendre"],
+venir:["Les autres actions","La Manche et la fin des canaux","Les chemins de fer et la fin"],
+pos:["Avant la partie","Deux Manches","À votre tour · chaque action","Action Construction","Action Réseau","Quand vous construisez ou vendez","Action Construction · payer le coût","Action Vente","Quand une tuile est retournée"],
 ui:{
  hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.",rapRev:"Revoir « {t} »",
  pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
  etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitre{s} terminé{s} sur {t}",bientot:"bientôt",
- chantier:"La suite arrive : les chapitres 4 à 7 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
+ chantier:"La suite arrive : les chapitres 5 à 7 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
  sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
  pas:"Décision {n} sur {t}",suite:"Décision suivante",voir:"Voir le bilan",re:"Recommencer",non:"Non.",revoir:"Revoir « {t} »",
  assez:"Bilan : {n} sur {t} sans erreur. C'est suffisant : étape terminée. Chaque ligne marquée ✗ ouvre l'étape à revoir.",
@@ -281,9 +281,10 @@ ui:{
  theme:{dark:"Thème : sombre",light:"Thème : clair"}},
 tb:{ind:{co:"Filature de coton",ch:"Mine de charbon",fe:"Usine sidérurgique",ma:"Manufacture",ce:"Usine de céramique",br:"Brasserie"},
  ab:{co:"Filature",ch:"Mine",fe:"Usine sid.",ma:"Manuf.",ce:"Céramique",br:"Brasserie"},
- lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
+ lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham",ox:"Oxford"},merVide:"vide",caseRev:"Case de revenu",bonusOx:"Bonus : +2 cases de revenu",
+ tm2:{recto:"Recto",biere:"Demande 1 Tonneau de bière pour être vendue",verso:"Verso",pv:"3 PV",rev:"Revenu : +5 cases",leg:"La Manufacture I, recto et verso. Le recto dit combien de Tonneaux demande sa vente ; le verso, ses PV et le revenu qu'elle rapporte."},
  planAlt:"Quatre lieux du plateau, leurs cases et les canaux qui les relient",
- mainT:"Votre main",planLeg:{hl:"Cadre violet : le lieu dont on parle.",base:"Quatre lieux du plateau, dessinés simplement.",can:"Pointillés bleus : canal libre.",lia:"Bande pleine : tuile Liaison posée.",v:"Tuile cuivre : à vous.",a:"Tuile grise : à votre adversaire.",niv:"Chiffre romain : niveau.",cub:"Petits carrés : cubes sur la tuile.",res:"Bannière cuivre : lieu de votre Réseau."},
+ mainT:"Votre main",planLeg:{hl:"Cadre violet : le lieu dont on parle.",mar:"Oxford : lieu de Marchand. Ses tuiles Marchand montrent ce qu'elles achètent ; rond brun : Tonneau de bière du Marchand.",base:"Quatre lieux du plateau, dessinés simplement.",can:"Pointillés bleus : canal libre.",lia:"Bande pleine : tuile Liaison posée.",v:"Tuile cuivre : à vous.",a:"Tuile grise : à votre adversaire.",niv:"Chiffre romain : niveau.",cub:"Petits carrés : cubes sur la tuile.",res:"Bannière cuivre : lieu de votre Réseau."},
  tl:{empT:"Sur votre plateau",cout:"Coût imprimé à gauche : 5 £",recto:"Recto",recoit:"Reçoit 2 cubes de charbon à sa construction",verso:"Verso",lia:"⬡⬡",pv:"1 PV",rev:"Revenu : +4 cases",
   leg:"La Mine de charbon I, sur votre plateau, puis la tuile de ses deux côtés. Au verso : 1 PV, +4 cases de revenu, et, en haut à droite, deux icônes qui comptent pour les Liaisons voisines."},
  carteL:"Carte Lieu",carteI:"Carte Industrie",
@@ -417,7 +418,48 @@ e:[
  q:[{q:"La Brasserie de votre adversaire, à Walsall, a 1 Tonneau. Vous avez besoin d'une bière à Birmingham. Pouvez-vous la prendre ?",plan:{T:{wa:[0,['br',1,'a',0,1]],du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v']],hl:['wa','bi']},
   o:["Non : Walsall n'est pas relié à Birmingham. Si c'était votre Brasserie, vous pourriez.","Oui : la bière n'a jamais besoin de lien.","Oui, en payant 1 £ à votre adversaire."],
   w:"La bière d'un adversaire doit être reliée au lieu qui la demande. La vôtre, elle, voyage sans lien."}]},
-{id:"charbon-seul",b:2,pos:3,t:"À vous de jouer : acheminer du charbon",l:"Un vrai mini-jeu : posez ce qu'il faut, dans le bon ordre, et trouvez le bon charbon. Chaque geste est vérifié contre la règle.",lab:"c3"}],
+{id:"charbon-seul",b:2,pos:3,t:"À vous de jouer : acheminer du charbon",l:"Un vrai mini-jeu : posez ce qu'il faut, dans le bon ordre, et trouvez le bon charbon. Chaque geste est vérifié contre la règle.",lab:"c3"},
+{id:"retourner",b:3,pos:8,t:"Retourner une tuile et avancer son revenu",l:"Je vous l'avais promis au chapitre 1 : voici les tuiles retournées. Une tuile retournée, c'est une tuile qui commence à rapporter.",
+ r:["<b>Deux façons de retourner une tuile.</b> Une Mine de charbon, une Usine sidérurgique ou une Brasserie se retourne quand son dernier cube ou Tonneau la quitte : vous l'avez vu au chapitre 3. Une Filature de coton, une Manufacture ou une Usine de céramique se retourne grâce à l'action Vente : c'est le sujet de ce chapitre.",
+    "<b>Une tuile retournée montre son verso</b>, à la moitié supérieure noire. Elle reste à vous, et elle reste sur le plateau.",
+    "<b>Dès que vous la retournez, avancez votre marqueur de Revenu</b> sur la piste Progression, du nombre de cases indiqué par la flèche en bas à droite du verso.",
+    "<b>Votre Niveau de revenu</b>, c'est la pièce imprimée à côté de la case où se trouve votre marqueur. Plus il est haut, plus vous recevrez d'argent à la fin de chaque Manche : vous le verrez au chapitre 6.",
+    "<b>Les PV du verso</b>, en bas à gauche, ne se comptent qu'à la fin de la Période. Une tuile non retournée ne rapporte aucun PV."],
+ fig:"tuileMa",
+ p:[["Avancer de Niveaux de revenu au lieu de cases","Un revenu gagné fait avancer votre marqueur de cases, sur la piste Progression."]],
+ ref:["Votre Niveau de revenu ne peut pas dépasser 30."],
+ q:[{q:"Vous retournez une Manufacture dont le verso indique +5. Votre marqueur de Revenu est sur la case 10. Où va-t-il ?",
+  o:["Sur la case 15.","5 Niveaux de revenu plus loin.","Nulle part pour l'instant : il n'avance qu'à la fin de la Manche."],
+  w:"Le marqueur avance aussitôt, du nombre de cases indiqué : 10 + 5 = 15."}]},
+{id:"vente",b:3,pos:7,t:"L'action Vente",l:"La Vente retourne vos Filatures de coton, vos Manufactures et vos Usines de céramique. Il vous faut un Marchand qui achète, et souvent de la bière.",
+ r:["<b>Défaussez n'importe quelle carte.</b>",
+    "<b>Choisissez une de vos tuiles non retournées</b> (Filature de coton, Manufacture ou Usine de céramique) <b>reliée à une tuile Marchand</b> qui montre l'icône de cette industrie. Les tuiles Marchand sont tirées au hasard au début de la partie et posées dans les lieux de Marchand, au bord du plateau.",
+    "<b>Fournissez les Tonneaux de bière</b> indiqués en haut à droite du recto de la tuile, depuis les sources vues au chapitre 3.",
+    "<b>Retournez la tuile</b> et avancez votre marqueur de Revenu, comme à l'étape précédente."],
+ fig:"oxford",figL:"Oxford a deux tuiles Marchand. Celle de gauche achète les Manufactures ; celle de droite, les Filatures de coton, les Manufactures et les Usines de céramique.",
+ p:[["Vendre à un Marchand qui n'achète pas cette industrie, ou sans être relié","Le Marchand doit montrer l'icône de votre industrie, et votre tuile doit lui être reliée."]],
+ ref:["Une tuile Marchand vide n'achète rien.","Dans une partie à 2 ou 3 joueurs, les tuiles Marchand prévues pour plus de joueurs restent dans la boîte."],
+ q:[{q:"Votre Manufacture de Birmingham est reliée à Oxford. Les deux Marchands d'Oxford n'achètent que des Filatures de coton. Pouvez-vous la vendre ?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['co'],['co']],b:[1,1]},hl:['ox']},
+  o:["Non : aucun Marchand d'Oxford ne montre la Manufacture.","Oui : elle est reliée à un Marchand, cela suffit.","Oui, en fournissant un Tonneau de plus."],
+  w:"Le Marchand doit montrer l'icône de votre industrie."}]},
+{id:"bonus",b:3,pos:7,t:"La bière des Marchands",l:"À côté de chaque tuile Marchand, un Tonneau de bière attend souvent. Il récompense celui qui vend à ce Marchand.",
+ r:["<b>Le Tonneau posé près d'une tuile Marchand</b> peut servir à une Vente conclue avec ce Marchand, et seulement avec lui.",
+    "<b>En le prenant, vous gagnez aussi le Bonus imprimé près de ce lieu</b> : selon le lieu, un Développement gratuit (Gloucester), +2 cases de revenu (Oxford), des PV (Nottingham, Shrewsbury) ou 5 £ (Warrington).",
+    "<b>C'est facultatif</b> : vous pouvez fournir la bière d'une Brasserie à la place.",
+    "Ces Tonneaux ne servent qu'à l'action Vente. Une fois pris, ils ne reviennent qu'à la fin de la Période des canaux."],
+ p:[["Prendre le Tonneau d'un autre Marchand que celui à qui l'on vend","Le Tonneau d'un Marchand ne sert qu'à une Vente conclue avec ce Marchand, et vous pouvez vous en passer."]],
+ ref:["Bonus de Gloucester : retirez de votre plateau de joueur la tuile de plus bas niveau d'une industrie, sans payer de fer ; jamais une Usine de céramique qui porte l'icône d'ampoule.","Deux Marchands du même lieu montrent votre industrie : vous choisissez librement à qui vendre."],
+ q:[{q:"Vous vendez votre Manufacture au Marchand de gauche, qui n'achète que les Manufactures. Pouvez-vous prendre le Tonneau du Marchand de droite, encadré ?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1],bonus:"Bonus : +2 cases de revenu",hc:[1]},hl:['ox']},
+  o:["Non : seulement le Tonneau du Marchand à qui vous vendez.","Oui : les deux Tonneaux sont à Oxford.","Oui, mais sans le Bonus."],
+  w:"Une vente se conclut avec un seul Marchand, et seul son Tonneau peut servir."}]},
+{id:"plusieurs",b:3,pos:7,t:"Plusieurs ventes en une action",l:"Une seule action Vente peut retourner plusieurs tuiles.",
+ r:["<b>Après une vente, recommencez</b> avec une autre de vos tuiles non retournées, même d'une autre industrie, autant de fois que vous le voulez et le pouvez.",
+    "<b>Chaque vente se conclut avec un seul Marchand</b>, et demande ses propres Tonneaux.",
+    "Si vous ne pouvez pas fournir la bière d'une tuile, elle n'est pas vendue."],
+ q:[{q:"Vos deux Manufactures, qui demandent chacune 1 Tonneau, sont reliées à Oxford. Un seul Tonneau est disponible pour vous sur tout le plateau. Combien en vendez-vous avec cette action ?",
+  o:["Une seule : chaque vente demande sa bière.","Les deux : une action Vente partage sa bière.","Aucune : il faut la bière des deux d'un coup."],
+  w:"Chaque tuile vendue demande ses propres Tonneaux. La seconde attendra une autre bière."}]},
+{id:"vendre-seul",b:3,pos:7,t:"À vous de jouer : vendre",l:"Un vrai mini-jeu : choisissez la tuile, le Marchand et la bière, puis avancez votre revenu. Chaque geste est vérifié contre la règle.",lab:"c4"}],
 mj:{c3:{t:"À vous de jouer : acheminer du charbon",
  sit:"Vous voulez construire votre Usine sidérurgique I à Birmingham, avec la carte Industrie Usine sidérurgique. Elle coûte 5 £ et 1 charbon. Votre Mine de Dudley est retournée : elle n'a plus de charbon. La Mine de votre adversaire, à Wolverhampton, en a 2.",
  ph:["Préparer le terrain","Construire et prendre le charbon"],
@@ -433,7 +475,20 @@ mj:{c3:{t:"À vous de jouer : acheminer du charbon",
  qP:"Combien payez-vous ce cube de charbon ?",pay:{"0":"Rien","1":"1 £ à votre adversaire","m":"Le prix du Marché"},
  errGra:"Le charbon pris sur une Mine est gratuit, à qui qu'elle soit.",okGra:"Rien : le charbon d'une Mine ne coûte rien. Votre adversaire est même content, sa Mine se vide.",
  ok:"Usine construite.",bravo:"Tout juste : le bon canal, dans le bon ordre, et le bon charbon.",reussi:"Réussi",aRefaire:"À refaire",
- b:{res:["Un canal qui touche votre Réseau","canal"],rel:["Relier avant de construire","charbon"],src:["La Mine reliée non retournée, à qui qu'elle soit","charbon"],gra:["Le charbon d'une Mine est gratuit","charbon"]}}},
+ b:{res:["Un canal qui touche votre Réseau","canal"],rel:["Relier avant de construire","charbon"],src:["La Mine reliée non retournée, à qui qu'elle soit","charbon"],gra:["Le charbon d'une Mine est gratuit","charbon"]}},c4:{t:"À vous de jouer : vendre",
+ sit:"Vos deux Manufactures I demandent chacune 1 Tonneau de bière (en haut à droite du recto) ; leur verso indique +5 cases de revenu. Celle de Birmingham est reliée à Oxford par vos canaux. La Brasserie de votre adversaire, à Walsall, a 1 Tonneau. Votre marqueur de Revenu est sur la case 10.",
+ ph:["Choisir la vente","Fournir la bière","Avancer le revenu"],bonus:"Bonus : +2 cases de revenu",
+ qT:"Quelle Manufacture vendez-vous ?",tuv:{bi:"Celle de Birmingham",wo:"Celle de Wolverhampton"},
+ errRel:"La Manufacture de Wolverhampton n'est reliée à aucun Marchand : elle ne peut pas être vendue.",okT:"Bien : Birmingham est relié à Oxford.",
+ qM:"À quel Marchand d'Oxford vendez-vous ?",mer:["Celui qui montre la Manufacture","La tuile Marchand vide"],
+ errIco:"Une tuile Marchand vide n'achète rien : il faut l'icône de votre industrie.",okM:"Ce Marchand achète les Manufactures.",
+ qB:"D'où vient le Tonneau de bière ?",bie:{v:"De la Brasserie de votre adversaire, à Walsall",m:"Du Tonneau de ce Marchand d'Oxford",achat:"Vous l'achetez à la banque"},
+ errAchat:"La bière ne s'achète jamais.",okBm:"Vous prenez le Tonneau du Marchand, et son Bonus : +2 cases de revenu.",
+ okBv:"Vous prenez la bière de votre adversaire : sa Brasserie est reliée à Birmingham. Elle se vide : c'est lui qui la retourne et avance son revenu.",
+ qR:"La Manufacture est retournée. Où va votre marqueur de Revenu ?",caseN:"Case {n}",niv:"5 Niveaux de revenu plus loin",
+ errNiv:"Le marqueur avance de cases, pas de Niveaux de revenu.",errBonus:"N'oubliez pas le Bonus d'Oxford : +2 cases en plus des 5 de la tuile.",errCase:"La tuile donne +5 cases : 10 + 5 = 15.",okR:"Votre marqueur arrive sur la case {n}.",
+ ok:"Manufacture vendue.",bravo:"Tout juste : la bonne tuile, le bon Marchand, la bonne bière et le bon revenu.",reussi:"Réussi",aRefaire:"À refaire",
+ b:{rel:["Une tuile reliée à un Marchand","vente"],ico:["Un Marchand qui montre votre industrie","vente"],bie:["La bière ne s'achète jamais","biere"],rev:["Des cases de revenu, Bonus compris","retourner"]}}},
 tm:{t:"Deux Manches, moment par moment",h:"Partie à 2 joueurs, Période des canaux. L'appli joue pour vous ; avancez quand vous êtes prêt.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Voilà vos deux premières Manches. Si tout n'est pas encore clair, c'est normal : les étapes qui suivent reprennent chaque moment.",
  pas:[["Le départ","Vous avez 17 £, 8 cartes en main, et votre marqueur de Revenu sur la case 10 de la piste Progression, celle du Niveau de revenu 0. Le plateau est vide."],
@@ -461,7 +516,7 @@ cs:{ps:{t:"À vous de jouer : votre premier tour",h:"Cinq décisions, sans aide 
    o:["Une action Réseau : une carte défaussée, 3 £, et le canal est posé.","Deux actions Réseau : un canal en demande deux.","Une action Réseau à 5 £."],
    w:"Pendant la Période des canaux, une action Réseau pose un canal pour 3 £. Ici, il touche Birmingham, dans votre Réseau."}]}},
 aide:`<h1>Aide-mémoire</h1>
-<p class="chantier">Bêta : cet aide-mémoire couvre les trois premiers chapitres. Il grandira avec le tutoriel.</p>
+<p class="chantier">Bêta : cet aide-mémoire couvre les quatre premiers chapitres. Il grandira avec le tutoriel.</p>
 <h2>Votre tour</h2>
 <ol class="phases"><li><b>Deux actions</b>, chacune contre une carte défaussée face visible. Une seule action à la toute première Manche de la Période des canaux.</li>
 <li><b>L'argent dépensé</b> va sur votre tuile Personnage.</li>
@@ -479,10 +534,13 @@ aide:`<h1>Aide-mémoire</h1>
 <li><b>Quand il vous faut du fer :</b> n'importe quelle Usine sidérurgique non retournée, sans lien, gratuitement. Aucune : le Marché du fer, sans lien (vide : 6 £ le cube).</li>
 <li><b>Quand il vous faut de la bière :</b> vos Brasseries, sans lien ; celle d'un adversaire, si elle est reliée ; le Tonneau du Marchand à qui vous vendez. Elle ne s'achète jamais.</li>
 <li><b>Quand vous construisez une Mine ou une Usine sidérurgique :</b> remplissez aussitôt les cases vides du Marché, les plus chères d'abord (Mine : seulement si elle est reliée à un Marchand). Plus jamais ensuite.</li>
-<li><b>Quand le dernier cube ou Tonneau quitte une tuile :</b> son propriétaire la retourne et avance son marqueur de Revenu.</li></ul>
+<li><b>Quand le dernier cube ou Tonneau quitte une tuile :</b> son propriétaire la retourne et avance son marqueur de Revenu.</li>
+<li><b>Quand vous retournez une tuile :</b> avancez votre marqueur de Revenu du nombre de cases indiqué, aussitôt.</li>
+<li><b>Quand vous prenez le Tonneau d'un Marchand :</b> seulement celui du Marchand à qui vous vendez, et vous gagnez son Bonus.</li></ul>
 <h2>Les actions vues jusqu'ici</h2>
 <ul class="quand"><li><b>Construction :</b> la carte qui convient · la tuile de plus bas niveau · la case · le coût imprimé sur votre plateau.</li>
 <li><b>Réseau, Période des canaux :</b> n'importe quelle carte · 3 £ · un canal libre qui touche votre Réseau · un seul canal par action.</li>
+<li><b>Vente :</b> n'importe quelle carte · une de vos Filatures de coton, Manufactures ou Usines de céramique, reliée à un Marchand qui montre son icône · les Tonneaux indiqués sur la tuile · retournez-la, avancez votre revenu · recommencez avec une autre tuile si vous voulez.</li>
 <li><b>Passer :</b> une carte défaussée.</li></ul>
 <h2>Mise en place d'un joueur</h2>
 <ol><li>Un plateau de joueur, 17 £, une tuile Personnage, et les tuiles Liaison et Industrie de votre couleur, empilées côté recto sur votre plateau.</li>
@@ -517,8 +575,8 @@ const LIEUX={wo:{x:16,y:12,c:[['ma'],['ma','ch']]},wa:{x:196,y:12,c:[['fe','ma']
 const LIGNES={'wa-wo':[160,29,196,29],'du-wo':[60,66,60,150],'bi-wa':[300,66,300,120],'bi-du':[160,171,196,171]};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
 const cle=(a,b)=>[a,b].sort().join('-');
-function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc||[]).map(x=>x.join(':'));let g='';
- Object.keys(LIGNES).forEach(k=>{const [x1,y1,x2,y2]=LIGNES[k],l=Li.find(x=>cle(x[0],x[1])===k);
+function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc||[]).map(x=>x.join(':')),LG=e.ox?Object.assign({},LIGNES,{'bi-ox':[300,219,300,256]}):LIGNES;let g='';
+ Object.keys(LG).forEach(k=>{const [x1,y1,x2,y2]=LG[k],l=Li.find(x=>cle(x[0],x[1])===k);
   g+=l?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="p-lia" style="stroke:${l[2]==='v'?'var(--accent)':'var(--adv)'}"/>`:`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="p-can"/>`});
  Object.keys(LIEUX).forEach(k=>{const L=LIEUX[k],n=L.c.length,cols=n>2?2:n;
   L.c.forEach((ic,i)=>{const x=L.x+(i%cols)*74,y=L.y+Math.floor(i/cols)*38,t=(T[k]||[])[i];
@@ -531,15 +589,22 @@ function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc|
   const by=L.y+Math.ceil(n/cols)*38;
   g=`<rect x="${L.x-6}" y="${L.y-6}" width="156" height="${by-L.y+29}" rx="7" class="p-cad"/>`+g;
   g+=`<rect x="${L.x}" y="${by}" width="144" height="17" rx="3" class="p-ban${res.includes(k)?' res':''}" style="fill:${hl.includes(k)?'var(--terra-soft)':'var(--surface)'};${hl.includes(k)?'stroke:var(--terra);stroke-width:2':''}"/><text x="${L.x+72}" y="${by+12.5}" text-anchor="middle" class="p-nom">${TB.lieux[k].toUpperCase()}</text>`});
- const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LIGNES).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',res.length?P.res:'',hl.length?P.hl:''].filter(Boolean).join(' ');
- return `<figure class="fig"><svg viewBox="-4 -4 368 228" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
+ const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LG).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',res.length?P.res:'',hl.length?P.hl:'',e.ox?P.mar:''].filter(Boolean).join(' ');
+ if(e.ox){const O=e.ox;g+=`<rect x="190" y="256" width="156" height="${O.bonus?96:78}" rx="7" class="p-cad"/>`;
+  [0,1].forEach(i=>{const x=196+i*74,ic=O.t[i]||[],hc2=(O.hc||[]).includes(i);g+=`<rect x="${x}" y="262" width="70" height="46" rx="12" class="p-case${hc2?' hl':''}" style="fill:color-mix(in srgb,#c79a3d 18%,var(--sunk))"/>`+
+   (ic.length?ic.map((z,j)=>`<text x="${x+30}" y="${262+(46-(ic.length-1)*12)/2+4+j*12}" text-anchor="middle" class="p-ic">${TB.ab[z]}</text>`).join(''):`<text x="${x+30}" y="289" text-anchor="middle" class="p-ic">${TB.merVide}</text>`)+
+   (O.b&&O.b[i]?`<circle cx="${x+61}" cy="${271}" r="6" style="fill:#8a5a2b;stroke:rgba(0,0,0,.6)"/>`:'')});
+  g+=`<rect x="196" y="312" width="144" height="17" rx="3" class="p-ban" style="fill:${hl.includes('ox')?'var(--terra-soft)':'color-mix(in srgb,#c79a3d 30%,var(--surface))'};${hl.includes('ox')?'stroke:var(--terra);stroke-width:2':''}"/><text x="268" y="324.5" text-anchor="middle" class="p-nom">${TB.lieux.ox.toUpperCase()} ⇄</text>`+(O.bonus?`<text x="268" y="344" text-anchor="middle" class="p-ic">${O.bonus}</text>`:'')}
+ return `<figure class="fig"><svg viewBox="-4 -4 368 ${e.ox?(e.ox.bonus?360:342):228}" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
 /* une tuile Industrie, recto et verso, à côté de son emplacement sur le plateau de joueur (valeurs lues sur les photos de Paul, 04/12/2026) */
 function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span class="tl-l">${t.empT}</span><b>${TB.ind.ch} I</b>${t.cout}</div>
  <div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ch}</b><span>${t.recoit}</span></div></div>
  <div class="tl vs"><div class="tl-h"><span>I</span><span>${t.lia}</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
+function tuileMa(){const t=TB.tm2;return `<div class="tls"><div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ma}</b><span>${t.biere}</span></div></div>
+ <div class="tl vs"><div class="tl-h"><span>I</span><span>⬡⬡</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
 /* cartes en main : TB.cartes[clé] = [type 'l' lieu | 'i' industrie, couleur de bannière, nom] ; f = {clé:[classe, note]} */
 const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
-const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
+const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.cs!=null?`<span>${TB.caseRev} : <b>${e.cs}</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
 const ordre=e=>`<div class="etat">${e.or.map(([q,d])=>`<span>${q==='v'?TB.vous:TB.adv} : <b>${d} £</b> ${TB.depenses}</span>`).join('')}</div>`;
 const marL=(t,rows,plein,vide,cl)=>`<div class="mar"><b>${t}</b>${rows.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p '+cl:''}"></i>`).join('')}</span>`).join('')}<span>${rows.length<plein?'…':TB.vide.replace('{p}',vide)}</span></div>`;
 const MCH=[[1,1],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2]],MFE=[[1,0],[2,2],[3,2],[4,2],[5,2]];
@@ -622,11 +687,40 @@ function mjCharbon(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3
    $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
   neuf();d()}}}
 LABS.c3=mjCharbon('charbon-seul',()=>PARC.mj.c3);
-const DEFI={1:'premier-tour',2:'charbon-seul'};
+/* chapitre 4, mini-jeu (plan validé par Paul) : vendre une Manufacture à Oxford.
+   Vos Manufactures I : Birmingham (reliée à Oxford par vos canaux) et Wolverhampton (reliée à rien). Oxford : un Marchand Manufacture avec son Tonneau, un Marchand vide.
+   La Brasserie de votre adversaire, à Walsall, a 1 Tonneau et elle est reliée à Birmingham par son canal : elle sert, gratuitement. Chaque Manufacture demande 1 Tonneau ; verso : +5 cases de revenu.
+   Bilan : rel (tuile reliée à un Marchand), ico (icône du Marchand), bie (bière : Brasserie adverse reliée, ou le Tonneau de ce Marchand ; jamais achetée),
+   rev (cases, pas Niveaux ; bonus d'Oxford +2 cases si son Tonneau est pris). Textes : PARC.mj.c4. */
+function mjVente(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+ init:h=>{const X=X0(),Z=$('.mjz',h),K=['rel','ico','bie','rev'];let S;
+  const neuf=()=>{S={ph:'t',cs:10,T:{bi:[0,['ma',1,'v',0,0],0,0],wo:[['ma',1,'v',0,0],0],wa:[0,['br',1,'a',0,1]]},Li:[['du','bi','v'],['bi','wa','a']],ob:[1,0],bonus:0,f:{},msg:'',bad:0,fin:null,opts:null}};
+  const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
+  const clore=()=>{const n=K.filter(k=>!S.f[k]).length,v=verdict(n,K.length,X.bravo);S.ph='fin';S.fin=[v[1],X.ok+' '+v[0]];if(v[1])return finLab(id);ST.rate[id]=1;saveST()};
+  const A={
+   t:k=>{if(k==='wo')return dit(X.errRel,'rel');S.ph='m';dit(X.okT)},
+   m:k=>{if(k==='1')return dit(X.errIco,'ico');S.ph='b';dit(X.okM)},
+   b:k=>{if(k==='achat')return dit(X.errAchat,'bie');if(k==='m'){S.ob[0]=0;S.bonus=1;dit(X.okBm)}else{S.T.wa[1][4]=0;S.T.wa[1][3]=1;dit(X.okBv)}S.T.bi[1][3]=1;S.ph='r';const ok=10+5+(S.bonus?2:0);S.opts=melange([[ok,1],[S.bonus?15:16,0],['n',0]])},
+   r:k=>{const o=S.opts[+k];if(!o[1])return dit(o[0]==='n'?X.errNiv:(S.bonus?X.errBonus:X.errCase),'rev');S.cs=o[0];dit(X.okR.replace('{n}',o[0]));clore()},
+   re:()=>neuf()};
+  const d=()=>{const fin=S.ph==='fin',ix={t:0,m:0,b:1,r:2,fin:2}[S.ph];let q='',b='';
+   if(S.ph==='t'){q=X.qT;b=`<button type="button" data-a="t:bi">${X.tuv.bi}</button><button type="button" data-a="t:wo">${X.tuv.wo}</button>`}
+   else if(S.ph==='m'){q=X.qM;b=`<button type="button" data-a="m:0">${X.mer[0]}</button><button type="button" data-a="m:1">${X.mer[1]}</button>`}
+   else if(S.ph==='b'){q=X.qB;b=['v','m','achat'].map(k=>`<button type="button" data-a="b:${k}">${X.bie[k]}</button>`).join('')}
+   else if(S.ph==='r'){q=X.qR;b=S.opts.map((o,i)=>`<button type="button" data-a="r:${i}">${o[0]==='n'?X.niv:X.caseN.replace('{n}',o[0])}</button>`).join('')}
+   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${plan({T:S.T,Li:S.Li.concat([['bi','ox','v']]),ox:{t:[['ma'],[]],b:S.ob,bonus:X.bonus},hl:['bi']})}${etat({ar:7,nv:0,cs:S.cs})}
+    <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}"><b>${S.fin[0]?X.reussi:X.aRefaire}.</b> ${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
+    ${q?`<p class="mj-q">${q}</p>`:''}<div class="row choix mj-b">${b}</div><div class="row"><button type="button" class="ghost mj-re" data-a="re">${U.re}</button></div>`;
+   $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]);d()});
+   $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
+  neuf();d()}}}
+LABS.c4=mjVente('vendre-seul',()=>PARC.mj.c4);
+const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
+const OX={T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1]}};
+const FIGS={tuileMa:()=>tuileMa(),oxford:()=>plan(Object.assign({},OX,{ox:Object.assign({},OX.ox,{bonus:TB.bonusOx})})),relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.mch||x.mfe?marche(x):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}

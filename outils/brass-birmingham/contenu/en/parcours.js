@@ -2,14 +2,14 @@
    Terms: those of the English edition, as used in the Teaching Guide (Canal Era, Rail Era, round, Build, Network, Develop, Sell, Loan, Scout, Pass…).
    Every question gives the right answer first; the engine shuffles the order. p = [[mistake, never shown], good habit shown]. */
 const PARC={
-blocs:["The setup","Your first turn","Coal, iron and beer"],
-venir:["Selling","The other actions","The round and the end of the Canal Era","The Rail Era and the end"],
-pos:["Before the game","Two rounds","On your turn · each action","Build action","Network action","When you build or sell","Build action · paying the cost"],
+blocs:["The setup","Your first turn","Coal, iron and beer","Selling"],
+venir:["The other actions","The round and the end of the Canal Era","The Rail Era and the end"],
+pos:["Before the game","Two rounds","On your turn · each action","Build action","Network action","When you build or sell","Build action · paying the cost","Sell action","When a tile is flipped"],
 ui:{
  hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Review “{t}”",
  pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
- chantier:"More is coming: chapters 4 to 7 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ chantier:"More is coming: chapters 5 to 7 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
  sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
  pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
  assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
@@ -20,9 +20,10 @@ ui:{
  theme:{dark:"Theme: dark",light:"Theme: light"}},
 tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"Pottery",br:"Brewery"},
  ab:{co:"Cotton",ch:"Coal",fe:"Iron",ma:"Manuf.",ce:"Pottery",br:"Brewery"},
- lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
+ lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham",ox:"Oxford"},merVide:"empty",caseRev:"Income space",bonusOx:"Bonus: +2 income spaces",
+ tm2:{recto:"Front",biere:"Needs 1 beer barrel to be sold",verso:"Back",pv:"3 VP",rev:"Income: +5 spaces",leg:"The level 1 Manufacturer, front and back. The front says how many barrels its sale needs; the back, its VP and the income it brings."},
  planAlt:"Four locations of the board, their spaces and the canals between them",
- mainT:"Your hand",planLeg:{hl:"Purple frame: the location we're talking about.",base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level.",cub:"Small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
+ mainT:"Your hand",planLeg:{hl:"Purple frame: the location we're talking about.",mar:"Oxford: a Merchant location. Its Merchant tiles show what they buy; brown circle: the Merchant's beer barrel.",base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level.",cub:"Small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
  tl:{empT:"On your player mat",cout:"Cost printed on the left: £5",recto:"Front",recoit:"Receives 2 coal cubes when built",verso:"Back",lia:"⬡⬡",pv:"1 VP",rev:"Income: +4 spaces",
   leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and, top right, two icons that count for adjacent Links."},
  carteL:"Location card",carteI:"Industry card",
@@ -156,7 +157,48 @@ e:[
  q:[{q:"Your opponent's Brewery in Walsall has 1 barrel. You need a beer in Birmingham. Can you take it?",plan:{T:{wa:[0,['br',1,'a',0,1]],du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v']],hl:['wa','bi']},
   o:["No: Walsall isn't connected to Birmingham. If it were your Brewery, you could.","Yes: beer never needs a connection.","Yes, by paying your opponent £1."],
   w:"An opponent's beer must be connected to the location that needs it. Yours travels with no connection."}]},
-{id:"charbon-seul",b:2,pos:3,t:"Over to you: consuming coal",l:"A real mini-game: place what's needed, in the right order, and find the right coal. Each move is checked against the rule.",lab:"c3"}],
+{id:"charbon-seul",b:2,pos:3,t:"Over to you: consuming coal",l:"A real mini-game: place what's needed, in the right order, and find the right coal. Each move is checked against the rule.",lab:"c3"},
+{id:"retourner",b:3,pos:8,t:"Flipping a tile and raising your income",l:"I promised in chapter 1: here are flipped tiles. A flipped tile is a tile that starts paying off.",
+ r:["<b>Two ways to flip a tile.</b> A Coal Mine, an Iron Works or a Brewery flips when its last cube or barrel leaves it: you saw that in chapter 3. A Cotton Mill, a Manufacturer or a Pottery flips through the Sell action: that's what this chapter is about.",
+    "<b>A flipped tile shows its back</b>, with the black top half. It's still yours, and it stays on the board.",
+    "<b>As soon as you flip it, move your Income marker</b> along the Progress Track by the number of spaces shown by the arrow, bottom right of the back.",
+    "<b>Your income level</b> is the coin printed next to the space where your marker stands. The higher it is, the more money you'll receive at the end of each round: you'll see that in chapter 6.",
+    "<b>The VP on the back</b>, bottom left, only count at the end of the era. An unflipped tile scores no VP."],
+ fig:"tuileMa",
+ p:[["Moving up income levels instead of spaces","Income you gain moves your marker by spaces, along the Progress Track."]],
+ ref:["Your income level can't go above 30."],
+ q:[{q:"You flip a Manufacturer whose back shows +5. Your Income marker is on space 10. Where does it go?",
+  o:["To space 15.","5 income levels further.","Nowhere for now: it only moves at the end of the round."],
+  w:"The marker moves at once, by the number of spaces shown: 10 + 5 = 15."}]},
+{id:"vente",b:3,pos:7,t:"The Sell action",l:"Sell flips your Cotton Mills, Manufacturers and Potteries. You need a Merchant who buys, and often some beer.",
+ r:["<b>Discard any card.</b>",
+    "<b>Choose one of your unflipped tiles</b> (Cotton Mill, Manufacturer or Pottery) <b>connected to a Merchant tile</b> that shows that industry's icon. Merchant tiles are drawn at random at the start of the game and placed in the Merchant locations, on the edges of the board.",
+    "<b>Consume the beer barrels</b> shown top right of the tile's front, from the sources you saw in chapter 3.",
+    "<b>Flip the tile</b> and move your Income marker, as in the previous step."],
+ fig:"oxford",figL:"Oxford has two Merchant tiles. The left one buys Manufacturers; the right one, Cotton Mills, Manufacturers and Potteries.",
+ p:[["Selling to a Merchant who doesn't buy that industry, or without a connection","The Merchant must show your industry's icon, and your tile must be connected to it."]],
+ ref:["An empty Merchant tile buys nothing.","In a 2- or 3-player game, Merchant tiles meant for more players stay in the box."],
+ q:[{q:"Your Manufacturer in Birmingham is connected to Oxford. Both Oxford Merchants only buy Cotton Mills. Can you sell it?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['co'],['co']],b:[1,1]},hl:['ox']},
+  o:["No: no Oxford Merchant shows the Manufacturer.","Yes: it's connected to a Merchant, that's enough.","Yes, by consuming one more barrel."],
+  w:"The Merchant must show your industry's icon."}]},
+{id:"bonus",b:3,pos:7,t:"Merchant beer",l:"Next to each Merchant tile, a beer barrel is often waiting. It rewards whoever sells to that Merchant.",
+ r:["<b>The barrel next to a Merchant tile</b> can be used for a sale made to that Merchant, and only that one.",
+    "<b>By taking it, you also gain the bonus printed by that location</b>: depending on the location, a free Develop (Gloucester), +2 income spaces (Oxford), VP (Nottingham, Shrewsbury) or £5 (Warrington).",
+    "<b>It's optional</b>: you can consume beer from a Brewery instead.",
+    "These barrels are only used for the Sell action. Once taken, they only come back at the end of the Canal Era."],
+ p:[["Taking the barrel of a Merchant other than the one you sell to","A Merchant's barrel is only used for a sale made to that Merchant, and you can do without it."]],
+ ref:["Gloucester bonus: remove from your player mat the lowest level tile of one industry, without paying iron; never a Pottery with the lightbulb icon.","Two Merchants in the same location show your industry: you freely choose which one to sell to."],
+ q:[{q:"You sell your Manufacturer to the left Merchant, who only buys Manufacturers. Can you take the barrel of the right Merchant, outlined?",plan:{T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1],bonus:"Bonus: +2 income spaces",hc:[1]},hl:['ox']},
+  o:["No: only the barrel of the Merchant you sell to.","Yes: both barrels are in Oxford.","Yes, but without the bonus."],
+  w:"A sale is made to a single Merchant, and only that Merchant's barrel can be used."}]},
+{id:"plusieurs",b:3,pos:7,t:"Several sales in one action",l:"A single Sell action can flip several tiles.",
+ r:["<b>After a sale, start again</b> with another of your unflipped tiles, even of another industry, as many times as you want and can.",
+    "<b>Each sale is made to a single Merchant</b>, and needs its own barrels.",
+    "If you can't consume a tile's beer, it isn't sold."],
+ q:[{q:"Your two Manufacturers, each needing 1 barrel, are connected to Oxford. Only one barrel is available to you on the whole board. How many do you sell with this action?",
+  o:["Only one: each sale needs its own beer.","Both: a Sell action shares its beer.","None: you need beer for both at once."],
+  w:"Each tile sold needs its own barrels. The second one will wait for more beer."}]},
+{id:"vendre-seul",b:3,pos:7,t:"Over to you: selling",l:"A real mini-game: choose the tile, the Merchant and the beer, then move your income. Each move is checked against the rule.",lab:"c4"}],
 mj:{c3:{t:"Over to you: consuming coal",
  sit:"You want to build your level 1 Iron Works in Birmingham, with the Iron Works Industry card. It costs £5 and 1 coal. Your Coal Mine in Dudley is flipped: it has no coal left. Your opponent's Coal Mine, in Wolverhampton, has 2.",
  ph:["Prepare the ground","Build and take the coal"],
@@ -172,7 +214,20 @@ mj:{c3:{t:"Over to you: consuming coal",
  qP:"How much do you pay for this coal cube?",pay:{"0":"Nothing","1":"£1 to your opponent","m":"The Market price"},
  errGra:"Coal taken from a Coal Mine is free, whoever owns it.",okGra:"Nothing: coal from a Coal Mine costs nothing. Your opponent is even happy, their Coal Mine is emptying.",
  ok:"Iron Works built.",bravo:"Spot on: the right canal, in the right order, and the right coal.",reussi:"Success",aRefaire:"Try again",
- b:{res:["A canal adjacent to your network","canal"],rel:["Connect before you build","charbon"],src:["The connected unflipped Coal Mine, whoever owns it","charbon"],gra:["Coal from a Coal Mine is free","charbon"]}}},
+ b:{res:["A canal adjacent to your network","canal"],rel:["Connect before you build","charbon"],src:["The connected unflipped Coal Mine, whoever owns it","charbon"],gra:["Coal from a Coal Mine is free","charbon"]}},c4:{t:"Over to you: selling",
+ sit:"Your two level 1 Manufacturers each need 1 beer barrel (top right of the front); their back shows +5 income spaces. The one in Birmingham is connected to Oxford by your canals. Your opponent's Brewery, in Walsall, has 1 barrel. Your Income marker is on space 10.",
+ ph:["Choose the sale","Consume the beer","Move your income"],bonus:"Bonus: +2 income spaces",
+ qT:"Which Manufacturer do you sell?",tuv:{bi:"The one in Birmingham",wo:"The one in Wolverhampton"},
+ errRel:"The Wolverhampton Manufacturer isn't connected to any Merchant: it can't be sold.",okT:"Right: Birmingham is connected to Oxford.",
+ qM:"Which Oxford Merchant do you sell to?",mer:["The one showing the Manufacturer","The empty Merchant tile"],
+ errIco:"An empty Merchant tile buys nothing: it needs your industry's icon.",okM:"This Merchant buys Manufacturers.",
+ qB:"Where does the beer barrel come from?",bie:{v:"From your opponent's Brewery, in Walsall",m:"From this Oxford Merchant's barrel",achat:"You buy it from the bank"},
+ errAchat:"Beer can never be bought.",okBm:"You take the Merchant's barrel, and its bonus: +2 income spaces.",
+ okBv:"You take your opponent's beer: their Brewery is connected to Birmingham. It empties: they flip it and move their income.",
+ qR:"The Manufacturer is flipped. Where does your Income marker go?",caseN:"Space {n}",niv:"5 income levels further",
+ errNiv:"The marker moves by spaces, not income levels.",errBonus:"Don't forget the Oxford bonus: +2 spaces on top of the tile's 5.",errCase:"The tile gives +5 spaces: 10 + 5 = 15.",okR:"Your marker lands on space {n}.",
+ ok:"Manufacturer sold.",bravo:"Spot on: the right tile, the right Merchant, the right beer and the right income.",reussi:"Success",aRefaire:"Try again",
+ b:{rel:["A tile connected to a Merchant","vente"],ico:["A Merchant showing your industry","vente"],bie:["Beer can never be bought","biere"],rev:["Income spaces, bonus included","retourner"]}}},
 tm:{t:"Two rounds, moment by moment",h:"2-player game, Canal Era. The app plays for you; move on when you're ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"Those were your first two rounds. If not everything is clear yet, that's normal: the next steps go back over each moment.",
  pas:[["The start","You have £17, 8 cards in hand, and your Income marker on space 10 of the Progress Track, income level 0. The board is empty."],
@@ -200,7 +255,7 @@ cs:{ps:{t:"Over to you: your first turn",h:"Five decisions, without help; each a
    o:["One Network action: one card discarded, £3, and the canal is placed.","Two Network actions: a canal needs two.","One Network action for £5."],
    w:"During the Canal Era, one Network action places a canal for £3. Here it touches Birmingham, which is in your network."}]}},
 aide:`<h1>Reference</h1>
-<p class="chantier">Beta: this reference sheet covers the first three chapters. It will grow with the tutorial.</p>
+<p class="chantier">Beta: this reference sheet covers the first four chapters. It will grow with the tutorial.</p>
 <h2>Your turn</h2>
 <ol class="phases"><li><b>Two actions</b>, each for a card discarded face up. A single action in the very first round of the Canal Era.</li>
 <li><b>Money spent</b> goes on your character tile.</li>
@@ -218,10 +273,13 @@ aide:`<h1>Reference</h1>
 <li><b>When you need iron:</b> any unflipped Iron Works, no connection, for free. None: the Iron Market, no connection (empty: £6 per cube).</li>
 <li><b>When you need beer:</b> your Breweries, no connection; an opponent's, if connected; the barrel of the Merchant you're selling to. It can never be bought.</li>
 <li><b>When you build a Coal Mine or an Iron Works:</b> at once fill the empty Market spaces, most expensive first (Coal Mine: only if connected to a Merchant). Never later.</li>
-<li><b>When the last cube or barrel leaves a tile:</b> its owner flips it and moves their Income marker.</li></ul>
+<li><b>When the last cube or barrel leaves a tile:</b> its owner flips it and moves their Income marker.</li>
+<li><b>When you flip a tile:</b> move your Income marker by the number of spaces shown, at once.</li>
+<li><b>When you take a Merchant's barrel:</b> only that of the Merchant you sell to, and you gain its bonus.</li></ul>
 <h2>The actions so far</h2>
 <ul class="quand"><li><b>Build:</b> the right card · the lowest level tile · the space · the cost printed on your mat.</li>
 <li><b>Network, Canal Era:</b> any card · £3 · an empty canal adjacent to your network · a single canal per action.</li>
+<li><b>Sell:</b> any card · one of your Cotton Mills, Manufacturers or Potteries, connected to a Merchant showing its icon · the barrels shown on the tile · flip it, move your income · start again with another tile if you like.</li>
 <li><b>Pass:</b> one card discarded.</li></ul>
 <h2>Player setup</h2>
 <ol><li>A player mat, £17, a character tile, and the Link and Industry tiles of your colour, stacked front side up on your mat.</li>
