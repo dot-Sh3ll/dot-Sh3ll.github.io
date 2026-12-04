@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="site-lang-js">(function(){try{var C="en",A=["fr", "en"],F={"fr":"./","en":"en.html"},B="en",ls=localStorage,P=Storage.prototype;if(!P.__lrmp)P.__lrmp={g:P.getItem,s:P.setItem,r:P.removeItem};if(C==="en"&&!P.__lrmp.g.call(ls,"lrmp-mig-de")){for(var i=0;i<ls.length;i++){var x=ls.key(i);if(x&&x.indexOf("de:")===0&&P.__lrmp.g.call(ls,"en:"+x.slice(3))===null)P.__lrmp.s.call(ls,"en:"+x.slice(3),P.__lrmp.g.call(ls,x))}P.__lrmp.s.call(ls,"lrmp-mig-de","1")}if(C!=="fr"){var g=P.__lrmp.g,st=P.__lrmp.s,r=P.__lrmp.r,k=function(x){x=String(x);return x==="site-lang"?x:C+":"+x};P.getItem=function(x){return g.call(this,k(x))};P.setItem=function(x,v){return st.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))}}var q=/[?&]lang=([a-z]{2})/.exec(location.search);if(q&&q[1]===C)return;var sl=ls.getItem("site-lang"),t=null;if(sl)t=sl;else if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)){var n=(navigator.language||"").slice(0,2).toLowerCase();if(n&&n!=="fr")t=n}if(t&&A.indexOf(t)<0)t=A.indexOf(B)>-1?B:null;if(t&&t!==C)location.replace(F[t]+location.hash)}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brass: Birmingham: learn the rules step by step</title>
+<!--seo-->
+<meta name="description" content="Learn Brass: Birmingham step by step with an interactive tutorial, then keep the reference sheet at hand. Free.">
+<link rel="canonical" href="https://lessrulesmoreplay.com/brass-birmingham/en.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/brass-birmingham/">
+<link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/brass-birmingham/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lessrulesmoreplay.com/brass-birmingham/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Less Rules, More Play">
+<meta property="og:title" content="Brass: Birmingham: learn the rules step by step">
+<meta property="og:description" content="Learn Brass: Birmingham step by step with an interactive tutorial, then keep the reference sheet at hand. Free.">
+<meta property="og:url" content="https://lessrulesmoreplay.com/brass-birmingham/en.html">
+<meta property="og:image" content="https://lessrulesmoreplay.com/img/og/brass-birmingham.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brass: Birmingham · Less Rules, More Play">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brass: Birmingham: learn the rules step by step">
+<meta name="twitter:description" content="Learn Brass: Birmingham step by step with an interactive tutorial, then keep the reference sheet at hand. Free.">
+<meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/brass-birmingham.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://lessrulesmoreplay.com/brass-birmingham/en.html#appli","name":"Brass: Birmingham: learn the rules step by step","url":"https://lessrulesmoreplay.com/brass-birmingham/en.html","description":"Learn Brass: Birmingham step by step with an interactive tutorial, then keep the reference sheet at hand. Free.","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://lessrulesmoreplay.com/img/og/brass-birmingham.jpg","author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"about":{"@type":"Game","name":"Brass: Birmingham"},"isPartOf":{"@type":"WebSite","name":"Less Rules, More Play","url":"https://lessrulesmoreplay.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Less Rules, More Play · Game aids","item":"https://lessrulesmoreplay.com/en/"},{"@type":"ListItem","position":2,"name":"Brass: Birmingham","item":"https://lessrulesmoreplay.com/brass-birmingham/en.html"}]}]}</script>
+<!--/seo-->
+<!--polices:Playfair Display,Source Sans 3-->
+<link rel="stylesheet" href="../commun/polices.css">
+<link rel="preload" href="../commun/polices/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--/polices-->
+<style>
+/* Brass Birmingham : sommaire par chapitres à gauche, colonne de lecture à droite (même plan que Spirit Island).
+   Couleurs : la nuit des Midlands, le cuivre des fours. Thème sombre par défaut (« Black by day, red by night »), clair en option. */
+:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f6f1ea; --surface:#ffffff; --sunk:#ece4d8; --ink:#231b14; --muted:#655648; --line:#d9cdbd;
+  --accent:#a5652a; --accent-ink:#ffffff; --terra:#7a4fa0; --terra-soft:#efe6f5;
+  --ok:#2c7a3f; --ok-soft:#e1f1e3; --bad:#b3372f; --bad-soft:#f8e1dd;
+  --canal:#4b8fd0; --adv:#6f7886; --ch:#2b2b2b; --fe:#d9822b;
+  --display:"Playfair Display",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#14100d; --surface:#1e1814; --sunk:#17120f; --ink:#efe6dc; --muted:#b3a291; --line:#3a2f27;
+  --accent:#e0893a; --accent-ink:#1d0f03; --terra:#c4a0e6; --terra-soft:#2c2236;
+  --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
+  --canal:#5fa3e6; --adv:#6f7886; --ch:#0d0d0d; --fe:#e0893a;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.ghost{background:transparent}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
+.apphead .lrmp-onglets{margin-left:auto;width:auto}
+.beta{display:inline-block;vertical-align:middle;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--terra);color:#fff;margin-left:6px}
+.betanote:empty{display:none}.betanote{font-size:13px;line-height:1.4;color:var(--muted);border-left:3px solid var(--terra);padding:4px 8px;margin:8px 6px 0}
+.themebtn{border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .in{gap:8px;padding-top:8px;padding-bottom:8px}.themebtn{margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
+.tab{display:none}.tab.on{display:block}
+.learn{max-width:var(--site-w,1080px);margin:0 auto;padding:0 var(--site-pad,20px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;max-height:calc(100vh - var(--sitehead-h,0px) - 76px);overflow:auto;padding:22px 4px 20px 0}
+.toc .brand{font-family:var(--display);font-size:20px;font-weight:700;margin:0 6px 2px}
+.toc .brand small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.bar{height:6px;background:var(--sunk);border-radius:3px;margin:12px 6px 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.barlabel{font-size:13px;color:var(--muted);margin:0 6px 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--sunk)}
+.toc a.on{background:var(--accent);color:var(--accent-ink)}
+.toc a .n{font-variant-numeric:tabular-nums;font-size:12px;width:18px;color:var(--muted);flex:none}
+.toc a.on .n{color:inherit}
+.toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
+.toc a.on .tick{color:inherit}
+.toc .part{margin:6px 0 2px}.toc .part button,.toc .part .venir{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font:inherit;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);font-weight:700;cursor:pointer}
+.toc .part .venir{cursor:default;color:var(--muted);font-weight:600}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}.toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
+.tocbtn{display:none;width:100%;margin:10px 0 0}
+@media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc ol{display:none}.toc.open ol{display:flex}.toc:not(.open) #lrmp-achat{display:none}.tocbtn{display:block}}
+main.read{padding:26px 0 90px;min-width:0}
+.readcol{min-width:0}
+.lrmp-rech-q .toc #toclist,.lrmp-rech-q .toc .tocbtn,.lrmp-rech-q .toc #lrmp-achat{display:none}
+#lrmp-achat{padding:0 4px 10px}#lrmp-achat:empty{display:none}#lrmp-achat a{display:inline;padding:0;margin:0;background:none;border:0;border-radius:0}
+.lrmp-rech-r #read{display:none}
+@media (max-width:860px){nav #lrmp-rech .lrmp-rech-bilan,nav #lrmp-rech .lrmp-rech-chaps{display:none}}
+section.ch{max-width:760px}
+.eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:23px;margin:34px 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 4px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+ol.rules{list-style:none;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:8px}
+ol.rules>li{counter-increment:r;position:relative;padding:10px 14px 10px 50px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:0}
+ol.rules>li::before{content:counter(r);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sunk);color:var(--terra);font-weight:700;font-size:14px;display:grid;place-items:center}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--ok);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}
+.fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
+.leg{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.rappel{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;background:var(--surface)}.rappel-t{margin:0;font-weight:700}.rappel-p{margin:2px 0 8px;font-size:13.5px;color:var(--muted)}.rap-rev{margin-top:8px}.defi-b{display:flex;flex-wrap:wrap;gap:6px}.defi-b button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
+.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
+.pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
+.chantier{font-size:14.5px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:18px 0 0}
+.lab{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:9px;padding:16px 18px;margin:20px 0}
+.lab>h3:first-child{margin-top:0;font-family:var(--display);font-weight:700;font-size:21px}
+.lab .hint{font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.choix button{text-align:left}@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
+.out{margin-top:12px;padding:10px 12px;background:var(--sunk);border-radius:7px;min-height:22px}
+.out.ok{background:var(--ok-soft)}.out.bad{background:var(--bad-soft)}
+.sc .out.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink))}.sc .out.bad{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}ul.bilan li .revoir{margin-left:8px}
+.small{font-size:14px}.muted{color:var(--muted)}
+/* cartes dessinées (même dessin que les autres tutoriels) */
+.cjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:0 0 10px}
+.cj{border:1px solid var(--line);border-top:9px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;text-align:left}
+.cj.lent{border-top-color:#4d6fc4}.cj.rapide{border-top-color:#c8463a}.cj.innee{border-top-color:var(--terra)}
+.cj-n{font-weight:700;font-size:16.5px}.cj-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}.cj-x{margin:0}
+.cj-m{font-size:12.5px;background:var(--sunk);border-radius:4px;padding:1px 6px;align-self:flex-start;margin-top:3px}
+.cj.x{opacity:.45;border-style:dashed}.cj.act{outline:3px solid var(--terra);outline-offset:1px}
+.cj-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.cj-t span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+/* plan simplifié de quelques lieux */
+.p-ban{stroke:var(--line);stroke-width:1}.p-ban.res{fill:var(--accent)!important;stroke:var(--accent)}.p-nom{font-size:11.5px;font-weight:700;letter-spacing:.06em;fill:var(--ink)}.p-ban.res+.p-nom{fill:var(--accent-ink)}
+.p-case{fill:var(--sunk);stroke:var(--line);stroke-width:1}.p-case.hl{stroke:var(--terra);stroke-width:2.5}.p-ic{font-size:11px;fill:var(--muted)}
+.p-can{stroke:var(--canal);stroke-width:3;stroke-dasharray:6 4;fill:none}.p-lia{stroke-width:9;stroke-linecap:round;fill:none}
+.p-tt{font-size:11px;font-weight:700}.p-cube{stroke:rgba(0,0,0,.6);stroke-width:.8}
+/* tuiles dessinées (recto et verso) */
+.tls{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 10px}
+.tl{width:150px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:var(--surface);font-size:13px;line-height:1.3}
+.tl-h{padding:6px 9px;display:flex;justify-content:space-between;align-items:baseline;font-weight:700;background:var(--sunk)}.tl.vs .tl-h{background:#0d0d0d;color:#f3ece3}
+.tl-b{padding:7px 9px;display:flex;flex-direction:column;gap:3px;background:color-mix(in srgb,var(--accent) 16%,var(--surface))}.tl-b b{font-weight:700}
+.tl-l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}.tl.vs .tl-h .tl-l{color:#cfc4b6}
+.emp{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:13px;width:150px;line-height:1.35}.emp b{display:block}
+/* cartes en main */
+.ca{border:1px solid var(--line);border-top:8px solid var(--muted);border-radius:8px;background:var(--surface);padding:6px 9px;font-size:13.5px;line-height:1.3;display:flex;flex-direction:column;min-width:0}
+.ca.l-pu{border-top-color:#8a5fb5}.ca.l-or{border-top-color:#c79a3d}.ca.l-ro{border-top-color:#a8473c}.ca.l-tq{border-top-color:#3f9e9a}.ca.ind{border-top-color:var(--accent)}
+.ca small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.ca b{font-weight:700}.ca.act{outline:3px solid var(--terra);outline-offset:1px}.ca.x{opacity:.45;border-style:dashed}
+.cas{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:6px 0 10px}
+.etat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}.etat span{background:var(--sunk);border-radius:999px;padding:2px 10px}.etat b{font-weight:700}
+/* Marché du fer : quelques lignes */
+.mar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13.5px;margin:6px 0 10px}.mar b{font-weight:600;color:var(--muted);margin-right:4px}.mar span{display:inline-flex;gap:3px;align-items:center}
+.mc{width:14px;height:14px;border-radius:3px;border:1.5px dashed var(--line);display:inline-block}.mc.p{background:var(--fe);border:1px solid rgba(0,0,0,.5)}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:9px;padding:13px 15px}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;padding:8px 12px}
+.opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.why{margin-top:9px;font-size:15.5px;padding:8px 11px;border-radius:7px;background:var(--sunk)}
+.q:has(.opts button.wrong) .why{color:color-mix(in srgb,var(--bad) 78%,var(--ink));background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 7px 7px 0}
+.q:has(.opts button.right) .why{color:color-mix(in srgb,var(--ok) 78%,var(--ink));background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 7px 7px 0}
+.done-banner{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.page{max-width:var(--site-w,1080px);margin:0 auto;padding:22px var(--site-pad,20px) 90px}
+.page>*{max-width:760px}
+ul.quand{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.quand>li{margin:0;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:0 8px 8px 0}
+ol.phases{list-style:none;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:6px}
+ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
+@media print{.apphead,nav.toc,.pager{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=7b8ff2f4">
+<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
+<!--/commun-->
+<!--pwa-->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png">
+<meta name="theme-color" content="#0d0f16">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Less Rules">
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
+<script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!--/pwa-->
+</head>
+<body>
+<header class="sitehead">
+<div class="sh-in">
+<a class="sh-brand" href="../" aria-label="Back to the game aids home page"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
+<div class="sh-act">
+<div class="sh-lang" role="group" aria-label="Langue / Language"><a href="./?lang=fr" hreflang="fr" lang="fr" aria-label="Passer en français" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a><span aria-current="true">EN</span></div>
+<span class="sh-sep" aria-hidden="true"></span>
+<a class="sh-kofi" href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><g transform="translate(-0.5 2)"><path d="M12.5 2.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3M17.5 1.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3" fill="none" stroke="#f3ead8" stroke-width="1.7" stroke-linecap="round" opacity=".7"/><path d="M24.6 17.2h1.6a3.4 3.4 0 0 1 0 6.8h-2.4" fill="none" stroke="#FFBE04" stroke-width="2.6" stroke-linecap="round"/><path d="M5.5 15.5h20v4.2c0 4.9-4 8.8-8.8 8.8h-2.4c-4.9 0-8.8-3.9-8.8-8.8z" fill="#FFBE04"/><ellipse cx="15.5" cy="15.5" rx="10" ry="2.6" fill="#ffd65a"/><ellipse cx="15.5" cy="15.6" rx="8.2" ry="1.7" fill="#5b3318"/><path d="M13.4 15.2c.7-.6 1.6.1 2.1.6.5-.5 1.4-1.2 2.1-.6.6.6-.5 1.4-2.1 1.9-1.6-.5-2.7-1.3-2.1-1.9z" fill="#e8c49a"/><path d="M8.6 19.5v.8c0 2.8 1.6 5.1 3.9 6.1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></g></svg><span class="sh-kofi-t">Buy me a coffee</span></a>
+</div>
+</div>
+</header><!--/sitehead-->
+<header class="apphead"><div class="in">
+  <p class="title">Brass: Birmingham<span class="beta">Beta</span></p>
+  <div class="lrmp-onglets" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
+    <button type="button" role="tab" data-tab="aide" aria-selected="false">Reference</button>
+  </div>
+  <button type="button" class="themebtn ghost" id="theme" aria-label="Change theme">◐</button>
+</div></header>
+
+<div class="tab on" id="tab-learn"><div class="learn">
+  <nav class="toc" id="toc" aria-label="Tutorial contents">
+    <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p><p class="betanote">Beta: two chapters out of seven are written. The next ones are coming very soon.</p>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="barlabel" id="barlabel"></p>
+    <p class="lrmp-elan" id="lrmp-elan"></p>
+    <script>/* Phrase d'encouragement sous la barre de progression d'« Apprendre » (textes de Paul, 02/12/2026).
+   lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
+function lrmpElan(ch,nb){
+  var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! Going well!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Ça avance bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
+  if(r<=0)return '';
+  if(ch<=0)return T.z;
+  if(r===1)return T.r1;
+  if(r===2)return T.r2;
+  if(ch===1)return T.c1;
+  if(ch===2)return T.c2;
+  if(ch===3)return T.c3;
+  if(ch*2===nb)return T.m;
+  if(ch===Math.ceil(nb/2))return T.pm;
+  return T.x;
+}</script>
+    <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
+    <div id="rech"></div>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show the contents</button>
+    <ol id="toclist"></ol>
+    <div id="lrmp-achat" data-lrmp-soutien="ligne-achat"></div>
+  </nav>
+  <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
+</div></div>
+<div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
+
+<script>
+(function(){
+"use strict";
+/* Brass: Birmingham, English content. Rules sources: the French rulebook (Funforge, v2018.11) and, for clarifications, the "Teaching Guide and FAQ" (official BGG FAQ).
+   Terms: those of the English edition, as used in the Teaching Guide (Canal Era, Rail Era, round, Build, Network, Develop, Sell, Loan, Scout, Pass…).
+   Every question gives the right answer first; the engine shuffles the order. p = [[mistake, never shown], good habit shown]. */
+const PARC={
+blocs:["The setup","Your first turn"],
+venir:["Coal, iron and beer","Selling","The other actions","The round and the end of the Canal Era","The Rail Era and the end"],
+pos:["Before the game","Two rounds","On your turn · each action","Build action","Network action"],
+ui:{
+ hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Review “{t}”",
+ pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
+ etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
+ chantier:"More is coming: chapters 3 to 7 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
+ pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
+ assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
+ court:"Summary: {n} of {t} without a mistake. You need {m} to finish the step: review the lines marked ✗, then start again.",
+ defiT:"Already know this?",defiP:"Try “{t}”. Succeed on the first try and the whole chapter counts as finished.",defiB:"Try it",
+ connuT:"Chapter counted as known. Its good habits, all the same:",
+ pause:"End of the chapter “{b}”: a good place to stop. Coming back tomorrow helps it stick.",
+ theme:{dark:"Theme: dark",light:"Theme: light"}},
+tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"Pottery",br:"Brewery"},
+ ab:{co:"Cotton",ch:"Coal",fe:"Iron",ma:"Manuf.",ce:"Pottery",br:"Brewery"},
+ lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
+ planAlt:"Four locations of the board, their spaces and the canals between them",
+ planLeg:"Four locations of the board, drawn simply. Blue dashes: an empty canal; solid band: a Link tile. Copper tile: yours; grey tile: your opponent's; Roman numeral: level; small squares: cubes on the tile. Copper banner: a location in your network.",
+ tl:{empT:"On your player mat",cout:"Cost printed on the left: £5",recto:"Front",recoit:"Receives 2 coal cubes when built",verso:"Back",lia:"⬡⬡",pv:"1 VP",rev:"Income: +4 spaces",
+  leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and two icons that count for adjacent Links."},
+ carteL:"Location card",carteI:"Industry card",
+ cartes:{du:["l","or","Dudley"],cov:["l","pu","Coventry"],wal:["l","ro","Walsall"],sta:["l","ro","Stafford"],coa:["l","or","Coalbrookdale"],bir:["l","pu","Birmingham"],
+  fe:["i","","Iron Works"],br:["i","","Brewery"],ma:["i","","Manufacturer"]},
+ jouee:"Played",piochee:"Drawn",defaussee:"Discarded",
+ argent:"Money",revenu:"Income level",depense:"Spent (on your character tile)",manche:"Round",vous:"You",adv:"Your opponent",depenses:"spent this round",marFer:"Iron Market"},
+e:[
+{id:"but",b:0,pos:0,t:"The goal and the two eras",l:"You are an entrepreneur in the English Midlands, between 1770 and 1870. You build industries and link them, first with canals, then with railways. The goal: score the most victory points (VP).",
+ r:["<b>The game is played over two eras</b>: first the Canal Era, then the Rail Era. The player with the most VP at the end of the Rail Era wins.",
+    "<b>VP are scored at the end of each era</b>, not turn by turn. Each player scores for their Links, the canals and railways they built, and for their flipped Industry tiles. What a flipped tile is, you'll see in chapter 4. A few VP also come during the game, from Merchant beer.",
+    "<b>Each era is played in rounds</b>: 10 rounds with 2 players, 9 with 3 players, 8 with 4 players. In each round, every player takes a turn.",
+    "<b>A competitive game, but not a solitary one.</b> Other players' canals, coal and beer will often help you, and yours will help them. You'll see how in chapter 3."],
+ q:[{q:"End of the Canal Era. Your opponent has 40 VP, you have 32. What happens?",
+  o:["The game goes on with the Rail Era: the winner is decided at its end.","Your opponent wins: they have the most VP.","VP start again from zero for the Rail Era."],
+  w:"VP scored in the Canal Era are kept, and the game goes on: the winner is decided at the end of the Rail Era."}]},
+{id:"plateau",b:0,pos:0,t:"The game board",l:"The game board is a map of the Midlands. Here is what you'll look at on it during the game.",
+ r:["<b>Locations</b> show their name on a coloured banner: Birmingham, Dudley, Walsall… Each location has <b>spaces</b>, and each space shows one industry, sometimes two. An Industry tile goes on a space that shows its industry.",
+    "<b>The lines</b> between locations are canals and railways. Link tiles go on them: canals during the Canal Era, railways during the Rail Era.",
+    "<b>Merchants</b> sit on the edges of the board: Warrington, Nottingham, Shrewsbury, Oxford and Gloucester. Nothing is built there: their Merchant tiles buy your goods. That's chapter 4.",
+    "<b>The Coal Market and the Iron Market</b> sell and buy cubes. You'll meet them in chapter 3.",
+    "<b>All around the board</b>, the Progress Track carries your VP marker and your Income marker. In a corner, the Turn Order Track carries the character tiles: it shows who plays first."],
+ fig:"carte",figL:"In this tutorial, we'll mostly look at these four locations, in the middle of the board.",
+ q:[{q:"Can you build an Industry tile in Oxford?",
+  o:["No: Oxford is a Merchant location, it has no industry space.","Yes, on any empty space.","Yes, but only during the Rail Era."],
+  w:"Merchant locations, on the edges of the board, have no industry spaces: nothing is ever built there."}]},
+{id:"vos-tuiles",b:0,pos:0,t:"Your player mat and your tiles",l:"In front of you, your player mat holds your Industry tiles, by industry and by level. It also shows what each one costs.",
+ r:["<b>Six industries</b>: Cotton Mill, Coal Mine, Iron Works, Manufacturer, Pottery and Brewery. Each has several tiles, stacked by level (I, II, III…) on your mat.",
+    "<b>You always take the lowest level tile</b> of the chosen industry. To reach a higher level, the tiles below must leave your mat first: by building them, or with the Develop action, which you'll see in chapter 5.",
+    "<b>The cost</b> is printed to the left of each slot: money (in pounds, £), and sometimes coal or iron. No need to learn it: you'll read it on your mat when you build.",
+    "<b>A tile has two sides.</b> The front shows its level and what it receives or needs. The back is the side with a black top half: it shows its VP (bottom left), the income it brings (the arrow, bottom right) and icons that count for Links (top right). Flipping a tile to its back is chapter 4.",
+    "<b>At the start</b>, everyone has £17, their Income marker on space 10 of the Progress Track, 8 cards in hand, and one face-down card that starts their discard pile."],
+ fig:"tuiles",
+ ref:["A small half-moon next to a slot tells you during which era that tile can be built. You'll meet it again in chapter 7.","On the Progress Track, the coin next to your Income marker gives your income level: space 10 is income level 0."],
+ q:[{q:"You build a Manufacturer. Your mat still holds Manufacturers II, III and IV. Which one do you place?",
+  o:["Level II: you always take the lowest level tile.","Level IV: the one that scores the most.","Any of them, as long as you pay its cost."],
+  w:"You always take the lowest level tile of the chosen industry. Higher levels open up one tile at a time."}]},
+{id:"tour-montre",b:1,pos:1,t:"Two rounds shown",l:"Before the details, watch your first two rounds unfold, in a 2-player game. Don't try to remember everything: each moment gets its own step afterwards.",lab:"tm"},
+{id:"cartes",b:1,pos:2,t:"One card per action",l:"On your turn, you take two actions. And each action costs you a card from your hand.",
+ r:["<b>Two actions per turn</b>, chosen among six: Build, Network, Develop, Sell, Loan and Scout. You may take the same one twice. This chapter shows the first two; the others come later. <b>One exception</b>: in the very first round of the Canal Era, each player takes only one action.",
+    "<b>Each action discards a card</b>, face up, onto your discard pile. Only Build needs a specific card; for every other action, any card will do.",
+    "<b>You may pass</b> instead of taking an action. You still discard a card.",
+    "<b>The money you spend</b> goes on your character tile, on the Turn Order Track. You'll see in chapter 6 why it matters.",
+    "<b>At the end of your turn</b>, draw back up to 8 cards. Once the draw deck is empty, you stop drawing: your hand shrinks until the end of the era."],
+ p:[["Passing without discarding","Every action costs a card, even passing: you always discard two cards per turn, only one in the very first round."]],
+ ref:["Wild cards don't go to your discard pile: they go back to their pile in the middle of the board. You'll see them in chapter 5."],
+ q:[{q:"Second round. You've taken your first action, and nothing useful remains for the second. What do you do?",
+  o:["You pass, discarding a card from your hand.","You pass without discarding: you keep the card for later.","You must take an action, even a useless one."],
+  w:"Passing is allowed, but it costs a card, like any action."}]},
+{id:"construire",b:1,pos:3,t:"Building",l:"Build places one of your Industry tiles on the board. It's the only action that needs a specific card.",
+ r:["<b>With a Location card</b>, you build in that location, even if it isn't part of your network (that's the next step).",
+    "<b>With an Industry card</b>, you build the industry it shows (or one of them, if it shows several), in a location in your network.",
+    "<b>Which space?</b> If possible, an empty space that shows only your industry. Otherwise, an empty space that shows it with another one. If no empty space shows it, you can't build in that location.",
+    "<b>Pay</b> the cost printed on your player mat. If it asks for coal or iron, you'll see in chapter 3 where they come from. A Coal Mine or an Iron Works receives its cubes at once, as shown on the tile.",
+    "<b>During the Canal Era</b>, each player has at most one Industry tile per location. Other players may build in the same location as you."],
+ p:[["Building with an Industry card outside your network","A Location card builds in that location, even outside your network. An Industry card builds that industry, in your network."],
+    ["Placing a second tile in a location once the first is flipped","During the Canal Era, you keep a single Industry tile per location, for the whole era."]],
+ ref:["While you have no tiles on the board, neither Industry nor Link, an Industry card lets you build in any location with an empty space for that industry.",
+      "A Brewery receives 1 beer barrel if built during the Canal Era, 2 during the Rail Era.",
+      "Wild Location: any named location, except the two Farm Breweries. Wild Industry: any industry, in your network. You'll see them in chapter 5."],
+ q:[{q:"With the Birmingham Location card, you build a Manufacturer in Birmingham. Two spaces are empty, outlined on the drawing. Which one gets the tile?",
+  plan:{T:{bi:[0,0,['fe',1,'a',0,4],0]},hc:[['bi',0],['bi',1]]},
+  o:["The space showing only the Manufacturer.","The Cotton / Manufacturer space.","Whichever you like."],
+  w:"A space showing only your industry comes before a space it shares with another."}]},
+{id:"reseau",b:1,pos:3,t:"Your network",l:"Your network tells you where an Industry card lets you build, and where you can place a Link.",
+ r:["<b>A location is part of your network</b> if it holds at least one of your Industry tiles, or if it is adjacent to one of your Link tiles.",
+    "A Link tile touches two locations: <b>both</b> join your network, even if you built nothing there.",
+    "Other players' tiles add nothing to your network. They'll help you in another way, for coal and beer: that's chapter 3."],
+ p:[["Counting a location reached by an opponent's canal as part of your network","A location is in your network if it holds one of your Industry tiles, or is adjacent to one of your Link tiles."]],
+ ref:["A Merchant location extends a network like any other. A Link to Gloucester puts it in your network, and you can place the next one from Gloucester."],
+ q:[{q:"Copper tiles: yours; grey tiles: your opponent's. Which locations are part of your network?",
+  plan:{T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},Li:[['du','bi','v'],['bi','wa','a']]},
+  o:["Dudley and Birmingham.","Dudley, Birmingham and Walsall: a canal links Birmingham to Walsall.","Only Dudley: you built nothing in Birmingham."],
+  w:"Dudley holds your Coal Mine, and your canal touches Dudley and Birmingham. Your opponent's canal adds nothing to your network."}]},
+{id:"canal",b:1,pos:4,t:"Placing a canal",l:"The Network action places a Link tile on the board. During the Canal Era, these are canals.",
+ r:["<b>Discard any card</b>, then place a Link tile on an empty canal: one with no Link tile at all, whoever it belongs to, adjacent to a location in your network.",
+    "<b>A canal costs £3.</b> During the Canal Era, one Network action places a single canal. To place two, take the action twice.",
+    "<b>Only on a canal</b>: lines that are railways only wait for the Rail Era.",
+    "While you have no tiles on the board, neither Industry nor Link, you may place your first canal anywhere."],
+ q:[{q:"This turn, you want a canal between Dudley and Birmingham, then another between Birmingham and Walsall. How many cards and how much money does it cost?",
+  o:["2 cards and £6: two Network actions, one per canal.","1 card and £6: a single Network action places both canals.","1 card and £3: the second canal is free."],
+  w:"During the Canal Era, one Network action places a single canal, for £3. Two canals are two actions, so two cards."}]},
+{id:"premier-tour",b:1,pos:1,t:"Over to you: your first turn",l:"Five decisions, without help. Each answer is checked against the rule, and the summary tells you what to review.",lab:"ps"}],
+tm:{t:"Two rounds, moment by moment",h:"2-player game, Canal Era. The app plays for you; move on when you're ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
+ fini:"Those were your first two rounds. If not everything is clear yet, that's normal: the next steps go back over each moment.",
+ pas:[["The start","You have £17, 8 cards in hand, and your Income marker on space 10 of the Progress Track, income level 0. The board is empty."],
+  ["Round 1 · a single action","In the very first round, each player takes only one action. You choose Build. You discard the Dudley Location card, which lets you build in Dudley. Dudley has a Coal Mine space: you place your level 1 Coal Mine there, your lowest level tile. It costs £5, printed on your mat, and receives 2 coal cubes."],
+  ["End of your turn","The £5 you spent go on your character tile. You draw a card to get back to 8. You took one action, so you discarded one card."],
+  ["End of the round","Your opponent spent £8, you spent £5: since you spent the least, you'll play first in round 2. Then everyone receives the money of their income level: £0 for you. The details come in chapter 6."],
+  ["Round 2 · action 1, Network","You discard a card, here Stafford: any card will do for this action. For £3, you place a canal between Dudley and Birmingham. This canal touches Dudley, already in your network thanks to your Coal Mine. Now Birmingham is in it too."],
+  ["Action 2, Build","You discard the Iron Works Industry card: it lets you build an Iron Works in your network, so in Birmingham. Cost: £5 and 1 coal. You take that coal for free from your Coal Mine in Dudley, connected to Birmingham by your canal. Why that works, you'll see in chapter 3. The Iron Works receives 4 iron cubes."],
+  ["The iron goes to the Market","Right after it's built, an Iron Works fills the empty spaces of the Iron Market. At the start, only the two £1 spaces are empty: 2 cubes go there, and earn you £2. 2 remain on your Iron Works. The Market has its own chapter too, chapter 3."]]},
+cs:{ps:{t:"Over to you: your first turn",h:"Five decisions, without help; each answer is checked against the rule.",bravo:"Five decisions without a mistake: every rule applied.",
+ b:{act:["A single action in the first round","cartes"],carte:["Industry card: in your network","construire"],cas:["The space showing only your industry","construire"],lieu:["One of your tiles per location, in the Canal Era","construire"],can:["One canal per Network action, £3","canal"]},
+ pas:[{k:"act",q:"First round of the game. How many actions do you take, and how many cards do you discard?",
+   o:["One action, and one card discarded.","Two actions, and two cards discarded.","Two actions, and only one card discarded."],
+   w:"In the very first round of the Canal Era, each player takes only one action, for one card."},
+  {k:"carte",q:"Your Coal Mine is in Dudley; you've placed nothing else. With the Manufacturer Industry card, can you build a Manufacturer in Birmingham?",
+   o:["No: an Industry card builds in your network, and Birmingham isn't part of it.","Yes: Birmingham has an empty Manufacturer space.","Yes, by paying £3 more."],
+   w:"An Industry card builds in a location in your network. The Birmingham Location card would have allowed it."},
+  {k:"cas",q:"Your canal puts Birmingham in your network. With the Manufacturer Industry card, you build in Birmingham. Both outlined spaces are empty. Which one do you take?",
+   o:["The Manufacturer-only space.","The Cotton / Manufacturer space.","Whichever you like."],
+   w:"A space showing only your industry comes before a shared space."},
+  {k:"lieu",q:"Canal Era. You already have your Coal Mine in Dudley. With the Dudley Location card, can you build your Iron Works on Dudley's second space?",
+   o:["No: during the Canal Era, only one of your Industry tiles per location.","Yes: the Iron Works space is empty.","Yes, because you play that location's card."],
+   w:"During the Canal Era, each player has at most one Industry tile per location, whatever card is played."},
+  {k:"can",q:"You have £9 left. You want to link Birmingham to Walsall this turn. What do you do?",
+   o:["One Network action: one card discarded, £3, and the canal is placed.","Two Network actions: a canal needs two.","One Network action for £5."],
+   w:"During the Canal Era, one Network action places a canal for £3. Here it touches Birmingham, which is in your network."}]}},
+aide:`<h1>Reference</h1>
+<p class="chantier">Beta: this reference sheet covers the first two chapters. It will grow with the tutorial.</p>
+<h2>Your turn</h2>
+<ol class="phases"><li><b>Two actions</b>, each for a card discarded face up. A single action in the very first round of the Canal Era.</li>
+<li><b>Money spent</b> goes on your character tile.</li>
+<li><b>Draw</b> back up to 8 cards, as long as the draw deck isn't empty.</li></ol>
+<h2>Don't forget</h2>
+<ul class="quand"><li><b>When you pass:</b> still discard a card.</li>
+<li><b>When you build with an Industry card:</b> only in a location in your network. With a Location card: in that location, even outside your network.</li>
+<li><b>When you build during the Canal Era:</b> only one of your Industry tiles per location.</li>
+<li><b>When you take a tile:</b> always the lowest level tile of the chosen industry.</li>
+<li><b>When you choose a space:</b> first a space showing only your industry, otherwise a shared space.</li></ul>
+<h2>Your network</h2>
+<p>The locations that hold one of your Industry tiles, and those adjacent to one of your Link tiles.</p>
+<h2>The actions so far</h2>
+<ul class="quand"><li><b>Build:</b> the right card · the lowest level tile · the space · the cost printed on your mat.</li>
+<li><b>Network, Canal Era:</b> any card · £3 · an empty canal adjacent to your network · a single canal per action.</li>
+<li><b>Pass:</b> one card discarded.</li></ul>
+<h2>Player setup</h2>
+<ol><li>A player mat, £17, a character tile, and the Link and Industry tiles of your colour, stacked front side up on your mat.</li>
+<li>Your VP marker on space 0 of the Progress Track, your Income marker on space 10.</li>
+<li>8 cards in hand, and 1 face-down card to start your discard pile.</li>
+<li>The character tiles are placed at random on the Turn Order Track.</li></ol>`
+};
+
+/* ---------- Brass Birmingham : moteur du tutoriel (repris de Spirit Island) ----------
+   Tout le contenu est dans contenu/<langue>/parcours.js (PARC) : chapitres (blocs), étapes (e : id, b, pos, t, l, r points de règle,
+   p [[erreur jamais affichée, bon réflexe]], ref, fig, lab, q questions), tour montré (tm), consolidations (cs), textes des dessins (tb), aide-mémoire (aide).
+   PARC.venir = chapitres pas encore écrits : affichés grisés dans le sommaire, comptés dans « n chapitres terminés sur N ».
+   Sauvegarde : bb-tuto = {done:{id:1}, cur:id, q:{'étape:qN':{picked,ok,first}}, fin:{}, rate:{}, connu:{}} (identifiants d'étape, jamais de rang). */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const U=PARC.ui,TB=PARC.tb;
+const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e)));
+const ST=Object.assign({done:{},cur:CH[0].id,q:{},fin:{},rate:{},connu:{}},LS.get('bb-tuto',{}));
+['done','q','fin','rate','connu'].forEach(k=>ST[k]=ST[k]||{});if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;
+/* la reprise n'est jamais rouverte au chargement : on reprend à la première étape non terminée (sauvegarde inchangée avant la première navigation) */
+let CUR0=ST.cur;if((CH.find(c=>c.id===CUR0)||{}).hp)CUR0=(CH.find(c=>!c.hp&&!ST.done[c.id])||CH[0]).id;
+const saveST=()=>LS.set('bb-tuto',ST);
+const NP=CH.filter(c=>!c.hp).length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
+
+/* ---------- dessins ----------
+   plan : quatre lieux du plateau (Wolverhampton, Walsall, Dudley, Birmingham), leurs cases et les canaux qui les relient (lus sur la photo du plateau, 04/12/2026).
+   e.T = {lieu:[une entrée par case : 0 (vide) ou [industrie, niveau, 'v' vous | 'a' adversaire, retournée 0/1, cubes]]}
+   e.Li = [[lieu, lieu, 'v' | 'a']] tuiles Liaison posées ; e.res = lieux de votre Réseau ; e.hl = lieux mis en avant ; e.hc = [[lieu, case]] cases mises en avant */
+const LIEUX={wo:{x:16,y:12,c:[['ma'],['ma','ch']]},wa:{x:196,y:12,c:[['fe','ma'],['ma','br']]},du:{x:16,y:150,c:[['ch'],['fe']]},bi:{x:196,y:120,c:[['co','ma'],['ma'],['fe'],['ma']]}};
+const LIGNES={'wa-wo':[160,29,196,29],'du-wo':[60,66,60,150],'bi-wa':[300,66,300,120],'bi-du':[160,171,196,171]};
+const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
+const cle=(a,b)=>[a,b].sort().join('-');
+function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc||[]).map(x=>x.join(':'));let g='';
+ Object.keys(LIGNES).forEach(k=>{const [x1,y1,x2,y2]=LIGNES[k],l=Li.find(x=>cle(x[0],x[1])===k);
+  g+=l?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="p-lia" style="stroke:${l[2]==='v'?'var(--accent)':'var(--adv)'}"/>`:`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="p-can"/>`});
+ Object.keys(LIEUX).forEach(k=>{const L=LIEUX[k],n=L.c.length,cols=n>2?2:n;
+  L.c.forEach((ic,i)=>{const x=L.x+(i%cols)*74,y=L.y+Math.floor(i/cols)*38,t=(T[k]||[])[i];
+   g+=`<rect x="${x}" y="${y}" width="70" height="34" rx="4" class="p-case${hc.includes(k+':'+i)?' hl':''}"/>`;
+   if(t){const [ind,lv,o,f,cu]=t,fill=o==='v'?'var(--accent)':'var(--adv)';
+    g+=`<rect x="${x+2}" y="${y+2}" width="66" height="30" rx="3" style="fill:${fill}"/>`+(f?`<rect x="${x+2}" y="${y+2}" width="66" height="14" rx="3" style="fill:#0d0d0d"/>`:'');
+    g+=`<text x="${x+6}" y="${y+14}" class="p-tt" style="fill:${f?'#f3ece3':o==='v'?'var(--accent-ink)':'#fff'}">${ROM[lv]}</text><text x="${x+6}" y="${y+28}" class="p-tt" style="fill:${o==='v'?'var(--accent-ink)':'#fff'}">${TB.ab[ind]}</text>`;
+    for(let c=0;c<(cu||0);c++)g+=`<rect x="${x+59-(c%4)*9}" y="${y+5+Math.floor(c/4)*9}" width="7" height="7" class="p-cube" style="fill:${ind==='ch'?'var(--ch)':ind==='fe'?'var(--fe)':'#a5682e'}"/>`}
+   else g+=ic.length>1?`<text x="${x+35}" y="${y+15}" text-anchor="middle" class="p-ic">${TB.ab[ic[0]]} /</text><text x="${x+35}" y="${y+28}" text-anchor="middle" class="p-ic">${TB.ab[ic[1]]}</text>`:`<text x="${x+35}" y="${y+21}" text-anchor="middle" class="p-ic">${TB.ab[ic[0]]}</text>`});
+  const by=L.y+Math.ceil(n/cols)*38;
+  g+=`<rect x="${L.x}" y="${by}" width="144" height="17" rx="3" class="p-ban${res.includes(k)?' res':''}" style="fill:${hl.includes(k)?'var(--terra-soft)':'var(--surface)'};${hl.includes(k)?'stroke:var(--terra);stroke-width:2':''}"/><text x="${L.x+72}" y="${by+12.5}" text-anchor="middle" class="p-nom">${TB.lieux[k].toUpperCase()}</text>`});
+ return `<figure class="fig"><svg viewBox="0 0 360 216" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${TB.planLeg}</p>`}
+/* une tuile Industrie, recto et verso, à côté de son emplacement sur le plateau de joueur (valeurs lues sur les photos de Paul, 04/12/2026) */
+function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span class="tl-l">${t.empT}</span><b>${TB.ind.ch} I</b>${t.cout}</div>
+ <div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ch}</b><span>${t.recoit}</span></div></div>
+ <div class="tl vs"><div class="tl-h"><span>I</span><span>${t.lia}</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
+/* cartes en main : TB.cartes[clé] = [type 'l' lieu | 'i' industrie, couleur de bannière, nom] ; f = {clé:[classe, note]} */
+const mains=(l,f)=>`<div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
+const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
+const ordre=e=>`<div class="etat">${e.or.map(([q,d])=>`<span>${q==='v'?TB.vous:TB.adv} : <b>${d} £</b> ${TB.depenses}</span>`).join('')}</div>`;
+const marche=e=>`<div class="mar"><b>${TB.marFer}</b>${e.mfe.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p':''}"></i>`).join('')}</span>`).join('')}<span>…</span></div>`;
+/* un état du tour montré ou d'une consolidation : e.v = panneaux à montrer ; les cartes passent toujours sous le dessin */
+function scene(e){const C=v=>v==='main';return [...(e.v||[]).filter(v=>!C(v)),...(e.v||[]).filter(C)].map(v=>v==='plan'?plan(e):v==='etat'?etat(e):v==='ordre'?ordre(e):v==='marche'?marche(e):v==='main'?mains(e.main||[],e.mf):'').join('')}
+
+/* ---------- le tour montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
+   Partie à 2 joueurs, Période des canaux. Manche 1 : Mine de charbon I à Dudley (carte Lieu Dudley, 5 £, 2 cubes).
+   Manche 2 : canal Dudley-Birmingham (3 £), Usine sidérurgique I à Birmingham (carte Industrie, 5 £ et 1 charbon de la Mine de Dudley), 2 fers au Marché à 1 £. */
+const MAIN0=['du','fe','cov','wal','br','ma','sta','coa'];
+const TM=[];{let e={v:['etat','plan','main'],ar:17,nv:0,mn:1,main:MAIN0};TM.push(e);
+ e=copie(e,e=>{e.v=['plan','etat','main'];e.ar=12;e.T={du:[['ch',1,'v',0,2],0]};e.hl=['du'];e.mf={du:['act',TB.jouee]}});TM.push(e);
+ e=copie(e,e=>{e.v=['etat','main'];e.dep=5;e.main=['fe','cov','wal','br','ma','sta','coa','bir'];e.mf={bir:['act',TB.piochee]}});TM.push(e);
+ e=copie(e,e=>{e.v=['ordre','etat'];e.or=[['v',5],['a',8]];e.dep=0;e.mn=2});TM.push(e);
+ e=copie(e,e=>{e.v=['plan','etat','main'];e.ar=9;e.dep=3;e.Li=[['du','bi','v']];e.res=['du','bi'];e.hl=[];e.mf={sta:['act',TB.jouee]}});TM.push(e);
+ e=copie(e,e=>{e.v=['plan','etat','main'];e.ar=4;e.dep=8;e.T={du:[['ch',1,'v',0,1],0],bi:[0,0,['fe',1,'v',0,4],0]};e.hl=['bi','du'];e.mf={sta:['x',TB.defaussee],fe:['act',TB.jouee]}});TM.push(e);
+ e=copie(e,e=>{e.v=['plan','marche','etat'];e.ar=6;e.T={du:[['ch',1,'v',0,1],0],bi:[0,0,['fe',1,'v',0,2],0]};e.hl=['bi'];e.mf=null;e.mfe=[[1,2],[2,2],[3,2]]});TM.push(e)}
+const LABS={};
+function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="tmz"></div></div>`},
+ init:h=>{let k=0;const X=X0(),Z=$('.tmz',h),d=()=>{const f=X.pas[k];
+  Z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(ET[k])}<div class="row" style="margin-top:10px"><button type="button" data-m="p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-m="s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $('[data-m="p"]',Z).onclick=()=>{k--;d()};$('[data-m="s"]',Z).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab(id)};d()}}}
+LABS.tm=montre('tour-montre',()=>PARC.tm,TM);
+
+/* ---------- consolidations : suites de décisions sans guidage ; terminées à partir de 70 % de règles sans erreur ----------
+   X = {t,h,bravo,pas:[{k,q,o:[bonne réponse en premier],w}],b:{clé:[libellé, étape à revoir]}} ; E = un état par décision, passé à scene(). */
+function finLab(id){const c=CH.find(x=>x.id===id);
+ /* défi d'entrée : consolidation réussie au premier essai → chapitre tenu pour connu */
+ if(c&&DEFI[c.b]===id&&!ST.rate[id]){const ch=CH.filter(x=>x.b===c.b&&x.id!==id);if(ch.some(x=>!ST.done[x.id])){ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
+ ST.fin[id]=1;saveST();if(c){check(c);connu(c)}toc();progress()}
+const seuil=t=>Math.ceil(t*.7-1e-9);
+function verdict(n,t,bravo){const r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1]:n>=seuil(t)?[r(U.assez),1]:[r(U.court),0]}
+function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+ init:h=>{const X=X0(),R=$('.sc',h),n=X.pas.length,K=[...new Set(X.pas.map(q=>q.k))];let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
+   const b=fin?`<button type="button" data-r="re">${U.re}</button>`:fait?`<button type="button" class="pri" data-r="suite">${k===n-1?U.voir:U.suite}</button>`:ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   R.innerHTML=`${fin?'':`${E&&E[k]?scene(E[k]):''}<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===0;bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':U.non+' ')+p.w;cls=ok?'ok':'bad';d()});
+   $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
+   if(fin&&O.libre&&!document.getElementById('ep-sout'))R.insertAdjacentHTML('beforeend','<div id="ep-sout" data-lrmp-soutien="epreuve"></div>');
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(O.hp){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok'}else if(O.libre){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok';finLab(id)}else if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
+  neuf();d()}}}
+/* « À vous de jouer : votre premier tour » : cinq décisions, chacune sur son dessin */
+const R0={T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},Li:[['du','bi','v'],['bi','wa','a']],res:['du','bi']};
+const PS=[{v:['etat','plan'],ar:17,nv:0,mn:1},
+ {v:['plan','main'],T:{du:[['ch',1,'v',0,2],0]},res:['du'],hl:['bi'],main:['ma','wal','sta']},
+ {v:['plan'],T:{du:[['ch',1,'v',0,2],0],bi:[0,0,['fe',1,'a',0,4],0]},Li:[['du','bi','v']],res:['du','bi'],hc:[['bi',0],['bi',1]]},
+ {v:['plan','main'],T:{du:[['ch',1,'v',0,1],0]},Li:[['du','bi','v']],res:['du','bi'],hl:['du'],main:['du']},
+ {v:['plan','etat'],T:{du:[['ch',1,'v',0,1],0]},res:['du'],ar:9,nv:0,hl:['bi','wa']}];
+LABS.ps=suite('premier-tour',()=>PARC.cs.ps,PS);
+const DEFI={1:'premier-tour'};
+
+/* ---------- affichage d'une étape ---------- */
+const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
+const FIGS={carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
+function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
+function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
+ return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
+const OUV=new Set(),FERM=new Set();let DEPC;
+let HPO=false;
+function toc(){let h=!CH.some(c=>c.hp)?'':`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
+ PARC.blocs.forEach((part,k)=>{const l=CH.filter(c=>c.b===k),dn=l.filter(c=>ST.done[c.id]).length,o=(k===DEPC&&!FERM.has(k))||OUV.has(k);
+  h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${k+1}. ${part}</span><span class="pn${dn===l.length?' ok':''}">${dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+  if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${j+1}</span><span>${c.t}</span>${ST.done[c.id]?`<span class="tick" aria-label="${U.termine}">✓</span>`:''}</a></li>`})});
+ (PARC.venir||[]).forEach((part,k)=>{h+=`<li class="part"><span class="venir"><span>${PARC.blocs.length+k+1}. ${part}</span><span class="pn">${U.bientot}</span></span></li>`});
+ $('#toclist').innerHTML=h;
+ const ho=$('#toclist [data-hpo]');if(ho)ho.onclick=()=>{HPO=!HPO;toc()};
+ $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
+ $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent=U.sommaireOn})}
+function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
+ $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace(/\{s\}/g,ch>1||(ch===0&&document.documentElement.lang.slice(0,2)==='en')?'s':'').replace('{t}',NBC);
+ const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(ch,NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
+ if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
+ const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
+ if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
+ if(c.id===CH[0].id&&CH.some(x=>x.hp))h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
+ const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
+  h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
+ if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
+ h+=brH(c.p);
+ if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+ if(c.lab)h+=`<div id="labhost">${LABS[c.lab].html()}</div>`;
+ if(c.id==='epreuve'&&ST.fin.epreuve)h+=`<div id="ep-sout" data-lrmp-soutien="epreuve"></div>`;
+ if(c.q&&c.q.length)h+=`<h2>${U.quiz}</h2>${qBlock(c)}`;
+ h+=`<div id="donebox"></div><div id="connubox"></div>${DEFI[c.b]===c.id?`<p class="pause">${U.pause.replace('{b}',c.part)}</p>`:''}${!next&&(PARC.venir||[]).length?`<p class="chantier">${U.chantier}</p>`:''}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">${U.versAide} →</button>`}</div></section>`;
+ const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
+ $$('.q.rap',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);b.classList.add(j===0?'right':'wrong');if(j===0)st.ok=true;
+  const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+PARC.rap[c.id].w;if(j){const rv=$('.rap-rev',q);if(rv)rv.hidden=false}saveST()}));
+ $$('.q:not(.rap)',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
+  b.classList.add(j===0?'right':'wrong');if(j===0){st.ok=true;if(st.picked.length===1)st.first=true}const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w;saveST();check(c)}));
+ $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+ check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
+/* une étape est terminée quand ses questions ont reçu leur bonne réponse, ou son exercice est allé au bout ; une étape sans question ni exercice se termine à la lecture */
+function check(c){const all=(c.q||[]).map((_,i)=>`${c.id}:q${i}`),ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length;
+ if(!ST.done[c.id]&&(c.lab?ST.fin[c.id]:ok===all.length)){ST.done[c.id]=1;saveST();toc();progress()}
+ const z=$('#donebox');if(z)z.innerHTML=ST.done[c.id]&&(c.lab||all.length)?`<div class="done-banner">${U.fait}</div>`:''}
+$('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?U.sommaireOff:U.sommaireOn};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+
+/* ---------- aide-mémoire, onglets, thème, démarrage ---------- */
+$('#aide').innerHTML=PARC.aide;
+function tab(t){$$('.lrmp-onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='tab-'+t));LS.set('bb-tab',t);window.scrollTo(0,0)}
+$$('.lrmp-onglets button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const TH=['dark','light'];let th=LS.get('bb-theme','dark');
+if(!TH.includes(th))th='dark';const applyTh=()=>{document.documentElement.setAttribute('data-theme',th);$('#theme').title=U.theme[th]};
+$('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set('bb-theme',th);applyTh()};applyTh();
+const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:CUR0,false);
+if(!CH.some(c=>c.id===h0)){const t=LS.get('bb-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
+/* recherche dans le tutoriel et l'aide-mémoire (commun/recherche.js) */
+window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.l}</p><ol>${(c.r||[]).map(x=>`<li>${x}</li>`).join('')}</ol>${(c.p||[]).map(x=>`<p><b>${U.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ aide:{racine:()=>$('#aide'),onglet:n=>tab(n==='aide'?'aide':'learn')}};
+})();
+</script>
+<script src="../commun/recherche.js?v=f299d66fdb" defer></script>
+<script src="../commun/soutien.js?v=0c803f0635" defer></script>
+<footer class="lrmp-pied">
+<a href="../">← All game aids</a>
+<a href="../?app=Brass%20Birmingham#avis">💌 Report a problem</a>
+<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Enjoyed this tool? Buy me a coffee ❤️</a>
+<script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
+<small>Unofficial, free fan-made tool, not affiliated with the game's publisher.</small>
+</footer>
+</body>
+</html>

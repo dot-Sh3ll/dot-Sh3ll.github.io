@@ -1,0 +1,158 @@
+/* Brass: Birmingham, English content. Rules sources: the French rulebook (Funforge, v2018.11) and, for clarifications, the "Teaching Guide and FAQ" (official BGG FAQ).
+   Terms: those of the English edition, as used in the Teaching Guide (Canal Era, Rail Era, round, Build, Network, Develop, Sell, Loan, Scout, Pass…).
+   Every question gives the right answer first; the engine shuffles the order. p = [[mistake, never shown], good habit shown]. */
+const PARC={
+blocs:["The setup","Your first turn"],
+venir:["Coal, iron and beer","Selling","The other actions","The round and the end of the Canal Era","The Rail Era and the end"],
+pos:["Before the game","Two rounds","On your turn · each action","Build action","Network action"],
+ui:{
+ hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Review “{t}”",
+ pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
+ etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
+ chantier:"More is coming: chapters 3 to 7 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
+ pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
+ assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
+ court:"Summary: {n} of {t} without a mistake. You need {m} to finish the step: review the lines marked ✗, then start again.",
+ defiT:"Already know this?",defiP:"Try “{t}”. Succeed on the first try and the whole chapter counts as finished.",defiB:"Try it",
+ connuT:"Chapter counted as known. Its good habits, all the same:",
+ pause:"End of the chapter “{b}”: a good place to stop. Coming back tomorrow helps it stick.",
+ theme:{dark:"Theme: dark",light:"Theme: light"}},
+tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"Pottery",br:"Brewery"},
+ ab:{co:"Cotton",ch:"Coal",fe:"Iron",ma:"Manuf.",ce:"Pottery",br:"Brewery"},
+ lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
+ planAlt:"Four locations of the board, their spaces and the canals between them",
+ planLeg:"Four locations of the board, drawn simply. Blue dashes: an empty canal; solid band: a Link tile. Copper tile: yours; grey tile: your opponent's; Roman numeral: level; small squares: cubes on the tile. Copper banner: a location in your network.",
+ tl:{empT:"On your player mat",cout:"Cost printed on the left: £5",recto:"Front",recoit:"Receives 2 coal cubes when built",verso:"Back",lia:"⬡⬡",pv:"1 VP",rev:"Income: +4 spaces",
+  leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and two icons that count for adjacent Links."},
+ carteL:"Location card",carteI:"Industry card",
+ cartes:{du:["l","or","Dudley"],cov:["l","pu","Coventry"],wal:["l","ro","Walsall"],sta:["l","ro","Stafford"],coa:["l","or","Coalbrookdale"],bir:["l","pu","Birmingham"],
+  fe:["i","","Iron Works"],br:["i","","Brewery"],ma:["i","","Manufacturer"]},
+ jouee:"Played",piochee:"Drawn",defaussee:"Discarded",
+ argent:"Money",revenu:"Income level",depense:"Spent (on your character tile)",manche:"Round",vous:"You",adv:"Your opponent",depenses:"spent this round",marFer:"Iron Market"},
+e:[
+{id:"but",b:0,pos:0,t:"The goal and the two eras",l:"You are an entrepreneur in the English Midlands, between 1770 and 1870. You build industries and link them, first with canals, then with railways. The goal: score the most victory points (VP).",
+ r:["<b>The game is played over two eras</b>: first the Canal Era, then the Rail Era. The player with the most VP at the end of the Rail Era wins.",
+    "<b>VP are scored at the end of each era</b>, not turn by turn. Each player scores for their Links, the canals and railways they built, and for their flipped Industry tiles. What a flipped tile is, you'll see in chapter 4. A few VP also come during the game, from Merchant beer.",
+    "<b>Each era is played in rounds</b>: 10 rounds with 2 players, 9 with 3 players, 8 with 4 players. In each round, every player takes a turn.",
+    "<b>A competitive game, but not a solitary one.</b> Other players' canals, coal and beer will often help you, and yours will help them. You'll see how in chapter 3."],
+ q:[{q:"End of the Canal Era. Your opponent has 40 VP, you have 32. What happens?",
+  o:["The game goes on with the Rail Era: the winner is decided at its end.","Your opponent wins: they have the most VP.","VP start again from zero for the Rail Era."],
+  w:"VP scored in the Canal Era are kept, and the game goes on: the winner is decided at the end of the Rail Era."}]},
+{id:"plateau",b:0,pos:0,t:"The game board",l:"The game board is a map of the Midlands. Here is what you'll look at on it during the game.",
+ r:["<b>Locations</b> show their name on a coloured banner: Birmingham, Dudley, Walsall… Each location has <b>spaces</b>, and each space shows one industry, sometimes two. An Industry tile goes on a space that shows its industry.",
+    "<b>The lines</b> between locations are canals and railways. Link tiles go on them: canals during the Canal Era, railways during the Rail Era.",
+    "<b>Merchants</b> sit on the edges of the board: Warrington, Nottingham, Shrewsbury, Oxford and Gloucester. Nothing is built there: their Merchant tiles buy your goods. That's chapter 4.",
+    "<b>The Coal Market and the Iron Market</b> sell and buy cubes. You'll meet them in chapter 3.",
+    "<b>All around the board</b>, the Progress Track carries your VP marker and your Income marker. In a corner, the Turn Order Track carries the character tiles: it shows who plays first."],
+ fig:"carte",figL:"In this tutorial, we'll mostly look at these four locations, in the middle of the board.",
+ q:[{q:"Can you build an Industry tile in Oxford?",
+  o:["No: Oxford is a Merchant location, it has no industry space.","Yes, on any empty space.","Yes, but only during the Rail Era."],
+  w:"Merchant locations, on the edges of the board, have no industry spaces: nothing is ever built there."}]},
+{id:"vos-tuiles",b:0,pos:0,t:"Your player mat and your tiles",l:"In front of you, your player mat holds your Industry tiles, by industry and by level. It also shows what each one costs.",
+ r:["<b>Six industries</b>: Cotton Mill, Coal Mine, Iron Works, Manufacturer, Pottery and Brewery. Each has several tiles, stacked by level (I, II, III…) on your mat.",
+    "<b>You always take the lowest level tile</b> of the chosen industry. To reach a higher level, the tiles below must leave your mat first: by building them, or with the Develop action, which you'll see in chapter 5.",
+    "<b>The cost</b> is printed to the left of each slot: money (in pounds, £), and sometimes coal or iron. No need to learn it: you'll read it on your mat when you build.",
+    "<b>A tile has two sides.</b> The front shows its level and what it receives or needs. The back is the side with a black top half: it shows its VP (bottom left), the income it brings (the arrow, bottom right) and icons that count for Links (top right). Flipping a tile to its back is chapter 4.",
+    "<b>At the start</b>, everyone has £17, their Income marker on space 10 of the Progress Track, 8 cards in hand, and one face-down card that starts their discard pile."],
+ fig:"tuiles",
+ ref:["A small half-moon next to a slot tells you during which era that tile can be built. You'll meet it again in chapter 7.","On the Progress Track, the coin next to your Income marker gives your income level: space 10 is income level 0."],
+ q:[{q:"You build a Manufacturer. Your mat still holds Manufacturers II, III and IV. Which one do you place?",
+  o:["Level II: you always take the lowest level tile.","Level IV: the one that scores the most.","Any of them, as long as you pay its cost."],
+  w:"You always take the lowest level tile of the chosen industry. Higher levels open up one tile at a time."}]},
+{id:"tour-montre",b:1,pos:1,t:"Two rounds shown",l:"Before the details, watch your first two rounds unfold, in a 2-player game. Don't try to remember everything: each moment gets its own step afterwards.",lab:"tm"},
+{id:"cartes",b:1,pos:2,t:"One card per action",l:"On your turn, you take two actions. And each action costs you a card from your hand.",
+ r:["<b>Two actions per turn</b>, chosen among six: Build, Network, Develop, Sell, Loan and Scout. You may take the same one twice. This chapter shows the first two; the others come later. <b>One exception</b>: in the very first round of the Canal Era, each player takes only one action.",
+    "<b>Each action discards a card</b>, face up, onto your discard pile. Only Build needs a specific card; for every other action, any card will do.",
+    "<b>You may pass</b> instead of taking an action. You still discard a card.",
+    "<b>The money you spend</b> goes on your character tile, on the Turn Order Track. You'll see in chapter 6 why it matters.",
+    "<b>At the end of your turn</b>, draw back up to 8 cards. Once the draw deck is empty, you stop drawing: your hand shrinks until the end of the era."],
+ p:[["Passing without discarding","Every action costs a card, even passing: you always discard two cards per turn, only one in the very first round."]],
+ ref:["Wild cards don't go to your discard pile: they go back to their pile in the middle of the board. You'll see them in chapter 5."],
+ q:[{q:"Second round. You've taken your first action, and nothing useful remains for the second. What do you do?",
+  o:["You pass, discarding a card from your hand.","You pass without discarding: you keep the card for later.","You must take an action, even a useless one."],
+  w:"Passing is allowed, but it costs a card, like any action."}]},
+{id:"construire",b:1,pos:3,t:"Building",l:"Build places one of your Industry tiles on the board. It's the only action that needs a specific card.",
+ r:["<b>With a Location card</b>, you build in that location, even if it isn't part of your network (that's the next step).",
+    "<b>With an Industry card</b>, you build the industry it shows (or one of them, if it shows several), in a location in your network.",
+    "<b>Which space?</b> If possible, an empty space that shows only your industry. Otherwise, an empty space that shows it with another one. If no empty space shows it, you can't build in that location.",
+    "<b>Pay</b> the cost printed on your player mat. If it asks for coal or iron, you'll see in chapter 3 where they come from. A Coal Mine or an Iron Works receives its cubes at once, as shown on the tile.",
+    "<b>During the Canal Era</b>, each player has at most one Industry tile per location. Other players may build in the same location as you."],
+ p:[["Building with an Industry card outside your network","A Location card builds in that location, even outside your network. An Industry card builds that industry, in your network."],
+    ["Placing a second tile in a location once the first is flipped","During the Canal Era, you keep a single Industry tile per location, for the whole era."]],
+ ref:["While you have no tiles on the board, neither Industry nor Link, an Industry card lets you build in any location with an empty space for that industry.",
+      "A Brewery receives 1 beer barrel if built during the Canal Era, 2 during the Rail Era.",
+      "Wild Location: any named location, except the two Farm Breweries. Wild Industry: any industry, in your network. You'll see them in chapter 5."],
+ q:[{q:"With the Birmingham Location card, you build a Manufacturer in Birmingham. Two spaces are empty, outlined on the drawing. Which one gets the tile?",
+  plan:{T:{bi:[0,0,['fe',1,'a',0,4],0]},hc:[['bi',0],['bi',1]]},
+  o:["The space showing only the Manufacturer.","The Cotton / Manufacturer space.","Whichever you like."],
+  w:"A space showing only your industry comes before a space it shares with another."}]},
+{id:"reseau",b:1,pos:3,t:"Your network",l:"Your network tells you where an Industry card lets you build, and where you can place a Link.",
+ r:["<b>A location is part of your network</b> if it holds at least one of your Industry tiles, or if it is adjacent to one of your Link tiles.",
+    "A Link tile touches two locations: <b>both</b> join your network, even if you built nothing there.",
+    "Other players' tiles add nothing to your network. They'll help you in another way, for coal and beer: that's chapter 3."],
+ p:[["Counting a location reached by an opponent's canal as part of your network","A location is in your network if it holds one of your Industry tiles, or is adjacent to one of your Link tiles."]],
+ ref:["A Merchant location extends a network like any other. A Link to Gloucester puts it in your network, and you can place the next one from Gloucester."],
+ q:[{q:"Copper tiles: yours; grey tiles: your opponent's. Which locations are part of your network?",
+  plan:{T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},Li:[['du','bi','v'],['bi','wa','a']]},
+  o:["Dudley and Birmingham.","Dudley, Birmingham and Walsall: a canal links Birmingham to Walsall.","Only Dudley: you built nothing in Birmingham."],
+  w:"Dudley holds your Coal Mine, and your canal touches Dudley and Birmingham. Your opponent's canal adds nothing to your network."}]},
+{id:"canal",b:1,pos:4,t:"Placing a canal",l:"The Network action places a Link tile on the board. During the Canal Era, these are canals.",
+ r:["<b>Discard any card</b>, then place a Link tile on an empty canal: one with no Link tile at all, whoever it belongs to, adjacent to a location in your network.",
+    "<b>A canal costs £3.</b> During the Canal Era, one Network action places a single canal. To place two, take the action twice.",
+    "<b>Only on a canal</b>: lines that are railways only wait for the Rail Era.",
+    "While you have no tiles on the board, neither Industry nor Link, you may place your first canal anywhere."],
+ q:[{q:"This turn, you want a canal between Dudley and Birmingham, then another between Birmingham and Walsall. How many cards and how much money does it cost?",
+  o:["2 cards and £6: two Network actions, one per canal.","1 card and £6: a single Network action places both canals.","1 card and £3: the second canal is free."],
+  w:"During the Canal Era, one Network action places a single canal, for £3. Two canals are two actions, so two cards."}]},
+{id:"premier-tour",b:1,pos:1,t:"Over to you: your first turn",l:"Five decisions, without help. Each answer is checked against the rule, and the summary tells you what to review.",lab:"ps"}],
+tm:{t:"Two rounds, moment by moment",h:"2-player game, Canal Era. The app plays for you; move on when you're ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
+ fini:"Those were your first two rounds. If not everything is clear yet, that's normal: the next steps go back over each moment.",
+ pas:[["The start","You have £17, 8 cards in hand, and your Income marker on space 10 of the Progress Track, income level 0. The board is empty."],
+  ["Round 1 · a single action","In the very first round, each player takes only one action. You choose Build. You discard the Dudley Location card, which lets you build in Dudley. Dudley has a Coal Mine space: you place your level 1 Coal Mine there, your lowest level tile. It costs £5, printed on your mat, and receives 2 coal cubes."],
+  ["End of your turn","The £5 you spent go on your character tile. You draw a card to get back to 8. You took one action, so you discarded one card."],
+  ["End of the round","Your opponent spent £8, you spent £5: since you spent the least, you'll play first in round 2. Then everyone receives the money of their income level: £0 for you. The details come in chapter 6."],
+  ["Round 2 · action 1, Network","You discard a card, here Stafford: any card will do for this action. For £3, you place a canal between Dudley and Birmingham. This canal touches Dudley, already in your network thanks to your Coal Mine. Now Birmingham is in it too."],
+  ["Action 2, Build","You discard the Iron Works Industry card: it lets you build an Iron Works in your network, so in Birmingham. Cost: £5 and 1 coal. You take that coal for free from your Coal Mine in Dudley, connected to Birmingham by your canal. Why that works, you'll see in chapter 3. The Iron Works receives 4 iron cubes."],
+  ["The iron goes to the Market","Right after it's built, an Iron Works fills the empty spaces of the Iron Market. At the start, only the two £1 spaces are empty: 2 cubes go there, and earn you £2. 2 remain on your Iron Works. The Market has its own chapter too, chapter 3."]]},
+cs:{ps:{t:"Over to you: your first turn",h:"Five decisions, without help; each answer is checked against the rule.",bravo:"Five decisions without a mistake: every rule applied.",
+ b:{act:["A single action in the first round","cartes"],carte:["Industry card: in your network","construire"],cas:["The space showing only your industry","construire"],lieu:["One of your tiles per location, in the Canal Era","construire"],can:["One canal per Network action, £3","canal"]},
+ pas:[{k:"act",q:"First round of the game. How many actions do you take, and how many cards do you discard?",
+   o:["One action, and one card discarded.","Two actions, and two cards discarded.","Two actions, and only one card discarded."],
+   w:"In the very first round of the Canal Era, each player takes only one action, for one card."},
+  {k:"carte",q:"Your Coal Mine is in Dudley; you've placed nothing else. With the Manufacturer Industry card, can you build a Manufacturer in Birmingham?",
+   o:["No: an Industry card builds in your network, and Birmingham isn't part of it.","Yes: Birmingham has an empty Manufacturer space.","Yes, by paying £3 more."],
+   w:"An Industry card builds in a location in your network. The Birmingham Location card would have allowed it."},
+  {k:"cas",q:"Your canal puts Birmingham in your network. With the Manufacturer Industry card, you build in Birmingham. Both outlined spaces are empty. Which one do you take?",
+   o:["The Manufacturer-only space.","The Cotton / Manufacturer space.","Whichever you like."],
+   w:"A space showing only your industry comes before a shared space."},
+  {k:"lieu",q:"Canal Era. You already have your Coal Mine in Dudley. With the Dudley Location card, can you build your Iron Works on Dudley's second space?",
+   o:["No: during the Canal Era, only one of your Industry tiles per location.","Yes: the Iron Works space is empty.","Yes, because you play that location's card."],
+   w:"During the Canal Era, each player has at most one Industry tile per location, whatever card is played."},
+  {k:"can",q:"You have £9 left. You want to link Birmingham to Walsall this turn. What do you do?",
+   o:["One Network action: one card discarded, £3, and the canal is placed.","Two Network actions: a canal needs two.","One Network action for £5."],
+   w:"During the Canal Era, one Network action places a canal for £3. Here it touches Birmingham, which is in your network."}]}},
+aide:`<h1>Reference</h1>
+<p class="chantier">Beta: this reference sheet covers the first two chapters. It will grow with the tutorial.</p>
+<h2>Your turn</h2>
+<ol class="phases"><li><b>Two actions</b>, each for a card discarded face up. A single action in the very first round of the Canal Era.</li>
+<li><b>Money spent</b> goes on your character tile.</li>
+<li><b>Draw</b> back up to 8 cards, as long as the draw deck isn't empty.</li></ol>
+<h2>Don't forget</h2>
+<ul class="quand"><li><b>When you pass:</b> still discard a card.</li>
+<li><b>When you build with an Industry card:</b> only in a location in your network. With a Location card: in that location, even outside your network.</li>
+<li><b>When you build during the Canal Era:</b> only one of your Industry tiles per location.</li>
+<li><b>When you take a tile:</b> always the lowest level tile of the chosen industry.</li>
+<li><b>When you choose a space:</b> first a space showing only your industry, otherwise a shared space.</li></ul>
+<h2>Your network</h2>
+<p>The locations that hold one of your Industry tiles, and those adjacent to one of your Link tiles.</p>
+<h2>The actions so far</h2>
+<ul class="quand"><li><b>Build:</b> the right card · the lowest level tile · the space · the cost printed on your mat.</li>
+<li><b>Network, Canal Era:</b> any card · £3 · an empty canal adjacent to your network · a single canal per action.</li>
+<li><b>Pass:</b> one card discarded.</li></ul>
+<h2>Player setup</h2>
+<ol><li>A player mat, £17, a character tile, and the Link and Industry tiles of your colour, stacked front side up on your mat.</li>
+<li>Your VP marker on space 0 of the Progress Track, your Income marker on space 10.</li>
+<li>8 cards in hand, and 1 face-down card to start your discard pile.</li>
+<li>The character tiles are placed at random on the Turn Order Track.</li></ol>`
+};

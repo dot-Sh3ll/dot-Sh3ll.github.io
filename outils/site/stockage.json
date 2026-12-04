@@ -54,6 +54,13 @@
     "si-theme",
     "si-tuto"
    ]
+  },
+  "brass-birmingham": {
+   "cles": [
+    "bb-tab",
+    "bb-theme",
+    "bb-tuto"
+   ]
   }
  }
 }

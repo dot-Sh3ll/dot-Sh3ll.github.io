@@ -1,0 +1,32 @@
+{
+ "dossier": "brass-birmingham",
+ "jeu": "bb",
+ "glyphe": "🏭",
+ "cree": "2026-12-04",
+ "nom": {
+  "fr": "Brass Birmingham",
+  "en": "Brass: Birmingham"
+ },
+ "texte": {
+  "fr": "Apprenez le jeu pas à pas : deux Manches montrées, des exercices sur la carte des Midlands et des quiz. Avec aide-mémoire.",
+  "en": "Learn the game step by step: two rounds shown, exercises on the map of the Midlands and quizzes. Includes a reference sheet."
+ },
+ "tags": [
+  {
+   "fr": "Tutoriel",
+   "en": "Tutorial"
+  },
+  {
+   "fr": "Aide-mémoire",
+   "en": "Reference"
+  }
+ ],
+ "langues": "FR · EN",
+ "nouveau_jeu": {
+  "chip": "Brass Birmingham",
+  "recherche": "brass birmingham",
+  "accent": "#e0893a",
+  "c1": "#643d1a",
+  "c2": "#1a1006"
+ }
+}

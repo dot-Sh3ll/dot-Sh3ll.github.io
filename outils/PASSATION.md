@@ -61,9 +61,9 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
   Elle ne compte donc pas comme matériel « sur la table » : les règles des actions et des ressources s'enseignent et peuvent se demander.
   Elle sert seulement de liste de contrôle pour l'aide-mémoire.
 - Fins de chapitre, choix de Paul : **quiz de décisions dessinées, plus deux vrais mini-jeux** (acheminer du charbon, vendre avec de la bière).
-- **Plan soumis, en attente de sa validation** : Claude Doc « Brass Birmingham · plan du tutoriel » (https://claude.ai/artifact/DJSTvdpwG4MJFCjKNdKXgm) :
+- **Plan validé par Paul le 04/12/2026, 12 h 49** : Claude Doc « Brass Birmingham · plan du tutoriel » (https://claude.ai/artifact/DJSTvdpwG4MJFCjKNdKXgm) :
   7 chapitres, 35 étapes, tour montré (Mine de charbon à Dudley, canal Dudley-Birmingham, Usine sidérurgique), 18 bons réflexes, huit points à valider
-  (dont l'identité proposée : `brass-birmingham`, `bb`, cuivre `#e0893a`, Playfair Display, thème sombre). **Rien n'est construit, aucune appli créée.**
+  (dont l'identité proposée : `brass-birmingham`, `bb`, cuivre `#e0893a`, Playfair Display, thème sombre). **Appli créée, chapitres 1 et 2 en ligne en bêta le 04/12/2026 (détail dans `CLAUDE.md`). Suite : chapitre 3 « Charbon, fer et bière » et son mini-jeu.**
 
 ## Points ouverts avec Paul
 

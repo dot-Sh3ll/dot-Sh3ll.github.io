@@ -151,5 +151,30 @@
    "Les règles pas à pas, aide-mémoire",
    "Rules step by step, reference"
   ]
+ },
+ "brass-birmingham": {
+  "code": "bb",
+  "formulaire": "Brass Birmingham",
+  "couleur": "#e0893a",
+  "police": "Playfair Display",
+  "jeu": {
+   "fr": "Brass Birmingham",
+   "en": "Brass: Birmingham"
+  },
+  "seo": {
+   "fr": [
+    "Brass Birmingham : apprendre les règles pas à pas",
+    "Apprenez Brass Birmingham pas à pas avec un tutoriel interactif, puis gardez l'aide-mémoire sous la main. Gratuit."
+   ],
+   "en": [
+    "Brass: Birmingham: learn the rules step by step",
+    "Learn Brass: Birmingham step by step with an interactive tutorial, then keep the reference sheet at hand. Free."
+   ]
+  },
+  "og": [
+   "Brass Birmingham",
+   "Les règles pas à pas, aide-mémoire",
+   "Rules step by step, reference"
+  ]
  }
 }
