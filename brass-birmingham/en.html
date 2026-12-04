@@ -154,6 +154,7 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .ca{border:1px solid var(--line);border-top:8px solid var(--muted);border-radius:8px;background:var(--surface);padding:6px 9px;font-size:13.5px;line-height:1.3;display:flex;flex-direction:column;min-width:0}
 .ca.l-pu{border-top-color:#8a5fb5}.ca.l-or{border-top-color:#c79a3d}.ca.l-ro{border-top-color:#a8473c}.ca.l-tq{border-top-color:#3f9e9a}.ca.ind{border-top-color:var(--accent)}
 .ca small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.ca b{font-weight:700}.ca.act{outline:3px solid var(--terra);outline-offset:1px}.ca.x{opacity:.45;border-style:dashed}
+.cas-t{margin:10px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .cas{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:6px 0 10px}
 .etat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}.etat span{background:var(--sunk);border-radius:999px;padding:2px 10px}.etat b{font-weight:700}
 /* Marché du fer : quelques lignes */
@@ -281,7 +282,7 @@ tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"P
  ab:{co:"Cotton",ch:"Coal",fe:"Iron",ma:"Manuf.",ce:"Pottery",br:"Brewery"},
  lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
  planAlt:"Four locations of the board, their spaces and the canals between them",
- planLeg:{base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level; small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
+ mainT:"Your hand",planLeg:{hl:"Purple frame: the location we're talking about.",base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level.",cub:"Small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
  tl:{empT:"On your player mat",cout:"Cost printed on the left: £5",recto:"Front",recoit:"Receives 2 coal cubes when built",verso:"Back",lia:"⬡⬡",pv:"1 VP",rev:"Income: +4 spaces",
   leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and, top right, two icons that count for adjacent Links."},
  carteL:"Location card",carteI:"Industry card",
@@ -293,6 +294,7 @@ e:[
 {id:"but",b:0,pos:0,t:"The goal and the two eras",l:"You are an entrepreneur in the English Midlands, between 1770 and 1870. You build industries and link them, first with canals, then with railways. The goal: score the most victory points (VP).",
  r:["<b>The game is played over two eras</b>: first the Canal Era, then the Rail Era. The player with the most VP at the end of the Rail Era wins.",
     "<b>VP are scored at the end of each era</b>. Each player scores for their Links, the canals and railways they built, and for their flipped Industry tiles. We'll get to this business of flipped tiles in chapter 4. A few VP also come during the game, from Merchant beer.",
+    "<b>Your cards decide what you build, and where.</b> A Location card lets you build in that location. An Industry card lets you build that industry, in a location in your network (what your network is, you'll see in chapter 2). For each action, you play a card from your hand.",
     "<b>Each era is played in rounds</b>: 10 rounds with 2 players, 9 with 3 players, 8 with 4 players. In each round, every player takes a turn.",
     "<b>A competitive game, but not a solitary one.</b> Other players' canals, coal and beer will often help you, and yours will help them. You'll see how in chapter 3."],
  q:[{q:"End of the Canal Era. Your opponent has 40 VP, you have 32. What happens?",
@@ -324,7 +326,7 @@ e:[
  r:["<b>Two actions per turn</b>, chosen among six: Build, Network, Develop, Sell, Loan and Scout. You may take the same one twice. This chapter shows the first two; the others come later. <b>One exception</b>: in the very first round of the Canal Era, each player takes only one action.",
     "<b>Each action discards a card</b>, face up, onto your discard pile. Only Build needs a specific card; for every other action, any card will do.",
     "<b>You may pass</b> instead of taking an action. You still discard a card.",
-    "<b>The money you spend</b> goes on your character tile, on the Turn Order Track. You'll see in chapter 6 why it matters.",
+    "<b>The money you spend</b> goes on your character tile, on the Turn Order Track. It decides who starts the next round: whoever spent the least during the round plays first.",
     "<b>At the end of your turn</b>, draw back up to 8 cards. Once the draw deck is empty, you stop drawing: your hand shrinks until the end of the era."],
  p:[["Passing without discarding","Every action costs a card, even passing: you always discard two cards per turn, only one in the very first round."]],
  ref:["Wild cards don't go to your discard pile: they go back to their pile in the middle of the board. You'll see them in chapter 5."],
@@ -346,18 +348,18 @@ e:[
   plan:{T:{bi:[0,0,['fe',1,'a',0,4],0]},hc:[['bi',0],['bi',1]]},
   o:["The space showing only the Manufacturer.","The Cotton / Manufacturer space.","Whichever you like."],
   w:"A space showing only your industry comes before a space it shares with another."}]},
-{id:"reseau",b:1,pos:3,t:"Your network",l:"Your network tells you where an Industry card lets you build, and where you can place a Link.",
+{id:"reseau",b:1,pos:3,t:"Your network",l:"Your network determines where you can build your industries and create Links.",
  r:["<b>A location is part of your network</b> if it holds at least one of your Industry tiles, or if it is adjacent to one of your Link tiles.",
     "A Link tile touches two locations: <b>both</b> join your network, even if you built nothing there.",
-    "Other players' tiles add nothing to your network. They'll help you in another way, for coal and beer: that's chapter 3."],
+    "Other players' tiles add nothing to your network. They'll help you in another way, for coal and beer: that's the next chapter."],
  p:[["Counting a location reached by an opponent's canal as part of your network","A location is in your network if it holds one of your Industry tiles, or is adjacent to one of your Link tiles."]],
  ref:["A Merchant location extends a network like any other. A Link to Gloucester puts it in your network, and you can place the next one from Gloucester."],
  q:[{q:"Which locations are part of your network?",
   plan:{T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},Li:[['du','bi','v'],['bi','wa','a']]},
   o:["Dudley and Birmingham.","Dudley, Birmingham and Walsall: a canal links Birmingham to Walsall.","Only Dudley: you built nothing in Birmingham."],
   w:"Dudley holds your Coal Mine, and your canal touches Dudley and Birmingham. Your opponent's canal adds nothing to your network."}]},
-{id:"canal",b:1,pos:4,t:"Placing a canal",l:"The Network action places a Link tile on the board. During the Canal Era, these are canals.",
- r:["<b>Discard any card</b>, then place a Link tile on an empty canal: one with no Link tile at all, whoever it belongs to, adjacent to a location in your network.",
+{id:"canal",b:1,pos:4,t:"Placing a canal",l:"The Network action places a Link tile on the board. During the Canal Era, these are… canals.",
+ r:["<b>Discard any card</b>, then place a Link tile on an empty canal: one with no Link tile, adjacent to a location in your network.",
     "<b>A canal costs £3.</b> During the Canal Era, one Network action places a single canal. To place two, take the action twice.",
     "<b>Only on a canal</b>: lines that are railways only wait for the Rail Era.",
     "While you have no tiles on the board, neither Industry nor Link, you may place your first canal anywhere."],
@@ -369,11 +371,11 @@ tm:{t:"Two rounds, moment by moment",h:"2-player game, Canal Era. The app plays 
  fini:"Those were your first two rounds. If not everything is clear yet, that's normal: the next steps go back over each moment.",
  pas:[["The start","You have £17, 8 cards in hand, and your Income marker on space 10 of the Progress Track, income level 0. The board is empty."],
   ["Round 1 · a single action","In the very first round, each player takes only one action. You choose Build. You discard the Dudley Location card, which lets you build in Dudley. Dudley has a Coal Mine space: you place your level 1 Coal Mine there, your lowest level tile. It costs £5, printed on your mat, and receives 2 coal cubes."],
-  ["End of your turn","The £5 you spent go on your character tile. You draw a card to get back to 8. You took one action, so you discarded one card."],
-  ["End of the round","Your opponent spent £8, you spent £5: since you spent the least, you'll play first in round 2. Then everyone receives the money of their income level: £0 for you. The details come in chapter 6."],
-  ["Round 2 · action 1, Network","You discard a card, here Stafford: any card will do for this action. For £3, you place a canal between Dudley and Birmingham. This canal touches Dudley, already in your network thanks to your Coal Mine. Now Birmingham is in it too."],
-  ["Action 2, Build","You discard the Iron Works Industry card: it lets you build an Iron Works in your network, so in Birmingham. Cost: £5 and 1 coal. You take that coal for free from your Coal Mine in Dudley, connected to Birmingham by your canal. Why that works, you'll see in chapter 3. The Iron Works receives 4 iron cubes."],
-  ["The iron goes to the Market","Right after it's built, an Iron Works fills the empty spaces of the Iron Market. At the start, only the two £1 spaces are empty: 2 cubes go there, and earn you £2. 2 remain on your Iron Works. The Market has its own chapter too, chapter 3."]]},
+  ["End of your turn","The £5 you spent go on your character tile. You draw a card to get back to 8. Each action is paid by discarding a card from your hand: since you took a single action, you discarded a single card. The step “One card per action” comes back to this."],
+  ["End of the round","Your opponent spent £8, you spent £5: since you spent the least, you'll play first in round 2. Then everyone receives the money of their income level: £0 for you."],
+  ["Round 2 · action 1, Network","You take the Network action, which places a Link tile. To do it, you discard a card from your hand, here Stafford: any card will do for this action. For £3, you place a canal between Dudley and Birmingham. This canal touches Dudley, already in your network thanks to your Coal Mine. Now Birmingham is part of your network too."],
+  ["Action 2, Build","You discard the Iron Works Industry card: it lets you build an Iron Works in your network, so in Birmingham. Cost: £5 and 1 coal. You take that coal for free from your Coal Mine in Dudley, connected to Birmingham by your canal. The logistics of coal will be explained in chapter 3. The Iron Works starts with 4 iron cubes stored on the tile. Just like the coal, they'll serve as resources for building."],
+  ["The iron goes to the Market","Right after it's built, an Iron Works fills the empty spaces of the Iron Market. At the start, only the two £1 spaces are empty: 2 cubes go there, and earn you £2. 2 remain on your Iron Works. We'll see everything about the Coal and Iron Markets in chapter 3."]]},
 cs:{ps:{t:"Over to you: your first turn",h:"Five decisions, without help; each answer is checked against the rule.",bravo:"Five decisions without a mistake: every rule applied.",
  b:{act:["A single action in the first round","cartes"],carte:["Industry card: in your network","construire"],cas:["The space showing only your industry","construire"],lieu:["One of your tiles per location, in the Canal Era","construire"],can:["One canal per Network action, £3","canal"]},
  pas:[{k:"act",q:"First round of the game. How many actions do you take, and how many cards do you discard?",
@@ -456,14 +458,14 @@ function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc|
   const by=L.y+Math.ceil(n/cols)*38;
   g=`<rect x="${L.x-6}" y="${L.y-6}" width="156" height="${by-L.y+29}" rx="7" class="p-cad"/>`+g;
   g+=`<rect x="${L.x}" y="${by}" width="144" height="17" rx="3" class="p-ban${res.includes(k)?' res':''}" style="fill:${hl.includes(k)?'var(--terra-soft)':'var(--surface)'};${hl.includes(k)?'stroke:var(--terra);stroke-width:2':''}"/><text x="${L.x+72}" y="${by+12.5}" text-anchor="middle" class="p-nom">${TB.lieux[k].toUpperCase()}</text>`});
- const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LIGNES).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',res.length?P.res:''].filter(Boolean).join(' ');
+ const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LIGNES).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',res.length?P.res:'',hl.length?P.hl:''].filter(Boolean).join(' ');
  return `<figure class="fig"><svg viewBox="-4 -4 368 228" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
 /* une tuile Industrie, recto et verso, à côté de son emplacement sur le plateau de joueur (valeurs lues sur les photos de Paul, 04/12/2026) */
 function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span class="tl-l">${t.empT}</span><b>${TB.ind.ch} I</b>${t.cout}</div>
  <div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ch}</b><span>${t.recoit}</span></div></div>
  <div class="tl vs"><div class="tl-h"><span>I</span><span>${t.lia}</span></div><div class="tl-b"><span class="tl-l" style="margin:0">${t.verso}</span><span>${t.pv}</span><span>${t.rev}</span></div></div></div><p class="leg">${t.leg}</p>`}
 /* cartes en main : TB.cartes[clé] = [type 'l' lieu | 'i' industrie, couleur de bannière, nom] ; f = {clé:[classe, note]} */
-const mains=(l,f)=>`<div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
+const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
 const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
 const ordre=e=>`<div class="etat">${e.or.map(([q,d])=>`<span>${q==='v'?TB.vous:TB.adv} : <b>${d} £</b> ${TB.depenses}</span>`).join('')}</div>`;
 const marche=e=>`<div class="mar"><b>${TB.marFer}</b>${e.mfe.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p':''}"></i>`).join('')}</span>`).join('')}<span>…</span></div>`;
