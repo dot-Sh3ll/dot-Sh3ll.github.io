@@ -16,7 +16,7 @@ ui:{
  court:"Summary: {n} of {t} without a mistake. You need {m} to finish the step: review the lines marked ✗, then start again.",
  defiT:"Already know this?",defiP:"Try “{t}”. Succeed on the first try and the whole chapter counts as finished.",defiB:"Try it",
  connuT:"Chapter counted as known. Its good habits, all the same:",
- pause:"End of the chapter “{b}”: a good place to stop. Coming back tomorrow helps it stick.",
+ pause:"End of the chapter “{b}”: a good place to stop. A night's rest helps you remember what you learned today.",
  theme:{dark:"Theme: dark",light:"Theme: light"}},
 tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"Pottery",br:"Brewery"},
  ab:{co:"Cotton",ch:"Coal",fe:"Iron",ma:"Manuf.",ce:"Pottery",br:"Brewery"},

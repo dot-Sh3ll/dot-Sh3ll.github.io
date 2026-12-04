@@ -17,7 +17,7 @@ ui:{
  court:"Bilan : {n} sur {t} sans erreur. Il en faut {m} pour terminer l'étape : revoyez les lignes marquées ✗, puis recommencez.",
  defiT:"Vous connaissez déjà ?",defiP:"Essayez « {t} ». Réussi du premier coup, tout le chapitre est tenu pour terminé.",defiB:"Essayer",
  connuT:"Chapitre tenu pour connu. Ses bons réflexes, tout de même :",
- pause:"Fin du chapitre « {b} » : un bon endroit pour s'arrêter. Reprendre demain fixe mieux.",
+ pause:"Fin du chapitre « {b} » : un bon endroit pour s'arrêter. Une nuit de repos permet de mieux retenir ce qui a été appris aujourd'hui.",
  theme:{dark:"Thème : sombre",light:"Thème : clair"}},
 tb:{ind:{co:"Filature de coton",ch:"Mine de charbon",fe:"Usine sidérurgique",ma:"Manufacture",ce:"Usine de céramique",br:"Brasserie"},
  ab:{co:"Filature",ch:"Mine",fe:"Usine sid.",ma:"Manuf.",ce:"Céramique",br:"Brasserie"},
