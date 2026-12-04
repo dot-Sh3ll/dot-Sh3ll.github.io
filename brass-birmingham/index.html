@@ -159,7 +159,7 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .etat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}.etat span{background:var(--sunk);border-radius:999px;padding:2px 10px}.etat b{font-weight:700}
 /* Marché du fer : quelques lignes */
 .mar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13.5px;margin:6px 0 10px}.mar b{font-weight:600;color:var(--muted);margin-right:4px}.mar span{display:inline-flex;gap:3px;align-items:center}
-.mc{width:14px;height:14px;border-radius:3px;border:1.5px dashed var(--line);display:inline-block}.mc.p{background:var(--fe);border:1px solid rgba(0,0,0,.5)}
+.mc{width:14px;height:14px;border-radius:3px;border:1.5px dashed var(--line);display:inline-block}.mc.p{border:1px solid rgba(0,0,0,.5)}.mc.p.fe{background:var(--fe)}.mc.p.ch{background:#3a3a3a;border-color:#a8a8a8}
 /* questions */
 .qs{display:flex;flex-direction:column;gap:12px}
 .q{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:9px;padding:13px 15px}
@@ -222,7 +222,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Sommaire du tutoriel">
-    <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p><p class="betanote">Bêta : deux chapitres sur sept sont écrits. Les suivants arrivent très vite.</p>
+    <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p><p class="betanote">Bêta : trois chapitres sur sept sont écrits. Les suivants arrivent très vite.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -263,14 +263,14 @@ function lrmpElan(ch,nb){
    Mise en scène (de ma part) : partie à 2 joueurs ; quatre lieux du plateau dessinés, cases et canaux lus sur la photo du plateau, à confirmer.
    Chaque question donne la bonne réponse en premier ; le moteur change l'ordre. p = [[erreur, jamais affichée], bon réflexe affiché]. */
 const PARC={
-blocs:["Le cadre","Votre premier tour"],
-venir:["Charbon, fer et bière","Vendre","Les autres actions","La Manche et la fin des canaux","Les chemins de fer et la fin"],
-pos:["Avant la partie","Deux Manches","À votre tour · chaque action","Action Construction","Action Réseau"],
+blocs:["Le cadre","Votre premier tour","Charbon, fer et bière"],
+venir:["Vendre","Les autres actions","La Manche et la fin des canaux","Les chemins de fer et la fin"],
+pos:["Avant la partie","Deux Manches","À votre tour · chaque action","Action Construction","Action Réseau","Quand vous construisez ou vendez","Action Construction · payer le coût"],
 ui:{
  hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.",rapRev:"Revoir « {t} »",
  pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
  etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitre{s} terminé{s} sur {t}",bientot:"bientôt",
- chantier:"La suite arrive : les chapitres 3 à 7 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
+ chantier:"La suite arrive : les chapitres 4 à 7 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
  sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
  pas:"Décision {n} sur {t}",suite:"Décision suivante",voir:"Voir le bilan",re:"Recommencer",non:"Non.",revoir:"Revoir « {t} »",
  assez:"Bilan : {n} sur {t} sans erreur. C'est suffisant : étape terminée. Chaque ligne marquée ✗ ouvre l'étape à revoir.",
@@ -290,7 +290,7 @@ tb:{ind:{co:"Filature de coton",ch:"Mine de charbon",fe:"Usine sidérurgique",ma
  cartes:{du:["l","or","Dudley"],cov:["l","pu","Coventry"],wal:["l","ro","Walsall"],sta:["l","ro","Stafford"],coa:["l","or","Coalbrookdale"],bir:["l","pu","Birmingham"],
   fe:["i","","Usine sidérurgique"],br:["i","","Brasserie"],ma:["i","","Manufacture"]},
  jouee:"Jouée",piochee:"Piochée",defaussee:"Défaussée",
- argent:"Argent",revenu:"Niveau de revenu",depense:"Dépensé (sur votre tuile Personnage)",manche:"Manche",vous:"Vous",adv:"Votre adversaire",depenses:"dépensées dans la Manche",marFer:"Marché du fer"},
+ argent:"Argent",revenu:"Niveau de revenu",depense:"Dépensé (sur votre tuile Personnage)",manche:"Manche",vous:"Vous",adv:"Votre adversaire",depenses:"dépensées dans la Manche",marFer:"Marché du fer",marCh:"Marché du charbon",vide:"vide : {p} £ le cube"},
 e:[
 {id:"but",b:0,pos:0,t:"Le but et les deux Périodes",l:"Vous êtes un entrepreneur des Midlands, en Angleterre, entre 1770 et 1870. Vous construisez des industries et vous les reliez, d'abord par des canaux, puis par des chemins de fer. Le but : marquer le plus de points de victoire (PV).",
  r:["<b>La partie se joue en deux Périodes</b> : d'abord la Période des canaux, puis la Période des chemins de fer. Le joueur qui a le plus de PV à la fin de la Période des chemins de fer gagne.",
@@ -367,7 +367,73 @@ e:[
  q:[{q:"Ce tour-ci, vous voulez poser un canal entre Dudley et Birmingham, puis un autre entre Birmingham et Walsall. Combien de cartes et d'argent cela vous coûte-t-il ?",
   o:["2 cartes et 6 £ : deux actions Réseau, une par canal.","1 carte et 6 £ : une seule action Réseau pose les deux canaux.","1 carte et 3 £ : le second canal est gratuit."],
   w:"Pendant la Période des canaux, une action Réseau pose un seul canal, à 3 £. Deux canaux, ce sont deux actions, donc deux cartes."}]},
-{id:"premier-tour",b:1,pos:1,t:"À vous de jouer : votre premier tour",l:"Cinq décisions, sans aide. Chaque réponse est vérifiée contre la règle, et le bilan vous dit quoi revoir.",lab:"ps"}],
+{id:"premier-tour",b:1,pos:1,t:"À vous de jouer : votre premier tour",l:"Cinq décisions, sans aide. Chaque réponse est vérifiée contre la règle, et le bilan vous dit quoi revoir.",lab:"ps"},
+{id:"relies",b:2,pos:5,t:"Des lieux reliés",l:"Votre Réseau vous dit où construire. Pour le charbon et la bière, une autre question compte : les lieux sont-ils reliés ?",
+ r:["<b>Deux lieux sont reliés</b> s'il existe une suite continue de tuiles Liaison entre eux.",
+    "<b>Peu importe à qui sont ces tuiles</b> : les canaux de vos adversaires vous relient aussi bien que les vôtres.",
+    "<b>Relié n'est pas la même chose que Réseau.</b> Votre Réseau sert à construire et à poser des Liaisons ; « relié » sert pour le charbon, la bière d'un adversaire et la Vente. Deux lieux de votre Réseau peuvent très bien ne pas être reliés entre eux."],
+ fig:"relies",figL:"Dudley et Walsall sont reliés : votre canal mène à Birmingham, celui de votre adversaire continue jusqu'à Walsall.",
+ p:[["Croire qu'on ne peut passer que par ses propres canaux","Deux lieux sont reliés par une suite continue de tuiles Liaison, à qui qu'elles soient."]],
+ q:[{q:"Wolverhampton et Birmingham sont-ils reliés ?",plan:{T:{du:[['ch',1,'v',0,2],0]},Li:[['wo','du','a'],['du','bi','v']],hl:['wo','bi']},
+  o:["Oui : le canal de votre adversaire et le vôtre forment une suite continue.","Non : le canal Wolverhampton-Dudley n'est pas à vous.","Non : il faudrait un canal direct entre les deux."],
+  w:"Une suite continue de tuiles Liaison suffit, quel que soit leur propriétaire."}]},
+{id:"charbon",b:2,pos:6,t:"Acheminer du charbon",l:"Certaines industries, et plus tard les chemins de fer, demandent du charbon. Le charbon voyage par vos canaux… et par ceux des autres.",
+ r:["<b>Le coût sur votre plateau dit combien de charbon il faut.</b> Le lieu où vous construisez doit être relié à une source de charbon, une fois votre tuile posée.",
+    "<b>Première source : la Mine de charbon non retournée la plus proche</b> parmi celles qui sont reliées, à vous ou à un adversaire. La distance se compte en tuiles Liaison. Ce charbon est <b>gratuit</b>.",
+    "Si deux Mines sont aussi proches, vous choisissez. Si la Mine se vide et qu'il vous faut encore du charbon, passez à la plus proche des suivantes.",
+    "<b>Seconde source, seulement s'il n'y a aucune Mine reliée</b> : le Marché du charbon, à condition que le lieu soit relié à un Marchand. Vous achetez les cubes un par un, au prix le plus bas affiché.",
+    "Sans Mine reliée et sans lien vers un Marchand, vous ne pouvez pas construire la tuile."],
+ p:[["Payer le charbon d'une Mine, ou passer par le Marché alors qu'une Mine est reliée","Le charbon vient de la Mine reliée la plus proche, à vous ou non, et ne coûte rien. Le Marché ne sert que s'il n'y en a pas, et si vous êtes relié à un Marchand."]],
+ ref:["Deux Mines aussi proches : vous prenez tout le charbon de celle que vous avez choisie avant de passer à l'autre.","Le charbon utilisé retourne dans la réserve.","Marché du charbon vide : vous pouvez quand même acheter, à 8 £ le cube (si le lieu est relié à un Marchand)."],
+ q:[{q:"Vous construisez à Birmingham une tuile qui demande 1 charbon. D'où vient-il ?",plan:{T:{du:[['ch',1,'v',0,2],0],wo:[0,['ch',1,'a',0,2]]},Li:[['wo','du','a'],['du','bi','v']],hl:['bi']},
+  o:["De votre Mine de Dudley, gratuitement : c'est la Mine reliée la plus proche (1 canal).","De la Mine de Wolverhampton : on prend d'abord chez l'adversaire.","Du Marché du charbon, au prix le plus bas."],
+  w:"Dudley est à 1 canal de Birmingham, Wolverhampton à 2. La plus proche des Mines reliées fournit le charbon, gratuitement."}]},
+{id:"fer",b:2,pos:6,t:"Acheminer du fer",l:"Le fer, lui, n'a pas besoin de canal : on le transportait en charrette.",
+ r:["<b>Le fer sert</b> à construire certaines industries (le coût le dit) et à l'action Développement, que vous verrez au chapitre 5.",
+    "<b>Aucune liaison n'est nécessaire</b> : prenez le fer sur n'importe quelle Usine sidérurgique non retournée du plateau, à vous ou à un adversaire. Il est <b>gratuit</b>, et chaque cube peut venir d'une Usine différente.",
+    "<b>S'il n'y a plus aucune Usine sidérurgique non retournée</b>, achetez le fer au Marché du fer, un cube après l'autre, au prix le plus bas affiché. Là non plus, aucune liaison n'est nécessaire."],
+ p:[["Chercher une liaison vers une Usine sidérurgique","Le fer vient de n'importe quelle Usine sidérurgique du plateau, sans aucun lien."]],
+ ref:["Le fer utilisé retourne dans la réserve.","Marché du fer vide : vous pouvez quand même acheter, à 6 £ le cube."],
+ q:[{q:"Vous construisez à Dudley une tuile qui demande 1 fer. L'Usine sidérurgique de votre adversaire, à Walsall, en a 4. Pouvez-vous le prendre ?",plan:{T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},hl:['du','wa']},
+  o:["Oui, gratuitement : le fer n'a besoin d'aucune liaison.","Non : Walsall n'est pas relié à Dudley.","Oui, mais vous le payez à votre adversaire."],
+  w:"Le fer se prend sur n'importe quelle Usine sidérurgique non retournée, sans lien et sans payer."}]},
+{id:"vendre-cubes",b:2,pos:3,t:"Mines et Usines : le Marché, puis le verso",l:"Une Mine de charbon ou une Usine sidérurgique peut vendre une partie de ses cubes au Marché. Mais seulement au moment où vous la construisez.",
+ r:["<b>Une Mine de charbon reliée à un Marchand</b> (icône des deux flèches ⇄) : dès sa construction, déplacez autant de cubes que possible vers les cases vides du Marché du charbon, en remplissant d'abord les plus chères. Chaque cube vous rapporte le prix imprimé à côté de sa case.",
+    "<b>Une Usine sidérurgique</b> fait de même avec le Marché du fer, qu'elle soit reliée ou non.",
+    "<b>Plus tard, c'est trop tard</b> : une Mine reliée à un Marchand après sa construction garde son charbon.",
+    "<b>Une Mine, une Usine sidérurgique ou une Brasserie se retourne</b> dès que son dernier cube ou son dernier Tonneau la quitte, même si c'est un adversaire qui l'a pris. Son propriétaire avance alors son marqueur de Revenu. Le verso et le revenu, c'est le chapitre suivant."],
+ fig:"marches",figL:"Les deux Marchés au début de la partie : seules les cases à 1 £ ont de la place.",
+ p:[["Vendre au Marché les cubes d'une Mine construite plus tôt","Les cubes ne se vendent au Marché qu'au moment où vous construisez la Mine ou l'Usine."]],
+ q:[{q:"Vous construisez une Mine de charbon II, reliée à Oxford : elle reçoit 3 cubes. Le Marché du charbon est dessiné ci-dessous. Combien de cubes partent au Marché, et combien gagnez-vous ?",mch:[[1,1],[2,1],[3,2],[4,2],[5,2],[6,2],[7,2]],
+  o:["2 cubes, pour 3 £ : il n'y a que 2 cases vides, à 2 £ et à 1 £.","3 cubes, pour 3 £ : la Mine se vide d'un coup.","Aucun : il faut une action pour vendre au Marché."],
+  w:"La Mine remplit les cases vides, de la plus chère à la moins chère : 2 £ puis 1 £. Le troisième cube reste sur la tuile."}]},
+{id:"biere",b:2,pos:5,t:"Les Brasseries et la bière",l:"Dernière ressource : la bière. Elle se boit sur place ou voyage… selon à qui elle appartient.",
+ r:["<b>Une Brasserie</b> reçoit 1 Tonneau de bière quand vous la construisez pendant la Période des canaux, 2 pendant la Période des chemins de fer.",
+    "<b>La bière sert à vendre</b> (le chapitre suivant) et, pendant la Période des chemins de fer, à poser deux chemins de fer d'un coup. Le coin en haut à droite d'une tuile dit combien de Tonneaux elle demande pour être vendue.",
+    "<b>Trois sources, toutes gratuites</b>, et chaque Tonneau peut venir d'une source différente : vos Brasseries non retournées, où qu'elles soient, sans lien ; la Brasserie non retournée d'un adversaire, si elle est reliée au lieu qui demande la bière ; le Tonneau posé près du Marchand à qui vous vendez (vous le verrez au chapitre suivant).",
+    "<b>La bière ne s'achète jamais.</b> Sans Tonneau disponible, l'action qui en demande est impossible."],
+ p:[["Prendre la bière d'un adversaire sans être relié, ou chercher une liaison vers sa propre Brasserie","Votre bière voyage sans lien. Celle d'un adversaire doit être reliée au lieu qui la demande."]],
+ ref:["Les Tonneaux utilisés retournent dans la réserve."],
+ q:[{q:"La Brasserie de votre adversaire, à Walsall, a 1 Tonneau. Vous avez besoin d'une bière à Birmingham. Pouvez-vous la prendre ?",plan:{T:{wa:[0,['br',1,'a',0,1]],du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v']],hl:['wa','bi']},
+  o:["Non : Walsall n'est pas relié à Birmingham. Si c'était votre Brasserie, vous pourriez.","Oui : la bière n'a jamais besoin de lien.","Oui, en payant 1 £ à votre adversaire."],
+  w:"La bière d'un adversaire doit être reliée au lieu qui la demande. La vôtre, elle, voyage sans lien."}]},
+{id:"charbon-seul",b:2,pos:3,t:"À vous de jouer : acheminer du charbon",l:"Un vrai mini-jeu : posez ce qu'il faut, dans le bon ordre, et trouvez le bon charbon. Chaque geste est vérifié contre la règle.",lab:"c3"}],
+mj:{c3:{t:"À vous de jouer : acheminer du charbon",
+ sit:"Vous voulez construire votre Usine sidérurgique I à Birmingham, avec la carte Industrie Usine sidérurgique. Elle coûte 5 £ et 1 charbon. Votre Mine de Dudley est retournée : elle n'a plus de charbon. La Mine de votre adversaire, à Wolverhampton, en a 2.",
+ ph:["Préparer le terrain","Construire et prendre le charbon"],
+ qA:"Que faites-vous d'abord ?",bBat:"Construire l'Usine sidérurgique à Birmingham",bCan:"Poser un canal (action Réseau, 3 £)",
+ errRel:"Pas encore : Birmingham n'est pas dans votre Réseau, et il n'est relié à aucune Mine. Sans charbon relié, la tuile ne peut pas être construite.",
+ qC:"Quel canal posez-vous ?",canal:{"bi-du":"Dudley – Birmingham","bi-wa":"Birmingham – Walsall","wa-wo":"Wolverhampton – Walsall"},
+ errRes:"Ce canal ne touche aucun lieu de votre Réseau : votre Réseau, c'est Dudley, où se trouve votre Mine.",
+ okCanal:"Canal posé pour 3 £ : Birmingham entre dans votre Réseau, et il est relié à Dudley, puis à Wolverhampton par le canal de votre adversaire.",
+ qS:"Vous construisez l'Usine à Birmingham. D'où vient le charbon ?",src:{du:"De votre Mine de Dudley",wo:"De la Mine de Wolverhampton (adversaire)",m:"Du Marché du charbon"},
+ errDu:"Votre Mine de Dudley est retournée : il n'y a plus de charbon dessus.",
+ errM:"Une Mine reliée a encore du charbon : le Marché ne sert que s'il n'y en a aucune. Et ici, Birmingham n'est relié à aucun Marchand.",
+ okSrc:"Bien : la Mine de Wolverhampton est la seule Mine reliée qui a encore du charbon, à 2 canaux. Peu importe qu'elle soit à votre adversaire.",
+ qP:"Combien payez-vous ce cube de charbon ?",pay:{"0":"Rien","1":"1 £ à votre adversaire","m":"Le prix du Marché"},
+ errGra:"Le charbon pris sur une Mine est gratuit, à qui qu'elle soit.",okGra:"Rien : le charbon d'une Mine ne coûte rien. Votre adversaire est même content, sa Mine se vide.",
+ ok:"Usine construite.",bravo:"Tout juste : le bon canal, dans le bon ordre, et le bon charbon.",reussi:"Réussi",aRefaire:"À refaire",
+ b:{res:["Un canal qui touche votre Réseau","canal"],rel:["Relier avant de construire","charbon"],src:["La Mine reliée non retournée, à qui qu'elle soit","charbon"],gra:["Le charbon d'une Mine est gratuit","charbon"]}}},
 tm:{t:"Deux Manches, moment par moment",h:"Partie à 2 joueurs, Période des canaux. L'appli joue pour vous ; avancez quand vous êtes prêt.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Voilà vos deux premières Manches. Si tout n'est pas encore clair, c'est normal : les étapes qui suivent reprennent chaque moment.",
  pas:[["Le départ","Vous avez 17 £, 8 cartes en main, et votre marqueur de Revenu sur la case 10 de la piste Progression, celle du Niveau de revenu 0. Le plateau est vide."],
@@ -395,7 +461,7 @@ cs:{ps:{t:"À vous de jouer : votre premier tour",h:"Cinq décisions, sans aide 
    o:["Une action Réseau : une carte défaussée, 3 £, et le canal est posé.","Deux actions Réseau : un canal en demande deux.","Une action Réseau à 5 £."],
    w:"Pendant la Période des canaux, une action Réseau pose un canal pour 3 £. Ici, il touche Birmingham, dans votre Réseau."}]}},
 aide:`<h1>Aide-mémoire</h1>
-<p class="chantier">Bêta : cet aide-mémoire couvre les deux premiers chapitres. Il grandira avec le tutoriel.</p>
+<p class="chantier">Bêta : cet aide-mémoire couvre les trois premiers chapitres. Il grandira avec le tutoriel.</p>
 <h2>Votre tour</h2>
 <ol class="phases"><li><b>Deux actions</b>, chacune contre une carte défaussée face visible. Une seule action à la toute première Manche de la Période des canaux.</li>
 <li><b>L'argent dépensé</b> va sur votre tuile Personnage.</li>
@@ -407,7 +473,13 @@ aide:`<h1>Aide-mémoire</h1>
 <li><b>Quand vous prenez une tuile :</b> toujours la tuile de plus bas niveau de l'industrie choisie.</li>
 <li><b>Quand vous choisissez une case :</b> d'abord une case qui ne montre que votre industrie, sinon une case partagée.</li></ul>
 <h2>Votre Réseau</h2>
-<p>Les lieux qui portent une de vos tuiles Industrie, et ceux que touche une de vos tuiles Liaison.</p>
+<p>Les lieux qui portent une de vos tuiles Industrie, et ceux que touche une de vos tuiles Liaison. À ne pas confondre avec « reliés » : une suite continue de tuiles Liaison, à n'importe quel joueur.</p>
+<h2>Les ressources</h2>
+<ul class="quand"><li><b>Quand il vous faut du charbon :</b> la Mine non retournée la plus proche parmi celles qui sont reliées, à vous ou non, gratuitement. Aucune Mine reliée : le Marché du charbon, si le lieu est relié à un Marchand (vide : 8 £ le cube).</li>
+<li><b>Quand il vous faut du fer :</b> n'importe quelle Usine sidérurgique non retournée, sans lien, gratuitement. Aucune : le Marché du fer, sans lien (vide : 6 £ le cube).</li>
+<li><b>Quand il vous faut de la bière :</b> vos Brasseries, sans lien ; celle d'un adversaire, si elle est reliée ; le Tonneau du Marchand à qui vous vendez. Elle ne s'achète jamais.</li>
+<li><b>Quand vous construisez une Mine ou une Usine sidérurgique :</b> remplissez aussitôt les cases vides du Marché, les plus chères d'abord (Mine : seulement si elle est reliée à un Marchand). Plus jamais ensuite.</li>
+<li><b>Quand le dernier cube ou Tonneau quitte une tuile :</b> son propriétaire la retourne et avance son marqueur de Revenu.</li></ul>
 <h2>Les actions vues jusqu'ici</h2>
 <ul class="quand"><li><b>Construction :</b> la carte qui convient · la tuile de plus bas niveau · la case · le coût imprimé sur votre plateau.</li>
 <li><b>Réseau, Période des canaux :</b> n'importe quelle carte · 3 £ · un canal libre qui touche votre Réseau · un seul canal par action.</li>
@@ -469,7 +541,9 @@ function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span 
 const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const [t,c,n]=TB.cartes[k],x=f&&f[k];return `<div class="ca ${t==='l'?'l-'+c:'ind'}${x?' '+x[0]:''}"><small>${t==='l'?TB.carteL:TB.carteI}</small><b>${n}</b>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
 const etat=e=>`<div class="etat"><span>${TB.argent} : <b>${e.ar} £</b></span><span>${TB.revenu} : <b>${e.nv}</b></span>${e.dep!=null?`<span>${TB.depense} : <b>${e.dep} £</b></span>`:''}${e.mn!=null?`<span>${TB.manche} <b>${e.mn}</b></span>`:''}</div>`;
 const ordre=e=>`<div class="etat">${e.or.map(([q,d])=>`<span>${q==='v'?TB.vous:TB.adv} : <b>${d} £</b> ${TB.depenses}</span>`).join('')}</div>`;
-const marche=e=>`<div class="mar"><b>${TB.marFer}</b>${e.mfe.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p':''}"></i>`).join('')}</span>`).join('')}<span>…</span></div>`;
+const marL=(t,rows,plein,vide,cl)=>`<div class="mar"><b>${t}</b>${rows.map(([p,n])=>`<span>${p} £ ${[0,1].map(i=>`<i class="mc${i<n?' p '+cl:''}"></i>`).join('')}</span>`).join('')}<span>${rows.length<plein?'…':TB.vide.replace('{p}',vide)}</span></div>`;
+const MCH=[[1,1],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2]],MFE=[[1,0],[2,2],[3,2],[4,2],[5,2]];
+const marche=e=>(e.mch?marL(TB.marCh,e.mch,7,8,'ch'):'')+(e.mfe?marL(TB.marFer,e.mfe,5,6,'fe'):'');
 /* un état du tour montré ou d'une consolidation : e.v = panneaux à montrer ; les cartes passent toujours sous le dessin */
 function scene(e){const C=v=>v==='main';return [...(e.v||[]).filter(v=>!C(v)),...(e.v||[]).filter(C)].map(v=>v==='plan'?plan(e):v==='etat'?etat(e):v==='ordre'?ordre(e):v==='marche'?marche(e):v==='main'?mains(e.main||[],e.mf):'').join('')}
 
@@ -519,14 +593,43 @@ const PS=[{v:['etat','plan'],ar:17,nv:0,mn:1},
  {v:['plan','main'],T:{du:[['ch',1,'v',0,1],0]},Li:[['du','bi','v']],res:['du','bi'],hl:['du'],main:['du']},
  {v:['plan','etat'],T:{du:[['ch',1,'v',0,1],0]},res:['du'],ar:9,nv:0,hl:['bi','wa']}];
 LABS.ps=suite('premier-tour',()=>PARC.cs.ps,PS);
-const DEFI={1:'premier-tour'};
+/* chapitre 3, mini-jeu (plan validé par Paul) : acheminer du charbon jusqu'à Birmingham.
+   Votre Mine de Dudley est retournée (vide) ; la Mine de votre adversaire, à Wolverhampton, a 2 cubes ; son canal relie Wolverhampton à Dudley.
+   Il faut d'abord poser le canal Dudley-Birmingham (le seul libre qui touche votre Réseau), puis construire l'Usine sidérurgique et prendre le charbon,
+   gratuitement, sur la Mine de Wolverhampton (la seule Mine reliée non retournée). Bilan : res (canal qui touche le Réseau), rel (relier avant de construire),
+   src (la Mine reliée non retournée, à qui qu'elle soit), gra (charbon gratuit). Textes : PARC.mj.c3. */
+function mjCharbon(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+ init:h=>{const X=X0(),Z=$('.mjz',h),K=['res','rel','src','gra'];let S;
+  const neuf=()=>{S={ph:'a',ar:12,T:{wo:[0,['ch',2,'a',0,2]],du:[['ch',1,'v',1,0],0]},Li:[['wo','du','a']],res:['du'],f:{},msg:'',bad:0,fin:null}};
+  const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
+  const clore=()=>{const n=K.filter(k=>!S.f[k]).length,v=verdict(n,K.length,X.bravo);S.ph='fin';S.fin=[v[1],X.ok+' '+v[0]];if(v[1])return finLab(id);ST.rate[id]=1;saveST()};
+  const A={
+   ab:()=>dit(X.errRel,'rel'),
+   ac:()=>{S.ph='c';dit('')},
+   c:k=>{if(k!=='bi-du')return dit(X.errRes,'res');S.Li.push(['du','bi','v']);S.res=['du','bi'];S.ar-=3;S.ph='b';dit(X.okCanal)},
+   s:k=>{if(k==='du')return dit(X.errDu,'src');if(k==='m')return dit(X.errM,'src');S.T.bi=[0,0,['fe',1,'v',0,4],0];S.T.wo[1][4]=1;S.ar-=5;S.ph='p';dit(X.okSrc)},
+   p:k=>{if(k!=='0')return dit(X.errGra,'gra');dit(X.okGra);clore()},
+   re:()=>neuf()};
+  const d=()=>{const fin=S.ph==='fin',ix={a:0,c:0,b:1,p:1,fin:1}[S.ph];let q='',b='';
+   if(S.ph==='a'){q=X.qA;b=`<button type="button" data-a="ab">${X.bBat}</button><button type="button" data-a="ac">${X.bCan}</button>`}
+   else if(S.ph==='c'){q=X.qC;b=['bi-du','bi-wa','wa-wo'].map(k=>`<button type="button" data-a="c:${k}">${X.canal[k]}</button>`).join('')}
+   else if(S.ph==='b'){q=X.qS;b=['du','wo','m'].map(k=>`<button type="button" data-a="s:${k}">${X.src[k]}</button>`).join('')}
+   else if(S.ph==='p'){q=X.qP;b=['0','1','m'].map(k=>`<button type="button" data-a="p:${k}">${X.pay[k]}</button>`).join('')}
+   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${plan({T:S.T,Li:S.Li,res:S.res,hl:['bi']})}${etat({ar:S.ar,nv:0})}
+    <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}"><b>${S.fin[0]?X.reussi:X.aRefaire}.</b> ${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
+    ${q?`<p class="mj-q">${q}</p>`:''}<div class="row choix mj-b">${b}</div><div class="row"><button type="button" class="ghost mj-re" data-a="re">${U.re}</button></div>`;
+   $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]);d()});
+   $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
+  neuf();d()}}}
+LABS.c3=mjCharbon('charbon-seul',()=>PARC.mj.c3);
+const DEFI={1:'premier-tour',2:'charbon-seul'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
+const FIGS={relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
- return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
+ return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.mch||x.mfe?marche(x):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
 const OUV=new Set(),FERM=new Set();let DEPC;
 let HPO=false;
 function toc(){let h=!CH.some(c=>c.hp)?'':`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}

@@ -2,14 +2,14 @@
    Terms: those of the English edition, as used in the Teaching Guide (Canal Era, Rail Era, round, Build, Network, Develop, Sell, Loan, Scout, Pass…).
    Every question gives the right answer first; the engine shuffles the order. p = [[mistake, never shown], good habit shown]. */
 const PARC={
-blocs:["The setup","Your first turn"],
-venir:["Coal, iron and beer","Selling","The other actions","The round and the end of the Canal Era","The Rail Era and the end"],
-pos:["Before the game","Two rounds","On your turn · each action","Build action","Network action"],
+blocs:["The setup","Your first turn","Coal, iron and beer"],
+venir:["Selling","The other actions","The round and the end of the Canal Era","The Rail Era and the end"],
+pos:["Before the game","Two rounds","On your turn · each action","Build action","Network action","When you build or sell","Build action · paying the cost"],
 ui:{
  hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Review “{t}”",
  pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
- chantier:"More is coming: chapters 3 to 7 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ chantier:"More is coming: chapters 4 to 7 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
  sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
  pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
  assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
@@ -29,7 +29,7 @@ tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"P
  cartes:{du:["l","or","Dudley"],cov:["l","pu","Coventry"],wal:["l","ro","Walsall"],sta:["l","ro","Stafford"],coa:["l","or","Coalbrookdale"],bir:["l","pu","Birmingham"],
   fe:["i","","Iron Works"],br:["i","","Brewery"],ma:["i","","Manufacturer"]},
  jouee:"Played",piochee:"Drawn",defaussee:"Discarded",
- argent:"Money",revenu:"Income level",depense:"Spent (on your character tile)",manche:"Round",vous:"You",adv:"Your opponent",depenses:"spent this round",marFer:"Iron Market"},
+ argent:"Money",revenu:"Income level",depense:"Spent (on your character tile)",manche:"Round",vous:"You",adv:"Your opponent",depenses:"spent this round",marFer:"Iron Market",marCh:"Coal Market",vide:"empty: £{p} per cube"},
 e:[
 {id:"but",b:0,pos:0,t:"The goal and the two eras",l:"You are an entrepreneur in the English Midlands, between 1770 and 1870. You build industries and link them, first with canals, then with railways. The goal: score the most victory points (VP).",
  r:["<b>The game is played over two eras</b>: first the Canal Era, then the Rail Era. The player with the most VP at the end of the Rail Era wins.",
@@ -106,7 +106,73 @@ e:[
  q:[{q:"This turn, you want a canal between Dudley and Birmingham, then another between Birmingham and Walsall. How many cards and how much money does it cost?",
   o:["2 cards and £6: two Network actions, one per canal.","1 card and £6: a single Network action places both canals.","1 card and £3: the second canal is free."],
   w:"During the Canal Era, one Network action places a single canal, for £3. Two canals are two actions, so two cards."}]},
-{id:"premier-tour",b:1,pos:1,t:"Over to you: your first turn",l:"Five decisions, without help. Each answer is checked against the rule, and the summary tells you what to review.",lab:"ps"}],
+{id:"premier-tour",b:1,pos:1,t:"Over to you: your first turn",l:"Five decisions, without help. Each answer is checked against the rule, and the summary tells you what to review.",lab:"ps"},
+{id:"relies",b:2,pos:5,t:"Connected locations",l:"Your network tells you where to build. For coal and beer, another question matters: are the locations connected?",
+ r:["<b>Two locations are connected</b> if there is an unbroken line of Link tiles between them.",
+    "<b>It doesn't matter who owns those tiles</b>: your opponents' canals connect you just as well as yours.",
+    "<b>Connected is not the same as network.</b> Your network is for building and placing Links; “connected” is for coal, an opponent's beer and selling. Two locations in your network may very well not be connected to each other."],
+ fig:"relies",figL:"Dudley and Walsall are connected: your canal leads to Birmingham, your opponent's goes on to Walsall.",
+ p:[["Thinking you can only go through your own canals","Two locations are connected by an unbroken line of Link tiles, whoever owns them."]],
+ q:[{q:"Are Wolverhampton and Birmingham connected?",plan:{T:{du:[['ch',1,'v',0,2],0]},Li:[['wo','du','a'],['du','bi','v']],hl:['wo','bi']},
+  o:["Yes: your opponent's canal and yours form an unbroken line.","No: the Wolverhampton-Dudley canal isn't yours.","No: they would need a direct canal."],
+  w:"An unbroken line of Link tiles is enough, whoever owns them."}]},
+{id:"charbon",b:2,pos:6,t:"Consuming coal",l:"Some industries, and later railways, need coal. Coal travels along your canals… and other players' canals.",
+ r:["<b>The cost on your mat says how much coal you need.</b> The location where you build must be connected to a source of coal, once your tile is placed.",
+    "<b>First source: the closest unflipped Coal Mine</b> among those that are connected, yours or an opponent's. Distance is counted in Link tiles. That coal is <b>free</b>.",
+    "If two Coal Mines are equally close, you choose. If the Mine runs out and you still need coal, move on to the next closest one.",
+    "<b>Second source, only if no Coal Mine is connected</b>: the Coal Market, provided the location is connected to a Merchant. You buy cubes one at a time, at the lowest price shown.",
+    "With no connected Coal Mine and no connection to a Merchant, you can't build the tile."],
+ p:[["Paying for a Coal Mine's coal, or using the Market while a Coal Mine is connected","Coal comes from the closest connected Coal Mine, yours or not, and costs nothing. The Market is only used when there's none, and if you're connected to a Merchant."]],
+ ref:["Two equally close Coal Mines: take all the coal from the one you chose before moving to the other.","Coal used goes back to the general supply.","Empty Coal Market: you can still buy, at £8 per cube (if the location is connected to a Merchant)."],
+ q:[{q:"You build a tile in Birmingham that needs 1 coal. Where does it come from?",plan:{T:{du:[['ch',1,'v',0,2],0],wo:[0,['ch',1,'a',0,2]]},Li:[['wo','du','a'],['du','bi','v']],hl:['bi']},
+  o:["From your Coal Mine in Dudley, for free: it's the closest connected Coal Mine (1 canal).","From the Wolverhampton Coal Mine: you take from your opponent first.","From the Coal Market, at the lowest price."],
+  w:"Dudley is 1 canal from Birmingham, Wolverhampton 2. The closest connected Coal Mine provides the coal, for free."}]},
+{id:"fer",b:2,pos:6,t:"Consuming iron",l:"Iron doesn't need a canal: it was carried by horse and wagon.",
+ r:["<b>Iron is used</b> to build some industries (the cost says so) and for the Develop action, which you'll see in chapter 5.",
+    "<b>No connection is needed</b>: take iron from any unflipped Iron Works on the board, yours or an opponent's. It's <b>free</b>, and each cube may come from a different Iron Works.",
+    "<b>If there's no unflipped Iron Works left</b>, buy iron from the Iron Market, one cube at a time, at the lowest price shown. No connection needed there either."],
+ p:[["Looking for a connection to an Iron Works","Iron comes from any Iron Works on the board, with no connection at all."]],
+ ref:["Iron used goes back to the general supply.","Empty Iron Market: you can still buy, at £6 per cube."],
+ q:[{q:"You build a tile in Dudley that needs 1 iron. Your opponent's Iron Works in Walsall has 4. Can you take it?",plan:{T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},hl:['du','wa']},
+  o:["Yes, for free: iron needs no connection.","No: Walsall isn't connected to Dudley.","Yes, but you pay your opponent for it."],
+  w:"Iron is taken from any unflipped Iron Works, with no connection and no payment."}]},
+{id:"vendre-cubes",b:2,pos:3,t:"Coal Mines and Iron Works: the Market, then the back",l:"A Coal Mine or an Iron Works can sell some of its cubes to the Market. But only when you build it.",
+ r:["<b>A Coal Mine connected to a Merchant</b> (the double-arrow icon ⇄): as soon as it's built, move as many cubes as possible to the empty spaces of the Coal Market, filling the most expensive ones first. Each cube earns you the price printed next to its space.",
+    "<b>An Iron Works</b> does the same with the Iron Market, connected or not.",
+    "<b>Later is too late</b>: a Coal Mine connected to a Merchant after it was built keeps its coal.",
+    "<b>A Coal Mine, an Iron Works or a Brewery flips</b> as soon as its last cube or barrel leaves it, even if an opponent took it. Its owner then moves their Income marker. The back and the income are the next chapter."],
+ fig:"marches",figL:"Both Markets at the start of the game: only the £1 spaces have room.",
+ p:[["Selling the cubes of a Coal Mine built earlier to the Market","Cubes are only sold to the Market when you build the Coal Mine or Iron Works."]],
+ q:[{q:"You build a level 2 Coal Mine, connected to Oxford: it receives 3 cubes. The Coal Market is drawn below. How many cubes go to the Market, and how much do you earn?",mch:[[1,1],[2,1],[3,2],[4,2],[5,2],[6,2],[7,2]],
+  o:["2 cubes, for £3: there are only 2 empty spaces, at £2 and £1.","3 cubes, for £3: the Coal Mine empties in one go.","None: selling to the Market takes an action."],
+  w:"The Coal Mine fills the empty spaces, from the most to the least expensive: £2 then £1. The third cube stays on the tile."}]},
+{id:"biere",b:2,pos:5,t:"Breweries and beer",l:"The last resource: beer. It's drunk on the spot or it travels… depending on who owns it.",
+ r:["<b>A Brewery</b> receives 1 beer barrel when you build it during the Canal Era, 2 during the Rail Era.",
+    "<b>Beer is used for selling</b> (the next chapter) and, during the Rail Era, to place two railways at once. The top right corner of a tile says how many barrels it needs to be sold.",
+    "<b>Three sources, all free</b>, and each barrel may come from a different source: your unflipped Breweries, wherever they are, with no connection; an opponent's unflipped Brewery, if it's connected to the location that needs the beer; the barrel next to the Merchant you're selling to (you'll see it in the next chapter).",
+    "<b>Beer can never be bought.</b> With no barrel available, the action that needs it is impossible."],
+ p:[["Taking an opponent's beer without a connection, or looking for a connection to your own Brewery","Your beer travels with no connection. An opponent's beer must be connected to the location that needs it."]],
+ ref:["Beer barrels used go back to the general supply."],
+ q:[{q:"Your opponent's Brewery in Walsall has 1 barrel. You need a beer in Birmingham. Can you take it?",plan:{T:{wa:[0,['br',1,'a',0,1]],du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v']],hl:['wa','bi']},
+  o:["No: Walsall isn't connected to Birmingham. If it were your Brewery, you could.","Yes: beer never needs a connection.","Yes, by paying your opponent £1."],
+  w:"An opponent's beer must be connected to the location that needs it. Yours travels with no connection."}]},
+{id:"charbon-seul",b:2,pos:3,t:"Over to you: consuming coal",l:"A real mini-game: place what's needed, in the right order, and find the right coal. Each move is checked against the rule.",lab:"c3"}],
+mj:{c3:{t:"Over to you: consuming coal",
+ sit:"You want to build your level 1 Iron Works in Birmingham, with the Iron Works Industry card. It costs £5 and 1 coal. Your Coal Mine in Dudley is flipped: it has no coal left. Your opponent's Coal Mine, in Wolverhampton, has 2.",
+ ph:["Prepare the ground","Build and take the coal"],
+ qA:"What do you do first?",bBat:"Build the Iron Works in Birmingham",bCan:"Place a canal (Network action, £3)",
+ errRel:"Not yet: Birmingham isn't in your network, and it isn't connected to any Coal Mine. Without connected coal, the tile can't be built.",
+ qC:"Which canal do you place?",canal:{"bi-du":"Dudley – Birmingham","bi-wa":"Birmingham – Walsall","wa-wo":"Wolverhampton – Walsall"},
+ errRes:"That canal touches no location in your network: your network is Dudley, where your Coal Mine is.",
+ okCanal:"Canal placed for £3: Birmingham joins your network, and it is connected to Dudley, then to Wolverhampton through your opponent's canal.",
+ qS:"You build the Iron Works in Birmingham. Where does the coal come from?",src:{du:"From your Coal Mine in Dudley",wo:"From the Wolverhampton Coal Mine (opponent)",m:"From the Coal Market"},
+ errDu:"Your Coal Mine in Dudley is flipped: there's no coal left on it.",
+ errM:"A connected Coal Mine still has coal: the Market is only used when there's none. And here, Birmingham isn't connected to any Merchant.",
+ okSrc:"Right: the Wolverhampton Coal Mine is the only connected Coal Mine with coal left, 2 canals away. It doesn't matter that it's your opponent's.",
+ qP:"How much do you pay for this coal cube?",pay:{"0":"Nothing","1":"£1 to your opponent","m":"The Market price"},
+ errGra:"Coal taken from a Coal Mine is free, whoever owns it.",okGra:"Nothing: coal from a Coal Mine costs nothing. Your opponent is even happy, their Coal Mine is emptying.",
+ ok:"Iron Works built.",bravo:"Spot on: the right canal, in the right order, and the right coal.",reussi:"Success",aRefaire:"Try again",
+ b:{res:["A canal adjacent to your network","canal"],rel:["Connect before you build","charbon"],src:["The connected unflipped Coal Mine, whoever owns it","charbon"],gra:["Coal from a Coal Mine is free","charbon"]}}},
 tm:{t:"Two rounds, moment by moment",h:"2-player game, Canal Era. The app plays for you; move on when you're ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"Those were your first two rounds. If not everything is clear yet, that's normal: the next steps go back over each moment.",
  pas:[["The start","You have £17, 8 cards in hand, and your Income marker on space 10 of the Progress Track, income level 0. The board is empty."],
@@ -134,7 +200,7 @@ cs:{ps:{t:"Over to you: your first turn",h:"Five decisions, without help; each a
    o:["One Network action: one card discarded, £3, and the canal is placed.","Two Network actions: a canal needs two.","One Network action for £5."],
    w:"During the Canal Era, one Network action places a canal for £3. Here it touches Birmingham, which is in your network."}]}},
 aide:`<h1>Reference</h1>
-<p class="chantier">Beta: this reference sheet covers the first two chapters. It will grow with the tutorial.</p>
+<p class="chantier">Beta: this reference sheet covers the first three chapters. It will grow with the tutorial.</p>
 <h2>Your turn</h2>
 <ol class="phases"><li><b>Two actions</b>, each for a card discarded face up. A single action in the very first round of the Canal Era.</li>
 <li><b>Money spent</b> goes on your character tile.</li>
@@ -146,7 +212,13 @@ aide:`<h1>Reference</h1>
 <li><b>When you take a tile:</b> always the lowest level tile of the chosen industry.</li>
 <li><b>When you choose a space:</b> first a space showing only your industry, otherwise a shared space.</li></ul>
 <h2>Your network</h2>
-<p>The locations that hold one of your Industry tiles, and those adjacent to one of your Link tiles.</p>
+<p>The locations that hold one of your Industry tiles, and those adjacent to one of your Link tiles. Not to be confused with “connected”: an unbroken line of Link tiles, owned by any player.</p>
+<h2>Resources</h2>
+<ul class="quand"><li><b>When you need coal:</b> the closest unflipped Coal Mine among those connected, yours or not, for free. No connected Coal Mine: the Coal Market, if the location is connected to a Merchant (empty: £8 per cube).</li>
+<li><b>When you need iron:</b> any unflipped Iron Works, no connection, for free. None: the Iron Market, no connection (empty: £6 per cube).</li>
+<li><b>When you need beer:</b> your Breweries, no connection; an opponent's, if connected; the barrel of the Merchant you're selling to. It can never be bought.</li>
+<li><b>When you build a Coal Mine or an Iron Works:</b> at once fill the empty Market spaces, most expensive first (Coal Mine: only if connected to a Merchant). Never later.</li>
+<li><b>When the last cube or barrel leaves a tile:</b> its owner flips it and moves their Income marker.</li></ul>
 <h2>The actions so far</h2>
 <ul class="quand"><li><b>Build:</b> the right card · the lowest level tile · the space · the cost printed on your mat.</li>
 <li><b>Network, Canal Era:</b> any card · £3 · an empty canal adjacent to your network · a single canal per action.</li>
