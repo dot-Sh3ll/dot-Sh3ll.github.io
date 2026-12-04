@@ -139,6 +139,7 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .cj-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.cj-t span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px}
 /* plan simplifié de quelques lieux */
 .p-ban{stroke:var(--line);stroke-width:1}.p-ban.res{fill:var(--accent)!important;stroke:var(--accent)}.p-nom{font-size:11.5px;font-weight:700;letter-spacing:.06em;fill:var(--ink)}.p-ban.res+.p-nom{fill:var(--accent-ink)}
+.p-cad{fill:none;stroke:var(--muted);stroke-width:1;opacity:.55}
 .p-case{fill:var(--sunk);stroke:var(--line);stroke-width:1}.p-case.hl{stroke:var(--terra);stroke-width:2.5}.p-ic{font-size:11px;fill:var(--muted)}
 .p-can{stroke:var(--canal);stroke-width:3;stroke-dasharray:6 4;fill:none}.p-lia{stroke-width:9;stroke-linecap:round;fill:none}
 .p-tt{font-size:11px;font-weight:700}.p-cube{stroke:rgba(0,0,0,.6);stroke-width:.8}
@@ -280,9 +281,9 @@ tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"P
  ab:{co:"Cotton",ch:"Coal",fe:"Iron",ma:"Manuf.",ce:"Pottery",br:"Brewery"},
  lieux:{wo:"Wolverhampton",wa:"Walsall",du:"Dudley",bi:"Birmingham"},
  planAlt:"Four locations of the board, their spaces and the canals between them",
- planLeg:"Four locations of the board, drawn simply. Blue dashes: an empty canal; solid band: a Link tile. Copper tile: yours; grey tile: your opponent's; Roman numeral: level; small squares: cubes on the tile. Copper banner: a location in your network.",
+ planLeg:{base:"Four locations of the board, drawn simply.",can:"Blue dashes: an empty canal.",lia:"Solid band: a Link tile.",v:"Copper tile: yours.",a:"Grey tile: your opponent's.",niv:"Roman numeral: level; small squares: cubes on the tile.",res:"Copper banner: a location in your network."},
  tl:{empT:"On your player mat",cout:"Cost printed on the left: £5",recto:"Front",recoit:"Receives 2 coal cubes when built",verso:"Back",lia:"⬡⬡",pv:"1 VP",rev:"Income: +4 spaces",
-  leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and two icons that count for adjacent Links."},
+  leg:"The level 1 Coal Mine on your player mat, then both sides of the tile. On the back: 1 VP, +4 income spaces, and, top right, two icons that count for adjacent Links."},
  carteL:"Location card",carteI:"Industry card",
  cartes:{du:["l","or","Dudley"],cov:["l","pu","Coventry"],wal:["l","ro","Walsall"],sta:["l","ro","Stafford"],coa:["l","or","Coalbrookdale"],bir:["l","pu","Birmingham"],
   fe:["i","","Iron Works"],br:["i","","Brewery"],ma:["i","","Manufacturer"]},
@@ -291,27 +292,27 @@ tb:{ind:{co:"Cotton Mill",ch:"Coal Mine",fe:"Iron Works",ma:"Manufacturer",ce:"P
 e:[
 {id:"but",b:0,pos:0,t:"The goal and the two eras",l:"You are an entrepreneur in the English Midlands, between 1770 and 1870. You build industries and link them, first with canals, then with railways. The goal: score the most victory points (VP).",
  r:["<b>The game is played over two eras</b>: first the Canal Era, then the Rail Era. The player with the most VP at the end of the Rail Era wins.",
-    "<b>VP are scored at the end of each era</b>, not turn by turn. Each player scores for their Links, the canals and railways they built, and for their flipped Industry tiles. What a flipped tile is, you'll see in chapter 4. A few VP also come during the game, from Merchant beer.",
+    "<b>VP are scored at the end of each era</b>. Each player scores for their Links, the canals and railways they built, and for their flipped Industry tiles. We'll get to this business of flipped tiles in chapter 4. A few VP also come during the game, from Merchant beer.",
     "<b>Each era is played in rounds</b>: 10 rounds with 2 players, 9 with 3 players, 8 with 4 players. In each round, every player takes a turn.",
     "<b>A competitive game, but not a solitary one.</b> Other players' canals, coal and beer will often help you, and yours will help them. You'll see how in chapter 3."],
  q:[{q:"End of the Canal Era. Your opponent has 40 VP, you have 32. What happens?",
   o:["The game goes on with the Rail Era: the winner is decided at its end.","Your opponent wins: they have the most VP.","VP start again from zero for the Rail Era."],
   w:"VP scored in the Canal Era are kept, and the game goes on: the winner is decided at the end of the Rail Era."}]},
-{id:"plateau",b:0,pos:0,t:"The game board",l:"The game board is a map of the Midlands. Here is what you'll look at on it during the game.",
- r:["<b>Locations</b> show their name on a coloured banner: Birmingham, Dudley, Walsall… Each location has <b>spaces</b>, and each space shows one industry, sometimes two. An Industry tile goes on a space that shows its industry.",
-    "<b>The lines</b> between locations are canals and railways. Link tiles go on them: canals during the Canal Era, railways during the Rail Era.",
+{id:"plateau",b:0,pos:0,t:"The game board",l:"The game board is a map of the Midlands. Let's go over the things that deserve your attention.",
+ r:["<b>Locations</b> show their name on a coloured banner: Birmingham, Dudley, Walsall… Each location has <b>spaces</b>, and each space shows one industry, sometimes two. An Industry tile goes on a space of the same type.",
+    "<b>The lines</b> between locations are canals and railways. Link tiles go on them: canals during the Canal Era, railways during the Rail Era. <b>Be careful to follow these lines</b>: you can't place a canal or a railway just anywhere, only on a printed line between two locations.",
     "<b>Merchants</b> sit on the edges of the board: Warrington, Nottingham, Shrewsbury, Oxford and Gloucester. Nothing is built there: their Merchant tiles buy your goods. That's chapter 4.",
-    "<b>The Coal Market and the Iron Market</b> sell and buy cubes. You'll meet them in chapter 3.",
-    "<b>All around the board</b>, the Progress Track carries your VP marker and your Income marker. In a corner, the Turn Order Track carries the character tiles: it shows who plays first."],
+    "<b>The Coal Market and the Iron Market</b> sell and buy cubes. We'll talk about them in more detail in chapter 3.",
+    "<b>All around the board</b>, the Progress Track carries your VP marker and your Income marker. In a corner, the Turn Order Track carries the character tiles: it shows who plays first. <b>Be careful not to mix up your two markers</b> on the Progress Track: when you move your income or your VP, check you're moving the right one. It happens fast."],
  fig:"carte",figL:"In this tutorial, we'll mostly look at these four locations, in the middle of the board.",
- q:[{q:"Can you build an Industry tile in Oxford?",
-  o:["No: Oxford is a Merchant location, it has no industry space.","Yes, on any empty space.","Yes, but only during the Rail Era."],
-  w:"Merchant locations, on the edges of the board, have no industry spaces: nothing is ever built there."}]},
+ q:[{q:"Look at the drawing. Can you build a Coal Mine in Wolverhampton?",
+  o:["Yes, on the space that shows a Manufacturer and a Coal Mine.","No: that space also shows a Manufacturer, it's reserved for it.","Yes, on any empty space in Wolverhampton."],
+  w:"A tile goes on a space that shows its industry, even if it shows another one too. The Manufacturer-only space can't take a Coal Mine."}]},
 {id:"vos-tuiles",b:0,pos:0,t:"Your player mat and your tiles",l:"In front of you, your player mat holds your Industry tiles, by industry and by level. It also shows what each one costs.",
  r:["<b>Six industries</b>: Cotton Mill, Coal Mine, Iron Works, Manufacturer, Pottery and Brewery. Each has several tiles, stacked by level (I, II, III…) on your mat.",
     "<b>You always take the lowest level tile</b> of the chosen industry. To reach a higher level, the tiles below must leave your mat first: by building them, or with the Develop action, which you'll see in chapter 5.",
-    "<b>The cost</b> is printed to the left of each slot: money (in pounds, £), and sometimes coal or iron. No need to learn it: you'll read it on your mat when you build.",
-    "<b>A tile has two sides.</b> The front shows its level and what it receives or needs. The back is the side with a black top half: it shows its VP (bottom left), the income it brings (the arrow, bottom right) and icons that count for Links (top right). Flipping a tile to its back is chapter 4.",
+    "<b>The cost</b> is printed to the left of each slot: money (in pounds, £), and sometimes coal or iron.",
+    "<b>A tile has two sides.</b> The front shows its level and what it receives or needs. The back is the side with a black top half: it shows its VP (bottom left), the income it brings (the arrow, bottom right) and icons that count for Links (top right). How to flip a tile to its back? You'll see in chapter 4.",
     "<b>At the start</b>, everyone has £17, their Income marker on space 10 of the Progress Track, 8 cards in hand, and one face-down card that starts their discard pile."],
  fig:"tuiles",
  ref:["A small half-moon next to a slot tells you during which era that tile can be built. You'll meet it again in chapter 7.","On the Progress Track, the coin next to your Income marker gives your income level: space 10 is income level 0."],
@@ -351,7 +352,7 @@ e:[
     "Other players' tiles add nothing to your network. They'll help you in another way, for coal and beer: that's chapter 3."],
  p:[["Counting a location reached by an opponent's canal as part of your network","A location is in your network if it holds one of your Industry tiles, or is adjacent to one of your Link tiles."]],
  ref:["A Merchant location extends a network like any other. A Link to Gloucester puts it in your network, and you can place the next one from Gloucester."],
- q:[{q:"Copper tiles: yours; grey tiles: your opponent's. Which locations are part of your network?",
+ q:[{q:"Which locations are part of your network?",
   plan:{T:{du:[['ch',1,'v',0,2],0],wa:[['fe',1,'a',0,4],0]},Li:[['du','bi','v'],['bi','wa','a']]},
   o:["Dudley and Birmingham.","Dudley, Birmingham and Walsall: a canal links Birmingham to Walsall.","Only Dudley: you built nothing in Birmingham."],
   w:"Dudley holds your Coal Mine, and your canal touches Dudley and Birmingham. Your opponent's canal adds nothing to your network."}]},
@@ -453,8 +454,10 @@ function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc|
     for(let c=0;c<(cu||0);c++)g+=`<rect x="${x+59-(c%4)*9}" y="${y+5+Math.floor(c/4)*9}" width="7" height="7" class="p-cube" style="fill:${ind==='ch'?'var(--ch)':ind==='fe'?'var(--fe)':'#a5682e'}"/>`}
    else g+=ic.length>1?`<text x="${x+35}" y="${y+15}" text-anchor="middle" class="p-ic">${TB.ab[ic[0]]} /</text><text x="${x+35}" y="${y+28}" text-anchor="middle" class="p-ic">${TB.ab[ic[1]]}</text>`:`<text x="${x+35}" y="${y+21}" text-anchor="middle" class="p-ic">${TB.ab[ic[0]]}</text>`});
   const by=L.y+Math.ceil(n/cols)*38;
+  g=`<rect x="${L.x-6}" y="${L.y-6}" width="156" height="${by-L.y+29}" rx="7" class="p-cad"/>`+g;
   g+=`<rect x="${L.x}" y="${by}" width="144" height="17" rx="3" class="p-ban${res.includes(k)?' res':''}" style="fill:${hl.includes(k)?'var(--terra-soft)':'var(--surface)'};${hl.includes(k)?'stroke:var(--terra);stroke-width:2':''}"/><text x="${L.x+72}" y="${by+12.5}" text-anchor="middle" class="p-nom">${TB.lieux[k].toUpperCase()}</text>`});
- return `<figure class="fig"><svg viewBox="0 0 360 216" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${TB.planLeg}</p>`}
+ const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LIGNES).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',res.length?P.res:''].filter(Boolean).join(' ');
+ return `<figure class="fig"><svg viewBox="-4 -4 368 228" role="img" aria-label="${TB.planAlt}">${g}</svg></figure><p class="leg">${leg}</p>`}
 /* une tuile Industrie, recto et verso, à côté de son emplacement sur le plateau de joueur (valeurs lues sur les photos de Paul, 04/12/2026) */
 function tuiles(){const t=TB.tl;return `<div class="tls"><div class="emp"><span class="tl-l">${t.empT}</span><b>${TB.ind.ch} I</b>${t.cout}</div>
  <div class="tl"><div class="tl-h"><span>I</span><span class="tl-l" style="margin:0">${t.recto}</span></div><div class="tl-b"><b>${TB.ind.ch}</b><span>${t.recoit}</span></div></div>
