@@ -45,7 +45,15 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
 ## Brass Birmingham (04/12/2026)
 
 - Paul a envoyé le livret VF (Funforge, v2018.11, pages 1 et 4 à 12 ; les pages 2 et 3 sont de l'histoire, sans règle), le plateau central, le plateau de joueur
-  et une vingtaine de cartes. Photos non versées au dépôt : à lui redemander en pièce jointe. Attendus : verso des tuiles Industrie (promis), tuiles Marchand, aide de jeu.
+  et une vingtaine de cartes. Photos non versées au dépôt : à lui redemander en pièce jointe. Attendus : tuiles Marchand, aide de jeu recto verso.
+- **Verso des tuiles Industrie, lus sur ses photos du 04/12 (12 h 40)**, au format niveau : PV, cases de revenu, icônes de Liaison.
+  Usine de céramique I : 10, +5, 1 · II : 1, +1, 1 · III : 11, +5, 1 · IV : 1, +1, 1 · V : 20, +5, 1.
+  Brasserie I : 4, +4, 2 · II : 5, +5, 2 · III : 7, +5, 2 · IV : 10, +5, 2.
+  Manufacture I : 3, +5, 2 · II : 5, +1, 1 · III : 4, +4, 0 · IV : 3, +6, 1 · V : 8, +2, 2 · VI : 7, +6, 1 · VII : 9, +4, 0 · VIII : 11, +1, 1.
+  Mine de charbon I : 1, +4, 2 · II : 2, +7, 1 · III : 3, +6, 1 · IV : 4, +5, 1.
+  Filature de coton I : 5, +5, 1 · II : 5, +4, 2 · III : 9, +3, 1 · IV : 12, +2, 1.
+  Usine sidérurgique I : 3, +3, 1 · II : 5, +3, 1 · III : 7, +2, 1 · IV : 9, +1, 1.
+  Les coûts (recto, plateau de joueur) restent à relever sur sa photo du plateau au moment de construire, et à lui faire confirmer.
 - Fins de chapitre, choix de Paul : **quiz de décisions dessinées, plus deux vrais mini-jeux** (acheminer du charbon, vendre avec de la bière).
 - **Plan soumis, en attente de sa validation** : Claude Doc « Brass Birmingham · plan du tutoriel » (https://claude.ai/artifact/DJSTvdpwG4MJFCjKNdKXgm) :
   7 chapitres, 35 étapes, tour montré (Mine de charbon à Dudley, canal Dudley-Birmingham, Usine sidérurgique), 18 bons réflexes, huit points à valider
