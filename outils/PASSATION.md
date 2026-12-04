@@ -42,6 +42,15 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
    relire aussi la couverture Search Console.
 6. Spirit Island en vrai français le jour d'une boîte VF : 9 photos listées dans `CLAUDE.md`.
 
+## Brass Birmingham (04/12/2026)
+
+- Paul a envoyé le livret VF (Funforge, v2018.11, pages 1 et 4 à 12 ; les pages 2 et 3 sont de l'histoire, sans règle), le plateau central, le plateau de joueur
+  et une vingtaine de cartes. Photos non versées au dépôt : à lui redemander en pièce jointe. Attendus : verso des tuiles Industrie (promis), tuiles Marchand, aide de jeu.
+- Fins de chapitre, choix de Paul : **quiz de décisions dessinées, plus deux vrais mini-jeux** (acheminer du charbon, vendre avec de la bière).
+- **Plan soumis, en attente de sa validation** : Claude Doc « Brass Birmingham · plan du tutoriel » (https://claude.ai/artifact/DJSTvdpwG4MJFCjKNdKXgm) :
+  7 chapitres, 35 étapes, tour montré (Mine de charbon à Dudley, canal Dudley-Birmingham, Usine sidérurgique), 18 bons réflexes, huit points à valider
+  (dont l'identité proposée : `brass-birmingham`, `bb`, cuivre `#e0893a`, Playfair Display, thème sombre). **Rien n'est construit, aucune appli créée.**
+
 ## Points ouverts avec Paul
 
 - Mini-jeu 5.6 de Spirit Island : ses deux choix de simplification (ci-dessus) attendent son avis.
