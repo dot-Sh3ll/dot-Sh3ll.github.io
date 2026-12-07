@@ -6,7 +6,7 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul :
 ## Où on en est (04/12/2026, 14 h 30) : Brass Birmingham, correction des chapitres 3 et 4
 
 - **Brass Birmingham en ligne en bêta, chapitres 1 à 4 sur 7** (FR, EN). Chapitres 1 et 2 corrigés par Paul (voir `CLAUDE.md`, entrée « corrections de Paul sur les chapitres 1 et 2 ») ;
-  **Chapitres 3 et 4 corrigés par Paul (04/12/2026, 14 h 43 et 15 h, en ligne). Chapitre 5 écrit et en ligne le 07/12/2026 (à relire par Paul) ; suite : chapitre 6 « La Manche et la fin des canaux ».**
+  **Chapitres 3 et 4 corrigés par Paul (04/12/2026, 14 h 43 et 15 h, en ligne). Chapitre 5 corrigé par Paul (07/12/2026, 10 h 28). Chapitre 6 « La Manche et la fin des canaux » écrit et en ligne le 07/12/2026 (à relire par Paul) ; suite : chapitre 7 « Les chemins de fer et la fin » (règles du livret p. 8 à 12 : chemins de fer, double chemin de fer avec bière, construction multiple par lieu, fin de partie et égalités), puis épreuve finale, reprise, rappels, « Expliquer le jeu », fiche.**
   Il enverra ses corrections étape par étape, comme pour les chapitres 1 et 2 : les appliquer dans `outils/brass-birmingham/contenu/fr/parcours.js`, reporter dans `en/parcours.js`,
   `sh outils/brass-birmingham/build.sh`, `python3 outils/site/seo.py`, tester (Playwright, FR et EN, 1280 et 390 px, mini-jeux joués jusqu'au bout), `verifier.py`, pousser.
 - Étapes à relire : chapitre 3 `relies`, `charbon`, `fer`, `vendre-cubes`, `biere`, mini-jeu `charbon-seul` (`mjCharbon`, `PARC.mj.c3`) ;

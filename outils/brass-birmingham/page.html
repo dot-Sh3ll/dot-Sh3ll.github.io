@@ -371,12 +371,14 @@ LABS.c4=mjVente('vendre-seul',()=>PARC.mj.c4);
 /* « À vous de jouer : les autres actions » (chapitre 5) : quatre décisions */
 const C5=[{v:[]},{v:['piste'],pis:{de:0,a:10,rv:3}},{v:['main'],main:['jl','ma','sta'],mf:{jl:['act',TB.jouee]}},{v:['plan'],T:{bi:[0,['ma',1,'v',0,0],0,0]},hl:['bi']}];
 LABS.c5=suite('autres-seul',()=>PARC.cs.c5,C5);
-const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul',4:'autres-seul'};
+const C6=[{v:['ordre'],or:[['v',9],['a',15]]},{v:['piste'],pis:{de:12,a:20,rv:16}},{v:['etat','piste'],ar:0,nv:-2,pis:{de:3,a:12,rv:8}},{v:[]},{v:['plan'],T:{bi:[0,['ma',2,'v',1,0],0,0]},hl:['bi']}];
+LABS.c6=suite('manche-seule',()=>PARC.cs.c6,C6);
+const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul',4:'autres-seul',5:'manche-seule'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
 const OX={T:{bi:[0,['ma',1,'v',0,0],0,0]},Li:[['du','bi','v'],['bi','ox','v']],ox:{t:[['ma'],['co','ma','ce']],b:[1,1]}};
-const FIGS={dev:()=>devD(),pisteEmp:()=>piste({de:10,a:20,fl:[19,14],lab:TB.moins3}),jokers:()=>mains(['jl','ji']),pisteDep:()=>piste({de:0,a:12,pv:0,rv:10}),pisteRet:()=>piste({de:7,a:18,fl:[10,15]}),tuileMa:()=>tuileMa(),oxford:()=>plan(Object.assign({},OX,{ox:Object.assign({},OX.ox,{bonus:TB.bonusOx})})),relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
+const FIGS={ordreEx:()=>ordre({or:[['v',6],['a',20]]}),revenuEx:()=>piste({de:12,a:20,rv:15}),dev:()=>devD(),pisteEmp:()=>piste({de:10,a:20,fl:[19,14],lab:TB.moins3}),jokers:()=>mains(['jl','ji']),pisteDep:()=>piste({de:0,a:12,pv:0,rv:10}),pisteRet:()=>piste({de:7,a:18,fl:[10,15]}),tuileMa:()=>tuileMa(),oxford:()=>plan(Object.assign({},OX,{ox:Object.assign({},OX.ox,{bonus:TB.bonusOx})})),relies:()=>plan({T:{du:[['ch',1,'v',0,2],0]},Li:[['du','bi','v'],['bi','wa','a']],hl:['du','wa']}),marches:()=>marche({mch:MCH,mfe:MFE}),carte:()=>plan({}),tuiles:()=>tuiles(),reseau:()=>plan(R0)};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.plan?plan(x.plan):''}${x.mch||x.mfe?marche(x):''}${x.pis?piste(x.pis):''}${x.main?mains(x.main):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
