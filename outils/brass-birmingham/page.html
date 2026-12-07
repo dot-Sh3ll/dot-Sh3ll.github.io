@@ -155,6 +155,7 @@ ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:rel
 ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
 @media print{.apphead,nav.toc,.pager{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+<!--PARTAGE:expliquer.css-->
 </style>
 </head>
 <body>
@@ -162,6 +163,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
   <p class="title">{{nom_jeu}}<span class="beta">{{beta}}</span></p>
   <div class="lrmp-onglets" role="tablist" aria-label="{{sections}}">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">{{apprendre}}</button>
+    <button type="button" role="tab" data-tab="expliquer" aria-selected="false">{{ex_titre}}</button>
     <button type="button" role="tab" data-tab="aide" aria-selected="false">{{aide_memoire}}</button>
   </div>
   <button type="button" class="themebtn ghost" id="theme" aria-label="{{theme}}">◐</button>
@@ -182,6 +184,10 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
   </nav>
   <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
+<div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<script><!--PARTAGE:expliquer.js-->
+<!--CONTENU:expliquer-->
+lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 <div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
 
 <script>

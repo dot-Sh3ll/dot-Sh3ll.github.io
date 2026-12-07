@@ -184,6 +184,88 @@ ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:rel
 ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
 @media print{.apphead,nav.toc,.pager{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.css-->).
+   Chaque appli peut régler --ex-surface, --ex-sunk, --ex-line, --ex-ink, --ex-muted, --ex-accent, --ex-accent-ink, --ex-display ;
+   sinon on reprend ses variables habituelles (--surface, --sunk, --line, --ink, --muted, --app-accent, --app-accent-ink, --display). */
+.lrmp-ex{--xs:var(--ex-surface,var(--surface,#fff));--xk:var(--ex-sunk,var(--sunk,#eee));--xl:var(--ex-line,var(--line,#ccc));
+  --xi:var(--ex-ink,var(--ink,#222));--xm:var(--ex-muted,var(--muted,#666));--xa:var(--ex-accent,var(--app-accent,#555));
+  --xai:var(--ex-accent-ink,var(--app-accent-ink,#fff));--xd:var(--ex-display,var(--display,inherit));color:var(--xi)}
+.lrmp-ex-tete{max-width:1000px;margin:0 auto 14px}
+.lrmp-ex-tete h1{font-family:var(--xd);margin:0 0 4px;font-size:clamp(24px,3vw,32px)}
+.lrmp-ex-tete p{margin:0;color:var(--xm);max-width:70ch}
+.lrmp-ex-tete .lrmp-ex-duree{margin-top:6px;font-size:.9em;font-weight:600}
+.lrmp-ex-boite{max-width:1000px;margin:0 auto}
+.lrmp-ex-boite:fullscreen{max-width:none;background:var(--xk);padding:2vh 3vw;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.ex-stage{background:var(--xs);border:1px solid var(--xl);border-radius:16px;padding:clamp(18px,4vw,44px);min-height:min(66vh,600px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ex-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--xa)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:84vh;font-size:1.2em}
+.ex-num{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--xa);font-weight:700}
+.ex-stage h2{font-family:var(--xd);font-size:clamp(26px,4.2vw,44px);line-height:1.15;margin:6px 0 18px}
+.ex-corps{flex:1;font-size:clamp(17px,1.8vw,22px);line-height:1.5}
+.ex-corps p{margin:0 0 10px}
+.ex-corps h3{font-family:var(--xd);font-size:1.08em;margin:0 0 6px;color:var(--xa)}
+.ex-corps .big1{font-size:1.12em;max-width:46ch}
+.ex-corps .duo,.ex-corps .trio,.ex-corps .quad{display:grid;gap:12px;margin:12px 0 16px}
+.ex-corps .duo{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ex-corps .trio{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ex-corps .quad{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.ex-corps .duo>div,.ex-corps .trio>div,.ex-corps .quad>div{background:var(--xk);border-radius:12px;padding:14px 16px}
+.ex-corps .duo>div p,.ex-corps .trio>div p,.ex-corps .quad>div p{margin:0;font-size:.92em}
+.ex-corps .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
+.ex-corps .flow>div{background:var(--xk);border:1px solid var(--xl);border-radius:10px;padding:10px 14px;font-weight:600}
+.ex-corps .flow>span{font-size:1.3em;color:var(--xa)}
+.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}
+@media (max-width:640px){.ex-corps .flow.ligne{flex-wrap:wrap}}
+.ex-corps .flow small{display:block;font-weight:400;font-size:.75em;color:var(--xm);margin-top:2px}
+.ex-corps ol.steps{counter-reset:k;list-style:none;padding:0;margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ex-corps ol.steps li{counter-increment:k;background:var(--xk);border-radius:12px;padding:42px 16px 14px;position:relative;margin:0;font-size:.92em}
+.ex-corps ol.steps li::before{content:counter(k);position:absolute;left:16px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--xa);color:var(--xai);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ex-corps ol.steps.etiq li{padding-top:46px}
+.ex-corps ol.steps.etiq li::before{content:attr(data-l);width:auto;height:auto;padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ex-corps .ex-cadre{border:1px solid var(--xl);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px}
+.ex-corps .ex-cadre h4{margin:0 0 2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--xm)}
+.ex-corps .ex-cadre .duo,.ex-corps .ex-cadre .trio{margin:8px 0 12px}
+.ex-corps .hl{outline:2px solid var(--xa);outline-offset:-2px}
+.ex-corps .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:0;list-style:none}
+.ex-corps .tags li{background:var(--xk);border-radius:999px;padding:6px 14px;font-size:.9em}
+.ex-corps .tags b{color:var(--xa)}
+.ex-piege{margin:14px 0 0;padding:12px 16px;border-radius:12px;border:2px solid var(--xa);background:color-mix(in srgb,var(--xa) 10%,transparent);font-size:clamp(15px,1.5vw,18px)}
+.ex-piege b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--xa);margin-bottom:2px}
+.ex-piege p{margin:0}
+.ex-cite{margin:-6px 0 18px;max-width:66ch;font-style:italic;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--xm)}
+.ex-plus{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.ex-plus li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;background:var(--xk);border-radius:10px;padding:10px 14px;font-size:.88em}
+.ex-plus span{color:var(--xm)}
+@media (max-width:640px){.ex-plus li{grid-template-columns:1fr}}
+.ex-ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;font-size:.82em}
+.ex-ref>div{background:var(--xk);border-radius:12px;padding:12px 16px}
+.ex-ref h3{font-size:1em;margin:0 0 6px}
+.ex-ref ul,.ex-ref ol{margin:0;padding-left:20px}.ex-ref li{margin-bottom:4px}
+.ex-points{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.ex-points i{width:8px;height:8px;border-radius:50%;background:var(--xl)}
+.ex-points i.fin{border-radius:2px}.ex-points i.on{background:var(--xa)}
+.ex-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ex-nav button{min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--xl);background:var(--xs);color:var(--xi);font:inherit;font-weight:600;cursor:pointer}
+.ex-nav button.pri{background:var(--xa);border-color:var(--xa);color:var(--xai)}
+.ex-nav button:disabled{opacity:.45;cursor:default}
+.ex-nav button:focus-visible{outline:2px solid var(--xa);outline-offset:2px}
+.ex-clavier{margin:0 0 0 auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--xm)}
+.ex-touches{display:inline-flex;gap:4px}
+.ex-clavier kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border:1px solid var(--xl);border-bottom-width:2px;border-radius:6px;background:var(--xs);color:var(--xi);font:600 13px/1 system-ui,sans-serif}
+@media (hover:none),(pointer:coarse){.ex-clavier{display:none}}
+.ex-astuce{font-size:13px;color:var(--xm)}
+@media (max-width:640px){.ex-astuce,.ex-clavier{display:none}.ex-nav button{flex:1 1 40%}}
+.lrmp-ex-boite:fullscreen .ex-nav{justify-content:center}
+.lrmp-ex-boite:fullscreen .ex-clavier{margin-left:16px}
+.lrmp-ex-boite:fullscreen{justify-content:safe center}
+.lrmp-ex-boite:fullscreen .ex-stage{flex-shrink:0}
+.lrmp-ex-boite:fullscreen .ex-plus{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.lrmp-ex-boite:fullscreen .ex-plus li{grid-template-columns:1fr;align-content:start;gap:2px;padding:8px 14px}
+.ex-chantier{min-height:auto;padding-bottom:clamp(24px,4vw,44px)}
+/* Plein écran : le contenu se resserre (--ex-z, posé par ajuster() dans expliquer.js, de 1 à 0,76) pour que la carte et les boutons tiennent dans l'écran. */
+.lrmp-ex-boite:fullscreen .ex-stage>*{zoom:var(--ex-z,1)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
+.lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=7b8ff2f4">
@@ -217,6 +299,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
   <p class="title">Brass: Birmingham<span class="beta">Beta</span></p>
   <div class="lrmp-onglets" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
+    <button type="button" role="tab" data-tab="expliquer" aria-selected="false">Teach the game</button>
     <button type="button" role="tab" data-tab="aide" aria-selected="false">Reference</button>
   </div>
   <button type="button" class="themebtn ghost" id="theme" aria-label="Change theme">◐</button>
@@ -224,7 +307,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Tutorial contents">
-    <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p><p class="betanote">Beta: all seven chapters are written. The refresher and “Explain the game” are coming.</p>
+    <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p><p class="betanote">Beta: all seven chapters are written. The refresher is coming soon.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -255,6 +338,133 @@ function lrmpElan(ch,nb){
   </nav>
   <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
+<div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>Teach the game</h1><p>A guide for teaching the game at the table in about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<script>/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.js-->).
+   lrmpExpliquer(boite, D) : D = {ecrans:[{t, html, dire?, piege?, pl?}], aide:html, plus?:[[quoi, quand]], ui:{…}}
+   dire : la phrase à dire, en italique sous le titre ; piege : encadré, titré pl (sinon ui.piege).
+   chantier : {k, t, p} = écran d'attente « Section en chantier » à la place des écrans (mode pas encore validé).
+   Ordre : les écrans, puis l'aide-mémoire, puis « Pour plus tard » (si D.plus). Boutons : Précédent, Suivant (jusqu'au dernier écran), Plein écran ; flèches du clavier quand la boîte est visible.
+   Astuce « ← → pour passer d'un écran à l'autre » à droite des boutons (texte : ui.clavier, sinon selon la langue de la page), masquée sur écran tactile ou étroit. */
+window.lrmpExpliquer=function(boite,D){
+  if(D.chantier){const c=D.chantier;boite.innerHTML=`<div class="ex-stage ex-chantier"><div class="ex-num">${c.k}</div><h2>${c.t}</h2><div class="ex-corps"><p class="big1">${c.p}</p></div></div>`;return}
+  const u=D.ui,N=D.ecrans.length,P=D.plus&&D.plus.length?1:0,T=N+1+P;
+  let i=0;
+  const CL={fr:'pour passer d\'un écran à l\'autre',en:'to move between screens',de:'zum Blättern'},
+    LB={fr:'Flèches gauche et droite du clavier',en:'Left and right arrow keys',de:'Pfeiltasten links und rechts'},
+    lg=(document.documentElement.lang||'fr').slice(0,2),clavier=u.clavier||CL[lg]||CL.en,
+    astuce=`<p class="ex-clavier"><span class="ex-touches" role="img" aria-label="${u.clavierTouches||LB[lg]||LB.en}"><kbd>←</kbd><kbd>→</kbd></span>${clavier}</p>`;
+  function contenu(){
+    if(i<N){const e=D.ecrans[i];
+      return {num:u.ecran.replace('{n}',i+1).replace('{t}',N),titre:e.t,cite:e.dire||'',
+        corps:e.html+(e.piege?`<div class="ex-piege"><b>${e.pl||u.piege}</b><p>${e.piege}</p></div>`:'')}}
+    if(i===N)return {num:u.aide,titre:u.aideTitre,cite:'',corps:`<div class="ex-ref">${D.aide}</div>`};
+    return {num:u.plus,titre:u.plusTitre,cite:'',
+      corps:`<p class="big1">${u.plusIntro}</p><ul class="ex-plus">${D.plus.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`}}
+  function dessiner(){
+    const c=contenu(),fin=i===T-1;
+    boite.innerHTML=`<div class="ex-stage">
+      <div class="ex-num">${c.num}</div><h2>${c.titre}</h2>${c.cite?`<p class="ex-cite">${c.cite}</p>`:''}<div class="ex-corps">${c.corps}</div>
+      <div class="ex-points" aria-hidden="true">${Array.from({length:T},(_,k)=>`<i class="${k===i?'on':''}${k>=N?' fin':''}"></i>`).join('')}</div></div>
+      <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>${u.precedent}</button><button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight" ${fin?'disabled':''}>${u.suivant}</button>
+      ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
+    const b=k=>boite.querySelector(`[data-x="${k}"]`);
+    b('prec').onclick=()=>aller(i-1);b('suiv').onclick=()=>aller(i+1);
+    ajuster();
+    if(b('fs'))b('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():boite.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+  /* Plein écran : resserrer le contenu par pas de 4 % (jusqu'à 76 %) tant que la boîte dépasse l'écran. */
+  function ajuster(){const s=boite.querySelector('.ex-stage');if(!s)return;s.style.removeProperty('--ex-z');
+    if(document.fullscreenElement!==boite)return;
+    for(let z=.96;z>=.76&&boite.scrollHeight>boite.clientHeight+1;z-=.04)s.style.setProperty('--ex-z',z.toFixed(2))}
+  function aller(k){i=Math.max(0,Math.min(T-1,k));dessiner();const s=boite.querySelector('.ex-stage');if(s&&!document.fullscreenElement&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})}
+  document.addEventListener('keydown',e=>{if(!boite.offsetParent&&document.fullscreenElement!==boite)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;
+    if(e.key==='ArrowRight'||e.key===' '){aller(i+1);e.preventDefault()}else if(e.key==='ArrowLeft')aller(i-1)});
+  document.addEventListener('fullscreenchange',ajuster);addEventListener('resize',ajuster);
+  dessiner();
+};
+const EXPL={
+ui:{ecran:'Screen {n} of {t}',precedent:'Previous',suivant:'Next',voirPlus:'For later',voirAide:'Show the cheat sheet',debut:'Back to the start',
+  aide:'Cheat sheet',aideTitre:'What you can do in a turn, at a glance',plus:'For later',plusTitre:'Keep it for later',
+  plusIntro:'No need to mention these before the first turn. Explain each point when the game reaches it.',
+  pleinEcran:'Full screen',fleches:'Use the arrow keys to move on.',dire:'Say it',piege:'Pitfall to flag'},
+ecrans:[
+{t:'Brass Birmingham in a nutshell',
+ dire:"“We’re in the Midlands, in England, between 1770 and 1870. You’re each an entrepreneur: you’ll build industries and connect them, first with canals, then with railways. The goal is to score the most victory points. The game is played in two Eras, the Canal Era and then the Rail Era, and points are scored at the end of each one. It’s a competitive game, but nobody plays in their own corner: your canals, your coal and your beer will help the others, and theirs will help you. And keep this in mind: some of your industries can score points twice… I’ll tell you how at the very end!”",
+ html:`<div class="trio"><div><h3>Two Eras</h3><p>Canals, then railways. Points are scored at the end of each.</p></div><div><h3>Winning</h3><p>Have the most victory points at the end of the Rail Era.</p></div><div><h3>Together, but competing</h3><p>The others’ canals, coal and beer help you too.</p></div></div>`},
+{t:'The board',
+ dire:"“Here’s the map of the Midlands. Each location has its name on a coloured banner and has spaces, and each space shows the industry that can be built there. Between the locations, you can see lines: those are canals and railways, and Links can only be placed on these printed lines. On the edge of the board, here are the Merchants. Nothing is built there, they’re the ones who buy your goods. Here, the Coal Market and the Iron Market. And all around the board, the Progress Track, where everyone has two markers: one for victory points, one for Income.”",
+ html:`<div class="quad"><div><h3>Locations</h3><p>Spaces, each one for an industry.</p></div><div><h3>Lines</h3><p>Canals and railways, where Links are placed.</p></div><div><h3>Merchants</h3><p>On the edge of the board, they buy your goods.</p></div><div><h3>Progress Track</h3><p>Your victory points and your Income.</p></div></div>`,
+ pl:'Careful',
+ piege:'You have two markers on the Progress Track. When you move your Income or your victory points, make sure you move the right one!'},
+{t:'Your player mat',
+ dire:"“In front of you, your player mat holds your Industry tiles: six industries, stacked by level. Cotton Mills, Coal Mines, Iron Works, Manufacturers, Potteries and Breweries. You always take the lowest-level tile, the one on top of the stack, and its cost is printed right next to it: money, and sometimes coal or iron. Each tile has two sides. The front shows what it needs. The back, the one with the black upper half, shows what it earns: victory points and Income. And here’s the important bit: a tile on the board earns nothing until it has been flipped. How do you flip it? I’ll tell you a little later!”",
+ html:`<div class="duo"><div><h3>Front</h3><p>What the tile needs to be built or sold.</p></div><div><h3>Back</h3><p>Black half: its victory points and the Income it earns.</p></div></div>
+ <p class="big1">What to remember: a tile earns nothing until it is flipped.</p>`},
+{t:'Your turn',
+ dire:"“On your turn, you take two actions, chosen from six, and you can take the same one twice. Each action costs you a card from your hand, even if you pass. Only Build needs a specific card: for everything else, any card will do. At the end of your turn, you draw back up to 8 cards. Of the six actions, I’ll introduce three right now: Build, Network and Sell. The other three, I’ll explain when you need them. And the money you spend, put it on your Character tile. It doesn’t vanish straight away… you’ll see why at the end of the round!”",
+ html:`<div class="flow ligne"><div>Action 1<small>one card</small></div><span aria-hidden="true">→</span><div>Action 2<small>one card</small></div><span aria-hidden="true">→</span><div>Draw<small>back up to 8 cards</small></div></div>
+ <div class="duo"><div><h3>Explained now</h3><p>Build, Network and Sell.</p></div><div><h3>Explained when needed</h3><p>Develop, Loan and Scout.</p></div></div>`,
+ pl:'Quick reminder',
+ piege:'Every action costs a card, even when you pass: you always discard two cards per turn.'},
+{t:'Building',
+ dire:"“To build, the card is what matters. With a Location card, you build in that location. With an Industry card, you build that industry, but only in a location of your Network. Your Network is the locations where you already have an Industry tile, and the ones your Links touch. You place the tile on an empty space showing its industry, you pay the cost printed on your mat, and that’s it! A Coal Mine or an Iron Works gets its cubes straight away. Also note that, during the Canal Era, you’re only allowed one tile per location. The other players, though, can build in the same location as you.”",
+ html:`<div class="duo"><div><h3>Location card</h3><p>Build in that location, even outside your Network.</p></div><div><h3>Industry card</h3><p>Build that industry in a location of your Network.</p></div></div>
+ <div class="ex-cadre"><h4>Your Network</h4><p>The locations where you have an Industry tile, and the ones your Links touch.</p></div>`,
+ pl:'Quick reminder',
+ piege:'During the Canal Era, you keep only one of your Industry tiles per location, for the whole Era.'},
+{t:'Canals',
+ dire:"“The Network action places a Link. During the Canal Era, these are canals: £3 each, one per action, on an empty canal line touching your Network. And as long as you have nothing on the board, your first canal goes wherever you like. What are Links for? First, to grow your Network, since both locations it touches join it. Then, to connect locations together. And here, it doesn’t matter whose canals they are: your opponents’ canals connect you just as well as your own! You’ll see right away why being connected matters so much.”",
+ html:`<div class="duo"><div><h3>Growing your Network</h3><p>Both locations touched join it.</p></div><div><h3>Connecting locations</h3><p>Through an unbroken chain of Links, whoever owns them.</p></div></div>
+ <p class="big1">Your Network is for building, and “connected” is for coal, beer and selling. They’re not the same thing!</p>`},
+{t:'Coal, iron and beer',
+ dire:"“Some builds need coal or iron, and sales often need beer. Coal travels along the canals: you take it from the nearest connected Coal Mine, yours or an opponent’s, and it’s free! If no Mine is connected, you buy it from the Coal Market, as long as you’re connected to a Merchant. Iron, on the other hand, travelled by cart: you take it from any Iron Works on the board, with no connection at all, also for free, and otherwise from the Iron Market. And beer? Your own Breweries supply you wherever they are, while an opponent’s must be connected. And beer can never be bought!”",
+ html:`<div class="trio"><div><h3>Coal</h3><p>From the nearest connected Mine, whoever owns it. Otherwise the Market, if you’re connected to a Merchant.</p></div><div><h3>Iron</h3><p>From any Iron Works, no connection needed. Otherwise the Market.</p></div><div><h3>Beer</h3><p>Your Breweries with no connection, the others’ if connected. It can never be bought.</p></div></div>`,
+ pl:'Careful',
+ piege:'The Coal Market is only used when no Mine is connected. Coal from a connected Mine, even an opponent’s, always comes first.'},
+{t:'Selling and flipping your tiles',
+ dire:"“I promised you: here’s how a tile gets flipped! There are two ways. A Coal Mine, an Iron Works or a Brewery flips when its last cube or its last barrel leaves it, even if an opponent took it. Good news for its owner! Cotton Mills, Manufacturers and Potteries, on the other hand, flip with the Sell action: your tile must be connected to a Merchant showing that industry’s icon, and you supply the beer shown at the top right of the tile. As soon as a tile is flipped, you move your Income marker forward by the number of spaces shown by its arrow. Its victory points will wait until the end of the Era.”",
+ html:`<div class="duo"><div><h3>Mines, Iron Works, Breweries</h3><p>Flipped when their last cube or barrel leaves.</p></div><div><h3>Cotton Mills, Manufacturers, Potteries</h3><p>Flipped by selling: a connected Merchant showing the icon, and the beer required.</p></div></div>
+ <p class="big1">A flipped tile moves your Income forward at once. Its points are scored at the end of the Era.</p>`},
+{t:'The end of the round',
+ dire:"“When everyone has played, the round ends. Remember the money on your Character tile? Well, that’s what sets the turn order: whoever spent the least will go first next round, and whoever spent the most will go last. In a tie, the order doesn’t change. Then that money goes back to the bank. Next, everyone collects their income. Look at the coin printed next to your Income marker: that’s your income level, and the bank pays you that amount. It starts at zero, and you should know it can even go negative. In that case, you pay the bank!”",
+ html:`<ol class="steps etiq"><li data-l="1">Turn order: the less you spent, the earlier you’ll play.</li><li data-l="2">The money spent goes back to the bank.</li><li data-l="3">Income: the bank pays you your income level, or you pay it if it’s negative.</li></ol>`},
+{t:'The end of the Canal Era',
+ dire:"“The Era ends when all the cards have been played: 10 rounds with two players, 9 with three, 8 with four. Then we score. First your Links: each one scores 1 point per Link icon in the two locations it connects, on flipped tiles, whoever owns them, and on Merchant banners. Then the canals are removed. Next, your flipped tiles score the points printed at the bottom left. And the board changes: all level 1 tiles leave the board, but level 2 and higher ones stay! The cards are shuffled, everyone draws 8 again, and off we go to the railways.”",
+ html:`<ol class="steps etiq"><li data-l="1">Links: 1 point per ⬡ icon in the two connected locations, then they are removed.</li><li data-l="2">Flipped tiles: the points printed at the bottom left.</li><li data-l="3">Level 1 tiles leave the board, level 2 and higher stay.</li></ol>`,
+ pl:'Careful',
+ piege:'A tile that hasn’t been flipped scores no points.'},
+{t:'The railways and the end of the game',
+ dire:"“All aboard! The Network action now places a rail Link, on a railway line, for £5 and one coal cube. You can even place two at once, for £15, one coal each and one beer barrel. And good news: you can now build several tiles in the same location. This Era lasts as many rounds as the first one, and there’s no income in the very last round. Then we score exactly as at the end of the canals. Remember, I told you some industries could score twice? Well, your level 2 and higher tiles, flipped during the canals, are still there… and they score a second time! The player with the most points wins.”",
+ html:`<div class="duo"><div><h3>Rail Link</h3><p>£5 and 1 coal. Two at once: £15, 1 coal each and 1 beer barrel.</p></div><div><h3>Building</h3><p>Several of your tiles in the same location.</p></div></div>
+ <p class="big1">Level 2 and higher tiles still on the board score a second time!</p>`,
+ pl:'Quick reminder',
+ piege:'Each rail Link must be connected to its coal source once placed.'}
+],
+plus:[
+['Develop: skipping levels, 1 iron per tile removed','When someone wants to skip levels.'],
+['Loan: £30, and the Income marker drops 3 income levels','When a player first runs short of money.'],
+['Scout and Wild cards','When someone doesn’t have the card they need.'],
+['Merchant beer and its Bonus','At the first sale.'],
+['Several sales in one action','At the first sale.'],
+['A Mine or Iron Works selling its cubes to the Market','At the first Coal Mine or Iron Works built.'],
+['Which space to choose when a space shows two industries','At the first doubt.'],
+['Building over a lower-level tile','When a space runs out.'],
+['Potteries with a light bulb','At the first Develop on a Pottery.'],
+['Negative income that can’t be paid','When a player first can’t pay.'],
+['Farm Breweries','At the first Brewery built.'],
+['“Canal Era only” tiles','At the start of the Rail Era.'],
+['Ties at the end of the game','At the final scoring, if needed.'],
+['Over 100 points: a second lap of the track','When a marker passes 100.']
+],
+aide:`<div><h3>Your turn</h3><ul><li>Two actions, one card each, even to pass.</li><li>A single action in the very first round.</li><li>Draw back up to 8 cards.</li><li>Money spent goes on your Character tile.</li></ul></div>
+<div><h3>Build</h3><ul><li>Location card: in that location. Industry card: in your Network.</li><li>Lowest-level tile, cost printed on your mat.</li><li>Canals: one of your tiles per location.</li></ul></div>
+<div><h3>Network</h3><ul><li>Canal: £3, one per action.</li><li>Railway: £5 and 1 coal. Two at once: £15, 1 coal each and 1 beer.</li></ul></div>
+<div><h3>Resources</h3><ul><li>Coal: nearest connected Mine, otherwise the Market if connected to a Merchant.</li><li>Iron: any Iron Works, otherwise the Market.</li><li>Beer: your Breweries, or the others’ if connected.</li></ul></div>
+<div><h3>Sell</h3><ul><li>Tile connected to a Merchant showing its icon.</li><li>Supply the beer required, flip the tile, move your Income forward.</li></ul></div>
+<div><h3>End of the round</h3><ul><li>The less you spent, the earlier you play.</li><li>Everyone collects their income level, or pays it if negative.</li></ul></div>
+<div><h3>End of an Era</h3><ul><li>Links: 1 point per ⬡ icon in the two locations.</li><li>Then flipped tiles.</li><li>After the canals, level 1 leaves the board.</li></ul></div>`
+};
+
+lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 <div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
 
 <script>

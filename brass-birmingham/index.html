@@ -184,6 +184,88 @@ ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:rel
 ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
 @media print{.apphead,nav.toc,.pager{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.css-->).
+   Chaque appli peut régler --ex-surface, --ex-sunk, --ex-line, --ex-ink, --ex-muted, --ex-accent, --ex-accent-ink, --ex-display ;
+   sinon on reprend ses variables habituelles (--surface, --sunk, --line, --ink, --muted, --app-accent, --app-accent-ink, --display). */
+.lrmp-ex{--xs:var(--ex-surface,var(--surface,#fff));--xk:var(--ex-sunk,var(--sunk,#eee));--xl:var(--ex-line,var(--line,#ccc));
+  --xi:var(--ex-ink,var(--ink,#222));--xm:var(--ex-muted,var(--muted,#666));--xa:var(--ex-accent,var(--app-accent,#555));
+  --xai:var(--ex-accent-ink,var(--app-accent-ink,#fff));--xd:var(--ex-display,var(--display,inherit));color:var(--xi)}
+.lrmp-ex-tete{max-width:1000px;margin:0 auto 14px}
+.lrmp-ex-tete h1{font-family:var(--xd);margin:0 0 4px;font-size:clamp(24px,3vw,32px)}
+.lrmp-ex-tete p{margin:0;color:var(--xm);max-width:70ch}
+.lrmp-ex-tete .lrmp-ex-duree{margin-top:6px;font-size:.9em;font-weight:600}
+.lrmp-ex-boite{max-width:1000px;margin:0 auto}
+.lrmp-ex-boite:fullscreen{max-width:none;background:var(--xk);padding:2vh 3vw;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.ex-stage{background:var(--xs);border:1px solid var(--xl);border-radius:16px;padding:clamp(18px,4vw,44px);min-height:min(66vh,600px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ex-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--xa)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:84vh;font-size:1.2em}
+.ex-num{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--xa);font-weight:700}
+.ex-stage h2{font-family:var(--xd);font-size:clamp(26px,4.2vw,44px);line-height:1.15;margin:6px 0 18px}
+.ex-corps{flex:1;font-size:clamp(17px,1.8vw,22px);line-height:1.5}
+.ex-corps p{margin:0 0 10px}
+.ex-corps h3{font-family:var(--xd);font-size:1.08em;margin:0 0 6px;color:var(--xa)}
+.ex-corps .big1{font-size:1.12em;max-width:46ch}
+.ex-corps .duo,.ex-corps .trio,.ex-corps .quad{display:grid;gap:12px;margin:12px 0 16px}
+.ex-corps .duo{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ex-corps .trio{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ex-corps .quad{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.ex-corps .duo>div,.ex-corps .trio>div,.ex-corps .quad>div{background:var(--xk);border-radius:12px;padding:14px 16px}
+.ex-corps .duo>div p,.ex-corps .trio>div p,.ex-corps .quad>div p{margin:0;font-size:.92em}
+.ex-corps .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
+.ex-corps .flow>div{background:var(--xk);border:1px solid var(--xl);border-radius:10px;padding:10px 14px;font-weight:600}
+.ex-corps .flow>span{font-size:1.3em;color:var(--xa)}
+.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}
+@media (max-width:640px){.ex-corps .flow.ligne{flex-wrap:wrap}}
+.ex-corps .flow small{display:block;font-weight:400;font-size:.75em;color:var(--xm);margin-top:2px}
+.ex-corps ol.steps{counter-reset:k;list-style:none;padding:0;margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ex-corps ol.steps li{counter-increment:k;background:var(--xk);border-radius:12px;padding:42px 16px 14px;position:relative;margin:0;font-size:.92em}
+.ex-corps ol.steps li::before{content:counter(k);position:absolute;left:16px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--xa);color:var(--xai);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ex-corps ol.steps.etiq li{padding-top:46px}
+.ex-corps ol.steps.etiq li::before{content:attr(data-l);width:auto;height:auto;padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ex-corps .ex-cadre{border:1px solid var(--xl);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px}
+.ex-corps .ex-cadre h4{margin:0 0 2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--xm)}
+.ex-corps .ex-cadre .duo,.ex-corps .ex-cadre .trio{margin:8px 0 12px}
+.ex-corps .hl{outline:2px solid var(--xa);outline-offset:-2px}
+.ex-corps .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:0;list-style:none}
+.ex-corps .tags li{background:var(--xk);border-radius:999px;padding:6px 14px;font-size:.9em}
+.ex-corps .tags b{color:var(--xa)}
+.ex-piege{margin:14px 0 0;padding:12px 16px;border-radius:12px;border:2px solid var(--xa);background:color-mix(in srgb,var(--xa) 10%,transparent);font-size:clamp(15px,1.5vw,18px)}
+.ex-piege b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--xa);margin-bottom:2px}
+.ex-piege p{margin:0}
+.ex-cite{margin:-6px 0 18px;max-width:66ch;font-style:italic;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--xm)}
+.ex-plus{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.ex-plus li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;background:var(--xk);border-radius:10px;padding:10px 14px;font-size:.88em}
+.ex-plus span{color:var(--xm)}
+@media (max-width:640px){.ex-plus li{grid-template-columns:1fr}}
+.ex-ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;font-size:.82em}
+.ex-ref>div{background:var(--xk);border-radius:12px;padding:12px 16px}
+.ex-ref h3{font-size:1em;margin:0 0 6px}
+.ex-ref ul,.ex-ref ol{margin:0;padding-left:20px}.ex-ref li{margin-bottom:4px}
+.ex-points{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.ex-points i{width:8px;height:8px;border-radius:50%;background:var(--xl)}
+.ex-points i.fin{border-radius:2px}.ex-points i.on{background:var(--xa)}
+.ex-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ex-nav button{min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--xl);background:var(--xs);color:var(--xi);font:inherit;font-weight:600;cursor:pointer}
+.ex-nav button.pri{background:var(--xa);border-color:var(--xa);color:var(--xai)}
+.ex-nav button:disabled{opacity:.45;cursor:default}
+.ex-nav button:focus-visible{outline:2px solid var(--xa);outline-offset:2px}
+.ex-clavier{margin:0 0 0 auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--xm)}
+.ex-touches{display:inline-flex;gap:4px}
+.ex-clavier kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border:1px solid var(--xl);border-bottom-width:2px;border-radius:6px;background:var(--xs);color:var(--xi);font:600 13px/1 system-ui,sans-serif}
+@media (hover:none),(pointer:coarse){.ex-clavier{display:none}}
+.ex-astuce{font-size:13px;color:var(--xm)}
+@media (max-width:640px){.ex-astuce,.ex-clavier{display:none}.ex-nav button{flex:1 1 40%}}
+.lrmp-ex-boite:fullscreen .ex-nav{justify-content:center}
+.lrmp-ex-boite:fullscreen .ex-clavier{margin-left:16px}
+.lrmp-ex-boite:fullscreen{justify-content:safe center}
+.lrmp-ex-boite:fullscreen .ex-stage{flex-shrink:0}
+.lrmp-ex-boite:fullscreen .ex-plus{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.lrmp-ex-boite:fullscreen .ex-plus li{grid-template-columns:1fr;align-content:start;gap:2px;padding:8px 14px}
+.ex-chantier{min-height:auto;padding-bottom:clamp(24px,4vw,44px)}
+/* Plein écran : le contenu se resserre (--ex-z, posé par ajuster() dans expliquer.js, de 1 à 0,76) pour que la carte et les boutons tiennent dans l'écran. */
+.lrmp-ex-boite:fullscreen .ex-stage>*{zoom:var(--ex-z,1)}
+.lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
+.lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=7b8ff2f4">
@@ -217,6 +299,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
   <p class="title">Brass Birmingham<span class="beta">Bêta</span></p>
   <div class="lrmp-onglets" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">Apprendre</button>
+    <button type="button" role="tab" data-tab="expliquer" aria-selected="false">Expliquer le jeu</button>
     <button type="button" role="tab" data-tab="aide" aria-selected="false">Aide-mémoire</button>
   </div>
   <button type="button" class="themebtn ghost" id="theme" aria-label="Changer de thème">◐</button>
@@ -224,7 +307,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Sommaire du tutoriel">
-    <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p><p class="betanote">Bêta : les sept chapitres sont écrits. La reprise et « Expliquer le jeu » arrivent.</p>
+    <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p><p class="betanote">Bêta : les sept chapitres sont écrits. La reprise arrive bientôt.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -255,6 +338,133 @@ function lrmpElan(ch,nb){
   </nav>
   <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
+<div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>Expliquer le jeu</h1><p>Un fil rouge pour présenter le jeu à la table en une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<script>/* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.js-->).
+   lrmpExpliquer(boite, D) : D = {ecrans:[{t, html, dire?, piege?, pl?}], aide:html, plus?:[[quoi, quand]], ui:{…}}
+   dire : la phrase à dire, en italique sous le titre ; piege : encadré, titré pl (sinon ui.piege).
+   chantier : {k, t, p} = écran d'attente « Section en chantier » à la place des écrans (mode pas encore validé).
+   Ordre : les écrans, puis l'aide-mémoire, puis « Pour plus tard » (si D.plus). Boutons : Précédent, Suivant (jusqu'au dernier écran), Plein écran ; flèches du clavier quand la boîte est visible.
+   Astuce « ← → pour passer d'un écran à l'autre » à droite des boutons (texte : ui.clavier, sinon selon la langue de la page), masquée sur écran tactile ou étroit. */
+window.lrmpExpliquer=function(boite,D){
+  if(D.chantier){const c=D.chantier;boite.innerHTML=`<div class="ex-stage ex-chantier"><div class="ex-num">${c.k}</div><h2>${c.t}</h2><div class="ex-corps"><p class="big1">${c.p}</p></div></div>`;return}
+  const u=D.ui,N=D.ecrans.length,P=D.plus&&D.plus.length?1:0,T=N+1+P;
+  let i=0;
+  const CL={fr:'pour passer d\'un écran à l\'autre',en:'to move between screens',de:'zum Blättern'},
+    LB={fr:'Flèches gauche et droite du clavier',en:'Left and right arrow keys',de:'Pfeiltasten links und rechts'},
+    lg=(document.documentElement.lang||'fr').slice(0,2),clavier=u.clavier||CL[lg]||CL.en,
+    astuce=`<p class="ex-clavier"><span class="ex-touches" role="img" aria-label="${u.clavierTouches||LB[lg]||LB.en}"><kbd>←</kbd><kbd>→</kbd></span>${clavier}</p>`;
+  function contenu(){
+    if(i<N){const e=D.ecrans[i];
+      return {num:u.ecran.replace('{n}',i+1).replace('{t}',N),titre:e.t,cite:e.dire||'',
+        corps:e.html+(e.piege?`<div class="ex-piege"><b>${e.pl||u.piege}</b><p>${e.piege}</p></div>`:'')}}
+    if(i===N)return {num:u.aide,titre:u.aideTitre,cite:'',corps:`<div class="ex-ref">${D.aide}</div>`};
+    return {num:u.plus,titre:u.plusTitre,cite:'',
+      corps:`<p class="big1">${u.plusIntro}</p><ul class="ex-plus">${D.plus.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`}}
+  function dessiner(){
+    const c=contenu(),fin=i===T-1;
+    boite.innerHTML=`<div class="ex-stage">
+      <div class="ex-num">${c.num}</div><h2>${c.titre}</h2>${c.cite?`<p class="ex-cite">${c.cite}</p>`:''}<div class="ex-corps">${c.corps}</div>
+      <div class="ex-points" aria-hidden="true">${Array.from({length:T},(_,k)=>`<i class="${k===i?'on':''}${k>=N?' fin':''}"></i>`).join('')}</div></div>
+      <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>${u.precedent}</button><button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight" ${fin?'disabled':''}>${u.suivant}</button>
+      ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
+    const b=k=>boite.querySelector(`[data-x="${k}"]`);
+    b('prec').onclick=()=>aller(i-1);b('suiv').onclick=()=>aller(i+1);
+    ajuster();
+    if(b('fs'))b('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():boite.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+  /* Plein écran : resserrer le contenu par pas de 4 % (jusqu'à 76 %) tant que la boîte dépasse l'écran. */
+  function ajuster(){const s=boite.querySelector('.ex-stage');if(!s)return;s.style.removeProperty('--ex-z');
+    if(document.fullscreenElement!==boite)return;
+    for(let z=.96;z>=.76&&boite.scrollHeight>boite.clientHeight+1;z-=.04)s.style.setProperty('--ex-z',z.toFixed(2))}
+  function aller(k){i=Math.max(0,Math.min(T-1,k));dessiner();const s=boite.querySelector('.ex-stage');if(s&&!document.fullscreenElement&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})}
+  document.addEventListener('keydown',e=>{if(!boite.offsetParent&&document.fullscreenElement!==boite)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;
+    if(e.key==='ArrowRight'||e.key===' '){aller(i+1);e.preventDefault()}else if(e.key==='ArrowLeft')aller(i-1)});
+  document.addEventListener('fullscreenchange',ajuster);addEventListener('resize',ajuster);
+  dessiner();
+};
+const EXPL={
+ui:{ecran:'Écran {n} sur {t}',precedent:'Précédent',suivant:'Suivant',voirPlus:'Pour plus tard',voirAide:'Afficher l\'aide-mémoire',debut:'Revenir au début',
+  aide:'Aide-mémoire',aideTitre:'Résumé de ce que vous pouvez faire en un tour',plus:'Pour plus tard',plusTitre:'Gardez-le pour plus tard',
+  plusIntro:'Inutile d\'en parler avant le premier tour. Expliquez chaque point quand la partie le rencontre.',
+  pleinEcran:'Plein écran',fleches:'Flèches du clavier pour avancer.',dire:'À dire',piege:'Piège à signaler'},
+ecrans:[
+{t:'Brass Birmingham en une phrase',
+ dire:"« Nous sommes dans les Midlands, en Angleterre, entre 1770 et 1870. Vous êtes chacun un entrepreneur : vous allez construire des industries et les relier entre elles, d'abord par des canaux, puis par des chemins de fer. Le but, c'est de marquer le plus de points de victoire. La partie se joue en deux Périodes, la Période des canaux puis la Période des chemins de fer, et on compte les points à la fin de chacune. C'est un jeu de concurrence, mais personne ne joue dans son coin : vos canaux, votre charbon et votre bière vont servir aux autres, et les leurs vont vous servir à vous. Et gardez ceci en tête : certaines de vos industries peuvent rapporter des points deux fois… je vous dirai comment tout à la fin ! »",
+ html:`<div class="trio"><div><h3>Deux Périodes</h3><p>Les canaux, puis les chemins de fer. Les points se comptent à la fin de chacune.</p></div><div><h3>Gagner</h3><p>Avoir le plus de points de victoire à la fin des chemins de fer.</p></div><div><h3>Ensemble, mais en concurrence</h3><p>Les canaux, le charbon et la bière des autres vous servent aussi.</p></div></div>`},
+{t:'Le plateau',
+ dire:"« Voici la carte des Midlands. Chaque lieu porte son nom sur une bannière de couleur et possède des cases, et chaque case montre l'industrie qu'on peut y construire. Entre les lieux, vous voyez des lignes : ce sont les canaux et les chemins de fer, et c'est seulement sur ces lignes imprimées qu'on pose des Liaisons. Au bord du plateau, voici les Marchands. On n'y construit rien, ce sont eux qui achètent vos marchandises. Ici, le Marché du charbon et le Marché du fer. Et tout autour du plateau, la piste Progression, où chacun a deux marqueurs : un pour ses points de victoire, un pour son Revenu. »",
+ html:`<div class="quad"><div><h3>Les lieux</h3><p>Des cases, chacune pour une industrie.</p></div><div><h3>Les lignes</h3><p>Canaux et chemins de fer, où se posent les Liaisons.</p></div><div><h3>Les Marchands</h3><p>Au bord du plateau, ils achètent vos marchandises.</p></div><div><h3>La piste Progression</h3><p>Vos points de victoire et votre Revenu.</p></div></div>`,
+ pl:'Attention',
+ piege:'Vous avez deux marqueurs sur la piste Progression. Quand vous avancez votre Revenu ou vos points de victoire, vérifiez bien que vous déplacez le bon !'},
+{t:'Votre plateau de joueur',
+ dire:"« Devant vous, votre plateau de joueur range vos tuiles Industrie : six industries, empilées par niveau. Filatures de coton, Mines de charbon, Usines sidérurgiques, Manufactures, Usines de céramique et Brasseries. Vous prenez toujours la tuile de plus bas niveau, celle du dessus de la pile, et son coût est imprimé juste à côté : de l'argent, et parfois du charbon ou du fer. Chaque tuile a deux faces. Au recto, ce qu'elle demande. Au verso, celui avec la moitié noire, ce qu'elle rapporte : des points de victoire et du Revenu. Et voici le point important : une tuile posée sur le plateau ne rapporte rien tant qu'elle n'a pas été retournée. Comment on la retourne ? Je vous le dis un peu plus loin ! »",
+ html:`<div class="duo"><div><h3>Recto</h3><p>Ce que la tuile demande pour être construite ou vendue.</p></div><div><h3>Verso</h3><p>Moitié noire : ses points de victoire et le Revenu qu'elle rapporte.</p></div></div>
+ <p class="big1">Ce qu'il faut retenir : une tuile ne rapporte rien tant qu'elle n'est pas retournée.</p>`},
+{t:'Votre tour',
+ dire:"« À votre tour, vous faites deux actions, à choisir parmi six, et vous pouvez faire deux fois la même. Chaque action vous coûte une carte de votre main, même si vous passez. Seule la Construction demande une carte précise : pour tout le reste, n'importe quelle carte fait l'affaire. À la fin de votre tour, vous piochez pour revenir à 8 cartes. Sur les six actions, je vous en présente trois tout de suite : la Construction, le Réseau et la Vente. Les trois autres, je vous les expliquerai quand vous en aurez besoin. Et l'argent que vous dépensez, posez-le sur votre tuile Personnage. Il ne disparaît pas tout de suite… vous comprendrez pourquoi à la fin de la Manche ! »",
+ html:`<div class="flow ligne"><div>Action 1<small>une carte</small></div><span aria-hidden="true">→</span><div>Action 2<small>une carte</small></div><span aria-hidden="true">→</span><div>Piocher<small>jusqu'à 8 cartes</small></div></div>
+ <div class="duo"><div><h3>Expliquées maintenant</h3><p>Construction, Réseau et Vente.</p></div><div><h3>Expliquées le moment venu</h3><p>Développement, Emprunt et Prospection.</p></div></div>`,
+ pl:'Petit rappel',
+ piege:'Chaque action coûte une carte, même quand vous passez : vous défaussez toujours deux cartes par tour.'},
+{t:'Construire',
+ dire:"« Pour construire, c'est la carte qui compte. Avec une carte Lieu, vous construisez dans ce lieu-là. Avec une carte Industrie, vous construisez cette industrie, mais seulement dans un lieu de votre Réseau. Votre Réseau, ce sont les lieux où vous avez déjà une tuile Industrie, et ceux que touchent vos Liaisons. Vous posez la tuile sur une case libre qui montre son industrie, vous payez le coût imprimé sur votre plateau, et c'est fait ! Une Mine de charbon ou une Usine sidérurgique reçoit aussitôt ses cubes. Sachez aussi que, pendant la Période des canaux, vous n'avez droit qu'à une seule tuile par lieu. Les autres joueurs, eux, peuvent construire dans le même lieu que vous. »",
+ html:`<div class="duo"><div><h3>Carte Lieu</h3><p>Construire dans ce lieu, même hors de votre Réseau.</p></div><div><h3>Carte Industrie</h3><p>Construire cette industrie dans un lieu de votre Réseau.</p></div></div>
+ <div class="ex-cadre"><h4>Votre Réseau</h4><p>Les lieux où vous avez une tuile Industrie, et ceux que touchent vos Liaisons.</p></div>`,
+ pl:'Petit rappel',
+ piege:'Pendant la Période des canaux, vous gardez une seule de vos tuiles Industrie par lieu, toute la Période.'},
+{t:'Les canaux',
+ dire:"« L'action Réseau pose une Liaison. Pendant la Période des canaux, ce sont des canaux : 3 £ pièce, un seul par action, sur une ligne de canal libre qui touche votre Réseau. Et tant que vous n'avez rien sur le plateau, votre premier canal se pose où vous voulez. À quoi servent les Liaisons ? D'abord à agrandir votre Réseau, puisque les deux lieux touchés y entrent. Ensuite à relier les lieux entre eux. Et là, peu importe à qui sont les canaux : ceux de vos adversaires vous relient aussi bien que les vôtres ! Vous allez voir tout de suite pourquoi c'est si important d'être relié. »",
+ html:`<div class="duo"><div><h3>Agrandir votre Réseau</h3><p>Les deux lieux touchés y entrent.</p></div><div><h3>Relier les lieux</h3><p>Par une suite continue de Liaisons, à qui qu'elles soient.</p></div></div>
+ <p class="big1">Le Réseau sert à construire, et « relié » sert pour le charbon, la bière et la Vente. Ce n'est pas la même chose !</p>`},
+{t:'Le charbon, le fer et la bière',
+ dire:"« Certaines constructions demandent du charbon ou du fer, et les ventes demandent souvent de la bière. Le charbon voyage par les canaux : vous le prenez sur la Mine reliée la plus proche, la vôtre ou celle d'un adversaire, et il est gratuit ! S'il n'y a aucune Mine reliée, vous l'achetez au Marché du charbon, à condition d'être relié à un Marchand. Le fer, lui, voyageait en charrette : vous le prenez sur n'importe quelle Usine sidérurgique du plateau, sans aucun lien, gratuitement aussi, et sinon au Marché du fer. Et la bière ? Vos Brasseries vous servent où qu'elles soient, alors que celle d'un adversaire doit être reliée. Et la bière, elle, ne s'achète jamais ! »",
+ html:`<div class="trio"><div><h3>Charbon</h3><p>Sur la Mine reliée la plus proche, à qui qu'elle soit. Sinon au Marché, si vous êtes relié à un Marchand.</p></div><div><h3>Fer</h3><p>Sur n'importe quelle Usine sidérurgique, sans lien. Sinon au Marché.</p></div><div><h3>Bière</h3><p>Vos Brasseries sans lien, celles des autres si elles sont reliées. Elle ne s'achète jamais.</p></div></div>`,
+ pl:'Attention',
+ piege:'Le Marché du charbon ne sert que s\'il n\'y a aucune Mine reliée. Le charbon d\'une Mine reliée, même adverse, passe toujours avant.'},
+{t:'Vendre et retourner vos tuiles',
+ dire:"« Je vous l'avais promis : voici comment on retourne une tuile ! Il y a deux façons. Une Mine de charbon, une Usine sidérurgique ou une Brasserie se retourne quand son dernier cube ou son dernier Tonneau la quitte, même si c'est un adversaire qui l'a pris. Bonne nouvelle pour son propriétaire ! Les Filatures de coton, les Manufactures et les Usines de céramique, elles, se retournent avec l'action Vente : votre tuile doit être reliée à un Marchand qui montre l'icône de cette industrie, et vous fournissez la bière indiquée en haut à droite de la tuile. Dès qu'une tuile est retournée, vous avancez votre marqueur de Revenu du nombre de cases indiqué par sa flèche. Ses points de victoire, eux, attendront la fin de la Période. »",
+ html:`<div class="duo"><div><h3>Mines, Usines sidérurgiques, Brasseries</h3><p>Retournées quand leur dernier cube ou Tonneau part.</p></div><div><h3>Filatures, Manufactures, Usines de céramique</h3><p>Retournées par la Vente : un Marchand relié qui montre l'icône, et la bière demandée.</p></div></div>
+ <p class="big1">Une tuile retournée fait avancer votre Revenu tout de suite. Ses points se comptent à la fin de la Période.</p>`},
+{t:'La fin de la Manche',
+ dire:"« Quand tout le monde a joué, la Manche se termine. Vous vous souvenez de l'argent posé sur votre tuile Personnage ? Eh bien, c'est lui qui décide de l'ordre du tour : celui qui a dépensé le moins jouera en premier à la Manche suivante, et celui qui a dépensé le plus jouera en dernier. À égalité, l'ordre ne change pas. Puis cet argent retourne à la banque. Ensuite, chacun touche son revenu. Regardez la pièce imprimée à côté de votre marqueur de Revenu : c'est votre Niveau de revenu, et la banque vous verse cette somme. Au départ, il est à zéro, et sachez qu'il peut même devenir négatif. Dans ce cas, c'est vous qui payez la banque ! »",
+ html:`<ol class="steps etiq"><li data-l="1">L'ordre du tour : moins vous avez dépensé, plus tôt vous jouerez.</li><li data-l="2">L'argent dépensé retourne à la banque.</li><li data-l="3">Le revenu : la banque vous verse votre Niveau de revenu, ou vous la payez s'il est négatif.</li></ol>`},
+{t:'La fin de la Période des canaux',
+ dire:"« La Période se termine quand toutes les cartes ont été jouées : 10 Manches à deux joueurs, 9 à trois, 8 à quatre. On compte alors les points. D'abord vos Liaisons : chacune rapporte 1 point par icône de Liaison dans les deux lieux qu'elle relie, sur les tuiles retournées, à qui qu'elles soient, et sur les bannières des Marchands. Puis on retire les canaux. Ensuite, vos tuiles retournées rapportent les points inscrits en bas à gauche. Et le plateau se transforme : toutes les tuiles de niveau 1 quittent le plateau, mais celles de niveau 2 et plus restent ! On mélange les cartes, chacun en reprend 8, et c'est parti pour les chemins de fer. »",
+ html:`<ol class="steps etiq"><li data-l="1">Les Liaisons : 1 point par icône ⬡ des deux lieux reliés, puis on les retire.</li><li data-l="2">Les tuiles retournées : les points inscrits en bas à gauche.</li><li data-l="3">Les tuiles de niveau 1 quittent le plateau, celles de niveau 2 et plus restent.</li></ol>`,
+ pl:'Attention',
+ piege:'Une tuile qui n\'a pas été retournée ne rapporte aucun point.'},
+{t:'Les chemins de fer et la fin de la partie',
+ dire:"« Place aux trains ! L'action Réseau pose maintenant une Liaison ferroviaire, sur une ligne de chemin de fer, pour 5 £ et un cube de charbon. Vous pouvez même en poser deux d'un coup, pour 15 £, un charbon chacune et un Tonneau de bière. Et bonne nouvelle : vous pouvez désormais construire plusieurs tuiles dans un même lieu. Cette Période dure autant de Manches que la première, et il n'y a pas de revenu à la toute dernière Manche. Puis on compte les points exactement comme à la fin des canaux. Vous vous souvenez, je vous avais dit que certaines industries pouvaient rapporter deux fois ? Eh bien, vos tuiles de niveau 2 et plus, retournées pendant les canaux, sont toujours là… et elles comptent une seconde fois ! Le joueur qui a le plus de points gagne. »",
+ html:`<div class="duo"><div><h3>Liaison ferroviaire</h3><p>5 £ et 1 charbon. Deux d'un coup : 15 £, 1 charbon chacune et 1 Tonneau de bière.</p></div><div><h3>Construire</h3><p>Plusieurs de vos tuiles dans un même lieu.</p></div></div>
+ <p class="big1">Les tuiles de niveau 2 et plus restées sur le plateau comptent une seconde fois !</p>`,
+ pl:'Petit rappel',
+ piege:'Chaque Liaison ferroviaire doit être reliée à sa source de charbon, une fois posée.'}
+],
+plus:[
+['Développement : sauter des niveaux, 1 fer par tuile retirée','Quand quelqu\'un veut sauter des niveaux.'],
+['Emprunt : 30 £, et le marqueur de Revenu recule de 3 Niveaux de revenu','Au premier joueur à court d\'argent.'],
+['Prospection et cartes Joker','Quand quelqu\'un n\'a pas la carte qu\'il lui faut.'],
+['La bière des Marchands et leur Bonus','À la première Vente.'],
+['Plusieurs ventes en une seule action','À la première Vente.'],
+['Une Mine ou une Usine sidérurgique qui vend ses cubes au Marché','À la première Mine ou Usine sidérurgique construite.'],
+['Quelle case choisir quand une case montre deux industries','Au premier doute.'],
+['Construire par-dessus une tuile de niveau inférieur','Quand une case vient à manquer.'],
+['Les Usines de céramique à ampoule','Au premier Développement d\'une Usine de céramique.'],
+['Un revenu négatif qu\'on ne peut pas payer','Au premier joueur qui ne peut pas payer.'],
+['Les Fermes-Brasseries','À la première Brasserie construite.'],
+['Les tuiles « Période des canaux uniquement »','Au début de la Période des chemins de fer.'],
+['L\'égalité en fin de partie','Au décompte final, si besoin.'],
+['Plus de 100 points : un deuxième tour de piste','Quand un marqueur dépasse 100.']
+],
+aide:`<div><h3>Le tour</h3><ul><li>Deux actions, une carte chacune, même pour passer.</li><li>Une seule action à la toute première Manche.</li><li>Piocher pour revenir à 8 cartes.</li><li>L'argent dépensé va sur votre tuile Personnage.</li></ul></div>
+<div><h3>Construire</h3><ul><li>Carte Lieu : dans ce lieu. Carte Industrie : dans votre Réseau.</li><li>Tuile de plus bas niveau, coût imprimé sur votre plateau.</li><li>Canaux : une seule de vos tuiles par lieu.</li></ul></div>
+<div><h3>Réseau</h3><ul><li>Canal : 3 £, un par action.</li><li>Chemin de fer : 5 £ et 1 charbon. Deux d'un coup : 15 £, 1 charbon chacun et 1 bière.</li></ul></div>
+<div><h3>Ressources</h3><ul><li>Charbon : Mine reliée la plus proche, sinon Marché si relié à un Marchand.</li><li>Fer : n'importe quelle Usine sidérurgique, sinon Marché.</li><li>Bière : vos Brasseries, ou celles des autres si elles sont reliées.</li></ul></div>
+<div><h3>Vente</h3><ul><li>Tuile reliée à un Marchand qui montre son icône.</li><li>Fournir la bière demandée, retourner la tuile, avancer le Revenu.</li></ul></div>
+<div><h3>Fin de la Manche</h3><ul><li>Moins on a dépensé, plus tôt on joue.</li><li>Chacun touche son Niveau de revenu, ou le paie s'il est négatif.</li></ul></div>
+<div><h3>Fin d'une Période</h3><ul><li>Liaisons : 1 point par icône ⬡ des deux lieux.</li><li>Puis les tuiles retournées.</li><li>Après les canaux, le niveau 1 quitte le plateau.</li></ul></div>`
+};
+
+lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 <div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
 
 <script>
