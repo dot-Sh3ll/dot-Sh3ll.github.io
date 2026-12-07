@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
 PAGES = ['Recto.dc.html', 'Verso.dc.html']
-FICHES = {'brass-birmingham-aide-de-jeu.pdf': 'fr'}
+FICHES = {'brass-birmingham-aide-de-jeu.pdf': 'fr', 'brass-birmingham-game-aid.pdf': 'en'}
 ACCENT = '#9a4b10'
 
 

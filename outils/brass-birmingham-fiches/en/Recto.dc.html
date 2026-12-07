@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass Birmingham · front · How to play your turn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+p,li{margin:0 0 1px}
+ul{margin:0;padding-left:14px}
+</style>
+</helmet>
+<div style="width:559px;height:794px;box-sizing:border-box;padding:26px 30px 18px;background:#fff;color:#1c1d22;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.24;display:flex;flex-direction:column;gap:7px;overflow:hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1c1d22;padding-bottom:6px">
+<div>
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{accent}}">Brass Birmingham</div>
+<h1 style="margin:2px 0 0;font-family:'Playfair Display',serif;font-weight:500;font-size:26px;line-height:1.05">How to play your turn</h1>
+</div>
+<div style="font-size:11.5px;color:#4b4e58;text-align:right">Game aid · front</div>
+</div>
+
+<div style="border:2px solid {{accent}};border-radius:8px;padding:4px 9px;background:{{teinte}}">
+<h2 style="margin:0 0 3px;font-family:'Playfair Display',serif;font-weight:500;font-size:15px;color:{{accent}}">Your turn</h2>
+<ul>
+<li>You take <b>two actions</b>, and each one costs you a card discarded face up. In the very first round of the Canal Era, you only take one.</li>
+<li>If you pass, you still discard a card. <b>The money you spend</b> goes on your character tile.</li>
+<li>At the end of your turn, <b>draw</b> back up to 8 cards, as long as the draw deck isn't empty.</li>
+</ul>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px">
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Playfair Display',serif;font-weight:500;font-size:14px;color:{{accent}}">Build</h3>
+<ul>
+<li>An Industry card builds in a location of your network, a Location card in that location, even outside your network.</li>
+<li>Take the lowest level tile, and choose first a space that shows only your industry.</li>
+<li>In the Canal Era, you only have one tile per location.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Playfair Display',serif;font-weight:500;font-size:14px;color:{{accent}}">Network</h3>
+<ul>
+<li>In the Canal Era, a canal costs £3. It must be adjacent to your network, and you place only one per action.</li>
+<li>In the Rail Era, a Link costs £5 and 1 coal. To place two at once, count £15, 1 coal each and 1 barrel from a Brewery, never from a Merchant.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Playfair Display',serif;font-weight:500;font-size:14px;color:{{accent}}">Sell</h3>
+<ul>
+<li>You sell a Cotton Mill, a Manufacturer or a Pottery connected to a Merchant showing its icon.</li>
+<li>Supply the barrels shown, then flip the tile. You can sell more in the same action!</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Playfair Display',serif;font-weight:500;font-size:14px;color:{{accent}}">Develop</h3>
+<ul>
+<li>Remove 1 or 2 tiles from your player mat, each time the lowest of its industry, for 1 iron per tile.</li>
+<li>A lightbulb Pottery can never be removed.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Playfair Display',serif;font-weight:500;font-size:14px;color:{{accent}}">Loan</h3>
+<ul>
+<li>You take £30, and your Income marker moves back 3 levels, not 3 spaces. It goes on the highest space of the level reached.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Playfair Display',serif;font-weight:500;font-size:14px;color:{{accent}}">Scout</h3>
+<ul>
+<li>Discard 3 cards to take one Wild Location and one Wild Industry card.</li>
+<li>You can't if you already hold a wild card. A wild card you play goes back onto its pile.</li>
+</ul>
+</div>
+</div>
+
+<div style="border:2px solid {{accent}};border-radius:8px;padding:4px 9px;background:{{teinte}}">
+<h2 style="margin:0 0 3px;font-family:'Playfair Display',serif;font-weight:500;font-size:15px;color:{{accent}}">End of the round</h2>
+<ul>
+<li><b>Turn order</b>: whoever spent the least plays first. On a tie, the order doesn't change. Then the money on the character tiles goes back to the bank.</li>
+<li><b>Income</b>: take your income level, or pay it if it's negative. If you're short of money, sell your Industry tiles for half their cost, then lose 1 VP per missing £. No income in the last round!</li>
+</ul>
+</div>
+
+<div style="flex:1"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid {{accent}};padding-top:5px;font-size:11px;color:{{accent}}">
+<span style="font-weight:600">Less Rules, More Play · lessrulesmoreplay.com</span>
+<span>Game aid · 1/2</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9a4b10","options":["#9a4b10","#7f3d0c","#8a5a2b"]},"$preview":{"width":559,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.accent ?? '#9a4b10';
+const mix = (h, t) => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
+return { accent: a, teinte: mix(a, 0.92), filet: mix(a, 0.65) };
+}
+}
+</script>
+</body>
+</html>

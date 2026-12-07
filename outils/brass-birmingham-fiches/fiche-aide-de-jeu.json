@@ -1,0 +1,19 @@
+{
+ "jeu": "bb",
+ "icone": "🏭",
+ "pdf_fr": "brass-birmingham-aide-de-jeu.pdf",
+ "pdf_en": "brass-birmingham-game-aid.pdf",
+ "cree": "2026-12-07",
+ "titre": {
+  "fr": "Brass Birmingham · Aide de jeu",
+  "en": "Brass Birmingham · Game aid"
+ },
+ "texte": {
+  "fr": "Le tour et les six actions, puis où récupérer le charbon, le fer et la bière, et comment compter les points à la fin de chaque Période. Recto verso.",
+  "en": "The turn and the six actions, then where coal, iron and beer come from, and how to score at the end of each Era. Front and back."
+ },
+ "meta": {
+  "fr": "PDF · format A5 · français ou anglais",
+  "en": "PDF · A5 · English or French"
+ }
+}

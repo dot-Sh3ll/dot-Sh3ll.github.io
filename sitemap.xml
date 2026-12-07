@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://lessrulesmoreplay.com/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://lessrulesmoreplay.com/</loc><lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/en/"/>
   </url>
-  <url><loc>https://lessrulesmoreplay.com/en/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://lessrulesmoreplay.com/en/</loc><lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/en/"/>
   </url>
@@ -64,6 +64,8 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/brass-birmingham/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/brass-birmingham/en.html"/>
   </url>
+  <url><loc>https://lessrulesmoreplay.com/fiches/brass-birmingham-aide-de-jeu.pdf</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://lessrulesmoreplay.com/fiches/brass-birmingham-game-aid.pdf</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://lessrulesmoreplay.com/fiches/imperium-aide-de-jeu.pdf</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lessrulesmoreplay.com/fiches/imperium-game-aid.pdf</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lessrulesmoreplay.com/fiches/imperium-keywords.pdf</loc><lastmod>2026-12-03</lastmod></url>

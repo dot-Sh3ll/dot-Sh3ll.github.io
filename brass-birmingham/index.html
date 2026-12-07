@@ -851,5 +851,22 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
 <small>Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu.</small>
 </footer>
+<!--fiches-->
+<script>
+(function(){var F=[{"t": "Aide de jeu", "d": "Le tour et les six actions, puis où récupérer le charbon, le fer et la bière, et comment compter les points à la fin de chaque Période. Recto verso.", "u": "../fiches/brass-birmingham-aide-de-jeu.pdf", "x": ""}],C={"aide": "#aide h1", "fin": [".pager button[data-tab=\"aide\"]", ".pager"]},T={"k": "À imprimer", "aide": "Vous préférez le papier ? Ces fiches A5 se gardent près du plateau pendant la partie.", "fin_t": "Prêt pour votre première partie ?", "fin": "Imprimez les fiches et gardez-les près du plateau :", "dl": "PDF", "frtag": ""};
+function box(kind){var a=document.createElement('aside');a.className='lrmp-fiches';a.dataset.kind=kind;
+ a.innerHTML='<p class="k">'+(kind==='fin'?T.fin_t:T.k)+'</p><p class="t">'+(kind==='fin'?T.fin:T.aide)+'</p><ul>'+F.map(function(f){
+  return '<li><span class="n">'+f.t+'<small>'+f.d+'</small></span><a class="d" href="'+f.u+'" download>⬇ '+T.dl+f.x+'</a></li>'}).join('')+'</ul>';return a}
+function place(){var e=C.aide&&document.querySelector(C.aide);
+ /* le champ de recherche de l'aide-mémoire (recherche.js) se pose juste sous le titre : l'encart vient après lui, une seule fois */
+ var r=e&&e.nextElementSibling;if(r&&r.id==='lrmp-rech-aide'){e=r;r=r.nextElementSibling}
+ if(e&&!(r&&r.dataset&&r.dataset.kind==='aide'))e.insertAdjacentElement('afterend',box('aide'));
+ var b=C.fin&&document.querySelector(C.fin[0]),c=b&&b.closest(C.fin[1]);
+ if(c&&!(c.previousElementSibling&&c.previousElementSibling.dataset&&c.previousElementSibling.dataset.kind==='fin'))c.insertAdjacentElement('beforebegin',box('fin'))}
+var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}
+run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!--/fiches-->
 </body>
 </html>
