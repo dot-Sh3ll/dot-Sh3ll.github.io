@@ -223,12 +223,13 @@ function plan(e){const T=e.T||{},Li=e.Li||[],res=e.res||[],hl=e.hl||[],hc=(e.hc|
    if(t){const [ind,lv,o,f,cu]=t,fill=o==='v'?'var(--accent)':'var(--adv)';
     g+=`<rect x="${x+2}" y="${y+2}" width="66" height="30" rx="3" style="fill:${fill}"/>`+(f?`<rect x="${x+2}" y="${y+2}" width="66" height="14" rx="3" style="fill:#0d0d0d"/>`:'');
     g+=`<text x="${x+6}" y="${y+14}" class="p-tt" style="fill:${f?'#f3ece3':o==='v'?'var(--accent-ink)':'#fff'}">${ROM[lv]}</text><text x="${x+6}" y="${y+28}" class="p-tt" style="fill:${o==='v'?'var(--accent-ink)':'#fff'}">${TB.ab[ind]}</text>`;
+    if(f&&t[5])g+=`<text x="${x+64}" y="${y+13}" text-anchor="end" class="p-tt" style="fill:#f3ece3">${'⬡'.repeat(t[5])}</text>`;
     for(let c=0;c<(cu||0);c++)g+=`<rect x="${x+59-(c%4)*9}" y="${y+5+Math.floor(c/4)*9}" width="7" height="7" class="p-cube" style="fill:${ind==='ch'?'var(--ch)':ind==='fe'?'var(--fe)':'#a5682e'}"/>`}
    else g+=ic.length>1?`<text x="${x+35}" y="${y+15}" text-anchor="middle" class="p-ic">${TB.ab[ic[0]]} /</text><text x="${x+35}" y="${y+28}" text-anchor="middle" class="p-ic">${TB.ab[ic[1]]}</text>`:`<text x="${x+35}" y="${y+21}" text-anchor="middle" class="p-ic">${TB.ab[ic[0]]}</text>`});
   const by=L.y+Math.ceil(n/cols)*38;
   g=`<rect x="${L.x-6}" y="${L.y-6}" width="156" height="${by-L.y+29}" rx="7" class="p-cad"/>`+g;
   g+=`<rect x="${L.x}" y="${by}" width="144" height="17" rx="3" class="p-ban${res.includes(k)?' res':''}" style="fill:${hl.includes(k)?'var(--terra-soft)':'var(--surface)'};${hl.includes(k)?'stroke:var(--terra);stroke-width:2':''}"/><text x="${L.x+72}" y="${by+12.5}" text-anchor="middle" class="p-nom">${TB.lieux[k].toUpperCase()}</text>`});
- const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LG).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',res.length?P.res:'',hl.length?P.hl:'',e.ox?P.mar:''].filter(Boolean).join(' ');
+ const tt=Object.values(T).flat().filter(Boolean),P=TB.planLeg,leg=[P.base,Li.length<Object.keys(LG).length?P.can:'',Li.length?P.lia:'',tt.some(t=>t[2]==='v')?P.v:'',tt.some(t=>t[2]==='a')?P.a:'',tt.length?P.niv:'',tt.some(t=>t[4])?P.cub:'',tt.some(t=>t[3])?P.ret:'',tt.some(t=>t[5])?P.hex:'',res.length?P.res:'',hl.length?P.hl:'',e.ox?P.mar:''].filter(Boolean).join(' ');
  if(e.ox){const O=e.ox;g+=`<rect x="190" y="256" width="156" height="${O.bonus?96:78}" rx="7" class="p-cad"/>`;
   [0,1].forEach(i=>{const x=196+i*74,ic=O.t[i]||[],hc2=(O.hc||[]).includes(i);g+=`<rect x="${x}" y="262" width="70" height="46" rx="12" class="p-case${hc2?' hl':''}" style="fill:color-mix(in srgb,#c79a3d 18%,var(--sunk))"/>`+
    (ic.length?ic.map((z,j)=>`<text x="${x+30}" y="${262+(46-(ic.length-1)*12)/2+4+j*12}" text-anchor="middle" class="p-ic">${TB.ab[z]}</text>`).join(''):`<text x="${x+30}" y="289" text-anchor="middle" class="p-ic">${TB.merVide}</text>`)+
@@ -373,7 +374,7 @@ const C5=[{v:[]},{v:['piste'],pis:{de:0,a:10,rv:3}},{v:['main'],main:['jl','ma',
 LABS.c5=suite('autres-seul',()=>PARC.cs.c5,C5);
 const C6=[{v:['ordre'],or:[['v',9],['a',15]]},{v:['piste'],pis:{de:12,a:20,rv:16}},{v:['etat','piste'],ar:0,nv:-2,pis:{de:3,a:12,rv:8}},{v:[]},{v:['plan'],T:{bi:[0,['ma',2,'v',1,0],0,0]},hl:['bi']}];
 LABS.c6=suite('manche-seule',()=>PARC.cs.c6,C6);
-const EP=[{v:[]},{v:[]},{v:[]},{v:[]},{v:[]},{v:['piste'],pis:{de:22,a:33,rv:31}},{v:[]},{v:[]},{v:[]},{v:[]}];
+const EP=[{v:['plan','main'],T:{wo:[['ma',1,'v',0,0],0]},res:['wo'],hl:['bi'],main:['ma','bir']},{v:['plan'],T:{wo:[0,['ch',1,'v',0,2]],du:[['ch',1,'a',0,2],0],bi:[0,0,0,0]},Li:[['du','wo','a'],['bi','du','v']],hc:[['bi',2]],hl:['bi']},{v:[]},{v:[]},{v:[]},{v:['piste'],pis:{de:22,a:33,rv:31}},{v:[]},{v:[]},{v:[]},{v:['plan'],T:{bi:[['ma',1,'v',1,0,1],0,['fe',1,'a',1,0,1],0],du:[['ch',1,'a',0,1],0]},Li:[['bi','du','v']],hl:['bi','du']}];
 LABS.ep=suite('epreuve',()=>PARC.ep,EP,{libre:1});
 const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul',4:'autres-seul',5:'manche-seule'};
 
