@@ -685,7 +685,7 @@ function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui
    if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'n')}</div>`;
    h+=`<div class="frags">${s.html}</div>${brH(s.pieges||[])}`;
    if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
-   if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
+   if(s.lab)h+=s.lab==='ps'?`<div class="lab">${PARC.ps.h?`<p class="hint">${PARC.ps.h}</p>`:''}<div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
    if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;
    h+=`<div class="donebox"></div><div class="connubox"></div>${pause(s)}<div class="endnav">${i?`<button type="button" data-go="${steps[i-1].id}">← ${steps[i-1].t}</button>`:'<span></span>'}${i<steps.length-1&&!steps[i+1].hp?`<button type="button" class="pri" data-go="${steps[i+1].id}">${steps[i+1].t} →</button>`:i===NP-1?`<button type="button" class="pri" data-tabgo="aide">${P.aideB}</button>`:'<span></span>'}</div>`;
    el.innerHTML=h;main.append(el);wireQs(el,s.qs,s.id,'q');wireQs(el,RP,s.id,'n');
@@ -748,7 +748,7 @@ const TM=[];{let e={a:3,ep:5,res:[3,2,1],jeu:[{n:'tentes',c:'reg'}],main:['carpa
  e=cp(e,e=>{e.hl='etat';e.a=3;e.ep=5;e.jeu[0].ep=0});TM.push(e);
  e=cp(e,e=>{e.hl='piles';e.main=['progres','region','carte','carte','carte'];e.deck=1;e.def=0;e.nat=3;e.tem=1;e.ep=4});TM.push(e)}
 const LABS={};
-LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div class="tmz"></div></div>`,
+LABS.tm={html:()=>`<div class="lab">${PARC.tm.h?`<p class="hint">${PARC.tm.h}</p>`:''}<div class="tmz"></div></div>`,
  init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
   z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
@@ -760,7 +760,7 @@ function clore(id,v){if(v[1])return IMP.fin(id);IMP.rate(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
-function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
  init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';

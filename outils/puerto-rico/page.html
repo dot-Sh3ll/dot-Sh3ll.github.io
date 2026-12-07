@@ -385,7 +385,7 @@ const TM=[];{let e=tabl(T0,e=>e.hl=0);TM.push(e);
  e=tabl(e,e=>{e.act='art';e.roles.art={p:2};e.hl=2;e.P[2].bar=['c'];e.P[1].bar=['c']});TM.push(e);
  e=tabl(e,e=>{e.P[2].bar=['c','c']});TM.push(e);
  e=tabl(e,e=>{e.act=null;e.hl=null;e.roles={bat:{c:1},neg:{c:1},cap:{c:1}};e.gov=1});TM.push(e)}
-LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div id="tm"></div></div>`,
+LABS.tm={html:()=>`<div class="lab">${PARC.tm.h?`<p class="hint">${PARC.tm.h}</p>`:''}<div id="tm"></div></div>`,
  init:h=>{let k=0;const X=PARC.tm,d=()=>{const f=X.pas[k];
   $('#tm',h).innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${table(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" id="tm-p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" id="tm-s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $('#tm-p',h).onclick=()=>{k--;d()};$('#tm-s',h).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab('tour-montre')};d()}};
@@ -400,7 +400,7 @@ function clore(id,v){if(v[1])return finLab(id);rate(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
-function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
  init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';

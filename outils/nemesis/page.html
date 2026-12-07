@@ -507,7 +507,7 @@ function encarts(c,i){const P=PARC.ui;let h='';
 function pause(c){const P=PARC.ui;return c.id==='epreuve'?`<p class="pause">${P.jouer}</p>`:!c.hp&&DEFI[c.b]===c.id&&c.b<7?`<p class="pause">${P.pause.replace('{b}',c.part)}</p>`:''}
 /* ---------- suite de situations sans dessin obligatoire (lot 4) : épreuve finale, parcours de reprise, « Avant de jouer ».
    X() = {t,h,leg,pas:[{q,o,a,w,lab,rev}],bravo,revoir} ; le bilan renvoie à l'étape `rev` de chaque ligne manquée. opt.libre : rien n'est enregistré. ---------- */
-function suiteLab(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suiteLab(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
  init:h=>{const X=X0(),G=PARC.ren,U=PARC.ui,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil=[];fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';
@@ -530,7 +530,7 @@ LABS.reprise=suiteLab('reprise',()=>Object.assign({},PARC.rp.rep,{t:PARC.rp.rep.
 LABS.avant=suiteLab('avant-de-jouer',()=>Object.assign({},PARC.rp.av,{t:PARC.rp.av.lt,pas:situations([['s','fin-de-tour'],['p','ren',1,'intrus-arrive'],['p','cx',0,'feu-panne'],['p','tn',0,'contaminations'],['p','st',1,'vaisseau']])}),null,null,{libre:1});
 /* le premier tour joué seul (étape « premier-tour ») : aucune consigne pas à pas ; chaque geste est vérifié contre la règle, bilan règle par règle à la fin.
    Limites affichées à l'apprenant : le dé ne donne jamais Danger, la Fouille ne se joue que dans la salle découverte. */
-LABS.premier={html:()=>`<div class="lab"><h3>${PARC.ex.t}</h3><p class="hint">${PARC.ex.h}</p><div id="pt"></div></div>`,
+LABS.premier={html:()=>`<div class="lab">${PARC.ex.h?`<p class="hint">${PARC.ex.h}</p>`:''}<div id="pt"></div></div>`,
  init:h=>{const X=PARC.ex;let e,ph,msg,cls,de,bilan,faute;
   const neuf=()=>{e={ou:0,k:null,bruit:[],main:main5(),oxy:7,sel:[]};ph='action';msg=X.debut;cls='';de=0;bilan={};faute={};e.n=0;e.oxyFait=0};
   const note=(k,ok)=>{if(!(k in bilan))bilan[k]=ok;else if(!ok)bilan[k]=false};
@@ -564,7 +564,7 @@ LABS.premier={html:()=>`<div class="lab"><h3>${PARC.ex.t}</h3><p class="hint">${
 function melange(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function bilanHtml(K,bil,B){return `<ul class="bilan">${K.map(k=>`<li class="${bil[k]?'ok':'ko'}">${bil[k]?'✓':'✗'} ${B[k]}</li>`).join('')}</ul>`}
 /* « rencontre » (fin du bloc Intrus) : 5 décisions sur un même plan. Le couloir marqué est tiré au hasard, l'ordre des réponses aussi. */
-LABS.rencontre={html:()=>`<div class="lab"><h3>${PARC.ren.t}</h3><p class="hint">${PARC.ren.h}</p><div id="rc"></div></div>`,
+LABS.rencontre={html:()=>`<div class="lab">${PARC.ren.h?`<p class="hint">${PARC.ren.h}</p>`:''}<div id="rc"></div></div>`,
  init:h=>{const X=PARC.ren,U=PARC.ui,NUM=[2,3,4],C=[[190,120,66,120],[330,104,456,58],[330,136,456,182]],K=['marqueur','couloir','entre','secu','phase'],
   E=[{br:1,ad:0,bruno:0,se:2},{br:0,ad:1,bruno:0,se:2},{br:0,ad:1,bruno:1,se:2},{br:0,ad:2,bruno:1,se:2},{br:0,ad:2,bruno:1,se:1},{br:0,ad:2,bruno:1,se:1}];
   let k,m,bil,fait,msg,cls,ordre;
@@ -590,7 +590,7 @@ LABS.rencontre={html:()=>`<div class="lab"><h3>${PARC.ren.t}</h3><p class="hint"
     if(k>=X.pas.length){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';clore('rencontre',v)}d()})};
   neuf();d()}};
 /* « combat-seul » (fin du bloc Se battre) : deux tirs sur un Adulte ; l'apprenant paie, pose la touche, lance le dé (vrai dé Tir, 8 faces) et rend lui-même le verdict. */
-LABS.combat={html:()=>`<div class="lab"><h3>${PARC.tx.t}</h3><p class="hint">${PARC.tx.h}</p><div id="cb"></div></div>`,
+LABS.combat={html:()=>`<div class="lab">${PARC.tx.h?`<p class="hint">${PARC.tx.h}</p>`:''}<div id="cb"></div></div>`,
  init:h=>{const X=PARC.tx,U=PARC.ui,F=['C','2','3','4','4','5','5','M'],FL=['★','2','3','4','4','5','5','▮'],K=['touche','lire'];let S,bil,msg,cls;
   const neuf=()=>{S={c:1,n:0,main:[{},{},{},{},{}],ph:'action',t:0,fi:-1,mort:0,mun:2};bil={};msg=X.debut;cls=''};
   const note=(q,ok)=>{if(!(q in bil))bil[q]=ok;else if(!ok)bil[q]=false};
@@ -623,7 +623,7 @@ LABS.combat={html:()=>`<div class="lab"><h3>${PARC.tx.t}</h3><p class="hint">${P
   neuf();d()}};
 /* ---------- scènes à décisions (consolidations des blocs 2, 5, 6, 7) : moteur commun. PARC[key] = {t,h,leg,pas:[{q,o,a,w}],b}.
    E = deux états par décision (question, puis réponse) passés à dessin(e,X). Textes communs (Non., Continuer…) : PARC.ren. ---------- */
-function sceneLab(id,key,K,dessin,E){return{html:()=>`<div class="lab"><h3>${PARC[key].t}</h3><p class="hint">${PARC[key].h}</p><div class="sc"></div></div>`,
+function sceneLab(id,key,K,dessin,E){return{html:()=>`<div class="lab">${PARC[key].h?`<p class="hint">${PARC[key].h}</p>`:''}<div class="sc"></div></div>`,
  init:h=>{const X=PARC[key],G=PARC.ren,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
   const neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=melange([0,1,2])};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';

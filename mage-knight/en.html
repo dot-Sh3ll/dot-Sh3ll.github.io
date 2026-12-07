@@ -218,7 +218,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto dl.glo{margin:0;max-width:70ch}
 .app-tuto dl.glo dt{font-weight:700;margin-top:10px}
 .app-tuto dl.glo dd{margin:0;color:var(--muted)}
-.app-tuto .casetabs{display:flex;flex-wrap:wrap;gap:6px}
+.app-tuto .casetabs{display:flex;flex-wrap:wrap;gap:6px} .app-tuto .casetabs[hidden]{display:none}
 .app-tuto .casetabs button{border-radius:999px;font-size:.92rem}
 .app-tuto .casetabs button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .app-tuto .casetabs button.ok::after{content:" ✓";color:var(--good)}
@@ -1844,7 +1844,7 @@ PARC.cm={titre:"A full combat shown",phases:["Ranged and Siege","Block","Damage"
  {t:"You score 2 Fame at once, and 1 Reputation for defeated Orc Marauders. You stay on your space. If the Fame changes your Level, that happens at the end of the turn.",r:"An enemy's Fame is scored at once. The Level only changes at the end of the turn."},
  {t:"A combat is always these four phases, in this order, each played once. The next steps go over them one by one."}]};
 PARC.ps={titre:"Over to you: your first turn",
- situation:"You stand on a Plains space, at the edge of an unexplored area. Just behind it lies a Village. This turn, recruit Peasants there (4 Influence). Nobody tells you what to do: play your cards, move, act, then end your turn.",
+ situation:"You stand on a Plains space, at the edge of an unexplored area. Just behind it lies a Village. This turn, recruit Peasants there (4 Influence). Play your cards, move, act, then end your turn: can you make the right decisions?",
  limites:"What this exercise simplifies: the revealed tile is known in advance, your Reputation is 0, and the Source shows a white, a green and a red die.",
  lieux:["Plains","Village"],alt:"Your space, then two unexplored spaces; once revealed: a Plains and the Village.",
  base:"Basic",am:"Stronger",incM:"Sideways: +1 Move",incI:"Sideways: +1 Influence",jouee:"Played",
@@ -1918,7 +1918,7 @@ PARC.l4={
  pause:"End of the chapter \"{c}\". This is a good place to stop: a night's rest helps you remember what you learned today.",
  jouer:"You know how to play. Set up a first game of First Reconnaissance in the coming days: the table is where it all falls into place.",
  rv:{t:"Welcome back. Three questions on what you have already seen, before you carry on.",passer:"Skip"},
- ep:{t:"Final test: a Round, unaided",i:"Ten moments of a First Reconnaissance Round, from the first step to the first evening. No guidance; the reference sheet is allowed, as at the table.",bravo:"Full Round without a mistake. You know how to play: all you need is the box.",finiT:"Test over",fini:"The path is complete: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.",
+ ep:{t:"Final test: a Round, unaided",i:"Ten situations of a First Reconnaissance Round, from the first step to the first evening: can you make the right decisions? The reference sheet is allowed, as at the table.",bravo:"Full Round without a mistake. You know how to play: all you need is the box.",finiT:"Test over",fini:"The path is complete: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.",
   b:{errants:["Rampaging enemies","ennemis-errants"],mvt:["Moving and exploring","se-deplacer"],parer:["Blocking: all or nothing","parer"],unite:["A Unit takes the Damage","unite-encaisse"],attaquer:["Attacking in phase 4","attaquer"],apres:["After the combat","apres-combat"],fin:["The end of the turn","fin-du-tour"],repos:["Resting","se-reposer"],manche:["The end of the Round","fin-de-manche"],nuit:["What Night changes","nuit"]},
   pas:[{k:"errants",q:"You set off from the Portal. The shortest path goes from one space next to Orc Marauders to another space next to them.",o:[["They attack, and your Movement stops",1,"Moving from one space next to them to another space next to them provokes them."],["Nothing, as long as you don't enter their space",0,"Moving along their space is enough to provoke them."],["They attack, but you finish your Movement first",0,"The combat starts at once: your Movement stops."]]},
    {k:"mvt",q:"You take the detour. You are now at the edge of an unexplored area, with 2 Move points.",o:[["You reveal the tile from your space: exploring costs 2 points",1,"Revealing a tile costs 2 from an adjacent space; you freely alternate moving and exploring."],["Impossible: revealing a tile takes 3 points",0,"Revealing a tile costs 2 points."],["Impossible: you must first enter the unexplored area",0,"You reveal the tile from a space next to where it goes."]]},
@@ -3009,7 +3009,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
   $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}${T.cases[0]==='rp'||T.cases[0]==='av'?`<p class="mkd-t">${(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av).i}</p>`:''}
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.every(x=>['story','dec'].includes(CASES[x].type))?U.quiz:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
-    <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
+    <div class="casetabs"${T.cases.length<2?' hidden':''}>${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
     ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<details class="panel simplie"${SIMO?' open':''}><summary>${U.simRes} <span class="muted">(${U.facult})</span></summary>${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'')}</details>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
@@ -3785,7 +3785,7 @@ S=load()||blank();render();
 
 })();</script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=0c803f0635" defer></script>
+<script src="../commun/soutien.js?v=8caa65ecaa" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

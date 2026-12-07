@@ -17,7 +17,8 @@
     'nemesis':['Nemesis : Retaliation','https://www.ludum.fr/conquete-affrontement/nemesis-retaliation-12169'],
     'imperium':['Imperium Antique','https://www.ludum.fr/gestion-optimisation/imperium-antique-1741'],
     'aeons-end':['Aeon’s End','https://www.ludum.fr/jeux-de-strategie-inities/aeon-s-end-486'],
-    'spirit-island':['Spirit Island','https://www.ludum.fr/8496-gamme-spirit-island']
+    'spirit-island':['Spirit Island','https://www.ludum.fr/8496-gamme-spirit-island'],
+    'brass-birmingham':['Brass Birmingham','https://www.ludum.fr/gestion-optimisation/brass-birmingham-642']
   };
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{

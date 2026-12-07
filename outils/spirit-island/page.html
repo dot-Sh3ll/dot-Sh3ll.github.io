@@ -259,7 +259,7 @@ const TM=[];{let e=copie(D0,e=>{e.v=['ile','inv'];e.hl=[4,7]});TM.push(e);
  e=copie(e,e=>{e.v=['etat','main'];e.el='';e.jeu=[];e.main=['boon','flash','bounty','wash'];e.mf={flash:['x',TB.defaussee],bounty:['x',TB.defaussee]};e.hl=[]});TM.push(e);
  e=copie(e,e=>{e.v=['inv','ile'];e.L[7].x=0;e.L[7].d=2;e.L[7].dd=1;e.hl=[7]});TM.push(e)}
 const LABS={};
-function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="tmz"></div></div>`},
+function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="tmz"></div></div>`},
  init:h=>{let k=0;const X=X0(),Z=$('.tmz',h),d=()=>{const f=X.pas[k];
   Z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(ET[k])}<div class="row" style="margin-top:10px"><button type="button" data-m="p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-m="s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $('[data-m="p"]',Z).onclick=()=>{k--;d()};$('[data-m="s"]',Z).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab(id)};d()}}}
@@ -276,7 +276,7 @@ function finLab(id){const c=CH.find(x=>x.id===id);
  ST.fin[id]=1;saveST();if(c){check(c);connu(c)}toc();progress()}
 const seuil=t=>Math.ceil(t*.7-1e-9);
 function verdict(n,t,bravo){const r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1]:n>=seuil(t)?[r(U.assez),1]:[r(U.court),0]}
-function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
  init:h=>{const X=X0(),R=$('.sc',h),n=X.pas.length,K=[...new Set(X.pas.map(q=>q.k))];let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
@@ -313,7 +313,7 @@ const C5=[I5,copie(I5,e=>{e.v=['inv','ile'];e.hl=[7]}),copie(I5,e=>{e.v=['ile'];
    Bilan : por (portée, Site Sacré), en (Énergie), vit (Rapide / Lent), def (Défense dans la terre 7), deg (Dégâts de la riposte). Textes : PARC.mj.c5.
    Le quiz d'origine (PARC.cs.c5, états C5) sert encore à la reprise (RPSEL). */
 const ADJ={1:[2,4,5,6],2:[1,3,4],3:[2,4],4:[1,2,3,5],5:[1,4,6,7,8],6:[1,5,8],7:[5,8],8:[5,6,7]};
-function mjSauver(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+function mjSauver(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz"></div></div>`,
  init:h=>{const X=X0(),Z=$('.mjz',h),C=TB.cartes,K=['por','en','vit','def','deg'],MAIN=['resil','flash','wash'];let S;
   const R=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
   const neuf=()=>{S={ph:'jo',L:{2:{c:1,d:1},3:{d:2},4:{b:1},5:{p:1},6:{d:1},7:{p:1,t:1,x:1,d:2},8:{t:1,x:1}},e:2,j:[],u:[],cible:null,def:0,f:{},msg:'',bad:0,rip:0,dT:0,dX:0,t0:0,x0:0,fin:null}};

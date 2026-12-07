@@ -218,7 +218,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto dl.glo{margin:0;max-width:70ch}
 .app-tuto dl.glo dt{font-weight:700;margin-top:10px}
 .app-tuto dl.glo dd{margin:0;color:var(--muted)}
-.app-tuto .casetabs{display:flex;flex-wrap:wrap;gap:6px}
+.app-tuto .casetabs{display:flex;flex-wrap:wrap;gap:6px} .app-tuto .casetabs[hidden]{display:none}
 .app-tuto .casetabs button{border-radius:999px;font-size:.92rem}
 .app-tuto .casetabs button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .app-tuto .casetabs button.ok::after{content:" ✓";color:var(--good)}
@@ -1844,7 +1844,7 @@ PARC.cm={titre:"Un combat complet montré",phases:["Distance et Siège","Parade"
  {t:"Vous marquez aussitôt 2 points de Gloire, et 1 point de Réputation pour des Orques Maraudeurs vaincus. Vous restez sur votre case. Si la Gloire vous fait changer de Niveau, ce sera à la fin du tour.",r:"La Gloire d'un ennemi vaincu se marque aussitôt. Le Niveau, lui, ne change qu'en fin de tour."},
  {t:"Un combat, ce sont toujours ces quatre phases, dans cet ordre, une seule fois chacune. Les étapes suivantes les reprennent une à une."}]};
 PARC.ps={titre:"À vous de jouer : votre premier tour",
- situation:"Vous êtes sur une Plaine, au bord d'une zone inconnue. Juste derrière se trouve un Village. Ce tour-ci, recrutez-y des Villageois (4 Influence). Personne ne vous dit quoi faire : jouez vos cartes, déplacez-vous, agissez, puis terminez votre tour.",
+ situation:"Vous êtes sur une Plaine, au bord d'une zone inconnue. Juste derrière se trouve un Village. Ce tour-ci, recrutez-y des Villageois (4 Influence). Jouez vos cartes, déplacez-vous, agissez, puis terminez votre tour : saurez-vous prendre les bonnes décisions ?",
  limites:"Ce que l'exercice simplifie : la tuile révélée est connue d'avance, votre Réputation est à 0, et la Source montre un dé blanc, un vert et un rouge.",
  lieux:["Plaine","Village"],alt:"Votre case, puis deux cases inconnues ; une fois révélées : une Plaine et le Village.",
  base:"Base",am:"Amélioré",incM:"Inclinée : +1 Mouvement",incI:"Inclinée : +1 Influence",jouee:"Jouée",
@@ -1918,7 +1918,7 @@ PARC.l4={
  pause:"Fin du chapitre « {c} ». C'est un bon endroit pour s'arrêter : une nuit de repos permet de mieux retenir ce qui a été appris aujourd'hui.",
  jouer:"Vous savez jouer. Lancez une première partie de la Mission de Reconnaissance dans les jours qui viennent : c'est à la table que tout se met en place.",
  rv:{t:"Bon retour. Trois questions sur ce que vous avez déjà vu, avant de reprendre.",passer:"Passer"},
- ep:{t:"Dernière épreuve : une Manche, sans aide",i:"Dix moments d'une Manche de la Mission de Reconnaissance, du premier pas au premier soir. Aucun guidage ; l'aide-mémoire est autorisé, comme à la table.",bravo:"Manche complète sans erreur. Vous savez jouer : il ne manque que la boîte.",finiT:"Épreuve terminée",fini:"Le parcours est terminé : vous pouvez jouer. Chaque ligne marquée ✗ ouvre l'étape à revoir ; vous pouvez refaire l'épreuve quand vous le voulez.",
+ ep:{t:"Dernière épreuve : une Manche, sans aide",i:"Dix situations d'une Manche de la Mission de Reconnaissance, du premier pas au premier soir : saurez-vous prendre les bonnes décisions ? L'aide-mémoire est autorisé, comme à la table.",bravo:"Manche complète sans erreur. Vous savez jouer : il ne manque que la boîte.",finiT:"Épreuve terminée",fini:"Le parcours est terminé : vous pouvez jouer. Chaque ligne marquée ✗ ouvre l'étape à revoir ; vous pouvez refaire l'épreuve quand vous le voulez.",
   b:{errants:["Les ennemis errants","ennemis-errants"],mvt:["Se déplacer et explorer","se-deplacer"],parer:["Parer : tout ou rien","parer"],unite:["Une Unité encaisse","unite-encaisse"],attaquer:["Attaquer en phase 4","attaquer"],apres:["Après le combat","apres-combat"],fin:["La fin du tour","fin-du-tour"],repos:["Se reposer","se-reposer"],manche:["La fin de la Manche","fin-de-manche"],nuit:["Ce que la Nuit change","nuit"]},
   pas:[{k:"errants",q:"Vous partez du Portail. Le chemin le plus court passe d'une case voisine d'Orques Maraudeurs à une autre case voisine d'eux.",o:[["Ils attaquent, et votre Mouvement s'arrête",1,"Passer d'une case voisine d'eux à une autre case voisine d'eux les provoque."],["Rien, tant que vous n'entrez pas sur leur case",0,"Longer leur case suffit à les provoquer."],["Ils attaquent, mais vous finissez votre Mouvement d'abord",0,"Le combat commence aussitôt : votre Mouvement s'arrête."]]},
    {k:"mvt",q:"Vous faites le détour. Vous voilà au bord d'une zone inconnue, avec 2 points de Mouvement.",o:[["Vous révélez la tuile depuis votre case : explorer coûte 2 points",1,"Révéler une tuile coûte 2 depuis une case voisine ; vous alternez librement déplacements et explorations."],["Impossible : il faut 3 points pour révéler une tuile",0,"Révéler une tuile coûte 2 points."],["Impossible : il faut d'abord entrer sur la zone inconnue",0,"On révèle la tuile depuis une case voisine de son emplacement."]]},
@@ -3009,7 +3009,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
   $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}${T.cases[0]==='rp'||T.cases[0]==='av'?`<p class="mkd-t">${(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av).i}</p>`:''}
     ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.every(x=>['story','dec'].includes(CASES[x].type))?U.quiz:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
-    <div class="casetabs">${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
+    <div class="casetabs"${T.cases.length<2?' hidden':''}>${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
     ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<details class="panel simplie"${SIMO?' open':''}><summary>${U.simRes} <span class="muted">(${U.facult})</span></summary>${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'')}</details>`:''}`;
   const fin=TI===PARCOURS[PARCOURS.length-1];
   $('#c-bot').innerHTML=(T.quiz.length?`<div class="panel"><h2>${U.verifier}</h2>${T.quiz.map((q,j)=>qHtml(q,j+1)).join('')}</div>`:'')
@@ -3785,7 +3785,7 @@ S=load()||blank();render();
 
 })();</script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=0c803f0635" defer></script>
+<script src="../commun/soutien.js?v=8caa65ecaa" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <script>
 (()=>{const modes=['apprendre','libre','expliquer','jouer','aide'];

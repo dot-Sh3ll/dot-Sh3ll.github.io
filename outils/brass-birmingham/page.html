@@ -277,7 +277,7 @@ const TM=[];{let e={v:['etat','plan','main'],ar:17,nv:0,mn:1,main:MAIN0};TM.push
  e=copie(e,e=>{e.v=['plan','etat','main'];e.ar=4;e.dep=8;e.T={du:[['ch',1,'v',0,1],0],bi:[0,0,['fe',1,'v',0,4],0]};e.hl=['bi','du'];e.mf={sta:['x',TB.defaussee],fe:['act',TB.jouee]}});TM.push(e);
  e=copie(e,e=>{e.v=['plan','marche','etat'];e.ar=6;e.T={du:[['ch',1,'v',0,1],0],bi:[0,0,['fe',1,'v',0,2],0]};e.hl=['bi'];e.mf=null;e.mfe=[[1,2],[2,2],[3,2]]});TM.push(e)}
 const LABS={};
-function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="tmz"></div></div>`},
+function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="tmz"></div></div>`},
  init:h=>{let k=0;const X=X0(),Z=$('.tmz',h),d=()=>{const f=X.pas[k];
   Z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(ET[k])}<div class="row" style="margin-top:10px"><button type="button" data-m="p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-m="s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $('[data-m="p"]',Z).onclick=()=>{k--;d()};$('[data-m="s"]',Z).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab(id)};d()}}}
@@ -291,7 +291,7 @@ function finLab(id){const c=CH.find(x=>x.id===id);
  ST.fin[id]=1;saveST();if(c){check(c);connu(c)}toc();progress()}
 const seuil=t=>Math.ceil(t*.7-1e-9);
 function verdict(n,t,bravo){const r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1]:n>=seuil(t)?[r(U.assez),1]:[r(U.court),0]}
-function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
  init:h=>{const X=X0(),R=$('.sc',h),n=X.pas.length,K=[...new Set(X.pas.map(q=>q.k))];let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
@@ -316,7 +316,7 @@ LABS.ps=suite('premier-tour',()=>PARC.cs.ps,PS);
    Il faut d'abord poser le canal Dudley-Birmingham (le seul libre qui touche votre Réseau), puis construire l'Usine sidérurgique et prendre le charbon,
    gratuitement, sur la Mine de Wolverhampton (la seule Mine reliée non retournée). Bilan : res (canal qui touche le Réseau), rel (relier avant de construire),
    src (la Mine reliée non retournée, à qui qu'elle soit), gra (charbon gratuit). Textes : PARC.mj.c3. */
-function mjCharbon(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+function mjCharbon(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz"></div></div>`,
  init:h=>{const X=X0(),Z=$('.mjz',h),K=['res','rel','src','gra'];let S;
   const neuf=()=>{S={ph:'a',ar:12,T:{wo:[0,['ch',2,'a',0,2]],du:[['ch',1,'v',1,0],0]},Li:[['wo','du','a']],res:['du'],f:{},msg:'',bad:0,fin:null}};
   const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
@@ -345,7 +345,7 @@ LABS.c3=mjCharbon('charbon-seul',()=>PARC.mj.c3);
    La Brasserie de votre adversaire, à Walsall, a 1 Tonneau et elle est reliée à Birmingham par son canal : elle sert, gratuitement. Chaque Manufacture demande 1 Tonneau ; verso : +5 cases de revenu.
    Bilan : rel (tuile reliée à un Marchand), ico (icône du Marchand), bie (bière : Brasserie adverse reliée, ou le Tonneau de ce Marchand ; jamais achetée),
    rev (cases, pas Niveaux ; bonus d'Oxford +2 cases si son Tonneau est pris). Textes : PARC.mj.c4. */
-function mjVente(id,X0){return{html:()=>`<div class="lab mj"><h3>${X0().t}</h3><div class="mjz"></div></div>`,
+function mjVente(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz"></div></div>`,
  init:h=>{const X=X0(),Z=$('.mjz',h),K=['rel','ico','bie','rev'];let S;
   const neuf=()=>{S={ph:'t',cs:10,T:{bi:[0,['ma',1,'v',0,0],0,0],wo:[['ma',1,'v',0,0],0],wa:[0,['br',1,'a',0,1]]},Li:[['du','bi','v'],['bi','wa','a']],ob:[1,0],bonus:0,f:{},msg:'',bad:0,fin:null,opts:null}};
   const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
@@ -373,6 +373,8 @@ const C5=[{v:[]},{v:['piste'],pis:{de:0,a:10,rv:3}},{v:['main'],main:['jl','ma',
 LABS.c5=suite('autres-seul',()=>PARC.cs.c5,C5);
 const C6=[{v:['ordre'],or:[['v',9],['a',15]]},{v:['piste'],pis:{de:12,a:20,rv:16}},{v:['etat','piste'],ar:0,nv:-2,pis:{de:3,a:12,rv:8}},{v:[]},{v:['plan'],T:{bi:[0,['ma',2,'v',1,0],0,0]},hl:['bi']}];
 LABS.c6=suite('manche-seule',()=>PARC.cs.c6,C6);
+const EP=[{v:[]},{v:[]},{v:[]},{v:[]},{v:[]},{v:['piste'],pis:{de:22,a:33,rv:31}},{v:[]},{v:[]},{v:[]},{v:[]}];
+LABS.ep=suite('epreuve',()=>PARC.ep,EP,{libre:1});
 const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul',4:'autres-seul',5:'manche-seule'};
 
 /* ---------- affichage d'une étape ---------- */

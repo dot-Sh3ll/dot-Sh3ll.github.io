@@ -1093,7 +1093,7 @@ melanger:{t:'Shuffle and grow your nation',l:'When your deck is empty and you mu
  p:[['You shuffle your discard pile without adding anything, or you add two cards.','Before shuffling, you may add a single card per turn, and you need an available Exhaust token, placed as a marker.'],
     ['A “Draw, if possible” effect triggers a shuffle.','“Draw, if possible” never triggers a shuffle: with an empty deck, you simply do not draw.'],
     ['You forget to flip your State card when the Accession arrives.','The Accession in your discard pile: flip your State card, you are now Empire.']]},
-'premier-tour':{t:'Over to you: your first turn',l:'The Scythians’ turn, yours to play, without guidance: no message tells you whether a move is right before the review.'},
+'premier-tour':{t:'Over to you: your first turn',l:'The Scythians’ turn, yours to play: can you make the right decisions? The review will tell you at the end.'},
 lire:{t:'Reading a card',l:'Everything a card does is written on it. You still need to know where to look.',
  p:[['You play an Empire card while still Barbarian.','The State icon only limits playing from your hand: as a Barbarian, you can still Acquire or Break through for an Empire card.'],
     ['Once Empire, you stop using your Barbarian cards in play.','Already in play, a Barbarian card keeps its Exhaust ability, even once you are an Empire.']]},
@@ -1106,7 +1106,7 @@ choisir:{t:'Choose, all players, Attacks',l:'Three things to read on a card: “
     ['You resolve two options of a Choose.','In a Choose, you resolve only one option; if it asks for a payment you cannot make, you must choose another.']]},
 gratuite:{t:'Free Action, gaining an Action',l:'Two exceptions to the count of your 3 Action tokens.',
  p:[['A free Action costs nothing.','A free Action costs no Action token, but the costs written on the card are still due.']]},
-'resoudre-seul':{t:'Over to you: resolving',l:'Six card texts, without guidance. For each one, say what the rules require.'},
+'resoudre-seul':{t:'Over to you: resolving',l:'Six card texts: can you make the right decisions? For each one, say what the rules require.'},
 acquerir:{t:'Acquire',l:'To Acquire is to take a visible card from the Market, with everything that comes with it.',
  p:[['You Acquire a card without taking the Unrest tucked under it.','Acquiring gives you the card, its resources and its Unrest. To avoid the Unrest, you must Break through.']]},
 innover:{t:'Break through',l:'Breaking through avoids the Unrest, and lets you take a face-down card.',
@@ -1139,7 +1139,7 @@ compter:{t:'Counting points',l:'Four kinds of points, and a few counting rules.'
  p:[['A star card scores everything its text says.','A variable value is capped at 10 points per card, Power card included.'],
     ['You forget the Progress in your reserve, or count the Progress placed on cards.','Each Progress in your reserve is worth 1 point. Placed on a card, it does not count.']]},
 'decompte-seul':{t:'Over to you: the end of the game',l:'Six end-of-game situations: can you make the right decisions?'},
-epreuve:{t:'Final test: a round, without help',l:'Ten moments of a two-player round, with cases you have not seen yet. The reference sheet is allowed, as at the table.'}
+epreuve:{t:'Final test: a round, without help',l:'Ten situations of a two-player round, with cases you have not seen yet: can you make the right decisions? The reference sheet is allowed, as at the table.'}
 },
 /* context added to a question of the original chapters that referred to the previous question (“the same card”) */
 qsit:{'marche:1':'A visible Uncivilised in the Market has 2 Progress on it and an Unrest under it.'},
@@ -1174,7 +1174,7 @@ tb:{effet:'Effect',quelc:'Any card of this kind: its text does not matter here.'
  cc:{tentes:'reg',conquete:'tra',progres:'tra',ins:'ins',region:'reg',carpates:'reg',vassal:'vas',tradition:'tra',civilise:'civ',carte:'x'}},
 sc:{pas:'Decision {n} of {t}',non:'No.',suite:'Continue',voir:'See the review',re:'Start again',revoir:'Review “{t}”',revoir2:'Look at the lines marked ✗, then start again: one run without mistakes completes this step.'},
 cs:{
- c3:{t:'Your turn: six card texts, without guidance',h:'For each card, say what the rules require. Your reserve is shown under the card.',bravo:'Six cards read without a mistake: you know how to resolve a text.',
+ c3:{t:'Your turn: six card texts',h:'Your reserve is shown under the card.',bravo:'Six cards read without a mistake: you know how to resolve a text.',
   b:{payer:['Progress replaces: 1 for 1 Population or 2 Materials','ressources'],pouvoir:['Only “may” makes something optional','phrases'],cout:['A cost is paid in full, or the card is not played','couts'],choisir:['Choose: one option only, one you can pay','choisir'],tous:['“All other players” does not include you','choisir'],gratuite:['Free Action: no token, but not free of cost','gratuite']},
   pas:[{k:'payer',c:'Pay 2 Materials to gain 3 Population.',r:'Reserve: 1 Material, 0 Population, 1 Progress.',q:'Can you play this card?',o:['Yes: 1 Material and 1 Progress are enough','No: 1 Material is missing','Yes: 1 Material and 1 Population'],a:0,w:'1 Progress is worth 2 Materials, with no change given: with your Material, the total is three.'},
    {k:'pouvoir',c:'Gain 1 Progress. You may Pay 3 Materials to Acquire a Region card.',r:'Reserve: 0 Materials, 0 Population, 0 Progress.',q:'Can you play this card?',o:['Yes: you gain 1 Progress, the rest is optional','No: you cannot pay the 3 Materials','Yes, and you Acquire the Region card without paying'],a:0,w:'What follows “may” is optional. The first sentence resolves: 1 Progress.'},
@@ -1182,7 +1182,7 @@ cs:{
    {k:'choisir',c:'Choose: gain 2 Materials OR pay 1 Progress to gain 3 Population.',r:'Reserve: 2 Materials, 0 Population, 0 Progress.',q:'What can you do?',o:['Gain 2 Materials','Choose the Population and gain nothing','Resolve both options'],a:0,w:'One option only. The one that asks for a Progress you do not have cannot be chosen: you take the other.'},
    {k:'tous',c:'Attack. All other players Recover an Unrest card.',r:'Three-player game.',q:'Who is affected?',o:['Your two opponents, not you','All three players, you included','One opponent of your choice'],a:0,w:'An Attack affects all other players, as much as possible. “All other” does not include you.'},
    {k:'gratuite',c:'Pay 1 Population to gain 2 Materials.',r:'No Action token left. Another card lets you play this one as a free Action. Reserve: 0 Population, 1 Progress.',q:'Can you play it?',o:['Yes: without an Action token, paying 1 Progress instead of the Population','Yes, without paying anything: it is free','No: you have no Action token left'],a:0,w:'Free means without an Action token. The written cost is still due, and 1 Progress is worth 1 Population.'}]},
- c4:{t:'Your turn: the Market, without guidance',h:'Answer without rereading. The drawing shows the Market at each moment.',bravo:'Six decisions without a mistake: the Market holds no more secrets.',
+ c4:{t:'Your turn: the Market',h:'',bravo:'Six decisions without a mistake: the Market holds no more secrets.',
   b:{acq:['Acquire: the card, its resources and its Unrest','acquerir'],complete:['The Market refills, with an Unrest except under a Region card','remplacer'],inn:['Break through: the Unrest goes back to the pile','innover'],fouille:['You search only if the deck of the category is empty','pioche-vide'],renommee:['Innovate never breaks through for a Fame card','innover'],remplacer:['First two slots: refilled from the Main deck','remplacer']},
   pas:[{k:'acq',q:'You Acquire the Civilised card, which has 2 Progress on it and an Unrest under it. What do you get?',o:['The card, the 2 Progress and the Unrest','The card and the 2 Progress','The card only'],a:0,w:'Acquire: you gain the resources placed on it and the card, with the Unrest tucked under it.'},
    {k:'complete',q:'The Civilised card slot is refilled with a new Civilised. What happens next?',o:['An Unrest from the pile is tucked under it','Nothing','1 Progress is placed on it'],a:0,w:'An Unrest is tucked under the new card, unless it is a Region card.'},
@@ -1190,7 +1190,7 @@ cs:{
    {k:'fouille',q:'Next turn, Innovate order. You want a Civilised card, but not the one in the Market. The Civilised deck still has cards. What do you do?',o:['I take the top card of the Civilised deck','I search the Main deck','Nothing: it has to be visible'],a:0,w:'Breaking through lets you take the top face-down card of the Civilised deck. As long as it has cards, no searching the Main deck.'},
    {k:'renommee',q:'Still with the Innovate order: what if you took a Fame card instead?',o:['Impossible with Innovate','Possible, without the Unrest','Possible, by paying 2 Progress'],a:0,w:'Innovate breaks through for a Region card, an Uncivilised card, a Civilised card or a Tributary card, never a Fame card.'},
    {k:'remplacer',q:'An opponent takes the card in the first slot. Where does the replacement come from?',o:['From the Main deck','From the deck of its category','From the Exile pile'],a:0,w:'The first two slots are refilled from the Main deck; the others from the deck of their slot.'}]},
- c5:{t:'Your turn: your play area, without guidance',h:'Six moments with your Region cards and your Unrest.',bravo:'Six decisions without a mistake: your Region cards and your Unrest hold no more pitfalls.',
+ c5:{t:'Your turn: your play area',h:'',bravo:'Six decisions without a mistake: your Region cards and your Unrest hold no more pitfalls.',
   b:{ins:['Playing an Unrest: an Action, then a payment','instabilites'],pacif:['Revolt returns all the Unrest in your hand, without paying','instabilites'],aband:['Abandon: resources to your reserve, the Garrisoned card follows','abandonner'],rappel:['Recall: the Region card goes back to your hand','abandonner'],reserve:['A Garrisoned card scores','reserver'],hist:['History leaves the game, its points count','histoire']},
   pas:[{k:'ins',q:'You have 1 Action left, 2 Materials, 0 Population, 0 Progress and 3 other cards in hand. You play an Unrest to get rid of it. How do you pay?',o:['An Action, and 2 discarded cards','An Action and 2 Materials','The Action is enough'],a:0,w:'It takes 3 Materials, or 1 Population, or 2 discarded cards. Here, only the 2 cards are possible.'},
    {k:'pacif',q:'Next turn: your hand holds 4 Unrest. Which order returns them all without paying anything?',o:['Revolt','Innovate','Activate'],a:0,w:'Revolt returns to the pile as many Unrest from your hand as you want, without paying anything; it takes your whole turn.'},
@@ -1198,7 +1198,7 @@ cs:{
    {k:'rappel',q:'A card makes you Recall a Region card. Where does it go?',o:['To your hand','To your discard pile','To your History'],a:0,w:'Recall: the Region card goes back to your hand. Abandon: it goes to your discard pile.'},
    {k:'reserve',q:'End of the game: a 2-point Uncivilised is Garrisoned under a Region card. Does it count?',o:['Yes, its 2 points count','No: it is no longer in play','Only if the Region card is occupied'],a:0,w:'A Garrisoned card is no longer in play, but it counts in your score.'},
    {k:'hist',q:'A card makes you archive an Uncivilised card in your History. Will you see it again?',o:['No, but its points count','Yes, at the next shuffle','Yes, by Recalling it'],a:0,w:'Archived under your Power card, it leaves the game for good. Its points still count.'}]},
- c6:{t:'Your turn: a round, without guidance',h:'From the last turn of the round to the Solstice, then Glory in the next round.',bravo:'Six decisions without a mistake: you know how to end a round.',
+ c6:{t:'Your turn: a round',h:'',bravo:'Six decisions without a mistake: you know how to end a round.',
   b:{solstice:['After the last turn: the Solstice','solstice'],epuiser:['No Action and no Exhaust during the Solstice','solstice'],ordre:['You decide the order of your Solstice effects','solstice'],passif:['Passive: always active','familles'],gloire:['Glory: three Region cards to Abandon','gloire'],roi:['King of Kings, the last Fame card','roi']},
   pas:[{k:'solstice',q:'You are the last player of the round and you finish your Cleanup. What happens?',o:['The Solstice: everyone resolves their Solstice effects','A new round begins','The first player plays again at once'],a:0,w:'When the last player has finished their turn, everyone resolves their Solstice effects. Then a new round begins.'},
    {k:'epuiser',q:'During the Solstice, one of your Region cards reads “Exhaust: gain 2 Materials”. Can you use it?',o:['No','Yes, if it has no token on it','Yes, by paying an Action'],a:0,w:'During the Solstice, no Action and no Exhaust ability.'},
@@ -1206,7 +1206,7 @@ cs:{
    {k:'passif',q:'One of your cards has a Passive effect. Does it act during the Solstice?',o:['Yes','No','Only if you Exhaust it'],a:0,w:'Passive abilities stay active, the Solstice included.'},
    {k:'gloire',q:'Next round. You have two Region cards in play and the Glory card in hand. Can you play it for a Fame card?',o:['No: you must Abandon three Region cards','Yes, by Abandoning the two','Yes, by paying for the third in Materials'],a:0,w:'The Glory card makes you Abandon three Region cards in play: you need three in front of you.'},
    {k:'roi',q:'Later, only King of Kings is left in the Fame deck, and you gain a Fame card. What happens?',o:['You resolve King of Kings','You gain nothing','You shuffle the Exile pile to draw one'],a:0,w:'When King of Kings is the only card left, any effect that makes you gain a Fame card makes you resolve it. Once per player and per game.'}]},
- c7:{t:'Your turn: the end of the game, without guidance',h:'Six end-of-game moments, in two different games.',bravo:'Six decisions without a mistake: you know how to end and score a game.',
+ c7:{t:'Your turn: the end of the game',h:'',bravo:'Six decisions without a mistake: you know how to end and score a game.',
   b:{dec:['Countdown: finish the round, then one full round','decompte'],eff:['Collapse: immediate stop, the fewest Unrest wins','effondrement'],plafond:['A variable card is capped at 10','compter'],progres:['Progress in your reserve counts, not on cards','compter'],hist:['History counts in your score','histoire'],egal:['Collapse with a tie: broken by points','effondrement']},
   pas:[{k:'dec',q:'First game. A player Develops the last card of their Development area, in the middle of the round. What happens?',o:['You finish the round, Solstice included, then play a full round, then score','You score at once','You finish the round, then score'],a:0,w:'The Countdown is triggered: end of the current round, Solstice included, then a last full round, Solstice included. Then you score.'},
    {k:'plafond',q:'Scoring. Your star card says “1 point per Region”; you have 12 Regions. What is it worth?',o:['10','12','0'],a:0,w:'A variable value is capped at 10 points per card.'},
@@ -1214,10 +1214,10 @@ cs:{
    {k:'hist',q:'A 12-point Fame card is archived in your History. Does it count?',o:['Yes, 12 points','No: it is out of the game','Only 10 points'],a:0,w:'An archived card leaves the game, but its points count. A fixed value has no cap.'},
    {k:'eff',q:'Second game. A Countdown is under way; an Acquire takes the last Unrest from the pile. What happens?',o:['Collapse: the game stops immediately','You finish the round, then score','The Countdown ends normally'],a:0,w:'The Collapse is triggered the instant the pile is empty, even if a Countdown had started. The current Action is interrupted.'},
    {k:'egal',q:'After this Collapse, you and your opponent each have 3 Unrest. Who wins?',o:['Whoever has the most points in the scoring','Whoever took the last Unrest loses','A tie, with no tie-break'],a:0,w:'The lowest total of Unrest wins; in a tie, it is broken by the points scored.'}]}},
-ps:{t:'Your turn: a Scythian turn, without guidance',h:'Make your order, your Actions, your abilities, then your Cleanup. No message tells you whether a move is right before the review.',neutre:'Noted.',refus:'This move is not accepted.',bilanT:'Turn over. What slipped:',bravo:'Turn played without a mistake. You know how to play a turn of Imperium.',revoir:'Start the turn again: a turn without mistakes completes this step.',re:'Start again'},
+ps:{t:'Your turn: a Scythian turn',h:'Make your order, your Actions, your abilities, then your Cleanup.',neutre:'Noted.',refus:'This move is not accepted.',bilanT:'Turn over. What slipped:',bravo:'Turn played without a mistake. You know how to play a turn of Imperium.',revoir:'Start the turn again: a turn without mistakes completes this step.',re:'Start again'},
 rp:{part:'Have you played this game before?',rep:{t:'Yes, and I need a refresher',l:'Thirteen situations covering the core of the game and its pitfalls. Each mistake shows you the only step to review.',lt:'Refresher path',h:'Answer from memory, without rereading. Nothing is saved in your progress.',bravo:'No mistakes: you can play.',revoir:'Here is what slipped. Each line marked ✗ opens the step to review.'},
  av:{t:'Mini-quiz before you play again',l:'Cleanup and five pitfalls, in six questions. To do just before opening the box.',lt:'Six questions before the game',h:'Two minutes, from memory. Nothing is saved in your progress.',bravo:'No mistakes: enjoy your game.',revoir:'Each line marked ✗ opens the step to review before you play.'}},
-ep:{t:'Final test: a round, without help',h:'Two-player game: you play the Romans, still Barbarian, against the Greeks. No guidance; the reference sheet is allowed.',bravo:'Round played without a mistake. You know how to play: all that is missing is the box.',revoir:'Test over, and so is the path: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.',
+ep:{t:'Final test: a round, without help',h:'Two-player game: you play the Romans, still Barbarian, against the Greeks.',bravo:'Round played without a mistake. You know how to play: all that is missing is the box.',revoir:'Test over, and so is the path: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.',
  b:{m1:['The order depends on your hand','ordres'],m2:['An Empire card is not played while Barbarian','lire'],m3:['Paying: Progress replaces','ressources'],m4:['Exhaust: one token per card and per turn','epuiser'],m5:['Acquire: the Unrest comes along','acquerir'],m6:['Breaking through for a visible card: the Unrest goes back to the pile','innover'],m7:['Cleanup: Progress from the supply onto the Market','nettoyage'],m8:['Empty deck: a Nation card, a marker, then shuffle','melanger'],m9:['Solstice: no Action and no Exhaust','solstice'],m10:['Countdown: the round, then one full round','decompte']},
  pas:[{k:'m1',q:'Your hand: three Unrest, a Region card, a Glory card you cannot play. Which order do you declare if you want to clear your hand of Unrest without paying anything?',o:['Revolt','Activate','Innovate'],a:0,w:'Revolt returns all the Unrest in your hand, without paying anything; it takes the whole turn.'},
   {k:'m2',q:'Next turn, Activate. You have a card marked Empire in hand. Can you play it?',o:['No: your State card shows Barbarian','Yes, with an Action','Yes, by paying 1 more Progress'],a:0,w:'An Empire card is played from your hand only if your State card shows Empire.'},
@@ -1732,7 +1732,7 @@ function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui
    if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'n')}</div>`;
    h+=`<div class="frags">${s.html}</div>${brH(s.pieges||[])}`;
    if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
-   if(s.lab)h+=s.lab==='ps'?`<div class="lab"><h3>${PARC.ps.t}</h3><p class="hint">${PARC.ps.h}</p><div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
+   if(s.lab)h+=s.lab==='ps'?`<div class="lab">${PARC.ps.h?`<p class="hint">${PARC.ps.h}</p>`:''}<div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
    if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;
    h+=`<div class="donebox"></div><div class="connubox"></div>${pause(s)}<div class="endnav">${i?`<button type="button" data-go="${steps[i-1].id}">← ${steps[i-1].t}</button>`:'<span></span>'}${i<steps.length-1&&!steps[i+1].hp?`<button type="button" class="pri" data-go="${steps[i+1].id}">${steps[i+1].t} →</button>`:i===NP-1?`<button type="button" class="pri" data-tabgo="aide">${P.aideB}</button>`:'<span></span>'}</div>`;
    el.innerHTML=h;main.append(el);wireQs(el,s.qs,s.id,'q');wireQs(el,RP,s.id,'n');
@@ -1795,7 +1795,7 @@ const TM=[];{let e={a:3,ep:5,res:[3,2,1],jeu:[{n:'tentes',c:'reg'}],main:['carpa
  e=cp(e,e=>{e.hl='etat';e.a=3;e.ep=5;e.jeu[0].ep=0});TM.push(e);
  e=cp(e,e=>{e.hl='piles';e.main=['progres','region','carte','carte','carte'];e.deck=1;e.def=0;e.nat=3;e.tem=1;e.ep=4});TM.push(e)}
 const LABS={};
-LABS.tm={html:()=>`<div class="lab"><h3>${PARC.tm.t}</h3><p class="hint">${PARC.tm.h}</p><div class="tmz"></div></div>`,
+LABS.tm={html:()=>`<div class="lab">${PARC.tm.h?`<p class="hint">${PARC.tm.h}</p>`:''}<div class="tmz"></div></div>`,
  init:h=>{let k=0;const X=PARC.tm,z=$('.tmz',h),d=()=>{const f=X.pas[k];
   z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p>${nationD(TM[k])}<div class="out"><b>${f[0]}.</b> ${f[1]}</div><div class="row" style="margin-top:10px"><button type="button" data-t="-1"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-t="1"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
   $$('[data-t]',z).forEach(b=>b.onclick=()=>{k+=+b.dataset.t;d()});if(k===X.pas.length-1)IMP.fin('tour-montre')};d()}};
@@ -1807,7 +1807,7 @@ function clore(id,v){if(v[1])return IMP.fin(id);IMP.rate(id)}
 /* ---------- suites de décisions sans guidage (consolidations, épreuve, reprise) ----------
    X = {t,h,bravo,pas:[{k,q,o,a,w}],b:{clé:[libellé, étape à revoir]}} ; E = deux états par décision (question, réponse) passés à dessin(e).
    Réponses mélangées ; bilan règle par règle, chaque ligne manquée renvoie à son étape. opt.libre : rien n'est enregistré. */
-function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab"><h3>${X.t}</h3><p class="hint">${X.h}</p><div class="sc"></div></div>`},
+function suite(id,X0,dessin,E,opt){opt=opt||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
  init:h=>{const X=X0(),G=PARC.sc,R=$('.sc',h),n=X.pas.length;let k,bil,fait,msg,cls,ordre;
   const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
   const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];let b='';
@@ -3550,7 +3550,7 @@ window.LRMP_RECH={champ:q('#rech'),zone:q('#rech-zone'),lecture:q('#main'),ignor
 })();
 </script>
 <script src="../commun/recherche.js?v=f299d66fdb" defer></script>
-<script src="../commun/soutien.js?v=0c803f0635" defer></script>
+<script src="../commun/soutien.js?v=8caa65ecaa" defer></script>
 <script src="../commun/schemas.js?v=4cdb47f737" defer></script>
 <footer class="lrmp-pied">
 <a href="../">← All game aids</a>
