@@ -2,6 +2,12 @@
  "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 2 premiers sont affichés (choix de Paul, 01/12/2026 : 2 entrées dans chaque carte). Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
   {
+   "date": "2026-12-08",
+   "lien": "brass-birmingham/",
+   "fr": "<b>Brass Birmingham est complet.</b> Un tutoriel en sept chapitres, le mode « Expliquer le jeu » pour présenter le jeu à la table, un aide-mémoire et une aide de jeu à imprimer.",
+   "en": "<b>Brass Birmingham is complete.</b> A seven-chapter tutorial, the “Explain the game” mode to teach it at the table, a cheat sheet and a printable game aid."
+  },
+  {
    "date": "2026-12-03",
    "lien": "spirit-island/",
    "fr": "<b>Spirit Island arrive.</b> Un tutoriel en sept chapitres pour apprendre le jeu pas à pas, avec la Rivière comme Esprit, et un aide-mémoire.",
@@ -69,8 +75,8 @@
    "en": "<b>Interactive diagrams</b> in the tutorials: step by step, values to adjust, areas to tap. Three are already being tried out (Nemesis, Mage Knight, Imperium)."
   },
   {
-   "fr": "<b>Prochain jeu : Brass Birmingham.</b>",
-   "en": "<b>Next game: Brass Birmingham.</b>"
+   "fr": "<b>Le prochain jeu est en cours de réflexion.</b>",
+   "en": "<b>The next game is being considered.</b>"
   }
  ]
 }

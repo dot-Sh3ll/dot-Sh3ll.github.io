@@ -214,7 +214,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 .ex-corps .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
 .ex-corps .flow>div{background:var(--xk);border:1px solid var(--xl);border-radius:10px;padding:10px 14px;font-weight:600}
 .ex-corps .flow>span{font-size:1.3em;color:var(--xa)}
-.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}
+.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}.ex-corps .flow.egal>div,.ex-corps .flow.egal>div:first-child{flex:1 1 0}
 @media (max-width:640px){.ex-corps .flow.ligne{flex-wrap:wrap}}
 .ex-corps .flow small{display:block;font-weight:400;font-size:.75em;color:var(--xm);margin-top:2px}
 .ex-corps ol.steps{counter-reset:k;list-style:none;padding:0;margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -296,7 +296,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 </div>
 </header><!--/sitehead-->
 <header class="apphead"><div class="in">
-  <p class="title">Brass: Birmingham<span class="beta">Beta</span></p>
+  <p class="title">Brass: Birmingham</p>
   <div class="lrmp-onglets" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
     <button type="button" role="tab" data-tab="expliquer" aria-selected="false">Teach the game</button>
@@ -307,7 +307,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Tutorial contents">
-    <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p><p class="betanote">Beta: all seven chapters are written. The refresher is coming soon.</p>
+    <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -396,12 +396,12 @@ ecrans:[
  pl:'Careful',
  piege:'You have two markers on the Progress Track. When you move your Income or your victory points, make sure you move the right one!'},
 {t:'Your player mat',
- dire:"“In front of you, your player mat holds your Industry tiles: six industries, stacked by level. Cotton Mills, Coal Mines, Iron Works, Manufacturers, Potteries and Breweries. You always take the lowest-level tile, the one on top of the stack, and its cost is printed right next to it: money, and sometimes coal or iron. Each tile has two sides. The front shows what it needs. The back, the one with the black upper half, shows what it earns: victory points and Income. And here’s the important bit: a tile on the board earns nothing until it has been flipped. How do you flip it? I’ll tell you a little later!”",
+ dire:"“In front of you, your player mat holds your Industry tiles: six industries, stacked by level. Cotton Mills, Coal Mines, Iron Works, Manufacturers, Potteries and Breweries. You always take the lowest-level tile, and its cost is printed right next to it: money, and sometimes coal or iron. Each tile has two sides. The front shows what it needs. The back, the one with the black upper half, shows what it earns: victory points and Income. And here’s the important bit: a tile on the board earns nothing until it has been flipped. How do you flip it? I’ll tell you a little later!”",
  html:`<div class="duo"><div><h3>Front</h3><p>What the tile needs to be built or sold.</p></div><div><h3>Back</h3><p>Black half: its victory points and the Income it earns.</p></div></div>
  <p class="big1">What to remember: a tile earns nothing until it is flipped.</p>`},
 {t:'Your turn',
  dire:"“On your turn, you take two actions, chosen from six, and you can take the same one twice. Each action costs you a card from your hand, even if you pass. Only Build needs a specific card: for everything else, any card will do. At the end of your turn, you draw back up to 8 cards. Of the six actions, I’ll introduce three right now: Build, Network and Sell. The other three, I’ll explain when you need them. And the money you spend, put it on your Character tile. It doesn’t vanish straight away… you’ll see why at the end of the round!”",
- html:`<div class="flow ligne"><div>Action 1<small>one card</small></div><span aria-hidden="true">→</span><div>Action 2<small>one card</small></div><span aria-hidden="true">→</span><div>Draw<small>back up to 8 cards</small></div></div>
+ html:`<div class="flow ligne egal"><div>Action 1<small>one card</small></div><span aria-hidden="true">→</span><div>Action 2<small>one card</small></div><span aria-hidden="true">→</span><div>Draw<small>back up to 8 cards</small></div></div>
  <div class="duo"><div><h3>Explained now</h3><p>Build, Network and Sell.</p></div><div><h3>Explained when needed</h3><p>Develop, Loan and Scout.</p></div></div>`,
  pl:'Quick reminder',
  piege:'Every action costs a card, even when you pass: you always discard two cards per turn.'},
