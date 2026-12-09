@@ -383,6 +383,16 @@ LABS.c6=suite('manche-seule',()=>PARC.cs.c6,C6);
 const EP=[{v:['plan','main'],T:{wo:[['ma',1,'v',0,0],0]},res:['wo'],hl:['bi'],main:['ma','bir']},{v:['plan'],T:{wo:[0,['ch',1,'v',0,2]],du:[['ch',1,'a',0,2],0],bi:[0,0,0,0]},Li:[['du','wo','a'],['bi','du','v']],hc:[['bi',2]],hl:['bi']},{v:[]},{v:[]},{v:[]},{v:['piste'],pis:{de:22,a:33,rv:31}},{v:[]},{v:[]},{v:[]},{v:['plan'],T:{bi:[['ma',1,'v',1,0,1],0,['fe',1,'a',1,0,1],0],du:[['ch',1,'a',0,1],0]},Li:[['bi','du','v']],hl:['bi','du']}];
 LABS.ep=suite('epreuve',()=>PARC.ep,EP,{libre:1});
 const DEFI={1:'premier-tour',2:'charbon-seul',3:'vendre-seul',4:'autres-seul',5:'manche-seule'};
+/* ---------- « Vous avez déjà joué à ce jeu ? » : reprise (14 situations) et mini-quiz (6 questions), hors parcours, rien d'enregistré ----------
+   RPSEL = [source, clé] : 'ps', 'c5', 'c6' = une décision d'une fin de chapitre (PARC.cs, avec son dessin) ; 'q' = la question d'une étape (avec son dessin).
+   Les chapitres 3, 4 et 7 n'ont pas de quiz de fin (mini-jeux, épreuve) : la reprise y prend les questions des étapes. Libellés du bilan : PARC.rp.bq, PARC.av.bq. */
+const CONS={ps:PS,c5:C5,c6:C6};
+const qEtat=q=>{const v=[];if(q.plan)v.push('plan');if(q.mch||q.mfe)v.push('marche');if(q.pis)v.push('piste');return v.length?Object.assign({v,mch:q.mch,mfe:q.mfe,pis:q.pis},q.plan||{}):null};
+const hpQ=(B,[c,k])=>{if(c==='q'){const s=CH.find(x=>x.id===k),q=s.q[0];return[{k:'q-'+k,q:q.q,o:q.o,w:q.w},[(B.bq||{})[k]||s.t,k],qEtat(q)]}const Y=PARC.cs[c],i=Y.pas.findIndex(p=>p.k===k);return[Object.assign({},Y.pas[i],{k:c+'-'+k}),Y.b[k],CONS[c][i]]};
+const hpX=(B,S)=>()=>{const X=Object.assign({},B,{pas:[],b:{}});S.forEach(s=>{const r=hpQ(B,s);X.pas.push(r[0]);X.b[r[0].k]=r[1]});return X};
+const RPSEL=[['ps','carte'],['ps','lieu'],['q','charbon'],['q','biere'],['q','vente'],['q','bonus'],['c5','emp'],['c5','rem'],['c6','ord'],['c6','neg'],['c6','lia'],['c6','niv'],['q','rail'],['q','construire-rail']];
+const AVSEL=['cartes','reseau','fer','retourner','emprunt','apres-canaux'].map(id=>['q',id]);
+if(PARC.hp&&PARC.hp.length){LABS.rp=suite('reprise',hpX(PARC.rp,RPSEL),RPSEL.map(s=>hpQ(PARC.rp,s)[2]),{hp:1});LABS.av=suite('avant-de-jouer',hpX(PARC.av,AVSEL),AVSEL.map(s=>hpQ(PARC.av,s)[2]),{hp:1})}
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';

@@ -1,4 +1,4 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 09/12/2026, 1 h)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 09/12/2026, 1 h 30)
 
 À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent Brass Birmingham jusqu'au 08/12/2026).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
@@ -10,12 +10,13 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
   « Pour plus tard », écrans 3 et 4 retouchés par Paul), aide-mémoire, aide de jeu A5 recto verso (`fiches/brass-birmingham-aide-de-jeu.pdf`, `brass-birmingham-game-aid.pdf`).
   Accueil : carte datée du 08/12/2026 (« Mis à jour »), « Quoi de neuf » « Brass Birmingham est complet. … », « À venir » « Le prochain jeu est en cours de réflexion. ».
 - Publication Reddit / BGG de Brass rédigée pour Paul le 08/12/2026 (il l'a postée ; il répond lui-même aux commentaires, je lui ai proposé une réponse le 09/12).
-- **Reste à faire sur Brass** (rien ne s'affiche tant que ce n'est pas fait, donc rien de cassé) :
-  1. Reprise « Vous avez déjà joué à ce jeu ? » (`reprise` 14 situations, `avant-de-jouer` « Mini-quiz avant d'y rejouer » 6 questions) : copier le mécanisme de Spirit Island
-     (`PARC.hp`, `RPSEL`, `AVSEL`, `HPO`, `CUR0` dans `outils/spirit-island/page.html`) ; la section est masquée tant que `PARC.hp` est vide.
-  2. Rappels « Avant de continuer » : `outils/site/rappels/brass-birmingham.txt` puis `rappels.py` (vérifier qu'il accepte Brass, comme Spirit Island).
-  3. Durée d'« Expliquer le jeu » (`ex_duree`) quand Paul la donnera ; ses corrections éventuelles des autres écrans.
-  4. Points ouverts : « parfois deux » industries par case ; coûts du tour montré (Mine I 5 £, Usine sidérurgique I 5 £ + 1 charbon) ; voisinages du plan à confirmer.
+- **Fait le 09/12/2026 (1 h 30)** : reprise « Vous avez déjà joué à ce jeu ? » (14 situations) et « Mini-quiz avant d'y rejouer » (6 questions), 25 rappels
+  « Avant de continuer » (`outils/site/rappels/brass-birmingham.txt`), FR et EN, en ligne. Détail dans la dernière entrée de `CLAUDE.md`. Choix des situations et questions
+  de rappel de ma rédaction, poussés sans relecture : Paul corrige en ligne.
+- **Reste à faire sur Brass** :
+  1. Durée d'« Expliquer le jeu » (`ex_duree` des `i18n` + `<p class="lrmp-ex-duree">` dans `page.html`, comme Nemesis) quand Paul la donnera ; ses corrections éventuelles des autres écrans.
+  2. Entrée « Quoi de neuf » pour la reprise et les rappels, seulement s'il la veut (texte à lui soumettre).
+  3. Points ouverts : « parfois deux » industries par case ; coûts du tour montré (Mine I 5 £, Usine sidérurgique I 5 £ + 1 charbon) ; voisinages du plan à confirmer.
 - **Chantier général demandé par Paul (07/12/2026), à faire quand il le dira** : repasse des points-virgules sur tout le site (les remplacer par une virgule ou un point).
 - Prochain jeu : non décidé (« en cours de réflexion »). Ne rien annoncer sans Paul. Pas de Pax Pamir.
 

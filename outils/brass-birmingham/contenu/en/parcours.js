@@ -32,6 +32,12 @@ tb:{dev:{"titre": "Your player mat: the Manufacturers", "tu": [["I", "Removed ·
   fe:["i","","Iron Works"],br:["i","","Brewery"],ma:["i","","Manufacturer"]},
  jouee:"Played",piochee:"Drawn",defaussee:"Discarded",
  argent:"Money",revenu:"Income level",depense:"Spent (on your character tile)",manche:"Round",vous:"You",adv:"Your opponent",depenses:"spent this round",marFer:"Iron Market",marCh:"Coal Market",vide:"empty: £{p} per cube"},
+hp:[{id:"reprise",t:"Yes, and I need a refresher",l:"Fourteen situations drawn from the whole tutorial, with their drawings. A mistake? The summary line sends you back to the step to reread.",lab:"rp"},
+ {id:"avant-de-jouer",t:"Mini-quiz before you play again",l:"Six questions to check that the rules people forget most are still there. Nothing is saved.",lab:"av"}],
+rp:{t:"Refresher course",h:"Nothing is saved: do it again whenever you like.",bravo:"It all came back, without a mistake. Enjoy your game!",revoir:"Refresher finished. Each line marked ✗ opens the step to reread before you play.",
+ bq:{charbon:"Coal comes from the nearest connected Coal Mine",biere:"An opponent's beer must be connected",vente:"A Merchant that shows your industry",bonus:"Only the barrel of the Merchant you sell to",rail:"Double placement: the beer comes from a Brewery","construire-rail":"In the Rail Era, several tiles per location"}},
+av:{t:"Six questions before the game",h:"The rules most often forgotten. Nothing is saved.",bravo:"Six out of six: you are ready. Enjoy your game!",revoir:"Quiz finished. Each line marked ✗ opens the step to reread before you play.",
+ bq:{cartes:"Passing costs a card",reseau:"Your network: your own tiles and Links only",fer:"Iron needs no connection",retourner:"Income moves by spaces, not levels",emprunt:"Loan: 3 levels, not 3 spaces","apres-canaux":"Level 1 tiles leave the main board"}},
 e:[
 {id:"but",b:0,pos:0,t:"The goal and the two eras",l:"You are an entrepreneur in the English Midlands, between 1770 and 1870. You build industries and link them, first with canals, then with railways. The goal: score the most victory points (VP).",
  r:["<b>The game is played over two eras</b>: first the Canal Era, then the Rail Era. The player with the most VP at the end of the Rail Era wins.",
@@ -321,3 +327,283 @@ aide:`<h1>Reference</h1>
 <li>8 cards in hand, and 1 face-down card to start your discard pile.</li>
 <li>The character tiles are placed at random on the Turn Order Track.</li></ol>`
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/brass-birmingham.txt, ne pas modifier ici */
+PARC.rap={
+"cartes": {
+"de": "but",
+"q": "During the Canal Era, you place a canal. When will it score VP for you?",
+"o": [
+"At the end of the Era, when VP are counted",
+"Right away, as soon as it is placed",
+"At the end of every round"
+],
+"a": 0,
+"w": "VP for Links and flipped tiles are counted at the end of each Era."
+},
+"construire": {
+"de": "plateau",
+"q": "Two locations sit next to each other on the board, but no printed line runs between them. Can you place a canal between the two?",
+"o": [
+"No: a Link only goes on a printed line",
+"Yes, as long as the two locations are neighbours",
+"Yes, if one of them holds one of your tiles"
+],
+"a": 0,
+"w": "A Link tile only goes on a printed line that joins two locations."
+},
+"reseau": {
+"de": "plateau",
+"q": "Oxford is a Merchant location, on the edge of the board. Can you build one of your Industry tiles there?",
+"o": [
+"No: nothing is built at a Merchant, it buys your goods",
+"Yes, if it is part of your network",
+"Yes, but only a Brewery"
+],
+"a": 0,
+"w": "Nothing is built in a Merchant location: its Merchant tiles buy your goods."
+},
+"canal": {
+"de": "cartes",
+"q": "End of your turn: you hold 6 cards, and the draw deck is empty. What do you do?",
+"o": [
+"Nothing: you no longer draw, and your hand shrinks until the end of the Era",
+"You shuffle the discard piles into a new draw deck",
+"The Era ends at once"
+],
+"a": 0,
+"w": "Once the draw deck is empty, you no longer draw: your hand shrinks until the end of the Era."
+},
+"relies": {
+"de": "construire",
+"q": "Your opponent already has a tile in Birmingham, where some spaces are still free. With the Birmingham Location card, can you build there too?",
+"o": [
+"Yes: several players can build in the same location",
+"No: a location an opponent occupies is closed to you",
+"Yes, but only on top of their tile"
+],
+"a": 0,
+"w": "Other players can build in the same location as you. The limit of one tile per location, during the Canal Era, applies to each player."
+},
+"charbon": {
+"de": "canal",
+"q": "An opponent has placed a canal between Dudley and Birmingham. Can you place yours on that same line?",
+"o": [
+"No: a line only ever takes one Link tile",
+"Yes, each player can place their own",
+"Yes, by paying double"
+],
+"a": 0,
+"w": "A free canal is a canal with no Link tile on it: once taken, it is no longer available."
+},
+"fer": {
+"de": "canal",
+"q": "Start of the game: you have no tile on the board yet. Where can you place your first canal?",
+"o": [
+"Wherever you like, on a free canal",
+"Nowhere: you must build an industry first",
+"Only next to an opponent's tile"
+],
+"a": 0,
+"w": "As long as you have no tile on the board, neither Industry nor Link, you place your first canal wherever you like."
+},
+"vendre-cubes": {
+"de": "relies",
+"q": "You have a tile in Dudley and another in Walsall, with no Link between the two. Are these two locations connected?",
+"o": [
+"No: both are in your network, but no chain of Links runs from one to the other",
+"Yes: two locations in your network are always connected",
+"Yes, since your tiles are there"
+],
+"a": 0,
+"w": "Connected is not the same as network: two locations in your network may well not be connected to each other."
+},
+"biere": {
+"de": "charbon",
+"q": "You need 2 coal. The nearest connected Coal Mine holds only one. Where does the second come from?",
+"o": [
+"From the next nearest connected Coal Mine",
+"From the Coal Market, necessarily",
+"From nowhere: the Build is impossible"
+],
+"a": 0,
+"w": "If the Mine runs out and you still need coal, you move on to the next nearest connected Mine."
+},
+"retourner": {
+"de": "fer",
+"q": "You need 1 iron, and no unflipped Iron Works is left on the board. What do you do?",
+"o": [
+"You buy it from the Iron Market, with no connection needed",
+"You buy it from the Iron Market, provided you are connected to a Merchant",
+"Nothing: no Iron Works, no iron"
+],
+"a": 0,
+"w": "With no unflipped Iron Works, iron is bought from the Iron Market, at the lowest price shown. There too, no connection is needed."
+},
+"vente": {
+"de": "vendre-cubes",
+"q": "Your Coal Mine, built two rounds ago, has just been connected to a Merchant by a new canal. Do its cubes go to the Market?",
+"o": [
+"No: a Mine only sells to the Market at the moment it is built",
+"Yes, as soon as it is connected to a Merchant",
+"Yes, with a Sell action"
+],
+"a": 0,
+"w": "Later is too late: a Mine connected to a Merchant after it was built keeps its coal."
+},
+"bonus": {
+"de": "biere",
+"q": "You need 2 barrels. Your Brewery holds 1, and an opponent's Brewery, connected to the location that needs the beer, holds 1 as well. Do you have what you need?",
+"o": [
+"Yes: each barrel can come from a different source",
+"No: both barrels must come from the same Brewery",
+"No: an opponent's beer can never be taken"
+],
+"a": 0,
+"w": "Beer sources are all free, and each barrel can come from a different source."
+},
+"plusieurs": {
+"de": "retourner",
+"q": "Your Brewery is connected to a Merchant. Can you flip it with a Sell action?",
+"o": [
+"No: a Brewery flips when its last barrel leaves it",
+"Yes, if you supply a barrel",
+"Yes, like any Industry tile"
+],
+"a": 0,
+"w": "Selling flips Cotton Mills, Manufacturers and Potteries. A Coal Mine, an Iron Works or a Brewery flips when its last cube or barrel leaves it."
+},
+"developper": {
+"de": "bonus",
+"q": "You sell to a Merchant whose barrel is still there, and your Brewery holds a barrel too. Do you have to take the Merchant's?",
+"o": [
+"No: it is optional, the beer from your Brewery works too",
+"Yes: the Merchant's barrel is always taken first",
+"Yes, otherwise the sale is cancelled"
+],
+"a": 0,
+"w": "Taking the Merchant's barrel is optional: you can supply beer from a Brewery instead."
+},
+"emprunt": {
+"de": "plusieurs",
+"q": "In a single Sell action, can you sell a Cotton Mill, then a Manufacturer?",
+"o": [
+"Yes: as many tiles as you want and can, even from different industries",
+"No: one industry only per Sell action",
+"No: one tile only per Sell action"
+],
+"a": 0,
+"w": "After a sale, you can go again with another of your unflipped tiles, even from another industry."
+},
+"prospection": {
+"de": "bonus",
+"q": "A Merchant's barrel was taken during the Canal Era. When does a new barrel come back there?",
+"o": [
+"At the end of the Canal Era, not before",
+"At the end of the round",
+"As soon as a Brewery is built"
+],
+"a": 0,
+"w": "Once taken, Merchant barrels only come back at the end of the Canal Era."
+},
+"remplacer": {
+"de": "developper",
+"q": "In a single Develop action, can you remove a Manufacturer and a Cotton Mill?",
+"o": [
+"Yes: up to 2 tiles, even from two different industries, for 1 iron each",
+"No: both tiles must be from the same industry",
+"Yes, and a single iron cube covers both"
+],
+"a": 0,
+"w": "Develop removes 1 or 2 tiles, which may come from two different industries. Each tile removed costs 1 iron cube."
+},
+"ordre": {
+"de": "emprunt",
+"q": "You borrowed £30 from the bank. When do you pay it back?",
+"o": [
+"Never: the price of the Loan is the income you lost",
+"At the end of the Era",
+"At the end of the game, in VP"
+],
+"a": 0,
+"w": "The £30 from a Loan are never paid back. You pay for them with a lower income for the rest of the game."
+},
+"revenu": {
+"de": "remplacer",
+"q": "An opponent's Cotton Mill I sits on the space you want. Can you build your Cotton Mill II over it?",
+"o": [
+"No: at an opponent's, only a Coal Mine or an Iron Works can be overbuilt",
+"Yes: a higher level always overbuilds a lower one",
+"Yes, if their Cotton Mill is already flipped"
+],
+"a": 0,
+"w": "You overbuild your own tiles of any industry. At an opponent's, only a Coal Mine or an Iron Works, and only when that resource has run out."
+},
+"decompte": {
+"de": "prospection",
+"q": "You play your Wild Industry card for a Build. Where can you build?",
+"o": [
+"In a location of your network, the industry of your choice",
+"In any location on the board",
+"In your network, but only a Coal Mine or an Iron Works"
+],
+"a": 0,
+"w": "A Wild Industry card counts as any Industry card: it builds the industry of your choice, in your network."
+},
+"apres-canaux": {
+"de": "remplacer",
+"q": "You build your Coal Mine II over your own Coal Mine I, which still holds 1 cube. What happens to that cube?",
+"o": [
+"It goes back to the supply",
+"It moves onto the new Mine",
+"It goes to the Coal Market, and you collect its price"
+],
+"a": 0,
+"w": "When you overbuild your own tile, any cubes or barrels still on it go back to the supply."
+},
+"rail": {
+"de": "decompte",
+"q": "End of the Canal Era: your canals have just scored their VP. What happens to them?",
+"o": [
+"They are removed from the board",
+"They stay in place and still serve in the next Era",
+"They are replaced by railways, for free"
+],
+"a": 0,
+"w": "During scoring, each Link scores its VP, then it is removed from the board."
+},
+"construire-rail": {
+"de": "apres-canaux",
+"q": "End of the Canal Era. Your Iron Works I was never built: it is still on your player mat. What happens to it?",
+"o": [
+"It stays there: only level 1 tiles on the main board leave",
+"It goes back to the box, like all level 1 tiles",
+"It is placed on the main board for free"
+],
+"a": 0,
+"w": "Level 1 tiles leave the main board. Those on your player mat stay."
+},
+"fermes": {
+"de": "decompte",
+"q": "When does an Era end?",
+"o": [
+"At the end of the round in which all players played their last cards",
+"As soon as the draw deck is empty",
+"When a player has no Industry tiles left on their player mat"
+],
+"a": 0,
+"w": "An Era ends at the end of the round in which all players played their last cards."
+},
+"fin": {
+"de": "rail",
+"q": "You want to place a rail Link. Once placed, it would be connected to no Coal Mine and no Merchant. Can you place it?",
+"o": [
+"No: its coal must be able to reach it, as for an industry",
+"Yes: only industries need to be connected to their coal",
+"Yes, by buying the coal from the Market"
+],
+"a": 0,
+"w": "Each rail Link needs one coal cube, and it must be connected to its source once placed."
+}
+};
+/*/rap*/

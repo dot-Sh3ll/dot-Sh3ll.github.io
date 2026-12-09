@@ -33,6 +33,12 @@ tb:{dev:{"titre": "Votre plateau de joueur : les Manufactures", "tu": [["I", "Re
   fe:["i","","Usine sidérurgique"],br:["i","","Brasserie"],ma:["i","","Manufacture"]},
  jouee:"Jouée",piochee:"Piochée",defaussee:"Défaussée",
  argent:"Argent",revenu:"Niveau de revenu",depense:"Dépensé (sur votre tuile Personnage)",manche:"Manche",vous:"Vous",adv:"Votre adversaire",depenses:"dépensées dans la Manche",marFer:"Marché du fer",marCh:"Marché du charbon",vide:"vide : {p} £ le cube"},
+hp:[{id:"reprise",t:"Oui, et j'ai besoin de me rafraîchir la mémoire",l:"Quatorze situations tirées de tout le tutoriel, avec leurs dessins. Une erreur ? La ligne du bilan vous renvoie à l'étape à relire.",lab:"rp"},
+ {id:"avant-de-jouer",t:"Mini-quiz avant d'y rejouer",l:"Six questions pour vérifier que les règles qu'on oublie le plus sont bien là. Rien n'est enregistré.",lab:"av"}],
+rp:{t:"Parcours de reprise",h:"Rien n'est enregistré : refaites-le quand vous voulez.",bravo:"Tout est revenu, sans faute. Bonne partie !",revoir:"Reprise terminée. Chaque ligne marquée ✗ ouvre l'étape à relire avant de jouer.",
+ bq:{charbon:"Le charbon vient de la Mine reliée la plus proche",biere:"La bière d'un adversaire doit être reliée",vente:"Un Marchand qui montre votre industrie",bonus:"Seul le Tonneau du Marchand à qui vous vendez",rail:"Double pose : la bière vient d'une Brasserie","construire-rail":"Aux chemins de fer, plusieurs tuiles par lieu"}},
+av:{t:"Six questions avant la partie",h:"Les règles les plus souvent oubliées. Rien n'est enregistré.",bravo:"Six sur six : vous êtes prêt. Bonne partie !",revoir:"Quiz terminé. Chaque ligne marquée ✗ ouvre l'étape à relire avant de jouer.",
+ bq:{cartes:"Passer coûte une carte",reseau:"Votre Réseau : vos tuiles et vos Liaisons seulement",fer:"Le fer n'a besoin d'aucune liaison",retourner:"Le revenu avance de cases, pas de Niveaux",emprunt:"Emprunt : 3 Niveaux, pas 3 cases","apres-canaux":"Les tuiles de niveau 1 quittent le plateau central"}},
 e:[
 {id:"but",b:0,pos:0,t:"Le but et les deux Périodes",l:"Vous êtes un entrepreneur des Midlands, en Angleterre, entre 1770 et 1870. Vous construisez des industries et vous les reliez, d'abord par des canaux, puis par des chemins de fer. Le but : marquer le plus de points de victoire (PV).",
  r:["<b>La partie se joue en deux Périodes</b> : d'abord la Période des canaux, puis la Période des chemins de fer. Le joueur qui a le plus de PV à la fin de la Période des chemins de fer gagne.",
@@ -322,3 +328,283 @@ aide:`<h1>Aide-mémoire</h1>
 <li>8 cartes en main, et 1 carte face cachée pour commencer votre pile de défausse.</li>
 <li>Les tuiles Personnage sont placées au hasard sur la piste Ordre de la manche.</li></ol>`
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/brass-birmingham.txt, ne pas modifier ici */
+PARC.rap={
+"cartes": {
+"de": "but",
+"q": "Pendant la Période des canaux, vous posez un canal. Quand vous rapportera-t-il des PV ?",
+"o": [
+"À la fin de la Période, au moment où l'on compte les PV",
+"Tout de suite, dès qu'il est posé",
+"À la fin de chaque Manche"
+],
+"a": 0,
+"w": "Les PV des Liaisons et des tuiles retournées se comptent à la fin de chaque Période."
+},
+"construire": {
+"de": "plateau",
+"q": "Deux lieux sont voisins sur le plateau, mais aucune ligne imprimée ne va de l'un à l'autre. Pouvez-vous poser un canal entre les deux ?",
+"o": [
+"Non : une Liaison se pose seulement sur une ligne imprimée",
+"Oui, du moment que les deux lieux sont voisins",
+"Oui, si l'un des deux porte une de vos tuiles"
+],
+"a": 0,
+"w": "Une tuile Liaison se pose seulement sur une ligne imprimée qui relie deux lieux."
+},
+"reseau": {
+"de": "plateau",
+"q": "Oxford est un lieu de Marchand, au bord du plateau. Pouvez-vous y construire une de vos tuiles Industrie ?",
+"o": [
+"Non : on ne construit rien chez un Marchand, il achète vos marchandises",
+"Oui, s'il fait partie de votre Réseau",
+"Oui, mais seulement une Brasserie"
+],
+"a": 0,
+"w": "On ne construit rien dans un lieu de Marchand : ses tuiles Marchand achètent vos marchandises."
+},
+"canal": {
+"de": "cartes",
+"q": "Fin de votre tour : il vous reste 6 cartes en main, et la pioche est vide. Que faites-vous ?",
+"o": [
+"Rien : vous ne piochez plus, et votre main diminue jusqu'à la fin de la Période",
+"Vous mélangez les défausses pour refaire une pioche",
+"La Période se termine aussitôt"
+],
+"a": 0,
+"w": "Quand la pioche est vide, vous ne piochez plus : votre main diminue jusqu'à la fin de la Période."
+},
+"relies": {
+"de": "construire",
+"q": "Votre adversaire a déjà une tuile à Birmingham, où il reste des cases libres. Avec la carte Lieu Birmingham, pouvez-vous y construire aussi ?",
+"o": [
+"Oui : plusieurs joueurs peuvent construire dans le même lieu",
+"Non : un lieu occupé par un adversaire vous est fermé",
+"Oui, mais seulement par-dessus sa tuile"
+],
+"a": 0,
+"w": "D'autres joueurs peuvent construire dans le même lieu que vous. La limite d'une tuile par lieu, pendant la Période des canaux, vaut pour chaque joueur."
+},
+"charbon": {
+"de": "canal",
+"q": "Un adversaire a posé un canal entre Dudley et Birmingham. Pouvez-vous poser le vôtre sur cette même ligne ?",
+"o": [
+"Non : une ligne ne reçoit qu'une seule tuile Liaison",
+"Oui, chaque joueur peut y poser la sienne",
+"Oui, en payant le double"
+],
+"a": 0,
+"w": "Un canal libre est un canal sans aucune tuile Liaison : une fois pris, il n'est plus disponible."
+},
+"fer": {
+"de": "canal",
+"q": "Début de partie : vous n'avez encore aucune tuile sur le plateau. Où pouvez-vous poser votre premier canal ?",
+"o": [
+"Où vous voulez, sur un canal libre",
+"Nulle part : il faut d'abord construire une industrie",
+"Seulement à côté de la tuile d'un adversaire"
+],
+"a": 0,
+"w": "Tant que vous n'avez aucune tuile sur le plateau, ni Industrie ni Liaison, vous posez votre premier canal où vous voulez."
+},
+"vendre-cubes": {
+"de": "relies",
+"q": "Vous avez une tuile à Dudley et une autre à Walsall, sans aucune Liaison entre les deux. Ces deux lieux sont-ils reliés ?",
+"o": [
+"Non : ils sont tous les deux dans votre Réseau, mais aucune suite de Liaisons ne va de l'un à l'autre",
+"Oui : deux lieux de votre Réseau sont toujours reliés",
+"Oui, puisque vos tuiles s'y trouvent"
+],
+"a": 0,
+"w": "Relié n'est pas la même chose que Réseau : deux lieux de votre Réseau peuvent très bien ne pas être reliés entre eux."
+},
+"biere": {
+"de": "charbon",
+"q": "Il vous faut 2 charbons. La Mine reliée la plus proche n'en porte plus qu'un. D'où vient le second ?",
+"o": [
+"De la Mine reliée la plus proche parmi les suivantes",
+"Du Marché du charbon, forcément",
+"De nulle part : la Construction est impossible"
+],
+"a": 0,
+"w": "Si la Mine se vide et qu'il vous faut encore du charbon, vous passez à la plus proche des Mines reliées suivantes."
+},
+"retourner": {
+"de": "fer",
+"q": "Il vous faut 1 fer, et plus aucune Usine sidérurgique non retournée n'est sur le plateau. Que faites-vous ?",
+"o": [
+"Vous l'achetez au Marché du fer, sans aucune liaison",
+"Vous l'achetez au Marché du fer, à condition d'être relié à un Marchand",
+"Rien : sans Usine sidérurgique, pas de fer"
+],
+"a": 0,
+"w": "Sans Usine sidérurgique non retournée, le fer s'achète au Marché du fer, au prix le plus bas affiché. Là non plus, aucune liaison n'est nécessaire."
+},
+"vente": {
+"de": "vendre-cubes",
+"q": "Votre Mine de charbon, construite il y a deux Manches, vient d'être reliée à un Marchand par un nouveau canal. Ses cubes partent-ils au Marché ?",
+"o": [
+"Non : une Mine ne vend au Marché qu'au moment où elle est construite",
+"Oui, dès qu'elle est reliée à un Marchand",
+"Oui, avec une action Vente"
+],
+"a": 0,
+"w": "Plus tard, c'est trop tard : une Mine reliée à un Marchand après sa construction garde son charbon."
+},
+"bonus": {
+"de": "biere",
+"q": "Il vous faut 2 Tonneaux. Votre Brasserie en porte 1, et la Brasserie d'un adversaire, reliée au lieu qui demande la bière, en porte 1 aussi. Avez-vous ce qu'il faut ?",
+"o": [
+"Oui : chaque Tonneau peut venir d'une source différente",
+"Non : les deux Tonneaux doivent venir de la même Brasserie",
+"Non : la bière d'un adversaire ne se prend jamais"
+],
+"a": 0,
+"w": "Les sources de bière sont toutes gratuites, et chaque Tonneau peut venir d'une source différente."
+},
+"plusieurs": {
+"de": "retourner",
+"q": "Votre Brasserie est reliée à un Marchand. Pouvez-vous la retourner avec une action Vente ?",
+"o": [
+"Non : une Brasserie se retourne quand son dernier Tonneau la quitte",
+"Oui, si vous fournissez un Tonneau",
+"Oui, comme n'importe quelle tuile Industrie"
+],
+"a": 0,
+"w": "La Vente retourne les Filatures de coton, les Manufactures et les Usines de céramique. Une Mine, une Usine sidérurgique ou une Brasserie se retourne quand son dernier cube ou Tonneau la quitte."
+},
+"developper": {
+"de": "bonus",
+"q": "Vous vendez à un Marchand dont le Tonneau est encore là, et votre Brasserie porte aussi un Tonneau. Êtes-vous obligé de prendre celui du Marchand ?",
+"o": [
+"Non : c'est facultatif, la bière de votre Brasserie convient aussi",
+"Oui : le Tonneau du Marchand se prend toujours en premier",
+"Oui, sinon la vente est annulée"
+],
+"a": 0,
+"w": "Prendre le Tonneau du Marchand est facultatif : vous pouvez fournir la bière d'une Brasserie à la place."
+},
+"emprunt": {
+"de": "plusieurs",
+"q": "En une seule action Vente, pouvez-vous vendre une Filature de coton, puis une Manufacture ?",
+"o": [
+"Oui : autant de tuiles que vous voulez et pouvez, même d'industries différentes",
+"Non : une seule industrie par action Vente",
+"Non : une seule tuile par action Vente"
+],
+"a": 0,
+"w": "Après une vente, vous pouvez recommencer avec une autre de vos tuiles non retournées, même d'une autre industrie."
+},
+"prospection": {
+"de": "bonus",
+"q": "Le Tonneau d'un Marchand a été pris pendant la Période des canaux. Quand un nouveau Tonneau y revient-il ?",
+"o": [
+"À la fin de la Période des canaux, pas avant",
+"À la fin de la Manche",
+"Dès qu'une Brasserie est construite"
+],
+"a": 0,
+"w": "Une fois pris, les Tonneaux des Marchands ne reviennent qu'à la fin de la Période des canaux."
+},
+"remplacer": {
+"de": "developper",
+"q": "En une seule action Développement, pouvez-vous retirer une Manufacture et une Filature de coton ?",
+"o": [
+"Oui : jusqu'à 2 tuiles, même de deux industries différentes, pour 1 fer chacune",
+"Non : les deux tuiles doivent être de la même industrie",
+"Oui, et un seul cube de fer suffit pour les deux"
+],
+"a": 0,
+"w": "Un Développement retire 1 ou 2 tuiles, qui peuvent venir de deux industries différentes. Chaque tuile retirée coûte 1 cube de fer."
+},
+"ordre": {
+"de": "emprunt",
+"q": "Vous avez emprunté 30 £ à la banque. Quand les remboursez-vous ?",
+"o": [
+"Jamais : le prix de l'Emprunt, c'est votre revenu qui a reculé",
+"À la fin de la Période",
+"À la fin de la partie, en PV"
+],
+"a": 0,
+"w": "Les 30 £ d'un Emprunt ne se remboursent jamais. Vous les payez par un revenu plus faible pour le reste de la partie."
+},
+"revenu": {
+"de": "remplacer",
+"q": "La Filature de coton I d'un adversaire occupe la case que vous visez. Pouvez-vous construire votre Filature de coton II par-dessus ?",
+"o": [
+"Non : chez un adversaire, seules une Mine de charbon ou une Usine sidérurgique se remplacent",
+"Oui : un niveau supérieur remplace toujours un niveau inférieur",
+"Oui, si sa Filature est déjà retournée"
+],
+"a": 0,
+"w": "Vous remplacez vos propres tuiles de n'importe quelle industrie. Chez un adversaire, seulement une Mine de charbon ou une Usine sidérurgique, et seulement quand cette ressource a disparu."
+},
+"decompte": {
+"de": "prospection",
+"q": "Vous jouez votre Joker Industrie pour une Construction. Où pouvez-vous construire ?",
+"o": [
+"Dans un lieu de votre Réseau, l'industrie de votre choix",
+"Dans n'importe quel lieu du plateau",
+"Dans votre Réseau, mais seulement une Mine ou une Usine sidérurgique"
+],
+"a": 0,
+"w": "Un Joker Industrie sert de n'importe quelle carte Industrie : il construit l'industrie de votre choix, dans votre Réseau."
+},
+"apres-canaux": {
+"de": "remplacer",
+"q": "Vous construisez votre Mine de charbon II par-dessus votre propre Mine de charbon I, qui porte encore 1 cube. Que devient ce cube ?",
+"o": [
+"Il retourne dans la réserve",
+"Il passe sur la nouvelle Mine",
+"Il part au Marché du charbon, et vous touchez son prix"
+],
+"a": 0,
+"w": "Quand vous remplacez votre propre tuile, les cubes ou les Tonneaux encore posés dessus retournent dans la réserve."
+},
+"rail": {
+"de": "decompte",
+"q": "Fin de la Période des canaux : vos canaux viennent de rapporter leurs PV. Que deviennent-ils ?",
+"o": [
+"Ils sont retirés du plateau",
+"Ils restent en place et servent encore à la Période suivante",
+"Ils sont remplacés par des chemins de fer, gratuitement"
+],
+"a": 0,
+"w": "Au décompte, chaque Liaison marque ses PV, puis elle est retirée du plateau."
+},
+"construire-rail": {
+"de": "apres-canaux",
+"q": "Fin de la Période des canaux. Votre Usine sidérurgique I n'a jamais été construite : elle est encore sur votre plateau de joueur. Que devient-elle ?",
+"o": [
+"Elle y reste : seules les tuiles de niveau 1 du plateau central partent",
+"Elle retourne dans la boîte, comme toutes les tuiles de niveau 1",
+"Elle se pose gratuitement sur le plateau central"
+],
+"a": 0,
+"w": "Les tuiles de niveau 1 quittent le plateau central. Celles de votre plateau de joueur restent."
+},
+"fermes": {
+"de": "decompte",
+"q": "Quand une Période se termine-t-elle ?",
+"o": [
+"À la fin de la Manche où tous les joueurs ont joué leurs dernières cartes",
+"Dès que la pioche est vide",
+"Quand un joueur n'a plus de tuiles Industrie sur son plateau de joueur"
+],
+"a": 0,
+"w": "Une Période se termine à la fin de la Manche où tous les joueurs ont joué leurs dernières cartes."
+},
+"fin": {
+"de": "rail",
+"q": "Vous voulez poser une Liaison ferroviaire. Une fois posée, elle ne serait reliée à aucune Mine de charbon ni à aucun Marchand. Pouvez-vous la poser ?",
+"o": [
+"Non : son charbon doit pouvoir lui parvenir, comme pour une industrie",
+"Oui : seules les industries ont besoin d'être reliées à leur charbon",
+"Oui, en achetant le charbon au Marché"
+],
+"a": 0,
+"w": "Chaque Liaison ferroviaire demande un cube de charbon, et elle doit être reliée à sa source une fois posée."
+}
+};
+/*/rap*/
