@@ -17,8 +17,6 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
   1. Durée d'« Expliquer le jeu » (`ex_duree` des `i18n` + `<p class="lrmp-ex-duree">` dans `page.html`, comme Nemesis) quand Paul la donnera ; ses corrections éventuelles des autres écrans.
   2. Entrée « Quoi de neuf » pour la reprise et les rappels, seulement s'il la veut (texte à lui soumettre).
   3. Points ouverts : « parfois deux » industries par case ; coûts du tour montré (Mine I 5 £, Usine sidérurgique I 5 £ + 1 charbon) ; voisinages du plan à confirmer.
-- **Schémas de mise en place (demande de Paul, 09/12/2026)** : pilote Spirit Island en ligne (étape hors parcours `mise-en-place` + fin de l'aide-mémoire, voir la dernière entrée de `CLAUDE.md`).
-  Attendre sa validation du style, puis décliner jeu par jeu (il n'a coché que Spirit Island pour l'instant : lui redemander quels jeux suivent).
 - **Chantier général demandé par Paul (07/12/2026), à faire quand il le dira** : repasse des points-virgules sur tout le site (les remplacer par une virgule ou un point).
 - Prochain jeu : non décidé (« en cours de réflexion »). Ne rien annoncer sans Paul. Pas de Pax Pamir.
 
