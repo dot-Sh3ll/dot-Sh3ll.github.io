@@ -120,6 +120,21 @@ details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.p
 .fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
 .leg{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+/* schémas de mise en place (étape hors parcours « mise-en-place » et fin de l'aide-mémoire) */
+.mep{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:10px;margin:10px 0 6px;display:grid;gap:8px;font-size:13.5px;line-height:1.35}
+.mep .fig{margin:0}.mep .leg{margin:6px 0 0}
+.mep-b{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg,transparent);min-width:0}
+.mep-b>b,.mep-t{display:block;font-weight:700;margin:0 0 4px}
+.mep-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:12.5px;margin-right:6px;vertical-align:1px;line-height:1}
+.mep-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mep-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mep-z{border:1px dashed var(--line);border-radius:7px;padding:6px 8px;min-width:0}.mep-z.plein{border-style:solid;background:var(--sunk)}
+.mep-z small,.mep-b small{display:block;color:var(--muted);font-size:12.5px}
+.mep-pile{display:grid;gap:2px;margin-top:4px}.mep-pile span{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:12px;background:var(--surface)}.mep-pile .sep{border-style:dashed;border-color:var(--accent);color:var(--muted)}
+.mep-mk{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--accent);margin:3px 3px 0 0}
+.mep-jo{text-align:center;color:var(--muted);font-style:italic;margin:0}
+.mep .rond.mp{border-style:solid;background:var(--accent);color:var(--accent-ink)}.mep .piste{margin:6px 0 0}.mep .rond{width:30px;height:30px}
+.mep-ca{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.mep-ca span{border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:6px;padding:3px 7px;font-size:12.5px;background:var(--surface)}.mep-ca .pr{border-top-color:var(--muted);border-style:dashed}
+@media(max-width:560px){.mep-g2{grid-template-columns:1fr}.mep-g{gap:4px}.mep-z{padding:5px 6px}}
 .rappel{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;background:var(--surface)}.rappel-t{margin:0;font-weight:700}.rappel-p{margin:2px 0 8px;font-size:13.5px;color:var(--muted)}.rap-rev{margin-top:8px}.defi-b{display:flex;flex-wrap:wrap;gap:6px}.defi-b button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
 .defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
 .pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
@@ -217,7 +232,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 .ex-corps .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}
 .ex-corps .flow>div{background:var(--xk);border:1px solid var(--xl);border-radius:10px;padding:10px 14px;font-weight:600}
 .ex-corps .flow>span{font-size:1.3em;color:var(--xa)}
-.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}
+.ex-corps .flow.ligne{flex-wrap:nowrap}.ex-corps .flow.ligne>div{flex:1 1 auto;min-width:0}.ex-corps .flow.ligne>div:first-child{flex:0 0 auto}.ex-corps .flow.egal>div,.ex-corps .flow.egal>div:first-child{flex:1 1 0}
 @media (max-width:640px){.ex-corps .flow.ligne{flex-wrap:wrap}}
 .ex-corps .flow small{display:block;font-weight:400;font-size:.75em;color:var(--xm);margin-top:2px}
 .ex-corps ol.steps{counter-reset:k;list-style:none;padding:0;margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -522,6 +537,7 @@ hp:[{id:"reprise",t:"Yes, and I need a refresher",l:"Fourteen situations drawn f
  {id:"avant-de-jouer",t:"Mini-quiz before you play again",l:"Six questions to check that the most often forgotten rules are still there. Nothing is saved.",lab:"av"}],
 rp:{t:"Refresher course",h:"Nothing is saved: do it again whenever you like.",bravo:"It all came back, without a mistake. Enjoy your game!",revoir:"Refresher finished. Each line marked ✗ opens the step to reread before you play."},
 av:{t:"Six questions before the game",h:"The rules most often forgotten. Nothing is saved.",bravo:"Six out of six: you are ready. Enjoy your game!",revoir:"Quiz finished. Each line marked ✗ opens the step to reread before you play."},
+mep:{"t": "Setting up the game", "horsT": "Extras · Setup", "aideT": "Setup", "l": "Here is everything to put on the table before the first turn, in order. The numbers on the two diagrams match the lists that follow them.", "tT": "The table", "jT": "In front of each player", "tL": ["<b>The Invader Board</b> goes on one side of the table.", "<b>The Fear Pool</b> gets 4 Fear markers per player.", "<b>The Fear deck</b>: shuffle the Fear cards and keep 9. Slide the Terror Level 3 divider above the bottom 3 cards, then the Terror Level 2 divider three cards higher. You get three groups of 3 cards.", "<b>The Invader deck</b> goes on the Explore space. From top to bottom, it holds 3 Stage I cards, 4 Stage II cards and 5 Stage III cards. Shuffle each Stage separately, and put the extra cards away without looking at them.", "<b>Blight</b>: for your first games, the Blight space gets 5 Blight per player, plus 1 more. With a Blight card, it is the number shown on the card, plus 1 more.", "<b>The island</b>: place one island board per player in the middle of the table. On each land, put the pieces drawn there: Towns, Cities, Dahan and Blight. That Blight comes from the box, not from the Blight space.", "<b>Minor Powers and Major Powers</b> form two decks, shuffled separately. Leave room for their discard piles.", "<b>The supply</b>: Energy, Explorers, Towns, Cities and Dahan stay within everyone's reach."], "jL": ["Take the <b>Presence tokens</b> and the markers of one colour.", "Choose a Spirit: take <b>its Spirit panel and its four Unique Power cards</b>, which form your starting hand. For a first game, take its Progression card too.", "Each player starts on a different island board. <b>The back of your Spirit panel</b> tells you where to place your first Presence on that island board.", "Flip your Spirit panel, then <b>cover its two tracks</b> with the rest of your Presence: one per space, except the leftmost space of each track."], "fin": "<b>To finish, the Invaders Explore a first time!</b> Flip the top card of the Invader deck and Explore in that terrain. Then slide the card onto the Build space: the game can begin.", "s": {"env": "Invader Board", "peur": "Fear Pool", "peurN": "4 markers per player", "pp": "Fear deck", "c3": "3 cards", "sep2": "Terror 2 divider", "sep3": "Terror 3 divider", "des": "Blight space", "desN": "5 per player, plus 1", "vide": "empty", "pe": "Invader deck", "n1": "3 cards · Stage I", "n2": "4 cards · Stage II", "n3": "5 cards · Stage III", "ile": "The island · 1 island board per player", "pm": "Minor Powers", "pM": "Major Powers", "def": "+ discard", "res": "Supply", "resN": "Energy · Explorers · Towns · Cities · Dahan", "jo": "Players sit around the island.", "ileLeg": "C: City · T: Town · D: Dahan · B: Blight.", "leg": "The table for a one-player game, with island board A and its starting pieces.", "col": "Presence tokens and markers of your colour", "pl": "Spirit panel", "main": "Your starting hand", "prog": "Progression card (first game)", "ileJ": "Your island board", "ileJLeg": "P: your Presence.", "pisLeg": "Number: uncovered space. P: space covered by a Presence.", "legJ": "The example of River Surges in Sunlight: its first Presence goes in the highest-numbered Wetland, here land 5."}},
 e:[
 {id:"role",b:0,pos:0,t:"Your role, victory and the three defeats",l:"You play the Spirits of an island. Settlers, the Invaders, land on it and ravage it: together, you will drive them off.",
  r:["<b>A cooperative game.</b> Every player is a Spirit. You win or lose together. Within each phase of the turn, everyone plays at the same time, and you may talk freely: share your plans!",
@@ -1129,7 +1145,9 @@ PARC.rap={
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const U=PARC.ui,TB=PARC.tb;
-const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e)));
+const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e)))
+ /* hors parcours : la mise en place (PARC.mep), sans numéro, hors progression, jamais « terminée » */
+ .concat(PARC.mep?[{id:'mise-en-place',b:-2,hp:1,hors:1,part:PARC.mep.horsT,posT:'',t:PARC.mep.t,l:PARC.mep.l,mep:1}]:[]);
 const ST=Object.assign({done:{},cur:CH[0].id,q:{},fin:{},rate:{},connu:{}},LS.get('si-tuto',{}));
 ['done','q','fin','rate','connu'].forEach(k=>ST[k]=ST[k]||{});if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;
 /* la reprise n'est jamais rouverte au chargement : on reprend à la première étape non terminée (sauvegarde inchangée avant la première navigation) */
@@ -1151,7 +1169,27 @@ function ile(e){let g=`<polygon points="0,0 340,0 340,222 0,222" style="fill:var
   g+=`<polygon points="${pts}" class="i-l${hl?' i-hl':''}" style="fill:var(--t${t})"/><text x="${x}" y="${y}" class="i-n">${n}</text><text x="${x+12}" y="${y-1}" class="i-t">${TB.terr[t]}</text>`;
   let k=0;PCS.forEach(([p,f,ink])=>{for(let i=0;i<(L[p]||0);i++){const px=x+(k%co)*26,py=y+8+Math.floor(k/co)*rs;k++;
    g+=`<rect x="${px}" y="${py}" width="23" height="16" rx="${p==='p'?8:3}" style="fill:${f};stroke:${p==='dd'?'var(--bad)':'rgba(0,0,0,.55)'};stroke-width:${p==='dd'?2:1}"/><text x="${px+11.5}" y="${py+12}" text-anchor="middle" class="i-p" style="fill:${ink}">${TB.pc[p]}</text>`}})});
- return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${TB.ileLeg}</p>`}
+ return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${e.leg||TB.ileLeg}</p>`}
+/* mise en place : deux schémas (la table, un joueur) et leurs listes numérotées ; textes PARC.mep (s = libellés des dessins).
+   Table : partie à un joueur, plateau A et ses pièces de départ. Joueur : Jaillissement de la rivière étincelante (pistes de 7 cases, Présence dans le Marais 5). */
+function mepTable(){const S=PARC.mep.s,n=k=>`<span class="mep-n">${k}</span>`;
+ return `<div class="mep"><div class="mep-b"><b>${n(1)}${S.env}</b><div class="mep-g">
+<div class="mep-z plein"><b>${n(2)}${S.peur}</b><span style="display:block">${'<i class="mep-mk"></i>'.repeat(4)}</span><small>${S.peurN}</small></div>
+<div class="mep-z plein"><b>${n(3)}${S.pp}</b><div class="mep-pile"><span>${S.c3}</span><span class="sep">${S.sep2}</span><span>${S.c3}</span><span class="sep">${S.sep3}</span><span>${S.c3}</span></div></div>
+<div class="mep-z plein"><b>${n(5)}${S.des}</b><small>${S.desN}</small></div>
+<div class="mep-z"><b>${TB.inv.rav}</b><small>${S.vide}</small></div><div class="mep-z"><b>${TB.inv.con}</b><small>${S.vide}</small></div>
+<div class="mep-z plein"><b>${TB.inv.exp}</b><span style="display:block">${n(4)}${S.pe}</span><div class="mep-pile"><span>${S.n1}</span><span>${S.n2}</span><span>${S.n3}</span></div></div></div></div>
+<div class="mep-b"><b>${n(6)}${S.ile}</b>${ile({L:{2:{c:1,d:1},3:{d:2},4:{b:1},6:{d:1},7:{d:2},8:{t:1}},leg:S.ileLeg})}</div>
+<div class="mep-g2"><div class="mep-b"><b>${n(7)}${S.pm} · ${S.pM}</b><div class="mep-ca"><span>${S.pm}</span><span>${S.pM}</span></div><small>${S.def}</small></div>
+<div class="mep-b"><b>${n(8)}${S.res}</b><small>${S.resN}</small></div></div>
+<p class="mep-jo">${S.jo}</p></div><p class="leg">${S.leg}</p>`}
+function mepJoueur(){const S=PARC.mep.s,n=k=>`<span class="mep-n">${k}</span>`,P=(t,l)=>`<div class="piste"><b>${t}</b>${l.map((v,i)=>`<span class="rond${i?' mp':''}">${i?TB.pc.p:v}</span>`).join('')}</div>`;
+ return `<div class="mep"><div class="mep-b"><b>${n(1)}${S.col}</b><span style="display:block">${'<i class="mep-mk"></i>'.repeat(13)}</span></div>
+<div class="mep-b"><b>${n(2)}${S.pl}</b><b>${n(4)}${TB.pistesT}</b>${P(TB.pEn,[1,2,2,3,4,4,5])}${P(TB.pCp,[1,2,2,3,4,4,5])}<small style="margin-top:6px">${S.pisLeg}</small></div>
+<div class="mep-b"><b>${n(2)}${S.main}</b><div class="mep-ca">${['boon','flash','bounty','wash'].map(k=>`<span>${TB.cartes[k].n}</span>`).join('')}<span class="pr">${S.prog}</span></div></div>
+<div class="mep-b"><b>${n(3)}${S.ileJ}</b>${ile({L:{5:{p:1}},hl:[5],leg:S.ileJLeg})}</div></div><p class="leg">${S.legJ}</p>`}
+function mepH(){const M=PARC.mep,L=l=>`<ol class="rules">${l.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ return `<h3>${M.tT}</h3>${mepTable()}${L(M.tL)}<h3>${M.jT}</h3>${mepJoueur()}${L(M.jL)}<p>${M.fin}</p>`}
 /* fiche d'Esprit : e.g = option de Croissance choisie, e.en / e.cp = nombre de cases découvertes sur chaque piste */
 function fiche(e){const P=(titre,l,n)=>`<div class="piste"><b>${titre}</b>${l.map((v,i)=>{const d=i<n,h=d&&i===n-1&&typeof v==='number'||(d&&i===n-2&&typeof l[n-1]!=='number');return `<span class="rond${d?'':' c'}${h?' h':''}${typeof v==='number'?'':' l'}">${v}</span>`}).join('')}</div>`;
  return `<div class="fiche">${e.sansG?'':`<h4>${TB.crT}</h4><div class="crs">${TB.cr.map((x,i)=>`<div class="cr${e.g===i?' act':''}"><b>${TB.option} ${i+1}</b>${x}</div>`).join('')}</div>`}<h4>${TB.pistesT}</h4>${P(TB.pEn,[1,2,2,3,4,4,5],e.en||1)}${P(TB.pCp,[1,2,2,3,TB.recl,4,5],e.cp||1)}<p class="leg" style="margin:6px 0 0">${TB.pistesLeg}</p></div>`}
@@ -1304,11 +1342,12 @@ function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.inv?envah({inv:x.inv}):''}${x.ile?ile(x.ile):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
 const OUV=new Set(),FERM=new Set();let DEPC;
 let HPO=false;
-function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
+function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp&&!c.hors).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
  PARC.blocs.forEach((part,k)=>{const l=CH.filter(c=>c.b===k),dn=l.filter(c=>ST.done[c.id]).length,o=(k===DEPC&&!FERM.has(k))||OUV.has(k);
   h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${k+1}. ${part}</span><span class="pn${dn===l.length?' ok':''}">${dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
   if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${j+1}</span><span>${c.t}</span>${ST.done[c.id]?`<span class="tick" aria-label="${U.termine}">✓</span>`:''}</a></li>`})});
  (PARC.venir||[]).forEach((part,k)=>{h+=`<li class="part"><span class="venir"><span>${PARC.blocs.length+k+1}. ${part}</span><span class="pn">${U.bientot}</span></span></li>`});
+ CH.filter(c=>c.hors).forEach((c,k)=>{h+=`${k?'':`<li class="part"><span class="venir"><span>${c.part}</span></span></li>`}<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});
  $('#toclist').innerHTML=h;
  const ho=$('#toclist [data-hpo]');if(ho)ho.onclick=()=>{HPO=!HPO;toc()};
  $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
@@ -1316,14 +1355,15 @@ function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expan
 function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
  $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace(/\{s\}/g,ch>1||(ch===0&&document.documentElement.lang.slice(0,2)==='en')?'s':'').replace('{t}',NBC);
  const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(ch,NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
-function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp&&!x.hors===!c.hors),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp&&!c.hors)HPO=true;
  if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
  const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
- let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hors?c.part:c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
  if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
- if(c.id===CH[0].id)h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
+ if(c.id===CH[0].id)h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp&&!x.hors).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
+ if(c.mep)h+=mepH();
  if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
  if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
  h+=brH(c.p);
@@ -1340,14 +1380,14 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 /* une étape est terminée quand ses questions ont reçu leur bonne réponse, ou son exercice est allé au bout ; une étape sans question ni exercice se termine à la lecture */
-function check(c){const all=(c.q||[]).map((_,i)=>`${c.id}:q${i}`),ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length;
+function check(c){if(c.hors)return;const all=(c.q||[]).map((_,i)=>`${c.id}:q${i}`),ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length;
  if(!ST.done[c.id]&&(c.lab?ST.fin[c.id]:ok===all.length)){ST.done[c.id]=1;saveST();toc();progress()}
  const z=$('#donebox');if(z)z.innerHTML=ST.done[c.id]&&(c.lab||all.length)?`<div class="done-banner">${U.fait}</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?U.sommaireOff:U.sommaireOn};
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
 
 /* ---------- aide-mémoire, onglets, thème, démarrage ---------- */
-$('#aide').innerHTML=PARC.aide;
+$('#aide').innerHTML=PARC.aide+(PARC.mep?`<h2>${PARC.mep.aideT}</h2>${mepH()}`:'');
 function tab(t){$$('.lrmp-onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='tab-'+t));LS.set('si-tab',t);window.scrollTo(0,0)}
 $$('.lrmp-onglets button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 const TH=['auto','dark','light'];let th=LS.get('si-theme','auto');
