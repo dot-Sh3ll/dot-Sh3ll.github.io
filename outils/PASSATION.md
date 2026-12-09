@@ -1,9 +1,26 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 04/12/2026, 14 h 30)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 09/12/2026, 1 h)
 
-À lire avec `CLAUDE.md` (il suffit pour travailler ; ses entrées datées du 03/12/2026 en fin de fichier décrivent la journée).
-Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md`. Préférences de Paul : celles de sa mémoire (vouvoiement partout, pousser sur `main` sans demander, avis franc, etc.).
+À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent Brass Birmingham jusqu'au 08/12/2026).
+Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
+(vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
 
-## Où on en est (04/12/2026, 14 h 30) : Brass Birmingham, correction des chapitres 3 et 4
+## Où on en est (09/12/2026, 1 h) : Brass Birmingham complet, sans bêta
+
+- **Brass Birmingham en ligne, bêta retirée le 08/12/2026** (FR, EN) : tutoriel de 7 chapitres et épreuve finale, « Expliquer le jeu » (11 écrans, 14 entrées
+  « Pour plus tard », écrans 3 et 4 retouchés par Paul), aide-mémoire, aide de jeu A5 recto verso (`fiches/brass-birmingham-aide-de-jeu.pdf`, `brass-birmingham-game-aid.pdf`).
+  Accueil : carte datée du 08/12/2026 (« Mis à jour »), « Quoi de neuf » « Brass Birmingham est complet. … », « À venir » « Le prochain jeu est en cours de réflexion. ».
+- Publication Reddit / BGG de Brass rédigée pour Paul le 08/12/2026 (il l'a postée ; il répond lui-même aux commentaires, je lui ai proposé une réponse le 09/12).
+- **Reste à faire sur Brass** (rien ne s'affiche tant que ce n'est pas fait, donc rien de cassé) :
+  1. Reprise « Vous avez déjà joué à ce jeu ? » (`reprise` 14 situations, `avant-de-jouer` « Mini-quiz avant d'y rejouer » 6 questions) : copier le mécanisme de Spirit Island
+     (`PARC.hp`, `RPSEL`, `AVSEL`, `HPO`, `CUR0` dans `outils/spirit-island/page.html`) ; la section est masquée tant que `PARC.hp` est vide.
+  2. Rappels « Avant de continuer » : `outils/site/rappels/brass-birmingham.txt` puis `rappels.py` (vérifier qu'il accepte Brass, comme Spirit Island).
+  3. Durée d'« Expliquer le jeu » (`ex_duree`) quand Paul la donnera ; ses corrections éventuelles des autres écrans.
+  4. Points ouverts : « parfois deux » industries par case ; coûts du tour montré (Mine I 5 £, Usine sidérurgique I 5 £ + 1 charbon) ; voisinages du plan à confirmer.
+- **Chantier général demandé par Paul (07/12/2026), à faire quand il le dira** : repasse des points-virgules sur tout le site (les remplacer par une virgule ou un point).
+- Prochain jeu : non décidé (« en cours de réflexion »). Ne rien annoncer sans Paul. Pas de Pax Pamir.
+
+## Historique : état au 04/12/2026 (14 h 30)
+
 
 - **Brass Birmingham en ligne en bêta, chapitres 1 à 4 sur 7** (FR, EN). Chapitres 1 et 2 corrigés par Paul (voir `CLAUDE.md`, entrée « corrections de Paul sur les chapitres 1 et 2 ») ;
   **Chapitres 3 et 4 corrigés par Paul (04/12/2026, 14 h 43 et 15 h, en ligne). Chapitre 5 corrigé par Paul (07/12/2026, 10 h 28). Chapitres 6 et 7 et épreuve finale écrits et en ligne le 07/12/2026 (chapitre 7 et épreuve à relire par Paul ; intro de 6.1 corrigée). Suite : reprise « Vous avez déjà joué à ce jeu ? » et mini-quiz, rappels « Avant de continuer », « Expliquer le jeu », fiche, entrée « Quoi de neuf » (texte à soumettre), retrait de la bêta quand Paul le dira.**
