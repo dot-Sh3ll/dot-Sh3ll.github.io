@@ -100,8 +100,10 @@ def new_game(s, jeu, g):
     s = s[:i + 9] + f'\n        <option value="{jeu}">{g["chip"]}</option>' + s[i + 9:]
     s = s.replace('var NAMES={', f'var NAMES={{{jeu}:"{g["recherche"]}",', 1)
     s = compter_jeux(s)
-    o = '<option value="Site" data-fr='
-    s = s.replace(o, f'<option value="{g["chip"]}">{g["chip"]}</option>\n            ' + o, 1)
+    # formulaire d'avis : le nouveau jeu va à la fin du menu (« Le site en général » et « Une idée pour un autre jeu » restent en tête, choix de Paul du 09/12/2026)
+    k = s.index('</select>', s.index('<select name="app"'))
+    k = s.rindex('</option>', 0, k) + 9
+    s = s[:k] + f'\n            <option value="{g["chip"]}">{g["chip"]}</option>' + s[k:]
     return s
 
 
