@@ -102,7 +102,7 @@ caption{font-weight:700;text-align:left;padding:4px 0}
 th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
 .nav button{font-weight:600}.nav .pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.boite{max-width:400px;margin-top:32px}.boite:empty{display:none}.boite .lrmp-soutien{margin:0}.boite .lrmp-soutien{font-size:1.05rem}.boite .lrmp-soutien-n{font-size:1rem;opacity:.9}.nav button[hidden]{display:none}.nav span{flex:1}
+.nav button[hidden]{display:none}.nav span{flex:1}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
@@ -138,7 +138,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
   <div class="lrmp-onglets" role="tablist" aria-label="Guide sections" id="onglets"></div>
 </div></header>
 
-<main><div id="guide"></div><div class="boite" data-lrmp-soutien="boite"></div></main>
+<main id="guide"></main>
 
 <script>
 /* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
@@ -246,7 +246,6 @@ parties: [
 ]
 };
 </script>
-<script src="../commun/soutien.js?v=3d076d94f8" defer></script>
 <script>
 (function(){
 "use strict";
