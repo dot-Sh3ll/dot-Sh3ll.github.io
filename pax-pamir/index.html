@@ -36,16 +36,16 @@
 <!--/polices-->
 <style>
 /* Guide de stratégie (Pax Pamir) : un onglet par partie du guide de Paul.
-   Couleurs : le violet aubergine de la boîte, l'or en second. Thème sombre par défaut, clair en option (bouton ◐).
+   Couleurs : le violet aubergine de la boîte, partout. Thème sombre par défaut, clair en option (bouton ◐).
    Même gabarit que outils/twilight-struggle/page.html (le calculateur ne sert pas ici). */
 :root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
   --bg:#f5f1f6; --surface:#ffffff; --sunk:#ebe3ee; --ink:#1e1621; --muted:#5f5363; --line:#dacfdf;
-  --accent:#6b2f80; --accent-ink:#ffffff; --bleu:#8a5a12; --bleu-soft:#f6ecd8; --rouge-soft:#f1e4f5;
+  --accent:#6b2f80; --accent-ink:#ffffff; --bleu:#5a2a6b; --bleu-soft:#f1e6f5; --rouge-soft:#f1e4f5;
   --display:"Cinzel",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
 :root:not([data-theme="light"]){color-scheme:dark;
   --bg:#151018; --surface:#1f1823; --sunk:#18121b; --ink:#eee8f0; --muted:#ada1b2; --line:#3a2f40;
-  --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d9a54a; --bleu-soft:#2a2214; --rouge-soft:#2b1a33;}
+  --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d8b4e8; --bleu-soft:#2a1d31; --rouge-soft:#2b1a33;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -102,9 +102,13 @@ caption{font-weight:700;text-align:left;padding:4px 0}
 th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
 .nav button{font-weight:600}.nav .pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.nav button[hidden]{display:none}.nav span{flex:1}
+.boite{max-width:400px;margin-top:32px}.boite:empty{display:none}.boite .lrmp-soutien{margin:0}.boite .lrmp-soutien{font-size:1.05rem}.boite .lrmp-soutien-n{font-size:1rem;opacity:.9}.nav button[hidden]{display:none}.nav span{flex:1}
 .soutien{margin-top:28px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
+<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -117,10 +121,6 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
-<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -139,7 +139,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
   <div class="lrmp-onglets" role="tablist" aria-label="Parties du guide" id="onglets"></div>
 </div></header>
 
-<main id="guide"></main>
+<main><div id="guide"></div><div class="boite" data-lrmp-soutien="boite"></div></main>
 
 <script>
 /* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
@@ -217,6 +217,7 @@ parties: [
 ]
 };
 </script>
+<script src="../commun/soutien.js?v=3d076d94f8" defer></script>
 <script>
 (function(){
 "use strict";

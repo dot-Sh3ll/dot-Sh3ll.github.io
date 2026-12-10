@@ -3,6 +3,7 @@
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
      'fin'     : encart compact dans le sommaire d'« Apprendre », entre la progression et la recherche, une fois tout le parcours terminé ;
+     'boite'   : petit encart « Il vous manque la boîte ? » + achat du jeu, en français seulement (guides de stratégie) ;
      'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu sur Ludum, en français seulement) ;
      'ligne-achat' : une ligne discrète en bas du sommaire d'« Apprendre » tant que le parcours n'est pas terminé (achat du jeu, en français seulement ;
                      parcours terminé, la page la masque : l'encart 'fin' prend le relais).
@@ -18,7 +19,9 @@
     'imperium':['Imperium Antique','https://www.ludum.fr/gestion-optimisation/imperium-antique-1741'],
     'aeons-end':['Aeon’s End','https://www.ludum.fr/jeux-de-strategie-inities/aeon-s-end-486'],
     'spirit-island':['Spirit Island','https://www.ludum.fr/8496-gamme-spirit-island'],
-    'brass-birmingham':['Brass Birmingham','https://www.ludum.fr/gestion-optimisation/brass-birmingham-642']
+    'brass-birmingham':['Brass Birmingham','https://www.ludum.fr/gestion-optimisation/brass-birmingham-642'],
+    'twilight-struggle':['Twilight Struggle','https://www.ludum.fr/gestion-optimisation/twilight-struggle-edition-694'],
+    'pax-pamir':['Pax Pamir','https://www.ludum.fr/gestion-optimisation/pax-pamir-seconde-edition-1156']
   };
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{
@@ -38,6 +41,8 @@
     if(type==='fin'){ var f=JEUX[jeu]; return '<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.fin+'</p>'
       +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin">'+T.don+' \u2764\uFE0F</a></p>'
       +(!EN&&f?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+f[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin">'+T.achat.replace('{j}',f[0])+'</a> '+T.aff+'</p>':'')+'</aside>'; }
+    if(type==='boite'){ var x=JEUX[jeu]; return EN||!x?'':'<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.boite+'</p>'
+      +'<p class="lrmp-soutien-n"><a href="'+x[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-guide">'+T.achat.replace('{j}',x[0])+'</a> '+T.aff+'</p></aside>'; }
     if(type==='ligne-don') return '<p class="lrmp-soutien-l">'+T.gratuit+' <a href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-ligne">'+T.don+'</a></p>';
     if(type==='ligne-achat'){ var b=JEUX[jeu]; return EN||!b?'':'<p class="lrmp-soutien-l">'+T.boite+' <a href="'+b[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-sommaire">'+T.achat.replace('{j}',b[0])+'</a> '+T.aff+'</p>'; }
     if(type==='ligne-gamme'){ var g=GAMMES[jeu]; return EN||!g?'':'<p class="lrmp-soutien-l">'+T.manque+' <a href="'+g[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-gamme">'+T.gamme.replace('{j}',g[0])+'</a> '+T.aff+'</p>'; }
