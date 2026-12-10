@@ -57,7 +57,7 @@ Applis (registre : `outils/site/jeux.json`) :
 | `spirit-island` | si | `#3fc9b0` turquoise | Alegreya | FR EN | **format commun** : `outils/spirit-island/` + `build.sh` (7 chapitres en ligne depuis le 03/12/2026) |
 | `brass-birmingham` | bb | `#e0893a` cuivre | Playfair Display | FR EN | **format commun** : `outils/brass-birmingham/` + `build.sh` (moteur repris de Spirit Island ; bêta, les 7 chapitres et l'épreuve en ligne depuis le 07/12/2026) |
 | `twilight-struggle` | ts | `#e0574f` rouge (bleu `--bleu` en second) | Playfair Display | FR EN | **guide de stratégie** (pas de tutoriel) : `outils/twilight-struggle/` (`page.html`, `contenu/<langue>.js` = `GUIDE`) + `build.sh` |
-| `pax-pamir` | pp | `#d9a54a` sable doré | Cinzel | FR EN | **guide de stratégie**, même gabarit que Twilight Struggle |
+| `pax-pamir` | pp | `#8e4fa8` violet aubergine (or en second) | Cinzel | FR EN | **guide de stratégie**, même gabarit que Twilight Struggle |
 
 Chaque jeu garde **sa police de titre et son thème** (clair ou sombre). L'expérience est commune : même barre du site,
 mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent`, `--app-accent-ink`, `--app-piste`,
@@ -772,3 +772,4 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   Pax Pamir : onglets Votre tour, Cartes et rivière, Les coalitions, Les régions. Termes de Paul gardés (Anglais, Kabul, Punjab, rivière = marché) ; anglais de ma traduction (termes de la seconde édition, « East India Company » à confirmer).
   Fiche A5 de Twilight Struggle et entrée « Quoi de neuf » : demandées par Paul, à faire (la fiche se dessine d'abord dans le Design et se montre à Paul ; le texte « Quoi de neuf » lui est soumis avant de pousser).
   Pax Pamir n'est plus un sujet à éviter : c'est Paul qui a demandé ce guide (10/12/2026). L'appli centrée sur le Wakhan reste à ne pas proposer tant qu'il ne la relance pas.
+  Pax Pamir (Paul, 10/12/2026, 17 h 27) : violet aubergine comme la boîte (accent `#c08ad9` sur fond sombre, `#6b2f80` en clair, or en second, `--jeu-pp:#8e4fa8`), et **pas de ligne « Cet outil est gratuit. Offrir un café »** (`soutien.js` n'y est plus chargé).
