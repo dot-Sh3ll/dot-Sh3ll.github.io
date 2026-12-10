@@ -103,8 +103,11 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
 .nav button{font-weight:600}.nav .pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .nav button[hidden]{display:none}.nav span{flex:1}
-.soutien{margin-top:28px}
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
+<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -117,10 +120,6 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
-<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
-<!--/commun-->
 </head>
 <body>
 <header class="sitehead">
@@ -139,7 +138,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
   <div class="lrmp-onglets" role="tablist" aria-label="Guide sections" id="onglets"></div>
 </div></header>
 
-<main><div id="guide"></div><div class="soutien" data-lrmp-soutien="ligne-don"></div></main>
+<main id="guide"></main>
 
 <script>
 /* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
@@ -247,7 +246,6 @@ parties: [
 ]
 };
 </script>
-<script src="../commun/soutien.js?v=8caa65ecaa" defer></script>
 <script>
 (function(){
 "use strict";
