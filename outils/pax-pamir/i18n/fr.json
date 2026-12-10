@@ -1,0 +1,13 @@
+{
+ "_aide": "Textes de l'interface ; {{clé}} dans page.html.",
+ "titre_page": "Pax Pamir : guide de stratégie",
+ "nom_jeu": "Pax Pamir",
+ "guide": "Guide de stratégie",
+ "sections": "Parties du guide",
+ "theme": "Changer de thème",
+ "theme_sombre": "Thème sombre",
+ "theme_clair": "Thème clair",
+ "partie_n_sur": "Partie {n} sur {total}",
+ "precedent": "Précédent",
+ "suivant": "Suivant"
+}

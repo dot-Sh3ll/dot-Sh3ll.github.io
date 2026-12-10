@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script id="site-lang-js">(function(){try{var C="fr",A=["fr", "en"],F={"fr":"./","en":"en.html"},B="en",ls=localStorage,P=Storage.prototype;if(!P.__lrmp)P.__lrmp={g:P.getItem,s:P.setItem,r:P.removeItem};if(C==="en"&&!P.__lrmp.g.call(ls,"lrmp-mig-de")){for(var i=0;i<ls.length;i++){var x=ls.key(i);if(x&&x.indexOf("de:")===0&&P.__lrmp.g.call(ls,"en:"+x.slice(3))===null)P.__lrmp.s.call(ls,"en:"+x.slice(3),P.__lrmp.g.call(ls,x))}P.__lrmp.s.call(ls,"lrmp-mig-de","1")}if(C!=="fr"){var g=P.__lrmp.g,st=P.__lrmp.s,r=P.__lrmp.r,k=function(x){x=String(x);return x==="site-lang"?x:C+":"+x};P.getItem=function(x){return g.call(this,k(x))};P.setItem=function(x,v){return st.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))}}var q=/[?&]lang=([a-z]{2})/.exec(location.search);if(q&&q[1]===C)return;var sl=ls.getItem("site-lang"),t=null;if(sl)t=sl;else if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)){var n=(navigator.language||"").slice(0,2).toLowerCase();if(n&&n!=="fr")t=n}if(t&&A.indexOf(t)<0)t=A.indexOf(B)>-1?B:null;if(t&&t!==C)location.replace(F[t]+location.hash)}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twilight Struggle : guide de stratégie générale</title>
+<!--seo-->
+<meta name="description" content="Guide de stratégie gratuit pour Twilight Struggle : placement de départ, tour 1, course à l&#x27;espace, fin de tour et calculateur de réalignement.">
+<link rel="canonical" href="https://lessrulesmoreplay.com/twilight-struggle/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/twilight-struggle/">
+<link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/twilight-struggle/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lessrulesmoreplay.com/twilight-struggle/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Less Rules, More Play">
+<meta property="og:title" content="Twilight Struggle : guide de stratégie générale">
+<meta property="og:description" content="Guide de stratégie gratuit pour Twilight Struggle : placement de départ, tour 1, course à l&#x27;espace, fin de tour et calculateur de réalignement.">
+<meta property="og:url" content="https://lessrulesmoreplay.com/twilight-struggle/">
+<meta property="og:image" content="https://lessrulesmoreplay.com/img/og/twilight-struggle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Twilight Struggle · Less Rules, More Play">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Twilight Struggle : guide de stratégie générale">
+<meta name="twitter:description" content="Guide de stratégie gratuit pour Twilight Struggle : placement de départ, tour 1, course à l&#x27;espace, fin de tour et calculateur de réalignement.">
+<meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/twilight-struggle.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://lessrulesmoreplay.com/twilight-struggle/#appli","name":"Twilight Struggle : guide de stratégie générale","url":"https://lessrulesmoreplay.com/twilight-struggle/","description":"Guide de stratégie gratuit pour Twilight Struggle : placement de départ, tour 1, course à l'espace, fin de tour et calculateur de réalignement.","inLanguage":"fr","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://lessrulesmoreplay.com/img/og/twilight-struggle.jpg","author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"about":{"@type":"Game","name":"Twilight Struggle"},"isPartOf":{"@type":"WebSite","name":"Less Rules, More Play","url":"https://lessrulesmoreplay.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Less Rules, More Play · Aides de jeu","item":"https://lessrulesmoreplay.com/"},{"@type":"ListItem","position":2,"name":"Twilight Struggle","item":"https://lessrulesmoreplay.com/twilight-struggle/"}]}]}</script>
+<!--/seo-->
+<!--polices:Playfair Display,Source Sans 3-->
+<link rel="stylesheet" href="../commun/polices.css">
+<link rel="preload" href="../commun/polices/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--/polices-->
+<style>
+/* Guide de stratégie (Twilight Struggle) : un onglet par partie du guide de Paul, calculateur de réalignement.
+   Couleurs : le rouge et le bleu de la guerre froide. Thème sombre par défaut, clair en option (bouton ◐).
+   Même gabarit que outils/pax-pamir/page.html (sans le calculateur). */
+:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f4f2ee; --surface:#ffffff; --sunk:#e9e5de; --ink:#1d1a17; --muted:#5d5750; --line:#d9d2c6;
+  --accent:#b3352d; --accent-ink:#ffffff; --bleu:#2f5ea8; --bleu-soft:#e4ecf8; --rouge-soft:#f8e3e1;
+  --display:"Playfair Display",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#121417; --surface:#1b1e23; --sunk:#16181c; --ink:#ece9e4; --muted:#a8a29a; --line:#30343b;
+  --accent:#e0574f; --accent-ink:#1c0605; --bleu:#7ea9e8; --bleu-soft:#1a2535; --rouge-soft:#33191a;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
+.apphead .title small{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.themebtn{order:3;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
+.apphead .lrmp-onglets{order:2;margin-left:auto;width:auto}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .title small{display:block;margin:2px 0 0}.themebtn{order:2;margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
+main{max-width:760px;margin:0 auto;padding:26px var(--site-pad,20px) 40px}
+.partie{display:none}.partie.on{display:block}
+.num{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.2}
+h1{font-size:2rem;font-weight:700;margin:.15em 0 .5em}
+h2{font-size:1.4rem;font-weight:700;margin:1.8em 0 .5em;padding-top:.2em}
+h3{font-size:1.12rem;font-weight:700;margin:1.4em 0 .3em;color:var(--accent)}
+.chapo{font-size:18px;color:var(--muted)}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:640px){.camps{grid-template-columns:1fr}}
+.camp{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 16px}
+.camp.urss{--c:var(--accent)}.camp.us{--c:var(--bleu)}.camp.or{--c:var(--accent)}
+.camp h3,.camp h4{margin:0 0 .4em;color:var(--c);font-family:var(--display);font-size:1.05rem}
+.camp h4{font-family:var(--body);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:.9em 0 .2em}
+.camp ul{margin:.2em 0;padding-left:1.1em}
+.cartes li b{font-weight:600}.cartes li span{color:var(--muted)}
+.encadre{background:var(--bleu-soft);border-left:4px solid var(--bleu);border-radius:0 10px 10px 0;padding:10px 16px;margin:16px 0}
+.encadre b{color:var(--bleu)}
+.encadre.rouge{background:var(--rouge-soft);border-left-color:var(--accent)}.encadre.rouge b{color:var(--accent)}
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;margin:14px 0}
+.fiche h3{margin-top:.8em}
+/* calculateur de réalignement */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px 16px;margin:18px 0}
+.calc .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.calc .lab{font-weight:600;min-width:110px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:999px;background:var(--sunk)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;min-width:48px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.res{list-style:none;padding:0;margin:14px 0 4px;display:flex;flex-direction:column;gap:7px}
+.res li{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:10px;margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.res li{grid-template-columns:112px 1fr 58px;font-size:15px}}
+.res .bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}.res .bar i{display:block;height:100%;background:var(--bleu);border-radius:6px}
+.res .pc{text-align:right;font-weight:700}
+.calc .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+details.tables{margin:16px 0}details.tables summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface)}
+caption{font-weight:700;text-align:left;padding:4px 0}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.nav button{font-weight:600}.nav .pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nav button[hidden]{display:none}.nav span{flex:1}
+.soutien{margin-top:28px}
+</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=ea90fb77">
+<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
+<!--/commun-->
+<!--pwa-->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png">
+<meta name="theme-color" content="#0d0f16">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Less Rules">
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
+<script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!--/pwa-->
+</head>
+<body>
+<header class="sitehead">
+<div class="sh-in">
+<a class="sh-brand" href="../" aria-label="Retour à l'accueil des aides de jeu"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
+<div class="sh-act">
+<div class="sh-lang" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en.html?lang=en" hreflang="en" lang="en" aria-label="Switch to English" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}">EN</a></div>
+<span class="sh-sep" aria-hidden="true"></span>
+<a class="sh-kofi" href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><g transform="translate(-0.5 2)"><path d="M12.5 2.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3M17.5 1.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3" fill="none" stroke="#f3ead8" stroke-width="1.7" stroke-linecap="round" opacity=".7"/><path d="M24.6 17.2h1.6a3.4 3.4 0 0 1 0 6.8h-2.4" fill="none" stroke="#FFBE04" stroke-width="2.6" stroke-linecap="round"/><path d="M5.5 15.5h20v4.2c0 4.9-4 8.8-8.8 8.8h-2.4c-4.9 0-8.8-3.9-8.8-8.8z" fill="#FFBE04"/><ellipse cx="15.5" cy="15.5" rx="10" ry="2.6" fill="#ffd65a"/><ellipse cx="15.5" cy="15.6" rx="8.2" ry="1.7" fill="#5b3318"/><path d="M13.4 15.2c.7-.6 1.6.1 2.1.6.5-.5 1.4-1.2 2.1-.6.6.6-.5 1.4-2.1 1.9-1.6-.5-2.7-1.3-2.1-1.9z" fill="#e8c49a"/><path d="M8.6 19.5v.8c0 2.8 1.6 5.1 3.9 6.1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></g></svg><span class="sh-kofi-t">Offrir un café</span></a>
+</div>
+</div>
+</header><!--/sitehead-->
+<header class="apphead"><div class="in">
+  <p class="title">Twilight Struggle<small>Guide de stratégie</small></p>
+  <button type="button" class="themebtn" id="theme" aria-label="Changer de thème">◐</button>
+  <div class="lrmp-onglets" role="tablist" aria-label="Parties du guide" id="onglets"></div>
+</div></header>
+
+<main><div id="guide"></div><div class="soutien" data-lrmp-soutien="ligne-don"></div></main>
+
+<script>
+/* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
+/* Twilight Struggle : guide de stratégie générale de Paul Moussard (document du 08/07/2024), en français.
+   Une partie = un onglet. Vouvoiement, pas de point-virgule. Noms de cartes : anglais en gras, français à côté. */
+const GUIDE = {
+intro: "Ce guide ne reprend pas les règles. Il rassemble des repères de stratégie générale, du placement de départ jusqu'au réalignement, pour vous aider à faire les bons choix dès vos premières parties.",
+calc: {
+  net: "Bonus net", ops: "Valeur en Ops", dec: ",", pc: "&nbsp;%",
+  auMoins: "Au moins {n} point{s}",
+  note: "Chaque Op est un jet de réalignement. Les chances supposent que le bonus net reste le même d'un jet à l'autre.",
+  tNet: "Bonus net", tLigne: "Au moins {n}"
+},
+parties: [
+{id: "depart", onglet: "Placement et tour 1", titre: "Le placement de départ et le tour 1", html: `
+<h2>La distribution d'influence initiale</h2>
+<div class="camps">
+  <div class="camp urss"><h3>Joueur URSS</h3><p>3 en Allemagne de l'Est (RDA), 4 en Autriche et 2 en Yougoslavie.</p></div>
+  <div class="camp us"><h3>Joueur US</h3><p>4 en Allemagne de l'Ouest (RFA) et 3 en Italie.</p><p>Si vous avez le Plan Marshall en main : 3 en RFA, 2 en Italie, 1 en Grèce et 1 en Turquie.</p></div>
+</div>
+<h2>La meilleure carte pour la phase « Premier évènement » du tour 1</h2>
+<div class="camps">
+  <div class="camp urss"><h3>Joueur URSS</h3><ul class="cartes">
+    <li><b>Red Scare/Purge</b> <span>(Peur rouge/Purge)</span></li>
+    <li><b>Suez Crisis</b> <span>(Crise de Suez)</span></li>
+    <li><b>Arab-Israeli War</b> <span>(Guerre israélo-arabe)</span></li>
+    <li><b>Socialist Governments</b> <span>(Gouvernements socialistes)</span></li>
+    <li><b>Vietnam Revolts</b> <span>(Le Vietnam se révolte)</span></li></ul></div>
+  <div class="camp us"><h3>Joueur US</h3><ul class="cartes">
+    <li><b>Marshall Plan</b> <span>(Plan Marshall)</span></li></ul></div>
+</div>
+<h2>Les pays intéressants à cibler au tour 1</h2>
+<div class="camps">
+  <div class="camp urss"><h3>Joueur URSS</h3><p>Un coup d'État en Iran ou en Italie. L'Iran est l'idéal, car il vous ouvre la route de l'Inde et vous permet de sécuriser l'Asie.</p></div>
+  <div class="camp us"><h3>Joueur US</h3><ul>
+    <li>Sécurisez Israël par le Liban ou la Jordanie.</li>
+    <li>Traversez l'Égypte pour atteindre le Liban avant Nasser.</li>
+    <li>Allez vers la Thaïlande, en passant par la Malaisie.</li>
+    <li>Consolidez la Corée du Sud.</li>
+    <li>Prenez la Grèce et la Turquie avant l'URSS.</li></ul></div>
+</div>`},
+
+{id: "cartes", onglet: "Cartes et espace", titre: "Le mélange des cartes et la course à l'espace", html: `
+<h2>Quand les cartes reviennent-elles ?</h2>
+<p>Savoir quand une carte reviendra vous aide à décider s'il vaut mieux la jouer, la défausser ou l'envoyer dans l'espace.</p>
+<ul>
+  <li>Les cartes jouées et défaussées aux tours 1 et 2 seront repiochées entre les tours 3 et 7.</li>
+  <li>Celles des tours 3 à 6 ne seront pas repiochées avant les tours 7 à 10.</li>
+  <li>Celles du tour 7 ne seront probablement pas repiochées, ou alors au tour 10.</li>
+</ul>
+<ul>
+  <li>Les cartes Début de guerre seront toutes piochées entre les tours 1 et 3.</li>
+  <li>Les cartes Milieu de guerre sont mélangées au paquet au tour 4, et seront toutes piochées entre les tours 4 et 7.</li>
+  <li>Les cartes Fin de guerre sont mélangées au paquet au tour 8, et seront piochées entre les tours 8 et 10.</li>
+</ul>
+<div class="encadre"><b>À retenir !</b> Si vous voulez défausser une carte de votre adversaire, faites-le plutôt aux tours 3 et 7.</div>
+
+<h2>La course à l'espace : quelles cartes envoyer sur la Lune ?</h2>
+<p>Les cartes que vous voulez envoyer dans l'espace sont celles :</p>
+<ul>
+  <li>qui provoqueraient un DEFCON suicide,</li>
+  <li>qui donneraient à votre adversaire l'accès à un pays,</li>
+  <li>qui vous retireraient l'accès à une région,</li>
+  <li>dont la valeur en Ops ne compense pas les dégâts de l'évènement,</li>
+  <li>et sinon, une carte récurrente dont l'évènement adverse est pénible.</li>
+</ul>
+<div class="camps">
+  <div class="camp urss"><h3>Joueur URSS</h3>
+    <h4>En priorité, à cause du risque de DEFCON suicide</h4><ul class="cartes">
+    <li><b>CIA Created</b> <span>(Création de la CIA)</span></li>
+    <li><b>Grain Sales to Soviets</b> <span>(Vente de céréales aux Soviétiques)</span></li>
+    <li><b>Star Wars</b> <span>(La guerre des étoiles)</span></li>
+    <li><b>Tear Down this Wall</b> <span>(Abattez ce mur)</span></li></ul>
+    <h4>Ensuite</h4><ul class="cartes">
+    <li><b>East European Unrest</b> <span>(Agitation en Europe de l'Est)</span></li>
+    <li><b>Five Year Plan</b> <span>(Plan quinquennal)</span></li>
+    <li><b>NORAD</b></li>
+    <li><b>Special Relationship</b> <span>(Relation spéciale)</span></li>
+    <li><b>Alliance for Progress</b> <span>(Alliance pour le progrès)</span></li>
+    <li><b>Bear Trap</b> <span>(Piège à ours)</span></li>
+    <li><b>Colonial Rear Guards</b> <span>(Arrière-gardes coloniales)</span></li>
+    <li><b>John Paul II Elected Pope</b> <span>(Jean-Paul II élu pape)</span></li>
+    <li><b>Our Man in Tehran</b> <span>(Notre agent à Téhéran)</span></li>
+    <li><b>Puppet Governments</b> <span>(Gouvernements fantoches)</span></li>
+    <li><b>The Voice of America</b> <span>(La Voix de l'Amérique)</span></li>
+    <li><b>Ussuri River Skirmish</b> <span>(Escarmouche sur l'Oussouri)</span></li>
+    <li><b>AWACS Sale to Saudis</b> <span>(Vente d'AWACS aux Saoudiens)</span></li>
+    <li><b>Solidarity</b> <span>(Solidarność)</span></li></ul></div>
+  <div class="camp us"><h3>Joueur US</h3>
+    <h4>En priorité, à cause du risque de DEFCON suicide</h4><ul class="cartes">
+    <li><b>Lone Gunman</b> <span>(Tireur isolé)</span></li>
+    <li><b>We Will Bury You</b> <span>(Nous vous enterrerons)</span></li>
+    <li><b>Ortega Elected in Nicaragua</b> <span>(Ortega élu au Nicaragua)</span></li></ul>
+    <h4>Ensuite</h4><ul class="cartes">
+    <li><b>Decolonization</b> <span>(Décolonisation)</span></li>
+    <li><b>De-Stalinization</b> <span>(Déstalinisation)</span></li>
+    <li><b>Fidel</b></li>
+    <li><b>Socialist Governments</b> <span>(Gouvernements socialistes)</span></li>
+    <li><b>Liberation Theology</b> <span>(Théologie de la libération)</span></li>
+    <li><b>Muslim Revolution</b> <span>(Révolution islamique)</span></li>
+    <li><b>OPEC</b> <span>(OPEP)</span></li>
+    <li><b>Quagmire</b> <span>(Bourbier)</span></li>
+    <li><b>South African Unrest</b> <span>(Agitation en Afrique du Sud)</span></li>
+    <li><b>Glasnost</b></li>
+    <li><b>Iranian Hostage Crisis</b> <span>(Crise iranienne des otages)</span></li>
+    <li><b>The Reformer</b> <span>(Le réformateur)</span></li></ul></div>
+</div>`},
+
+{id: "fin-de-tour", onglet: "Fin de tour", titre: "L'AR7, ou la dernière action du tour", html: `
+<p>AR désigne un tour d'action (<i>Action Round</i>). L'AR1 est le premier du tour, l'AR7 le dernier (le sixième aux tours 1 à 3). Ce que vous faites en dernier pèse lourd, car votre adversaire ne pourra répondre qu'au tour suivant !</p>
+<h3>Casser le contrôle de l'URSS</h3>
+<p>Une stratégie consiste à briser le contrôle d'un pays sensible où l'URSS a toute l'influence, de préférence sur un continent où elle a la domination ou le contrôle. À l'AR1 du tour suivant, le joueur URSS devra alors choisir. Soit il fait un coup d'État pour faire baisser le DEFCON et bloquer le joueur US, au risque de lui laisser reprendre le contrôle d'un pays sensible important. Soit il reprend le contrôle du pays sensible qu'il vient de perdre, mais il laisse la porte ouverte à un coup d'État US.</p>
+<h3>Investir dans un pays non sensible</h3>
+<p>Certains pays, comme la Colombie, donnent accès à d'autres pays plus intéressants, dont le contrôle est souvent disputé. Si le joueur US prend un pays de ce genre à l'AR7, il est sûr d'en profiter au moins jusqu'à la phase de premier évènement du tour suivant.</p>
+<div class="encadre rouge"><b>La riposte de l'URSS à l'AR1 du tour suivant</b><p>La meilleure option du joueur URSS est de jouer, pour leur valeur en Ops, des cartes US dont l'évènement fait baisser le DEFCON. Il fait ainsi d'une pierre deux coups : il augmente son influence dans un pays tout en empêchant le joueur US de faire un coup d'État.</p></div>`},
+
+{id: "realignement", onglet: "Réalignement", titre: "Le réalignement", html: `
+<p>Le calculateur donne vos chances de retirer au moins 1, 2, 3, 4 ou 5 points d'influence, selon votre bonus net et la valeur en Ops de la carte jouée. Par exemple, si le pays que vous voulez réaligner vous donne un modificateur de −1 et que vous jouez une carte de 3 Ops, choisissez « −1 » et « 3 ».</p>
+<div class="encadre"><b>Petit rappel</b><p>Le bonus net, ce sont vos modificateurs moins ceux de votre adversaire. Chacun compte +1 par pays adjacent qu'il contrôle, +1 s'il a plus d'influence que l'autre dans le pays visé et +1 si sa superpuissance est adjacente au pays.</p></div>
+<div class="calc" id="calc"></div>
+<details class="tables"><summary>Voir tous les tableaux</summary><div class="tabs" id="tables"></div></details>
+
+<h2>Quelques pays clés à réaligner</h2>
+<div class="fiche">
+<h3>Cuba</h3><p>Si les US la réalignent, l'URSS aura du mal à s'installer en Amérique du Nord.</p>
+<h3>Nicaragua et Haïti</h3><p>Deux cibles assez populaires pour la carte <b>Puppet Governments</b> (Gouvernements fantoches).</p>
+<h3>Afrique du Sud</h3><p>Si l'URSS prend le contrôle de l'Angola et du Botswana, elle pourra réaligner facilement ce pays et chasser les US d'Afrique.</p>
+<h3>Venezuela, Brésil, Argentine, Chili</h3><p>L'Amérique du Sud est un terrain de jeu taillé pour les réalignements, et la carte <b>Junta</b> y fonctionne très bien.</p>
+<h3>Angola</h3><p>Souvent visée par les tentatives de réalignement US.</p>
+<h3>Algérie</h3><p>C'est un pays sensible qui peut s'avérer très stable, donc une cible de choix pour un réalignement stratégique qui consolide une domination, voire un contrôle du continent.</p>
+<h3>Mexique</h3><p>Une cible de choix pour le joueur US, qui peut en chasser l'URSS avec la carte <b>Liberation Theology</b> (Théologie de la libération).</p>
+<h3>Europe</h3><p>Les tentatives de réalignement y sont assez rares, mais importantes. Le joueur US tente volontiers l'Italie, la France ou l'Allemagne de l'Est (RDA), car il a souvent plusieurs pays alliés autour, et donc plusieurs modificateurs favorables.</p>
+</div>`}
+]
+};
+</script>
+<script src="../commun/soutien.js?v=8caa65ecaa" defer></script>
+<script>
+(function(){
+"use strict";
+const CLE="ts-";
+const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), P=GUIDE.parties;
+const T={prec:"Précédent",suiv:"Suivant",partie:"Partie {n} sur {total}",theme:{dark:"Thème sombre",light:"Thème clair"}};
+$("#onglets").innerHTML=P.map(p=>`<button type="button" role="tab" data-p="${p.id}" aria-selected="false">${p.onglet||p.titre}</button>`).join("");
+$("#guide").innerHTML=P.map((p,i)=>`<section class="partie" id="p-${p.id}" role="tabpanel">
+  <p class="num">${T.partie.replace("{n}",i+1).replace("{total}",P.length)}</p><h1>${p.titre}</h1>${i===0&&GUIDE.intro?`<p class="chapo">${GUIDE.intro}</p>`:""}${p.html}
+  <div class="nav"><button type="button" data-p="${i?P[i-1].id:""}"${i?"":" hidden"}>← ${i?P[i-1].onglet||P[i-1].titre:""}</button><span></span>
+  <button type="button" class="pri" data-p="${i<P.length-1?P[i+1].id:""}"${i<P.length-1?"":" hidden"}>${i<P.length-1?(P[i+1].onglet||P[i+1].titre):""} →</button></div></section>`).join("");
+function voir(id,haut){
+  if(!P.some(p=>p.id===id))id=P[0].id;
+  document.querySelectorAll("#onglets button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===id)));
+  document.querySelectorAll(".partie").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));
+  LS.set("partie",id); if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  if(haut)window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>voir(b.dataset.p,true)));
+window.addEventListener("hashchange",()=>voir(location.hash.slice(1),true));
+voir(location.hash.slice(1)||LS.get("partie",P[0].id),false);
+/* thème */
+const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
+$("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
+/* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */
+const C=GUIDE.calc, box=$("#calc");
+if(C&&box){
+  const proba=(net,ops)=>{let d={};for(let a=1;a<7;a++)for(let b=1;b<7;b++){const k=Math.max(0,a-b+net);d[k]=(d[k]||0)+1/36}
+    let t={0:1};for(let o=0;o<ops;o++){const n={};for(const s in t)for(const k in d)n[+s+ +k]=(n[+s+ +k]||0)+t[s]*d[k];t=n}
+    return [1,2,3,4,5].map(k=>Object.keys(t).reduce((x,s)=>x+(+s>=k?t[s]:0),0))};
+  const pc=x=>(x*100).toFixed(2).replace(".",C.dec)+C.pc;
+  const nets=[-2,-1,0,1,2], sg=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+  let st=LS.get("calc",{net:0,ops:3});
+  const seg=(k,vals,lab)=>`<div class="ligne"><span class="lab">${lab}</span><span class="seg" role="group" aria-label="${lab}">${vals.map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="false">${k==="net"?sg(v):v}</button>`).join("")}</span></div>`;
+  box.innerHTML=seg("net",nets,C.net)+seg("ops",[1,2,3,4],C.ops)+`<ul class="res" aria-live="polite"></ul><p class="note">${C.note}</p>`;
+  const rendre=()=>{box.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(st[b.dataset.k]===+b.dataset.v)));
+    box.querySelector(".res").innerHTML=proba(st.net,st.ops).map((x,i)=>`<li><span>${C.auMoins.replace("{n}",i+1).replace("{s}",i?"s":"")}</span><span class="bar"><i style="width:${(x*100).toFixed(1)}%"></i></span><span class="pc">${pc(x)}</span></li>`).join("")};
+  box.addEventListener("click",e=>{const b=e.target.closest(".seg button");if(!b)return;st[b.dataset.k]=+b.dataset.v;LS.set("calc",st);rendre()});rendre();
+  const tb=$("#tables");
+  if(tb)tb.innerHTML=nets.map(n=>`<table><caption>${C.tNet} ${sg(n)}</caption><tr><th></th>${[1,2,3,4].map(o=>`<th>${o} Op${o>1?"s":""}</th>`).join("")}</tr>${[0,1,2,3,4].map(k=>`<tr><td>${C.tLigne.replace("{n}",k+1)}</td>${[1,2,3,4].map(o=>{const x=proba(n,o)[k];return `<td>${x>0?pc(x):"–"}</td>`}).join("")}</tr>`).join("")}</table>`).join("");
+}
+})();
+</script>
+<footer class="lrmp-pied">
+<a href="../">← Toutes les aides de jeu</a>
+<a href="../?app=Twilight%20Struggle#avis">💌 Signaler un problème</a>
+<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Cet outil vous a plu ? Offrez-moi un café ❤️</a>
+<script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
+<small>Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu.</small>
+</footer>
+</body>
+</html>

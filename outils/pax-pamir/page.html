@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="{{_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre_page}}</title>
+<!--polices:{{_police}},Source Sans 3--><!--/polices-->
+<style>
+/* Guide de stratégie (Pax Pamir) : un onglet par partie du guide de Paul.
+   Couleurs : le sable et le bleu de l’Asie centrale. Thème sombre par défaut, clair en option (bouton ◐).
+   Même gabarit que outils/twilight-struggle/page.html (le calculateur ne sert pas ici). */
+:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f4f2ee; --surface:#ffffff; --sunk:#e9e5de; --ink:#1d1a17; --muted:#5d5750; --line:#d9d2c6;
+  --accent:#8a5a12; --accent-ink:#ffffff; --bleu:#2d5f7a; --bleu-soft:#e2eef3; --rouge-soft:#f6ead3;
+  --display:"{{_police}}",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#15120e; --surface:#1f1a14; --sunk:#18140f; --ink:#efe8dc; --muted:#b0a493; --line:#3a3127;
+  --accent:#d9a54a; --accent-ink:#1d1203; --bleu:#7fb7cf; --bleu-soft:#172630; --rouge-soft:#30230f;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
+.apphead .title small{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.themebtn{order:3;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
+.apphead .lrmp-onglets{order:2;margin-left:auto;width:auto}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .title small{display:block;margin:2px 0 0}.themebtn{order:2;margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
+main{max-width:760px;margin:0 auto;padding:26px var(--site-pad,20px) 40px}
+.partie{display:none}.partie.on{display:block}
+.num{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.2}
+h1{font-size:2rem;font-weight:700;margin:.15em 0 .5em}
+h2{font-size:1.4rem;font-weight:700;margin:1.8em 0 .5em;padding-top:.2em}
+h3{font-size:1.12rem;font-weight:700;margin:1.4em 0 .3em;color:var(--accent)}
+.chapo{font-size:18px;color:var(--muted)}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:640px){.camps{grid-template-columns:1fr}}
+.camp{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 16px}
+.camp.urss{--c:var(--accent)}.camp.us{--c:var(--bleu)}.camp.or{--c:var(--accent)}
+.camp h3,.camp h4{margin:0 0 .4em;color:var(--c);font-family:var(--display);font-size:1.05rem}
+.camp h4{font-family:var(--body);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:.9em 0 .2em}
+.camp ul{margin:.2em 0;padding-left:1.1em}
+.cartes li b{font-weight:600}.cartes li span{color:var(--muted)}
+.encadre{background:var(--bleu-soft);border-left:4px solid var(--bleu);border-radius:0 10px 10px 0;padding:10px 16px;margin:16px 0}
+.encadre b{color:var(--bleu)}
+.encadre.rouge{background:var(--rouge-soft);border-left-color:var(--accent)}.encadre.rouge b{color:var(--accent)}
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;margin:14px 0}
+.fiche h3{margin-top:.8em}
+/* calculateur de réalignement */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px 16px;margin:18px 0}
+.calc .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.calc .lab{font-weight:600;min-width:110px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:999px;background:var(--sunk)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;min-width:48px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.res{list-style:none;padding:0;margin:14px 0 4px;display:flex;flex-direction:column;gap:7px}
+.res li{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:10px;margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.res li{grid-template-columns:112px 1fr 58px;font-size:15px}}
+.res .bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}.res .bar i{display:block;height:100%;background:var(--bleu);border-radius:6px}
+.res .pc{text-align:right;font-weight:700}
+.calc .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+details.tables{margin:16px 0}details.tables summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface)}
+caption{font-weight:700;text-align:left;padding:4px 0}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.nav button{font-weight:600}.nav .pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nav button[hidden]{display:none}.nav span{flex:1}
+.soutien{margin-top:28px}
+</style>
+</head>
+<body>
+<header class="apphead"><div class="in">
+  <p class="title">{{nom_jeu}}<small>{{guide}}</small></p>
+  <button type="button" class="themebtn" id="theme" aria-label="{{theme}}">◐</button>
+  <div class="lrmp-onglets" role="tablist" aria-label="{{sections}}" id="onglets"></div>
+</div></header>
+
+<main><div id="guide"></div><div class="soutien" data-lrmp-soutien="ligne-don"></div></main>
+
+<script>
+/* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
+<!--CONTENU-->
+</script>
+<!--COMMUN:soutien.js-->
+<script>
+(function(){
+"use strict";
+const CLE="{{_code}}-";
+const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), P=GUIDE.parties;
+const T={prec:"{{precedent}}",suiv:"{{suivant}}",partie:"{{partie_n_sur}}",theme:{dark:"{{theme_sombre}}",light:"{{theme_clair}}"}};
+$("#onglets").innerHTML=P.map(p=>`<button type="button" role="tab" data-p="${p.id}" aria-selected="false">${p.onglet||p.titre}</button>`).join("");
+$("#guide").innerHTML=P.map((p,i)=>`<section class="partie" id="p-${p.id}" role="tabpanel">
+  <p class="num">${T.partie.replace("{n}",i+1).replace("{total}",P.length)}</p><h1>${p.titre}</h1>${i===0&&GUIDE.intro?`<p class="chapo">${GUIDE.intro}</p>`:""}${p.html}
+  <div class="nav"><button type="button" data-p="${i?P[i-1].id:""}"${i?"":" hidden"}>← ${i?P[i-1].onglet||P[i-1].titre:""}</button><span></span>
+  <button type="button" class="pri" data-p="${i<P.length-1?P[i+1].id:""}"${i<P.length-1?"":" hidden"}>${i<P.length-1?(P[i+1].onglet||P[i+1].titre):""} →</button></div></section>`).join("");
+function voir(id,haut){
+  if(!P.some(p=>p.id===id))id=P[0].id;
+  document.querySelectorAll("#onglets button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===id)));
+  document.querySelectorAll(".partie").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));
+  LS.set("partie",id); if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  if(haut)window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>voir(b.dataset.p,true)));
+window.addEventListener("hashchange",()=>voir(location.hash.slice(1),true));
+voir(location.hash.slice(1)||LS.get("partie",P[0].id),false);
+/* thème */
+const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
+$("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
+/* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */
+const C=GUIDE.calc, box=$("#calc");
+if(C&&box){
+  const proba=(net,ops)=>{let d={};for(let a=1;a<7;a++)for(let b=1;b<7;b++){const k=Math.max(0,a-b+net);d[k]=(d[k]||0)+1/36}
+    let t={0:1};for(let o=0;o<ops;o++){const n={};for(const s in t)for(const k in d)n[+s+ +k]=(n[+s+ +k]||0)+t[s]*d[k];t=n}
+    return [1,2,3,4,5].map(k=>Object.keys(t).reduce((x,s)=>x+(+s>=k?t[s]:0),0))};
+  const pc=x=>(x*100).toFixed(2).replace(".",C.dec)+C.pc;
+  const nets=[-2,-1,0,1,2], sg=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+  let st=LS.get("calc",{net:0,ops:3});
+  const seg=(k,vals,lab)=>`<div class="ligne"><span class="lab">${lab}</span><span class="seg" role="group" aria-label="${lab}">${vals.map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="false">${k==="net"?sg(v):v}</button>`).join("")}</span></div>`;
+  box.innerHTML=seg("net",nets,C.net)+seg("ops",[1,2,3,4],C.ops)+`<ul class="res" aria-live="polite"></ul><p class="note">${C.note}</p>`;
+  const rendre=()=>{box.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(st[b.dataset.k]===+b.dataset.v)));
+    box.querySelector(".res").innerHTML=proba(st.net,st.ops).map((x,i)=>`<li><span>${C.auMoins.replace("{n}",i+1).replace("{s}",i?"s":"")}</span><span class="bar"><i style="width:${(x*100).toFixed(1)}%"></i></span><span class="pc">${pc(x)}</span></li>`).join("")};
+  box.addEventListener("click",e=>{const b=e.target.closest(".seg button");if(!b)return;st[b.dataset.k]=+b.dataset.v;LS.set("calc",st);rendre()});rendre();
+  const tb=$("#tables");
+  if(tb)tb.innerHTML=nets.map(n=>`<table><caption>${C.tNet} ${sg(n)}</caption><tr><th></th>${[1,2,3,4].map(o=>`<th>${o} Op${o>1?"s":""}</th>`).join("")}</tr>${[0,1,2,3,4].map(k=>`<tr><td>${C.tLigne.replace("{n}",k+1)}</td>${[1,2,3,4].map(o=>{const x=proba(n,o)[k];return `<td>${x>0?pc(x):"–"}</td>`}).join("")}</tr>`).join("")}</table>`).join("");
+}
+})();
+</script>
+</body>
+</html>

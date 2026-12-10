@@ -176,5 +176,55 @@
    "Les règles pas à pas, aide-mémoire",
    "Rules step by step, reference"
   ]
+ },
+ "twilight-struggle": {
+  "code": "ts",
+  "formulaire": "Twilight Struggle",
+  "couleur": "#e0574f",
+  "police": "Playfair Display",
+  "jeu": {
+   "fr": "Twilight Struggle",
+   "en": "Twilight Struggle"
+  },
+  "seo": {
+   "fr": [
+    "Twilight Struggle : guide de stratégie générale",
+    "Guide de stratégie gratuit pour Twilight Struggle : placement de départ, tour 1, course à l'espace, fin de tour et calculateur de réalignement."
+   ],
+   "en": [
+    "Twilight Struggle: general strategy guide",
+    "Free Twilight Struggle strategy guide: opening setup, turn 1, Space Race, end of turn and a realignment odds calculator."
+   ]
+  },
+  "og": [
+   "Twilight Struggle",
+   "Guide de stratégie générale",
+   "General strategy guide"
+  ]
+ },
+ "pax-pamir": {
+  "code": "pp",
+  "formulaire": "Pax Pamir",
+  "couleur": "#d9a54a",
+  "police": "Cinzel",
+  "jeu": {
+   "fr": "Pax Pamir",
+   "en": "Pax Pamir"
+  },
+  "seo": {
+   "fr": [
+    "Pax Pamir : guide de stratégie",
+    "Guide de stratégie gratuit pour Pax Pamir : les questions à vous poser à chaque tour, les cartes à surveiller, les trois coalitions et les régions."
+   ],
+   "en": [
+    "Pax Pamir: strategy guide",
+    "Free Pax Pamir strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions."
+   ]
+  },
+  "og": [
+   "Pax Pamir",
+   "Guide de stratégie",
+   "Strategy guide"
+  ]
  }
 }

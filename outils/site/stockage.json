@@ -61,6 +61,20 @@
     "bb-theme",
     "bb-tuto"
    ]
+  },
+  "twilight-struggle": {
+   "cles": [
+    "calc",
+    "partie",
+    "theme"
+   ]
+  },
+  "pax-pamir": {
+   "cles": [
+    "calc",
+    "partie",
+    "theme"
+   ]
   }
  }
 }
