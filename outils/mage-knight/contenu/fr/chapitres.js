@@ -10,7 +10,7 @@ const TOPICS=[
  quiz:[
  {q:`Au début de votre tour, votre Deck est vide mais il vous reste 3 cartes en main.`,o:[`Vous devez annoncer la fin de la Manche`,`Vous choisissez : annoncer la fin de la Manche ou jouer un tour`,`Vous remélangez votre défausse pour piocher`],a:1,why:`L'annonce n'est obligatoire que si la main est vide aussi. On ne remélange jamais sa défausse en cours de Manche.`},
  {q:`Qui choisit sa carte Tactique en premier ?`,o:[`Le joueur le plus Glorieux`,`Le joueur le moins Glorieux`,`Le premier dans l'Ordre de Jeu précédent`],a:1,why:`Le moins avancé sur l'Échelle de Gloire choisit d'abord. À égalité, c'est celui dont le jeton d'Ordre de Jeu est le plus bas.`},
- {q:`Vous annoncez la fin de la Manche. Que se passe-t-il ?`,o:[`Vous jouez votre tour, puis la Manche s'arrête`,`Vous ne jouez pas ; chaque autre joueur joue un dernier tour`,`La Manche s'arrête immédiatement pour tous`],a:1,why:`L'annonce remplace votre tour. Vous ne profitez même pas d'une Mine ou d'une Clairière.`}]},
+ {q:`Vous annoncez la fin de la Manche. Que se passe-t-il ?`,o:[`Vous jouez votre tour, puis la Manche s'arrête`,`Vous ne jouez pas. Chaque autre joueur joue un dernier tour`,`La Manche s'arrête immédiatement pour tous`],a:1,why:`L'annonce remplace votre tour. Vous ne profitez même pas d'une Mine ou d'une Clairière.`}]},
 {t:'Le tour',h:'Le tour de jeu dans le détail',rules:[
  `Tour Normal : un Mouvement facultatif, puis une seule action (combat, interaction, entrée dans un site d'aventures). Plus aucun Mouvement après l'action.`,
  `Repos, à la place : ni Mouvement ni action. Repos Standard : défaussez une carte autre que Blessure et autant de Blessures que vous voulez. Repos Prolongé, si vous n'avez que des Blessures : montrez votre main et défaussez-en une seule.`,
@@ -42,7 +42,7 @@ const TOPICS=[
  `De Jour, la garnison d'une Forteresse ou d'une Tour de Mage est révélée dès qu'un joueur arrive sur une case adjacente. La Nuit, elle reste cachée jusqu'à l'assaut.`,
  `Un jeton Ruines posé la Nuit reste face cachée jusqu'à ce qu'un joueur entre sur la case, ou jusqu'au Jour suivant.`,
  `Dans un Donjon, les règles de Nuit s'appliquent même en plein Jour.`,
- `Cristaux : un Cristal redevient du mana pur quand vous voulez ; l'inverse demande un effet. Trois par couleur au plus : un Cristal gagné en trop par un effet devient un simple jeton Mana, celui d'une Mine ou d'une récompense est perdu.`],
+ `Cristaux : un Cristal redevient du mana pur quand vous voulez, l'inverse demande un effet. Trois par couleur au plus : un Cristal gagné en trop par un effet devient un simple jeton Mana, celui d'une Mine ou d'une récompense est perdu.`],
  quiz:[
  {q:`Il fait Nuit. Une carte vous a donné un jeton de mana or. Peut-il payer l'effet amélioré d'une carte verte ?`,o:[`Oui, l'or remplace toute couleur`,`Non, l'or est inutilisable la Nuit`,`Oui, mais seulement s'il vient d'une carte`],a:1,why:`La Nuit, le mana or ne sert à rien, quelle que soit sa provenance.`},
  {q:`De Nuit, vous vous arrêtez à côté d'une Forteresse dont le jeton est face cachée.`,o:[`Le jeton est révélé`,`Il reste caché, sauf si vous donnez l'assaut`,`Il est révélé puis recaché`],a:1,why:`La révélation par simple proximité ne fonctionne que de Jour.`},
@@ -74,7 +74,7 @@ const TOPICS=[
  `Niveau impair : le jeton Niveau suivant devient visible (Armure ou Limite de cartes en main augmente) et vous recevez un jeton Commandement de plus.`,
  `Niveau pair : une Compétence et une Action Avancée. Révélez deux tuiles de votre pile, gardez-en une, placez l'autre dans l'Offre commune, puis prenez l'Action Avancée de votre choix dans l'Offre.`,
  `Variante au Niveau pair : prenez à la place une Compétence laissée par un autre joueur dans l'Offre commune. Vos deux tuiles y partent, et vous recevez l'Action Avancée du bas de l'Offre.`,
- `Trois sortes de Compétences : utilisable une fois par tour ; une fois par Manche (la tuile est retournée) ; interactive, une fois par Manche, dont l'effet dure jusqu'à votre prochain tour et touche les autres joueurs.`,
+ `Trois sortes de Compétences : utilisable une fois par tour. Une fois par Manche (la tuile est retournée). Interactive, une fois par Manche, dont l'effet dure jusqu'à votre prochain tour et touche les autres joueurs.`,
  `Toute nouvelle carte gagnée va sur le dessus de votre Deck.`],
  quiz:[
  {q:`Vous atteignez le Niveau 3. Que gagnez-vous ?`,o:[`Une Compétence et une Action Avancée`,`Un jeton Commandement et le jeton Niveau suivant`,`Un Sort`],a:1,why:`Les Niveaux impairs améliorent Armure ou Limite de cartes en main et ajoutent un jeton Commandement.`},
@@ -139,19 +139,19 @@ const TOPICS=[
  {q:`Piller un Village, c'est…`,o:[`Votre action du tour, pour −1 Réputation`,`Hors de votre tour : −1 Réputation et 2 cartes piochées`,`Un combat contre un jeton gris`],a:1,why:`Le pillage se décide après la fin de votre tour et prépare le suivant.`}]},
 {t:'Aventures',h:`Sites d'aventures et ennemis errants`,rules:[
  `Entrer dans un site d'aventures est l'action du tour. Aucune Réputation à gagner ni à perdre. Un site conquis reçoit votre jeton Bouclier, et la récompense arrive en fin de tour.`,
- `Antre : un ennemi marron. Récompense : 2 Cristaux tirés au dé (or : couleur au choix ; noir : +1 Gloire à la place). En cas d'échec, l'ennemi reste sur place, face visible.`,
+ `Antre : un ennemi marron. Récompense : 2 Cristaux tirés au dé (or : couleur au choix, noir : +1 Gloire à la place). En cas d'échec, l'ennemi reste sur place, face visible.`,
  `Donjon : un ennemi marron, sans vos Unités et avec les règles de Nuit. Récompense au dé : or ou noir donne un Sort, une autre couleur un Artefact. En cas d'échec, le jeton est défaussé. Un Donjon conquis peut être refait, pour la Gloire seulement.`,
  `Ruines : un jeton jaune. Autel : payez 3 manas de la couleur indiquée et gagnez 7 Gloire. Ou bien des ennemis gardent un trésor : les survivants restent sur place, et la récompense va à celui qui bat le dernier.`,
  `Sombres Terriers et Tombeau : cousins plus dangereux de l'Antre et du Donjon. Le détail figure sur leur carte de Description.`,
  `Ennemis errants : les vaincre rapporte +1 Réputation par Orques Maraudeurs et +2 par Draconien. Rencontrés dans des Ruines, ils n'en rapportent pas.`],
  quiz:[
- {q:`Vous échouez dans un Donjon. Que devient le jeton Ennemi ?`,o:[`Il reste sur la case, face visible`,`Il est défaussé ; un nouveau sera pioché la prochaine fois`,`Il devient un ennemi errant`],a:1,why:`C'est dans l'Antre et les Ruines que les ennemis invaincus restent en place.`},
+ {q:`Vous échouez dans un Donjon. Que devient le jeton Ennemi ?`,o:[`Il reste sur la case, face visible`,`Il est défaussé, un nouveau sera pioché la prochaine fois`,`Il devient un ennemi errant`],a:1,why:`C'est dans l'Antre et les Ruines que les ennemis invaincus restent en place.`},
  {q:`Vous entrez dans un Donjon pendant une Manche de Jour. Le dé or de la Source est-il utilisable ?`,o:[`Oui, il fait Jour`,`Non, les règles de Nuit s'y appliquent`,`Oui, mais il compte comme noir`],a:1,why:`En revanche, le mana noir y devient utilisable pour l'effet amélioré d'un Sort.`},
  {q:`Récompense d'un Antre : vos deux lancers donnent noir et or.`,o:[`Deux Cristaux au choix`,`+1 Gloire et un Cristal de la couleur de votre choix`,`Rien`],a:1,why:`Le noir vaut 1 point de Gloire, l'or laisse choisir la couleur du Cristal.`}]},
 {t:'Cités',h:'Assiéger et gouverner une Cité',rules:[
  `Entrer dans une Cité non conquise déclenche l'assaut : défenseurs Fortifiés, −1 Réputation. Le niveau de la Cité, fixé par le scénario, détermine ses défenseurs.`,
  `Bonus des défenseurs selon la couleur. Blanche : +1 Armure. Bleue : +2 aux Attaques de Feu ou de Glace, +1 aux Attaques de Feu Glacé. Rouge : les attaques physiques deviennent Brutales. Verte : les attaques physiques deviennent Toxiques.`,
- `Chaque défenseur vaincu vous fait poser un jeton Bouclier sur la carte Cité. Quand tous sont vaincus, la Cité est conquise. Son Seigneur est le joueur qui a le plus de Boucliers ; à égalité, celui qui a posé le premier.`,
+ `Chaque défenseur vaincu vous fait poser un jeton Bouclier sur la carte Cité. Quand tous sont vaincus, la Cité est conquise. Son Seigneur est le joueur qui a le plus de Boucliers. À égalité, celui qui a posé le premier.`,
  `Dans une Cité conquise, tout joueur peut interagir, avec +1 Influence par Bouclier qu'il y a posé. Rouge : Artefacts à 12 Influence. Bleue : Sorts, comme dans une Tour de Mage. Blanche : toute Unité, et 2 Influence pour ajouter une Élite à l'Offre. Verte : Actions Avancées à 6 Influence.`,
  `Finir son tour dans ou à côté d'une Cité conquise où l'on a un Bouclier : Limite +1, ou +2 pour le Seigneur. Ce bonus ne s'ajoute pas à celui des Forteresses : on garde le meilleur.`,
  `Aucun combat entre joueurs dans une Cité.`,
@@ -166,7 +166,7 @@ const TOPICS=[
  `Ici, une Parade peut être partielle. En phase à Distance, il faut 2 points de Parade par point d'Attaque. En Mêlée, 1 pour 1.`,
  `L'attaquant répartit les Dégâts. Pour infliger une Blessure à un Héros ou à une Unité, il faut autant de Dégâts que son Armure, le double si l'Unité résiste.`,
  `En Mêlée, les Dégâts peuvent aussi voler un Artefact (5 Dégâts) ou forcer l'adversaire à reculer sur une case adjacente sécurisée, pour son coût de Mouvement. Dans ce cas le combat s'arrête et vous l'emportez.`,
- `Gloire du vainqueur : 1 point + 2 par Niveau d'écart s'il était de Niveau inférieur ; 1 point à Niveau égal s'il avait moins de Gloire ; rien sinon. Si personne ne recule, c'est l'agresseur qui retourne d'où il venait, sans vainqueur.`],
+ `Gloire du vainqueur : 1 point + 2 par Niveau d'écart s'il était de Niveau inférieur. 1 point à Niveau égal s'il avait moins de Gloire, rien sinon. Si personne ne recule, c'est l'agresseur qui retourne d'où il venait, sans vainqueur.`],
  quiz:[
  {q:`Phase à Distance : on vous lance une Attaque à Distance physique de 4. Vous jouez Parade 6. Combien de Dégâts passent ?`,o:[`Aucun`,`1`,`4`],a:1,why:`Dans cette phase, 2 points de Parade bloquent 1 point d'Attaque : 6 de Parade en bloquent 3.`},
  {q:`Combien de Dégâts faut-il assigner pour infliger une Blessure à un Héros d'Armure 3 ?`,o:[`1 suffit`,`3`,`6`],a:1,why:`Contre un joueur, il faut atteindre l'Armure. Contre un ennemi classique, le moindre Dégât blessait.`}]},
@@ -204,7 +204,7 @@ function labAct(v){const [k,x]=v.split(':');
 /* ---------- Parcours : chapitres, cas pratiques, quiz ---------- */
 const NEWT=[
 {t:'But du jeu',h:'But du jeu et matériel',rules:[
- `Vous incarnez un Mage Knight : vous explorez, combattez et gagnez en puissance. Le scénario fixe l'objectif et la durée ; en compétitif, le plus Glorieux l'emporte.`,
+ `Vous incarnez un Mage Knight : vous explorez, combattez et gagnez en puissance. Le scénario fixe l'objectif et la durée. En compétitif, le plus Glorieux l'emporte.`,
  `Votre Héros commence avec un Deck de 16 cartes Action Basique, une main de 5 cartes, une Armure de 2 et un seul jeton Commandement.`,
  `Le plateau se construit en explorant : d'abord des tuiles Campagne (dos vert), puis des tuiles Royaume (dos marron), où se trouvent les Cités.`,
  `Deux échelles vous suivent : la Gloire, qui fait monter de Niveau, et la Réputation, qui pèse sur vos interactions.`,
@@ -220,7 +220,7 @@ const NEWT=[
  `Une carte ne sert qu'une fois par tour, pour un seul de ses effets.`,
  `À la fin du tour, les cartes jouées partent en défausse. Les autres restent en main, sauf celles que vous choisissez de défausser, puis vous piochez jusqu'à votre Limite de cartes en main.`,
  `Quand le Deck est vide, on ne remélange pas la défausse : il faut attendre la fin de la Manche.`,
- `Défausser envoie une carte dans votre défausse ; détruire la retire du jeu. « Toute carte » ne désigne jamais une Blessure.`],
+ `Défausser envoie une carte dans votre défausse. Détruire la retire du jeu. « Toute carte » ne désigne jamais une Blessure.`],
  quiz:[{q:`Il vous faut 3 points de Mouvement. Vous avez Marche (Mouvement 2, amélioré 4), d'autres cartes, et aucun mana.`,o:[`Impossible sans mana`,`Marche, plus une autre carte inclinée`,`Marche jouée deux fois`],a:1,why:`Une carte inclinée ajoute 1 point. Une carte ne se joue qu'une fois par tour.`},
  {q:`Peut-on incliner une carte pour ajouter 1 à une Attaque à Distance ?`,o:[`Oui`,`Non, une carte inclinée ne donne qu'une Attaque physique normale`,`Oui, mais seulement une carte blanche`],a:1,why:`Les cartes inclinées n'aident ni les Attaques à Distance, ni le Siège, ni les éléments.`}]},
 {t:'Le mana',h:'Le mana et les Cristaux',rules:[
@@ -250,7 +250,7 @@ const NEWT=[
  `Il faut atteindre l'Armure ennemie en une seule attaque. Rien ne se reporte d'une phase à l'autre ni d'un tour à l'autre.`,
  `La Gloire d'un ennemi vaincu se marque aussitôt. Le Niveau, lui, ne change qu'en fin de tour.`,
  `Un seul combat par tour, et aucun Soin pendant le combat.`,
- `En cas d'échec : un ennemi errant reste sur sa case ; après un assaut raté, vous reculez sur la case d'où vous veniez.`],
+ `En cas d'échec : un ennemi errant reste sur sa case. Après un assaut raté, vous reculez sur la case d'où vous veniez.`],
  quiz:[{q:`Ennemi d'Armure 5. Vous lui infligez 3 en phase 1, puis 3 en phase 4.`,o:[`Il est vaincu : 6 au total`,`Il n'est pas vaincu : chaque attaque doit atteindre 5 à elle seule`,`Il est vaincu en phase 4 seulement`],a:1,why:`Les Dégâts ne se cumulent pas d'une attaque à l'autre.`},
  {q:`Vous jouez Parade 3 contre une Attaque de 4.`,o:[`Vous ne subissez que 1 Dégât`,`La Parade échoue : vous subissez 4 Dégâts`,`L'ennemi est repoussé`],a:1,why:`Contre un ennemi, la Parade est tout ou rien.`}]},
 {t:'Blessures',h:'Blessures, Repos et Soin',rules:[
@@ -314,16 +314,16 @@ NEWT.push(
  `Défier un ennemi errant, ou attaquer Volkare ou un autre joueur, à travers un Rempart : la cible est Fortifiée. Un assaut de site fortifié à travers un Rempart rend ses défenseurs doublement Fortifiés.`,
  `Les ennemis errants ne vous attaquent jamais à travers un Rempart : finir un déplacement sur une case séparée d'eux par un Rempart ne les provoque pas.`,
  `Dédale et Labyrinthe : sites d'aventures. Y entrer est votre action. Une seule de vos Unités Disponibles peut vous accompagner. Vous payez 2, 4 ou 6 points de Mouvement, avec des effets joués pour l'occasion et non les restes de votre déplacement.`,
- `Vous y combattez un ennemi marron (Dédale) ou rouge (Labyrinthe). Victoire : la récompense dépend du chemin payé, et votre Bouclier marque ce chemin ; vous n'y reviendrez plus, mais un autre joueur peut prendre un chemin libre. Défaite : le jeton est défaussé.`,
+ `Vous y combattez un ennemi marron (Dédale) ou rouge (Labyrinthe). Victoire : la récompense dépend du chemin payé, et votre Bouclier marque ce chemin. Vous n'y reviendrez plus, mais un autre joueur peut prendre un chemin libre. Défaite : le jeton est défaussé.`,
  `Mine sans fond : comme une Mine, mais vous choisissez la couleur du Cristal parmi celles proposées à son entrée, avant vos récompenses de combat.`,
  `Camp de réfugiés : vous y recrutez n'importe quelle Unité de l'Offre. Coût normal pour une Unité de Village, +1 pour une Unité de Forteresse, de Tour de Mage ou de Monastère, +3 pour une Unité recrutable seulement en Cité.`,
  `Variante solo « Contrôle sur les Offres » : à la fin de chaque Manche, en plus de la carte du bas, vous pouvez retirer celle du milieu des Offres de Sorts et d'Actions Avancées.`],
- quiz:[{q:`Vous entrez dans un Dédale en payant 4 points de Mouvement. Combien de vos Unités peuvent participer ?`,o:[`Aucune`,`Une seule, choisie à l'entrée`,`Toutes`],a:1,why:`Une Unité Disponible vous accompagne ; les autres ne peuvent ni agir ni encaisser.`},
+ quiz:[{q:`Vous entrez dans un Dédale en payant 4 points de Mouvement. Combien de vos Unités peuvent participer ?`,o:[`Aucune`,`Une seule, choisie à l'entrée`,`Toutes`],a:1,why:`Une Unité Disponible vous accompagne. Les autres ne peuvent ni agir ni encaisser.`},
   {q:`Au Camp de réfugiés, une Unité de Monastère coûte 7. Combien payez-vous ?`,o:[`7`,`8`,`10`],a:1,why:`+1 pour une Unité de Forteresse, de Tour de Mage ou de Monastère.`},
   {q:`Des Orques sont de l'autre côté d'un Rempart. Vous longez leur case sans le franchir.`,o:[`Ils vous attaquent`,`Ils ne sont pas provoqués`,`Ils attaquent, mais sont Fortifiés`],a:1,why:`Un ennemi errant n'attaque jamais à travers un Rempart.`}]},
 {t:'Légion : ennemis',h:'La Légion Oubliée : nouvelles capacités ennemies',rules:[
  `Attaques multiples : un ennemi à plusieurs valeurs d'Attaque frappe plusieurs fois. Chaque attaque se pare et s'encaisse séparément, dans l'ordre de votre choix. Il n'est « bloqué » que si toutes ses attaques le sont.`,
- `Insaisissable : deux valeurs d'Armure. La plus haute s'applique en phase à Distance et Siège. Si vous parez toutes ses attaques, la plus basse s'applique en phase d'Attaque ; sinon la plus haute reste jusqu'à la fin du combat, même si vous l'avez empêché d'attaquer.`,
+ `Insaisissable : deux valeurs d'Armure. La plus haute s'applique en phase à Distance et Siège. Si vous parez toutes ses attaques, la plus basse s'applique en phase d'Attaque. Sinon la plus haute reste jusqu'à la fin du combat, même si vous l'avez empêché d'attaquer.`,
  `Assassin : ses Dégâts non parés vont tous au Héros, jamais aux Unités. Vos Unités peuvent en revanche aider à le parer.`,
  `Lourd : en phase de Parade, chaque point de Mouvement dépensé retire 1 à son Attaque, pour la Parade et pour les Dégâts. Une Attaque tombée à 0 est parée. Il faut des effets de Mouvement joués pendant le combat.`,
  `Non-Fortifié : il n'est jamais Fortifié, ni dans un site fortifié ni à travers un Rempart.`,
@@ -334,7 +334,7 @@ NEWT.push(
   {q:`Un ennemi Lourd attaque à 8. Vous jouez 3 points de Mouvement pendant la Parade. Quelle Parade faut-il encore ?`,o:[`8`,`5`,`3`],a:1,why:`Chaque point de Mouvement retire 1 à son Attaque : 8 − 3 = 5.`}]},
 {t:'Légion : Unités',h:'La Légion Oubliée : nouvelles Unités',rules:[
  `Voyous : si vous en recrutez lors d'une interaction, votre bonus ou malus de Réputation est inversé pour toute cette interaction. Ils n'encaissent des Dégâts que si vous payez 2 Influence pendant le combat.`,
- `Héros (l'Unité) : en recruter double votre bonus ou malus de Réputation pour l'interaction. Lors de l'assaut d'un site fortifié, leurs capacités coûtent 2 Influence ; ils peuvent tout de même encaisser.`,
+ `Héros (l'Unité) : en recruter double votre bonus ou malus de Réputation pour l'interaction. Lors de l'assaut d'un site fortifié, leurs capacités coûtent 2 Influence. Ils peuvent tout de même encaisser.`,
  `Impossible de recruter des Voyous et des Héros dans la même interaction.`,
  `Maîtres de Delphana : recrutables seulement par interaction. Une fois activés, ils peuvent utiliser plusieurs de leurs capacités, chacune une fois, en payant leur mana.`,
  `Familiers magiques : recrutables aussi dans une Clairière Magique, comme action et sans effet de Réputation. Il faut payer un mana fondamental, puis un Cristal au début de chaque Manche suivante, sinon ils quittent la partie.`,
@@ -347,7 +347,7 @@ NEWT.push(
  `Son armée dépend du niveau réglé sur la base de sa figurine, de 4 à 15. Au-delà, on règle la moitié du niveau et on double les jetons.`,
  `Le combattre, c'est affronter tous ses jetons à la fois, en quatre phases ordinaires. Ses troupes ne sont pas Fortifiées, sauf dans un site fortifié ou à travers un Rempart.`,
  `Avant le combat, son dé désigne l'attaque qu'il porte lui-même. Elle est toujours Brutale et Assassin : parez-la, ou votre Héros l'encaisse seul.`,
- `Volkare ne peut pas être ciblé et il est immunisé aux Arcanes. Il est vaincu quand toutes ses troupes le sont ; les éliminer toutes dès la première phase évite son attaque.`,
+ `Volkare ne peut pas être ciblé et il est immunisé aux Arcanes. Il est vaincu quand toutes ses troupes le sont. Les éliminer toutes dès la première phase évite son attaque.`,
  `S'il vous attaque, vous choisissez : battre en retraite contre 2, 3 ou 4 Blessures selon que l'on est au premier, deuxième ou troisième couple Jour/Nuit, ou combattre.`,
  `Vous pouvez aussi lui donner l'assaut depuis une case adjacente, seul ou à plusieurs, sans perdre de Réputation. Si vous ne le battez pas, vous retournez à votre case.`],
  quiz:[{q:`Volkare tire son attaque au dé. Pouvez-vous assigner ses Dégâts à une Unité ?`,o:[`Oui`,`Non : son attaque est Assassin`,`Oui, si elle résiste au type de l'attaque`],a:1,why:`Toutes ses attaques sont Brutales et Assassin.`},
@@ -364,10 +364,10 @@ NEWT.push(
   {q:`Un Vampire d'Armure 5 vous inflige 2 Blessures. Quelle est son Armure en phase d'Attaque ?`,o:[`5`,`6`,`7`],a:2,why:`+1 par Blessure ajoutée à votre main.`},
   {q:`Votre dé de Faction donne bleu.`,o:[`Élémentalistes`,`Sombres Croisés`,`On relance`],a:1,why:`Noir, bleu ou rouge désignent les Sombres Croisés.`}]},
 {t:'Tezla : Chefs',h:'Les Ombres de Tezla : lieux et Chefs de Faction',rules:[
- `Vallée Oubliée : fonctionne comme une Clairière Magique ; y entrer coûte 2.`,
- `Nécropole et Cimetières : les règles de Nuit s'y appliquent en plein Jour, et commencer son tour dessus pendant la Nuit donne un jeton de mana noir. La Nécropole coûte 2 ; un Cimetière coûte le terrain qu'il recouvre.`,
+ `Vallée Oubliée : fonctionne comme une Clairière Magique, y entrer coûte 2.`,
+ `Nécropole et Cimetières : les règles de Nuit s'y appliquent en plein Jour, et commencer son tour dessus pendant la Nuit donne un jeton de mana noir. La Nécropole coûte 2. Un Cimetière coûte le terrain qu'il recouvre.`,
  `Chef de Faction : un grand jeton à niveaux. Son niveau de départ, fixé par le scénario, donne son Armure, son Attaque et le nombre de jetons de sa Faction qui l'accompagnent. Il est immunisé aux Arcanes.`,
- `L'attaquer : toutes vos Attaques contre lui forment une seule attaque. Si elle égale son Armure, posez un Bouclier sur son niveau actuel ; chaque multiple de son Armure retire un niveau de plus.`,
+ `L'attaquer : toutes vos Attaques contre lui forment une seule attaque. Si elle égale son Armure, posez un Bouclier sur son niveau actuel. Chaque multiple de son Armure retire un niveau de plus.`,
  `Il attaque comme tout ennemi, selon son niveau au début du combat. Son marqueur ne descend qu'à la fin du combat, jusqu'au premier rang sans Bouclier. Un Bouclier sur le niveau 1 : il est vaincu.`,
  `Ses compagnons ne reviennent pas quand son niveau baisse. Le vaincre rapporte la Gloire indiquée, mais pas de jeton Faction.`,
  `À plusieurs, on l'assaille comme une Cité : répartition des ennemis, chacun entre sur sa case et combat sa part, et tous subissent son attaque.`,
@@ -385,4 +385,4 @@ const PARTS=[['Les bases',['But du jeu','Les cartes','Le mana','Le tour','Mouvem
  ['Extensions',['Légion : sites','Légion : ennemis','Légion : Unités','Volkare','Tezla : Factions','Tezla : Chefs']],
  ['Annexe',['Glossaire']]];
 const COURSE=[];PARTS.forEach(([p,l])=>l.forEach(n=>{const t=TP(n);t.part=p;COURSE.push(t)}));
-TP('Mouvement').rules.unshift(`Entrer sur une case coûte des points de Mouvement selon son terrain ; le tableau figure dans l'onglet Aide-mémoire. Les points non dépensés sont perdus en fin de tour.`);
+TP('Mouvement').rules.unshift(`Entrer sur une case coûte des points de Mouvement selon son terrain. Le tableau figure dans l'onglet Aide-mémoire. Les points non dépensés sont perdus en fin de tour.`);

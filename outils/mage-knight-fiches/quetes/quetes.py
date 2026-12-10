@@ -186,7 +186,7 @@ EN = {
   (P2, '<h1>Quests · Tier II</h1><div class="sub">Seasoned · Monasteries<br>Reputation +1 · level 3 suggested</div>'),
   ("Leeroy, aux vergers !", "Leeroy, to the orchards!"), ("⚔️ Piochez 2 jetons verts et combattez-les ensemble ici.", "⚔️ Draw 2 green tokens and fight them together here."),
   ("→ 4 Gloire", "→ 4 Fame"),
-  ("lancez le dé de Faction ; les 2 jetons verts viennent de cette Faction.", "roll the Faction die; both green tokens come from that Faction."),
+  ("lancez le dé de Faction. Les 2 jetons verts viennent de cette Faction.", "roll the Faction die. Both green tokens come from that Faction."),
   ("Purger le Donjon", "Purge the Dungeon"),
   ("🎖️ Vainquez l'ennemi d'un Donjon sans qu'aucune Blessure n'arrive dans votre main.", "🎖️ Defeat a Dungeon's enemy without any Wound reaching your hand."),
   ("→ 2 cristaux au choix, en plus de la récompense du site", "→ 2 crystals of your choice, on top of the site reward"),
@@ -239,7 +239,7 @@ EN = {
   ("😇 4 Gloire", "😇 4 Fame"), ("😈 Faites payer les soins : 2 cristaux + 2 Gloire, −2 Réputation", "😈 Charge for the care: 2 crystals + 2 Fame, −2 Reputation"),
   ("Recueillir les confidences", "Hear confessions"), ("⚡ Défaussez 3 cartes, sauf des Blessures.", "⚡ Discard 3 cards, other than Wounds."),
   ("→ 2 Réputation ou 4 Gloire", "→ 2 Reputation or 4 Fame"),
-  ("à la place, finissez un tour sur le Camp de réfugiés ; recrutez-y une Unité sans surcoût.", "instead, end a turn on the Refugee Camp; recruit a Unit there at no extra cost."),
+  ("à la place, finissez un tour sur le Camp de réfugiés. Recrutez-y une Unité sans surcoût.", "instead, end a turn on the Refugee Camp. Recruit a Unit there at no extra cost."),
   ("Dangereux d'y aller seul", "It's dangerous to go alone"),
   ("🚶‍♀️ Escortez jusqu'à un Village à au moins 3 cases d'ici.", "🚶‍♀️ Escort them to a Village at least 3 spaces away."),
   ("le Camp de réfugiés compte aussi.", "the Refugee Camp also counts."),
@@ -307,7 +307,7 @@ EN = {
   ("→ 1 Artefact", "→ 1 Artifact"),
   ("le jeton marron vient des Sombres Croisés.", "the brown token comes from the Dark Crusaders."),
   ("Réveiller le dragon sous la Montagne", "Wake the dragon under the Mountain"), ("⚔️ Vainquez un Draconien errant, sans vos Unités.", "⚔️ Defeat a rampaging Draconum, without your Units."),
-  ("à la place, piochez un jeton rouge des Sombres Croisés et combattez-le ici ; il a en plus Assassin.", "instead, draw a red Dark Crusaders token and fight it here; it also has Assassination."),
+  ("à la place, piochez un jeton rouge des Sombres Croisés et combattez-le ici. Il a en plus Assassin.", "instead, draw a red Dark Crusaders token and fight it here, it also has Assassination."),
  ],
 }
 

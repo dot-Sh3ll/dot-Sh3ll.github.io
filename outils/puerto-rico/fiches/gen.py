@@ -83,13 +83,13 @@ P1 = f"""<section class="pg p">{top("Un tour de jeu","1 / 4")}
 <p>Une partie dure une quinzaine de tours. Chaque tour se joue de la même façon :</p>
 <ol>
 <li>Le <b>Gouverneur</b> choisit une carte Personnage, la pose devant lui et fait l'action <b>avec le privilège</b>.</li>
-<li>Chaque autre joueur, en sens horaire, fait la même action <b>sans le privilège</b> (une seule fois chacun ; pour le Capitaine, on continue en sens horaire tant qu'un joueur peut charger).</li>
+<li>Chaque autre joueur, en sens horaire, fait la même action <b>sans le privilège</b> (une seule fois chacun, pour le Capitaine, on continue en sens horaire tant qu'un joueur peut charger).</li>
 <li>Le joueur à gauche du Gouverneur choisit un des Personnages restants, et ainsi de suite jusqu'à ce que <b>chacun ait choisi un Personnage</b>.</li>
-<li><b>Fin du tour</b> : 1 Peso de la Banque sur chaque Personnage non choisi ; les cartes reviennent à côté du plateau ; la carte Gouverneur passe à gauche.</li>
+<li><b>Fin du tour</b> : 1 Peso de la Banque sur chaque Personnage non choisi. Les cartes reviennent à côté du plateau. La carte Gouverneur passe à gauche.</li>
 </ol>
 <h2>Règles de tous les Personnages</h2>
 <ul>
-<li>Prendre un Personnage est <b>obligatoire</b> ; faire l'action ou utiliser le privilège est facultatif, <b>sauf pour le Capitaine</b>.</li>
+<li>Prendre un Personnage est <b>obligatoire</b>, faire l'action ou utiliser le privilège est facultatif, <b>sauf pour le Capitaine</b>.</li>
 <li>Celui qui prend la carte agit <b>toujours en premier</b>, puis les autres en sens horaire.</li>
 <li>Les Pesos posés sur une carte vont à celui qui la prend, en plus du privilège.</li>
 <li>Une carte prise reste devant son joueur jusqu'à la fin du tour : personne d'autre ne peut la prendre.</li>
@@ -97,8 +97,8 @@ P1 = f"""<section class="pg p">{top("Un tour de jeu","1 / 4")}
 </ul>
 <div class="box red"><h2 style="margin-top:0">Fin du jeu</h2>
 <p>La partie se termine <b>à la fin du tour</b> où l'une de ces conditions est remplie :</p>
-<ul><li>fin de phase du Recruteur : plus assez d'ouvriers pour remplir le Registre du Personnel ;</li>
-<li>phase du Bâtisseur : un joueur a recouvert la 12<sup>e</sup> case de sa ville ;</li>
+<ul><li>fin de phase du Recruteur : plus assez d'ouvriers pour remplir le Registre du Personnel,</li>
+<li>phase du Bâtisseur : un joueur a recouvert la 12<sup>e</sup> case de sa ville,</li>
 <li>phase du Capitaine : le dernier jeton PV est pris (noter la suite par écrit).</li></ul>
 <p><b>Score</b> = jetons PV + PV de tous ses bâtiments (occupés ou non) + bonus des grands bâtiments <b>occupés</b>.<br><b>Égalité</b> : le plus de Pesos et de marchandises.</p></div>
 <div class="box"><p style="margin:0"><b>À deux joueurs</b> : chaque joueur choisit <b>3 Personnages</b> par tour, en alternance (Gouverneur, autre, Gouverneur…). Le Gouverneur pose 1 Peso sur le seul Personnage restant.</p></div>
@@ -117,7 +117,7 @@ roles = [
   "<b>−1 Peso</b> (seulement s'il construit).",
   "Carrière occupée : −1 Peso chacune, plafond 1 / 2 / 3 / 4 selon la rangée. Jamais deux fois le même bâtiment.",
   "École"),
- ("Producteur", "Chacun produit : Maïs = Plantation occupée ; autres = Plantation occupée <b>et</b> demi-cercle occupé du bâtiment industriel.",
+ ("Producteur", "Chacun produit : Maïs = Plantation occupée, autres = Plantation occupée <b>et</b> demi-cercle occupé du bâtiment industriel.",
   "<b>+1 marchandise</b> d'un type qu'il vient de produire.",
   "Réserve épuisée : on repart les mains vides. Le Personnage le plus risqué !",
   "Usine"),
@@ -131,7 +131,7 @@ roles = [
   "Entrepôts, Port, Chantier Naval"),
  ("Aventurier", "<b>Aucune action</b> pour les autres joueurs.",
   "<b>+1 Peso</b> de la Banque.",
-  "Absent à 3 joueurs ; 1 carte à 2 et 4 joueurs ; 2 cartes à 5 joueurs.",
+  "Absent à 3 joueurs. 1 carte à 2 et 4 joueurs. 2 cartes à 5 joueurs.",
   ""),
 ]
 rc = "".join(f'<div class="role"><h3>{n}</h3><p><span class="k">Action :</span> {a}</p><p><span class="k">Privilège :</span> {p}</p><p><span class="k">Fin de phase :</span> {f}</p>{f"<p style=margin:0;color:#7a6650;font-size:7pt><i>Bâtiments : {bt}</i></p>" if bt else ""}</div>' for n, a, p, f, bt in roles)
@@ -156,11 +156,11 @@ P3 = f"""<section class="pg p">{top("Mise en place","3 / 4")}
 <p style="font-size:7pt;margin-top:1mm">F = Fruits, M = Maïs. La Plantation de départ se pose face visible sur une case Parcelle, sans ouvrier.</p>
 <h2>Pour toutes les parties</h2>
 <ul>
-<li>Plateau de jeu au centre, chaque bâtiment sur son emplacement ; les 51 Pesos forment la <b>Banque</b>.</li>
+<li>Plateau de jeu au centre, chaque bâtiment sur son emplacement. Les 51 Pesos forment la <b>Banque</b>.</li>
 <li>Chaque joueur : 1 plateau Domaine, ses Pesos <b>visibles</b> sur le portrait, 1 Plantation.</li>
 <li>Vérifiez : <b>12 Fruits et 8 Cafés</b> (premier tirage : parfois 16 Fruits et 4 Cafés, Ravensburger envoie les bonnes tuiles).</li>
-<li>Les 8 Carrières en pile face visible ; les Plantations restantes mélangées face cachée, en <b>une pile de plus que de joueurs</b>.</li>
-<li>Marchandises triées par type en 5 réserves ; Maison de Commerce vide.</li>
+<li>Les 8 Carrières en pile face visible. Les Plantations restantes mélangées face cachée, en <b>une pile de plus que de joueurs</b>.</li>
+<li>Marchandises triées par type en 5 réserves, Maison de Commerce vide.</li>
 <li>Le matériel non utilisé retourne dans la boîte.</li>
 </ul>
 <div class="box"><h2 style="margin-top:0">En plus, à deux joueurs</h2><ul style="margin:0">
@@ -172,7 +172,7 @@ P3 = f"""<section class="pg p">{top("Mise en place","3 / 4")}
 gr = "".join(f'<tr><td>{bl(k)}<b>{GN[k]}</b></td><td class="c"><b>{PRICE[k]}</b> Peso{"s" if PRICE[k]>1 else ""}</td><td class="c"><b>1 PV</b> par baril</td><td>{["Aucun bâtiment","Exploitation de Fruits","Raffinerie de Sucre","Séchoir à Tabac","Brûlerie de Café"][i]}</td></tr>' for i, k in enumerate("cfstk"))
 P4 = f"""<section class="pg p">{top("Vendre ou expédier ?","4 / 4")}
 <table><tr><th>Marchandise</th><th class="c">Vente au Marchand</th><th class="c">Expédition</th><th>Bâtiment industriel</th></tr>{gr}</table>
-<p style="font-size:7.4pt;margin-top:1mm">La vente rapporte des <b>Pesos</b> selon le type ; l'expédition rapporte des <b>PV</b>, et tous les barils se valent.</p>
+<p style="font-size:7.4pt;margin-top:1mm">La vente rapporte des <b>Pesos</b> selon le type. L'expédition rapporte des <b>PV</b>, et tous les barils se valent.</p>
 <div class="two">
 <div><h2>Vente (Marchand)</h2><ul>
 <li>1 marchandise par joueur et par phase.</li>
@@ -185,12 +185,12 @@ P4 = f"""<section class="pg p">{top("Vendre ou expédier ?","4 / 4")}
 <li>Port : <b>+1 PV</b> à chaque chargement.</li>
 <li>Chantier Naval : 1 fois par phase, tous les barils d'un type sur un navire privé, 1 PV chacun.</li></ul></div></div>
 <h2>Charger un navire</h2><ul>
-<li>Un navire = <b>un seul type</b> ; jamais le même type sur deux navires (même si l'un est plein).</li>
+<li>Un navire = <b>un seul type</b>, jamais le même type sur deux navires (même si l'un est plein).</li>
 <li>À son tour, on <b>doit</b> charger si on peut, <b>un seul type</b>, mais le type de son choix.</li>
-<li>On charge <b>autant que possible</b> ; entre plusieurs navires vides, on prend <b>celui où l'on charge le plus</b>.</li></ul>
+<li>On charge <b>autant que possible</b>, entre plusieurs navires vides, on prend <b>celui où l'on charge le plus</b>.</li></ul>
 <div class="box red"><h2 style="margin-top:0">Fin de la phase du Capitaine</h2>
 <p>Chacun ne garde qu'<b>un seul baril</b> sur son portrait, plus : Petit Entrepôt = tous les barils de <b>1 type</b>, Grand Entrepôt = <b>2 types</b>, les deux = <b>3 types</b>. Le reste retourne à la réserve.</p>
-<p style="margin:0">Les navires <b>pleins</b> sont vidés ; les autres gardent leur cargaison.</p></div>
+<p style="margin:0">Les navires <b>pleins</b> sont vidés, les autres gardent leur cargaison.</p></div>
 {foot("")}</section>"""
 
 # ---------------- fiche 2 : bâtiments dans l'ordre du plateau ----------------
@@ -210,9 +210,9 @@ SHORT = {
  "tai": "Phase du Producteur : +1 Peso par bourgeois. Compte comme grand bâtiment industriel.", "tsq": "+1 PV par bourgeois.",
  "can": "+1 Fruit / +1 Sucre si produit avec la Grande Exploitation / Raffinerie.", "bmk": "Rendre 1 ouvrier, 1 marchandise et/ou 1 PV = −1 Peso chacun (max 3), sans garder de Peso.",
  "lum": "Plantation posée face Forêt. Chaque paire de Forêts : −1 Peso par construction.", "sto": "Fin du Capitaine : gardez jusqu'à 3 marchandises de plus.",
- "boh": "Jusqu'à 2 « invités » à déplacer pendant une autre phase ; effet immédiat.", "tpo": "Vendre n'importe quelle marchandise à son Commerce (sans bonus des Marchés).",
+ "boh": "Jusqu'à 2 « invités » à déplacer pendant une autre phase, effet immédiat.", "tpo": "Vendre n'importe quelle marchandise à son Commerce (sans bonus des Marchés).",
  "chu": "Construction : +1 PV (rangée 2 ou 3), +2 PV (grand bâtiment).", "swf": "1 fois par phase : marchandises au choix sur un navire privé, 1 PV par lot de 2.",
- "lig": "+1 Peso à chaque chargement ; Capitaine : +1 Peso.", "pub": "Double le privilège de son Personnage.",
+ "lig": "+1 Peso à chaque chargement. Capitaine : +1 Peso.", "pub": "Double le privilège de son Personnage.",
  "dis": "Phase du Producteur : Pesos = plus grande production d'un type (hors Maïs) − 1.", "asm": "Avant d'expédier : +1 PV par lot de 2 marchandises identiques.",
  "cat": "Lots de 3 tuiles Terrain identiques : 1 / 2 / 3 / 4 lots → 1 / 3 / 6 / 10 PV.", "mon": "8 PV. Aucun ouvrier nécessaire.",
 }
@@ -242,7 +242,7 @@ def band(name, q, lines):
 
 LEG = '<p class="legend"><span class="coin">2</span> coût en Pesos · <span class="vp">1</span> PV en fin de partie · ● nombre maximal d\'ouvriers · <b style="color:#b3261e">noms en rouge</b> : extension 2 (Les Bourgeois). Réduction des Carrières occupées : 1 / 2 / 3 / 4 selon la rangée.</p>'
 Q1 = f'<section class="pg l">{top("Les bâtiments · ordre du plateau","1 / 3")}{band(*BOARD[0])}{band(*BOARD[1])}{LEG}{foot("Seuls les bâtiments occupés ont un effet")}</section>'
-Q2 = f'<section class="pg l">{top("Les bâtiments · ordre du plateau","2 / 3")}{band(*BOARD[2])}{band(*BOARD[3])}<div class="box" style="margin-top:1mm"><p style="margin:0;font-size:7.6pt">Les 5 grands bâtiments valent <b>4 PV</b> même inoccupés ; leur bonus ne compte que s\'ils sont <b>occupés</b> en fin de partie. Ils occupent 2 cases de la ville mais comptent comme <b>un seul</b> bâtiment. Bâtiments industriels : 1 marchandise par demi-cercle occupé, s\'il y a autant de Plantations occupées.</p></div>{LEG}{foot("Seuls les bâtiments occupés ont un effet")}</section>'
+Q2 = f'<section class="pg l">{top("Les bâtiments · ordre du plateau","2 / 3")}{band(*BOARD[2])}{band(*BOARD[3])}<div class="box" style="margin-top:1mm"><p style="margin:0;font-size:7.6pt">Les 5 grands bâtiments valent <b>4 PV</b> même inoccupés. Leur bonus ne compte que s\'ils sont <b>occupés</b> en fin de partie. Ils occupent 2 cases de la ville mais comptent comme <b>un seul</b> bâtiment. Bâtiments industriels : 1 marchandise par demi-cercle occupé, s\'il y a autant de Plantations occupées.</p></div>{LEG}{foot("Seuls les bâtiments occupés ont un effet")}</section>'
 e1 = sorted([b for b in B.values() if b["set"] == "e1"], key=lambda b: (b["cost"], b["fr"]))
 e1ids = [b["id"] for b in e1]
 e1band = '<div class="lines">' + "".join('<div class="line">' + "".join(card(i) for i in e1ids[k:k + 5]) + "".join('<div class="empty"></div>' for _ in range(5 - len(e1ids[k:k + 5]))) + "</div>" for k in range(0, len(e1ids), 5)) + "</div>"

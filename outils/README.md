@@ -122,3 +122,6 @@ Scénarios du module (fiches 11 et 12 de l'artefact : `A5QuetesScenSolo`, `A5Que
 
 - **Français et anglais seulement** (allemand et espagnol abandonnés, décisions de Paul des 26 et 27/11/2026). L'accueil est écrit dans les deux langues dans `index.html` ; `/en/` est généré par `seo.py` ; `/de/` et `aeons-end/de.html` sont des redirections à garder pour les anciens liens.
 - La machinerie d'une langue supplémentaire existe encore (`home_lang.py` et `accueil/<code>.json`, `langs.py`, `traduire.py`) mais n'est plus utilisée.
+
+## `site/pointvirgule.py`
+Retire les points-virgules des textes du site (virgule ou point selon la longueur des morceaux), sans toucher au code. Voir l'en-tête du script et `CLAUDE.md`. Ne pas le lancer sur les `page.html` ; le lancer à blanc sur les pages publiées pour contrôler.

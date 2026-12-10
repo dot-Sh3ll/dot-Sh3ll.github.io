@@ -187,7 +187,7 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
   </nav>
   <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
 </div></div>
-<div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<div class="tab" id="tab-expliquer"><div class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p><p class="lrmp-ex-duree">{{ex_duree}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
 <script><!--PARTAGE:expliquer.js-->
 <!--CONTENU:expliquer-->
 lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
@@ -213,6 +213,10 @@ let CUR0=ST.cur;if((CH.find(c=>c.id===CUR0)||{}).hp)CUR0=(CH.find(c=>!c.hp&&!ST.
 const saveST=()=>LS.set('si-tuto',ST);
 const NP=CH.filter(c=>!c.hp).length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
 const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* retour après 18 h et plus (ST.vu, 3 étapes terminées au moins) : trois questions d'étapes terminées, en tête de la première étape affichée,
+   que l'on peut passer ; rien d'enregistré (comme Nemesis et Puerto Rico) */
+const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.q&&c.q.length);
+ if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.q[0],{de:c.id}));ST.vu=now;saveST()}
 const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
 
 /* ---------- dessins ----------
@@ -400,6 +404,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  if(c.id===CH[0].id)h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
+ if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${U.retT}</p><p class="rappel-p">${U.retP} <button type="button" data-passer>${U.retPasser}</button></p>${qBlock({id:'_rv',q:RV.list})}</div>`}
  if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
  if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
  h+=brH(c.p);
@@ -411,7 +416,10 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
  $$('.q.rap',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);b.classList.add(j===0?'right':'wrong');if(j===0)st.ok=true;
   const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+PARC.rap[c.id].w;if(j){const rv=$('.rap-rev',q);if(rv)rv.hidden=false}saveST()}));
- $$('.q:not(.rap)',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
+ $$('#retour .q',R).forEach((q,i)=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const x=RV.list[i],j=+b.dataset.j;if(b.classList.contains('right')||b.classList.contains('wrong'))return;b.classList.add(j===0?'right':'wrong');
+  const w=$('.why',q),de=CH.find(y=>y.id===x.de);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w+(j&&de?`<br><button type="button" class="rap-rev" data-go="${de.id}">${U.rapRev.replace('{t}',de.t)}</button>`:'');const g=$('[data-go]',w);if(g)g.onclick=()=>show(g.dataset.go,true)}));
+ $$('[data-passer]',R).forEach(b=>b.onclick=()=>{RV.off=1;const z=$('#retour');if(z)z.remove()});
+ $$('.q:not(.rap)',R).filter(q=>!q.closest('#retour')).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
   b.classList.add(j===0?'right':'wrong');if(j===0){st.ok=true;if(st.picked.length===1)st.first=true}const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w;saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
@@ -433,9 +441,10 @@ const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:CUR0,false);
 if(!CH.some(c=>c.id===h0)){const t=LS.get('si-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
 /* recherche dans le tutoriel et l'aide-mémoire (commun/recherche.js) */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
- chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.l}</p><ol>${(c.r||[]).map(x=>`<li>${x}</li>`).join('')}</ol>${(c.p||[]).map(x=>`<p><b>${U.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`})),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:CH.filter(x=>x.b===c.b).indexOf(c)+1,partie:c.b>=0?`${c.b+1}. ${c.part}`:c.part,titre:c.t,html:`<p>${c.l}</p><ol>${(c.r||[]).map(x=>`<li>${x}</li>`).join('')}</ol>${(c.p||[]).map(x=>`<p><b>${U.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`})),
  ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
- aide:{racine:()=>$('#aide'),onglet:n=>tab(n==='aide'?'aide':'learn')}};
+ aide:{racine:()=>$('#aide'),onglet:n=>tab(n==='aide'?'aide':'learn')},
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
 })();
 </script>
 <!--COMMUN:recherche.js-->

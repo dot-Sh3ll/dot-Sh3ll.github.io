@@ -29,7 +29,7 @@
  "bilan_quiz": "`${ok} question${ok>1?'s':''} sur ${all.length} résolue${ok>1?'s':''}, dont ${first} du premier coup.`",
  "chapitre_valide": "`<div class=\"done-banner\">✓ Étape terminée.</div>`",
  "sommaire_basculer": "$('#tocbtn').textContent=o?'Masquer le sommaire':'Afficher le sommaire'};",
- "salles_entete": "<div class=\"eyebrow\">Aide de jeu</div><h1>Les salles</h1><p class=\"lead\">Les 12 salles de section sont toujours en jeu ; les 13 salles aléatoires (« ? ») pas forcément. Une action de salle coûte 2 cartes et se fait hors combat.</p>",
+ "salles_entete": "<div class=\"eyebrow\">Aide de jeu</div><h1>Les salles</h1><p class=\"lead\">Les 12 salles de section sont toujours en jeu, les 13 salles aléatoires (« ? ») pas forcément. Une action de salle coûte 2 cartes et se fait hors combat.</p>",
  "salles_filtres": "${['Toutes','Section A','Section B','Section C','Aléatoires'][i]}",
  "salles_recherche": "placeholder=\"Chercher une salle ou un effet…\" aria-label=\"Chercher une salle\"",
  "salles_legende": "<p class=\"small muted\">Couleurs des icônes Objet (pour la Fouille) : ${it('r')} rouge ${it('v')} vert ${it('j')} jaune. ${ordi} ordinateur : la salle peut être utilisée depuis la Salle des serveurs, et le robot activé à distance depuis elle.</p>",

@@ -4,7 +4,7 @@
 const PARC={
 chap:["The frame","Your first turn","Your first combat","Taking Damage and recovering","The rhythm of the game","Tougher enemies","The world","Cities and the end of the game"],
 hors:["Off the path · Setup and game modes","Off the path · Expansions","Off the path · Glossary"],
-ui:{facult:"optional",assez:"Result: {n} out of {t} with no mistake. This step is finished. The lines marked ✗ are worth reviewing; you can try again whenever you like.",court:"Result: {n} out of {t} with no mistake. Look at the lines marked ✗, then try again: you need at least {m} out of {t} to finish this step.",quiz:"Quiz",simRes:"Attack simulator against a Resistant enemy",br:"Good habit",brs:"Good habits",eye:"Chapter {n} of {N} · {c} · step {k} of {m}",pos:"In the game",piege:"Pitfall",ref:"For reference",
+ui:{facult:"optional",assez:"Result: {n} out of {t} with no mistake. This step is finished. The lines marked ✗ are worth reviewing. You can try again whenever you like.",court:"Result: {n} out of {t} with no mistake. Look at the lines marked ✗, then try again: you need at least {m} out of {t} to finish this step.",quiz:"Quiz",simRes:"Attack simulator against a Resistant enemy",br:"Good habit",brs:"Good habits",eye:"Chapter {n} of {N} · {c} · step {k} of {m}",pos:"In the game",piege:"Pitfall",ref:"For reference",
  prog:(n,N)=>n+" of "+N+" chapters completed",
  mini:"Mini-game",minis:"Mini-games",reussi:n=>"solved",plateau:"This case is played on the board below: instructions on the left, cards at the bottom.",
  verifier:"Check",exact:"Exact.",non:"Not quite.",prec:"Previous step",suiv:"Next step",libre:"Start a free game",fin:"End of the path: time to practise."},
@@ -13,11 +13,11 @@ e:{
 "devant-vous":{t:"What you have in front of you",pos:"Before your first turn"},
 "jouer-cartes":{t:"Playing your cards",pos:"Your turn, at any time"},
 "mana-source":{t:"Mana from the Source",pos:"Your turn, at any time",p:[
- ["Two stronger effects this turn: you take two dice from the Source.","Only one Source die per turn; any other mana must come from a Crystal, a token or an effect."]]},
+ ["Two stronger effects this turn: you take two dice from the Source.","Only one Source die per turn. Any other mana must come from a Crystal, a token or an effect."]]},
 "se-deplacer":{t:"Moving and exploring",pos:"Your turn: Movement"},
 "interagir":{t:"Interacting: recruiting at the Village",pos:"Your turn: the action"},
 "le-tour":{t:"The turn, from start to finish",pos:"Your turn: Movement, action, end of turn",p:[
- ["You have 2 Move points left after recruiting: might as well advance one space.","All Movement happens before the action; after it, no more moving."],
+ ["You have 2 Move points left after recruiting: might as well advance one space.","All Movement happens before the action. After it, no more moving."],
  ["You hold 7 cards with a Hand Limit of 5: you should discard 2.","The Hand Limit never forces a discard: with that many cards or more, you simply don't draw."],
  ["Your hand is perfect: you pass your turn without playing anything, to keep it.","Every turn, you must play or discard at least one card."]]},
 "ennemis-errants":{t:"Rampaging enemies: challenging and provoking them",pos:"Your turn: from Movement to the action",r:[
@@ -57,7 +57,7 @@ e:{
 "resistances":{t:"Resistances: attacking",pos:"Combat: phases 1 and 4",p:[
  ["\"Attack 4\" on a red card: that is a Fire Attack.","An \"Attack 4\" with no element named is physical, whatever the card's colour: on a red card, it is still physical."]]},
 "groupe-attaquer":{t:"Several enemies: attacking",pos:"Combat: phases 1 and 4",
- r:["<b>Why group:</b> your Attacks add up against the total of their Armor, and a card is used only once. With Attack 5 and Attack 2 against Armor 4 and 3, two separate attacks fail (2 beats neither Armor), but one grouped attack of 7 matches 4 + 3: both enemies fall. <b>Why split:</b> a group is defeated whole or not at all; on its own, one enemy can fall even if you cannot beat both."],
+ r:["<b>Why group:</b> your Attacks add up against the total of their Armor, and a card is used only once. With Attack 5 and Attack 2 against Armor 4 and 3, two separate attacks fail (2 beats neither Armor), but one grouped attack of 7 matches 4 + 3: both enemies fall. <b>Why split:</b> a group is defeated whole or not at all. On its own, one enemy can fall even if you cannot beat both."],
  p:[
  ["You always target the whole group at once, out of habit.","Before targeting a group, check each enemy's abilities: a single Resistance reduces all your Attacks of that type, and a single Fortified forbids Ranged Attacks in the first phase. Splitting your attacks avoids these penalties."]]},
 "groupe-parer":{t:"Several enemies: blocking, taking Damage",pos:"Combat: phase 2, Block, and phase 3, Damage",p:[
@@ -73,7 +73,7 @@ e:{
 "village-monastere":{t:"Village and Monastery",pos:"Your turn: the action, and outside your turn"},
 "site-aventures":{t:"Entering an adventure site",pos:"Your turn: the action"},
 "antre-donjon":{t:"Monster Den and Dungeon",pos:"Your turn: the action",p:[
- ["Monster Den or Dungeon: a brown monster either way, so the same rules.","In a Dungeon, your Units stay outside and Night rules apply; after a failure, its token is discarded. In a Monster Den, the undefeated enemy stays in place, face up."]]},
+ ["Monster Den or Dungeon: a brown monster either way, so the same rules.","In a Dungeon, your Units stay outside and Night rules apply. After a failure, its token is discarded. In a Monster Den, the undefeated enemy stays in place, face up."]]},
 "ruines-artefacts":{t:"Ruins and Artifacts",pos:"Your turn: the action, then end of turn"},
 "cite-assaut":{t:"Besieging a City",pos:"Your turn: from Movement to the action"},
 "cite-conquise":{t:"In a conquered City",pos:"Your turn: the action, then end of turn"},
@@ -85,13 +85,13 @@ e:{
 },
 q:{
 "passer":{q:"You hold 5 good cards and have nothing useful to do this turn. Can you pass and keep your whole hand?",o:["Yes, you are never forced to play","No: you must play or discard at least one card","Yes, but only by Resting"],a:1,why:"Every turn, you must play or discard at least one card. Even a Rest requires discarding one."},
-"reste":{q:"You have just recruited at the Village: three Move cards played, then Promise for its stronger effect with a Source die. Rage is left in your hand. What do you do at the end of the turn?",o:["I discard the four played cards, keep Rage and draw up to my Limit; the die is rerolled","I discard my whole hand and draw 5 cards","Nothing: the turn ends with the action"],a:0,why:"Played cards go to the discard pile, the others stay in hand, then you draw up to your Hand Limit. The die taken from the Source is rerolled."},
+"reste":{q:"You have just recruited at the Village: three Move cards played, then Promise for its stronger effect with a Source die. Rage is left in your hand. What do you do at the end of the turn?",o:["I discard the four played cards, keep Rage and draw up to my Limit, the die is rerolled","I discard my whole hand and draw 5 cards","Nothing: the turn ends with the action"],a:0,why:"Played cards go to the discard pile, the others stay in hand, then you draw up to your Hand Limit. The die taken from the Source is rerolled."},
 "parade-seuil":{q:"You play Block 4 against an Attack of 4.",o:["The attack is blocked","You are 1 point short: you must exceed the Attack","You take half the Damage"],a:0,why:"Matching the enemy Attack is enough. With Block 3, nothing would have been reduced."},
 "tranches":{q:"Your Hero, Armor 2, takes 5 Damage. How many Wound cards do you receive?",o:["2","3","5"],a:1,why:"One Wound per Armor step, rounded up: 2 + 2 + 1, so 3 Wounds."},
 "soin":{q:"You play a card that gives Healing 2, then attack Orcs without having used those points. What happens to them?",o:["They can be used during the combat","They are lost as soon as the combat starts","They stay available until the end of the turn"],a:1,why:"Unused Healing points are lost as soon as a combat starts, and no Healing can be played during a combat."},
-"resist-7":{q:"One of your Units, Ready and not Wounded, has Armor 4 and Physical Resistance. An unblocked enemy deals 7 physical Damage, and you assign it to this Unit. What happens?",o:["It absorbs 4 Damage without being Wounded; the remaining 3 go to your Hero","It absorbs 4 Damage without being Wounded, then it is Wounded and absorbs the remaining 3: your Hero takes nothing","It is Wounded and absorbs 4 Damage; the remaining 3 go to your Hero"],a:1,why:"Resistant to the attack, it first absorbs its Armor, 4, without being Wounded. 3 Damage remain: it is then Wounded and absorbs its Armor a second time, which covers the 3."},
+"resist-7":{q:"One of your Units, Ready and not Wounded, has Armor 4 and Physical Resistance. An unblocked enemy deals 7 physical Damage, and you assign it to this Unit. What happens?",o:["It absorbs 4 Damage without being Wounded. The remaining 3 go to your Hero","It absorbs 4 Damage without being Wounded, then it is Wounded and absorbs the remaining 3: your Hero takes nothing","It is Wounded and absorbs 4 Damage. The remaining 3 go to your Hero"],a:1,why:"Resistant to the attack, it first absorbs its Armor, 4, without being Wounded. 3 Damage remain: it is then Wounded and absorbs its Armor a second time, which covers the 3."},
 "resist-4":{q:"In another combat, this same Unit, Ready and not Wounded, is assigned a physical attack of 4 Damage. What happens?",o:["It is Wounded and absorbs the 4 Damage","It only absorbs 2 Damage: Resistance halves it","It absorbs the 4 Damage without being Wounded"],a:2,why:"Its Armor of 4 is enough: Resistant to the attack, it absorbs it without being Wounded, and nothing remains. It can't absorb any more during this combat. Halving is what enemy Resistance does to your Attacks."},
-"cite-bonus":{q:"A City is conquered. You placed 2 Shields on it, another player 3: they are the Lord. This turn, you interact in the City and end your turn there. What does it give you?",o:["+1 Influence for this interaction, and nothing else: the other bonuses are the Lord's","+2 Influence for this interaction (1 per Shield), and a Hand Limit of +1 for your end-of-turn draw","+2 Influence for this interaction, and a Hand Limit of +2, like the Lord"],a:1,why:"Each Shield you placed on the City gives you +1 Influence when you interact there: 2 here. Ending your turn in or next to a City where you have a Shield raises your Hand Limit by 1; only the Lord gets +2."},
+"cite-bonus":{q:"A City is conquered. You placed 2 Shields on it, another player 3: they are the Lord. This turn, you interact in the City and end your turn there. What does it give you?",o:["+1 Influence for this interaction, and nothing else: the other bonuses are the Lord's","+2 Influence for this interaction (1 per Shield), and a Hand Limit of +1 for your end-of-turn draw","+2 Influence for this interaction, and a Hand Limit of +2, like the Lord"],a:1,why:"Each Shield you placed on the City gives you +1 Influence when you interact there: 2 here. Ending your turn in or next to a City where you have a Shield raises your Hand Limit by 1. Only the Lord gets +2."},
 "epuisee":{q:"Your Peasants are Spent, but not Wounded. An enemy deals Damage to you.",o:["They can still absorb it","They can do nothing more until the next Round","They absorb it, but are destroyed"],a:0,why:"A Spent Unit can still absorb Damage. Wounded, it could neither act nor absorb."},
 "carte-gagnee":{q:"Level 2: you choose an Advanced Action from the Offer. Where do you put it?",o:["In my discard pile","On top of my Deck","In my hand"],a:1,why:"Any newly gained card goes on top of your Deck."},
 "fin-ordre":{q:"You end your turn on a Mine, after a combat that changes your Level. In what order?",o:["The Mine, then combat rewards, then the Level, then the draw","The draw, then the Level, then the Mine","The Level, then the Mine, then the draw"],a:0,why:"In order: dice rerolled, any Forced Withdrawal, tokens and played cards put away, Mine or Glade, combat rewards, Level, free discard, draw."},
@@ -128,13 +128,13 @@ PARC.cm={titre:"A full combat shown",phases:["Ranged and Siege","Block","Damage"
 PARC.ps={titre:"Over to you: your first turn",
  situation:"You stand on a Plains space, at the edge of an unexplored area. Just behind it lies a Village. This turn, recruit Peasants there (4 Influence). Play your cards, move, act, then end your turn: can you make the right decisions?",
  limites:"What this exercise simplifies: the revealed tile is known in advance, your Reputation is 0, and the Source shows a white, a green and a red die.",
- lieux:["Plains","Village"],alt:"Your space, then two unexplored spaces; once revealed: a Plains and the Village.",
+ lieux:["Plains","Village"],alt:"Your space, then two unexplored spaces. Once revealed: a Plains and the Village.",
  base:"Basic",am:"Stronger",incM:"Sideways: +1 Move",incI:"Sideways: +1 Influence",jouee:"Played",
  explorer:"Reveal the tile (2 points)",allerPlaine:"Enter the Plains",allerVillage:"Enter the Village",
  recruter:"Recruit the {u} (4 Influence)",finir:"End my turn",re:"Start again",
  deja:"Already done.",unDe:"You have already taken a die from the Source this turn: only one die per turn.",pasCouleur:"You need {c} mana, and the Source shows none.",inutile:"{c} gives you nothing for what you are doing this turn.",joue:"{c} played.",
  apres:"Your action is done: no more Movement this turn.",manque:"You need {n} Move points. Play some cards first.",revele:"Tile revealed: a Plains and the Village. +1 Fame (First Reconnaissance).",voisine:"This space is not next to yours.",avance:"You enter the Plains.",auVillage:"You are at the Village.",
- pasVillage:"You must be at the Village to recruit there.",pasInf:"Peasants cost 4 Influence; you have {n}.",recrute:"Peasants recruited: that was your action for the turn.",uneCarte:"Every turn, you must play or discard at least one card.",
+ pasVillage:"You must be at the Village to recruit there.",pasInf:"Peasants cost 4 Influence, you have {n}.",recrute:"Peasants recruited: that was your action for the turn.",uneCarte:"Every turn, you must play or discard at least one card.",
  finQ:"End of the turn: what do you do? Choose everything that applies.",finO:["Reroll the die taken from the Source","Discard the played cards","Keep the unplayed cards in hand","Draw up to 5 cards","Also discard the unplayed cards","Shuffle the discard pile into the Deck"],valider:"Check",
  b:{mvt:"Pay for each move and the exploration with Move points",mana:"Stronger effect: one mana of the card's colour, only one die per turn",inter:"Recruit at the Village with enough Influence",apres:"No Movement after the action",fin:"End of the turn by the rules"},
  reussi:"Solved",aRefaire:"Try again",bravo:"Turn played without a mistake. That is exactly what you will do at the table.",revoir:"Look at the lines marked ✗, then start again: a turn without a mistake completes this step.",voir:"Review the step"};
@@ -151,7 +151,7 @@ PARC.mj={lieux:{plaine:"Plains",foret:"Forest",village:"Village",portail:"Portal
  rep:"Reputation",repV:"+2, so +1 Influence when you interact",nuit:"Night",pasInf:"The Peasants cost 4 Influence. Your cards give {n}, your Reputation adds 1.",
  "m-cartes":{titre:"Enter the Forest",sit:"You stand on a Plains space. The Forest next to it costs 3 Move points. With no mana this turn, enter the Forest with these three cards.",alt:"Two spaces: your Plains, then a Forest that costs 3.",ok:"You are in the Forest. A sideways card is worth 1 point, whatever its text says."},
  "m-mana":{titre:"A stronger effect",sit:"Daytime. You stand on the Portal. The Forest lies behind a Plains space: 2 points, then 3. The Source shows a gold, a red and a blue die. Reach the Forest.",alt:"Three spaces: the Portal, a Plains that costs 2, a Forest that costs 3.",ok:"You are in the Forest. March's stronger effect needed a green mana: the gold die replaced it. Only one die from the Source per turn."},
- "m-explorer":{titre:"Reveal a tile",sit:"You stand on a Plains space, at the edge of an unexplored area. With no mana this turn, reveal the next tile, then enter the Village.",alt:"Your Plains, then two unexplored spaces; once revealed: a Plains and the Village, 2 points each.",ok:"You are in the Village: 2 points to reveal the tile, then the cost of each space."},
+ "m-explorer":{titre:"Reveal a tile",sit:"You stand on a Plains space, at the edge of an unexplored area. With no mana this turn, reveal the next tile, then enter the Village.",alt:"Your Plains, then two unexplored spaces. Once revealed: a Plains and the Village, 2 points each.",ok:"You are in the Village: 2 points to reveal the tile, then the cost of each space."},
  "m-reput":{titre:"Reputation pays",sit:"You are in the Village, with no mana and a poor hand. Your Reputation is at +2: it adds 1 Influence when you interact. Recruit the Peasants (4 Influence).",ok:"Peasants recruited: 3 Influence from your cards, plus 1 from your Reputation. This bonus only counts once per turn."},
  "m-orques":{titre:"Go around the Orcs",sit:"Orc Marauders are camped on the Hills next to you. Moving directly from a space adjacent to them to another space adjacent to them provokes them. With no mana this turn, reach the Village without a combat.",alt:"Four spaces: your Plains, the Orcs' Hills next to it, a Forest (3) and the Village (2) below. The Village touches the Orcs' space, the Forest does not.",ok:"You are in the Village without a combat: the Forest doesn't touch the Orcs' space.",ko:"The Orcs attack and your Movement stops: your Plains and the Village are both adjacent to their space. Start again."},
  "m-nuit":{titre:"The Forest at Night",sit:"It is Night: Forest costs 5 instead of 3. The Source shows a gold, a red and a blue die. Enter the Forest.",alt:"Two spaces: your Plains, then a Forest that costs 5 at Night.",ok:"You are in the Forest: March for 2 points and three sideways cards. At Night, the gold die was no use to you."}};
@@ -160,30 +160,30 @@ c3:{t:"Over to you: your first combat",e:"Bridge Guard",i:"A Bridge Guard (Armor
 c6:{t:"Over to you: reading an enemy",e:["Wild Wolves","Stone Golems"],i:"Two enemies at once. Read their abilities before you play: nothing will be whispered to you. Defeat them both, without a Wound.",k:"You took {n} Wound(s). Read each enemy's abilities again, then start again."},
 c4:{t:"Over to you: taking Damage and recovering",i:"A combat that goes wrong, then the turns that follow: five situations: can you make the right decisions?",bravo:"Five decisions, no mistake: you know how to take Damage and recover.",
  b:{blessures:["Turning Damage into Wounds","encaisser"],unite:["What a Wounded Unit can still do","unites-activer"],repos:["Standard Rest","se-reposer"],clairiere:["The Magical Glade","se-soigner"],soin:["Healing a Unit","se-soigner"]},
- pas:[{k:"blessures",q:"Brutes deal you 8 unblocked Damage. Your Peasants (Armor 3) take it first; your Hero has Armor 2. How many Wounds for your Hero?",o:[["3",1,"8 − 3 = 5 Damage left: three steps of Armor 2, the last one incomplete."],["5",0,"Armor is not subtracted: each step of 2 Damage, even incomplete, gives a Wound. 5 left makes 3 Wounds."],["2",0,"5 Damage are left after the Peasants: three steps of Armor 2."]]},
+ pas:[{k:"blessures",q:"Brutes deal you 8 unblocked Damage. Your Peasants (Armor 3) take it first. Your Hero has Armor 2. How many Wounds for your Hero?",o:[["3",1,"8 − 3 = 5 Damage left: three steps of Armor 2, the last one incomplete."],["5",0,"Armor is not subtracted: each step of 2 Damage, even incomplete, gives a Wound. 5 left makes 3 Wounds."],["2",0,"5 Damage are left after the Peasants: three steps of Armor 2."]]},
   {k:"unite",q:"On the next turn, another enemy attacks you. Can your Peasants, Wounded in the previous combat, absorb Damage?",o:[["No: a Wounded Unit can neither act nor absorb",1,"They must be healed first."],["Yes: they are still Ready",0,"Ready or Spent makes no difference: Wounded, a Unit can neither act nor absorb."],["Yes, once per Round",0,"A Wounded Unit can neither act nor absorb."]]},
   {k:"repos",q:"Your hand: March, Rage and 3 Wounds. You Rest. What do you discard?",o:[["One non-Wound card and the 3 Wounds",1,"That is a Standard Rest: one normal card and as many Wounds as you like."],["A single Wound",0,"That is Slow Recovery, when your hand holds only Wounds."],["Only the 3 Wounds",0,"A Standard Rest also requires discarding one non-Wound card."]]},
   {k:"clairiere",q:"You end this Rest turn on a Magical Glade. A Wound is in your discard pile.",o:[["The Glade removes a Wound from your hand or discard pile",1,"It is an end-of-turn step, not Healing: it works even on a Rest turn."],["Nothing: you cannot heal while Resting",0,"The Glade is not Healing: it acts at the end of the turn, Rest or not."],["It also heals your Peasants",0,"The Glade never helps Units."]]},
   {k:"soin",q:"You play Healing 2. Your Peasants (level 1) have a Wound, and you have a Wound in hand. What can you heal?",o:[["Both: 1 point for your hand, 1 point for the Peasants",1,"Healing a Unit costs as many points as its level: 1 for Peasants."],["Only your hand",0,"One point is enough for level 1 Peasants."],["Only the Peasants, for 2 points",0,"A Unit costs as many points as its level, here 1."]]}]},
 c5:{t:"Over to you: a whole Round",i:"From the end of a turn until Night falls: five moments, in the order of the game.",bravo:"Round played through without a mistake.",
  b:{cristaux:["Crystals: three per colour at most","jetons-cristaux"],niveau:["Levelling up","niveaux"],manche:["Empty Deck and end of the Round","fin-de-manche"],nuit:["What Night changes","nuit"]},
- pas:[{k:"cristaux",q:"You end your turn on a green Crystal Mine. You already have 3 green Crystals.",o:[["You receive nothing",1,"Three per colour at most; an extra Crystal from a Mine is lost."],["You receive a green mana token",0,"That is for an extra Crystal gained from an effect. A Mine's is lost."],["You receive a fourth Crystal",0,"Three Crystals per colour at most."]]},
-  {k:"niveau",q:"That same turn, your Fame crossed the Level 2 line. When, and what do you receive?",o:[["At the end of the turn: a Skill and an Advanced Action, which goes on top of your Deck",1,"The Level changes at the end of the turn; any gained card goes on top of the Deck."],["Straight away: an Advanced Action in your hand",0,"The Level only changes at the end of the turn, and the card goes on top of the Deck."],["Next Round: a Command token",0,"Command tokens come at odd Levels; and the Level changes at the end of the turn."]]},
-  {k:"manche",q:"At the start of your next turn, your Deck is empty; you have 2 cards left in hand.",o:[["You choose: play a turn, or announce the end of the Round",1,"The announcement is only mandatory if your hand is empty too."],["You shuffle your discard pile to draw",0,"The discard pile is never reshuffled during a Round."],["You must announce the end of the Round",0,"Only if your hand is empty too."]]},
-  {k:"manche",q:"You announce the end of the Round.",o:[["You don't play; each other player plays one last turn",1,"The announcement replaces your whole turn, end of turn included."],["You play your turn, then everyone plays one last turn",0,"The announcement replaces your turn."],["The Round stops at once for everyone",0,"Each other player still plays one last turn."]]},
+ pas:[{k:"cristaux",q:"You end your turn on a green Crystal Mine. You already have 3 green Crystals.",o:[["You receive nothing",1,"Three per colour at most. An extra Crystal from a Mine is lost."],["You receive a green mana token",0,"That is for an extra Crystal gained from an effect. A Mine's is lost."],["You receive a fourth Crystal",0,"Three Crystals per colour at most."]]},
+  {k:"niveau",q:"That same turn, your Fame crossed the Level 2 line. When, and what do you receive?",o:[["At the end of the turn: a Skill and an Advanced Action, which goes on top of your Deck",1,"The Level changes at the end of the turn. Any gained card goes on top of the Deck."],["Straight away: an Advanced Action in your hand",0,"The Level only changes at the end of the turn, and the card goes on top of the Deck."],["Next Round: a Command token",0,"Command tokens come at odd Levels. And the Level changes at the end of the turn."]]},
+  {k:"manche",q:"At the start of your next turn, your Deck is empty. You have 2 cards left in hand.",o:[["You choose: play a turn, or announce the end of the Round",1,"The announcement is only mandatory if your hand is empty too."],["You shuffle your discard pile to draw",0,"The discard pile is never reshuffled during a Round."],["You must announce the end of the Round",0,"Only if your hand is empty too."]]},
+  {k:"manche",q:"You announce the end of the Round.",o:[["You don't play, each other player plays one last turn",1,"The announcement replaces your whole turn, end of turn included."],["You play your turn, then everyone plays one last turn",0,"The announcement replaces your turn."],["The Round stops at once for everyone",0,"Each other player still plays one last turn."]]},
   {k:"nuit",q:"Night begins. You want to enter a Forest, then pay for a green card's stronger effect with the gold die from the Source. Terrain costs: Forest costs 3 by Day, 5 at Night.",o:[["The Forest costs 5, and the gold die is useless",1,"At Night, Forest costs 5 instead of 3, and gold can't be used."],["The Forest costs 3, and gold replaces green",0,"At Night, Forest costs 5, and gold is no longer usable."],["The Forest costs 5, and gold replaces green",0,"At Night, gold can't be used, wherever it comes from."]]}]},
 c7:{t:"Over to you: on the map",i:"A Keep, a Mage Tower, a Dungeon, a Monster Den: five moments on the map.",bravo:"Five places, no mistake.",
  b:{assaut:["Assaulting a Keep","assaut"],sort:["Paying for a Spell's stronger effect","lancer-sort"],aventure:["Dungeon and Monster Den","antre-donjon"]},
  pas:[{k:"assaut",q:"You enter an unconquered Keep. The garrison token doesn't show the Fortified ability. In phase 1, does your Ranged Attack 4 reach its Armor 3?",o:[["No: defenders of a fortified site are always Fortified, only Siege counts",1,"Keep that Attack for phase 4."],["Yes: 4 against 3",0,"Defenders of a fortified site are always Fortified: in phase 1, only Siege hits them."],["Yes, but halved",0,"It doesn't count at all in phase 1: only Siege hits a Fortified enemy."]]},
   {k:"assaut",q:"You conquer the Keep. Can you recruit there this turn?",o:[["No: your action for the turn was the combat",1,"Come back and interact on a later turn."],["Yes, it is yours",0,"One action per turn, and it was the combat."],["Yes, by losing 1 more Reputation",0,"One action per turn, and it was the combat."]]},
-  {k:"sort",q:"It is Night. You want a red Spell's stronger effect. You have a red Crystal; the Source shows a black die.",o:[["It is possible: the Crystal pays the red, the die pays the black",1,"Only one Source die, and the rest comes from a Crystal."],["It is impossible: you would need two dice",0,"The Crystal provides the red; the Source die, the black."],["It is impossible at Night",0,"On the contrary: a Spell's stronger effect is only possible at Night, or in a Dungeon."]]},
+  {k:"sort",q:"It is Night. You want a red Spell's stronger effect. You have a red Crystal. The Source shows a black die.",o:[["It is possible: the Crystal pays the red, the die pays the black",1,"Only one Source die, and the rest comes from a Crystal."],["It is impossible: you would need two dice",0,"The Crystal provides the red. The Source die, the black."],["It is impossible at Night",0,"On the contrary: a Spell's stronger effect is only possible at Night, or in a Dungeon."]]},
   {k:"aventure",q:"In broad Day, you enter a Dungeon with your Ready Peasants.",o:[["Your Peasants stay outside, and Night rules apply",1,"In a Dungeon, no Units and no gold mana."],["Your Peasants can absorb Damage, but not act",0,"They stay outside: no ability, no Damage."],["Nothing special: it is Day",0,"In a Dungeon, Night rules apply even by Day, and your Units stay outside."]]},
   {k:"aventure",q:"Another day, you fail against a Monster Den's monster.",o:[["It stays in place, face up",1,"The next Hero who enters will face the same monster."],["Its token is discarded",0,"That is the Dungeon."],["It becomes a rampaging enemy",0,"It stays in the Monster Den, face up."]]}]},
 c8:{t:"Over to you: taking a City",i:"From an assault on the White City to its bonuses: four moments.",bravo:"City taken without a mistake.",
  b:{assaut:["Assaulting a City","cite-assaut"],boucliers:["Shields and City Lord","cite-assaut"],cite:["A conquered City's bonuses","cite-conquise"]},
  pas:[{k:"assaut",q:"You enter an unconquered White City. A defender has Armor 4. What Attack do you need, and can it be hit with Ranged Attacks in phase 1?",o:[["5, and not at Range: it is Fortified",1,"The White City adds 1 Armor, and City defenders are Fortified."],["4, and at Range if you like",0,"The White City adds 1 Armor, and its defenders are Fortified."],["5, and at Range if you like",0,"City defenders are Fortified: in phase 1, only Siege hits them."]]},
-  {k:"boucliers",q:"You defeat 2 of the 3 defenders.",o:[["You place 2 Shields on the City card; it is not conquered",1,"All defenders must be defeated, and those you beat don't come back."],["The City is yours",0,"All its defenders must be defeated."],["Nothing is gained: the defeated defenders will come back",0,"They don't come back, and your 2 Shields stay on the City card."]]},
-  {k:"boucliers",q:"Another player defeats the last defender and places 1 Shield.",o:[["You are the City Lord: 2 Shields against 1",1,"The Lord is the player with the most Shields; on a tie, whoever placed first."],["They are the Lord: they conquered the City",0,"Only the number of Shields counts."],["Nobody is the Lord",0,"The player with the most Shields is the Lord."]]},
+  {k:"boucliers",q:"You defeat 2 of the 3 defenders.",o:[["You place 2 Shields on the City card, it is not conquered",1,"All defenders must be defeated, and those you beat don't come back."],["The City is yours",0,"All its defenders must be defeated."],["Nothing is gained: the defeated defenders will come back",0,"They don't come back, and your 2 Shields stay on the City card."]]},
+  {k:"boucliers",q:"Another player defeats the last defender and places 1 Shield.",o:[["You are the City Lord: 2 Shields against 1",1,"The Lord is the player with the most Shields. On a tie, whoever placed first."],["They are the Lord: they conquered the City",0,"Only the number of Shields counts."],["Nobody is the Lord",0,"The player with the most Shields is the Lord."]]},
   {k:"cite",q:"You end your turn next to this City. Your Hand Limit is 5, and a Keep of yours is adjacent too. Up to how many cards do you draw?",o:[["7: +2 for the Lord, not added to the Keep's bonus",1,"You keep the better of the two bonuses."],["8: +2 and +1",0,"The two bonuses don't add up: you keep the better one."],["6",0,"The Lord of a City where they placed a Shield gets +2."]]}]}};
 /* ---------- lot 4 (01/12/2026): final test, entry challenges, "Have you played this game before?", return, stopping points ---------- */
 PARC.hors.push("Have you played this game before?");
@@ -200,15 +200,15 @@ PARC.l4={
  pause:"End of the chapter \"{c}\". This is a good place to stop: a night's rest helps you remember what you learned today.",
  jouer:"You know how to play. Set up a first game of First Reconnaissance in the coming days: the table is where it all falls into place.",
  rv:{t:"Welcome back. Three questions on what you have already seen, before you carry on.",passer:"Skip"},
- ep:{t:"Final test: a Round, unaided",i:"Ten situations of a First Reconnaissance Round, from the first step to the first evening: can you make the right decisions? The reference sheet is allowed, as at the table.",bravo:"Full Round without a mistake. You know how to play: all you need is the box.",finiT:"Test over",fini:"The path is complete: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.",
+ ep:{t:"Final test: a Round, unaided",i:"Ten situations of a First Reconnaissance Round, from the first step to the first evening: can you make the right decisions? The reference sheet is allowed, as at the table.",bravo:"Full Round without a mistake. You know how to play: all you need is the box.",finiT:"Test over",fini:"The path is complete: you can play. Each line marked ✗ opens the step to review. You can take the test again whenever you like.",
   b:{errants:["Rampaging enemies","ennemis-errants"],mvt:["Moving and exploring","se-deplacer"],parer:["Blocking: all or nothing","parer"],unite:["A Unit takes the Damage","unite-encaisse"],attaquer:["Attacking in phase 4","attaquer"],apres:["After the combat","apres-combat"],fin:["The end of the turn","fin-du-tour"],repos:["Resting","se-reposer"],manche:["The end of the Round","fin-de-manche"],nuit:["What Night changes","nuit"]},
   pas:[{k:"errants",q:"You set off from the Portal. The shortest path goes from one space next to Orc Marauders to another space next to them.",o:[["They attack, and your Movement stops",1,"Moving from one space next to them to another space next to them provokes them."],["Nothing, as long as you don't enter their space",0,"Moving along their space is enough to provoke them."],["They attack, but you finish your Movement first",0,"The combat starts at once: your Movement stops."]]},
-   {k:"mvt",q:"You take the detour. You are now at the edge of an unexplored area, with 2 Move points.",o:[["You reveal the tile from your space: exploring costs 2 points",1,"Revealing a tile costs 2 from an adjacent space; you freely alternate moving and exploring."],["Impossible: revealing a tile takes 3 points",0,"Revealing a tile costs 2 points."],["Impossible: you must first enter the unexplored area",0,"You reveal the tile from a space next to where it goes."]]},
+   {k:"mvt",q:"You take the detour. You are now at the edge of an unexplored area, with 2 Move points.",o:[["You reveal the tile from your space: exploring costs 2 points",1,"Revealing a tile costs 2 from an adjacent space. You freely alternate moving and exploring."],["Impossible: revealing a tile takes 3 points",0,"Revealing a tile costs 2 points."],["Impossible: you must first enter the unexplored area",0,"You reveal the tile from a space next to where it goes."]]},
    {k:"parer",q:"A turn later, you challenge Orcs: Armor 4, Attack 5. You gather Block 4.",o:[["The Block fails: you take 5 Damage",1,"All or nothing: you needed at least 5."],["You only take 1 Damage",0,"A Block that is too weak reduces nothing."],["The attack is blocked: close enough",0,"You must match or exceed the Attack."]]},
    {k:"unite",q:"Those 5 Damage: your Guardsmen (Armor 5) are Ready, your Hero has Armor 2.",o:[["Your Guardsmen absorb it all and become Wounded",1,"An assigned Unit becomes Wounded and absorbs as much Damage as its Armor: 5."],["Your Guardsmen absorb it all without being Wounded",0,"Without a Resistance, a Unit that absorbs Damage becomes Wounded."],["Your Hero takes 3 Wounds, the Guardsmen can't help",0,"A Ready Unit can absorb Damage instead of the Hero."]]},
    {k:"attaquer",q:"Phase 4. You still have a Ranged Attack 2 you didn't play in phase 1, and Rage for Attack 2. The Orcs have Armor 4.",o:[["Defeated: in phase 4, all your Attacks count, 2 + 2 = 4",1,"Ranged Attacks still available count in phase 4."],["No: a Ranged Attack only counts in phase 1",0,"In phase 4, all your Attacks count, Ranged ones included."],["No: you need 4 on a single card",0,"A single attack, but made of as many cards as you like."]]},
    {k:"apres",q:"The Orcs are defeated. Their Fame takes you over a line of the track.",o:[["Fame is scored at once, you stay on your space, and the Level changes at the end of the turn",1,"Defeating a rampaging enemy does not move you onto its space."],["You take their space and level up at once",0,"You stay where you are, and the Level only changes at the end of the turn."],["Fame is scored at the end of the Round",0,"An enemy's Fame is scored at once."]]},
-   {k:"fin",q:"Another turn: you end it on a blue Mine. You played some cards and have some left in hand, fewer than your Hand Limit.",o:[["A blue Crystal, the played cards to the discard pile, then you draw up to your Limit",1,"The Mine comes before the draw; you draw up to your Limit."],["You draw up to your Limit, then the Crystal",0,"You draw up to your Limit, after the Mine's effect."],["You discard your whole hand and draw a fresh hand",0,"Only played cards go to the discard pile."]]},
+   {k:"fin",q:"Another turn: you end it on a blue Mine. You played some cards and have some left in hand, fewer than your Hand Limit.",o:[["A blue Crystal, the played cards to the discard pile, then you draw up to your Limit",1,"The Mine comes before the draw. You draw up to your Limit."],["You draw up to your Limit, then the Crystal",0,"You draw up to your Limit, after the Mine's effect."],["You discard your whole hand and draw a fresh hand",0,"Only played cards go to the discard pile."]]},
    {k:"repos",q:"Next turn, no enemy in sight. Your hand: 2 Wounds and 3 other cards. You Rest.",o:[["You discard one non-Wound card, and the 2 Wounds if you like",1,"That is a Standard Rest."],["You discard a single Wound",0,"That is Slow Recovery, with a hand of Wounds only."],["You remove the 2 Wounds from the game",0,"They go to your discard pile and will come back."]]},
    {k:"manche",q:"Later, at the start of your turn: empty Deck, and no cards left in hand.",o:[["You must announce the end of the Round",1,"Empty deck and empty hand: the announcement is mandatory."],["You choose: play or announce",0,"The choice only exists if you still have cards in hand."],["You shuffle your discard pile",0,"Never before the end of the Round."]]},
    {k:"nuit",q:"Night falls. A Desert lies between you and an unconquered Mage Tower. Terrain costs: Desert costs 5 by Day, 3 at Night.",o:[["The Desert costs 3, and the Tower's garrison stays hidden until the assault",1,"At Night, Desert costs 3 instead of 5, and garrisons are no longer revealed by simply being adjacent."],["The Desert costs 5, and the garrison is revealed when you arrive next to it",0,"At Night it is the reverse: 3 for the Desert, garrison hidden."],["The Desert costs 3, and the garrison is revealed when you arrive next to it",0,"At Night, the garrison stays hidden until the assault."]]}]}};
@@ -235,13 +235,13 @@ PARC.rap={
 "One mana of any color"
 ],
 "a": 0,
-"w": "The top effect is free; the bottom one, the stronger effect, costs one mana of the card's color."
+"w": "The top effect is free. The bottom one, the stronger effect, costs one mana of the card's color."
 },
 "se-deplacer": {
 "de": "devant-vous",
 "q": "Are gold and black among the four basic mana colors?",
 "o": [
-"No: they are the two special colors; the basic ones are red, blue, white and green",
+"No: they are the two special colors. The basic ones are red, blue, white and green",
 "Yes, both of them",
 "Gold is, black isn't"
 ],
@@ -313,7 +313,7 @@ PARC.rap={
 "Yes, by paying 2 more Movement points"
 ],
 "a": 0,
-"w": "An adventure site can be ignored; a rampaging enemy's space cannot."
+"w": "An adventure site can be ignored. A rampaging enemy's space cannot."
 },
 "encaisser": {
 "de": "ennemis-errants",
@@ -456,7 +456,7 @@ PARC.rap={
 "Only instead of the Source die"
 ],
 "a": 0,
-"w": "A Crystal turns back into pure mana whenever you decide; the reverse needs an effect."
+"w": "A Crystal turns back into pure mana whenever you decide. The reverse needs an effect."
 },
 "nouvelle-manche": {
 "de": "niveaux",
@@ -533,7 +533,7 @@ PARC.rap={
 "It can't be blocked"
 ],
 "a": 0,
-"w": "Swift doubles the Attack for Blocking; Brutal doubles it for Damage."
+"w": "Swift doubles the Attack for Blocking. Brutal doubles it for Damage."
 },
 "groupe-attaquer": {
 "de": "toxique",
@@ -544,7 +544,7 @@ PARC.rap={
 "You skip your next turn"
 ],
 "a": 0,
-"w": "Paralyze: a Hero who takes its Damage discards all their other cards; a Unit that would be Wounded is destroyed."
+"w": "Paralyze: a Hero who takes its Damage discards all their other cards. A Unit that would be Wounded is destroyed."
 },
 "groupe-parer": {
 "de": "feu-glace",
@@ -555,7 +555,7 @@ PARC.rap={
 "Any Block"
 ],
 "a": 0,
-"w": "Against Cold Fire, only Cold Fire is efficient; other Blocks are added up then halved."
+"w": "Against Cold Fire, only Cold Fire is efficient. Other Blocks are added up then halved."
 },
 "ennemi-seul": {
 "de": "resistances",
@@ -592,9 +592,9 @@ PARC.rap={
 },
 "lancer-sort": {
 "de": "groupe-attaquer",
-"q": "You target two enemies together; one is Fortified. In the first phase, does your Ranged Attack work against the group?",
+"q": "You target two enemies together, one is Fortified. In the first phase, does your Ranged Attack work against the group?",
 "o": [
-"No: a single Fortified enemy forbids it; split your attacks",
+"No: a single Fortified enemy forbids it, split your attacks",
 "Yes, against both",
 "Yes, but halved"
 ],

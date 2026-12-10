@@ -314,7 +314,7 @@ async function endTurn(rest){
   const near=S.keepOwned&&(S.hero==='5,-1'||adj(S.hero,'5,-1'));
   const lim=S.handLimit+(near?1:0);if(S.hand.length<lim)draw(lim-S.hand.length);
   S.acted=S.moved=S.playedAny=S.repApplied=false;S.turn++;
-  say('New turn. You refill your hand to '+lim+' cards'+(near?' (+1 thanks to your keep)':'')+(S.deck.length?'.':' ; your deck is empty.'));
+  say('New turn. You refill your hand to '+lim+' cards'+(near?' (+1 thanks to your keep)':'')+(S.deck.length?'.':'. Your deck is empty.'));
   if(MAP[S.hero].site==='clairiere'){S.tokens.push(S.day?'gold':'black');say('The Glade offers you a mana token '+(S.day?'or.':'black (only useful for the stronger effect of Spells).'),'good')}
   if(!S.deck.length&&!S.hand.length)return endRound();
   render()}
@@ -391,7 +391,7 @@ function renderSide(){let s='';const c=S.combat;
     if(c.phase===2)s+=`<p>Remaining damage: <b>${c.dmg}</b>${e.ab.includes('Brutal')?' (Brutal: doubled)':''}. Click a Unit to have it absorb as much as its Armor, or let your hero take it: ${Math.ceil(c.dmg/S.armor)} Wound(s) with Armor ${S.armor}.</p>
       <div class="row"><button class="primary" data-cb="take">The hero takes</button></div>`;
     if(c.phase===3)s+=`<p>All your Attacks count. You must reach the Armor all at once.${e.res.length?' Physical resistance: your physical attacks are halved.':''}</p><div class="pools"><span class="pool on">Attack <b>${at}</b> / ${e.armor}</span></div>
-      <div class="row"><button class="primary" data-cb="attack" ${at>=e.armor?'':'disabled'}>Attack</button><button data-cb="flee">Break off the combat</button></div>${at<e.armor?`<p class="why">"Attack" stays greyed out as long as you are missing ${e.armor-at} point${e.armor-at>1?'s':''} : you must reach the Armor all at once. Play Attack cards; any sideways card adds 1.</p>`:''}`;
+      <div class="row"><button class="primary" data-cb="attack" ${at>=e.armor?'':'disabled'}>Attack</button><button data-cb="flee">Break off the combat</button></div>${at<e.armor?`<p class="why">"Attack" stays greyed out as long as you are missing ${e.armor-at} point${e.armor-at>1?'s':''} : you must reach the Armor all at once. Play Attack cards, any sideways card adds 1.</p>`:''}`;
   }else{
     const h=MAP[S.hero];s+=`<h2>Your hero</h2><div class="pools"><span class="pool ${S.move?'on':''}">Move <b>${S.move}</b></span><span class="pool ${S.influence?'on':''}">Influence <b>${S.influence}</b></span>${S.heal?`<span class="pool on">Healing <b>${S.heal}</b></span>`:''}</div>`;
     s+=`<div class="sub">On this space</div><p>${TER[h.t][0]}. ${h.site?SITE[h.site]:'Nothing special here.'}</p>`;

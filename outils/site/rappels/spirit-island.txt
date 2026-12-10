@@ -139,12 +139,12 @@ Q: Ravage dans une terre avec un seul Explorateur et un Dahan. Que se passe-t-il
 + 1 Dégât : pas de Désolation, le Dahan est seulement blessé
 - 1 Désolation, et le Dahan est détruit
 - Rien : un Explorateur seul ne ravage pas
-W: Il faut 2 Dégâts pour une Désolation et 2 pour détruire un Dahan ; 1 Dégât blesse seulement le Dahan.
+W: Il faut 2 Dégâts pour une Désolation et 2 pour détruire un Dahan. 1 Dégât blesse seulement le Dahan.
 q: Ravage in a land with a single Explorer and one Dahan. What happens, before fighting back?
 + 1 Damage: no Blight, the Dahan is just Damaged
 - 1 Blight, and the Dahan is destroyed
 - Nothing: a lone Explorer does not Ravage
-w: It takes 2 Damage for a Blight and 2 to destroy a Dahan; 1 Damage only Damages the Dahan.
+w: It takes 2 Damage for a Blight and 2 to destroy a Dahan. 1 Damage only Damages the Dahan.
 
 @ degats | desolation
 Q: Les Désolations posées sur l'île à la mise en place détruisent-elles de la Présence ?
@@ -187,12 +187,12 @@ Q: Deux Pouvoirs infligent chacun 1 Dégât au même Village, dans le même tour
 + Il est détruit : les Dégâts s'additionnent dans le tour
 - Il reste blessé : chaque Pouvoir compte à part
 - Il est détruit au tour suivant
-W: Les Dégâts de plusieurs Pouvoirs s'additionnent dans le même tour ; un Village a 2 de Santé.
+W: Les Dégâts de plusieurs Pouvoirs s'additionnent dans le même tour. Un Village a 2 de Santé.
 q: Two Powers each deal 1 Damage to the same Town, in the same turn. What happens to it?
 + It is destroyed: Damage adds up within the turn
 - It stays Damaged: each Power counts separately
 - It is destroyed next turn
-w: Damage from several Powers adds up within a turn; a Town has 2 Health.
+w: Damage from several Powers adds up within a turn. A Town has 2 Health.
 
 @ principes | defense
 Q: Une terre reçoit Défense 2, puis Défense 3 d'un autre Pouvoir. Quelle Défense a-t-elle ?
@@ -235,12 +235,12 @@ Q: Vous avez 2 Présences dans le Désert 7. Est-ce un Site Sacré ?
 + Oui : un Site Sacré est une terre avec au moins deux de vos Présences
 - Non : seuls les Marais peuvent être des Sites Sacrés
 - Non : il en faut trois
-W: Un Site Sacré est une terre où vous avez au moins deux Présences ; pour la Rivière, une seule suffit dans un Marais.
+W: Un Site Sacré est une terre où vous avez au moins deux Présences. Pour la Rivière, une seule suffit dans un Marais.
 q: You have 2 Presence in Sands 7. Is it a Sacred Site?
 + Yes: a Sacred Site is a land with at least two of your Presence
 - No: only Wetlands can be Sacred Sites
 - No: it takes three
-w: A Sacred Site is a land where you have at least two Presence; for the River, one is enough in a Wetland.
+w: A Sacred Site is a land where you have at least two Presence. For the River, one is enough in a Wetland.
 
 @ inne | cartes-peur
 Q: Vous avez gagné deux cartes Peur ce tour. Dans quel ordre les résolvez-vous ?

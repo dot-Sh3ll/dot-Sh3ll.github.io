@@ -19,7 +19,7 @@ const LABS={};
 /* --- mise en place --- */
 LABS.setup={html:()=>`<div class="lab"><h3>Mini-jeu : la mise en place de votre table</h3><p class="hint">Choisissez le nombre de joueurs.</p>${seg('su-n',[2,3,4,5],4)}<div class="tw" id="su-out" style="margin-top:12px"></div></div>`,
 init(r){const go=()=>{const n=segVal(r,'su-n');const D={
- 2:{co:3,pl:'Gouverneur : Fruits ; autre joueur : Maïs',vp:65,qu:'5 (on en retire 3)',vis:3,ro:'7 (un seul Aventurier)',sh:'4 et 6',reg:2,sup:40,ba:'1 de chaque bâtiment beige, 2 de chaque bâtiment industriel',ex:'Retirez 3 tuiles de chaque type de Terrain (Maïs, Fruits, Sucre, Tabac, Café, Carrière) et 2 barils de chaque marchandise.'},
+ 2:{co:3,pl:'Gouverneur : Fruits, autre joueur : Maïs',vp:65,qu:'5 (on en retire 3)',vis:3,ro:'7 (un seul Aventurier)',sh:'4 et 6',reg:2,sup:40,ba:'1 de chaque bâtiment beige, 2 de chaque bâtiment industriel',ex:'Retirez 3 tuiles de chaque type de Terrain (Maïs, Fruits, Sucre, Tabac, Café, Carrière) et 2 barils de chaque marchandise.'},
  3:{co:2,pl:'Fruits, Fruits, Maïs',vp:75,qu:8,vis:4,ro:'6 (sans Aventurier)',sh:'4, 5 et 6',reg:3,sup:55,ba:'Les 49 bâtiments'},
  4:{co:3,pl:'Fruits, Fruits, Maïs, Maïs',vp:100,qu:8,vis:5,ro:'7 (un seul Aventurier)',sh:'5, 6 et 7',reg:4,sup:75,ba:'Les 49 bâtiments'},
  5:{co:4,pl:'Fruits, Fruits, Fruits, Maïs, Maïs',vp:126,qu:8,vis:6,ro:'8 (les deux Aventuriers)',sh:'6, 7 et 8',reg:5,sup:95,ba:'Les 49 bâtiments'}}[n];
@@ -163,4 +163,4 @@ LABS.endsim={html:()=>`<div class="lab"><h3>Mini-jeu : la fin est-elle déclench
 <label class="f">Cases Ville remplies (le plus avancé)${numIn('en-c',11,0,12)}</label><label class="f">Jetons PV restants${numIn('en-v',3,0,126)}</label></div><div class="out" id="en-o"></div></div>`,
 init(r){const go=()=>{const n=num(r,'en-n'),s=num(r,'en-s'),w=Math.max(n,num(r,'en-w')),c=num(r,'en-c'),v=num(r,'en-v'),why=[];
  if(s<w)why.push(`la réserve (${s}) ne suffit pas à remplir le Registre (${w})`);if(c>=12)why.push('un joueur a rempli ses 12 cases Ville');if(v<=0)why.push('le dernier jeton PV a été pris');
- const o=$('#en-o',r);o.className='out '+(why.length?'bad':'ok');o.innerHTML=why.length?`<b>Fin déclenchée</b> : ${why.join(' ; ')}. On termine le tour en cours, puis on compte.`:'La partie continue.'};$$('input',r).forEach(i=>i.oninput=go);go()}};
+ const o=$('#en-o',r);o.className='out '+(why.length?'bad':'ok');o.innerHTML=why.length?`<b>Fin déclenchée</b> : ${why.join(', ')}. On termine le tour en cours, puis on compte.`:'La partie continue.'};$$('input',r).forEach(i=>i.oninput=go);go()}};

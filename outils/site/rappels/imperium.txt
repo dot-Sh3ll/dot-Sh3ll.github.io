@@ -319,12 +319,12 @@ Q: Solstice. Un de vos effets Solstice ne vous arrange pas, et son texte ne cont
 + Non : il est obligatoire, à résoudre autant que possible
 - Oui : vous choisissez quels effets Solstice résoudre
 - Oui, si vous n'êtes pas le premier joueur
-W: Vous résolvez tous vos effets Solstice. Ils sont obligatoires, autant que possible, sauf mention « pouvez » ; vous ne décidez que de leur ordre.
+W: Vous résolvez tous vos effets Solstice. Ils sont obligatoires, autant que possible, sauf mention « pouvez ». Vous ne décidez que de leur ordre.
 q: Solstice. One of your Solstice effects doesn't suit you, and its text does not say "may". Can you skip it?
 + No: it is mandatory, resolved as much as possible
 - Yes: you choose which Solstice effects to resolve
 - Yes, if you are not the first player
-w: You resolve all your Solstice effects. They are mandatory, as much as possible, unless they say "may"; you only decide their order.
+w: You resolve all your Solstice effects. They are mandatory, as much as possible, unless they say "may". You only decide their order.
 
 @ manche-seule | familles
 Q: Une de vos cartes en jeu porte un effet Solstice. Que devez-vous faire pour qu'il agisse ?

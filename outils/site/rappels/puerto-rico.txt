@@ -6,12 +6,12 @@ Q: Vous choisissez le Producteur. Les autres joueurs produisent-ils aussi ?
 + Oui : tout le monde fait l'action, vous seul avez le privilège
 - Non : seul celui qui choisit agit
 - Seulement ceux qui ont un bâtiment industriel
-W: Tout le monde fait l'action du personnage choisi ; seul celui qui l'a choisi profite de son privilège.
+W: Tout le monde fait l'action du personnage choisi. Seul celui qui l'a choisi profite de son privilège.
 q: You choose the Craftsman. Do the other players produce too?
 + Yes: everyone performs the action, only you get the advantage
 - No: only the player who chose acts
 - Only those with a Production Building
-w: Everyone performs the chosen role's action; only the player who chose it gets its advantage.
+w: Everyone performs the chosen role's action. Only the player who chose it gets its advantage.
 
 @ paysan | domaine
 Q: Sur votre plateau Domaine, où vont vos plantations, et où vont vos bâtiments ?
@@ -27,12 +27,12 @@ w: 12 Countryside spaces at the top, 12 City spaces at the bottom. The Portrait 
 
 @ recruteur | tour
 Q: À votre tour de choisir, aucun personnage ne vous intéresse. Pouvez-vous ne rien choisir ?
-+ Non : choisir est obligatoire ; c'est faire l'action qui est facultatif (sauf pour le Capitaine)
++ Non : choisir est obligatoire, c'est faire l'action qui est facultatif (sauf pour le Capitaine)
 - Oui, vous passez
 - Oui, et vous prenez 1 Peso
 W: Choisir un personnage est obligatoire. Qui ne peut pas ou ne veut pas agir est simplement sauté, sauf au Capitaine.
 q: It's your turn to choose, and no role interests you. Can you choose nothing?
-+ No: choosing is mandatory; performing the action is optional (except for the Captain)
++ No: choosing is mandatory, performing the action is optional (except for the Captain)
 - Yes, you pass
 - Yes, and you take 1 coin
 w: Choosing a role is mandatory. Anyone who can't or won't act is simply skipped, except with the Captain.
@@ -150,36 +150,36 @@ Q: Vous voulez un grand bâtiment, mais vos cases Ville libres ne sont pas adjac
 + Oui : on peut les réarranger, jamais en retirer
 - Non : un bâtiment posé ne bouge plus
 - Oui, en défaussant un petit bâtiment
-W: Réarranger ses bâtiments pour un grand est permis ; en retirer, jamais.
+W: Réarranger ses bâtiments pour un grand est permis. En retirer, jamais.
 q: You want a Large Building, but your free City spaces aren't adjacent. Can you move your Buildings to make room?
 + Yes: you may rearrange them, never remove any
 - No: a placed Building never moves
 - Yes, by discarding a small Building
-w: Rearranging your Buildings for a Large one is allowed; removing one, never.
+w: Rearranging your Buildings for a Large one is allowed. Removing one, never.
 
 @ maison | tuile
 Q: Une fois le bâtiment construit, à quoi sert le nombre inscrit dans son premier demi-cercle ?
 + À rien : c'était son coût
 - Ce sont ses PV de fin de partie
 - C'est le nombre d'ouvriers qu'il accueille
-W: Le premier demi-cercle porte le coût ; les PV sont en haut à droite.
+W: Le premier demi-cercle porte le coût. Les PV sont en haut à droite.
 q: Once the Building is built, what is the number in its first semicircle for?
 + Nothing: it was its cost
 - Its end-of-game VP
 - The number of workers it holds
-w: The first semicircle shows the cost; the VP are at the top right.
+w: The first semicircle shows the cost. The VP are at the top right.
 
 @ aventurier | tuile
 Q: Que vous indique l'icône d'un bâtiment beige ?
 + La phase où sa fonction sert
 - Son nombre de PV
 - Le personnage qu'il faut choisir pour l'utiliser
-W: Les fonctions des bâtiments beiges sont facultatives ; leur icône dit à quelle phase elles servent.
+W: Les fonctions des bâtiments beiges sont facultatives. Leur icône dit à quelle phase elles servent.
 q: What does a Commercial Building's icon tell you?
 + The phase in which its function applies
 - Its VP value
 - The role you must choose to use it
-w: Commercial Building functions are optional; their icon tells you in which phase they apply.
+w: Commercial Building functions are optional. Their icon tells you in which phase they apply.
 
 @ marchand-seul | -
 # question retirée le 02/12/2026 (Paul) : elle portait sur ce qui est imprimé sur le matériel

@@ -17,7 +17,7 @@ ecrans:[
  <div class="trio"><div><h3>Croissance</h3><p>Trois options, en haut du plateau.</p></div><div><h3>Deux pistes</h3><p>Énergie gagnée par tour, cartes jouées par tour.</p></div><div><h3>Présence</h3><p>Les terres que vous occupez.</p></div></div>`},
 {t:'Le tour',
  dire:'« Dans chaque phase, tout le monde joue en même temps, et vous pouvez vous parler librement : n\'hésitez pas à vous mettre d\'accord sur un plan. D\'abord, la phase des Esprits : vous grandissez, vous gagnez de l\'Énergie et vous choisissez vos cartes. Puis vos Pouvoirs Rapides agissent. Puis les Envahisseurs. Puis vos Pouvoirs Lents. Et enfin, le Temps passe : on range, et on recommence. »',
- html:`<div class="flow ligne"><div>Esprits<small>Croissance, Énergie, cartes</small></div><span aria-hidden="true">→</span><div>Pouvoirs Rapides</div><span aria-hidden="true">→</span><div>Envahis<div>Envahisseurs</div><span aria-hidden="true">→</span><div>Pouvoirs Lentsshy;seurs</div><span aria-hidden="true">→</span><div>Pouvoirs Lents</div><span aria-hidden="true">→</span><div>Le Temps passe</div></div>
+ html:`<div class="flow ligne"><div>Esprits<small>Croissance, Énergie, cartes</small></div><span aria-hidden="true">→</span><div>Pouvoirs Rapides</div><span aria-hidden="true">→</span><div>Envahisseurs</div><span aria-hidden="true">→</span><div>Pouvoirs Lents</div><span aria-hidden="true">→</span><div>Le Temps passe</div></div>
  <p class="big1">Tout le monde joue en même temps.</p>`},
 {t:'La phase des Esprits',
  dire:'« Vous commencez par la Croissance. Votre plateau dit combien d\'options choisir, une seule pour la Rivière, et chaque option se fait en entier : poser une Présence sur l\'île, reprendre en main vos cartes défaussées, gagner une nouvelle carte Pouvoir… Ensuite, vous gagnez le chiffre découvert le plus élevé de votre piste Énergie. Sachez que l\'Énergie que vous ne dépensez pas reste à vous, d\'un tour à l\'autre. Enfin, vous jouez vos cartes, au plus autant que le chiffre découvert de votre piste Cartes jouées, et vous les payez tout de suite, même celles qui n\'agiront qu\'à la fin du tour. »',
@@ -25,13 +25,13 @@ ecrans:[
  pl:'Petit rappel',
  piege:'Toutes les cartes se paient maintenant, avant tout effet : l\'Énergie qu\'un Pouvoir rapporte ce tour paiera les cartes du tour suivant.'},
 {t:'Vos cartes Pouvoir',
- dire:'« Sur chaque carte, vous lisez son coût en Énergie, sa vitesse, sa portée et sa cible. Une carte Rapide agit avant les Envahisseurs ; une carte Lente, après. Par contre, vous ne choisissez pas la cible en jouant la carte, mais au moment où elle agit. Une carte Lente peut donc attendre de voir ce que les Envahisseurs ont fait. Et sur chaque carte, il y a de petites icônes de couleur qui correspondent à des éléments. Ils ne se dépensent pas, ils se comptent : avec assez d\'éléments, le pouvoir inné de votre Esprit se déclenche, gratuitement. »',
+ dire:'« Sur chaque carte, vous lisez son coût en Énergie, sa vitesse, sa portée et sa cible. Une carte Rapide agit avant les Envahisseurs. Une carte Lente, après. Par contre, vous ne choisissez pas la cible en jouant la carte, mais au moment où elle agit. Une carte Lente peut donc attendre de voir ce que les Envahisseurs ont fait. Et sur chaque carte, il y a de petites icônes de couleur qui correspondent à des éléments. Ils ne se dépensent pas, ils se comptent : avec assez d\'éléments, le pouvoir inné de votre Esprit se déclenche, gratuitement. »',
  html:`<div class="duo"><div><h3>Rapide</h3><p>Agit avant les Envahisseurs.</p></div><div><h3>Lent</h3><p>Agit après les Envahisseurs.</p></div></div>
  <div class="duo"><div><h3>La cible</h3><p>Choisie quand la carte agit, à portée de l'une de vos Présences.</p></div><div><h3>Les éléments</h3><p>Ils se comptent pour votre pouvoir inné.</p></div></div>`,
  pl:'Attention',
  piege:'Un Pouvoir Rapide que vous n\'utilisez pas pendant la phase des Pouvoirs Rapides est perdu pour ce tour : il n\'attend pas les Pouvoirs Lents.'},
 {t:'Les Envahisseurs',
- dire:'« Les Envahisseurs peuvent faire trois choses : explorer, ce qui les fait se répandre sur l\'île ; construire des Villages et des Cités ; et ravager ce qu\'il y a autour d\'eux. Sur leur plateau, trois emplacements, avec chacun une carte qui montre un terrain : ils n\'agissent que dans les terres de ce terrain. À chaque phase des Envahisseurs, on fait le Ravage, puis la Construction, puis on retourne une nouvelle carte pour l\'Exploration. Et ensuite, les cartes glissent vers la gauche. Autrement dit : ce qui est exploré aujourd\'hui sera construit demain, et ravagé après-demain. Vous voyez venir le danger, profitez-en ! Et voici la première façon de perdre : s\'il faut retourner une carte pour explorer et que la pioche est vide, c\'est perdu. »',
+ dire:'« Les Envahisseurs peuvent faire trois choses : explorer, ce qui les fait se répandre sur l\'île. Construire des Villages et des Cités. Et ravager ce qu\'il y a autour d\'eux. Sur leur plateau, trois emplacements, avec chacun une carte qui montre un terrain : ils n\'agissent que dans les terres de ce terrain. À chaque phase des Envahisseurs, on fait le Ravage, puis la Construction, puis on retourne une nouvelle carte pour l\'Exploration. Et ensuite, les cartes glissent vers la gauche. Autrement dit : ce qui est exploré aujourd\'hui sera construit demain, et ravagé après-demain. Vous voyez venir le danger, profitez-en ! Et voici la première façon de perdre : s\'il faut retourner une carte pour explorer et que la pioche est vide, c\'est perdu. »',
  html:`<div class="flow ligne"><div>Ravage</div><span aria-hidden="true">←</span><div>Construction</div><span aria-hidden="true">←</span><div>Exploration<small>nouvelle carte</small></div></div>
  <p class="big1">Ce qui est exploré aujourd'hui est construit demain, puis ravagé après-demain.</p>`,
  pl:'Première défaite',
@@ -68,10 +68,10 @@ plus:[
 ['Gagner une carte Pouvoir, Mineure ou Majeure','À la première Croissance qui en fait gagner une.'],
 ['Oublier une carte après un Pouvoir Majeur','Au premier Pouvoir Majeur gagné.'],
 ['Récupérer ses cartes','Quand quelqu\'un n\'a presque plus de cartes en main.'],
-['Une terre, un tour, une fois ; faire le maximum','Au premier doute sur un Pouvoir.'],
+['Une terre, un tour, une fois, faire le maximum','Au premier doute sur un Pouvoir.'],
 ['La carte Désolation et l\'Île désolée','Quand vous serez à l\'aise, pas pour la première partie.']],
 aide:`<div><h3>Le tour</h3><ul><li>Phase des Esprits : Croissance, Énergie, jouer et payer ses cartes.</li><li>Pouvoirs Rapides, Envahisseurs, Pouvoirs Lents.</li><li>Le Temps passe.</li></ul></div>
-<div><h3>Vos cartes</h3><ul><li>Payées en les jouant ; cible choisie quand elles agissent.</li><li>Rapide non utilisé : perdu pour le tour.</li><li>Énergie non dépensée : gardée.</li></ul></div>
+<div><h3>Vos cartes</h3><ul><li>Payées en les jouant. Cible choisie quand elles agissent.</li><li>Rapide non utilisé : perdu pour le tour.</li><li>Énergie non dépensée : gardée.</li></ul></div>
 <div><h3>Envahisseurs</h3><ul><li>Ravage, puis Construction, puis Exploration.</li><li>Puis les cartes glissent vers la gauche.</li></ul></div>
 <div><h3>Ravage</h3><ul><li>Dégâts : Explorateur 1, Village 2, Cité 3.</li><li>Terre : 2 ou plus, 1 Désolation. Dahan : 2 en détruisent un.</li><li>Chaque Dahan survivant : 2 Dégâts.</li></ul></div>
 <div><h3>Désolation</h3><ul><li>Une Présence de chaque Esprit détruite dans la terre.</li><li>Déjà une Désolation : cascade dans une terre adjacente.</li></ul></div>

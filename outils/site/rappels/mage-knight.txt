@@ -18,21 +18,21 @@ Q: Vous voulez l'effet du bas d'une carte Action verte. Que devez-vous payer ?
 + Un mana vert
 - Rien : les deux effets sont gratuits
 - Un mana de n'importe quelle couleur
-W: L'effet du haut est gratuit ; celui du bas, amélioré, coûte un mana de la couleur de la carte.
+W: L'effet du haut est gratuit. Celui du bas, amélioré, coûte un mana de la couleur de la carte.
 q: You want the bottom effect of a green Action card. What must you pay?
 + One green mana
 - Nothing: both effects are free
 - One mana of any color
-w: The top effect is free; the bottom one, the stronger effect, costs one mana of the card's color.
+w: The top effect is free. The bottom one, the stronger effect, costs one mana of the card's color.
 
 @ se-deplacer | devant-vous
 Q: L'or et le noir font-ils partie des quatre couleurs fondamentales du mana ?
-+ Non : ce sont les deux couleurs spéciales ; les fondamentales sont rouge, bleu, blanc et vert
++ Non : ce sont les deux couleurs spéciales. Les fondamentales sont rouge, bleu, blanc et vert
 - Oui, toutes les deux
 - L'or oui, le noir non
 W: Quatre couleurs fondamentales, deux spéciales. La différence compte pour la Source et pour le Jour et la Nuit.
 q: Are gold and black among the four basic mana colors?
-+ No: they are the two special colors; the basic ones are red, blue, white and green
++ No: they are the two special colors. The basic ones are red, blue, white and green
 - Yes, both of them
 - Gold is, black isn't
 w: Four basic colors, two special ones. The difference matters for the Source and for Day and Night.
@@ -105,12 +105,12 @@ Q: Un ennemi errant bloque le chemin le plus court. Pouvez-vous traverser sa cas
 + Non : sa case est interdite tant qu'il n'est pas vaincu
 - Oui, comme un site d'aventures
 - Oui, en payant 2 points de Mouvement de plus
-W: Un site d'aventures peut s'ignorer ; la case d'un ennemi errant, non.
+W: Un site d'aventures peut s'ignorer. La case d'un ennemi errant, non.
 q: A rampaging enemy blocks the shortest path. Can you cross its space without fighting it?
 + No: its space is off-limits until it is defeated
 - Yes, like an adventure site
 - Yes, by paying 2 more Movement points
-w: An adventure site can be ignored; a rampaging enemy's space cannot.
+w: An adventure site can be ignored. A rampaging enemy's space cannot.
 
 @ encaisser | ennemis-errants
 Q: Quelles couleurs de jetons Ennemi annoncent les adversaires les plus dangereux ?
@@ -261,12 +261,12 @@ Q: Vous avez un Cristal rouge dans votre Inventaire. Quand pouvez-vous le dépen
 + Quand vous voulez
 - Seulement à la fin de la Manche
 - Seulement à la place du dé de la Source
-W: Un Cristal redevient du mana pur quand vous le décidez ; l'inverse demande un effet.
+W: Un Cristal redevient du mana pur quand vous le décidez, l'inverse demande un effet.
 q: You have a red Crystal in your Inventory. When can you spend it as mana?
 + Whenever you like
 - Only at the end of the Round
 - Only instead of the Source die
-w: A Crystal turns back into pure mana whenever you decide; the reverse needs an effect.
+w: A Crystal turns back into pure mana whenever you decide. The reverse needs an effect.
 
 @ nouvelle-manche | niveaux
 Q: Vous êtes Niveau 10, et votre Gloire franchit encore une ligne de l'Échelle. Que se passe-t-il ?
@@ -285,7 +285,7 @@ Q: Fin du tour, étape de la défausse libre. Pouvez-vous défausser une Blessur
 + Non : la défausse libre ne prend jamais de Blessure
 - Oui, une seule
 - Oui, autant que vous voulez
-W: La défausse libre ne prend jamais de Blessure ; ensuite, vous piochez jusqu'à votre Limite de cartes en main.
+W: La défausse libre ne prend jamais de Blessure. Ensuite, vous piochez jusqu'à votre Limite de cartes en main.
 q: End of the turn, free discard step. Can you discard a Wound to draw one more card?
 + No: the free discard never takes Wounds
 - Yes, just one
@@ -345,36 +345,36 @@ Q: Un ennemi Brutal a une Attaque de 4. Quelle Parade suffit à le parer ?
 + Parade 4 : Brutal ne double que les Dégâts
 - Parade 8
 - Il ne peut pas être paré
-W: Vif double l'Attaque pour la Parade ; Brutal la double pour les Dégâts.
+W: Vif double l'Attaque pour la Parade. Brutal la double pour les Dégâts.
 q: A Brutal enemy has Attack 4. What Block is enough to block it?
 + Block 4: Brutal only doubles the Damage
 - Block 8
 - It can't be blocked
-w: Swift doubles the Attack for Blocking; Brutal doubles it for Damage.
+w: Swift doubles the Attack for Blocking. Brutal doubles it for Damage.
 
 @ groupe-attaquer | toxique
 Q: Un ennemi Paralysant n'est pas paré, et votre Héros prend ses Dégâts. Que se passe-t-il ?
 + Vous défaussez toutes vos cartes autres que Blessure
 - Vous recevez une Blessure de plus dans votre défausse
 - Vous passez votre prochain tour
-W: Paralysant : le Héros qui prend ses Dégâts défausse toutes ses autres cartes ; une Unité qui devrait être Blessée est détruite.
+W: Paralysant : le Héros qui prend ses Dégâts défausse toutes ses autres cartes. Une Unité qui devrait être Blessée est détruite.
 q: A Paralyze enemy is not blocked, and your Hero takes its Damage. What happens?
 + You discard all your non-Wound cards
 - You get one more Wound in your discard pile
 - You skip your next turn
-w: Paralyze: a Hero who takes its Damage discards all their other cards; a Unit that would be Wounded is destroyed.
+w: Paralyze: a Hero who takes its Damage discards all their other cards. A Unit that would be Wounded is destroyed.
 
 @ groupe-parer | feu-glace
 Q: Une Attaque de Feu Glacé vous vise. Quelle Parade est pleinement efficace ?
 + Seul le Feu Glacé
 - Le Feu ou la Glace
 - Toute Parade
-W: Contre le Feu Glacé, seul le Feu Glacé est efficace ; les autres Parades sont additionnées puis divisées par deux.
+W: Contre le Feu Glacé, seul le Feu Glacé est efficace. Les autres Parades sont additionnées puis divisées par deux.
 q: A Cold Fire Attack targets you. Which Block is fully efficient?
 + Only Cold Fire
 - Fire or Ice
 - Any Block
-w: Against Cold Fire, only Cold Fire is efficient; other Blocks are added up then halved.
+w: Against Cold Fire, only Cold Fire is efficient. Other Blocks are added up then halved.
 
 @ ennemi-seul | resistances
 Q: Un ennemi résiste au Feu, mais pas à la Glace. Votre Attaque de Feu Glacé est-elle réduite ?
@@ -413,13 +413,13 @@ q: Two enemies are neither defeated nor blocked. Who decides the order in which 
 w: In the Damage phase, each enemy neither defeated nor blocked strikes, in the order you choose.
 
 @ lancer-sort | groupe-attaquer
-Q: Vous ciblez deux ennemis ensemble ; l'un est Fortifié. En première phase, votre Attaque à Distance vaut-elle contre le groupe ?
-+ Non : un seul Fortifié l'interdit ; séparez vos attaques
+Q: Vous ciblez deux ennemis ensemble, l'un est Fortifié. En première phase, votre Attaque à Distance vaut-elle contre le groupe ?
++ Non : un seul Fortifié l'interdit, séparez vos attaques
 - Oui, contre les deux
 - Oui, mais divisée par deux
 W: Dans un groupe ciblé, un seul Fortifié interdit les Attaques à Distance en première phase. Séparer ses attaques évite la pénalité.
-q: You target two enemies together; one is Fortified. In the first phase, does your Ranged Attack work against the group?
-+ No: a single Fortified enemy forbids it; split your attacks
+q: You target two enemies together, one is Fortified. In the first phase, does your Ranged Attack work against the group?
++ No: a single Fortified enemy forbids it, split your attacks
 - Yes, against both
 - Yes, but halved
 w: In a targeted group, a single Fortified enemy forbids Ranged Attacks in the first phase. Splitting your attacks avoids the penalty.

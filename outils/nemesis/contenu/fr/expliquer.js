@@ -31,7 +31,7 @@ ecrans:[
 {t:'Les Intrus',
  dire:'« Il existe 4 types d\'Intrus, tirés au hasard dans le sac Intrus, qui se remplit à chaque manche : la colonie grandit pendant que vous jouez. La Reine a sa propre mécanique, que je vous expliquerai le moment venu pendant la partie : en gros, elle va être très compliquée à tuer. »',
  html:`<div class="flow"><div>Larve</div><span aria-hidden="true">→</span><div>Adulte</div><span aria-hidden="true">→</span><div>Guerrier</div><span aria-hidden="true">→</span><div>Reine</div></div>
- <div class="duo"><div><h3>Déplacement</h3><p>Les Intrus se déplacent toujours vers le joueur le plus proche.</p></div><div><h3>Attaque</h3><p>Celui qui a fait le bruit ; sinon, le premier dans l'ordre du tour.</p></div></div>`,
+ <div class="duo"><div><h3>Déplacement</h3><p>Les Intrus se déplacent toujours vers le joueur le plus proche.</p></div><div><h3>Attaque</h3><p>Celui qui a fait le bruit. Sinon, le premier dans l'ordre du tour.</p></div></div>`,
  pl:'Petit rappel',
  piege:'Un jeton Sécurisation protège d\'un Intrus qui entre dans la salle. Il ne protège ni des attaques des Intrus déjà présents, ni des attaques d\'opportunité quand vous quittez une salle.'},
 {t:'Se battre',
@@ -62,6 +62,6 @@ aide:`<div><h3>Manche</h3><ul><li>Joueurs → Intrus → Événement → Nettoya
 <div><h3>Votre tour</h3><ul><li>2 actions.</li><li>Puis −1 oxygène si recycleur arrêté, −1 santé si salle en feu.</li></ul></div>
 <div><h3>Coûts</h3><ul><li><b>0 carte</b> : jouer une carte, passer.</li><li><b>1 carte</b> : se déplacer, tirer, rafale, mêlée, objet…</li><li><b>2 cartes</b> : action de salle, déplacement prudent.</li><li>Alien barré = interdit en combat.</li></ul></div>
 <div><h3>Déplacement</h3><ul><li>Attaques d'opportunité, puis jet de bruit.</li><li>Danger = un Intrus dans votre salle.</li></ul></div>
-<div><h3>Combat</h3><ul><li><b>Tir</b> : 1 touche, puis dé ; l'Intrus meurt si le dé ≤ ses touches.</li><li><b>Rafale</b> : dans un couloir, 1 touche tue un Adulte ou une Larve, 2 un Guerrier.</li></ul></div>
-<div><h3>Objectif et victoire</h3><ul><li>Objectif choisi une fois, à votre tour ; plus tôt = plus de cartes.</li><li>Victoire : sorti ou hiberné + objectif accompli + survivre à l'infection.</li></ul></div>`
+<div><h3>Combat</h3><ul><li><b>Tir</b> : 1 touche, puis dé. L'Intrus meurt si le dé ≤ ses touches.</li><li><b>Rafale</b> : dans un couloir, 1 touche tue un Adulte ou une Larve, 2 un Guerrier.</li></ul></div>
+<div><h3>Objectif et victoire</h3><ul><li>Objectif choisi une fois, à votre tour. Plus tôt = plus de cartes.</li><li>Victoire : sorti ou hiberné + objectif accompli + survivre à l'infection.</li></ul></div>`
 };

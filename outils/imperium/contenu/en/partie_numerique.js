@@ -140,7 +140,7 @@ scy:{name:'Scythians',
     mk('Ateas',{st:'E',vp:3,cost:{pop:4},t:'You MAY acquire a Region. You MAY return an Unrest. Put Ateas into your History.'}),
     mk('Jewellery',{vp:7,nop:true,cost:{mat:7},t:'This card can\'t be played or garrisoned.'})]},
 vik:{name:'Vikings',noEmp:true,noHist:true,
-  power:{n:'Vikings',vt:'s',vtx:'1 VP per star card',t:'Passive: cards that should be put into your History are discarded instead. When you recover an Unrest, look at the top card of your Nation deck; you MAY place it at the bottom of the Nation deck. Exhaust: when you return an Unrest, exhaust Vikings to draw 2 cards.'},
+  power:{n:'Vikings',vt:'s',vtx:'1 VP per star card',t:'Passive: cards that should be put into your History are discarded instead. When you recover an Unrest, look at the top card of your Nation deck. You MAY place it at the bottom of the Nation deck. Exhaust: when you return an Unrest, exhaust Vikings to draw 2 cards.'},
   deck:()=>[mk('Prosperity',{t:DPROSP}),mk('Glory',{t:GLOIRE,glory:true}),mk('Advance',{st:'B',t:PROG}),
     mk('Althing',{st:'B',atk:true,t:'Steal 1 Material from each other player. Choose: gain 1 Progress OR return an Unrest.'}),
     mk('Gothja',{st:'B',t:'Look at the top card of your Nation deck. You MAY shuffle the Nation deck and gain 1 Population. Choose: return an Unrest OR draw 2 cards.'}),
@@ -154,7 +154,7 @@ vik:{name:'Vikings',noEmp:true,noHist:true,
     mk('Iceland',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'You MAY garrison 1 card. Choose: gain 2 Materials OR look at the top card of your Nation deck, then you MAY shuffle the Nation deck.'}),
     mk('Viking Raid',{st:'B',atk:true,t:'Free action. Steal 2 Materials from each other player. Players who can\'t pay recover an Unrest.'}),
     mk('Skis',{st:'B',perm:true,vp:2,t:'Exhaust: when you play a Region, exhaust Skis to Choose: draw 1 card OR gain 2 Materials.'}),
-    mk('Longships',{st:'B',perm:true,t:'Passive: you MAY acquire exiled Regions; when you do, gain 1 Population. Exhaust: when you play an Attack, exhaust Longships to gain 2 Materials.'}),
+    mk('Longships',{st:'B',perm:true,t:'Passive: you MAY acquire exiled Regions. When you do, gain 1 Population. Exhaust: when you play an Attack, exhaust Longships to gain 2 Materials.'}),
     mk('Rollo the Walker',{st:'B',t:'Draw a Fame card. Exile Rollo the Walker.'}),
     mk('Sagas',{st:'B',perm:true,vt:'s',vp:5,vtx:'1 VP per card garrisoned here',t:'Solstice: you MAY garrison 1 card.'}),
     mk('Vinland',{cat:'reg',st:'B',perm:true,ic:['prod','eau','fert'],vt:'c',vp:6,vtx:'6 VP if in play',t:'This card can only be played if Longships AND Greenland are in play. Choose: return an Unrest OR you MAY garrison 1 card.'}),DINS(),DINS()],
@@ -235,7 +235,7 @@ function realCommons(){const L=[],T=(n,o)=>L.push(mk(n,Object.assign({cat:'tra'}
   RN('Praise',{vt:'c',vp:7,vtx:'3 VP, or 7 VP if in your History',t:'Choose: put Praise into your History OR break through for an Uncivilised, Civilised, Region or Tributary.'});
   return {com:L,fame:F,ins:8,
     kok:{A:'Resolved when there is no more Fame card to draw or look at, then flipped to side B. THIS TRIGGERS THE END OF THE GAME. Barbarian: gain 6 Progress. Empire: gain 3 Progress and develop 1 card without paying its cost.',
-         B:'Resolve it and leave it in place; several players can resolve it. Barbarian: gain 4 Progress. Empire: develop 1 card without paying its cost.'}}}
+         B:'Resolve it and leave it in place. Several players can resolve it. Barbarian: gain 4 Progress. Empire: develop 1 card without paying its cost.'}}}
 
 /* ---------- état ---------- */
 const D=()=>S.D,MK=()=>S.M;
@@ -544,7 +544,7 @@ async function glory(fromCard){const P=D(),M=MK();
   let n=2;if(P.nat==='rom'&&M.fame.length){n++;P.res.prog++;log('Roman power: you look at 1 more card and gain 1 '+chip('prog')+'.','end')}
   if(!M.fame.length)return kokMe();
   const look=M.fame.slice(0,n);const [keep]=await pickCards(`You look at ${look.length} card${look.length>1?'s':''} Fame. Which one do you keep?`,look,1,1);
-  M.fame.splice(M.fame.indexOf(keep),1);P.hand.push(keep);log(`You keep ${keep.n} ; the others go back on the Fame deck.`,'end')}
+  M.fame.splice(M.fame.indexOf(keep),1);P.hand.push(keep);log(`You keep ${keep.n}, the others go back on the Fame deck.`,'end')}
 /* ---------- déroulement ---------- */
 async function cleanup(){const P=D();P.phase='clean';P.cur=null;renderDig();
   const M=MK(),opts=M.slots.map((s,i)=>s?[`${i+1} · ${s.card.n}`,i]:null).filter(Boolean);
@@ -604,7 +604,7 @@ async function start(){
   <div id="nb"><div class="q">Which nation does the Bot play?</div><div class="row" id="nn"></div><p class="hint" style="margin:6px 0 14px">Estimated difficulty of each Bot based on hundreds of simulated games: this is not from the rulebook. It adds to the level chosen below.</p></div>
   <div id="db"><div class="q">Difficulty level</div><div class="row" id="dd"></div><div class="hint" id="dh" style="margin:8px 0 14px"></div></div><div class="row"><button type="button" class="pri" id="go">Prepare the game</button></div>`;
   const mode=()=>{p.querySelectorAll('#mm button').forEach(b=>b.classList.toggle('sel',+b.dataset.m===m));$('#db').style.display=m===1||m===2?'none':'';$('#nb').style.display=m===2?'none':'';const C=META.camp;
-    $('#cb').innerHTML=m===3?`<p>Without the physical game: the app manages your deck, your hand, the Market, the tokens and the Bot. You read your cards and apply their effects with buttons.</p>${natSel('dm',true)}<p class="hint">The Market is prepared with the common cards of your box, as for 2 players.</p>`:m===2?`<p>The rulebook's learning variant: no opponent, 12 turns paced by a 12-Progress hourglass. Ideal for discovering a nation. Benchmarks: 50 points, you have the basics; 90 points is a feat.</p>${natSel('tm')}`
+    $('#cb').innerHTML=m===3?`<p>Without the physical game: the app manages your deck, your hand, the Market, the tokens and the Bot. You read your cards and apply their effects with buttons.</p>${natSel('dm',true)}<p class="hint">The Market is prepared with the common cards of your box, as for 2 players.</p>`:m===2?`<p>The rulebook's learning variant: no opponent, 12 turns paced by a 12-Progress hourglass. Ideal for discovering a nation. Benchmarks: 50 points, you have the basics. 90 points is a feat.</p>${natSel('tm')}`
       :m===0?'':C?`<p>Campaign with the ${C.me} : ${pl(C.wins,'win')}, ${C.losses+(C.losses>1?' losses':' loss')}. This game is played at level ${DIFF[C.level][0]}.</p><button type="button" id="cx" class="warn">Abandon this campaign</button>`
       :`<p>Five wins of increasing difficulty to win, four losses to lose. You keep the same nation from start to finish.</p>${natSel('cm')}`;
     if($('#cx'))$('#cx').onclick=()=>{META.camp=null;saveMeta();board();mode()}};

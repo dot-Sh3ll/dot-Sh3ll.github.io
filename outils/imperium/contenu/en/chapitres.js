@@ -22,14 +22,14 @@ const CH=[
 <tr><td>The 8 Classics nations: Carthaginians, Celts, Greeks, Macedonians, Persians, Romans, Scythians, Vikings.</td><td>Cards marked with expansion icons, and boards and tokens specific to Horizons if your box doesn't contain them.</td></tr>
 </table></div>
 <!--f:suivre--><h2>How to follow this tutorial</h2>
-<p>Seven chapters, from the most basic to the most advanced. Each step ends with questions, each chapter with an exercise without help. Your progress is saved in this browser. After chapter 2, you can play a turn; after chapter 7, a whole game.</p>`,
+<p>Seven chapters, from the most basic to the most advanced. Each step ends with questions, each chapter with an exercise without help. Your progress is saved in this browser. After chapter 2, you can play a turn. After chapter 7, a whole game.</p>`,
 quiz:[{q:'With the Classics box alone, what do you do with the blue boxes in the Horizons rulebook?',o:['I apply all of them','I ignore them: they are for the Trade Routes expansion','I apply them only with two players'],a:1,w:'The blue boxes only concern the Trade Routes expansion, whose components are in the Horizons box.'},
-{q:'A game ends with a Collapse. Who wins?',o:['The player with the most points','The player with the fewest Unrest cards','The player who triggered the Collapse'],a:1,w:'Count each player\'s Unrest; the lowest total wins. Points only break a tie.'}]},
+{q:'A game ends with a Collapse. Who wins?',o:['The player with the most points','The player with the fewest Unrest cards','The player who triggered the Collapse'],a:1,w:'Count each player\'s Unrest, the lowest total wins. Points only break a tie.'}]},
 
 {id:'bases',part:'Discover',t:'The five ideas of the game',html:`
 <!--f:intro--><p class="lead">Imperium rests on five simple ideas. Keep them in mind and the rest of the rules almost follows by itself.</p>
 <!--f:h-deck--><h2>1. Your deck cycles, and it grows</h2>
-<!--f:deck--><p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire; for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b> cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
+<!--f:deck--><p>You start with about ten cards. At the end of each turn you refill your hand. When your deck is empty, you shuffle your discard pile to make a new one, and at that moment a new card from your nation is added: first the cards from your <b>Nation deck</b>, then your <b>Accession</b> card (which turns you from Barbarian to Empire, for the Vikings it is the Zenith, which triggers the end of the game), then your <b>Development</b> cards, which you must pay for. Cycling your deck fast means evolving your nation.</p>
 <!--f:h-res--><h2>2. Three resources</h2>
 <!--f:res--><p>${R.mat}, ${R.pop} and ${R.prog}. They come mostly from your ${R.reg} cards in play. They are either in the common supply, in your reserve, or placed on cards. A resource placed on a card can be neither spent nor moved, and does not count for scoring, unless a card says otherwise. Tokens are unlimited.</p>
 <!--f:lab-pay--><div class="lab"><h3>Mini-game: can I pay?</h3>
@@ -77,7 +77,7 @@ quiz:[{q:'You must Pay 4 Materials. You have 2 Materials and 1 Progress. Can you
 <li><b>Conditional value</b> (icon with a question mark): the number shown if the condition is met, otherwise zero.</li>
 <li><b>Variable value</b> (icon with a star): depends on what you own, with a <b>cap of 10 points per card</b>, including your Power card.</li>
 <li><b>Negative value</b>: the card takes points away from you.</li></ul>
-<!--f:etat--><div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side; same logic for Empire. But you can Acquire or Break through for it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
+<!--f:etat--><div class="note"><b>State icons.</b> A card marked Barbarian can only be played from your hand if your State card shows its Barbarian side, same logic for Empire. But you can Acquire or Break through for it whatever your State, and if it is already in play you can always use its Exhaust ability.</div>`,
 quiz:[{q:'According to its text, a variable-value card should earn you 14 points. How many do you score?',o:['14','10','7'],a:1,w:'A variable-points card never scores more than 10 points.'},
 {q:'You are an Empire and a Barbarian card stayed in your play area. Can you use its Exhaust ability?',o:['Yes','No, it is blocked','Only once per game'],a:0,w:'The State icon limits playing the card from your hand, not using a card already in play.'}]},
 
@@ -88,7 +88,7 @@ quiz:[{q:'According to its text, a variable-value card should earn you 14 points
 <h2>Each player</h2><ol class="steps" id="st1"></ol>
 <h2>The Market and the common decks</h2><ol class="steps" id="st2"></ol>
 <div class="note"><b>The Market, from left to right.</b> Two slots fed by the Main deck, then one Civilised slot, one Uncivilised slot and one Region slot. It always holds five cards: any emptied slot is refilled at once.</div>`,
-quiz:[{q:'Under which Market cards is an Unrest card tucked?',o:['Under all of them','Under all except Regions','Only under the two Main deck cards'],a:1,w:'Regions never have Unrest under them; every other Market card has one.'},
+quiz:[{q:'Under which Market cards is an Unrest card tucked?',o:['Under all of them','Under all except Regions','Only under the two Main deck cards'],a:1,w:'Regions never have Unrest under them. Every other Market card has one.'},
 {q:'Where does your Accession card go?',o:['In your starting hand','At the very bottom of your Nation deck, face up','In the Development area'],a:1,w:'The Nation deck is placed crosswise on top of the Accession, which will therefore be the last card to come out.'}]},
 
 {id:'tour',part:'Play',t:'Your turn: three orders',html:`
@@ -113,7 +113,7 @@ quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Unci
 <!--f:intro--><p class="lead">Cards are read literally. Nine principles settle almost every case.</p>
 <!--f:p1|ol1--><ol>
 <li>Each sentence resolves separately, in order.</li>
-<!--f:p2|ol2--><li>Each sentence resolves <b>as much as possible</b>. Whatever follows the word "may" is optional; everything else is mandatory.</li>
+<!--f:p2|ol2--><li>Each sentence resolves <b>as much as possible</b>. Whatever follows the word "may" is optional, everything else is mandatory.</li>
 <!--f:p3|ol3--><li>If you can't resolve any part of the effect, you can't play the card.</li>
 <!--f:p4|ol4--><li>If the text doesn't say where the card goes next, it goes to your discard pile (except permanent cards).</li>
 <!--f:p5|ol5--><li>Whatever comes before the word "to" is a <b>cost</b>: "Do X to gain Y". You may pay a cost even if the result is uncertain or impossible.</li>
@@ -127,7 +127,7 @@ quiz:[{q:'Your hand only holds Unrest and unplayable cards. You want a good Unci
 <!--f:attaques--><h2>Attacks</h2>
 <p>A card marked with the Attack icon hits all other players, as much as possible. Some cards let a player ignore all or part of an Attack aimed at them.</p>`,
 quiz:[{q:'"Pay 2 Materials to Draw 2 cards." You only have 1 Material and no Progress. Can you play the card?',o:['Yes, I pay 1 and draw 1','No: a mandatory cost must be payable in full','Yes, the cost is optional'],a:1,w:'A cost is never half-paid. If it is mandatory and unpayable, the card is unplayable.'},
-{q:'"Gain 2 Population. You may Discard a card to Draw a card." What is mandatory?',o:['Everything','Only gaining 2 Population','Only the discard'],a:1,w:'The text after "may" is optional; the first sentence is mandatory.'},
+{q:'"Gain 2 Population. You may Discard a card to Draw a card." What is mandatory?',o:['Everything','Only gaining 2 Population','Only the discard'],a:1,w:'The text after "may" is optional. The first sentence is mandatory.'},
 {q:'A card says "All other players Recover an Unrest card". Are you affected?',o:['Yes','No'],a:1,w:'"All other players" excludes you.'}]},
 
 {id:'marche',part:'Play',t:'The Market: Acquire and Break through',html:`
@@ -178,7 +178,7 @@ quiz:[{q:'You Acquire an Uncivilised card carrying 2 Progress with an Unrest und
 <div class="row"><div class="pile"><b id="dDeck"></b><span>Deck</span></div><div class="pile"><b id="dHand"></b><span>Hand</span></div><div class="pile"><b id="dDisc"></b><span>Discard</span></div><div class="pile"><b id="dNat"></b><span>Nation deck</span></div><div class="pile"><b id="dDev"></b><span>Developments</span></div><div class="pile"><b id="dState" style="font-size:18px;line-height:38px"></b><span>State</span></div></div>
 <div class="row" style="margin-top:10px"><button type="button" class="pri" id="dTurn">Play a turn</button><button type="button" id="dAcq">Play a turn acquiring a card</button><label><input type="checkbox" id="dPay" checked> I can pay for my Developments</label><button type="button" id="dReset">Restart</button></div>
 <ol class="log" id="dLog"></ol></div>
-<p>Notice two things: each acquired card comes with an Unrest and lengthens the cycle; and Developing your last card is what triggers the Countdown.</p>`,
+<p>Notice two things: each acquired card comes with an Unrest and lengthens the cycle. And Developing your last card is what triggers the Countdown.</p>`,
 quiz:[{q:'Where does the Progress token you add to the Market during Cleanup come from?',o:['From my reserve','From the supply','From a neighbouring Market card'],a:1,w:'Always from the supply. Your reserve isn\'t touched.'},
 {q:'Your deck runs out mid-turn, and your 5 Exhaust tokens are already on cards. What happens?',o:['I can\'t draw','I shuffle my discard pile without adding a Nation card','I add a Nation card anyway'],a:1,w:'With no Exhaust token available to serve as a marker, nothing is added. The shuffle still happens.'},
 {q:'Your Accession card joins your discard pile. What is the immediate consequence?',o:['The game ends','I flip my State card: I become an Empire','I draw a Fame card'],a:1,w:'The Accession flips your State card from Barbarian to Empire (the Vikings are an exception, see the Nations chapter).'}]},
@@ -228,11 +228,11 @@ quiz:[{q:'You play an Unrest from your hand to get rid of it. What does it cost 
 {id:'fin',part:'Play',t:'End of the game and scoring',html:`
 <!--f:intro--><p class="lead">Two possible endings, with two ways of naming the winner.</p>
 <!--f:x-grid--><div class="grid2">
-<!--f:dec--><div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty;</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition;</li><li>the King of Kings card is flipped to side B;</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
+<!--f:dec--><div class="nat"><h3>Countdown</h3><p>Triggered when:</p><ul><li>the Main deck is empty,</li><li>a player Develops the last card in their Development area, or meets their nation's specific condition,</li><li>the King of Kings card is flipped to side B,</li><li>an effect says it triggers the end of the game.</li></ul><p>Finish the current round, Solstice included, then play <b>one last full round</b>, Solstice included. Then count.</p></div>
 <!--f:eff--><div class="nat"><h3>Collapse</h3><p>Triggered the moment <b>the Unrest pile is empty</b>, even if a Countdown was already under way.</p><p>The game stops immediately, the Action in progress is interrupted. Everyone counts their Unrest in hand, play area, deck, discard pile and History. The lowest total wins. Tie: break it with Countdown points.</p></div>
 <!--f:x-grid2--></div>
 <!--f:h-compter--><h2>Counting points</h2>
-<!--f:compter--><p>Leave the cards where they are: some are worth different points depending on where they are. The same icon or token can count for several cards. Each ${R.prog} token in your reserve is worth 1 point. The highest total wins; in case of a tie, the victory is shared.</p>
+<!--f:compter--><p>Leave the cards where they are: some are worth different points depending on where they are. The same icon or token can count for several cards. Each ${R.prog} token in your reserve is worth 1 point. The highest total wins. In case of a tie, the victory is shared.</p>
 <!--f:lab-cnt--><div class="lab"><h3>Mini-game: does it count or not?</h3><p class="hint">For each line, decide whether it counts towards your Countdown score, then check.</p>
 <div id="cnt"></div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="cntCheck">Check</button></div><div class="out" id="cntOut"></div></div>
 <!--f:lab-score--><div class="lab"><h3>Mini-game: score sheet</h3>
@@ -262,7 +262,7 @@ quiz:[{q:'Which Viking quirk ends the game?',o:['Reaching the Empire State','Add
 <p>Ideal for a first try or to discover a nation.</p>
 <ol><li>Set up as for 2 players.</li><li>Exile the top 15 cards of the Main deck.</li><li>Put 12 Progress tokens near the Market: it is your hourglass.</li><li>Play your turns normally.</li>
 <li>At Cleanup, the Progress placed on the Market comes from this hourglass. Then you may Exile a Market card, to simulate an opponent helping themselves.</li><li>Resolve your Solstice effects after each turn.</li><li>The game lasts 12 turns, or stops if an effect triggers the end.</li></ol>
-<p>Rulebook benchmarks: 50 points, you master the basics; 90 points is a feat.</p>
+<p>Rulebook benchmarks: 50 points, you master the basics. 90 points is a feat.</p>
 <h2>Pacifist variant</h2>
 <p>During setup, set aside the common cards marked with the Attack icon. Once the Market is laid out, shuffle them into the Main deck. Attacks thus arrive later.</p>
 <h2>Precious cards variant</h2>
@@ -281,7 +281,7 @@ quiz:[{q:'In Training mode, when does the game normally end?',o:['When the Main 
 <h2>Setup</h2>
 <ol><li>Set up your nation and the Market as for 2 players.</li><li>Place the slot markers 1 to 5 under the five Market cards (see difficulty levels).</li>
 <li>Choose the Bot's nation. Its starting Unrest cards join the common pile. Its Power card is only used to hold its History.</li>
-<li>Build its <b>Dynasty deck</b>: the Developments sorted by value, strongest on top; on top of them the Accession face up; on top of that the shuffled Nation cards, face down.</li>
+<li>Build its <b>Dynasty deck</b>: the Developments sorted by value, strongest on top. On top of them the Accession face up. On top of that the shuffled Nation cards, face down.</li>
 <li>Shuffle its starting cards and place one face down under each marker. The rest forms the Bot deck.</li><li>Place its State card on the Barbarian side. The Bot uses neither Action nor Exhaust tokens.</li></ol>
 <h2>A round</h2>
 <p>You play your turn normally, then the Bot plays its turn, then you resolve your Solstice effects. The Bot ignores the Solstice.</p>
@@ -295,18 +295,18 @@ quiz:[{q:'In Training mode, when does the game normally end?',o:['When the Main 
 <li>Slide the unresolved card to slot 1, face down, then fill the other slots from the Bot deck.</li>
 <li>Deck empty when filling: the top card of the Dynasty deck goes to its discard pile, which is shuffled to rebuild the deck. When it is the Accession, flip its State card and use the new table.</li></ol>
 <h2>How it chooses</h2>
-<ul><li><b>Acquire or Break through</b>: the Market card worth the most points; if tied, the one carrying the most tokens; then the lowest slot number. Each Progress placed on a card makes it worth 1 more point in its eyes.</li>
+<ul><li><b>Acquire or Break through</b>: the Market card worth the most points. If tied, the one carrying the most tokens. Then the lowest slot number. Each Progress placed on a card makes it worth 1 more point in its eyes.</li>
 <li>Cards it gains go <b>on top of its deck</b>: the card first, the Unrest on top.</li>
-<li>If it must Break through with no valid card, it takes the top card of the relevant deck; if that is impossible, it gains 2 Progress.</li>
+<li>If it must Break through with no valid card, it takes the top card of the relevant deck. If that is impossible, it gains 2 Progress.</li>
 <li><b>Exile</b>: the lowest slot with no token. <b>Abandon / Recall</b>: its most recently played Region (to its discard pile, or on top of its deck).</li>
 <li>It only shuffles its discard pile during its Cleanup.</li>
 <li>It ignores your effects that would make it Discard or Return an Unrest. Any effect of its that gives you an Unrest, steals from you, makes you discard, Abandon or Recall counts as an Attack: your protections work.</li>
 <li>For the Bot, a variable-points card is worth 5, and a conditional card is worth its maximum.</li></ul>
 <h2>End of the game</h2>
-<p>Same triggers as in multiplayer, plus two: the Dynasty deck is exhausted, or the Bot gains King of Kings. <b>If the game ends in a Collapse, you lose.</b> At the Countdown, the Bot scores 1 point per Progress, 1 point per group of 10 Materials and Population combined, and its card points (hand, play, deck, discard, History; not the Dynasty deck or its Power card). You need strictly more points than it.</p>
+<p>Same triggers as in multiplayer, plus two: the Dynasty deck is exhausted, or the Bot gains King of Kings. <b>If the game ends in a Collapse, you lose.</b> At the Countdown, the Bot scores 1 point per Progress, 1 point per group of 10 Materials and Population combined, and its card points (hand, play, deck, discard, History, not the Dynasty deck or its Power card). You need strictly more points than it.</p>
 <h2>Five difficulty levels</h2>
 <div class="tw"><table><tr><th>Level</th><th>Setting</th></tr>
-<tr><td>Chieftain</td><td>4 slots only; a 5 or 6 on the die covers nothing. Recommended to start.</td></tr>
+<tr><td>Chieftain</td><td>4 slots only, a 5 or 6 on the die covers nothing. Recommended to start.</td></tr>
 <tr><td>Warlord</td><td>Like Chieftain, and at the end of its turn the top card of the Bot deck is discarded.</td></tr>
 <tr><td>Imperator</td><td>The standard rules, 5 slots.</td></tr>
 <tr><td>Sovereign</td><td>The Bot starts with 3 Materials, 2 Population, 1 Progress and scores 1 point per group of 5 resources.</td></tr>

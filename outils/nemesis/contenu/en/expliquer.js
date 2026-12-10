@@ -31,7 +31,7 @@ ecrans:[
 {t:'The Intruders',
  dire:'“There are 4 kinds of Intruders, drawn at random from the Intruder bag, which fills up every Round: the colony grows while you play. The Queen has her own mechanics, which I will explain when the time comes during the game: in short, she is going to be very hard to kill.”',
  html:`<div class="flow"><div>Larva</div><span aria-hidden="true">→</span><div>Adult</div><span aria-hidden="true">→</span><div>Drone</div><span aria-hidden="true">→</span><div>Queen</div></div>
- <div class="duo"><div><h3>Movement</h3><p>Intruders always move toward the nearest player.</p></div><div><h3>Attack</h3><p>Whoever made the noise; otherwise, the first player in turn order.</p></div></div>`,
+ <div class="duo"><div><h3>Movement</h3><p>Intruders always move toward the nearest player.</p></div><div><h3>Attack</h3><p>Whoever made the noise. Otherwise, the first player in turn order.</p></div></div>`,
  pl:'A quick reminder',
  piege:'A Secure token protects you from an Intruder entering the Room. It protects you neither from attacks by Intruders already there, nor from Opportunity Attacks when you leave a Room.'},
 {t:'Fighting back',
@@ -62,6 +62,6 @@ aide:`<div><h3>Round</h3><ul><li>Players → Intruders → Event → Cleanup.</l
 <div><h3>Your turn</h3><ul><li>2 Actions.</li><li>Then −1 Oxygen if Life Support is down, −1 Health if your Room has Fire.</li></ul></div>
 <div><h3>Costs</h3><ul><li><b>0 cards</b>: play a card, Pass.</li><li><b>1 card</b>: Move, Shot, Burst, Melee, Item…</li><li><b>2 cards</b>: Room Action, Cautious Move.</li><li>Crossed-out alien = not in Combat.</li></ul></div>
 <div><h3>Movement</h3><ul><li>Opportunity Attacks, then Noise roll.</li><li>Hazard = an Intruder in your Room.</li></ul></div>
-<div><h3>Combat</h3><ul><li><b>Shot</b>: 1 Hit, then roll; the Intruder dies if the roll ≤ its Hits.</li><li><b>Burst</b>: in a Corridor, 1 Hit kills an Adult or a Larva, 2 a Drone.</li></ul></div>
-<div><h3>Objective and victory</h3><ul><li>Objective chosen once, on your turn; earlier = more cards.</li><li>Victory: escaped or hibernating + Objective completed + survive the infection.</li></ul></div>`
+<div><h3>Combat</h3><ul><li><b>Shot</b>: 1 Hit, then roll. The Intruder dies if the roll ≤ its Hits.</li><li><b>Burst</b>: in a Corridor, 1 Hit kills an Adult or a Larva, 2 a Drone.</li></ul></div>
+<div><h3>Objective and victory</h3><ul><li>Objective chosen once, on your turn, earlier = more cards.</li><li>Victory: escaped or hibernating + Objective completed + survive the infection.</li></ul></div>`
 };

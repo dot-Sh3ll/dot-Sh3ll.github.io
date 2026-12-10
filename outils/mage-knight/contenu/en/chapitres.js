@@ -10,7 +10,7 @@ const TOPICS=[
  quiz:[
  {q:`At the start of your turn, your Deck is empty but you still have 3 cards in hand.`,o:[`You must announce the end of the Round`,`You choose: announce the end of the Round or play a turn`,`You reshuffle your discard pile to draw`],a:1,why:`Announcing is only mandatory if your hand is empty too. You never reshuffle your discard pile during a Round.`},
  {q:`Who chooses their Tactic card first?`,o:[`The player with the most Fame`,`The player with the least Fame`,`The first player in the previous Turn Order`],a:1,why:`The player lowest on the Fame track chooses first. If tied, the one whose Turn Order token is lowest.`},
- {q:`You announce the end of the Round. What happens?`,o:[`You play your turn, then the Round stops`,`You don't play; each other player plays one last turn`,`The Round stops immediately for everyone`],a:1,why:`The announcement replaces your turn. You don't even benefit from a Mine or a Glade.`}]},
+ {q:`You announce the end of the Round. What happens?`,o:[`You play your turn, then the Round stops`,`You don't play, each other player plays one last turn`,`The Round stops immediately for everyone`],a:1,why:`The announcement replaces your turn. You don't even benefit from a Mine or a Glade.`}]},
 {t:'The turn',h:'The turn in detail',rules:[
  `Regular Turn: an optional Movement, then a single action (combat, interaction, entering an adventure site). No more Movement after the action.`,
  `Rest, instead: no Movement and no action. Standard Rest: discard one non-Wound card and as many Wounds as you like. Slow Recovery, if you only have Wounds: show your hand and discard just one.`,
@@ -42,7 +42,7 @@ const TOPICS=[
  `By Day, the garrison of a Keep or a Mage Tower is revealed as soon as a player arrives on an adjacent space. At Night, it stays hidden until the assault.`,
  `A Ruins token placed at Night stays face down until a player enters the space, or until the next Day.`,
  `In a Dungeon, Night rules apply even in broad Day.`,
- `Crystals: a Crystal turns back into pure mana whenever you like; the reverse requires an effect. Three per colour at most: an extra Crystal gained from an effect becomes a simple Mana token, one from a Mine or a reward is lost.`],
+ `Crystals: a Crystal turns back into pure mana whenever you like. The reverse requires an effect. Three per colour at most: an extra Crystal gained from an effect becomes a simple Mana token, one from a Mine or a reward is lost.`],
  quiz:[
  {q:`It is Night. A card gave you a gold mana token. Can it pay for the stronger effect of a green card?`,o:[`Yes, gold replaces any colour`,`No, gold can't be used at Night`,`Yes, but only if it comes from a card`],a:1,why:`At Night, gold mana is useless, wherever it comes from.`},
  {q:`At Night, you stop next to a Keep whose token is face down.`,o:[`The token is revealed`,`It stays hidden, unless you assault`,`It is revealed then hidden again`],a:1,why:`Revealing by simple proximity only works by Day.`},
@@ -74,7 +74,7 @@ const TOPICS=[
  `Odd level: the next Level token becomes visible (Armor or Hand Limit goes up) and you receive one more Command token.`,
  `Even level: a Skill and an Advanced Action. Reveal two tiles from your stack, keep one, place the other in the common Offer, then take the Advanced Action of your choice from the Offer.`,
  `Even-level variant: instead, take a Skill left by another player in the common Offer. Your two tiles go there, and you receive the Advanced Action from the bottom of the Offer.`,
- `Three kinds of Skills: usable once per turn; once per Round (the tile is flipped); interactive, once per Round, whose effect lasts until your next turn and affects the other players.`,
+ `Three kinds of Skills: usable once per turn. Once per Round (the tile is flipped). Interactive, once per Round, whose effect lasts until your next turn and affects the other players.`,
  `Any newly gained card goes on top of your Deck.`],
  quiz:[
  {q:`You reach Level 3. What do you gain?`,o:[`A Skill and an Advanced Action`,`A Command token and the next Level token`,`A Spell`],a:1,why:`Odd Levels improve Armor or Hand Limit and add a Command token.`},
@@ -139,19 +139,19 @@ const TOPICS=[
  {q:`Plundering a Village is…`,o:[`Your action for the turn, for −1 Reputation`,`Outside your turn: −1 Reputation and 2 cards drawn`,`A combat against a grey token`],a:1,why:`Plundering is decided after the end of your turn and sets up the next one.`}]},
 {t:'Adventures',h:`Adventure sites and rampaging enemies`,rules:[
  `Entering an adventure site is the action for the turn. No Reputation to gain or lose. A conquered site gets your Shield token, and the reward arrives at the end of the turn.`,
- `Monster Den: one brown enemy. Reward: 2 Crystals rolled on the die (gold: colour of your choice; black: +1 Fame instead). If you fail, the enemy stays in place, face up.`,
+ `Monster Den: one brown enemy. Reward: 2 Crystals rolled on the die (gold: colour of your choice, black: +1 Fame instead). If you fail, the enemy stays in place, face up.`,
  `Dungeon: one brown enemy, without your Units and with Night rules. Reward by die: gold or black gives a Spell, another colour an Artifact. If you fail, the token is discarded. A conquered Dungeon can be done again, for Fame only.`,
  `Ruins: a yellow token. Altar: pay 3 mana of the shown colour and gain 7 Fame. Or enemies guard a treasure: survivors stay in place, and the reward goes to whoever defeats the last one.`,
  `Spawning Grounds and Tomb: more dangerous cousins of the Monster Den and the Dungeon. The details are on their Description card.`,
  `Rampaging enemies: defeating them earns +1 Reputation per Orc Marauders and +2 per Draconum. Met in Ruins, they earn none.`],
  quiz:[
- {q:`You fail in a Dungeon. What happens to the Enemy token?`,o:[`It stays on the space, face up`,`It is discarded; a new one will be drawn next time`,`It becomes a rampaging enemy`],a:1,why:`It is in the Monster Den and the Ruins that undefeated enemies stay in place.`},
+ {q:`You fail in a Dungeon. What happens to the Enemy token?`,o:[`It stays on the space, face up`,`It is discarded, a new one will be drawn next time`,`It becomes a rampaging enemy`],a:1,why:`It is in the Monster Den and the Ruins that undefeated enemies stay in place.`},
  {q:`You enter a Dungeon during a Day Round. Can the Source's gold die be used?`,o:[`Yes, it is Day`,`No, Night rules apply there`,`Yes, but it counts as black`],a:1,why:`On the other hand, black mana becomes usable there for a Spell's stronger effect.`},
  {q:`Monster Den reward: your two rolls give black and gold.`,o:[`Two Crystals of your choice`,`+1 Fame and a Crystal of the colour of your choice`,`Nothing`],a:1,why:`Black is worth 1 Fame, gold lets you choose the Crystal's colour.`}]},
 {t:'Cities',h:'Besieging and ruling a City',rules:[
  `Entering an unconquered City triggers the assault: Fortified defenders, −1 Reputation. The City's level, set by the scenario, determines its defenders.`,
  `Defenders' bonus by colour. White: +1 Armor. Blue: +2 to Fire or Ice Attacks, +1 to Cold Fire Attacks. Red: physical attacks become Brutal. Green: physical attacks become Poison.`,
- `Each defender defeated lets you place a Shield token on the City card. When all are defeated, the City is conquered. Its Lord is the player with the most Shields; if tied, the one who placed first.`,
+ `Each defender defeated lets you place a Shield token on the City card. When all are defeated, the City is conquered. Its Lord is the player with the most Shields. If tied, the one who placed first.`,
  `In a conquered City, any player can interact, with +1 Influence per Shield they placed there. Red: Artifacts for 12 Influence. Blue: Spells, as in a Mage Tower. White: any Unit, and 2 Influence to add an Elite to the Offer. Green: Advanced Actions for 6 Influence.`,
  `Ending your turn in or next to a conquered City where you have a Shield: Limit +1, or +2 for the Lord. This bonus doesn't add to the Keeps' bonus: you keep the best one.`,
  `No combat between players in a City.`,
@@ -166,7 +166,7 @@ const TOPICS=[
  `Here, a Block can be partial. In the Ranged phase, you need 2 Block points per Attack point. In Melee, 1 for 1.`,
  `The attacker assigns the Damage. To inflict a Wound on a Hero or a Unit, you need as much Damage as its Armor, double if the Unit is resistant.`,
  `In Melee, Damage can also steal an Artifact (5 Damage) or force the opponent to withdraw to an adjacent safe space, for its Move cost. In that case the combat ends and you win.`,
- `Winner's Fame: 1 point + 2 per Level of difference if they were a lower Level; 1 point at equal Level if they had less Fame; nothing otherwise. If nobody withdraws, the attacker returns to where they came from, with no winner.`],
+ `Winner's Fame: 1 point + 2 per Level of difference if they were a lower Level. 1 point at equal Level if they had less Fame, nothing otherwise. If nobody withdraws, the attacker returns to where they came from, with no winner.`],
  quiz:[
  {q:`Ranged phase: you are hit by a physical Ranged Attack of 4. You play Block 6. How much Damage gets through?`,o:[`None`,`1`,`4`],a:1,why:`In this phase, 2 Block points stop 1 Attack point: 6 Block stops 3.`},
  {q:`How much Damage must be assigned to inflict a Wound on a Hero with Armor 3?`,o:[`1 is enough`,`3`,`6`],a:1,why:`Against a player, you must reach the Armor. Against a regular enemy, the slightest Damage wounded.`}]},
@@ -204,7 +204,7 @@ function labAct(v){const [k,x]=v.split(':');
 /* ---------- Parcours : chapitres, cas pratiques, quiz ---------- */
 const NEWT=[
 {t:'Goal of the game',h:'Goal of the game and components',rules:[
- `You play a Mage Knight: you explore, fight and grow in power. The scenario sets the goal and the length; in competitive play, the player with the most Fame wins.`,
+ `You play a Mage Knight: you explore, fight and grow in power. The scenario sets the goal and the length. In competitive play, the player with the most Fame wins.`,
  `Your Hero starts with a Deck of 16 Basic Action cards, a hand of 5 cards, Armor 2 and a single Command token.`,
  `The board is built by exploring: first Countryside tiles (green back), then Core tiles (brown back), where the Cities are.`,
  `Two tracks follow you: Fame, which raises your Level, and Reputation, which weighs on your interactions.`,
@@ -220,7 +220,7 @@ const NEWT=[
  `A card is only used once per turn, for a single one of its effects.`,
  `At the end of the turn, played cards go to the discard pile. The others stay in hand, except those you choose to discard, then you draw up to your Hand Limit.`,
  `When the Deck is empty, the discard pile isn't reshuffled: you must wait for the end of the Round.`,
- `Discarding sends a card to your discard pile; destroying removes it from the game. "Any card" never means a Wound.`],
+ `Discarding sends a card to your discard pile. Destroying removes it from the game. "Any card" never means a Wound.`],
  quiz:[{q:`You need 3 Move points. You have March (Move 2, stronger 4), other cards, and no mana.`,o:[`Impossible without mana`,`March, plus another card sideways`,`March played twice`],a:1,why:`A sideways card adds 1 point. A card is only played once per turn.`},
  {q:`Can you play a card sideways to add 1 to a Ranged Attack?`,o:[`Yes`,`No, a sideways card only gives a normal physical Attack`,`Yes, but only a white card`],a:1,why:`Sideways cards help neither Ranged Attacks, nor Siege, nor elements.`}]},
 {t:'Mana',h:'Mana and Crystals',rules:[
@@ -250,7 +250,7 @@ const NEWT=[
  `You must reach the enemy Armor in a single attack. Nothing carries over from one phase to the next or from one turn to the next.`,
  `A defeated enemy's Fame is scored immediately. Level only changes at the end of the turn.`,
  `Only one combat per turn, and no Healing during combat.`,
- `If you fail: a rampaging enemy stays on its space; after a failed assault, you fall back to the space you came from.`],
+ `If you fail: a rampaging enemy stays on its space. After a failed assault, you fall back to the space you came from.`],
  quiz:[{q:`Enemy with Armor 5. You deal 3 in phase 1, then 3 in phase 4.`,o:[`It is defeated: 6 in total`,`It isn't defeated: each attack must reach 5 on its own`,`It is defeated in phase 4 only`],a:1,why:`Damage doesn't add up from one attack to the next.`},
  {q:`You play Block 3 against an Attack of 4.`,o:[`You only take 1 Damage`,`The Block fails: you take 4 Damage`,`The enemy is pushed back`],a:1,why:`Against an enemy, Block is all or nothing.`}]},
 {t:'Wounds',h:'Wounds, Rest and Healing',rules:[
@@ -314,16 +314,16 @@ NEWT.push(
  `Challenging a rampaging enemy, or attacking Volkare or another player, across a Wall: the target is Fortified. An assault on a fortified site across a Wall makes its defenders doubly Fortified.`,
  `Rampaging enemies never attack you across a Wall: ending a move on a space separated from them by a Wall doesn't provoke them.`,
  `Maze and Labyrinth: adventure sites. Entering is your action. Only one of your Ready Units can come with you. You pay 2, 4 or 6 Move points, with effects played for the occasion and not leftovers from your movement.`,
- `There you fight a brown enemy (Maze) or a red one (Labyrinth). Victory: the reward depends on the path paid for, and your Shield marks that path; you won't come back, but another player can take a free path. Defeat: the token is discarded.`,
+ `There you fight a brown enemy (Maze) or a red one (Labyrinth). Victory: the reward depends on the path paid for, and your Shield marks that path. You won't come back, but another player can take a free path. Defeat: the token is discarded.`,
  `Deep Mine: like a Mine, but you choose the Crystal's colour among those offered when you enter, before your combat rewards.`,
  `Refugee Camp: you can recruit any Unit in the Offer there. Normal cost for a Village Unit, +1 for a Keep, Mage Tower or Monastery Unit, +3 for a Unit only recruitable in a City.`,
  `Solo variant "Offer control": at the end of each Round, in addition to the bottom card, you may remove the middle card of the Spell and Advanced Action Offers.`],
- quiz:[{q:`You enter a Maze by paying 4 Move points. How many of your Units can take part?`,o:[`None`,`Just one, chosen on entering`,`All of them`],a:1,why:`One Ready Unit comes with you; the others can neither act nor absorb.`},
+ quiz:[{q:`You enter a Maze by paying 4 Move points. How many of your Units can take part?`,o:[`None`,`Just one, chosen on entering`,`All of them`],a:1,why:`One Ready Unit comes with you. The others can neither act nor absorb.`},
   {q:`At the Refugee Camp, a Monastery Unit costs 7. How much do you pay?`,o:[`7`,`8`,`10`],a:1,why:`+1 for a Keep, Mage Tower or Monastery Unit.`},
   {q:`Orcs are on the other side of a Wall. You move along their space without crossing it.`,o:[`They attack you`,`They aren't provoked`,`They attack, but are Fortified`],a:1,why:`A rampaging enemy never attacks across a Wall.`}]},
 {t:'Legion: enemies',h:'The Lost Legion: new enemy abilities',rules:[
  `Multiple attacks: an enemy with several Attack values strikes several times. Each attack is blocked and absorbed separately, in the order you choose. It is only "blocked" if all its attacks are.`,
- `Elusive: two Armor values. The higher one applies in the Ranged and Siege phase. If you block all its attacks, the lower one applies in the Attack phase; otherwise the higher one stays until the end of the combat, even if you prevented it from attacking.`,
+ `Elusive: two Armor values. The higher one applies in the Ranged and Siege phase. If you block all its attacks, the lower one applies in the Attack phase. Otherwise the higher one stays until the end of the combat, even if you prevented it from attacking.`,
  `Assassination: its unblocked Damage all goes to the Hero, never to Units. Your Units can however help block it.`,
  `Heavy: in the Block phase, each Move point spent reduces its Attack by 1, for Blocking and for Damage. An Attack reduced to 0 is blocked. Move effects must be played during the combat.`,
  `Unfortified: it is never Fortified, neither in a fortified site nor across a Wall.`,
@@ -334,7 +334,7 @@ NEWT.push(
   {q:`A Heavy enemy attacks at 8. You play 3 Move points during the Block. How much Block do you still need?`,o:[`8`,`5`,`3`],a:1,why:`Each Move point reduces its Attack by 1: 8 − 3 = 5.`}]},
 {t:'Legion: Units',h:'The Lost Legion: new Units',rules:[
  `Thugs: if you recruit them during an interaction, your Reputation bonus or penalty is reversed for that whole interaction. They only absorb Damage if you pay 2 Influence during the combat.`,
- `Heroes (the Unit): recruiting them doubles your Reputation bonus or penalty for the interaction. During an assault on a fortified site, their abilities cost 2 Influence; they can still absorb damage.`,
+ `Heroes (the Unit): recruiting them doubles your Reputation bonus or penalty for the interaction. During an assault on a fortified site, their abilities cost 2 Influence. They can still absorb damage.`,
  `You can't recruit Thugs and Heroes in the same interaction.`,
  `Delphana Masters: recruitable only by interaction. Once activated, they can use several of their abilities, each once, by paying their mana.`,
  `Magic Familiars: also recruitable at a Magical Glade, as an action and with no Reputation effect. You pay one basic mana, then one Crystal at the start of each following Round, or they leave the game.`,
@@ -347,7 +347,7 @@ NEWT.push(
  `His army depends on the level set on his figure's base, from 4 to 15. Beyond that, set half the level and double the tokens.`,
  `Fighting him means facing all his tokens at once, in four ordinary phases. His troops aren't Fortified, except in a fortified site or across a Wall.`,
  `Before the combat, his die determines the attack he makes himself. It is always Brutal and Assassination: block it, or your Hero takes it alone.`,
- `Volkare can't be targeted and has Arcane Immunity. He is defeated when all his troops are; eliminating them all in the first phase avoids his attack.`,
+ `Volkare can't be targeted and has Arcane Immunity. He is defeated when all his troops are. Eliminating them all in the first phase avoids his attack.`,
  `If he attacks you, you choose: retreat for 2, 3 or 4 Wounds depending on whether it is the first, second or third Day/Night pair, or fight.`,
  `You can also assault him from an adjacent space, alone or together, without losing Reputation. If you don't defeat him, you return to your space.`],
  quiz:[{q:`Volkare rolls his attack on the die. Can you assign its Damage to a Unit?`,o:[`Yes`,`No: his attack has Assassination`,`Yes, if it resists the attack's type`],a:1,why:`All his attacks are Brutal and Assassination.`},
@@ -364,10 +364,10 @@ NEWT.push(
   {q:`A Vampiric enemy with Armor 5 deals you 2 Wounds. What is its Armor in the Attack phase?`,o:[`5`,`6`,`7`],a:2,why:`+1 per Wound added to your hand.`},
   {q:`Your Faction die shows blue.`,o:[`Elementalists`,`Dark Crusaders`,`Reroll`],a:1,why:`Black, blue or red mean the Dark Crusaders.`}]},
 {t:'Tezla: Leaders',h:'Shades of Tezla: sites and Faction Leaders',rules:[
- `Forgotten Valley: works like a Magical Glade; entering it costs 2.`,
- `Necropolis and Graveyards: Night rules apply there in broad Day, and starting your turn on one at Night gives a black mana token. The Necropolis costs 2; a Graveyard costs the terrain it covers.`,
+ `Forgotten Valley: works like a Magical Glade, entering it costs 2.`,
+ `Necropolis and Graveyards: Night rules apply there in broad Day, and starting your turn on one at Night gives a black mana token. The Necropolis costs 2. A Graveyard costs the terrain it covers.`,
  `Faction Leader: a large token with levels. Its starting level, set by the scenario, gives its Armor, its Attack and the number of its Faction's tokens accompanying it. It has Arcane Immunity.`,
- `Attacking it: all your Attacks against it form a single attack. If it matches its Armor, place a Shield on its current level; each multiple of its Armor removes one more level.`,
+ `Attacking it: all your Attacks against it form a single attack. If it matches its Armor, place a Shield on its current level. Each multiple of its Armor removes one more level.`,
  `It attacks like any enemy, based on its level at the start of the combat. Its marker only drops at the end of the combat, down to the first row without a Shield. A Shield on level 1: it is defeated.`,
  `Its companions don't come back when its level drops. Defeating it earns the Fame shown, but no Faction token.`,
  `With several players, it is assaulted like a City: enemies are split, each enters their space and fights their share, and all suffer its attack.`,
@@ -385,4 +385,4 @@ const PARTS=[['The basics',['Goal of the game','The cards','Mana','The turn','Mo
  ['Expansions',['Legion: sites','Legion: enemies','Legion: Units','Volkare','Tezla: Factions','Tezla: Leaders']],
  ['Appendix',['Glossary']]];
 const COURSE=[];PARTS.forEach(([p,l])=>l.forEach(n=>{const t=TP(n);t.part=p;COURSE.push(t)}));
-TP('Move').rules.unshift(`Entering a space costs Move points depending on its terrain; the table is in the Reference tab. Unspent points are lost at the end of the turn.`);
+TP('Move').rules.unshift(`Entering a space costs Move points depending on its terrain. The table is in the Reference tab. Unspent points are lost at the end of the turn.`);

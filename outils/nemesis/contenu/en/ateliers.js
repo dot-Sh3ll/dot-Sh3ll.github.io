@@ -33,7 +33,7 @@ init(r){const TOT={reine:9,guerrier:8,adulte:16,larve:6,vierge:1};let S;
   if(dead&&k!=='vierge'){const lieu=mode==='co'?'the Corridor':'your Room';
    if(k==='reine'){gone=true;m=mode==='ev'?`<b>Add 2 Drones</b> to the bag.`+add('guerrier',2):`<b>Place 1 Drone</b> in ${lieu}.`}
    else if(mode==='ev')m=k==='larve'?`<b>Add 2 Drones</b> to the bag.`+add('guerrier',2):`<b>Add 2 Larvae</b> to the bag.`+add('larve',2);
-   else if(mode==='co')m=k==='larve'?'<b>Place 1 Larva</b> in the Corridor.':'<b>Place the number of Intruders shown on the back of the token</b> in the Corridor (white number: Adults; red number: Drones).';
+   else if(mode==='co')m=k==='larve'?'<b>Place 1 Larva</b> in the Corridor.':'<b>Place the number of Intruders shown on the back of the token</b> in the Corridor (white number: Adults, red number: Drones).';
    else m=`<b>Place 1 ${TY[k]}</b> in your Room: it Attacks at once.`}
   else if(mode==='ev'){
 
@@ -45,7 +45,7 @@ init(r){const TOT={reine:9,guerrier:8,adulte:16,larve:6,vierge:1};let S;
    if(k==='reine'){if(q)m='<b>Activate the Queen.</b>';else{m=`The Queen is not on the board: <b>place her in ${lieu}</b>.`;$('#sa-q',r).checked=true}}
    else if(k==='vierge'){m=`Nothing appears: <b>add 2 Adults</b> to the bag.`+add('adulte',2);back=true}
    else if(mode==='co'&&k==='larve')m='<b>Place 1 Larva</b> in the Corridor.';
-   else if(mode==='co')m='<b>Place the number of Intruders shown on the back of the token</b> in the Corridor (white number: Adults; red number: Drones).';
+   else if(mode==='co')m='<b>Place the number of Intruders shown on the back of the token</b> in the Corridor (white number: Adults, red number: Drones).';
    else m=`<b>Place 1 ${TY[k]}</b> in your Room: it Attacks at once.`}
   if(gone){S.bag[k]--;S.out++;m+=' The Queen token is <b>removed from the game</b>.';}else if(!back){S.bag[k]--;m+=` The ${TY[k]} token goes back under its pile.`}else m+=' The Blank token goes back into the bag.';
   const lab={ev:'Event Phase',co:'Noise marker',sa:'Hazard'}[mode];
@@ -72,7 +72,7 @@ init(r){let S;const POS=[1,3,5,7];
   if(!cs.length){draw();$('#br-out',r).innerHTML=`No adjacent Corridor shows ${n}: <b>nothing happens</b>. Phew.`;$('#br-out',r).className='out ok';return}
   const lines=cs.map(c=>{if(c.intrus.length){c.intrus.sort((a,b)=>SIZE[b]-SIZE[a]);const k=c.intrus.shift();S.room.push(k);return `Corridor ${n}: it holds Intruders, <b>the largest (${TY[k]}) enters your Room</b> and Attacks you${k==='larve'?' (a Larva contaminates and infects you)':''}.`}
    if(c.app)return `Corridor ${n}: Intruders appeared there, <b>the largest enters your Room</b> and Attacks you.`;
-   if(c.bruit){c.bruit=false;c.app=true;return `Corridor ${n}: there was already a Noise marker, <b>resolve it</b>: remove it and draw a token from the bag ("Corridor" column); Intruders appear in that Corridor.`}
+   if(c.bruit){c.bruit=false;c.app=true;return `Corridor ${n}: there was already a Noise marker, <b>resolve it</b>: remove it and draw a token from the bag ("Corridor" column), Intruders appear in that Corridor.`}
    c.bruit=true;return `Corridor ${n}: empty and unmarked, <b>place a Noise marker</b>.`});
   draw();
   $('#br-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 6px">${x}</p>`).join('')+'<p class="small muted" style="margin:0">Roll again on the same situation to watch the markers turn into Intruders.</p>';$('#br-out',r).className=S.room.length?'out bad':'out'};
@@ -105,7 +105,7 @@ init(r){let S;
 rafale:{html:()=>`<div class="lab"><h3>Simulator: assigning a Burst</h3><p class="hint">Roll the Burst die, then assign the Hits: at most 1 per Adult or Larva, exactly 2 per Drone.</p>
 <div class="foes" id="ra-foes"></div>
 <div class="dice" id="ra-dice"><button type="button" class="pri" id="ra-roll">Roll the Burst die</button><span class="dice-res" id="ra-face"></span></div>
-<p class="small muted">Burst die (6 faces): three 1s, one 2, one 3, one 4. Half the time you get a single Hit; 2 Hits on average.</p>
+<p class="small muted">Burst die (6 faces): three 1s, one 2, one 3, one 4. Half the time you get a single Hit, 2 Hits on average.</p>
 <div class="out" id="ra-left">Roll the Burst die.</div>
 <div class="row" style="margin-top:8px"><button type="button" class="pri" id="ra-go" disabled>Resolve</button><button type="button" id="ra-new">New Corridor</button></div><div class="out" id="ra-out" hidden></div></div>`,
 init(r){let S;

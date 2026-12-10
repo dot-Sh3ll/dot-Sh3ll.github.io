@@ -14,7 +14,7 @@ ecrans:[
  pl:'Attention',
  piege:'Une carte ne sert qu\'une fois par tour, pour un seul de ses effets : la base, l\'amélioré, ou inclinée.'},
 {t:'Le mana',
- dire:'« Le mana paie vos effets améliorés, et il doit être de la couleur demandée par la carte. Il y a trois moyens d\'avoir du mana : utiliser un dé Mana de la Source ; ou bien utiliser des Cristaux, que vous gagnerez et pourrez conserver pour plus tard ; ou bien encore des jetons de mana, à utiliser pendant votre tour. Pour les dés de la Source, vous ne pourrez en prendre qu\'un seul par tour. »',
+ dire:'« Le mana paie vos effets améliorés, et il doit être de la couleur demandée par la carte. Il y a trois moyens d\'avoir du mana : utiliser un dé Mana de la Source. Ou bien utiliser des Cristaux, que vous gagnerez et pourrez conserver pour plus tard. Ou bien encore des jetons de mana, à utiliser pendant votre tour. Pour les dés de la Source, vous ne pourrez en prendre qu\'un seul par tour. »',
  html:`<div class="trio"><div><h3>Dé de la Source</h3><p>Un seul par tour, relancé à la fin de votre tour.</p></div><div><h3>Cristal</h3><p>Il se garde. Trois par couleur au plus.</p></div><div><h3>Jeton</h3><p>Perdu à la fin du tour s'il n'a pas servi.</p></div></div>
  <p>Le mana or remplace n'importe quelle couleur fondamentale, le Jour seulement.</p>`,
  pl:'Petit piège à signaler',
@@ -26,7 +26,7 @@ ecrans:[
  pl:'Petit piège à signaler',
  piege:'7 cartes en main pour une Limite de 5 ? Vous ne défaussez rien : vous ne piochez pas, c\'est tout.'},
 {t:'Se déplacer et explorer',
- dire:'« Selon le terrain sur lequel vous vous déplacez, il vous en coûtera plus ou moins de points de Mouvement. Traverser une Plaine est relativement facile ; traverser un Désert, c\'est plus compliqué. Certains terrains sont plus ou moins faciles à traverser selon qu\'il fait Jour ou Nuit. Eh oui, dans Mage Knight, il y a un cycle Jour-Nuit. Mais rassurez-vous, ça ne change pas grand-chose : je vous en parlerai pendant la partie. Si votre Héros est au bord d\'une tuile, il est considéré comme au bord de la carte du monde : pour 2 points, il pourra révéler une nouvelle tuile, qui se placera à côté de la sienne. »',
+ dire:'« Selon le terrain sur lequel vous vous déplacez, il vous en coûtera plus ou moins de points de Mouvement. Traverser une Plaine est relativement facile. Traverser un Désert, c\'est plus compliqué. Certains terrains sont plus ou moins faciles à traverser selon qu\'il fait Jour ou Nuit. Eh oui, dans Mage Knight, il y a un cycle Jour-Nuit. Mais rassurez-vous, ça ne change pas grand-chose : je vous en parlerai pendant la partie. Si votre Héros est au bord d\'une tuile, il est considéré comme au bord de la carte du monde : pour 2 points, il pourra révéler une nouvelle tuile, qui se placera à côté de la sienne. »',
  html:`<ul class="tags"><li>Plaine <b>2</b></li><li>Collines <b>3</b></li><li>Forêt <b>3</b></li><li>Terres désolées <b>4</b></li><li>Désert <b>5</b></li><li>Marais <b>5</b></li><li>Lac, montagne : infranchissables</li></ul>
  <p class="big1">Révéler une tuile : 2 points, depuis une case voisine de son emplacement. +1 Gloire.</p>`,
  pl:'Petit rappel',
@@ -52,7 +52,7 @@ ecrans:[
  piege:'Dégâts et Blessures sont deux choses différentes. Le petit calcul du nombre de Blessures après des Dégâts, je vous l\'expliquerai le moment venu.'},
 {t:'La fin d\'une Manche',
  dire:'« Quand votre Deck est vide, vous ne remélangez pas votre défausse pour vous refaire une pioche. Dans Mage Knight, quand votre Deck est vide au début de votre tour, vous pouvez annoncer la fin de la Manche : chacun des autres joueurs fait alors un dernier tour. Ensuite, et seulement à ce moment-là, tout le monde remélange toutes ses cartes, Blessures comprises… et le Jour devient Nuit. »',
- html:`<div class="trio"><div><h3>Deck vide</h3><p>Au début de votre tour, vous pouvez décider de le passer pour mettre fin à la Manche. Si votre main est vide aussi, vous devez annoncer la fin de la Manche.</p></div><div><h3>Nouvelle Manche</h3><p>Toutes vos cartes sont remélangées, Blessures comprises. Le Jour devient Nuit.</p></div><div><h3>Cartes Tactique</h3><p>Chaque Manche, le moins Glorieux choisit en premier ; le plus petit numéro joue d'abord.</p></div></div>`,
+ html:`<div class="trio"><div><h3>Deck vide</h3><p>Au début de votre tour, vous pouvez décider de le passer pour mettre fin à la Manche. Si votre main est vide aussi, vous devez annoncer la fin de la Manche.</p></div><div><h3>Nouvelle Manche</h3><p>Toutes vos cartes sont remélangées, Blessures comprises. Le Jour devient Nuit.</p></div><div><h3>Cartes Tactique</h3><p>Chaque Manche, le moins Glorieux choisit en premier. Le plus petit numéro joue d'abord.</p></div></div>`,
  pl:'Petit piège à signaler',
  piege:'Vous ne jouez pas votre tour avant d\'annoncer la fin de la Manche : l\'annonce le remplace entièrement.'},
 {t:'La fin de la partie',
@@ -77,7 +77,7 @@ plus:[
 ['En solo : 4 Manches et le joueur Fantôme','Seulement si vous jouez seul.']],
 aide:`<div><h3>Votre tour</h3><ul><li>Se déplacer (facultatif), puis une seule action, puis la fin du tour.</li><li>Ou se Reposer.</li><li>Au moins une carte jouée ou défaussée.</li></ul></div>
 <div><h3>Cartes</h3><ul><li>Effet de base gratuit, amélioré contre un mana de sa couleur.</li><li>Inclinée = 1 Mouvement, Influence, Attaque ou Parade.</li></ul></div>
-<div><h3>Mana</h3><ul><li>1 dé de la Source par tour.</li><li>Jetons perdus en fin de tour ; Cristaux gardés (3 par couleur).</li><li>Or = toute couleur fondamentale, le Jour.</li></ul></div>
+<div><h3>Mana</h3><ul><li>1 dé de la Source par tour.</li><li>Jetons perdus en fin de tour. Cristaux gardés (3 par couleur).</li><li>Or = toute couleur fondamentale, le Jour.</li></ul></div>
 <div><h3>Terrains (Jour)</h3><ul><li>Plaine 2 · Collines 3 · Forêt 3</li><li>Terres désolées 4 · Désert 5 · Marais 5</li><li>Révéler une tuile : 2 (+1 Gloire).</li></ul></div>
 <div><h3>Combat</h3><ul><li>Distance et Siège → Parade → Dégâts → Attaque.</li><li>Tout ou rien : l'Armure en une seule attaque.</li></ul></div>
 <div><h3>Blessures</h3><ul><li>1 par tranche d'Armure, arrondi au supérieur.</li><li>Repos : dans la défausse, elles reviennent. Soin : retirées.</li></ul></div>

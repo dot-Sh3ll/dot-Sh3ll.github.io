@@ -5,7 +5,7 @@ blocs:["The frame","Your first turn","The Invaders","Blight and Presence","Actin
 venir:[],
 pos:["Before the game","Spirit phase · Growth","Spirit phase · Energy and cards","Spirit phase · Play cards","Fast and Slow Power phases","A whole turn","Invader phase","Invader phase · Explore","Invader phase · Build","Invader phase · Ravage","Whenever a Blight is added","Power phases · Resolving a Power","Whenever you generate Fear","Invader phase · Fear","Spirit phase","Time Passes"],
 ui:{
- hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Go back to “{t}”",
+ retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",retPasser:"Skip",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Go back to “{t}”",
 pos:"Where in the turn",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
  chantier:"",versAide:"Open the reference sheet",
@@ -53,14 +53,14 @@ e:[
  r:["<b>A cooperative game.</b> Every player is a Spirit. You win or lose together. Within each phase of the turn, everyone plays at the same time, and you may talk freely: share your plans!",
     "<b>You win</b> the moment the condition of the current Terror Level is met. At Terror Level 1, there must be no trace of the Invaders left on the island: no Explorer, no Town, no City.",
     "<b>Frightening the Invaders with Fear cards makes victory easier.</b> The Fear cards you earn raise the Terror Level. At level 2, it is enough that no Town and no City remain. At level 3, it is enough that no City remains: a few Explorers and Towns may stay. A whole chapter will show you how to earn those cards.",
-    "<b>You lose</b> in three ways: the last Blight leaves the Blight space of the Invader board; a Spirit has no Presence left on the island; or a card must be turned up to Explore and the Invader deck is empty. These three defeats will make more sense later on."],
- q:[{q:"Terror Level 2. No City on the island; your Power destroys the last Town. 3 Explorers remain. What happens?",
+    "<b>You lose</b> in three ways: the last Blight leaves the Blight space of the Invader board. A Spirit has no Presence left on the island. Or a card must be turned up to Explore and the Invader deck is empty. These three defeats will make more sense later on."],
+ q:[{q:"Terror Level 2. No City on the island. Your Power destroys the last Town. 3 Explorers remain. What happens?",
   o:["You win at once: at level 2, no Town and no City is enough.","Play goes on: every Invader has to leave the island.","You win at the end of the turn, if no Town is built before then."],
   w:"You win the moment the condition of the current Terror Level is met. At level 2, Explorers no longer count."}]},
 {id:"ile",b:0,pos:0,t:"The island: lands, terrains, coast",l:"Each player brings a piece of the island: a board. Here is board A, the one you will see throughout this tutorial.",
  r:["Each board has <b>eight numbered lands</b>, two of each terrain: Jungle, Mountain, Sands, Wetland. Terrain matters a lot: it says where the Invaders will act.",
     "Two lands are <b>adjacent</b> when they touch, even at a corner, even across two boards when you play with others.",
-    "A land that touches the Ocean is <b>Coastal</b>; the others are Inland. The Ocean is not a land: nothing is ever placed there.",
+    "A land that touches the Ocean is <b>Coastal</b>, the others are Inland. The Ocean is not a land: nothing is ever placed there.",
     "Each land shows the pieces it starts with. These can be Invaders (Explorer, Town, City), Dahan, the people of the island, and Blight. You will see what Blight is a little later."],fig:"ile"},
 {id:"esprit",b:0,pos:0,t:"Your Spirit: its panel and its four cards",l:"Each Spirit has its cardboard panel and four Power cards. In this tutorial, you play River Surges in Sunlight.",
  r:["The top part of <b>your Spirit panel</b> shows the three options you will have in your Growth phase. Below come two Presence tracks (Energy per turn, Card Plays), your innate Power and your special rule. No need to worry: each of these parts gets its own step in the next chapter.",
@@ -96,7 +96,7 @@ e:[
 {id:"rapide-lent",b:1,pos:4,t:"Fast or Slow",l:"The Invaders act in the middle of the turn. A Power's speed says whether it acts before them, or after.",
  r:["<b>Fast</b> Powers resolve before the Invader phase, <b>Slow</b> ones after it. The same goes for innate Powers.",
     "A Fast Power not used in the Fast phase is lost for the turn: it cannot wait for the Slow phase.",
-    "You may always skip the effect of a Power. You keep its elements; its Energy is not given back."],
+    "You may always skip the effect of a Power. You keep its elements. Its Energy is not given back."],
  p:[["Choosing the target when playing the card","The target is chosen when the Power resolves: a Slow Power picks its land once the Invaders have acted."]],
  q:[{q:"Two players. You played Flash Floods, a Fast card, to destroy an Explorer in land 4. But the other Spirit has just removed it. Fast phase: what can you do with your card?",
   o:["Aim it at another land in range: the target is only chosen now.","Nothing: its target was set when you played it.","Keep it for the Slow phase, after the Invaders have Explored."],
@@ -128,7 +128,7 @@ e:[
 {id:"ravager",b:2,pos:9,t:"Ravage: the land and the Dahan",l:"The moment you want to avoid. A Ravage hits two things at once: the land itself, and the Dahan who live there.",
  r:["In every land of the Ravage card's terrain that holds Invaders, add up their Damage: <b>1 per Explorer, 2 per Town, 3 per City</b>.",
     "<b>The land</b>: 2 Damage or more adds 1 Blight, one only, however high the total. Less than 2 does nothing. What Blight does, and why you should fear it, is the whole next chapter.",
-    "<b>The Dahan</b>: every 2 Damage destroys one Dahan. You may not spread the Damage to spare them; a single Damage left over only Damages a Dahan, who recovers when Time Passes."],
+    "<b>The Dahan</b>: every 2 Damage destroys one Dahan. You may not spread the Damage to spare them. A single Damage left over only Damages a Dahan, who recovers when Time Passes."],
  p:[["Splitting the Damage between the land and the Dahan","The Damage total is not shared out: it applies in full to the land, and in full to the Dahan."]],
  q:[{q:"Ravage in a land with 1 Town, 1 Explorer and 2 Dahan: 2 + 1 = 3 Damage. What happens, before any fighting back?",
   o:["1 Blight is added, 1 Dahan is destroyed, the other is Damaged.","1 Blight is added and the Dahan are spared: only 1 Damage was left for them.","1 Blight is added and both Dahan are Damaged: the Damage is spread out."],
@@ -148,7 +148,7 @@ e:[
     "A destroyed Presence is set beside the island: it does <b>not</b> go back to your tracks: it is gone for good."],
  ref:["The Blight placed on the island during setup destroyed nothing: these effects apply once the game has begun."],
  q:[{q:"A Ravage adds a Blight to land 7, where you have 2 Presence. What becomes of them?",
-  o:["One is destroyed and set beside the island; the other stays.","Both are destroyed: a Blighted land holds no Presence.","One goes back to cover the leftmost free space of a track."],
+  o:["One is destroyed and set beside the island, the other stays.","Both are destroyed: a Blighted land holds no Presence.","One goes back to cover the leftmost free space of a track."],
   w:"A Blight added destroys one Presence per Spirit in that land. Destroyed, it leaves play: it does not go back to your tracks."}]},
 {id:"cascade",b:3,pos:10,t:"The cascade",l:"One Blight in a land is a wound. The second one spreads.",
  r:["If the land <b>already held a Blight</b>, the new one cascades: you must add one more Blight to <b>one adjacent land</b>, of your choice.",
@@ -169,7 +169,7 @@ e:[
 {id:"desolation-seule",b:3,pos:10,t:"Over to you: a Blighted land",l:"Nothing new: one Ravage on board A, and its consequences. Four situations: can you make the right decisions?",lab:"c4"},
 {id:"degats",b:4,pos:11,t:"Damage, Destroy, Remove, Replace",l:"You now know what the Invaders do. Your turn to act on the island! This is where your Powers come into play.",
  r:["<b>Damage</b>: unless stated otherwise, it is always Damage to the Invaders in the target land, and you split it among them as you like. Your Powers harm neither the land nor the Dahan.",
-    "An Invader is destroyed as soon as its Damage reaches its Health: Explorer 1, Town 2, City 3. Damage from several Powers adds up within a turn; whatever is left on a survivor clears when Time Passes.",
+    "An Invader is destroyed as soon as its Damage reaches its Health: Explorer 1, Town 2, City 3. Damage from several Powers adds up within a turn. Whatever is left on a survivor clears when Time Passes.",
     "<b>Destroy</b>: the piece goes back to the supply. A destroyed Town generates 1 Fear, a City 2 Fear, whether by Damage or by an effect. What Fear does is the next chapter.",
     "<b>Remove</b>: the piece goes back to the supply, as if it fled. <b>Replace</b>: you swap the piece for another one, which keeps any Damage already taken. <strong>Watch out: neither one generates Fear.</strong>"],fig:"flash",
  p:[["Gaining Fear by Removing or Replacing a Town","Remove and Replace generate no Fear: only a destroyed Town or City does."]],
@@ -185,7 +185,7 @@ e:[
   w:"Defend reduces the Damage done to the land and to the Dahan: 4 − 3 = 1. It takes 2 for a Blight, 2 to destroy a Dahan."}]},
 {id:"deplacer",b:4,pos:11,t:"Gather and Push",l:"The Dahan are your best allies, and the Invaders are not always in the right place. These two verbs move pieces around.",
  r:["<b>Gather</b>: bring pieces into the target land, from lands adjacent to it.",
-    "<b>Push</b>: the reverse. Move pieces out of the target land into adjacent lands. Each piece goes where you like, not necessarily to the same place; never into the Ocean.",
+    "<b>Push</b>: the reverse. Move pieces out of the target land into adjacent lands. Each piece goes where you like, not necessarily to the same place, never into the Ocean.",
     "Pieces never move more than one land: a Power's range is for choosing the target, not for going further."],fig:"deplacer",
  p:[["Having a Power affect neighbouring lands","A Power acts on a single land, its target. Only Gather and Push move pieces from or to a neighbouring land."]],
  q:[{ile:{L:{2:{c:1,d:1},3:{d:2},4:{b:1},5:{p:1},6:{d:1},7:{d:2,p:1},8:{t:1,x:1}},hl:[8]},q:"You play Wash Away on land 8, which holds 1 Town and 1 Explorer. Where can they go?",
@@ -215,7 +215,7 @@ e:[
     "When the last marker leaves the Pool, the top card of the Fear deck goes, face down, into the <b>Earned Fear Cards</b> area. Then all markers return to the Pool, and any leftover Fear moves on at once."],lab:"tmp",
  p:[["Forgetting the Fear from a destroyed Town or City","1 Fear per Town, 2 per City, every time one is destroyed: the Invader board reminds you."]],
  q:[{q:"Solo game: the Fear Pool holds 4 markers. 3 have already moved. The Dahan fighting back destroy a City. What happens?",
-  o:["You earn a Fear card, and 1 marker moves at once in the Pool, reset to 4.","You earn a Fear card, and the leftover Fear is lost.","The last marker moves; the second Fear waits for next turn."],
+  o:["You earn a Fear card, and 1 marker moves at once in the Pool, reset to 4.","You earn a Fear card, and the leftover Fear is lost.","The last marker moves. The second Fear waits for next turn."],
   w:"The City generates 2 Fear: the first empties the Pool, you earn a card, the markers come back, and the second Fear moves at once."}]},
 {id:"cartes-peur",b:5,pos:13,t:"Resolving Fear cards",l:"An earned Fear card means a bad moment for the Invaders… but not right away.",
  r:["Earned Fear cards wait, face down. They are resolved at the start of the next Invader phase, right after Blighted Island, one at a time, in the order you earned them.",
@@ -229,7 +229,7 @@ e:[
  r:["Terror Level dividers sit inside the Fear deck. When an earned card reveals a divider, place it over the current Terror Level, printed on the board at first.",
     "The new level and its victory condition apply at once: if it is already met, you win on the spot.",
     "If you earn the last card of the Fear deck, you reveal “Victory”: you win, whatever the state of the island."],
- q:[{q:"Terror Level 1. No Town or City is left on the island, only two Explorers. An earned Fear card reveals the Terror Level 2 divider. Reminder of the levels: at level 1, no Invaders may remain; at level 2, no Towns or Cities; at level 3, no Cities. What happens?",
+ q:[{q:"Terror Level 1. No Town or City is left on the island, only two Explorers. An earned Fear card reveals the Terror Level 2 divider. Reminder of the levels: at level 1, no Invaders may remain. At level 2, no Towns or Cities. At level 3, no Cities. What happens?",
   o:["You win at once: at level 2, no Town and no City is enough.","Nothing until the Invader phase, when the card is resolved.","You still have to drive off the two Explorers."],
   w:"The new level applies as soon as the divider is revealed, with its victory condition."}]},
 {id:"peur-seule",b:5,pos:13,t:"Over to you: Fear",l:"A solo game, the Fear Pool and a Fear card: follow the Fear from start to finish. Five situations: can you make the right decisions?",lab:"c6"},
@@ -261,7 +261,7 @@ e:[
     "Damage left on pieces clears: stand Damaged pieces back up. The Elements go away.",
     "Single-turn effects end: a Defend, “Invaders do not Build here”…"]},
 {id:"epreuve",b:6,pos:5,t:"Final test: a turn, unaided",l:"Ten situations, drawn from the whole tutorial: can you make the right decisions? The reference sheet is allowed. Go all the way: each line of the summary sends you back to the step to review.",lab:"ep"}],
-tmp:{t:"A worked example: Fear",h:"Solo game. Follow only the Fear markers; move on when you're ready.",
+tmp:{t:"A worked example: Fear",h:"Solo game. Follow only the Fear markers. Move on when you're ready.",
  fini:"Your earned Fear cards wait, face down: the next step says when to resolve them.",
  pas:[["At the start","In a solo game, the Fear Pool holds 4 markers. Here, 2 have already moved to Generated Fear."],
   ["1 Fear","A Town is destroyed: 1 Fear. One marker moves from the Pool to Generated Fear."],
@@ -269,7 +269,7 @@ tmp:{t:"A worked example: Fear",h:"Solo game. Follow only the Fear markers; move
   ["A Fear card earned","Pool empty: draw the top Fear card and place it, face down, in Earned Fear Cards. The 4 markers go back to the Pool."],
   ["Later","3 markers have moved. A City is destroyed: 2 Fear. The first one empties the Pool."],
   ["The extra Fear","A second Fear card is earned, the 4 markers come back, and the second Fear moves at once."]]},
-tm:{t:"One turn, moment by moment",h:"Solo game, board A, River Surges in Sunlight. The app plays; you move on when you are ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
+tm:{t:"One turn, moment by moment",h:"Solo game, board A, River Surges in Sunlight. The app plays, you move on when you are ready.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"That is a whole turn, and the start of the next. If not everything is clear yet, that is normal: the following steps take its parts one at a time.",
  pas:[["Setup","The back of your Spirit panel says: 1 Presence in the highest-numbered Wetland of its island board, here land 5. Then the Invaders take their starting action: a Sands card is turned up, and an Explorer lands in each Sands land next to a Town, a City or the Ocean. Land 4 is next to the City of land 2, land 7 next to the Town of land 8. The card goes to the Build space."],
   ["Spirit phase · Growth","The River chooses one Growth option and does all of it. Here, option 2: two Presence, each within 1 land of your Presence. One leaves the Energy track for land 7, the other leaves the Card Plays track for land 4. Each track now shows a 2."],
@@ -291,7 +291,7 @@ mj:{terre:"Land",jouer:"Play",util:"Use",utilisee:"Used",nonJ:"Not played",annul
   lim:"Your Card Plays track shows 2: you play no more cards this turn.",
   pasE:"{c} costs {k} Energy, and you have {e} left. Each card is paid for when it is played.",joue:"{c} is played, and paid for at once.",
   lentTot:"{c} is a Slow Power: it resolves after the Invader phase, too late for this Ravage.",
-  horsS:"Land {n} is out of range of Nature's Resilience: range 1 from a Sacred Site. Your only Sacred Site is Wetland 5 (River's Domain); Sands 7, with a single Presence, is not one.",
+  horsS:"Land {n} is out of range of Nature's Resilience: range 1 from a Sacred Site. Your only Sacred Site is Wetland 5 (River's Domain), Sands 7, with a single Presence, is not one.",
   horsP:"Land {n} is out of range of {c}: range 1 from a land where you have a Presence.",
   resil:"Nature's Resilience gives land {n} Defend 6 for the whole turn.",flashX:"Flash Floods deals 1 Damage in land {n}: the Explorer is destroyed.",flashT:"Flash Floods deals 1 Damage to the Town in land {n}: it needs 2, it holds.",flash0:"Flash Floods has nothing to hit in land {n}.",
   ravD:"Ravage in land 7: the Invaders deal {d} Damage{v}, so {r} to the land and the same to the Dahan.",ravDef:", minus Defend {n}",
@@ -311,37 +311,37 @@ cs:{ps:{t:"Over to you: your first turn",h:"Turn 2 of the same game.",bravo:"A c
   {k:"vit",q:"Fast phase: Boon of Vigor, aimed at yourself, gives you 1 Energy. The Invaders are about to Build in a land within range of Wash Away. Can Wash Away Push them out before they Build?",o:["No: Wash Away is Slow, it resolves after the Invader phase.","Yes: you choose when each of your Powers resolves.","Yes, by paying 1 more Energy."],w:"Slow Powers resolve after the Invaders. Wash Away will act on what the Build leaves behind."}]},
 c3:{t:"Over to you: an Invader phase",h:"Ravage in the Mountains, Build in the Jungles, then Explore. Damage: Explorer 1, Town 2, City 3. Health: Explorer 1, Town 2, City 3, Dahan 2.",bravo:"A clean phase: every rule applied.",
  b:{rav:["Ravage: the same Damage to the land and to the Dahan","ravager"],rip:["Surviving Dahan fight back, 2 Damage each","riposte"],con:["Build: Town or City, only where Invaders are","construire"],exp:["Explore: a source in the land or next to it","explorer"],gli:["The cards slide left","trois-cartes"]},
- pas:[{k:"rav",q:"Ravage in the Mountains. Land 6: 1 Town, 1 Explorer, 2 Dahan, so 3 Damage. What happens first?",o:["1 Blight is added, 1 Dahan is destroyed, the other is Damaged.","1 Blight is added; the Dahan are spared, the Damage went to the land.","1 Dahan is destroyed; no Blight, the Damage went to the Dahan."],w:"The 3 Damage apply in full to the land (1 Blight) and in full to the Dahan (one destroyed, one Damaged)."},
-  {k:"rip",q:"One Dahan survives in land 6, Damaged. What does he do?",o:["He deals 2 Damage: enough to destroy the Town, for 1 Fear.","Nothing: a Damaged Dahan does not fight back.","He deals 1 Damage: he is Damaged."],w:"Every surviving Dahan, Damaged or not, deals 2 Damage. A Town has 2 Health; destroying it earns 1 Fear."},
-  {k:"con",q:"Build in the Jungles. Land 3 holds 1 Explorer; land 8 holds 2 Towns and 1 Explorer. What is added?",o:["A Town in land 3, a City in land 8.","A Town in each.","Nothing in land 3: an Explorer alone does not Build."],w:"Any Invader is enough to Build. More Towns than Cities, as in land 8: a City. Otherwise: a Town."},
+ pas:[{k:"rav",q:"Ravage in the Mountains. Land 6: 1 Town, 1 Explorer, 2 Dahan, so 3 Damage. What happens first?",o:["1 Blight is added, 1 Dahan is destroyed, the other is Damaged.","1 Blight is added. The Dahan are spared, the Damage went to the land.","1 Dahan is destroyed. No Blight, the Damage went to the Dahan."],w:"The 3 Damage apply in full to the land (1 Blight) and in full to the Dahan (one destroyed, one Damaged)."},
+  {k:"rip",q:"One Dahan survives in land 6, Damaged. What does he do?",o:["He deals 2 Damage: enough to destroy the Town, for 1 Fear.","Nothing: a Damaged Dahan does not fight back.","He deals 1 Damage: he is Damaged."],w:"Every surviving Dahan, Damaged or not, deals 2 Damage. A Town has 2 Health. Destroying it earns 1 Fear."},
+  {k:"con",q:"Build in the Jungles. Land 3 holds 1 Explorer. Land 8 holds 2 Towns and 1 Explorer. What is added?",o:["A Town in land 3, a City in land 8.","A Town in each.","Nothing in land 3: an Explorer alone does not Build."],w:"Any Invader is enough to Build. More Towns than Cities, as in land 8: a City. Otherwise: a Town."},
   {k:"exp",q:"Explore: the card turned up is Wetland. Land 5 holds only your Presence. Does an Explorer arrive there?",o:["Yes: it touches land 8, which holds Towns and a City.","No: your Presence keeps the Explorers out.","No: land 5 is not Coastal."],w:"A land is Explored if it holds a Town or a City, or touches one, or the Ocean. Your Presence stops nothing."},
   {k:"gli",q:"The phase ends and the cards slide. Where will the Invaders Ravage next turn?",o:["In the Jungles: the Build card slides to Ravage.","In the Mountains again.","In the Wetlands: the card just turned up."],w:"Build slides to Ravage, Explore slides to Build: the Jungles are Ravaged next turn, the Wetlands are Built."}]},
 c4:{t:"Over to you: a Blighted land",h:"Ravage in the Sands. First games: no Blight card, the printed Blight space.",bravo:"Nothing missed: every consequence of that Blight.",
  b:{aj:["A Blight added destroys 1 Presence per Spirit, and cascades if the land already held one","desolation"],cas:["A second Blight cascades to one adjacent land","cascade"],ch:["Choosing where the cascade goes","cascade"],pr:["A destroyed Presence leaves play","desolation"],df:["An empty Blight space: defeat","ile-desolee"]},
- pas:[{k:"aj",q:"Ravage in land 4: 1 Town and 1 Explorer, 3 Damage. The land already holds 1 Blight and 1 of your Presence. What happens in land 4?",o:["A Blight is added and your Presence there is destroyed. And since the land already held a Blight, another one is added to an adjacent land.","A Blight is added; your Presence is safe, the Invaders do not attack Spirits.","No Blight: the land already holds one."],w:"2 Damage or more: a Blight is added, and it destroys one Presence of each Spirit in the land. The land already held one: the new Blight cascades to an adjacent land, which you choose."},
-    {k:"ch",q:"The adjacent lands: 1 (empty), 2 (1 Blight, a City), 3 (2 Dahan), 5 (2 of your Presence). Which of these choices costs you least?",o:["Land 1: no Presence lost, no further cascade.","Land 2: it holds a Blight already, one more changes nothing.","Land 5: two Presence together hold out."],w:"In land 2 the Blight would cascade again; in land 5 it would destroy one of your Presence. Land 1 loses nothing."},
+ pas:[{k:"aj",q:"Ravage in land 4: 1 Town and 1 Explorer, 3 Damage. The land already holds 1 Blight and 1 of your Presence. What happens in land 4?",o:["A Blight is added and your Presence there is destroyed. And since the land already held a Blight, another one is added to an adjacent land.","A Blight is added. Your Presence is safe, the Invaders do not attack Spirits.","No Blight: the land already holds one."],w:"2 Damage or more: a Blight is added, and it destroys one Presence of each Spirit in the land. The land already held one: the new Blight cascades to an adjacent land, which you choose."},
+    {k:"ch",q:"The adjacent lands: 1 (empty), 2 (1 Blight, a City), 3 (2 Dahan), 5 (2 of your Presence). Which of these choices costs you least?",o:["Land 1: no Presence lost, no further cascade.","Land 2: it holds a Blight already, one more changes nothing.","Land 5: two Presence together hold out."],w:"In land 2 the Blight would cascade again. In land 5 it would destroy one of your Presence. Land 1 loses nothing."},
   {k:"pr",q:"The Presence destroyed in land 4: where does it go?",o:["Beside the island: it is out of play.","Back on a track, on the leftmost free space.","Into land 5, with your other Presence."],w:"A destroyed Presence is set beside the island. It does not go back to the panel."},
   {k:"df",q:"Before this Ravage, the Blight space of the board held 2 Blight. You have just taken two. And now?",o:["You lose: the space is empty.","You take the next ones from the box.","You lose at the end of the turn, if no Blight has come back."],w:"With the printed space, the game is lost the moment no Blight is left on it."}]},
 c5:{t:"Over to you: saving a land",h:"The Ravage card shows Sands: land 7 is about to be Ravaged this turn. Damage and Health: Explorer 1, Town 2, City 3, Dahan 2.",bravo:"A land saved without a mistake: every rule applied.",
  b:{por:["Range and Sacred Site","portee"],def:["Defend reduces Damage to the land and to the Dahan","defense"],deg:["A destroyed Town generates 1 Fear, whatever dealt the Damage","degats"],pou:["Push: each piece to an adjacent land, your choice","deplacer"],ret:["Remove generates no Fear","degats"]},
  pas:[{k:"por",q:"Nature's Resilience is Fast: range 1 from a Sacred Site. You have a single Presence in Wetland 5 and a single one in Sands 7. Reminder of your Spirit's special rule, River's Domain: a Presence in a Wetland counts as a Sacred Site. Can you target land 7?",o:["Yes: your Presence in Wetland 5 counts as a Sacred Site, and land 7 is 1 land away.","No: you would need two Presence in the same land.","Yes, but only because you have a Presence in land 7."],w:"River's Domain: your Presence in a Wetland counts as a Sacred Site. From Wetland 5, land 7 is within range 1."},
-  {k:"def",q:"Land 7 has Defend 6. When it Ravages, the Town and the Explorer deal 3 Damage. What happens?",o:["The Damage drops to 0: no Blight, no Dahan hurt; then the 2 Dahan fight back.","Defend only protects the land: one Dahan is destroyed.","Defend 6 stops the Ravage: the Dahan don't fight back."],w:"Defend reduces the Damage done to the land and to the Dahan. The Ravage does happen: the Dahan fight back, even without taking Damage."},
+  {k:"def",q:"Land 7 has Defend 6. When it Ravages, the Town and the Explorer deal 3 Damage. What happens?",o:["The Damage drops to 0: no Blight, no Dahan hurt. Then the 2 Dahan fight back.","Defend only protects the land: one Dahan is destroyed.","Defend 6 stops the Ravage: the Dahan don't fight back."],w:"Defend reduces the Damage done to the land and to the Dahan. The Ravage does happen: the Dahan fight back, even without taking Damage."},
   {k:"deg",q:"The 2 Dahan fight back with 4 Damage: you put 2 on the Town and 2 on the Explorer. Result?",o:["Both are destroyed, and the Town generates 1 Fear.","Both are destroyed, with no Fear: the Dahan struck, not a Spirit.","The Town is only Damaged: it needs 3 Damage."],w:"A destroyed Town generates 1 Fear, whether the Damage comes from a Power or from the Dahan."},
   {k:"pou",q:"Slow Power phase. Land 8 holds 1 Town and 1 Explorer. You play Wash Away on it: Push up to 3 Explorers / Towns. Where do they go?",o:["Each into a land adjacent to 8, your choice, not necessarily the same.","Both into the same adjacent land.","Anywhere within 1 land of your Presence."],w:"Push sends each piece into a land adjacent to the target, whichever you like."},
   {k:"ret",q:"Another Spirit Removes the City from land 2. How much Fear?",o:["None: Remove generates no Fear.","2: one City fewer on the island.","1: it isn't destroyed, so the Fear is reduced."],w:"Only a destroyed Town or City generates Fear. Removed, the City leaves without frightening anyone."}]},
 c6:{t:"Over to you: Fear",h:"Solo game: the Fear Pool holds 4 markers. Fear: 1 per destroyed Town, 2 per destroyed City.",bravo:"All the Fear followed without a mistake.",
  b:{gen:["Each Fear moves one marker","peur"],car:["Empty Pool: a Fear card earned, the markers come back","peur"],qua:["An earned card waits for the next Invader phase","cartes-peur"],niv:["Apply the effect of the current Terror Level","cartes-peur"],vic:["A new level applies at once, with its victory","terreur"]},
  pas:[{k:"gen",q:"A Power destroys a City. How many markers are left in the Pool?",o:["1: the City generates 2 Fear, two markers move.","2: one marker per destroyed piece.","3: Fear only moves in the Invader phase."],w:"Each Fear generated moves one marker, right away. A destroyed City is 2 Fear."},
-  {k:"car",q:"Then the Dahan, fighting back, destroy a Town. What happens?",o:["The last marker moves: you earn a Fear card, and the 4 markers return to the Pool.","The last marker moves; the Fear card arrives at the end of the turn.","Nothing more: the Pool is empty, further Fear is lost."],w:"When the Pool empties, the top card of the Fear deck goes to Earned Fear Cards, and the markers return to the Pool."},
+  {k:"car",q:"Then the Dahan, fighting back, destroy a Town. What happens?",o:["The last marker moves: you earn a Fear card, and the 4 markers return to the Pool.","The last marker moves. The Fear card arrives at the end of the turn.","Nothing more: the Pool is empty, further Fear is lost."],w:"When the Pool empties, the top card of the Fear deck goes to Earned Fear Cards, and the markers return to the Pool."},
   {k:"qua",q:"You earned that card during the Invader phase, while Ravaging. When do you resolve it?",o:["At the start of next turn's Invader phase.","Right away, before the Build.","At this turn's Time Passes."],w:"Fear cards are resolved at the start of the Invader phase, before the Ravage: this turn's has already gone by."},
   {k:"niv",q:"When you resolve it, it is Demoralized, and the Terror Level has risen to 2 in the meantime. Which effect do you apply?",o:["Defend 2 in all lands.","Defend 1 in all lands: the level when it was earned.","Defend 1, then Defend 2: the effects add up."],w:"Only the effect of the current Terror Level applies, at the moment you resolve the card."},
   {k:"vic",q:"Later, an earned Fear card reveals the Terror Level 3 divider. Two Towns and an Explorer remain, no City. What happens?",o:["You win at once: at level 3, no City left is enough.","You will win when the card is resolved.","You still have to destroy the two Towns."],w:"The new level and its victory condition apply as soon as the divider is revealed."}]},
-ep:{t:"Final test: a turn, unaided",h:"",bravo:"No mistakes! You are ready to play.",revoir:"Test finished, and the course too: you can play. Each line marked ✗ opens the step to review; you can take the test again whenever you like.",
+ep:{t:"Final test: a turn, unaided",h:"",bravo:"No mistakes! You are ready to play.",revoir:"Test finished, and the course too: you can play. Each line marked ✗ opens the step to review. You can take the test again whenever you like.",
  b:{cr:["Growth: everything the option shows","croissance"],en:["Energy: the highest uncovered number","energie"],rl:["Fast before the Invaders","rapide-lent"],ex:["An Explorer is not a source for Exploring","explorer"],rv:["Ravage and Defend","defense"],ca:["Cascade: a single adjacent land","cascade"],pe:["A Fear card waits for the next Invader phase","cartes-peur"],in:["An “instead” threshold replaces the previous ones","inne"],ga:["After a Major Power, Forget a card","gagner-carte"],re:["The Reclaim Growth returns the whole discard","recuperer"]},
  pas:[{k:"cr",q:"Growth: you choose option 1, “Reclaim Cards · Gain a Power Card · Gain 1 Energy”. You only need your cards back. What do you do?",o:["All three: an option is done in full.","Only Reclaim: the rest is optional.","Reclaim, then another option for the Energy."],w:"The River chooses only one option, and does everything it shows."},
   {k:"en",q:"Start of a turn. You have 2 Energy left from the previous turn, and your Growth has just given you 1 more. How much Energy do you have after Gain Energy?",o:["6 Energy: the 3 you had, plus 3 for the highest number on the track.","11 Energy: you gain the sum of every uncovered number on the track.","4 Energy: the Energy from the previous turn is lost."],w:"Gain Energy gives only the highest uncovered number, 3. It adds to the Energy you already had, which carries over from turn to turn."},
   {k:"rl",q:"Land 7 is about to be Ravaged this turn. Which of these cards can act before the Ravage to protect it?",o:["Nature's Resilience: it is Fast.","Wash Away: it is Slow.","Either, if you pay for it early enough."],w:"Fast Powers resolve before the Invader phase, Slow ones after."},
-  {k:"ex",q:"Explore in the Mountains. An Inland Mountain holds only an Explorer; no neighbouring land holds a Town or a City. Does an Explorer arrive there?",o:["No: an Explorer is not a source for Exploring.","Yes: the land already holds an Invader.","Yes, and it replaces the first one with a Town."],w:"A land is Explored if it holds or touches a Town or a City, or touches the Ocean. An Explorer doesn't count."},
+  {k:"ex",q:"Explore in the Mountains. An Inland Mountain holds only an Explorer. No neighbouring land holds a Town or a City. Does an Explorer arrive there?",o:["No: an Explorer is not a source for Exploring.","Yes: the land already holds an Invader.","Yes, and it replaces the first one with a Town."],w:"A land is Explored if it holds or touches a Town or a City, or touches the Ocean. An Explorer doesn't count."},
   {k:"rv",q:"Ravage in a land with 1 City, 1 Explorer and 2 Dahan, under Defend 2. What happens, before the Dahan fight back?",o:["2 Damage get through: 1 Blight, and 1 Dahan destroyed.","Defend protects the Dahan, not the land: 1 Blight, no Dahan hurt.","4 Damage: 1 Blight and both Dahan destroyed."],w:"4 − 2 = 2 Damage, in full to the land and in full to the Dahan."},
   {k:"ca",q:"This Ravage adds a Blight to a land that already held one. What do you do?",o:["You add a Blight to a single adjacent land, of your choice.","A Blight in every adjacent land.","Nothing more."],w:"The cascade goes into a single adjacent land, the one you choose."},
   {k:"pe",q:"The Dahan fighting back earn you a Fear card. When do you resolve it?",o:["At the start of next turn's Invader phase.","Right away, during this Ravage.","In this turn's Slow Power phase."],w:"An earned Fear card waits for the next Invader phase."},
@@ -352,29 +352,29 @@ ep:{t:"Final test: a turn, unaided",h:"",bravo:"No mistakes! You are ready to pl
 aide:`<h1>Reference sheet</h1>
 <h2>The turn</h2>
 <ol class="phases"><li><b>Spirit phase.</b> Growth (as many options as your panel says, each in full) · Gain Energy · Play cards and pay for them.</li>
-<li><b>Fast Powers.</b> Cards and innate Powers; targets are chosen now.</li>
+<li><b>Fast Powers.</b> Cards and innate Powers, targets are chosen now.</li>
 <li><b>Invader phase.</b> Blighted Island · Fear · Ravage · Build · Explore · the Invader cards slide left.</li>
-<li><b>Slow Powers.</b> Cards and innate Powers; targets are chosen now.</li>
-<li><b>Time Passes.</b> Played cards go to your discard pile; elements and Damage are cleared.</li></ol>
+<li><b>Slow Powers.</b> Cards and innate Powers, targets are chosen now.</li>
+<li><b>Time Passes.</b> Played cards go to your discard pile. Elements and Damage are cleared.</li></ol>
 <h2>Don't forget</h2>
 <ul class="quand"><li><b>When you play a card:</b> pay for it now, take its elements now, choose no target yet.</li>
 <li><b>When the Fast phase ends:</b> a Fast Power you did not use is lost for the turn.</li>
 <li><b>When Time Passes:</b> your unspent Energy stays with you.</li>
-<li><b>When a land is Ravaged:</b> the same Damage hits the land (2 or more: 1 Blight) and the Dahan (2 destroy one); then every surviving Dahan deals 2 Damage.</li>
-<li><b>When a Blight is added to a land:</b> one Presence of each Spirit there is destroyed; if the land already held a Blight, one more goes to one adjacent land.</li>
+<li><b>When a land is Ravaged:</b> the same Damage hits the land (2 or more: 1 Blight) and the Dahan (2 destroy one), then every surviving Dahan deals 2 Damage.</li>
+<li><b>When a Blight is added to a land:</b> one Presence of each Spirit there is destroyed. If the land already held a Blight, one more goes to one adjacent land.</li>
 <li><b>When a Town or a City is destroyed:</b> 1 Fear for a Town, 2 for a City. Remove or Replace: no Fear.</li>
-<li><b>When the Fear Pool empties:</b> a Fear card is earned, face down; the markers come back, leftover Fear moves at once.</li>
+<li><b>When the Fear Pool empties:</b> a Fear card is earned, face down. The markers come back, leftover Fear moves at once.</li>
 <li><b>When a card reveals a Terror Level divider:</b> the new level and its victory apply at once.</li>
 <li><b>At the start of the Invader phase:</b> resolve earned Fear cards, in order, at the current Terror Level.</li>
 <li><b>After gaining a Major Power:</b> Forget one of your Power Cards.</li></ul>
 <h2>Acting on the island</h2>
-<p><b>Damage</b>: to the Invaders in the target land, split as you like; it adds up within the turn. <b>Destroy</b>: Fear for a Town or a City. <b>Remove</b>, <b>Replace</b>: no Fear; a Replaced piece keeps its Damage.</p>
+<p><b>Damage</b>: to the Invaders in the target land, split as you like. It adds up within the turn. <b>Destroy</b>: Fear for a Town or a City. <b>Remove</b>, <b>Replace</b>: no Fear, a Replaced piece keeps its Damage.</p>
 <p><b>Defend N</b>: Invader Damage to the land and the Dahan drops by N, all turn. <b>Gather</b>: from adjacent lands into the target. <b>Push</b>: from the target into adjacent lands, each piece where you like.</p>
-<p><b>Range</b>: from one of your Presence. <b>Sacred Site</b>: a land with at least two of your Presence (for the River, any Presence in a Wetland). One land, one turn, one use; do as much as you can.</p>
+<p><b>Range</b>: from one of your Presence. <b>Sacred Site</b>: a land with at least two of your Presence (for the River, any Presence in a Wetland). One land, one turn, one use. Do as much as you can.</p>
 <p><b>Innate Power</b>: thresholds met add up, except “instead”. <b>Gain a Power Card</b>: draw 4, keep 1 (first game: the next card of the Progression).</p>
 <h2>The pieces</h2>
 <p><b>Explorer</b>: 1 Health, 1 Damage. <b>Town</b>: 2 Health, 2 Damage. <b>City</b>: 3 Health, 3 Damage. <b>Dahan</b>: 2 Health, 2 Damage when fighting back.</p>
-<p><b>Explore</b>: lands holding a Town or a City, or adjacent to a Town, a City or the Ocean. <b>Build</b>: lands holding Invaders; a City if more Towns than Cities, otherwise a Town.</p>
+<p><b>Explore</b>: lands holding a Town or a City, or adjacent to a Town, a City or the Ocean. <b>Build</b>: lands holding Invaders, a City if more Towns than Cities, otherwise a Town.</p>
 `
 };
 /*rap*/
@@ -510,7 +510,7 @@ PARC.rap={
 "Nothing: a lone Explorer does not Ravage"
 ],
 "a": 0,
-"w": "It takes 2 Damage for a Blight and 2 to destroy a Dahan; 1 Damage only Damages the Dahan."
+"w": "It takes 2 Damage for a Blight and 2 to destroy a Dahan. 1 Damage only Damages the Dahan."
 },
 "degats": {
 "de": "desolation",
@@ -554,7 +554,7 @@ PARC.rap={
 "It is destroyed next turn"
 ],
 "a": 0,
-"w": "Damage from several Powers adds up within a turn; a Town has 2 Health."
+"w": "Damage from several Powers adds up within a turn. A Town has 2 Health."
 },
 "principes": {
 "de": "defense",
@@ -598,7 +598,7 @@ PARC.rap={
 "No: it takes three"
 ],
 "a": 0,
-"w": "A Sacred Site is a land where you have at least two Presence; for the River, one is enough in a Wetland."
+"w": "A Sacred Site is a land where you have at least two Presence. For the River, one is enough in a Wetland."
 },
 "inne": {
 "de": "cartes-peur",

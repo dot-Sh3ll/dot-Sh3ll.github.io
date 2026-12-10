@@ -20,7 +20,7 @@ const ANAT=[[8,6,'Icône d\'entête','Indiquez une carte permanente, qui reste e
 [7,64,'Coût de Développement','Sur les cartes Développement : ce que vous payez pour l\'ajouter à votre deck.'],
 [6,93,'Couleur de nation','Coin inférieur gauche coloré : la carte appartient à une nation. Sans couleur : carte commune.'],
 [18,84,'Emplacement de départ','Icône qui dit où va la carte à la mise en place : en jeu, pioche Nation, Avènement, Développement ou pile Instabilités. Sans icône : deck de départ.'],
-[36,84,'Limite de joueurs','Une carte marquée 3+ ne sert pas à deux joueurs ni en solo ; une carte marquée 4 ne sert qu\'à quatre.'],
+[36,84,'Limite de joueurs','Une carte marquée 3+ ne sert pas à deux joueurs ni en solo. Une carte marquée 4 ne sert qu\'à quatre.'],
 [40,93,'Numéro','Référence de la carte. Le premier chiffre indique la boîte : 1 pour Antique.'],
 [60,84,'Catégorie','Région, Tradition, Civilisé, Vassal, Renommée ou Instabilités. Déterminez ce que vous pouvez Acquérir ou Innover.'],
 [90,93,'Points de victoire','Valeur fixe, conditionnelle, variable (10 au plus) ou négative.']];
@@ -38,26 +38,26 @@ const NATS=[['Romains',1,'Belliqueux','Expansion rapide : conquérez des cartes 
 ['Scythes',2,'Belliqueux','Nomades : étendez votre territoire et exploitez vos cartes Région avec Tentes et Archers montés. Deck léger et très rapide grâce à Tamga, mais pauvre en points : guettez les cartes à points variables du Marché.',''],
 ['Grecs',3,'Belliqueux','Cités et technologie. Colons et Mercenaires grecs lancent votre expansion. Une fois Empire, Science vous fait progresser et les Jeux olympiques vous aident à gérer. Phare manipule la pile Exil : retenez ce que vous Exilez.',''],
 ['Vikings',3,'Impitoyable','Votre pioche Nation vous offre des cartes gratuites, dans un ordre que vous ne maîtrisez pas. Appuyez-vous sur Gothja, et Réservez des cartes avec vos cartes Région et vos Sagas pour dompter votre deck.','Règles spéciales : vous ne devenez jamais Empire, vous n\'avez ni zone de Développement ni Histoire (une carte à archiver est Défaussée). Votre carte du fond de pioche Nation est votre Zénith : quand elle rejoint votre défausse, la fin de partie est déclenchée et votre carte État ne se retourne pas.']];
-const GLO=[['Abandonner','Mettez une carte Région en jeu dans votre défausse. Les ressources posées dessus reviennent dans votre réserve ; une carte Réservée dessous est défaussée aussi. Certains effets permettent d\'Abandonner seulement une carte Réservée.'],
+const GLO=[['Abandonner','Mettez une carte Région en jeu dans votre défausse. Les ressources posées dessus reviennent dans votre réserve. Une carte Réservée dessous est défaussée aussi. Certains effets permettent d\'Abandonner seulement une carte Réservée.'],
 ['Acquérir','Prenez une carte visible du Marché de la catégorie indiquée, avec ses ressources et l\'Instabilité dessous. Le Marché est complété aussitôt.'],
 ['Action (gagner, dépenser)','Gagner : prenez un jeton Action du stock, même au-delà de trois. Dépenser : retirez le nombre de jetons demandé, sinon l\'effet est impossible.'],
 ['Action gratuite','La carte se joue sans jeton Action. Une fois par tour au plus pour une même carte. Les coûts écrits sur la carte restent dus.'],
 ['Ajouter une ressource','Prenez la ressource dans le stock et posez-la dans la zone ou sur la carte indiquée.'],
 ['Attaque','L\'effet touche tous les autres joueurs, autant que possible. Certaines cartes permettent de l\'ignorer.'],
 ['Barbare / Empire','Faces de votre carte État. Une carte marquée d\'un État ne se joue de votre main que si vous êtes dans cet État. « Si vous êtes Barbare / Empire » : l\'effet ou l\'option n\'existe que dans cet État.'],
-['Cartes en jeu','Une carte permanente reste en jeu jusqu\'à ce qu\'un effet la retire. Ses ressources reviennent alors dans votre réserve ; un jeton Épuisé posé dessus ne revient qu\'à la fin du tour.'],
+['Cartes en jeu','Une carte permanente reste en jeu jusqu\'à ce qu\'un effet la retire. Ses ressources reviennent alors dans votre réserve. Un jeton Épuisé posé dessus ne revient qu\'à la fin du tour.'],
 ['Choisir','Résolvez une seule des options séparées par OU. Une phrase complète après la liste s\'applique dans tous les cas.'],
 ['Considérer','Traite une icône comme une autre jusqu\'à la fin du tour. L\'icône d\'origine ne compte plus pendant ce temps. L\'effet cesse toujours avant le Solstice ou le Décompte.'],
 ['Défausser','Mettez la carte dans votre défausse.'],
 ['Déplacer une ressource','Faites passer la ressource de la réserve de son propriétaire à l\'endroit indiqué. Aucune conversion possible. Les ressources déjà posées sur des cartes ne se déplacent pas.'],
 ['Développer','Payez le coût d\'une carte de votre zone de Développement, au choix, et mettez-la dans votre défausse. Via un effet de carte, c\'est possible même si un témoin est déjà posé sur la zone, et sans en poser un. Les Vikings ne Développent jamais.'],
-['Donner une carte','Choisissez une carte de votre main ; un adversaire la prend en main.'],
+['Donner une carte','Choisissez une carte de votre main. Un adversaire la prend en main.'],
 ['Échanger','Remplacez une carte du Marché par une autre. Les jetons restent en place, l\'Instabilité est renouvelée (sauf Région), et la carte retirée va là d\'où venait l\'autre.'],
 ['Épuiser','Pendant votre ordre Activation, posez un jeton Épuisé sur la carte pour résoudre son effet. Une fois par tour et par carte. Poser une carte ne déclenche pas sa capacité Épuiser.'],
 ['Exiler','Envoyez la carte dans la pile Exil. Depuis le Marché : l\'Instabilité retourne dans la pile, la carte est remplacée. Impossible si la carte porte des jetons.'],
 ['Gagner des ressources grâce aux cartes Région','Capacité qui se déclenche quand une carte Région en jeu portant l\'icône indiquée sert à vous faire gagner cette ressource, par son propre effet ou par celui d\'une autre carte comme Prospérité.'],
 ['Histoire','Les cartes archivées sous votre carte Puissance. Hors jeu, mais comptées au score. Vous seul pouvez les consulter. Les Vikings n\'en ont pas.'],
-['Innover','Annoncez une catégorie, puis prenez soit une carte visible du Marché (sans l\'Instabilité, qui retourne dans la pile), soit la première carte face cachée de la pioche correspondante. Vassal ou pioche vide : fouillez la pioche Principale ; rien trouvé : 2 Progrès.'],
+['Innover','Annoncez une catégorie, puis prenez soit une carte visible du Marché (sans l\'Instabilité, qui retourne dans la pile), soit la première carte face cachée de la pioche correspondante. Vassal ou pioche vide : fouillez la pioche Principale. Rien trouvé : 2 Progrès.'],
 ['Passif','Effet actif en permanence tant que la carte est en jeu : pendant tous les ordres, le Solstice et le Décompte.'],
 ['Payer','Remettez les jetons demandés dans le stock, depuis votre réserve. 1 Progrès peut remplacer 1 Population ou 2 Matériaux. Aucune autre conversion.'],
 ['Pioche Nation','Vos cartes Nation face cachée sur l\'Avènement. Quoi qu\'il arrive, l\'Avènement reste tout en bas et ne se mélange jamais avec elles.'],
@@ -65,8 +65,8 @@ const GLO=[['Abandonner','Mettez une carte Région en jeu dans votre défausse. 
 ['Piocher, si possible','Comme Piocher, mais sans jamais mélanger la défausse : deck vide, vous vous arrêtez.'],
 ['Placer sur votre deck','Posez la carte (de votre main, sauf mention contraire) face cachée sur votre deck.'],
 ['Rappeler','Reprenez en main une carte Région en jeu, avec les cartes Réservées dessous. Les ressources reviennent dans votre réserve. Si vous la rejouez dans le tour, vous pouvez l\'Épuiser à nouveau avec un autre jeton.'],
-['Récupérer','Prenez la carte indiquée en main, ou dans la zone précisée. Dans une zone face visible, vous choisissez. Récupérer une Instabilité : dans la pile commune ; la dernière déclenche l\'Effondrement.'],
-['Regarder','Examinez secrètement les cartes indiquées puis remettez-les en place, dans l\'ordre de votre choix. Dans la pioche Renommée, ignorez Roi des rois ; dans la pioche Nation, ignorez l\'Avènement, sauf si c\'est la seule carte.'],
+['Récupérer','Prenez la carte indiquée en main, ou dans la zone précisée. Dans une zone face visible, vous choisissez. Récupérer une Instabilité : dans la pile commune, la dernière déclenche l\'Effondrement.'],
+['Regarder','Examinez secrètement les cartes indiquées puis remettez-les en place, dans l\'ordre de votre choix. Dans la pioche Renommée, ignorez Roi des rois. Dans la pioche Nation, ignorez l\'Avènement, sauf si c\'est la seule carte.'],
 ['Renvoyer une carte','Remettez une Instabilité dans la pile commune. En la jouant de votre main : une Action et son coût. Par l\'effet d\'une autre carte : sans coût.'],
 ['Renvoyer un jeton','Reprenez un jeton Épuisé posé sur une de vos cartes et remettez-le sur votre carte État. Vous pouvez le réutiliser dans le tour.'],
 ['Réserver','Glissez une carte de votre main, face visible, sous la carte en jeu concernée. Elle n\'est plus en jeu, mais compte au score et suit le sort de la carte qui l\'abrite.'],
@@ -121,7 +121,7 @@ tour:[
   ['Non','Ce qui précède « pour » est un coût obligatoire. Sans autre carte à défausser, la carte est injouable.'],
   ['Oui, seulement pour acquérir la carte Région','La première phrase est obligatoire et son coût impayable : la carte entière ne peut pas être jouée.']]}],
 marche:[
- {s:'Il reste une seule carte dans la pile Instabilités. Une carte Tradition du Marché vous intéresse ; une Instabilité est glissée dessous.',q:'Comment la prendre ?',a:1,o:[
+ {s:'Il reste une seule carte dans la pile Instabilités. Une carte Tradition du Marché vous intéresse. Une Instabilité est glissée dessous.',q:'Comment la prendre ?',a:1,o:[
   ['L\'Acquérir','Vous prenez son Instabilité, puis la carte qui la remplace reçoit la dernière Instabilité de la pile : Effondrement immédiat.'],
   ['L\'Innover','L\'Instabilité retourne dans la pile, qui remonte à deux cartes. La carte de remplacement en reprend une : il en reste une, la partie continue.'],
   ['Peu importe','La différence est énorme : Acquérir vide la pile, Innover la regarnit.']]},
@@ -147,7 +147,7 @@ manche:[
   ['Seulement l\'effet Solstice, si je le souhaite','L\'effet est facultatif grâce à « pouvez ». Les capacités Épuiser attendront votre prochain ordre Activation.'],
   ['Rien','L\'effet Solstice reste disponible.']]}],
 plus:[
- {s:'Tour de la C.I.V. La carte révélée correspond à deux lignes de son tableau. La première demande de dépenser 3 Population pour innover ; elle n\'en a qu\'une.',q:'Que faites-vous ?',a:2,o:[
+ {s:'Tour de la C.I.V. La carte révélée correspond à deux lignes de son tableau. La première demande de dépenser 3 Population pour innover, elle n\'en a qu\'une.',q:'Que faites-vous ?',a:2,o:[
   ['Elle dépense sa Population restante','Un coût ne se paie jamais à moitié.'],
   ['Rien : la carte part en défausse','Il faut d\'abord chercher une autre ligne applicable.'],
   ['Je passe à la ligne suivante qui correspond','Si rien de la ligne ne peut être résolu, on descend à la prochaine ligne qui correspond à la carte.']]},
@@ -159,7 +159,7 @@ function aideMem(){
   const b=CHM.bilan.html;
   /* aide-mémoire : le tour d'abord, puis ce que rien ne rappelle à la table, puis les rappels, les mots-clés, les nations ; la mise en place à part */
   const iA=b.indexOf('<h2>Aide-mémoire</h2>'),iT=b.indexOf('<h2>Le tour en une ligne</h2>');
-  $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une carte Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser ; les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
+  $('#aide').innerHTML='<h1>Aide-mémoire</h1><h2>Votre tour</h2>'+b.slice(iT+29)+'<h2>À ne pas oublier</h2><ul class="quand"><li><b>Quand votre tour se termine (Nettoyage)</b> : posez 1 Progrès du stock sur une carte du Marché, récupérez vos jetons, défaussez ce que vous voulez, piochez jusqu\'à 5.</li><li><b>Quand une carte quitte le Marché</b> : complétez-le aussitôt : il compte toujours 5 cartes.</li><li><b>Quand vous Acquérez dans la pile Exil une carte autre qu\'une carte Région</b> : vous devez aussi Récupérer une Instabilité.</li><li><b>Quand tous les joueurs ont joué (Solstice)</b> : ni Action ni capacité Épuiser. Les effets Solstice se résolvent simultanément.</li></ul><h2>Les douze rappels</h2>'+b.slice(iA+21,iT)
     +'<h2>Tous les mots-clés</h2>'+CHM['mots-cles'].html+'<h2>Les huit nations d\'Antique</h2>'+CHM.nations.html+'<h2>Mise en place</h2><p>Une liste à suivre boîte ouverte, rien à retenir : <a href="#apprendre" data-go="installer">Installer une partie</a> (onglet Apprendre, hors parcours).</p>';
 }
 function labGuided(){
@@ -376,7 +376,7 @@ lancerParcours();
  const EXTRA={'Décompte':'Fin de partie normale. Déclenché quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand Roi des rois est retournée sur sa face B ou par un effet de carte. En solo, aussi quand la pioche Dynastie de la C.I.V. est épuisée ou qu\'elle gagne Roi des rois. On termine la manche, on en joue une dernière, puis on compte les points.',
   'Effondrement':'Fin de partie immédiate dès que la pile Instabilités est vide. À plusieurs, le joueur qui possède le moins d\'Instabilités gagne. En solo, vous perdez automatiquement.',
   'Pioche Dynastie':'La réserve de cartes de la C.I.V. : ses cartes Nation, puis son Avènement, puis ses Développements du plus fort au plus faible. Une carte en sort chaque fois que son deck est vide. Quand elle est épuisée, le Décompte est déclenché.',
-  'Roi des rois':'Dernière carte de la pioche Renommée. Quand il ne reste qu\'elle, gagner une Renommée la fait résoudre à la place, une seule fois par joueur. La C.I.V. gagne 6 Progrès si elle est Barbare ; Empire, elle gagne 3 Progrès et une carte de sa pioche Dynastie, et la fin de partie est déclenchée.'};
+  'Roi des rois':'Dernière carte de la pioche Renommée. Quand il ne reste qu\'elle, gagner une Renommée la fait résoudre à la place, une seule fois par joueur. La C.I.V. gagne 6 Progrès si elle est Barbare. Empire, elle gagne 3 Progrès et une carte de sa pioche Dynastie, et la fin de partie est déclenchée.'};
  const PAT=[['Exiler','exil[\\p{L}]*'],['Innover','innov[\\p{L}]*'],['Acquérir','acqui[\\p{L}]*|acquér[\\p{L}]*'],['Abandonner','abandonn[\\p{L}]*'],['Rappeler','rappel[\\p{L}]*'],['Histoire','archiv[\\p{L}]*'],
   ['Renvoyer une carte','renvoie[\\p{L}]*|renvoy[\\p{L}]*'],['Récupérer','récup[\\p{L}]*'],['Solstice','Solstice'],['Décompte','Décompte'],['Effondrement','Effondrement'],['Pioche Dynastie','pioche Dynastie'],['Attaque','Attaque'],['Roi des rois','Roi des rois']]
   .map(([k,r])=>[k,new RegExp(L+'(?:'+r+')','iu')]);

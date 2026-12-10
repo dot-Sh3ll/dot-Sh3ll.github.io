@@ -33,7 +33,7 @@ init(r){const TOT={reine:9,guerrier:8,adulte:16,larve:6,vierge:1};let S;
   if(dead&&k!=='vierge'){const lieu=mode==='co'?'le couloir':'votre salle';
    if(k==='reine'){gone=true;m=mode==='ev'?`<b>Ajoutez 2 Guerriers</b> dans le sac.`+add('guerrier',2):`<b>Placez 1 Guerrier</b> dans ${lieu}.`}
    else if(mode==='ev')m=k==='larve'?`<b>Ajoutez 2 Guerriers</b> dans le sac.`+add('guerrier',2):`<b>Ajoutez 2 Larves</b> dans le sac.`+add('larve',2);
-   else if(mode==='co')m=k==='larve'?'<b>Placez 1 Larve</b> dans le couloir.':'<b>Placez le nombre d\'Intrus indiqué au dos du jeton</b> dans le couloir (chiffre blanc : Adultes ; chiffre rouge : Guerriers).';
+   else if(mode==='co')m=k==='larve'?'<b>Placez 1 Larve</b> dans le couloir.':'<b>Placez le nombre d\'Intrus indiqué au dos du jeton</b> dans le couloir (chiffre blanc : Adultes, chiffre rouge : Guerriers).';
    else m=`<b>Placez 1 ${TY[k]}</b> dans votre salle : il attaque aussitôt.`}
   else if(mode==='ev'){
 
@@ -45,7 +45,7 @@ init(r){const TOT={reine:9,guerrier:8,adulte:16,larve:6,vierge:1};let S;
    if(k==='reine'){if(q)m='<b>Activez la Reine.</b>';else{m=`La Reine n'est pas sur le plateau : <b>placez-la dans ${lieu}</b>.`;$('#sa-q',r).checked=true}}
    else if(k==='vierge'){m=`Rien n'apparaît : <b>ajoutez 2 Adultes</b> dans le sac.`+add('adulte',2);back=true}
    else if(mode==='co'&&k==='larve')m='<b>Placez 1 Larve</b> dans le couloir.';
-   else if(mode==='co')m='<b>Placez le nombre d\'Intrus indiqué au dos du jeton</b> dans le couloir (chiffre blanc : Adultes ; chiffre rouge : Guerriers).';
+   else if(mode==='co')m='<b>Placez le nombre d\'Intrus indiqué au dos du jeton</b> dans le couloir (chiffre blanc : Adultes, chiffre rouge : Guerriers).';
    else m=`<b>Placez 1 ${TY[k]}</b> dans votre salle : il attaque aussitôt.`}
   if(gone){S.bag[k]--;S.out++;m+=' Le jeton Reine est <b>retiré du jeu</b>.';}else if(!back){S.bag[k]--;m+=` Le jeton ${TY[k]} retourne sous sa pile.`}else m+=' Le jeton vierge retourne dans le sac.';
   const lab={ev:'Phase Événement',co:'Marqueur Bruit',sa:'Danger'}[mode];
@@ -72,7 +72,7 @@ init(r){let S;const POS=[1,3,5,7];
   if(!cs.length){draw();$('#br-out',r).innerHTML=`Aucun couloir adjacent ne porte le ${n} : <b>rien ne se passe</b>. Ouf.`;$('#br-out',r).className='out ok';return}
   const lines=cs.map(c=>{if(c.intrus.length){c.intrus.sort((a,b)=>SIZE[b]-SIZE[a]);const k=c.intrus.shift();S.room.push(k);return `Couloir ${n} : il contient des Intrus, <b>le plus gros (${TY[k]}) entre dans votre salle</b> et vous attaque${k==='larve'?' (une Larve vous contamine et vous infecte)':''}.`}
    if(c.app)return `Couloir ${n} : des Intrus y sont apparus, <b>le plus gros entre dans votre salle</b> et vous attaque.`;
-   if(c.bruit){c.bruit=false;c.app=true;return `Couloir ${n} : il y avait déjà un marqueur Bruit, <b>résolvez-le</b> : retirez-le et piochez un jeton dans le sac (colonne « couloir ») ; des Intrus apparaissent dans ce couloir.`}
+   if(c.bruit){c.bruit=false;c.app=true;return `Couloir ${n} : il y avait déjà un marqueur Bruit, <b>résolvez-le</b> : retirez-le et piochez un jeton dans le sac (colonne « couloir »), des Intrus apparaissent dans ce couloir.`}
    c.bruit=true;return `Couloir ${n} : vide et sans marqueur, <b>posez un marqueur Bruit</b>.`});
   draw();
   $('#br-out',r).innerHTML=lines.map(x=>`<p style="margin:0 0 6px">${x}</p>`).join('')+'<p class="small muted" style="margin:0">Faites un autre jet sur la même situation pour voir les marqueurs se transformer.</p>';$('#br-out',r).className=S.room.length?'out bad':'out'};
@@ -105,7 +105,7 @@ init(r){let S;
 rafale:{html:()=>`<div class="lab"><h3>Simulateur : répartir une rafale</h3><p class="hint">Lancez le dé Rafale, puis répartissez les touches : 1 au plus par Adulte ou Larve, exactement 2 par Guerrier.</p>
 <div class="foes" id="ra-foes"></div>
 <div class="dice" id="ra-dice"><button type="button" class="pri" id="ra-roll">Lancer le dé Rafale</button><span class="dice-res" id="ra-face"></span></div>
-<p class="small muted">Dé Rafale (6 faces) : trois 1, un 2, un 3, un 4. Une chance sur deux de ne faire qu'une touche ; 2 touches en moyenne.</p>
+<p class="small muted">Dé Rafale (6 faces) : trois 1, un 2, un 3, un 4. Une chance sur deux de ne faire qu'une touche, 2 touches en moyenne.</p>
 <div class="out" id="ra-left">Lancez le dé Rafale.</div>
 <div class="row" style="margin-top:8px"><button type="button" class="pri" id="ra-go" disabled>Résoudre</button><button type="button" id="ra-new">Nouveau couloir</button></div><div class="out" id="ra-out" hidden></div></div>`,
 init(r){let S;

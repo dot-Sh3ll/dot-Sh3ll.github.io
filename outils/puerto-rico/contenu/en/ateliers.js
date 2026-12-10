@@ -19,7 +19,7 @@ const LABS={};
 /* --- mise en place --- */
 LABS.setup={html:()=>`<div class="lab"><h3>Mini-game: setting up your table</h3><p class="hint">Choose the number of players.</p>${seg('su-n',[2,3,4,5],4)}<div class="tw" id="su-out" style="margin-top:12px"></div></div>`,
 init(r){const go=()=>{const n=segVal(r,'su-n');const D={
- 2:{co:3,pl:'Governor: Fruit; other player: Corn',vp:65,qu:'5 (3 removed)',vis:3,ro:'7 (a single Adventurer)',sh:'4 and 6',reg:2,sup:40,ba:'1 of each Commercial Building, 2 of each Production Building',ex:'Remove 3 tiles of each Countryside type (Corn, Fruit, Sugar, Tobacco, Coffee, Quarry) and 2 barrels of each Good.'},
+ 2:{co:3,pl:'Governor: Fruit, other player: Corn',vp:65,qu:'5 (3 removed)',vis:3,ro:'7 (a single Adventurer)',sh:'4 and 6',reg:2,sup:40,ba:'1 of each Commercial Building, 2 of each Production Building',ex:'Remove 3 tiles of each Countryside type (Corn, Fruit, Sugar, Tobacco, Coffee, Quarry) and 2 barrels of each Good.'},
  3:{co:2,pl:'Fruit, Fruit, Corn',vp:75,qu:8,vis:4,ro:'6 (no Adventurer)',sh:'4, 5 and 6',reg:3,sup:55,ba:'All 49 Buildings'},
  4:{co:3,pl:'Fruit, Fruit, Corn, Corn',vp:100,qu:8,vis:5,ro:'7 (a single Adventurer)',sh:'5, 6 and 7',reg:4,sup:75,ba:'All 49 Buildings'},
  5:{co:4,pl:'Fruit, Fruit, Fruit, Corn, Corn',vp:126,qu:8,vis:6,ro:'8 (both Adventurers)',sh:'6, 7 and 8',reg:5,sup:95,ba:'All 49 Buildings'}}[n];
@@ -163,4 +163,4 @@ LABS.endsim={html:()=>`<div class="lab"><h3>Mini-game: is the end triggered?</h3
 <label class="f">Filled City spaces (furthest player)${numIn('en-c',11,0,12)}</label><label class="f">VP chips left${numIn('en-v',3,0,126)}</label></div><div class="out" id="en-o"></div></div>`,
 init(r){const go=()=>{const n=num(r,'en-n'),s=num(r,'en-s'),w=Math.max(n,num(r,'en-w')),c=num(r,'en-c'),v=num(r,'en-v'),why=[];
  if(s<w)why.push(`the supply (${s}) cannot refill the Register (${w})`);if(c>=12)why.push('a player has filled all 12 City spaces');if(v<=0)why.push('the last VP chip has been taken');
- const o=$('#en-o',r);o.className='out '+(why.length?'bad':'ok');o.innerHTML=why.length?`<b>End triggered</b>: ${why.join('; ')}. Finish the current round, then score.`:'The game goes on.'};$$('input',r).forEach(i=>i.oninput=go);go()}};
+ const o=$('#en-o',r);o.className='out '+(why.length?'bad':'ok');o.innerHTML=why.length?`<b>End triggered</b>: ${why.join(', ')}. Finish the current round, then score.`:'The game goes on.'};$$('input',r).forEach(i=>i.oninput=go);go()}};

@@ -26,7 +26,7 @@ cas:[
 {q:`An opponent places their VP chips face down on their Portrait. Can they do the same with their coins?`,o:[`Yes, everything can be hidden`,`No: coins and barrels stay visible, only VP may be hidden`],a:1,w:`The rulebook says coins and Goods stay visible to all. Only VP chips may be turned face down.`}
 ],
 quiz:[
-{q:`When you choose a role, who gets its advantage?`,o:[`All players`,`Only you`,`The Governor`],a:1,w:`Everyone performs the action; only the player who took the card gets the advantage.`},
+{q:`When you choose a role, who gets its advantage?`,o:[`All players`,`Only you`,`The Governor`],a:1,w:`Everyone performs the action. Only the player who took the card gets the advantage.`},
 {q:`How many workers fit on one semicircle?`,o:[`1`,`2`,`As many as you like`],a:0,w:`Exactly 1 worker per semicircle.`},
 {q:`Which Good is produced without a Building?`,o:[`Fruit`,`Corn`,`Coffee`],a:1,w:`Each occupied Corn Estate yields 1 barrel directly.`}
 ]},
@@ -37,20 +37,20 @@ rules:[
 `Central board in the middle: the 49 Buildings stacked on their spaces, the 51 coins form the <b>Bank</b>.`,
 `The starting player receives the <b>Governor</b> card.`,
 `Each player receives an Island board and coins: <b>one fewer than the number of players</b> (2 with 3 players, 3 with 4, 4 with 5), placed on the Portrait.`,
-`Starting Estate, from the Governor clockwise: with 3 players Fruit, Fruit, Corn; with 4 Fruit, Fruit, Corn, Corn; with 5 Fruit, Fruit, Fruit, Corn, Corn. It goes face up on a Countryside space, <b>without a worker</b>.`,
+`Starting Estate, from the Governor clockwise: with 3 players Fruit, Fruit, Corn. With 4 Fruit, Fruit, Corn, Corn. With 5 Fruit, Fruit, Fruit, Corn, Corn. It goes face up on a Countryside space, <b>without a worker</b>.`,
 `The 8 Quarries form a face-up stack. The other Estates are shuffled into face-down stacks, and <b>one more than the number of players</b> are flipped face up.`,
-`Check your Estates: there are <b>12 Fruit and 8 Coffee</b>. Some first-print copies contain 16 Fruit and 4 Coffee; Ravensburger supplies the correct tiles on request.`,
+`Check your Estates: there are <b>12 Fruit and 8 Coffee</b>. Some first-print copies contain 16 Fruit and 4 Coffee. Ravensburger supplies the correct tiles on request.`,
 `The Work Register receives <b>as many workers as there are players</b>. The worker supply, VP chips, roles and ships depend on the number of players (see the mini-game).`,
 `The 50 barrels are sorted by color, the Trading House is placed empty. Unused pieces go back in the box.`
 ],
 lab:'setup',
 cas:[
 {q:`4-player game. You are the 3rd player from the Governor. Which Estate do you take?`,o:[`Fruit`,`Corn`,`Any face-up Estate you like`],a:1,w:`With 4 players, the 1st and 2nd take Fruit, the 3rd and 4th take Corn.`},
-{q:`3-player game. Someone takes out both Adventurers. What do you tell them?`,o:[`Keep them, more choice`,`With 3 players we use 6 roles, without any Adventurer`,`Keep just one`],a:1,w:`3 players: 6 roles; 4 players: 7 (1 Adventurer); 5 players: all 8.`}
+{q:`3-player game. Someone takes out both Adventurers. What do you tell them?`,o:[`Keep them, more choice`,`With 3 players we use 6 roles, without any Adventurer`,`Keep just one`],a:1,w:`3 players: 6 roles, 4 players: 7 (1 Adventurer), 5 players: all 8.`}
 ],
 quiz:[
 {q:`5-player game: how many coins does each player start with?`,o:[`3`,`4`,`5`],a:1,w:`One fewer than the number of players.`},
-{q:`4-player game: which ships are used?`,o:[`4, 5 and 6 holds`,`5, 6 and 7 holds`,`6, 7 and 8 holds`],a:1,w:`3 players: 4-5-6; 4 players: 5-6-7; 5 players: 6-7-8.`},
+{q:`4-player game: which ships are used?`,o:[`4, 5 and 6 holds`,`5, 6 and 7 holds`,`6, 7 and 8 holds`],a:1,w:`3 players: 4-5-6, 4 players: 5-6-7, 5 players: 6-7-8.`},
 {q:`How many Estates are flipped face up with 3 players?`,o:[`3`,`4`,`5`],a:1,w:`Always one more than the number of players.`}
 ]},
 
@@ -103,7 +103,7 @@ quiz:[
 {id:'recruteur',part:'The roles',t:'The Recruiter',
 lead:`Recruit workers, then place or rearrange them. It is the only time workers move.`,
 rules:[
-`The Recruiter first takes <b>1 worker from the supply</b> (advantage; not from the Work Register).`,
+`The Recruiter first takes <b>1 worker from the supply</b> (advantage, not from the Work Register).`,
 `Then, starting with the Recruiter and going clockwise, players take <b>1 worker from the Work Register in turn</b> until it is empty. Players may therefore receive different numbers of workers.`,
 `Everyone places their workers (new or old) on empty semicircles of Estates, Quarries or Buildings. You may also <b>freely move</b> workers placed earlier.`,
 `A worker goes onto the Portrait <b>only if there is no empty semicircle left</b> on your Island. It will wait for the next Recruitment phase.`,
@@ -202,7 +202,7 @@ rules:[
 `You load <b>as many barrels as possible</b> of that type: no holding back while there is room.`,
 `A full ship accepts nothing more.`,
 `<b>1 VP per barrel loaded.</b> Advantage: the Captain earns <b>1 extra VP, once</b> per phase, if they loaded at least 1 barrel.`,
-`If the VP chips run out, keep track on paper; the game will end at the end of the round.`
+`If the VP chips run out, keep track on paper. The game will end at the end of the round.`
 ],
 lab:'ship',
 cas:[
@@ -230,7 +230,7 @@ html:`<div class="ex"><b>Rulebook example (Harbor + Wharf).</b> 5 Tobacco, but t
 lab:'store',
 cas:[
 {q:`You have 3 Corn, 2 Sugar, 1 Coffee left, no Warehouse. What do you keep?`,o:[`The 3 Corn`,`1 barrel, for example the Coffee`,`1 barrel of each type`],a:1,w:`A single barrel in total. Keeping the most valuable one (Coffee) is often the right reflex.`},
-{q:`Same situation with an occupied Small Warehouse.`,o:[`2 Sugar + 1 Coffee`,`3 Corn + 2 Sugar`,`3 Corn + 1 Sugar + 1 Coffee`],a:0,w:`One whole type (the 2 Sugar) + 1 barrel (the Coffee). 3 Corn + 1 Coffee also works; two whole types don't.`},
+{q:`Same situation with an occupied Small Warehouse.`,o:[`2 Sugar + 1 Coffee`,`3 Corn + 2 Sugar`,`3 Corn + 1 Sugar + 1 Coffee`],a:0,w:`One whole type (the 2 Sugar) + 1 barrel (the Coffee). 3 Corn + 1 Coffee also works, two whole types don't.`},
 {q:`The 6-hold ship carries 4 Coffee at the end of the phase. What happens to it?`,o:[`It is emptied`,`It keeps its 4 Coffee for the next phase`],a:1,w:`Only full ships are emptied.`}
 ],
 quiz:[
@@ -320,8 +320,8 @@ rules:[
 html:`<div class="ex"><b>Rulebook examples.</b> Fire Station + Small Fruit Warehouse, Large Fruit Warehouse, Coffee Roaster, Large Sugar Mill: 1 + 2 + 2 + 2 = 7 VP. Residence with 10 filled Countryside spaces: 5 VP. Fortress with 22 workers: 7 VP. Customs House with 30 VP in chips: 7 VP. City Hall with Builders Yard, Hospital, Large Market, Factory, School, Customs House (and itself): 7 VP.</div>`,
 lab:'large',
 cas:[
-{q:`End of the game, your Fortress has no worker. It is worth…`,o:[`0 VP`,`4 VP`,`4 VP + 1 per 3 workers`],a:1,w:`The printed 4 VP always count; the bonus requires it to be occupied.`},
-{q:`Occupied City Hall; you also own a Small Market, a Harbor, a Large Sugar Mill and a Customs House. Bonus?`,o:[`3`,`4`,`5`],a:1,w:`Small Market, Harbor, Customs House and City Hall itself: 4. The Large Sugar Mill is a Production Building.`}
+{q:`End of the game, your Fortress has no worker. It is worth…`,o:[`0 VP`,`4 VP`,`4 VP + 1 per 3 workers`],a:1,w:`The printed 4 VP always count. The bonus requires it to be occupied.`},
+{q:`Occupied City Hall, you also own a Small Market, a Harbor, a Large Sugar Mill and a Customs House. Bonus?`,o:[`3`,`4`,`5`],a:1,w:`Small Market, Harbor, Customs House and City Hall itself: 4. The Large Sugar Mill is a Production Building.`}
 ],
 quiz:[
 {q:`Occupied Customs House, 23 VP in chips. Bonus?`,o:[`5`,`6`,`23`],a:0,w:`23 ÷ 4 = 5, rounded down.`},
@@ -356,7 +356,7 @@ rules:[
 `Each player: 1 Island board, <b>3 coins</b>, one Estate: Fruit for the Governor, Corn for the other player.`,
 `<b>65 VP</b> in chips. Remove 3 tiles of each Countryside type (Corn, Fruit, Sugar, Tobacco, Coffee, Quarry), then flip <b>3</b> Estates.`,
 `<b>7 roles</b> (a single Adventurer). Ships with <b>4 and 6</b> holds. Remove <b>2 barrels of each</b> Good.`,
-`Work Register: 2 workers; supply: 40 workers.`,
+`Work Register: 2 workers, supply: 40 workers.`,
 `Each player chooses <b>3 roles per round</b>, alternating: Governor, other player, Governor, other player, and so on.`,
 `End of the round: 1 coin on the only remaining role, then the Governor card changes hands. The game ends the same way.`
 ],
@@ -373,18 +373,18 @@ quiz:[
 lead:`14 new Buildings (green text in the rulebook) and a drafted setup: every game has its own town.`,
 rules:[
 `Setup: all Production Buildings as usual. The 55 Commercial Buildings (original and new) are placed next to the board.`,
-`Starting with the first player, each player in turn picks a Commercial Building and places it on an empty space of the board, until the spaces are filled with these costs: top section 1, 2, 2, 3; second section 4, 5, 5, 6; third section 7, 8, 8, 9; bottom section 10, 10, 10, 10, 10. With more than 2 players, place 2 copies of each small Building chosen.`,
+`Starting with the first player, each player in turn picks a Commercial Building and places it on an empty space of the board, until the spaces are filled with these costs: top section 1, 2, 2, 3. Second section 4, 5, 5, 6. Third section 7, 8, 8, 9. Bottom section 10, 10, 10, 10, 10. With more than 2 players, place 2 copies of each small Building chosen.`,
 `${bn('can')}: +1 Fruit if you produce some with the Large Fruit Warehouse, +1 Sugar if you produce some with the Large Sugar Mill (not with the small ones).`,
-`${bn('lum')}: in the Planting phase, place a face-up Estate <b>face down</b>: it is a Forest, permanent, with no worker needed. In the Build phase, <b>−1 coin for every 2 Forests</b>, no limit, combined with the advantage and Quarries. With a Hacienda: look at the tile before deciding; with a Hospital: the worker goes onto the Portrait.`,
-`${bn('bmk')}: only if you are short of money; return 1 worker, 1 barrel and/or 1 VP (1 coin each, 3 at most). You must have no coins left. The worker on the Black Market itself doesn't count.`,
+`${bn('lum')}: in the Planting phase, place a face-up Estate <b>face down</b>: it is a Forest, permanent, with no worker needed. In the Build phase, <b>−1 coin for every 2 Forests</b>, no limit, combined with the advantage and Quarries. With a Hacienda: look at the tile before deciding. With a Hospital: the worker goes onto the Portrait.`,
+`${bn('bmk')}: only if you are short of money. Return 1 worker, 1 barrel and/or 1 VP (1 coin each, 3 at most). You must have no coins left. The worker on the Black Market itself doesn't count.`,
 `${bn('sto')}: keep up to 3 additional barrels of any types.`,
 `${bn('boh')}: up to 2 "guest" workers placed in the Recruitment phase, moved at the start, middle or end of any other phase to a tile whose function you use at once. They stay there until the next Recruitment phase.`,
 `${bn('tpo')}: sell to your own Trading Post instead of the Trading House, even a type already present (the barrel goes back to the supply). No Market bonus, but the Trader advantage applies.`,
 `${bn('chu')}: +1 VP when you build in the second or third section, +2 VP for a Large Building. Nothing for the Church itself.`,
 `${bn('swf')}: once per Shipment phase, as many barrels as you like, of any types, onto a Chartered Ship: 1 VP per 2 barrels. Can be combined with the Wharf.`,
-`${bn('lig')}: +1 coin each time you load (Cargo or Chartered); as Captain, +1 coin at the start of the phase, even without loading.`,
+`${bn('lig')}: +1 coin each time you load (Cargo or Chartered), as Captain, +1 coin at the start of the phase, even without loading.`,
 `${bn('dis')}: coins = barrels of your most-produced type (except Corn) − 1. 6 Sugar → 5 coins.`,
-`${bn('pub')}: doubled advantage. Planter: Estate or Quarry first, then an Estate (not a Quarry) from those left; Craftsman: 2 bonus barrels. With a Hospital, a worker on the 1st tile only; with a Builders Yard, a Quarry allowed as the 2nd tile.`,
+`${bn('pub')}: doubled advantage. Planter: Estate or Quarry first, then an Estate (not a Quarry) from those left. Craftsman: 2 bonus barrels. With a Hospital, a worker on the 1st tile only. With a Builders Yard, a Quarry allowed as the 2nd tile.`,
 `${bn('asm')}: at the start of the Shipment phase, 1 VP per pair of identical barrels (3 Corn + 2 Fruit + 1 Coffee → 2 VP).`,
 `${bn('cat')} (large): sets of 3 identical Countryside tiles (Forests and Quarries included): 1, 3, 6 or 10 VP for 1 to 4 sets. ${bn('mon')} (large): 8 VP, no function, no worker.`
 ],
@@ -403,11 +403,11 @@ rules:[
 `All 100 workers go into the supply, the 20 citizens next to it. Each time the Work Register is filled (start of the game and end of the Recruitment phase), <b>replace 1 worker with 1 citizen</b> while any remain.`,
 `A citizen is used like a worker, and every rule about workers applies to citizens. At the end of the game, <b>each citizen is worth 1 VP</b>.`,
 `Running out of workers is <b>no longer</b> an end condition: only a full City and the last VP chip remain.`,
-`${bn('zon')}: worker → pay 1 coin for a face-down Estate (Trade phase); citizen → sell one of your Estates for 1 coin.`,
-`${bn('cha')}: at the start of the Production phase, worker → 1 coin; citizen → 1 VP.`,
-`${bn('par')}: end of the Planting phase, worker → discard 1 Estate or Forest; citizen → 2 VP if you have more empty Countryside spaces than any other player.`,
-`${bn('not')}: worker → −1 coin on a Small Building; citizen → −2 coins on a Large one. Never the other way round.`,
-`These 4 Buildings work the same with a worker or a citizen: ${bn('pen')} (start of the Shipment phase, 1 barrel returned per citizen, all different types, for 1 VP each), ${bn('vil')} (start of the Recruitment phase, 1 citizen from the supply, otherwise 1 worker; never from the Register), ${bn('tai')} (Production phase: 1 coin per citizen; counts as a Large Production Building for the Fire Station), ${bn('tsq')} (large: +1 VP per citizen, wherever it is).`
+`${bn('zon')}: worker → pay 1 coin for a face-down Estate (Trade phase), citizen → sell one of your Estates for 1 coin.`,
+`${bn('cha')}: at the start of the Production phase, worker → 1 coin, citizen → 1 VP.`,
+`${bn('par')}: end of the Planting phase, worker → discard 1 Estate or Forest. Citizen → 2 VP if you have more empty Countryside spaces than any other player.`,
+`${bn('not')}: worker → −1 coin on a Small Building. Citizen → −2 coins on a Large one. Never the other way round.`,
+`These 4 Buildings work the same with a worker or a citizen: ${bn('pen')} (start of the Shipment phase, 1 barrel returned per citizen, all different types, for 1 VP each), ${bn('vil')} (start of the Recruitment phase, 1 citizen from the supply, otherwise 1 worker, never from the Register), ${bn('tai')} (Production phase: 1 coin per citizen, counts as a Large Production Building for the Fire Station), ${bn('tsq')} (large: +1 VP per citizen, wherever it is).`
 ],
 cas:[
 {q:`Notary occupied by a worker, you buy City Hall.`,o:[`−1 coin`,`−2 coins`,`No discount`],a:2,w:`Worker: Small Buildings only. You would need a citizen for Large ones.`},
@@ -421,9 +421,9 @@ quiz:[
 lead:`One more role card, which only benefits the player who takes it.`,
 rules:[
 `Add the Smuggler card to the usual roles. Whoever chooses it also takes the <b>Smuggler player tile</b>, then performs <b>one</b> of the 4 actions. The other players do nothing.`,
-`<b>Raid</b>: remove all Goods from one Cargo Ship; keep up to 3 of them, the rest go back to the supply.`,
+`<b>Raid</b>: remove all Goods from one Cargo Ship. Keep up to 3 of them, the rest go back to the supply.`,
 `<b>Plunder</b>: remove all Goods from the Trading House and earn 1 VP per barrel removed.`,
-`<b>Poach</b>: reduce the Work Register to the number of players; keep up to 3 of the removed workers and place them at once on empty semicircles (not on the Portrait).`,
+`<b>Poach</b>: reduce the Work Register to the number of players. Keep up to 3 of the removed workers and place them at once on empty semicircles (not on the Portrait).`,
 `<b>Capture</b>: take an unused role in front of you, with its coins. If an opponent chooses it this round, take 3 coins from the Bank. If nobody does, play it at the end of the round with its advantage, and the others perform the action.`,
 `No coin is placed on the Smuggler if it isn't chosen. The holder of the player tile cannot choose the Smuggler again until someone else has played it.`
 ],
@@ -439,7 +439,7 @@ lead:`Three goals drawn at random, each reserved for the first player to reach i
 rules:[
 `Estates: draw 1 Estate at random among Corn, Fruit, Sugar, Tobacco and Coffee and place it on the Festival board.`,
 `Goods: draw 3 barrels at random from 3 of each type (a type may come up more than once).`,
-`Building: draw a 3-VP Building at random (base game: Factory, School, Harbor, Wharf; with Expansions I or II, set up the Buildings first, then draw among those worth 3 VP).`,
+`Building: draw a 3-VP Building at random (base game: Factory, School, Harbor, Wharf, with Expansions I or II, set up the Buildings first, then draw among those worth 3 VP).`,
 `<b>Estate goal</b>: the first player with 3 Estates of that type receives 3 workers from the supply, placed at once on their Island or Portrait.`,
 `<b>Production goal</b>: the first player to produce all the Goods on the Festival board in the same turn receives 3 coins.`,
 `<b>Building goal</b>: the first player to buy that Building receives 3 VP.`,

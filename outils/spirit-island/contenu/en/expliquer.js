@@ -25,13 +25,13 @@ ecrans:[
  pl:'Quick reminder',
  piege:'Every card is paid for now, before any effect: Energy that a Power brings in this turn will pay for next turn’s cards.'},
 {t:'Your Power cards',
- dire:'“On each card you read its Energy cost, its speed, its range and its target. A Fast card acts before the Invaders; a Slow card, after. However, you don’t choose the target when you play the card, but when it acts. So a Slow card can wait and see what the Invaders did. And each card has little coloured icons that stand for elements. They are never spent, they are counted: with enough elements, your Spirit’s Innate Power triggers, for free.”',
+ dire:'“On each card you read its Energy cost, its speed, its range and its target. A Fast card acts before the Invaders. A Slow card, after. However, you don’t choose the target when you play the card, but when it acts. So a Slow card can wait and see what the Invaders did. And each card has little coloured icons that stand for elements. They are never spent, they are counted: with enough elements, your Spirit’s Innate Power triggers, for free.”',
  html:`<div class="duo"><div><h3>Fast</h3><p>Acts before the Invaders.</p></div><div><h3>Slow</h3><p>Acts after the Invaders.</p></div></div>
  <div class="duo"><div><h3>The target</h3><p>Chosen when the card acts, within range of one of your Presence.</p></div><div><h3>Elements</h3><p>They count towards your Innate Power.</p></div></div>`,
  pl:'Watch out',
  piege:'A Fast Power you don’t use during the Fast phase is lost for this turn: it doesn’t wait for the Slow Powers.'},
 {t:'The Invaders',
- dire:'“The Invaders can do three things: explore, which spreads them across the island; build Towns and Cities; and ravage whatever is around them. On their board are three spaces, each with a card showing a terrain: they only act in lands of that terrain. In each Invader phase, we Ravage, then Build, then turn over a new card to Explore. And then the cards slide to the left. In other words: what is explored today gets built tomorrow, and ravaged the day after. You can see the danger coming, so make the most of it! And here is the first way to lose: if you must turn over a card to Explore and the deck is empty, you lose.”',
+ dire:'“The Invaders can do three things: explore, which spreads them across the island, build Towns and Cities. And ravage whatever is around them. On their board are three spaces, each with a card showing a terrain: they only act in lands of that terrain. In each Invader phase, we Ravage, then Build, then turn over a new card to Explore. And then the cards slide to the left. In other words: what is explored today gets built tomorrow, and ravaged the day after. You can see the danger coming, so make the most of it! And here is the first way to lose: if you must turn over a card to Explore and the deck is empty, you lose.”',
  html:`<div class="flow ligne"><div>Ravage</div><span aria-hidden="true">←</span><div>Build</div><span aria-hidden="true">←</span><div>Explore<small>new card</small></div></div>
  <p class="big1">What is explored today is built tomorrow, then ravaged the day after.</p>`,
  pl:'First way to lose',
@@ -68,10 +68,10 @@ plus:[
 ['Gaining a Power card, Minor or Major','At the first Growth that gains one.'],
 ['Forgetting a card after a Major Power','At the first Major Power gained.'],
 ['Reclaiming your cards','When someone is almost out of cards in hand.'],
-['One land, one turn, once; do as much as you can','At the first doubt about a Power.'],
+['One land, one turn, once. Do as much as you can','At the first doubt about a Power.'],
 ['The Blight card and the Blighted Island','Once you are comfortable, not for the first game.']],
 aide:`<div><h3>The turn</h3><ul><li>Spirit phase: Growth, Energy, play and pay for your cards.</li><li>Fast Powers, Invaders, Slow Powers.</li><li>Time Passes.</li></ul></div>
-<div><h3>Your cards</h3><ul><li>Paid when played; target chosen when they act.</li><li>Unused Fast Power: lost for the turn.</li><li>Unspent Energy: kept.</li></ul></div>
+<div><h3>Your cards</h3><ul><li>Paid when played, target chosen when they act.</li><li>Unused Fast Power: lost for the turn.</li><li>Unspent Energy: kept.</li></ul></div>
 <div><h3>Invaders</h3><ul><li>Ravage, then Build, then Explore.</li><li>Then the cards slide to the left.</li></ul></div>
 <div><h3>Ravage</h3><ul><li>Damage: Explorer 1, Town 2, City 3.</li><li>Land: 2 or more, 1 Blight. Dahan: 2 destroys one.</li><li>Each surviving Dahan: 2 Damage.</li></ul></div>
 <div><h3>Blight</h3><ul><li>One Presence of each Spirit in the land is destroyed.</li><li>Already Blighted: cascade into an adjacent land.</li></ul></div>

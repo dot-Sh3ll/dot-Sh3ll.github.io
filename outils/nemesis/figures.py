@@ -196,13 +196,13 @@ FR = {
         'G': 'G', 'A': 'A', 'L': 'L', 'a1': '1. Guerrier', 'a1s': 'le plus gros', 'a2': '2. Adulte', 'a2s': 'du couloir',
         'a3': '3. Adulte', 'a3s': 'de votre salle', 'a4': 'Larve', 'a4s': 'rien : 3 au plus',
         'leg': 'G Guerrier · A Adulte · L Larve',
-        'alt': "Attaques d'opportunité : vous quittez une salle qui contient un Adulte et une Larve par un couloir qui contient un Guerrier et un Adulte. Le Guerrier, puis les deux Adultes attaquent ; la Larve n'attaque pas."}),
+        'alt': "Attaques d'opportunité : vous quittez une salle qui contient un Adulte et une Larve par un couloir qui contient un Guerrier et un Adulte. Le Guerrier, puis les deux Adultes attaquent, la Larve n'attaque pas."}),
   'cap': "Exemple : 4 Intrus pourraient attaquer, mais 3 au plus le font, du plus gros au plus petit. La Larve, la plus petite, n'attaque pas."},
  'depl-intrus': {
   'svg': fig_intrus({'avant': 'Avant', 'apres': 'Après', 'couloir': 'Couloir', 'vous': 'Vous', 'G': 'G', 'A': 'A', 'L': 'L',
         'attaque': 'attaque', 'restent': 'restent dans le couloir', 'leg': 'G Guerrier · A Adulte · L Larve',
-        'alt': "Déplacement des Intrus : un Guerrier, un Adulte et une Larve doivent entrer dans votre salle depuis le couloir. Seul le Guerrier entre et attaque ; l'Adulte et la Larve restent dans le couloir."}),
-  'cap': "Exemple : les trois Intrus du couloir doivent entrer dans votre salle. Seul le plus gros entre, et il attaque aussitôt (sauf jeton Sécurisation) ; les autres restent dans le couloir."},
+        'alt': "Déplacement des Intrus : un Guerrier, un Adulte et une Larve doivent entrer dans votre salle depuis le couloir. Seul le Guerrier entre et attaque. L'Adulte et la Larve restent dans le couloir."}),
+  'cap': "Exemple : les trois Intrus du couloir doivent entrer dans votre salle. Seul le plus gros entre, et il attaque aussitôt (sauf jeton Sécurisation), les autres restent dans le couloir."},
  'plateau': {
   'svg': fig_plateau({'salle': 'Salle', 'notes': [('Couloir inexploré', 'une seule salle'), ('Porte ouverte', 'le seuil de porte'),
         ('Porte fermée', 'bloque, sauf le bruit'), ('Couloir renforcé', 'valeur de bruit 0')],
@@ -215,13 +215,13 @@ EN = {
         'G': 'D', 'A': 'A', 'L': 'L', 'a1': '1. Drone', 'a1s': 'the largest', 'a2': '2. Adult', 'a2s': 'in the Corridor',
         'a3': '3. Adult', 'a3s': 'in your Room', 'a4': 'Larva', 'a4s': 'nothing: 3 at most',
         'leg': 'D Drone · A Adult · L Larva',
-        'alt': 'Opportunity Attacks: you leave a Room holding an Adult and a Larva through a Corridor holding a Drone and an Adult. The Drone, then both Adults Attack; the Larva does not.'}),
+        'alt': 'Opportunity Attacks: you leave a Room holding an Adult and a Larva through a Corridor holding a Drone and an Adult. The Drone, then both Adults Attack, the Larva does not.'}),
   'cap': 'Example: 4 Intruders could Attack, but 3 at most do, from largest to smallest. The Larva, the smallest, does not Attack.'},
  'depl-intrus': {
   'svg': fig_intrus({'avant': 'Before', 'apres': 'After', 'couloir': 'Corridor', 'vous': 'You', 'G': 'D', 'A': 'A', 'L': 'L',
         'attaque': 'Attacks', 'restent': 'stay in the Corridor', 'leg': 'D Drone · A Adult · L Larva',
-        'alt': 'Intruder movement: a Drone, an Adult and a Larva must enter your Room from the Corridor. Only the Drone enters and Attacks; the Adult and the Larva stay in the Corridor.'}),
-  'cap': 'Example: the three Intruders in the Corridor must enter your Room. Only the largest enters, and it Attacks at once (unless there is a Secure token); the others stay in the Corridor.'},
+        'alt': 'Intruder movement: a Drone, an Adult and a Larva must enter your Room from the Corridor. Only the Drone enters and Attacks. The Adult and the Larva stay in the Corridor.'}),
+  'cap': 'Example: the three Intruders in the Corridor must enter your Room. Only the largest enters, and it Attacks at once (unless there is a Secure token). The others stay in the Corridor.'},
  'plateau': {
   'svg': fig_plateau({'salle': 'Room', 'notes': [('Unexplored Corridor', 'one Room only'), ('Open Door', 'the Door threshold'),
         ('Closed Door', 'blocks, except Noise'), ('Reinforced Corridor', 'Noise value 0')],
@@ -236,8 +236,8 @@ FR.update({
   'svg': fig_manche({'phases': [('1. Joueurs', '2 actions chacun'), ('2. Intrus', 'feu, puis attaques'), ('3. Événement', 'carte, puis sac'), ('4. Nettoyage', '5 cartes, +1 case')],
         'boucle': '↻ manche suivante, 14 au plus', 'compte': 'Compte-tours', 'vtok': 'V', 'vaisseau': 'Vaisseau', 'atok': 'A',
         'auto': 'Autodestruction', 'cours': 'manche en cours', 'fin': 'fin',
-        'alt': "Une manche : phase Joueurs, phase Intrus, phase Événement, phase Nettoyage, puis manche suivante. Sur le compte-tours de 14 cases, le jeton Vaisseau est en case 10 ; un jeton Autodestruction posé en manche 6 va en case 11."}),
-  'cap': "Le compte-tours avance d'une case à chaque Nettoyage. Exemple : l'autodestruction lancée en manche 6 se pose en case 11 ; le complexe explose quand le compte-tours l'atteint."},
+        'alt': "Une manche : phase Joueurs, phase Intrus, phase Événement, phase Nettoyage, puis manche suivante. Sur le compte-tours de 14 cases, le jeton Vaisseau est en case 10. Un jeton Autodestruction posé en manche 6 va en case 11."}),
+  'cap': "Le compte-tours avance d'une case à chaque Nettoyage. Exemple : l'autodestruction lancée en manche 6 se pose en case 11. Le complexe explose quand le compte-tours l'atteint."},
  'sante': {
   'svg': fig_sante({'forme': 'En forme', 'affaibli': 'Affaibli', 'critique': 'État critique', 'mort': 'Mort', 'armure': 'Armure', 'detruite': 'Armure détruite',
         'avant': 'Avant', 'apres': 'Après', 'note': "Nombre de cases simplifié : seul l'ordre des sections compte ici.",
@@ -247,8 +247,8 @@ FR.update({
   'svg': fig_reine({'piste': 'Piste des touches portées à la Reine (le cube part de 0)', 'bout': '5 · crâne', 'rafale': 'Rafale : 3 touches', 'ignore': '1 suffit, 2 ignorées',
         'etapes': [('Carte Santé', ['révélez la 1re carte', 'de sa pioche Santé']), ('Défaussez', ['autant de cartes Santé', "qu'indiqué sur la", 'carte révélée']), ('Effet, cube à 0', ["Une fois l'effet de la carte", 'révélée appliqué, remettez', 'le cube à 0, puis', 'défaussez la carte'])],
         'note': 'Plus de carte Santé : la Reine meurt.',
-        'alt': "La Reine : le cube de sa piste des touches est sur l'avant-dernière case. Une rafale de 3 touches l'amène sur le crâne : les 2 autres touches sont ignorées. On révèle une carte Santé, on défausse autant de cartes Santé qu'indiqué sur la carte révélée ; une fois l'effet de la carte révélée appliqué, on remet le cube à 0, puis on défausse la carte."}),
-  'cap': "Exemple : le cube est sur l'avant-dernière case et votre rafale donne 3 touches. La 1re l'amène sur le crâne, au bout de la piste ; les 2 autres sont ignorées : vous résolvez une carte Santé."},
+        'alt': "La Reine : le cube de sa piste des touches est sur l'avant-dernière case. Une rafale de 3 touches l'amène sur le crâne : les 2 autres touches sont ignorées. On révèle une carte Santé, on défausse autant de cartes Santé qu'indiqué sur la carte révélée. Une fois l'effet de la carte révélée appliqué, on remet le cube à 0, puis on défausse la carte."}),
+  'cap': "Exemple : le cube est sur l'avant-dernière case et votre rafale donne 3 touches. La 1re l'amène sur le crâne, au bout de la piste. Les 2 autres sont ignorées : vous résolvez une carte Santé."},
 })
 EN.update({
  'manche': {
@@ -256,8 +256,8 @@ EN.update({
   'svg': fig_manche({'phases': [('1. Player', '2 Actions each'), ('2. Intruder', 'Fire, then Attacks'), ('3. Event', 'card, then bag'), ('4. Cleanup', '5 cards, +1 space')],
         'boucle': '↻ next Round, 14 at most', 'compte': 'Round track', 'vtok': 'L', 'vaisseau': 'Lander', 'atok': 'A',
         'auto': 'Autodestruction', 'cours': 'current Round', 'fin': 'end',
-        'alt': 'A Round: Player Phase, Intruder Phase, Event Phase, Cleanup Phase, then the next Round. On the 14-space Round track, the Lander token is on space 10; an Autodestruction token placed in Round 6 goes on space 11.'}),
-  'cap': 'The Round track moves one space at each Cleanup. Example: Autodestruction started in Round 6 goes on space 11; the Facility explodes when the Round track reaches it.'},
+        'alt': 'A Round: Player Phase, Intruder Phase, Event Phase, Cleanup Phase, then the next Round. On the 14-space Round track, the Lander token is on space 10. An Autodestruction token placed in Round 6 goes on space 11.'}),
+  'cap': 'The Round track moves one space at each Cleanup. Example: Autodestruction started in Round 6 goes on space 11. The Facility explodes when the Round track reaches it.'},
  'sante': {
   'svg': fig_sante({'forme': 'Healthy', 'affaibli': 'Injured', 'critique': 'Heavily Injured', 'mort': 'Death', 'armure': 'Armor', 'detruite': 'Armor destroyed',
         'avant': 'Before', 'apres': 'After', 'note': 'Number of spaces simplified: only the order of the sections matters here.',
@@ -267,8 +267,8 @@ EN.update({
   'svg': fig_reine({'piste': "Queen's Hit track (the marker starts on 0)", 'bout': '5 · skull', 'rafale': 'Burst: 3 Hits', 'ignore': '1 is enough, 2 ignored',
         'etapes': [('Health card', ['reveal the top card', 'of her Health deck']), ('Discard', ['as many Health cards', 'as shown on the', 'revealed card']), ('Effect, marker to 0', ["Once the revealed card's", 'effect is applied, reset', 'the marker to 0, then', 'discard the card'])],
         'note': 'No Health card left: the Queen dies.',
-        'alt': "The Queen: the marker on her Hit track is on the second-to-last space. A 3-Hit Burst brings it to the skull: the other 2 Hits are ignored. Reveal a Health card, discard as many Health cards as shown on the revealed card; once the revealed card's effect is applied, reset the marker to 0, then discard the card."}),
-  'cap': 'Example: the marker is on the second-to-last space and your Burst deals 3 Hits. The 1st brings it to the skull, at the end of the track; the other 2 are ignored: you resolve a Health card.'},
+        'alt': "The Queen: the marker on her Hit track is on the second-to-last space. A 3-Hit Burst brings it to the skull: the other 2 Hits are ignored. Reveal a Health card, discard as many Health cards as shown on the revealed card. Once the revealed card's effect is applied, reset the marker to 0, then discard the card."}),
+  'cap': 'Example: the marker is on the second-to-last space and your Burst deals 3 Hits. The 1st brings it to the skull, at the end of the track. The other 2 are ignored: you resolve a Health card.'},
 })
 
 # ------------------------------------------------------------ 7. contamination : procédures d'infection et d'éclosion (chapitre contamination)
@@ -341,15 +341,15 @@ FR.update({
         'ecl': "Procédure d'éclosion", 'ecl1': 'Tirez 4 cartes', 'ecl1s': 'de votre pioche Action',
         'eclq': 'Une Contamination parmi elles ?', 'ecla': 'Non', 'eclas': 'vous survivez', 'eclb': 'Oui', 'eclbs': 'personnage tué',
         'ecl2': 'En cours de partie : 1 Adulte', 'ecl3': 'apparaît dans votre salle',
-        'alt': "Deux procédures. Infection : scannez les Contaminations de votre main ; si une carte est infectée, une Larve va sur votre plateau ; dans tous les cas, ces cartes vont dans votre défausse. Éclosion : tirez 4 cartes de votre pioche Action ; sans Contamination vous survivez, avec au moins une votre personnage est tué."}),
+        'alt': "Deux procédures. Infection : scannez les Contaminations de votre main. Si une carte est infectée, une Larve va sur votre plateau. Dans tous les cas, ces cartes vont dans votre défausse. Éclosion : tirez 4 cartes de votre pioche Action. Sans Contamination vous survivez, avec au moins une votre personnage est tué."}),
   'cap': "Infection : la Larve n'arrive que si une carte scannée est infectée, et une seule à la fois. Éclosion : une seule Contamination parmi les 4 cartes tirées suffit à tuer le personnage."},
  'evasion': {
   'svg': fig_evasion({'titre1': 'Le vaisseau', 'etapes': [('Vaisseau', 'case 10 atteinte'), ('DCA du dessus', 'révélée'), ('Inactive', 'il se pose'), ('Embarquer', 'action + bruit'), ('Décoller', 'phase Événement')],
         'abattu': 'Active', 'abattus': 'vaisseau abattu', 'dca': 'Le Contrôle du recycleur B permet de voir les jetons DCA.',
         'titre2': 'Les autres sorties', 'sorties': [("Navette d'évacuation", 'bruit · une seule place'), ('Hibernatorium', "bruit · s'il est activé"), ('Autodestruction', 'tous ceux dedans meurent')],
         'note': "Hiberner n'est pas s'échapper : si le complexe est détruit, les hibernés meurent.",
-        'alt': "Évasion. Le vaisseau : quand le compte-tours atteint sa case, on révèle le jeton DCA du dessus ; actif, le vaisseau est abattu ; inactif, il se pose ; on embarque par une action avec jet de bruit, puis on décolle au début de la phase Événement. Autres sorties : la navette d'évacuation (une seule place), l'hibernatorium s'il est activé, et l'autodestruction qui tue tous ceux encore dans le complexe."}),
-  'cap': "Le vaisseau n'arrive qu'une fois : si la DCA est active à ce moment-là, il est abattu. À bord, votre tour est ignoré ; n'importe quel passager peut décider seul du décollage."},
+        'alt': "Évasion. Le vaisseau : quand le compte-tours atteint sa case, on révèle le jeton DCA du dessus. Actif, le vaisseau est abattu. Inactif, il se pose. On embarque par une action avec jet de bruit, puis on décolle au début de la phase Événement. Autres sorties : la navette d'évacuation (une seule place), l'hibernatorium s'il est activé, et l'autodestruction qui tue tous ceux encore dans le complexe."}),
+  'cap': "Le vaisseau n'arrive qu'une fois : si la DCA est active à ce moment-là, il est abattu. À bord, votre tour est ignoré. N'importe quel passager peut décider seul du décollage."},
  'robot': {
   'svg': fig_robot({'titre1': 'Activer le robot (hors combat)', 'couts': [('Dans sa salle', '1 carte'), ('À distance', 'salle avec 💻 : 2 cartes'), ('Avec un jeton Info', 'à distance : 1 carte')],
         'titre2': 'Le déplacer', 'R': 'R', 'A': 'A', 'ignore': 'ignore les Intrus', 'porte': 'porte fermée : bloqué',
@@ -365,15 +365,15 @@ EN.update({
         'ecl': 'Hatching Procedure', 'ecl1': 'Draw 4 cards', 'ecl1s': 'from your Action deck',
         'eclq': 'Any Contamination among them?', 'ecla': 'No', 'eclas': 'you survive', 'eclb': 'Yes', 'eclbs': 'Character killed',
         'ecl2': 'During the game: 1 Adult', 'ecl3': 'appears in your Room',
-        'alt': 'Two procedures. Infection: scan the Contamination cards in your hand; if one is infected, a Larva goes on your board; either way, those cards go to your discard pile. Hatching: draw 4 cards from your Action deck; with no Contamination you survive, with at least one your Character is killed.'}),
+        'alt': 'Two procedures. Infection: scan the Contamination cards in your hand. If one is infected, a Larva goes on your board. Either way, those cards go to your discard pile. Hatching: draw 4 cards from your Action deck. With no Contamination you survive, with at least one your Character is killed.'}),
   'cap': 'Infection: a Larva only comes if a scanned card is infected, and only one at a time. Hatching: a single Contamination among the 4 cards drawn is enough to kill the Character.'},
  'evasion': {
   'svg': fig_evasion({'titre1': 'The Lander', 'etapes': [('Lander', 'space 10 reached'), ('Top AA token', 'revealed'), ('Inactive', 'it lands'), ('Board', 'Action + Noise'), ('Launch', 'Event Phase')],
         'abattu': 'Active', 'abattus': 'Lander shot down', 'dca': 'Life Support Control B lets you see the AA tokens.',
         'titre2': 'The other ways out', 'sorties': [('Escape Shuttle', 'Noise · one seat only'), ('Hibernatorium', 'Noise · if turned on'), ('Autodestruction', 'everyone inside dies')],
         'note': 'Hibernating is not escaping: if the Facility is destroyed, hibernating Characters die.',
-        'alt': 'Escape. The Lander: when the Round track reaches its space, reveal the top Anti-Aircraft token; active, the Lander is shot down; inactive, it lands; board it with an Action and a Noise roll, then launch at the start of the Event Phase. Other ways out: the Escape Shuttle (one seat), the Hibernatorium if turned on, and Autodestruction, which kills everyone still in the Facility.'}),
-  'cap': 'The Lander arrives only once: if Anti-Aircraft is active at that moment, it is shot down. On board, your Turn is skipped; any passenger may decide alone to launch.'},
+        'alt': 'Escape. The Lander: when the Round track reaches its space, reveal the top Anti-Aircraft token. Active, the Lander is shot down. Inactive, it lands. Board it with an Action and a Noise roll, then launch at the start of the Event Phase. Other ways out: the Escape Shuttle (one seat), the Hibernatorium if turned on, and Autodestruction, which kills everyone still in the Facility.'}),
+  'cap': 'The Lander arrives only once: if Anti-Aircraft is active at that moment, it is shot down. On board, your Turn is skipped. Any passenger may decide alone to launch.'},
  'robot': {
   'svg': fig_robot({'titre1': 'Activating the Robot (Not in Combat)', 'couts': [('In its Room', '1 card'), ('Remotely', 'Room with 💻: 2 cards'), ('With a Data token', 'remotely: 1 card')],
         'titre2': 'Moving it', 'R': 'R', 'A': 'A', 'ignore': 'ignores Intruders', 'porte': 'closed Door: blocked',
@@ -454,7 +454,7 @@ FR.update({
         'etapes': [("a. Le plus gros d'abord", 'le Guerrier attaque Alice'), ('b. Puis le suivant', "l'Adulte attaque Alice aussi"), ('c. Si Alice meurt ou part', 'les suivants attaquent Bruno')],
         'p1': 'Alice', 'p2': 'Bruno', 'G': 'G', 'A': 'A',
         'note': "Tous les Intrus de la salle attaquent le premier dans l'ordre du tour.",
-        'alt': "Phase Intrus. Les salles sont traitées une par une, de gauche à droite, rangée par rangée, en partant d'en haut à gauche. Dans une salle avec Alice, première dans l'ordre du tour, et Bruno : le Guerrier, le plus gros, attaque Alice ; puis l'Adulte attaque Alice aussi ; Bruno n'est attaqué que si Alice meurt ou quitte la salle."}),
+        'alt': "Phase Intrus. Les salles sont traitées une par une, de gauche à droite, rangée par rangée, en partant d'en haut à gauche. Dans une salle avec Alice, première dans l'ordre du tour, et Bruno : le Guerrier, le plus gros, attaque Alice. Puis l'Adulte attaque Alice aussi. Bruno n'est attaqué que si Alice meurt ou quitte la salle."}),
   'cap': "Alice est première dans l'ordre du tour. En phase Intrus, seul l'ordre du tour compte. La priorité au joueur qui a provoqué l'arrivée d'un Intrus ne joue qu'en dehors de cette phase, quand l'Intrus entre dans sa salle à cause de lui. L'attaque d'une Larve ne tire pas de carte : elle infecte."},
 })
 EN.update({
@@ -472,7 +472,7 @@ EN.update({
         'etapes': [('a. Largest first', 'the Drone Attacks Alice'), ('b. Then the next', 'the Adult Attacks Alice too'), ('c. If Alice dies or leaves', 'the next ones Attack Bruno')],
         'p1': 'Alice', 'p2': 'Bruno', 'G': 'D', 'A': 'A',
         'note': 'Every Intruder in the Room Attacks the first Character in Turn order.',
-        'alt': 'Intruder Phase. Rooms are resolved one at a time, left to right, row by row, starting top left. In a Room with Alice, first in Turn order, and Bruno: the Drone, the largest, Attacks Alice; then the Adult Attacks Alice too; Bruno is only Attacked if Alice dies or leaves the Room.'}),
+        'alt': 'Intruder Phase. Rooms are resolved one at a time, left to right, row by row, starting top left. In a Room with Alice, first in Turn order, and Bruno: the Drone, the largest, Attacks Alice. Then the Adult Attacks Alice too. Bruno is only Attacked if Alice dies or leaves the Room.'}),
   'cap': "Alice is first in Turn order. In the Intruder Phase, only Turn order matters. Priority to the player who caused an Intruder to arrive only applies outside this phase, when the Intruder enters their Room because of them. A Larva Attack draws no card: it infects."},
 })
 

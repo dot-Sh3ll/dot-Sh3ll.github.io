@@ -5,7 +5,7 @@ ui:{ecran:'Screen {n} of {t}',precedent:'Previous',suivant:'Next',voirPlus:'For 
   pleinEcran:'Full screen',fleches:'Use the arrow keys to move on.',dire:'Say it',piege:'Pitfall to flag'},
 ecrans:[
 {t:'Puerto Rico in a nutshell',
- dire:'“You are in charge of a farm: you plant, you recruit workers, you produce Goods that you can sell or ship, to earn Victory Points. Whoever has the most Victory Points at the end wins. There are three ways to earn them: by shipping your Goods on ships; or by constructing Buildings; or else by constructing Large Buildings, which give you bonus Victory Points at the end of the game. And know this: at some point in the game, the Goods you haven’t managed to ship, you will lose almost all of them… I’ll tell you when.”',
+ dire:'“You are in charge of a farm: you plant, you recruit workers, you produce Goods that you can sell or ship, to earn Victory Points. Whoever has the most Victory Points at the end wins. There are three ways to earn them: by shipping your Goods on ships, or by constructing Buildings. Or else by constructing Large Buildings, which give you bonus Victory Points at the end of the game. And know this: at some point in the game, the Goods you haven’t managed to ship, you will lose almost all of them… I’ll tell you when.”',
  html:`<h3>How do you win?</h3><div class="trio"><div><h3>Ship</h3><p>1 VP per barrel of Goods loaded onto a ship.</p></div><div><h3>Build</h3><p>The VP printed on your Buildings.</p></div><div><h3>Large Buildings</h3><p>A bonus if they are occupied at the end of the game.</p></div></div>`},
 {t:'Your player board: your Island',
  dire:'“In front of you, your Island board. At the top, the Countryside: that’s where you will place your Estates and Quarries. At the bottom, the City: that’s where you will place your Buildings. The Portrait holds your coins, your barrels and the workers who have no room. Now look at the semicircles on the tiles: each one holds one worker. And remember this: a tile without a worker doesn’t work. Well yes, an Estate doesn’t harvest itself, and Buildings need staff to keep running.”',
@@ -51,7 +51,7 @@ ecrans:[
  pl:'Watch out',
  piege:'A Warehouse never exempts you from loading: load first, store afterwards.'},
 {t:'The end of the game',
- dire:'“A game lasts about fifteen rounds, and three events can announce its end: there are no longer enough workers to refill the Work Register; or a player has filled all 12 spaces of their City; or else the last Victory Point chip has been taken. But the game doesn’t stop on the spot: the current round is always finished. Then you score: your chips, the points printed on your Buildings, and the bonus of your Large Buildings… provided they are occupied.”',
+ dire:'“A game lasts about fifteen rounds, and three events can announce its end: there are no longer enough workers to refill the Work Register. Or a player has filled all 12 spaces of their City. Or else the last Victory Point chip has been taken. But the game doesn’t stop on the spot: the current round is always finished. Then you score: your chips, the points printed on your Buildings, and the bonus of your Large Buildings… provided they are occupied.”',
  html:`<div class="trio"><div><h3>Workers</h3><p>Not enough workers left to refill the Work Register.</p></div><div><h3>Full City</h3><p>A player has filled all 12 City spaces.</p></div><div><h3>VP chips</h3><p>The last VP chip is taken.</p></div></div>
  <p>The current round is always finished. Your score equals your VP chips, plus the VP of your Buildings, plus the bonus of your occupied Large Buildings. Tie: the most coins and barrels.</p>`}],
 plus:[
@@ -64,11 +64,11 @@ plus:[
 ['Large Buildings and their bonuses','When a player gets close to 10 coins.'],
 ['A Good that runs out','When the supply of a type runs out.'],
 ['The two-player game and the expansions','Only if you play them.']],
-aide:`<div><h3>A round</h3><ul><li>Everyone chooses a role, the Governor first.</li><li>Everyone performs the action; the player who chose acts first, with the advantage.</li><li>End of the round: 1 coin on each role not chosen, the Governor card passes to the left.</li></ul></div>
-<div><h3>Planter · Recruiter</h3><ul><li><b>Planter</b>: 1 Estate each; a Quarry instead for the Planter.</li><li><b>Recruiter</b>: 1 worker from the supply for the Recruiter, then the Work Register in turn; everyone places and moves their workers.</li></ul></div>
+aide:`<div><h3>A round</h3><ul><li>Everyone chooses a role, the Governor first.</li><li>Everyone performs the action. The player who chose acts first, with the advantage.</li><li>End of the round: 1 coin on each role not chosen, the Governor card passes to the left.</li></ul></div>
+<div><h3>Planter · Recruiter</h3><ul><li><b>Planter</b>: 1 Estate each, a Quarry instead for the Planter.</li><li><b>Recruiter</b>: 1 worker from the supply for the Recruiter, then the Work Register in turn. Everyone places and moves their workers.</li></ul></div>
 <div><h3>Craftsman</h3><ul><li>Corn: occupied Estate. The others: occupied Estate and Building.</li><li>1 more barrel for the Craftsman.</li></ul></div>
 <div><h3>Builder</h3><ul><li>1 Building each, never the same one twice.</li><li>1 coin less for the Builder, and 1 less per occupied Quarry (capped by section).</li></ul></div>
-<div><h3>Trader · Adventurer</h3><ul><li><b>Trader</b>: 1 sale each, 1 coin more for the Trader; 4 spaces, no duplicates.</li><li><b>Adventurer</b>: 1 coin for the player who takes it, nothing for the others.</li></ul></div>
+<div><h3>Trader · Adventurer</h3><ul><li><b>Trader</b>: 1 sale each, 1 coin more for the Trader. 4 spaces, no duplicates.</li><li><b>Adventurer</b>: 1 coin for the player who takes it, nothing for the others.</li></ul></div>
 <div><h3>Captain</h3><ul><li>Loading is mandatory: 1 VP per barrel, 1 extra VP for the Captain.</li><li>Then everyone keeps 1 barrel, plus those in their Warehouses.</li></ul></div>
 <div><h3>End of the game</h3><ul><li>Work Register cannot be refilled, full City or last VP chip: finish the round.</li><li>VP chips + VP of Buildings + bonus of occupied Large Buildings.</li></ul></div>`
 };

@@ -72,9 +72,9 @@ def pied(droite):
 ACT = [('0', 'Jouer une carte Action', ''), ('0', 'Passer', ''), ('1', 'Se déplacer', 'jet de bruit'),
        ('1', 'Placer 1 jeton Sécurisation', 'hors combat'), ('1', 'Tir dans votre salle', 'arme chargée'),
        ('1', 'Rafale dans un couloir adjacent', 'dépense des munitions'), ('1', 'Mêlée', '+1 Contamination'),
-       ('1', 'Utiliser un objet', ''), ('1', 'Activer le robot', 'hors combat ; +1 à distance'),
+       ('1', 'Utiliser un objet', ''), ('1', 'Activer le robot', 'hors combat, +1 à distance'),
        ('1', 'Échanger', 'hors combat'), ('1', 'Utiliser un équipement tactique', 'autant de jetons que voulu'),
-       ('2', 'Action de salle', 'hors combat'), ('2', 'Déplacement prudent', 'hors combat ; +1 Sécurisation')]
+       ('2', 'Action de salle', 'hors combat'), ('2', 'Déplacement prudent', 'hors combat, +1 Sécurisation')]
 
 p1 = f"""<div class="pg pt">
 {tete('Une manche', 'Fiche 1 · recto')}
@@ -89,7 +89,7 @@ p1 = f"""<div class="pg pt">
 <p>Passagers du vaisseau : décollage possible au début de la phase.</p>
 <p>Carte <b>Événement</b> (déplacements, effet principal, effet secondaire), puis <b>1 jeton</b> du sac Intrus.</p></div>
 <div class="card"><h3>4. Phase Nettoyage</h3>
-<p>Jeton Premier joueur à gauche ; chacun remonte à <b>5 cartes</b> ; compte-tours <b>+1</b>.</p>
+<p>Jeton Premier joueur à gauche. Chacun remonte à <b>5 cartes</b>, compte-tours <b>+1</b>.</p>
 <p class="note"><i>Vaisseau en case 10 : DCA. Autodestruction : explosion. Après la 14e manche : fin.</i></p></div>
 </div>
 <div>
@@ -97,17 +97,17 @@ p1 = f"""<div class="pg pt">
 <table><thead><tr><th class="c">Coût</th><th>Action</th><th>À retenir</th></tr></thead><tbody>
 {''.join(f'<tr><td class="c">{c}</td><td>{a}</td><td>{r}</td></tr>' for c, a, r in ACT)}
 </tbody></table>
-<p class="note" style="margin-top:3px"><i>Hors combat</i> : impossible dans une salle avec au moins 1 Intrus. Les cartes défaussées pour payer ne sont pas résolues ; les Contaminations ne paient jamais.</p>
+<p class="note" style="margin-top:3px"><i>Hors combat</i> : impossible dans une salle avec au moins 1 Intrus. Les cartes défaussées pour payer ne sont pas résolues. Les Contaminations ne paient jamais.</p>
 </div>
 {pied('Aide de jeu · 1/3')}
 </div>"""
 
 # ---------------------------------------------------------------- aide de jeu, page 2
-SAC = [('Reine', 'Activez-la ; sinon placez-la dans le couloir.', 'Activez-la ; sinon placez-la dans la salle.', 'Reine en jeu : activez-la. Sinon : +2 Larves.'),
+SAC = [('Reine', 'Activez-la, sinon placez-la dans le couloir.', 'Activez-la, sinon placez-la dans la salle.', 'Reine en jeu : activez-la. Sinon : +2 Larves.'),
        ('Guerrier, Adulte', 'Placez les Intrus indiqués au dos (blanc : Adultes, rouge : Guerriers).', 'Placez 1 Intrus du type indiqué.', '+2 Reines.'),
        ('Larve', 'Placez 1 Larve.', 'Placez 1 Larve.', '+2 Guerriers.'),
        ('Vierge', '+2 Adultes dans le sac.', '+2 Adultes dans le sac.', '+2 Adultes dans le sac.')]
-MORTE = [('Reine', '1 Guerrier ; retirez le jeton.', '1 Guerrier ; retirez le jeton.', '+2 Guerriers ; retirez le jeton.'),
+MORTE = [('Reine', '1 Guerrier, retirez le jeton.', '1 Guerrier, retirez le jeton.', '+2 Guerriers, retirez le jeton.'),
          ('Guerrier, Adulte', 'Intrus indiqués au dos.', '1 Intrus du type indiqué.', '+2 Larves.'),
          ('Larve', '1 Larve.', '1 Larve.', '+2 Guerriers.')]
 
@@ -120,7 +120,7 @@ p2 = f"""<div class="pg pt">
 <div class="box">
 <h2>Jet de bruit</h2>
 <ul>
-<li><b>1 à 4</b> : pour chaque couloir adjacent de ce numéro, un Intrus présent → <b>le plus gros entre</b> et attaque ; un marqueur Bruit → <b>résolvez-le</b> (sac, colonne couloir) ; rien → <b>posez un marqueur Bruit</b>.</li>
+<li><b>1 à 4</b> : pour chaque couloir adjacent de ce numéro, un Intrus présent → <b>le plus gros entre</b> et attaque. Un marqueur Bruit → <b>résolvez-le</b> (sac, colonne couloir). Rien → <b>posez un marqueur Bruit</b>.</li>
 <li><b>Danger</b> : un jeton du sac, colonne salle : l'Intrus indiqué apparaît dans votre salle.</li>
 <li>Couloir renforcé = 0. Couloir plein = 6 Intrus (Reine = 4) ou 1 marqueur Bruit.</li>
 </ul>
@@ -137,7 +137,7 @@ p2 = f"""<div class="pg pt">
 <div class="box">
 <h2>Objets</h2>
 <ul>
-<li><b>Fouille</b> : 1 carte Objet par icône de la salle ; gardez-en 1, remettez les autres sous leur paquet.</li>
+<li><b>Fouille</b> : 1 carte Objet par icône de la salle. Gardez-en 1, remettez les autres sous leur paquet.</li>
 <li><b>Objets communs</b> : dans le sac à dos, sans limite, secrets. <b>Objets lourds</b> (armes, œufs) : un par main, 2 mains.</li>
 <li><b>Interaction</b> : avec son accord, un objet peut servir à un personnage de votre salle (santé, blessure grave, panne, oxygène). Sinon, échangez (1 carte, hors combat).</li>
 </ul>
@@ -150,12 +150,12 @@ p3 = f"""<div class="pg pt">
 <div class="box">
 <h2>Combat</h2>
 <ul>
-<li><b>Tir</b> (salle) : +1 touche, puis dé Tir. Critique = mort ; 2 à 5 = mort si ≤ touches ; face munitions = dépensez des munitions.</li>
+<li><b>Tir</b> (salle) : +1 touche, puis dé Tir. Critique = mort, 2 à 5 = mort si ≤ touches. Face munitions = dépensez des munitions.</li>
 <li><b>Mêlée</b> : +1 Contamination, +1 touche, dé Tir (dernière face : rien). Si l'Intrus survit, il riposte.</li>
 <li><b>Rafale</b> (couloir) : dépensez des munitions, 1 à 4 touches : 1 au plus par Adulte ou Larve, <b>exactement 2</b> par Guerrier, la Reine autant que voulu.</li>
 <li><b>Grenade</b> : dé Rafale + 2 touches dans un couloir adjacent (ce n'est pas une rafale).</li>
 <li><b>Larve</b> : 1 touche la tue. Son attaque : +1 Contamination et la Larve sur votre plateau.</li>
-<li><b>Reine</b> : piste des touches ; au bout, une carte Santé (défaussez autant de cartes que son numéro, appliquez l'effet, cube à 0).</li>
+<li><b>Reine</b> : piste des touches, au bout, une carte Santé (défaussez autant de cartes que son numéro, appliquez l'effet, cube à 0).</li>
 </ul>
 </div>
 <div class="box">
@@ -164,7 +164,7 @@ p3 = f"""<div class="pg pt">
 <li><b>Vaisseau</b> : quand le compte-tours atteint son jeton, révélez le jeton DCA du dessus. Active : il est abattu. Inactive : il se pose dans la zone d'atterrissage.</li>
 <li><b>Embarquer</b> : action de salle de la zone d'atterrissage, avec jet de bruit. À bord : tour ignoré, ni oxygène ni santé perdus. Un Intrus y apparaît : tous débarquent.</li>
 <li><b>Décoller</b> : au début de la phase Événement, n'importe quel passager peut le décider seul. Tous ceux à bord sont échappés.</li>
-<li><b>Navette d'évacuation</b> : jet de bruit, une seule place ; la DCA ne l'arrête pas. <b>Hibernatorium</b> : jet de bruit, s'il a été activé.</li>
+<li><b>Navette d'évacuation</b> : jet de bruit, une seule place. La DCA ne l'arrête pas. <b>Hibernatorium</b> : jet de bruit, s'il a été activé.</li>
 <li><b>Autodestruction</b> : jeton à 5 manches de la manche en cours. À son tour, le complexe explose : tous ceux qui sont dedans meurent, hibernatorium compris. Seul le Réacteur l'arrête.</li>
 </ul>
 </div>
@@ -173,7 +173,7 @@ p3 = f"""<div class="pg pt">
 <h2>Santé et oxygène</h2>
 <ul>
 <li>En forme → Affaibli → État critique → crâne. <b>Armure</b> : détruite au lieu de perdre 1 point.</li>
-<li>Oxygène 7 au plus ; jeton Oxygène +3, Medpack +2 santé.</li>
+<li>Oxygène 7 au plus. Jeton Oxygène +3, Medpack +2 santé.</li>
 <li>Cadran sous 0 : <b>Suffocation</b>, un tour pour trouver de l'oxygène.</li>
 </ul>
 </div>
@@ -181,7 +181,7 @@ p3 = f"""<div class="pg pt">
 <h2>Fin de partie</h2>
 <ol>
 <li>Sans Larve : toutes vos cartes en main, infection.</li>
-<li>Avec Larve : +1 Contamination, éclosion (4 cartes ; une Contamination = mort).</li>
+<li>Avec Larve : +1 Contamination, éclosion (4 cartes, une Contamination = mort).</li>
 <li>Vivant, parti ou en hibernation : révélez votre objectif.</li>
 </ol>
 </div>
@@ -209,9 +209,9 @@ SEC = [  # n, section, nom, objets, icônes, effet, précision (courte)
 ]
 ALEA = [
  (1, "Système anti-incendie", 'VJ', 'ordinateur', "Défaussez tous les Feux d'une section.", ""),
- (2, "Abri", 'VR', 'sécurisé par défaut', "Sans Larve : retirez du jeu les Contaminations de votre main, sans les scanner.", "État permanent, pas un jeton ; jusqu'à 3 jetons en plus, défaussés d'abord."),
+ (2, "Abri", 'VR', 'sécurisé par défaut', "Sans Larve : retirez du jeu les Contaminations de votre main, sans les scanner.", "État permanent, pas un jeton. Jusqu'à 3 jetons en plus, défaussés d'abord."),
  (3, "Infirmerie", 'VVV', '', "Regagnez 2 santé. <b>OU</b> Défaussez 1 blessure grave.", ""),
- (4, "Entrepôt", 'VRJ', 'jamais sécurisé', "Piochez 1 objet vert, 1 rouge, 1 jaune ; gardez-en 2.", ""),
+ (4, "Entrepôt", 'VRJ', 'jamais sécurisé', "Piochez 1 objet vert, 1 rouge, 1 jaune, gardez-en 2.", ""),
  (5, "Armurerie", 'RRR', '', "Gagnez autant de jetons Munitions et Grenade que vous voulez.", "Dans des emplacements libres."),
  (6, "Contrôle des portes", 'RJ', 'ordinateur', "Ouvrez et/ou fermez autant de portes que voulu dans une section.", "Seulement les portes à seuil."),
  (7, "Console du robot", 'RJ', 'ordinateur', "1 jeton Sécurisation dans la salle du robot. <b>OU</b> Renforcez un couloir vide adjacent au robot.", ""),
@@ -219,7 +219,7 @@ ALEA = [
  (9, "Contrôle de la pression", 'JJJ', 'ordinateur', "Déplacez 1 Intrus n'importe où dans le complexe.", "Salle ↔ couloir, dans tout sens."),
  (10, "Signal d'alarme", 'VR', 'ordinateur', "Résolvez ou défaussez un marqueur Bruit n'importe où.", ""),
  (11, "Labo militaire expérimental", 'RJ', '', "Gagnez autant de Munitions que voulu. <b>OU</b> 2 équipements de soutien au hasard, gardez-en 1.", ""),
- (12, "Accès aux conduits", 'JJJ', 'jamais sécurisé', "Allez dans n'importe quelle salle ; attaque d'Adulte (carte seule), puis jet de bruit.", "Sécurisation sans effet ; attaque empêchable."),
+ (12, "Accès aux conduits", 'JJJ', 'jamais sécurisé', "Allez dans n'importe quelle salle. Attaque d'Adulte (carte seule), puis jet de bruit.", "Sécurisation sans effet, attaque empêchable."),
  (13, "Salle de décontamination", 'VVV', '', "Défaussez vos cartes Action et 2 oxygène : retirez toutes les Contaminations de pioche et défausse.", "Impossible avec 1 oxygène ou moins."),
 ]
 
@@ -246,8 +246,8 @@ def spage(titre, coin, cellules, n):
 LEG = (f'<div class="room" style="background:{T};border-color:{F}">'
        '<p style="margin:0"><b style="color:' + A + '">Objets</b> (Fouille) : <span class="obj">V</span> vert, <span class="obj">R</span> rouge, <span class="obj">J</span> jaune.</p>'
        '<p style="margin:0"><b style="color:' + A + '">Action de salle</b> : 2 cartes, hors combat.</p>'
-       '<p style="margin:0"><b style="color:' + A + '">Ordinateur</b> : salle utilisable depuis la Salle des serveurs ; robot activable à distance.</p></div>')
-EXPLO = (f'<div class="room" style="background:{T};border-color:{F}"><p style="margin:0"><b style="color:' + A + '">Exploration</b> : la salle placée est du type indiqué par la carte (A, B, C ou « ? ») ; s\'il n\'en reste plus, une « ? ».</p>'
+       '<p style="margin:0"><b style="color:' + A + '">Ordinateur</b> : salle utilisable depuis la Salle des serveurs, robot activable à distance.</p></div>')
+EXPLO = (f'<div class="room" style="background:{T};border-color:{F}"><p style="margin:0"><b style="color:' + A + '">Exploration</b> : la salle placée est du type indiqué par la carte (A, B, C ou « ? »), s\'il n\'en reste plus, une « ? ».</p>'
          '<p style="margin:0">Toutes les salles « ? » ne seront pas en jeu.</p></div>')
 ALEA_R = [room(n, '?', nom, o, ic, fx, pr) for n, nom, o, ic, fx, pr in ALEA]
 s1 = spage('Salles des sections A et B', 'Fiche 1 · recto', [room(*r) for r in SEC[:8]] + [LEG], 1)

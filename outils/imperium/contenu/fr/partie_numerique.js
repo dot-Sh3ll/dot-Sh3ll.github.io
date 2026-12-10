@@ -140,7 +140,7 @@ scy:{name:'Scythes',
     mk('Ateas',{st:'E',vp:3,cost:{pop:4},t:'Vous POUVEZ acquérir une Région. Vous POUVEZ renvoyer une Instabilités. Archivez Ateas dans votre Histoire.'}),
     mk('Joaillerie',{vp:7,nop:true,cost:{mat:7},t:'Cette carte ne peut pas être jouée, ni être réservée.'})]},
 vik:{name:'Vikings',noEmp:true,noHist:true,
-  power:{n:'Vikings',vt:'s',vtx:'1 PV par carte à étoile',t:'Passif : les cartes qui doivent être archivées dans votre Histoire sont défaussées. Quand vous récupérez une Instabilités, regardez la première carte de votre pioche Nation ; vous POUVEZ la placer au fond de la pioche Nation. Épuiser : quand vous renvoyez une Instabilités, épuisez Vikings pour piocher 2 cartes.'},
+  power:{n:'Vikings',vt:'s',vtx:'1 PV par carte à étoile',t:'Passif : les cartes qui doivent être archivées dans votre Histoire sont défaussées. Quand vous récupérez une Instabilités, regardez la première carte de votre pioche Nation. Vous POUVEZ la placer au fond de la pioche Nation. Épuiser : quand vous renvoyez une Instabilités, épuisez Vikings pour piocher 2 cartes.'},
   deck:()=>[mk('Prospérité',{t:DPROSP}),mk('Gloire',{t:GLOIRE,glory:true}),mk('Progrès',{st:'B',t:PROG}),
     mk('Althing',{st:'B',atk:true,t:'Volez 1 Matériau à chaque autre joueur. Choisir : gagnez 1 Progrès OU renvoyez une Instabilités.'}),
     mk('Gothja',{st:'B',t:'Regardez la première carte de votre pioche Nation. Vous POUVEZ mélanger la pioche Nation et gagner 1 Population. Choisir : renvoyez une Instabilités OU piochez 2 cartes.'}),
@@ -154,7 +154,7 @@ vik:{name:'Vikings',noEmp:true,noHist:true,
     mk('Islande',{cat:'reg',st:'B',perm:true,ic:['prod'],t:'Vous POUVEZ réserver 1 carte. Choisir : gagnez 2 Matériaux OU regardez la première carte de votre pioche Nation, puis vous POUVEZ mélanger la pioche Nation.'}),
     mk('Raid viking',{st:'B',atk:true,t:'Action gratuite. Volez 2 Matériaux à chaque autre joueur. Les joueurs qui ne peuvent pas payer récupèrent une Instabilités.'}),
     mk('Skis',{st:'B',perm:true,vp:2,t:'Épuiser : quand vous jouez une Région, épuisez Skis pour Choisir : piochez 1 carte OU gagnez 2 Matériaux.'}),
-    mk('Drakkars',{st:'B',perm:true,t:'Passif : vous POUVEZ acquérir des Régions exilées ; quand vous le faites, gagnez 1 Population. Épuiser : quand vous jouez une Attaque, épuisez Drakkars pour gagner 2 Matériaux.'}),
+    mk('Drakkars',{st:'B',perm:true,t:'Passif : vous POUVEZ acquérir des Régions exilées. Quand vous le faites, gagnez 1 Population. Épuiser : quand vous jouez une Attaque, épuisez Drakkars pour gagner 2 Matériaux.'}),
     mk('Rollon le Marcheur',{st:'B',t:'Piochez une Renommée. Exilez Rollon le Marcheur.'}),
     mk('Sagas',{st:'B',perm:true,vt:'s',vp:5,vtx:'1 PV par carte réservée ici',t:'Solstice : vous POUVEZ réserver 1 carte.'}),
     mk('Vinland',{cat:'reg',st:'B',perm:true,ic:['prod','eau','fert'],vt:'c',vp:6,vtx:'6 PV si en jeu',t:'Cette carte ne peut être jouée que si Drakkars ET Groenland sont en jeu. Choisir : renvoyez une Instabilités OU vous POUVEZ réserver 1 carte.'}),DINS(),DINS()],
@@ -235,7 +235,7 @@ function realCommons(){const L=[],T=(n,o)=>L.push(mk(n,Object.assign({cat:'tra'}
   RN('Éloges',{vt:'c',vp:7,vtx:'3 PV, ou 7 PV si dans votre Histoire',t:'Choisir : archivez Éloges dans votre Histoire OU innovez en Tradition, Civilisé, Région ou Vassal.'});
   return {com:L,fame:F,ins:8,
     kok:{A:'Résolue quand il n\'y a plus de Renommée à piocher ou regarder, puis retournée sur sa face B. CELA DÉCLENCHE LA FIN DE PARTIE. Barbare : gagnez 6 Progrès. Empire : gagnez 3 Progrès et développez 1 carte sans payer son coût.',
-         B:'Résolvez-la et laissez-la en place ; plusieurs joueurs peuvent la résoudre. Barbare : gagnez 4 Progrès. Empire : développez 1 carte sans payer son coût.'}}}
+         B:'Résolvez-la et laissez-la en place. Plusieurs joueurs peuvent la résoudre. Barbare : gagnez 4 Progrès. Empire : développez 1 carte sans payer son coût.'}}}
 
 /* ---------- état ---------- */
 const D=()=>S.D,MK=()=>S.M;
@@ -544,7 +544,7 @@ async function glory(fromCard){const P=D(),M=MK();
   let n=2;if(P.nat==='rom'&&M.fame.length){n++;P.res.prog++;log('Pouvoir des Romains : vous regardez 1 carte de plus et gagnes 1 '+chip('prog')+'.','end')}
   if(!M.fame.length)return kokMe();
   const look=M.fame.slice(0,n);const [keep]=await pickCards(`Vous regardez ${look.length} carte${look.length>1?'s':''} Renommée. Laquelle gardez-vous ?`,look,1,1);
-  M.fame.splice(M.fame.indexOf(keep),1);P.hand.push(keep);log(`Vous gardez ${keep.n} ; les autres retournent sur la pioche Renommée.`,'end')}
+  M.fame.splice(M.fame.indexOf(keep),1);P.hand.push(keep);log(`Vous gardez ${keep.n}, les autres retournent sur la pioche Renommée.`,'end')}
 /* ---------- déroulement ---------- */
 async function cleanup(){const P=D();P.phase='clean';P.cur=null;renderDig();
   const M=MK(),opts=M.slots.map((s,i)=>s?[`${i+1} · ${s.card.n}`,i]:null).filter(Boolean);
@@ -604,7 +604,7 @@ async function start(){
   <div id="nb"><div class="q">Quelle nation la C.I.V. joue-t-elle ?</div><div class="row" id="nn"></div><p class="hint" style="margin:6px 0 14px">Difficulté estimée de chaque C.I.V. d'après des centaines de parties simulées : ce n'est pas une donnée du livret. Elle s'ajoute au niveau choisi plus bas.</p></div>
   <div id="db"><div class="q">Niveau de difficulté</div><div class="row" id="dd"></div><div class="hint" id="dh" style="margin:8px 0 14px"></div></div><div class="row"><button type="button" class="pri" id="go">Préparer la partie</button></div>`;
   const mode=()=>{p.querySelectorAll('#mm button').forEach(b=>b.classList.toggle('sel',+b.dataset.m===m));$('#db').style.display=m===1||m===2?'none':'';$('#nb').style.display=m===2?'none':'';const C=META.camp;
-    $('#cb').innerHTML=m===3?`<p>Sans le jeu physique : l'application gère votre deck, votre main, le Marché, les jetons et la C.I.V. Vous lisez vos cartes et appliques leurs effets avec des boutons.</p>${natSel('dm',true)}<p class="hint">Le Marché est préparé avec les cartes communes de votre boîte, comme pour 2 joueurs.</p>`:m===2?`<p>La variante d'apprentissage du livret : aucun adversaire, 12 tours rythmés par un sablier de 12 Progrès. Idéal pour découvrir une nation. Repères : 50 points, les bases sont acquises ; 90 points, c'est un exploit.</p>${natSel('tm')}`
+    $('#cb').innerHTML=m===3?`<p>Sans le jeu physique : l'application gère votre deck, votre main, le Marché, les jetons et la C.I.V. Vous lisez vos cartes et appliques leurs effets avec des boutons.</p>${natSel('dm',true)}<p class="hint">Le Marché est préparé avec les cartes communes de votre boîte, comme pour 2 joueurs.</p>`:m===2?`<p>La variante d'apprentissage du livret : aucun adversaire, 12 tours rythmés par un sablier de 12 Progrès. Idéal pour découvrir une nation. Repères : 50 points, les bases sont acquises. 90 points, c'est un exploit.</p>${natSel('tm')}`
       :m===0?'':C?`<p>Campagne avec les ${C.me} : ${pl(C.wins,'victoire')}, ${pl(C.losses,'défaite')}. Cette partie se joue au niveau ${DIFF[C.level][0]}.</p><button type="button" id="cx" class="warn">Abandonner cette campagne</button>`
       :`<p>Cinq victoires à difficulté croissante pour gagner, quatre défaites pour perdre. Vous gardez la même nation du début à la fin.</p>${natSel('cm')}`;
     if($('#cx'))$('#cx').onclick=()=>{META.camp=null;saveMeta();board();mode()}};

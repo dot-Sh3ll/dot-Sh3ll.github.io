@@ -46,9 +46,9 @@ STUB = """<!DOCTYPE html>
 
 ACCUEIL = {
     "fr": ("Aides de jeu de société gratuites | Less Rules, More Play",
-           "Tutoriels interactifs, compagnons solo et fiches à imprimer gratuits pour Mage Knight, Imperium, Aeon's End, Puerto Rico 1897 et Nemesis: Retaliation."),
+           "Tutoriels interactifs et fiches à imprimer gratuits pour Mage Knight, Imperium, Aeon's End, Puerto Rico, Nemesis, Spirit Island et Brass Birmingham."),
     "en": ("Free game aids for heavy board games | Less Rules, More Play",
-           "Free interactive rules tutorials, solo companions and printable aids for Mage Knight, Imperium, Aeon's End, Puerto Rico 1897 and Nemesis: Retaliation."),
+           "Free interactive tutorials and printable aids for Mage Knight, Imperium, Aeon's End, Puerto Rico, Nemesis, Spirit Island and Brass Birmingham."),
 }
 
 # applis : outils/site/jeux.json (dossier -> nom du jeu par langue, titre et description par langue de page)

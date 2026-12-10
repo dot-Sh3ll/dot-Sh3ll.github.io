@@ -29,7 +29,7 @@
  "bilan_quiz": "`${ok} of ${all.length} question${all.length>1?'s':''} solved, ${first} on the first try.`",
  "chapitre_valide": "`<div class=\"done-banner\">✓ Step completed.</div>`",
  "sommaire_basculer": "$('#tocbtn').textContent=o?'Hide contents':'Show contents'};",
- "salles_entete": "<div class=\"eyebrow\">Help sheet</div><h1>The Rooms</h1><p class=\"lead\">The 12 Section Rooms are always in play; the 13 random (\"?\") Rooms may not be. Use the Room costs 2 cards and is Not in Combat.</p>",
+ "salles_entete": "<div class=\"eyebrow\">Help sheet</div><h1>The Rooms</h1><p class=\"lead\">The 12 Section Rooms are always in play, the 13 random (\"?\") Rooms may not be. Use the Room costs 2 cards and is Not in Combat.</p>",
  "salles_filtres": "${['All','Section A','Section B','Section C','Random'][i]}",
  "salles_recherche": "placeholder=\"Search a Room or an effect…\" aria-label=\"Search a Room\"",
  "salles_legende": "<p class=\"small muted\">Item icon colours (for Searching): ${it('r')} red ${it('v')} green ${it('j')} yellow. ${ordi} Computer: the Room can be used from the Server Room, and the Robot can be activated remotely from it. Random Room names are translated from the French edition's help sheet.</p>",

@@ -66,12 +66,12 @@ Q: Vous faites un déplacement prudent vers une salle déjà découverte. En arr
 + Vous posez un jeton Sécurisation dans la salle d'arrivée
 - Rien : le déplacement prudent vous dispense du jet de bruit
 - Vous piochez une carte Exploration
-W: En déplacement prudent, un jeton Sécurisation va dans la salle d'arrivée ; le jet de bruit a lieu quand même.
+W: En déplacement prudent, un jeton Sécurisation va dans la salle d'arrivée. Le jet de bruit a lieu quand même.
 q: You Move Cautiously into a Room that is already explored. When you arrive, what do you do before the Noise roll?
 + You place a Secure token in the Room you enter
 - Nothing: moving cautiously spares you the Noise roll
 - You draw an Exploration card
-w: When you Move Cautiously, a Secure token goes in the Room you enter; the Noise roll still happens.
+w: When you Move Cautiously, a Secure token goes in the Room you enter. The Noise roll still happens.
 
 @ phases | jet-de-bruit
 Q: Le dé Bruit donne Danger. Que se passe-t-il ?
@@ -162,12 +162,12 @@ Q: Un Intrus entre dans une salle où se trouvent Alice et Bruno. C'est le jet d
 + Bruno, qui a provoqué son arrivée
 - Alice, si elle est première dans l'ordre du tour
 - Celui qui a le moins de santé
-W: L'attaque vise le joueur qui a provoqué l'arrivée de l'Intrus ; sinon, le premier dans l'ordre du tour parmi ceux de la salle.
+W: L'attaque vise le joueur qui a provoqué l'arrivée de l'Intrus. Sinon, le premier dans l'ordre du tour parmi ceux de la salle.
 q: An Intruder enters a Room with Alice and Bruno in it. Bruno's Noise roll brought it there. Whom does it attack?
 + Bruno, who caused its arrival
 - Alice, if she is first in turn order
 - Whoever has the least Health
-w: The attack targets the player who caused the Intruder's arrival; otherwise, the first in turn order among those in the Room.
+w: The attack targets the player who caused the Intruder's arrival. Otherwise, the first in turn order among those in the Room.
 
 @ phase-intrus | encaisser
 Q: Votre cube de santé est déjà dans la section État critique. Vous trouvez une armure. Pouvez-vous l'équiper ?
@@ -210,12 +210,12 @@ Q: Phase Intrus. Deux salles du complexe contiennent des Intrus et des personnag
 + Par la salle en haut à gauche, puis rangée par rangée
 - Par la salle du premier joueur
 - Par la salle qui contient le plus d'Intrus
-W: On commence par la salle en haut à gauche, rangée par rangée ; dans chaque salle, les plus gros attaquent d'abord.
+W: On commence par la salle en haut à gauche, rangée par rangée. Dans chaque salle, les plus gros attaquent d'abord.
 q: Intruder Phase. Two Rooms in the Facility hold Intruders and Characters. Which one goes first?
 + The top-left Room, then row by row
 - The Starting Player's Room
 - The Room with the most Intruders
-w: Start with the top-left Room, row by row; in each Room, the largest Intruders attack first.
+w: Start with the top-left Room, row by row. In each Room, the largest Intruders attack first.
 
 @ le-tir | intrus-bougent
 Q: Un couloir contient un Guerrier et deux Adultes. Ils doivent entrer dans votre salle. Qui entre ?
@@ -306,12 +306,12 @@ Q: La Reine est activée, mais aucun personnage n'est dans sa salle. Que fait-el
 + Elle se déplace une fois vers le personnage le plus proche
 - Rien : elle n'attaque qu'un personnage de sa salle
 - Elle pond 2 Larves dans le sac
-W: Activée, elle attaque un personnage de sa salle si possible ; sinon, elle se déplace une fois vers le plus proche.
+W: Activée, elle attaque un personnage de sa salle si possible. Sinon, elle se déplace une fois vers le plus proche.
 q: The Queen is activated, but no Character is in her Room. What does she do?
 + She moves once towards the nearest Character
 - Nothing: she only attacks a Character in her Room
 - She lays 2 Larvae into the bag
-w: When activated, she attacks a Character in her Room if possible; otherwise, she moves once towards the nearest one.
+w: When activated, she attacks a Character in her Room if possible. Otherwise, she moves once towards the nearest one.
 
 @ utiliser-salle | la-reine
 Q: La Reine est dans un couloir. Combien d'autres Intrus ce couloir peut-il encore accueillir ?
@@ -366,12 +366,12 @@ Q: Un événement propage le feu d'une salle voisine vers la vôtre. Une porte f
 + Non : une porte fermée arrête le feu
 - Oui : le feu passe sous les portes
 - Oui, si votre salle est en panne
-W: Certains événements propagent le feu aux salles adjacentes ; une porte fermée l'arrête.
+W: Certains événements propagent le feu aux salles adjacentes, une porte fermée l'arrête.
 q: An Event spreads Fire from a neighbouring Room to yours. A closed Door separates the two Rooms. Does your Room catch Fire?
 + No: a closed Door stops Fire
 - Yes: Fire goes under Doors
 - Yes, if your Room has a Malfunction
-w: Some Events spread Fire to adjacent Rooms; a closed Door stops it.
+w: Some Events spread Fire to adjacent Rooms. A closed Door stops it.
 
 @ equipement | feu-panne
 Q: Votre fusil porte un marqueur Panne. Pouvez-vous encore utiliser les jetons tactiques posés dessus ?
@@ -402,12 +402,12 @@ Q: En cours de partie, une éclosion tue votre personnage. Que pose-t-on dans vo
 + 1 Adulte, qui attaque s'il y a un autre personnage
 - 1 Larve
 - Rien
-W: Éclosion en cours de partie : votre personnage est tué et 1 Adulte apparaît dans votre salle ; s'il y a un autre personnage, il l'attaque.
+W: Éclosion en cours de partie : votre personnage est tué et 1 Adulte apparaît dans votre salle. S'il y a un autre personnage, il l'attaque.
 q: During the game, a hatching kills your Character. What is placed in your Room?
 + 1 Adult, which attacks if another Character is there
 - 1 Larva
 - Nothing
-w: Hatching during the game: your Character is killed and 1 Adult appears in your Room; if another Character is there, it attacks them.
+w: Hatching during the game: your Character is killed and 1 Adult appears in your Room. If another Character is there, it attacks them.
 
 @ reactions | equipement
 Q: Vos deux mains tiennent déjà un objet lourd chacune. Vous trouvez une arme. Comment la prendre ?
@@ -510,9 +510,9 @@ Q: Fin de partie, sans Larve sur votre plateau. Avant la procédure d'infection,
 + Votre pioche et votre défausse
 - 4 cartes de votre pioche
 - Rien : vous scannez seulement votre main
-W: Sans Larve : prenez en main votre pioche et votre défausse, puis résolvez une procédure d'infection ; si une Larve apparaît, suit une éclosion.
+W: Sans Larve : prenez en main votre pioche et votre défausse, puis résolvez une procédure d'infection. Si une Larve apparaît, suit une éclosion.
 q: End of the game, no Larva on your board. Before the Infection procedure, what do you take into your hand?
 + Your deck and your discard pile
 - 4 cards from your deck
 - Nothing: you only scan your hand
-w: No Larva: take your deck and discard pile into your hand, then resolve an Infection procedure; if a Larva appears, a hatching follows.
+w: No Larva: take your deck and discard pile into your hand, then resolve an Infection procedure. If a Larva appears, a hatching follows.

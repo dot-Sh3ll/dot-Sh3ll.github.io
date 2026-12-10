@@ -13,9 +13,9 @@ exec(src[:src.index('# ---------------------------------------------------------
 ACT = [('0', 'Play an Action card', ''), ('0', 'Pass', ''), ('1', 'Make a Move', 'Noise roll'),
        ('1', 'Place 1 Secure token', 'Not in Combat'), ('1', 'Fire a Shot in your Room', 'loaded Weapon'),
        ('1', 'Fire a Burst at an adjacent Corridor', 'spends Ammo'), ('1', 'Melee Attack', '+1 Contamination'),
-       ('1', 'Use an Item', ''), ('1', 'Activate the Robot', 'Not in Combat; +1 remotely'),
+       ('1', 'Use an Item', ''), ('1', 'Activate the Robot', 'Not in Combat, +1 remotely'),
        ('1', 'Trade', 'Not in Combat'), ('1', 'Use any Tactical Gear', 'as many tokens as you like'),
-       ('2', 'Use the Room', 'Not in Combat'), ('2', 'Make a Move Cautiously', 'Not in Combat; +1 Secure token')]
+       ('2', 'Use the Room', 'Not in Combat'), ('2', 'Make a Move Cautiously', 'Not in Combat, +1 Secure token')]
 
 p1 = f"""<div class="pg pt">
 {tete('A Round', 'Sheet 1 · front')}
@@ -30,7 +30,7 @@ p1 = f"""<div class="pg pt">
 <p>Lander passengers: launch possible at the start of the phase.</p>
 <p><b>Event</b> card (movement, main effect, secondary effect), then <b>1 token</b> from the Intruder bag.</p></div>
 <div class="card"><h3>4. Cleanup Phase</h3>
-<p>Starting Player token to the left; everyone draws up to <b>5 cards</b>; Round track <b>+1</b>.</p>
+<p>Starting Player token to the left. Everyone draws up to <b>5 cards</b>, Round track <b>+1</b>.</p>
 <p class="note"><i>Lander on space 10: Anti-Aircraft check. Autodestruction: explosion. After Round 14: end.</i></p></div>
 </div>
 <div>
@@ -38,16 +38,16 @@ p1 = f"""<div class="pg pt">
 <table><thead><tr><th class="c">Cost</th><th>Action</th><th>Remember</th></tr></thead><tbody>
 {''.join(f'<tr><td class="c">{c}</td><td>{a}</td><td>{r}</td></tr>' for c, a, r in ACT)}
 </tbody></table>
-<p class="note" style="margin-top:3px"><i>Not in Combat</i>: impossible in a Room with at least 1 Intruder. Cards discarded to pay are not resolved; Contamination cards never pay.</p>
+<p class="note" style="margin-top:3px"><i>Not in Combat</i>: impossible in a Room with at least 1 Intruder. Cards discarded to pay are not resolved, Contamination cards never pay.</p>
 </div>
 {pied('Game aid · 1/3')}
 </div>"""
 
-SAC = [('Queen', 'Activate her; otherwise place her in the Corridor.', 'Activate her; otherwise place her in the Room.', 'Queen in play: activate her. Otherwise: +2 Larvae.'),
+SAC = [('Queen', 'Activate her, otherwise place her in the Corridor.', 'Activate her, otherwise place her in the Room.', 'Queen in play: activate her. Otherwise: +2 Larvae.'),
        ('Drone, Adult', 'Place the Intruders shown on the back (white: Adults, red: Drones).', 'Place 1 Intruder of the type shown.', '+2 Queens.'),
        ('Larva', 'Place 1 Larva.', 'Place 1 Larva.', '+2 Drones.'),
        ('Blank', '+2 Adults to the bag.', '+2 Adults to the bag.', '+2 Adults to the bag.')]
-MORTE = [('Queen', '1 Drone; remove the token.', '1 Drone; remove the token.', '+2 Drones; remove the token.'),
+MORTE = [('Queen', '1 Drone, remove the token.', '1 Drone, remove the token.', '+2 Drones, remove the token.'),
          ('Drone, Adult', 'Intruders shown on the back.', '1 Intruder of the type shown.', '+2 Larvae.'),
          ('Larva', '1 Larva.', '1 Larva.', '+2 Drones.')]
 
@@ -60,7 +60,7 @@ p2 = f"""<div class="pg pt">
 <div class="box">
 <h2>Noise roll</h2>
 <ul>
-<li><b>1 to 4</b>: for each adjacent Corridor with that number, an Intruder there → <b>the largest enters</b> and Attacks; a Noise marker → <b>resolve it</b> (bag, Corridor column); nothing → <b>place a Noise marker</b>.</li>
+<li><b>1 to 4</b>: for each adjacent Corridor with that number, an Intruder there → <b>the largest enters</b> and Attacks. A Noise marker → <b>resolve it</b> (bag, Corridor column). Nothing → <b>place a Noise marker</b>.</li>
 <li><b>Hazard</b>: a token from the bag, Room column: the Intruder shown appears in your Room.</li>
 <li>Reinforced Corridor = 0. Full Corridor = 6 Intruders (Queen = 4) or 1 Noise marker.</li>
 </ul>
@@ -77,7 +77,7 @@ p2 = f"""<div class="pg pt">
 <div class="box">
 <h2>Items</h2>
 <ul>
-<li><b>Search</b>: 1 Item card per Item icon of the Room; keep 1, put the others back under their deck.</li>
+<li><b>Search</b>: 1 Item card per Item icon of the Room. Keep 1, put the others back under their deck.</li>
 <li><b>Regular Items</b>: in your Backpack, no limit, secret. <b>Heavy Items</b> (Weapons, Eggs): one per hand, 2 hands.</li>
 <li><b>Interaction</b>: with their consent, an Item can be used on a Character in your Room (Health, Serious Wound, Malfunction, Oxygen). Otherwise, Trade (1 card, Not in Combat).</li>
 </ul>
@@ -90,12 +90,12 @@ p3 = f"""<div class="pg pt">
 <div class="box">
 <h2>Combat</h2>
 <ul>
-<li><b>Shoot</b> (Room): +1 Hit, then Shoot die. Critical = dead; 2 to 5 = dead if ≤ Hits; Ammo face = spend Ammo.</li>
+<li><b>Shoot</b> (Room): +1 Hit, then Shoot die. Critical = dead, 2 to 5 = dead if ≤ Hits, Ammo face = spend Ammo.</li>
 <li><b>Melee</b>: +1 Contamination, +1 Hit, Shoot die (last face: nothing). If the Intruder survives, it strikes back.</li>
 <li><b>Burst</b> (Corridor): spend Ammo, 1 to 4 Hits: at most 1 per Adult or Larva, <b>exactly 2</b> per Drone, the Queen as many as you like.</li>
 <li><b>Grenade</b>: Burst die + 2 Hits in an adjacent Corridor (not a Burst).</li>
 <li><b>Larva</b>: 1 Hit kills it. Its Attack: +1 Contamination and the Larva on your board.</li>
-<li><b>Queen</b>: Hit track; at the end, a Health card (discard as many cards as its number, apply the effect, marker to 0).</li>
+<li><b>Queen</b>: Hit track, at the end, a Health card (discard as many cards as its number, apply the effect, marker to 0).</li>
 </ul>
 </div>
 <div class="box">
@@ -104,7 +104,7 @@ p3 = f"""<div class="pg pt">
 <li><b>Lander</b>: when the Round track reaches its token, reveal the top Anti-Aircraft token. Active: it is shot down. Inactive: it lands in the Landing Zone.</li>
 <li><b>Boarding</b>: Use the Landing Zone, with a Noise roll. On board: your turn is skipped, no Oxygen or Health lost. An Intruder appears there: everyone gets off.</li>
 <li><b>Launch</b>: at the start of the Event Phase, any passenger may decide it alone. Everyone on board has escaped.</li>
-<li><b>Escape Shuttle</b>: Noise roll, one seat only; Anti-Aircraft does not stop it. <b>Hibernatorium</b>: Noise roll, if it has been activated.</li>
+<li><b>Escape Shuttle</b>: Noise roll, one seat only. Anti-Aircraft does not stop it. <b>Hibernatorium</b>: Noise roll, if it has been activated.</li>
 <li><b>Autodestruction</b>: token 5 Rounds after the current one. When reached, the Facility explodes: everyone inside dies, Hibernatorium included. Only the Reactor stops it.</li>
 </ul>
 </div>
@@ -113,7 +113,7 @@ p3 = f"""<div class="pg pt">
 <h2>Health and Oxygen</h2>
 <ul>
 <li>Healthy → Injured → Heavily Injured → skull. <b>Armor</b>: destroyed instead of losing 1 point.</li>
-<li>Oxygen 7 at most; Oxygen token +3, Medpack +2 Health.</li>
+<li>Oxygen 7 at most. Oxygen token +3, Medpack +2 Health.</li>
 <li>Counter below 0: <b>Suffocating</b>, one turn to find Oxygen.</li>
 </ul>
 </div>
@@ -121,7 +121,7 @@ p3 = f"""<div class="pg pt">
 <h2>End of the game</h2>
 <ol>
 <li>No Larva: all your cards in hand, Infection Procedure.</li>
-<li>With a Larva: +1 Contamination, hatching (4 cards; one Contamination = death).</li>
+<li>With a Larva: +1 Contamination, hatching (4 cards, one Contamination = death).</li>
 <li>Alive, escaped or hibernating: reveal your Objective.</li>
 </ol>
 </div>
@@ -148,9 +148,9 @@ SEC = [
 ]
 ALEA = [
  (1, "Fire Suppression System", 'GY', 'Computer', "Discard all Fire markers from a Section.", ""),
- (2, "Shelter", 'GR', 'Secured by default', "No Larva: remove the Contamination cards in your hand from the game, without scanning them.", "A permanent status, not a token; up to 3 extra tokens, discarded first."),
+ (2, "Shelter", 'GR', 'Secured by default', "No Larva: remove the Contamination cards in your hand from the game, without scanning them.", "A permanent status, not a token. Up to 3 extra tokens, discarded first."),
  (3, "Infirmary", 'GGG', '', "Regain 2 Health. <b>OR</b> Discard 1 Serious Wound.", ""),
- (4, "Storage", 'GRY', 'never Secured', "Draw 1 green, 1 red, 1 yellow Item; keep 2.", ""),
+ (4, "Storage", 'GRY', 'never Secured', "Draw 1 green, 1 red, 1 yellow Item, keep 2.", ""),
  (5, "Armory", 'RRR', '', "Gain as many Ammo and Grenade tokens as you like.", "In free slots."),
  (6, "Door Control", 'RY', 'Computer', "Open and/or close as many Doors as you like in a Section.", "Only Doors with a threshold."),
  (7, "Robot Console", 'RY', 'Computer', "1 Secure token in the Robot's Room. <b>OR</b> Reinforce an empty Corridor adjacent to the Robot.", ""),
@@ -158,7 +158,7 @@ ALEA = [
  (9, "Pressure Control", 'YYY', 'Computer', "Move 1 Intruder anywhere in the Facility.", "Room ↔ Corridor, in any direction."),
  (10, "Alarm Signal", 'GR', 'Computer', "Resolve or discard a Noise marker anywhere.", ""),
  (11, "Experimental Military Lab", 'RY', '', "Gain as many Ammo tokens as you like. <b>OR</b> 2 random Support Equipment cards, keep 1.", ""),
- (12, "Technical Corridor Entrance", 'YYY', 'never Secured', "Move to any Room; Adult Attack (card only), then Noise roll.", "Secure tokens do not count; the Attack can be prevented."),
+ (12, "Technical Corridor Entrance", 'YYY', 'never Secured', "Move to any Room. Adult Attack (card only), then Noise roll.", "Secure tokens do not count. The Attack can be prevented."),
  (13, "Decontamination Room", 'GGG', '', "Discard your Action cards and 2 Oxygen: remove all Contamination cards from your deck and discard pile.", "Impossible with 1 Oxygen or less."),
 ]
 
@@ -185,8 +185,8 @@ def spage(titre, coin, cellules, n):
 LEG = (f'<div class="room" style="background:{T};border-color:{F}">'
        '<p style="margin:0"><b style="color:' + A + '">Items</b> (Search): <span class="obj">G</span> green, <span class="obj">R</span> red, <span class="obj">Y</span> yellow.</p>'
        '<p style="margin:0"><b style="color:' + A + '">Use the Room</b>: 2 cards, Not in Combat.</p>'
-       '<p style="margin:0"><b style="color:' + A + '">Computer</b>: the Room can be used from the Server Room; the Robot can be activated remotely.</p></div>')
-EXPLO = (f'<div class="room" style="background:{T};border-color:{F}"><p style="margin:0"><b style="color:' + A + '">Exploration</b>: the Room placed is of the type shown on the card (A, B, C or "?"); if none is left, a "?" Room.</p>'
+       '<p style="margin:0"><b style="color:' + A + '">Computer</b>: the Room can be used from the Server Room. The Robot can be activated remotely.</p></div>')
+EXPLO = (f'<div class="room" style="background:{T};border-color:{F}"><p style="margin:0"><b style="color:' + A + '">Exploration</b>: the Room placed is of the type shown on the card (A, B, C or "?"), if none is left, a "?" Room.</p>'
          '<p style="margin:0">Not all "?" Rooms will be in play.</p></div>')
 ALEA_R = [room(n, '?', nom, o, ic, fx, pr) for n, nom, o, ic, fx, pr in ALEA]
 s1 = spage('Section A and B Rooms', 'Sheet 1 · front', [room(*r) for r in SEC[:8]] + [LEG], 1)

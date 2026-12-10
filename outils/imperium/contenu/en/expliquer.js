@@ -41,7 +41,7 @@ ecrans:[
  pl:'A small pitfall to flag',
  piege:'You don’t leave the Unrest in the Market: to Acquire is to take it with the card. To avoid it, you must Break through.'},
 {t:'Unrest',
- dire:'“Let’s talk about this Unrest: it is your nation’s internal disorder. Unrest cards are useless, and they clog your deck. There are three ways to get rid of them: play the Unrest card, as an Action, paying the cost written on it; or use a card that tells you to return one; or else the Revolt order, which I promised to come back to. It will take your whole turn, but you will return to the pile, without paying anything, all the Unrest in your hand. And that Unrest pile, keep an eye on it: every new Market card gets one, except Regions, and the pile melts away. What happens when it is empty… I’ll explain later. But you’d rather it didn’t empty.”',
+ dire:'“Let’s talk about this Unrest: it is your nation’s internal disorder. Unrest cards are useless, and they clog your deck. There are three ways to get rid of them: play the Unrest card, as an Action, paying the cost written on it. Or use a card that tells you to return one. Or else the Revolt order, which I promised to come back to. It will take your whole turn, but you will return to the pile, without paying anything, all the Unrest in your hand. And that Unrest pile, keep an eye on it: every new Market card gets one, except Regions, and the pile melts away. What happens when it is empty… I’ll explain later. But you’d rather it didn’t empty.”',
  html:`<div class="trio"><div><h3>Play it</h3><p>An Action, then 3 Materials, or 1 Population, or 2 discarded cards.</p></div><div><h3>A card effect</h3><p>“Return an Unrest card”: without paying the Unrest's cost.</p></div><div><h3>Revolt order</h3><p>Return all the Unrest in your hand, without paying anything.</p></div></div>`,
  pl:'A small pitfall to flag',
  piege:'Playing an Unrest card isn’t free: it takes one of your Actions, on top of the cost written on it.'},
@@ -90,5 +90,5 @@ aide:`<div><h3>Your turn</h3><ul><li>A single order: Activate, Innovate or Revol
 <div><h3>Cleanup</h3><ol><li>1 Progress from the supply onto a Market card.</li><li>Tokens taken back.</li><li>Discard freely.</li><li>Draw up to 5 cards.</li></ol></div>
 <div><h3>Empty deck</h3><ul><li>Before shuffling: a Nation card, then the Accession (Empire), then a paid Development.</li><li>Barbarian or Empire card: playable from your hand if your State card shows the same side.</li></ul></div>
 <div><h3>Glory</h3><ul><li>Abandon three Regions in play to gain a Fame card.</li><li>Replaying them will cost Actions.</li></ul></div>
-<div><h3>End of the game</h3><ul><li><b>Countdown</b>: finish the round, play one last round, count. Points on cards + 1 per Progress in reserve.</li><li><b>Collapse</b>: Unrest pile empty, immediate stop; the fewest Unrest cards wins.</li></ul></div>`};
+<div><h3>End of the game</h3><ul><li><b>Countdown</b>: finish the round, play one last round, count. Points on cards + 1 per Progress in reserve.</li><li><b>Collapse</b>: Unrest pile empty, immediate stop. The fewest Unrest cards wins.</li></ul></div>`};
 })();

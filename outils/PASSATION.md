@@ -14,15 +14,10 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
   « Avant de continuer » (`outils/site/rappels/brass-birmingham.txt`), FR et EN, en ligne. Détail dans la dernière entrée de `CLAUDE.md`. Choix des situations et questions
   de rappel de ma rédaction, poussés sans relecture : Paul corrige en ligne.
 - **Reste à faire sur Brass** :
-  1. Durée d'« Expliquer le jeu » (`ex_duree` des `i18n` + `<p class="lrmp-ex-duree">` dans `page.html`, comme Nemesis) quand Paul la donnera ; ses corrections éventuelles des autres écrans.
+  1. Durée d'« Expliquer le jeu » : faite (9 minutes, Brass et Spirit Island).
   2. Entrée « Quoi de neuf » pour la reprise et les rappels, seulement s'il la veut (texte à lui soumettre).
   3. Points ouverts : « parfois deux » industries par case ; coûts du tour montré (Mine I 5 £, Usine sidérurgique I 5 £ + 1 charbon) ; voisinages du plan à confirmer.
-- **Chantier général demandé par Paul (07/12/2026), à faire quand il le dira** : repasse des points-virgules sur tout le site (les remplacer par une virgule ou un point).
-- Prochain jeu : non décidé (« en cours de réflexion »). Ne rien annoncer sans Paul. Pas de Pax Pamir.
-
-## Historique : état au 04/12/2026 (14 h 30)
-
-
+- **Points-virgules : chantier fait le 10/12/2026** (voir `CLAUDE.md`, outil `outils/site/pointvirgule.py`).
 - **Brass Birmingham en ligne en bêta, chapitres 1 à 4 sur 7** (FR, EN). Chapitres 1 et 2 corrigés par Paul (voir `CLAUDE.md`, entrée « corrections de Paul sur les chapitres 1 et 2 ») ;
   **Chapitres 3 et 4 corrigés par Paul (04/12/2026, 14 h 43 et 15 h, en ligne). Chapitre 5 corrigé par Paul (07/12/2026, 10 h 28). Chapitres 6 et 7 et épreuve finale écrits et en ligne le 07/12/2026 (chapitre 7 et épreuve à relire par Paul ; intro de 6.1 corrigée). Suite : reprise « Vous avez déjà joué à ce jeu ? » et mini-quiz, rappels « Avant de continuer », « Expliquer le jeu », fiche, entrée « Quoi de neuf » (texte à soumettre), retrait de la bêta quand Paul le dira.**
   Il enverra ses corrections étape par étape, comme pour les chapitres 1 et 2 : les appliquer dans `outils/brass-birmingham/contenu/fr/parcours.js`, reporter dans `en/parcours.js`,

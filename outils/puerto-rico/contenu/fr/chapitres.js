@@ -37,9 +37,9 @@ rules:[
 `Plateau central au milieu : les 49 bâtiments empilés sur leurs cases, les 51 Pesos forment la <b>Banque</b>.`,
 `Le premier joueur reçoit la carte <b>Gouverneur</b>.`,
 `Chaque joueur reçoit un plateau Domaine et des Pesos : <b>une de moins que le nombre de joueurs</b> (2 à 3 joueurs, 3 à 4, 4 à 5), posées sur le Portrait.`,
-`Plantation de départ, en partant du Gouverneur dans le sens horaire : à 3 joueurs Fruits, Fruits, Maïs ; à 4 Fruits, Fruits, Maïs, Maïs ; à 5 Fruits, Fruits, Fruits, Maïs, Maïs. Elle se pose face visible sur une case Parcelle, <b>sans ouvrier</b>.`,
+`Plantation de départ, en partant du Gouverneur dans le sens horaire : à 3 joueurs Fruits, Fruits, Maïs. À 4 Fruits, Fruits, Maïs, Maïs. À 5 Fruits, Fruits, Fruits, Maïs, Maïs. Elle se pose face visible sur une case Parcelle, <b>sans ouvrier</b>.`,
 `Les 8 Carrières forment une pile face visible. Les autres plantations sont mélangées en piles face cachée, et on en révèle <b>une de plus que le nombre de joueurs</b>.`,
-`Vérifiez vos plantations : il y a <b>12 Fruits et 8 Cafés</b>. Certaines boîtes du premier tirage contiennent 16 Fruits et 4 Cafés ; Ravensburger fournit les tuiles correctes sur demande.`,
+`Vérifiez vos plantations : il y a <b>12 Fruits et 8 Cafés</b>. Certaines boîtes du premier tirage contiennent 16 Fruits et 4 Cafés. Ravensburger fournit les tuiles correctes sur demande.`,
 `Le Registre du Personnel reçoit <b>autant d'ouvriers que de joueurs</b>. Le reste de la réserve d'ouvriers, des jetons PV, des personnages et des navires dépend du nombre de joueurs (voir le mini-jeu).`,
 `Les 50 barils sont triés par couleur, la Maison de Commerce est posée vide. Le matériel inutilisé retourne dans la boîte.`
 ],
@@ -50,7 +50,7 @@ cas:[
 ],
 quiz:[
 {q:`Partie à 5 : combien de Pesos au départ pour chacun ?`,o:[`3`,`4`,`5`],a:1,w:`Une de moins que le nombre de joueurs.`},
-{q:`Partie à 4 : quels navires utilise-t-on ?`,o:[`4, 5 et 6 cales`,`5, 6 et 7 cales`,`6, 7 et 8 cales`],a:1,w:`3 joueurs : 4-5-6 ; 4 joueurs : 5-6-7 ; 5 joueurs : 6-7-8.`},
+{q:`Partie à 4 : quels navires utilise-t-on ?`,o:[`4, 5 et 6 cales`,`5, 6 et 7 cales`,`6, 7 et 8 cales`],a:1,w:`3 joueurs : 4-5-6, 4 joueurs : 5-6-7, 5 joueurs : 6-7-8.`},
 {q:`Combien de plantations révèle-t-on face visible à 3 joueurs ?`,o:[`3`,`4`,`5`],a:1,w:`Toujours une de plus que le nombre de joueurs.`}
 ]},
 
@@ -103,7 +103,7 @@ quiz:[
 {id:'recruteur',part:'Les personnages',t:'Le Recruteur',
 lead:`Recruter des ouvriers, puis les poser ou les réorganiser. C'est le seul moment où les ouvriers bougent.`,
 rules:[
-`Le Recruteur prend d'abord <b>1 ouvrier de la réserve</b> (privilège ; pas du Registre).`,
+`Le Recruteur prend d'abord <b>1 ouvrier de la réserve</b> (privilège, pas du Registre).`,
 `Puis, en partant du Recruteur et dans le sens horaire, chacun prend <b>1 ouvrier du Registre à tour de rôle</b>, jusqu'à ce qu'il soit vide. Les joueurs peuvent donc en recevoir des nombres différents.`,
 `Chacun pose ses ouvriers (nouveaux ou anciens) sur des demi-cercles vides de plantations, Carrières ou bâtiments. Vous pouvez aussi <b>déplacer librement</b> les ouvriers déjà posés.`,
 `Un ouvrier ne va sur le Portrait <b>que si plus aucun demi-cercle n'est libre</b> sur votre domaine. Il attendra la prochaine phase du Recruteur.`,
@@ -230,7 +230,7 @@ html:`<div class="ex"><b>Exemple du livret (Port + Chantier Naval).</b> 5 Tabac,
 lab:'store',
 cas:[
 {q:`Il vous reste 3 Maïs, 2 Sucre, 1 Café, sans entrepôt. Que gardez-vous ?`,o:[`Les 3 Maïs`,`1 baril, par exemple le Café`,`1 baril de chaque type`],a:1,w:`Un seul baril au total. Garder le plus cher (Café) est souvent le bon réflexe.`},
-{q:`Même situation avec un Petit Entrepôt occupé.`,o:[`2 Sucre + 1 Café`,`3 Maïs + 2 Sucre`,`3 Maïs + 1 Sucre + 1 Café`],a:0,w:`Tout un type (les 2 Sucre) + 1 baril (le Café). L'option 3 Maïs + 1 Café marche aussi ; deux types complets, non.`},
+{q:`Même situation avec un Petit Entrepôt occupé.`,o:[`2 Sucre + 1 Café`,`3 Maïs + 2 Sucre`,`3 Maïs + 1 Sucre + 1 Café`],a:0,w:`Tout un type (les 2 Sucre) + 1 baril (le Café). L'option 3 Maïs + 1 Café marche aussi. Deux types complets, non.`},
 {q:`Le navire de 6 porte 4 Café en fin de phase. Que devient-il ?`,o:[`On le vide`,`Il garde ses 4 Café pour la prochaine phase`],a:1,w:`Seuls les navires pleins sont vidés.`}
 ],
 quiz:[
@@ -320,8 +320,8 @@ rules:[
 html:`<div class="ex"><b>Exemples du livret.</b> Caserne + Petite et Grande Raffinerie de Sucre, Petite Exploitation de Fruits, Brûlerie de Café : 1 + 2 + 1 + 2 = 6 PV. Résidence avec 10 cases Parcelle remplies : 5 PV. Forteresse avec 20 ouvriers : 6 PV. Douane avec 23 PV en jetons : 5 PV. Palais du Gouverneur avec Dépôt de Matériaux, Hôpital, Grand Marché, Usine, École, Douane (et lui-même) : 7 PV.</div>`,
 lab:'large',
 cas:[
-{q:`Fin de partie, votre Forteresse n'a pas d'ouvrier. Elle vaut…`,o:[`0 PV`,`4 PV`,`4 PV + 1 par 3 ouvriers`],a:1,w:`4 PV imprimés toujours ; le bonus exige qu'elle soit occupée.`},
-{q:`Palais du Gouverneur occupé ; vous avez aussi Petit Marché, Port, Grande Raffinerie de Sucre et Douane. Bonus ?`,o:[`3`,`4`,`5`],a:1,w:`Petit Marché, Port, Douane et le Palais du Gouverneur lui-même : 4. La Grande Raffinerie de Sucre est un bâtiment industriel.`}
+{q:`Fin de partie, votre Forteresse n'a pas d'ouvrier. Elle vaut…`,o:[`0 PV`,`4 PV`,`4 PV + 1 par 3 ouvriers`],a:1,w:`4 PV imprimés toujours. Le bonus exige qu'elle soit occupée.`},
+{q:`Palais du Gouverneur occupé. Vous avez aussi Petit Marché, Port, Grande Raffinerie de Sucre et Douane. Bonus ?`,o:[`3`,`4`,`5`],a:1,w:`Petit Marché, Port, Douane et le Palais du Gouverneur lui-même : 4. La Grande Raffinerie de Sucre est un bâtiment industriel.`}
 ],
 quiz:[
 {q:`Douane occupée, 23 PV en jetons. Bonus ?`,o:[`5`,`6`,`23`],a:0,w:`23 ÷ 4 = 5, arrondi à l'inférieur.`},
@@ -356,7 +356,7 @@ rules:[
 `Chaque joueur : 1 plateau Domaine, <b>3 Pesos</b>, une plantation : Fruits pour le Gouverneur, Maïs pour l'autre.`,
 `<b>65 PV</b> en jetons. On retire 3 tuiles de chaque type de Terrain (Maïs, Fruits, Sucre, Tabac, Café, Carrière), puis on révèle <b>3</b> plantations.`,
 `<b>7 personnages</b> (un seul Aventurier). Navires de <b>4 et 6</b> cales. On retire <b>2 barils de chaque</b> marchandise.`,
-`Registre : 2 ouvriers ; réserve : 40 ouvriers.`,
+`Registre : 2 ouvriers, réserve : 40 ouvriers.`,
 `Chaque joueur choisit <b>3 personnages par tour</b>, en alternance : le Gouverneur, l'autre, le Gouverneur, l'autre, etc.`,
 `Fin de tour : 1 Peso sur le seul personnage restant, puis la carte Gouverneur change de main. La fin de partie est la même.`
 ],
@@ -373,18 +373,18 @@ quiz:[
 lead:`14 nouveaux bâtiments (texte vert du livret) et une mise en place par draft : chaque partie a sa propre ville.`,
 rules:[
 `Mise en place : tous les bâtiments industriels comme d'habitude. Les 55 bâtiments beiges (anciens et nouveaux) sont posés à côté du plateau.`,
-`En partant du premier joueur, chacun choisit à tour de rôle un bâtiment beige et le pose sur une case libre du plateau, jusqu'à ce que les cases soient remplies avec ces coûts : 1re rangée 1, 2, 2, 3 ; 2e rangée 4, 5, 5, 6 ; 3e rangée 7, 8, 8, 9 ; rangée du bas 10, 10, 10, 10, 10. À plus de 2 joueurs, on pose 2 exemplaires de chaque petit bâtiment choisi.`,
+`En partant du premier joueur, chacun choisit à tour de rôle un bâtiment beige et le pose sur une case libre du plateau, jusqu'à ce que les cases soient remplies avec ces coûts : 1re rangée 1, 2, 2, 3. 2e rangée 4, 5, 5, 6. 3e rangée 7, 8, 8, 9. Rangée du bas 10, 10, 10, 10, 10. À plus de 2 joueurs, on pose 2 exemplaires de chaque petit bâtiment choisi.`,
 `${bn('can')} : +1 Fruit si vous en produisez avec la Grande Exploitation de Fruits, +1 Sucre si vous en produisez avec la Grande Raffinerie de Sucre (pas avec les petits).`,
-`${bn('lum')} : en phase du Paysan, posez une plantation visible <b>face cachée</b> : c'est une Forêt, définitive, sans ouvrier nécessaire. En phase du Bâtisseur, <b>−1 Peso par paire de Forêts</b>, sans limite, cumulable avec le privilège et les Carrières, que la Scierie soit occupée ou non. Avec Hacienda : regardez la tuile avant de choisir ; avec Hôpital : l'ouvrier va sur le Portrait.`,
-`${bn('bmk')} : seulement s'il vous manque de l'argent ; rendez 1 ouvrier, 1 baril et/ou 1 PV (1 Peso chacun, 3 au plus). Il ne doit vous rester aucun Peso. L'ouvrier du Marché Noir lui-même ne compte pas.`,
+`${bn('lum')} : en phase du Paysan, posez une plantation visible <b>face cachée</b> : c'est une Forêt, définitive, sans ouvrier nécessaire. En phase du Bâtisseur, <b>−1 Peso par paire de Forêts</b>, sans limite, cumulable avec le privilège et les Carrières, que la Scierie soit occupée ou non. Avec Hacienda : regardez la tuile avant de choisir. Avec Hôpital : l'ouvrier va sur le Portrait.`,
+`${bn('bmk')} : seulement s'il vous manque de l'argent. Rendez 1 ouvrier, 1 baril et/ou 1 PV (1 Peso chacun, 3 au plus). Il ne doit vous rester aucun Peso. L'ouvrier du Marché Noir lui-même ne compte pas.`,
 `${bn('sto')} : gardez jusqu'à 3 barils supplémentaires de n'importe quels types.`,
 `${bn('boh')} : jusqu'à 2 ouvriers « invités » posés en phase du Recruteur, à déplacer au début, au milieu ou à la fin de n'importe quelle autre phase, vers une tuile dont vous utilisez aussitôt l'effet. Ils y restent jusqu'au Recruteur suivant.`,
 `${bn('tpo')} : vendez à votre propre Commerce plutôt qu'à la Maison, même un type déjà présent (le baril retourne à la réserve). Pas de bonus de marché, mais le privilège du Marchand compte.`,
 `${bn('chu')} : +1 PV quand vous construisez en 2e ou 3e rangée, +2 PV pour un grand bâtiment. Rien pour l'Église elle-même.`,
 `${bn('swf')} : une fois par phase du Capitaine, autant de barils que vous voulez, de tous types, sur un navire privé : 1 PV pour 2 barils. Combinable avec le Chantier Naval.`,
-`${bn('lig')} : +1 Peso à chaque chargement (navire de transport ou privé) ; Capitaine, +1 Peso au début de la phase même sans charger.`,
+`${bn('lig')} : +1 Peso à chaque chargement (navire de transport ou privé). Capitaine, +1 Peso au début de la phase même sans charger.`,
 `${bn('dis')} : Pesos = barils de votre type le plus produit (hors Maïs) − 1. 6 Sucre → 5 Pesos.`,
-`${bn('pub')} : privilège doublé. Paysan : plantation ou Carrière d'abord, puis une plantation (pas une Carrière) parmi celles qui restent ; Producteur : 2 barils bonus. Avec Hôpital, ouvrier sur la 1re tuile seulement ; avec Dépôt de Matériaux, Carrière permise en 2e tuile.`,
+`${bn('pub')} : privilège doublé. Paysan : plantation ou Carrière d'abord, puis une plantation (pas une Carrière) parmi celles qui restent. Producteur : 2 barils bonus. Avec Hôpital, ouvrier sur la 1re tuile seulement. Avec Dépôt de Matériaux, Carrière permise en 2e tuile.`,
 `${bn('asm')} : au début de la phase du Capitaine, 1 PV par paire de barils identiques (3 Maïs + 2 Fruits + 1 Café → 2 PV).`,
 `${bn('cat')} (grand) : séries de 3 tuiles Terrain identiques (Forêts et Carrières comprises) : 1, 3, 6 ou 10 PV pour 1 à 4 séries. ${bn('mon')} (grand) : 8 PV, aucune fonction, pas d'ouvrier (avec l'École, l'ouvrier va sur le Portrait).`
 ],
@@ -403,11 +403,11 @@ rules:[
 `Les 100 ouvriers vont dans la réserve, les 20 bourgeois à côté. À chaque remplissage du Registre (début de partie et fin de phase du Recruteur), <b>remplacez 1 ouvrier par 1 bourgeois</b> tant qu'il en reste.`,
 `Un bourgeois s'utilise comme un ouvrier, et toute règle sur les ouvriers vaut pour les bourgeois. En fin de partie, <b>chaque bourgeois vaut 1 PV</b>.`,
 `Manquer d'ouvriers <b>n'est plus</b> une condition de fin : seules restent la Ville pleine et le dernier jeton PV.`,
-`${bn('zon')} : ouvrier → payez 1 Peso pour une plantation face cachée (phase du Marchand) ; bourgeois → vendez une de vos plantations pour 1 Peso.`,
-`${bn('cha')} : au début de la phase du Producteur, ouvrier → 1 Peso ; bourgeois → 1 PV.`,
-`${bn('par')} : fin de phase du Paysan, ouvrier → défaussez 1 plantation ou Forêt ; bourgeois → 2 PV si vous avez plus de cases Parcelle libres que chaque autre joueur (rien en cas d'égalité).`,
-`${bn('not')} : ouvrier → −1 Peso sur un petit bâtiment ; bourgeois → −2 Pesos sur un grand. Jamais l'inverse.`,
-`Ces 4 bâtiments marchent pareil avec un ouvrier ou un bourgeois : ${bn('pen')} (au début du Capitaine, 1 baril rendu par bourgeois, types différents, contre 1 PV chacun), ${bn('vil')} (au début du Recruteur, 1 bourgeois de la réserve, sinon 1 ouvrier ; jamais du Registre), ${bn('tai')} (Producteur : 1 Peso par bourgeois ; compte comme grand bâtiment industriel pour la Caserne), ${bn('tsq')} (grand : +1 PV par bourgeois, où qu'il soit).`
+`${bn('zon')} : ouvrier → payez 1 Peso pour une plantation face cachée (phase du Marchand), bourgeois → vendez une de vos plantations pour 1 Peso.`,
+`${bn('cha')} : au début de la phase du Producteur, ouvrier → 1 Peso, bourgeois → 1 PV.`,
+`${bn('par')} : fin de phase du Paysan, ouvrier → défaussez 1 plantation ou Forêt. Bourgeois → 2 PV si vous avez plus de cases Parcelle libres que chaque autre joueur (rien en cas d'égalité).`,
+`${bn('not')} : ouvrier → −1 Peso sur un petit bâtiment. Bourgeois → −2 Pesos sur un grand. Jamais l'inverse.`,
+`Ces 4 bâtiments marchent pareil avec un ouvrier ou un bourgeois : ${bn('pen')} (au début du Capitaine, 1 baril rendu par bourgeois, types différents, contre 1 PV chacun), ${bn('vil')} (au début du Recruteur, 1 bourgeois de la réserve, sinon 1 ouvrier, jamais du Registre), ${bn('tai')} (Producteur : 1 Peso par bourgeois, compte comme grand bâtiment industriel pour la Caserne), ${bn('tsq')} (grand : +1 PV par bourgeois, où qu'il soit).`
 ],
 cas:[
 {q:`Cabinet d\'Architecte occupé par un ouvrier, vous achetez le Palais du Gouverneur.`,o:[`−1 Peso`,`−2 Pesos`,`Aucune réduction`],a:2,w:`Ouvrier : petits bâtiments seulement. Il faudrait un bourgeois pour les grands.`},
@@ -421,9 +421,9 @@ quiz:[
 lead:`Une carte Personnage de plus, qui ne profite qu'à celui qui la prend.`,
 rules:[
 `Ajoutez la carte Contrebandier aux personnages habituels. Qui la choisit prend aussi la tuile <b>Avis de recherche</b>, puis fait <b>une</b> des 4 actions. Les autres ne font rien.`,
-`<b>Attaque</b> : videz un navire de transport ; gardez jusqu'à 3 de ses barils, le reste retourne à la réserve.`,
+`<b>Attaque</b> : videz un navire de transport. Gardez jusqu'à 3 de ses barils, le reste retourne à la réserve.`,
 `<b>Pillage</b> : videz la Maison de Commerce et gagnez 1 PV par baril retiré.`,
-`<b>Débauchage</b> : réduisez le Registre au nombre de joueurs ; gardez jusqu'à 3 des ouvriers retirés et posez-les aussitôt sur des demi-cercles vides (pas sur le Portrait).`,
+`<b>Débauchage</b> : réduisez le Registre au nombre de joueurs. Gardez jusqu'à 3 des ouvriers retirés et posez-les aussitôt sur des demi-cercles vides (pas sur le Portrait).`,
 `<b>Changement de rôle</b> : prenez devant vous un personnage non choisi, avec ses Pesos. Si un adversaire le choisit dans le tour, vous recevez 3 Pesos de la Banque. S'il n'est pas choisi, vous le jouez en fin de tour avec son privilège, et les autres font l'action.`,
 `Pas de Peso sur le Contrebandier s'il n'est pas choisi. Le détenteur de l'Avis de recherche ne peut pas reprendre le Contrebandier tant qu'un autre ne l'a pas joué.`
 ],
@@ -439,7 +439,7 @@ lead:`Trois objectifs tirés au hasard, chacun réservé au premier qui l'attein
 rules:[
 `Plantation : tirez au hasard 1 plantation parmi Maïs, Fruits, Sucre, Tabac, Café et posez-la sur le plateau Festival.`,
 `Marchandises : tirez au hasard 3 barils parmi 3 de chaque type (un type peut sortir plusieurs fois).`,
-`Bâtiment : tirez au hasard un bâtiment à 3 PV (de base : Usine, École, Port, Chantier Naval ; avec les extensions I ou II, parmi tous les bâtiments à 3 PV en jeu).`,
+`Bâtiment : tirez au hasard un bâtiment à 3 PV (de base : Usine, École, Port, Chantier Naval, avec les extensions I ou II, parmi tous les bâtiments à 3 PV en jeu).`,
 `<b>Objectif Plantation</b> : le premier à avoir 3 plantations de ce type reçoit 3 ouvriers de la réserve, posés aussitôt sur ses tuiles ou son Portrait.`,
 `<b>Objectif Production</b> : le premier à produire en un tour toutes les marchandises du plateau Festival reçoit 3 Pesos.`,
 `<b>Objectif Bâtiment</b> : le premier à acheter ce bâtiment reçoit 3 PV.`,

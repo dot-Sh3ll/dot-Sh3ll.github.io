@@ -314,7 +314,7 @@ async function endTurn(rest){
   const near=S.keepOwned&&(S.hero==='5,-1'||adj(S.hero,'5,-1'));
   const lim=S.handLimit+(near?1:0);if(S.hand.length<lim)draw(lim-S.hand.length);
   S.acted=S.moved=S.playedAny=S.repApplied=false;S.turn++;
-  say('Nouveau tour. Vous complétez votre main à '+lim+' cartes'+(near?' (+1 grâce à votre forteresse)':'')+(S.deck.length?'.':' ; votre deck est vide.'));
+  say('Nouveau tour. Vous complétez votre main à '+lim+' cartes'+(near?' (+1 grâce à votre forteresse)':'')+(S.deck.length?'.':'. Votre deck est vide.'));
   if(MAP[S.hero].site==='clairiere'){S.tokens.push(S.day?'gold':'black');say('La Clairière vous offre un jeton de mana '+(S.day?'or.':'noir (utile seulement pour l\'effet amélioré des Sorts).'),'good')}
   if(!S.deck.length&&!S.hand.length)return endRound();
   render()}
@@ -391,7 +391,7 @@ function renderSide(){let s='';const c=S.combat;
     if(c.phase===2)s+=`<p>Dégâts restants : <b>${c.dmg}</b>${e.ab.includes('Brutal')?' (Brutal : doublés)':''}. Cliquez une Unité pour qu'elle en absorbe autant que son Armure, ou laissez votre héros encaisser : ${Math.ceil(c.dmg/S.armor)} Blessure(s) avec Armure ${S.armor}.</p>
       <div class="row"><button class="primary" data-cb="take">Le héros encaisse</button></div>`;
     if(c.phase===3)s+=`<p>Toutes vos Attaques comptent. Il faut atteindre l'Armure en une fois.${e.res.length?' Résistance physique : vos attaques physiques sont divisées par deux.':''}</p><div class="pools"><span class="pool on">Attaque <b>${at}</b> / ${e.armor}</span></div>
-      <div class="row"><button class="primary" data-cb="attack" ${at>=e.armor?'':'disabled'}>Attaquer</button><button data-cb="flee">Rompre le combat</button></div>${at<e.armor?`<p class="why">« Attaquer » reste grisé tant qu'il manque ${e.armor-at} point${e.armor-at>1?'s':''} : il faut atteindre l'Armure en une fois. Jouez des cartes d'Attaque ; toute carte inclinée ajoute 1.</p>`:''}`;
+      <div class="row"><button class="primary" data-cb="attack" ${at>=e.armor?'':'disabled'}>Attaquer</button><button data-cb="flee">Rompre le combat</button></div>${at<e.armor?`<p class="why">« Attaquer » reste grisé tant qu'il manque ${e.armor-at} point${e.armor-at>1?'s':''} : il faut atteindre l'Armure en une fois. Jouez des cartes d'Attaque. Toute carte inclinée ajoute 1.</p>`:''}`;
   }else{
     const h=MAP[S.hero];s+=`<h2>Votre héros</h2><div class="pools"><span class="pool ${S.move?'on':''}">Mouvement <b>${S.move}</b></span><span class="pool ${S.influence?'on':''}">Influence <b>${S.influence}</b></span>${S.heal?`<span class="pool on">Soin <b>${S.heal}</b></span>`:''}</div>`;
     s+=`<div class="sub">Sur cette case</div><p>${TER[h.t][0]}. ${h.site?SITE[h.site]:'Rien de particulier ici.'}</p>`;

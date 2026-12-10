@@ -22,14 +22,14 @@ const CH=[
 <tr><td>Les 8 nations d'Antique : Carthaginois, Celtes, Grecs, Macédoniens, Perses, Romains, Scythes, Vikings.</td><td>Les cartes marquées des icônes d'extension, les plateaux et jetons propres à Horizons si votre boîte n'en contient pas.</td></tr>
 </table></div>
 <!--f:suivre--><h2>Comment suivre ce tutoriel</h2>
-<p>Sept chapitres, du plus fondamental au plus pointu. Chaque étape se termine par des questions, chaque chapitre par un exercice sans aide. Votre progression est gardée dans ce navigateur. Après le chapitre 2, vous savez jouer un tour ; après le chapitre 7, une partie entière.</p>`,
+<p>Sept chapitres, du plus fondamental au plus pointu. Chaque étape se termine par des questions, chaque chapitre par un exercice sans aide. Votre progression est gardée dans ce navigateur. Après le chapitre 2, vous savez jouer un tour. Après le chapitre 7, une partie entière.</p>`,
 quiz:[{q:'Avec la boîte Antique seule, que faites-vous des encadrés bleus du livret Horizons ?',o:['Je les applique tous','Je les ignore : ils concernent l\'extension Routes commerciales','Je les applique seulement à deux joueurs'],a:1,w:'Les encadrés bleus ne concernent que l\'extension Routes commerciales, dont le matériel est dans la boîte Horizons.'},
-{q:'Une partie se termine par un Effondrement. Qui gagne ?',o:['Le joueur qui a le plus de points','Le joueur qui a le moins de cartes Instabilités','Le joueur qui a déclenché l\'Effondrement'],a:1,w:'On compte les Instabilités de chacun ; le plus petit total l\'emporte. Les points ne servent qu\'à départager une égalité.'}]},
+{q:'Une partie se termine par un Effondrement. Qui gagne ?',o:['Le joueur qui a le plus de points','Le joueur qui a le moins de cartes Instabilités','Le joueur qui a déclenché l\'Effondrement'],a:1,w:'On compte les Instabilités de chacun. Le plus petit total l\'emporte. Les points ne servent qu\'à départager une égalité.'}]},
 
 {id:'bases',part:'Découvrir',t:'Les cinq idées du jeu',html:`
 <!--f:intro--><p class="lead">Imperium repose sur cinq idées simples. Si vous les avez en tête, le reste des règles se déduit presque tout seul.</p>
 <!--f:h-deck--><h2>1. Votre deck tourne, et il grandit</h2>
-<!--f:deck--><p>Vous commencez avec une dizaine de cartes. À la fin de chaque tour vous refaites votre main. Quand votre deck est vide, vous mélangez votre défausse pour en refaire un, et à ce moment-là une nouvelle carte de votre nation s'y ajoute : d'abord les cartes de votre <b>pioche Nation</b>, puis votre carte <b>Avènement</b> (qui vous fait passer de Barbare à Empire ; chez les Vikings, c'est le Zénith, qui déclenche la fin de partie), puis vos cartes <b>Développement</b>, que vous devez payer. Faire tourner votre deck vite, c'est faire évoluer votre nation.</p>
+<!--f:deck--><p>Vous commencez avec une dizaine de cartes. À la fin de chaque tour vous refaites votre main. Quand votre deck est vide, vous mélangez votre défausse pour en refaire un, et à ce moment-là une nouvelle carte de votre nation s'y ajoute : d'abord les cartes de votre <b>pioche Nation</b>, puis votre carte <b>Avènement</b> (qui vous fait passer de Barbare à Empire, chez les Vikings, c'est le Zénith, qui déclenche la fin de partie), puis vos cartes <b>Développement</b>, que vous devez payer. Faire tourner votre deck vite, c'est faire évoluer votre nation.</p>
 <!--f:h-res--><h2>2. Trois ressources</h2>
 <!--f:res--><p>${R.mat}, ${R.pop} et ${R.prog}. Elles viennent surtout de vos cartes ${R.reg} en jeu. Elles sont soit dans le stock commun, soit dans votre réserve, soit posées sur des cartes. Une ressource posée sur une carte ne peut ni être dépensée ni être déplacée, et ne compte pas au score, sauf si une carte dit le contraire. Les jetons ne sont pas limités.</p>
 <!--f:lab-pay--><div class="lab"><h3>Mini-jeu : puis-je payer ?</h3>
@@ -77,7 +77,7 @@ quiz:[{q:'Vous devez Payer 4 Matériaux. Vous avez 2 Matériaux et 1 Progrès. P
 <li><b>Valeur conditionnelle</b> (icône avec un point d'interrogation) : le nombre indiqué si la condition est remplie, sinon zéro.</li>
 <li><b>Valeur variable</b> (icône avec une étoile) : dépend de ce que vous possédez, avec un <b>plafond de 10 points par carte</b>, y compris pour votre carte Puissance.</li>
 <li><b>Valeur négative</b> : la carte vous retire des points.</li></ul>
-<!--f:etat--><div class="note"><b>Icônes d'État.</b> Une carte marquée Barbare ne se joue de votre main que si votre carte État montre la face Barbare ; même logique pour Empire. Mais vous pouvez l'Acquérir ou l'Innover quel que soit votre État, et si elle est déjà en jeu vous pouvez toujours utiliser sa capacité Épuiser.</div>`,
+<!--f:etat--><div class="note"><b>Icônes d'État.</b> Une carte marquée Barbare ne se joue de votre main que si votre carte État montre la face Barbare, même logique pour Empire. Mais vous pouvez l'Acquérir ou l'Innover quel que soit votre État, et si elle est déjà en jeu vous pouvez toujours utiliser sa capacité Épuiser.</div>`,
 quiz:[{q:'Une carte à valeur variable devrait vous rapporter 14 points d\'après son texte. Combien marquez-vous ?',o:['14','10','7'],a:1,w:'Une carte à points variables ne rapporte jamais plus de 10 points.'},
 {q:'Vous êtes Empire et une carte Barbare est restée dans votre zone de jeu. Sa capacité Épuiser est-elle utilisable ?',o:['Oui','Non, elle est bloquée','Seulement une fois dans la partie'],a:0,w:'L\'icône d\'État limite le fait de jouer la carte depuis votre main, pas l\'usage d\'une carte déjà en jeu.'}]},
 
@@ -88,7 +88,7 @@ quiz:[{q:'Une carte à valeur variable devrait vous rapporter 14 points d\'aprè
 <h2>Chaque joueur</h2><ol class="steps" id="st1"></ol>
 <h2>Le Marché et les pioches communes</h2><ol class="steps" id="st2"></ol>
 <div class="note"><b>Le Marché, de gauche à droite.</b> Deux emplacements alimentés par la pioche Principale, puis un emplacement Civilisé, une carte Tradition, une carte Région. Il contient toujours cinq cartes : tout emplacement vidé est rempli aussitôt.</div>`,
-quiz:[{q:'Sous quelles cartes du Marché glisse-t-on une carte Instabilités ?',o:['Sous toutes','Sous toutes sauf les cartes Région','Seulement sous les deux cartes de la pioche Principale'],a:1,w:'Les cartes Région n\'ont jamais d\'Instabilité dessous ; toutes les autres cartes du Marché en ont une.'},
+quiz:[{q:'Sous quelles cartes du Marché glisse-t-on une carte Instabilités ?',o:['Sous toutes','Sous toutes sauf les cartes Région','Seulement sous les deux cartes de la pioche Principale'],a:1,w:'Les cartes Région n\'ont jamais d\'Instabilité dessous. Toutes les autres cartes du Marché en ont une.'},
 {q:'Où se place votre carte Avènement ?',o:['Dans votre main de départ','Tout en bas de votre pioche Nation, face visible','Dans la zone de Développement'],a:1,w:'La pioche Nation est posée en travers sur l\'Avènement, qui sera donc la dernière carte à en sortir.'}]},
 
 {id:'tour',part:'Jouer',t:'Votre tour : trois ordres',html:`
@@ -113,7 +113,7 @@ quiz:[{q:'Votre main ne contient que des Instabilités et des cartes injouables.
 <!--f:intro--><p class="lead">Les cartes se lisent au pied de la lettre. Neuf principes suffisent à trancher presque tous les cas.</p>
 <!--f:p1|ol1--><ol>
 <li>Chaque phrase se résout séparément, dans l'ordre.</li>
-<!--f:p2|ol2--><li>Chaque phrase se résout <b>autant que possible</b>. Ce qui suit le verbe « pouvoir » est facultatif ; tout le reste est obligatoire.</li>
+<!--f:p2|ol2--><li>Chaque phrase se résout <b>autant que possible</b>. Ce qui suit le verbe « pouvoir » est facultatif. Tout le reste est obligatoire.</li>
 <!--f:p3|ol3--><li>Si vous ne pouvez résoudre aucune partie de l'effet, vous ne pouvez pas jouer la carte.</li>
 <!--f:p4|ol4--><li>Si le texte ne dit pas où va la carte ensuite, elle va dans votre défausse (sauf carte permanente).</li>
 <!--f:p5|ol5--><li>Ce qui précède le mot « pour » est un <b>coût</b> : « Faites X pour gagner Y ». Vous avez le droit de payer un coût même si le résultat est incertain ou impossible.</li>
@@ -127,7 +127,7 @@ quiz:[{q:'Votre main ne contient que des Instabilités et des cartes injouables.
 <!--f:attaques--><h2>Attaques</h2>
 <p>Une carte marquée de l'icône d'Attaque touche tous les autres joueurs, autant que possible. Certaines cartes permettent à un joueur d'ignorer tout ou partie d'une Attaque qui le vise.</p>`,
 quiz:[{q:'« Payez 2 Matériaux pour Piocher 2 cartes. » Vous n\'avez qu\'1 Matériau et aucun Progrès. Pouvez-vous jouer la carte ?',o:['Oui, je paie 1 et je pioche 1','Non : un coût obligatoire doit pouvoir être réglé en entier','Oui, le coût est facultatif'],a:1,w:'Un coût ne se paie jamais à moitié. S\'il est obligatoire et impayable, la carte est injouable.'},
-{q:'« Gagnez 2 Population. Vous pouvez Défausser une carte pour Piocher une carte. » Qu\'est-ce qui est obligatoire ?',o:['Tout','Seulement gagner 2 Population','Seulement la défausse'],a:1,w:'Le texte qui suit « pouvez » est facultatif ; la première phrase est obligatoire.'},
+{q:'« Gagnez 2 Population. Vous pouvez Défausser une carte pour Piocher une carte. » Qu\'est-ce qui est obligatoire ?',o:['Tout','Seulement gagner 2 Population','Seulement la défausse'],a:1,w:'Le texte qui suit « pouvez » est facultatif. La première phrase est obligatoire.'},
 {q:'Une carte dit « Tous les autres joueurs Récupèrent une carte Instabilités ». Êtes-vous concerné ?',o:['Oui','Non'],a:1,w:'« Tous les autres joueurs » vous exclut.'}]},
 
 {id:'marche',part:'Jouer',t:'Le Marché : Acquérir et Innover',html:`
@@ -178,7 +178,7 @@ quiz:[{q:'Vous Acquérez une carte Tradition qui porte 2 Progrès et une Instabi
 <div class="row"><div class="pile"><b id="dDeck"></b><span>Deck</span></div><div class="pile"><b id="dHand"></b><span>Main</span></div><div class="pile"><b id="dDisc"></b><span>Défausse</span></div><div class="pile"><b id="dNat"></b><span>Pioche Nation</span></div><div class="pile"><b id="dDev"></b><span>Développements</span></div><div class="pile"><b id="dState" style="font-size:18px;line-height:38px"></b><span>État</span></div></div>
 <div class="row" style="margin-top:10px"><button type="button" class="pri" id="dTurn">Jouer un tour</button><button type="button" id="dAcq">Jouer un tour en acquérant une carte</button><label><input type="checkbox" id="dPay" checked> J'ai de quoi payer mes Développements</label><button type="button" id="dReset">Recommencer</button></div>
 <ol class="log" id="dLog"></ol></div>
-<p>Observez deux choses : chaque carte acquise arrive avec une Instabilité et allonge le cycle ; et c'est en Développant votre dernière carte que vous déclenchez le Décompte.</p>`,
+<p>Observez deux choses : chaque carte acquise arrive avec une Instabilité et allonge le cycle. Et c'est en Développant votre dernière carte que vous déclenchez le Décompte.</p>`,
 quiz:[{q:'D\'où vient le jeton Progrès que vous ajoutez au Marché pendant votre Nettoyage ?',o:['De ma réserve','Du stock','D\'une carte du Marché voisine'],a:1,w:'Toujours du stock. Votre réserve n\'est pas touchée.'},
 {q:'Votre deck se vide en plein tour, et vos 5 jetons Épuisé sont déjà sur des cartes. Que se passe-t-il ?',o:['Je ne peux pas piocher','Je mélange ma défausse sans ajouter de carte Nation','J\'ajoute quand même une carte Nation'],a:1,w:'Sans jeton Épuisé disponible pour servir de témoin, pas d\'ajout. Le mélange a lieu quand même.'},
 {q:'Votre carte Avènement rejoint votre défausse. Quelle conséquence immédiate ?',o:['La partie se termine','Je retourne ma carte État : je deviens Empire','Je pioche une carte Renommée'],a:1,w:'L\'Avènement fait basculer votre carte État de Barbare à Empire (les Vikings font exception, voir le chapitre Nations).'}]},
@@ -228,11 +228,11 @@ quiz:[{q:'Vous jouez une Instabilité de votre main pour vous en débarrasser. Q
 {id:'fin',part:'Jouer',t:'Fin de partie et score',html:`
 <!--f:intro--><p class="lead">Deux fins possibles, avec deux façons de désigner le vainqueur.</p>
 <!--f:x-grid--><div class="grid2">
-<!--f:dec--><div class="nat"><h3>Décompte</h3><p>Déclenché quand :</p><ul><li>la pioche Principale est vide ;</li><li>un joueur Développe la dernière carte de sa zone de Développement, ou remplit la condition propre à sa nation ;</li><li>la carte Roi des rois est retournée sur sa face B ;</li><li>un effet dit qu'il déclenche la fin de partie.</li></ul><p>On termine la manche en cours, Solstice compris, puis on joue <b>une dernière manche complète</b>, Solstice compris. Ensuite on compte.</p></div>
+<!--f:dec--><div class="nat"><h3>Décompte</h3><p>Déclenché quand :</p><ul><li>la pioche Principale est vide,</li><li>un joueur Développe la dernière carte de sa zone de Développement, ou remplit la condition propre à sa nation,</li><li>la carte Roi des rois est retournée sur sa face B,</li><li>un effet dit qu'il déclenche la fin de partie.</li></ul><p>On termine la manche en cours, Solstice compris, puis on joue <b>une dernière manche complète</b>, Solstice compris. Ensuite on compte.</p></div>
 <!--f:eff--><div class="nat"><h3>Effondrement</h3><p>Déclenché à l'instant où <b>la pile Instabilités est vide</b>, même si un Décompte était déjà lancé.</p><p>La partie s'arrête immédiatement, l'Action en cours est interrompue. Chacun compte ses Instabilités dans sa main, sa zone de jeu, son deck, sa défausse et son Histoire. Le plus petit total gagne. Égalité : on départage aux points du Décompte.</p></div>
 <!--f:x-grid2--></div>
 <!--f:h-compter--><h2>Compter ses points</h2>
-<!--f:compter--><p>Laissez les cartes où elles sont : certaines valent des points différents selon leur emplacement. Une même icône ou un même jeton peut servir au calcul de plusieurs cartes. Chaque jeton ${R.prog} de votre réserve vaut 1 point. Le plus grand total gagne ; en cas d'égalité, la victoire est partagée.</p>
+<!--f:compter--><p>Laissez les cartes où elles sont : certaines valent des points différents selon leur emplacement. Une même icône ou un même jeton peut servir au calcul de plusieurs cartes. Chaque jeton ${R.prog} de votre réserve vaut 1 point. Le plus grand total gagne. En cas d'égalité, la victoire est partagée.</p>
 <!--f:lab-cnt--><div class="lab"><h3>Mini-jeu : ça compte ou pas ?</h3><p class="hint">Pour chaque ligne, décidez si cela entre dans votre score au Décompte, puis vérifiez.</p>
 <div id="cnt"></div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="cntCheck">Vérifier</button></div><div class="out" id="cntOut"></div></div>
 <!--f:lab-score--><div class="lab"><h3>Mini-jeu : feuille de score</h3>
@@ -262,7 +262,7 @@ quiz:[{q:'Quelle particularité des Vikings met fin à la partie ?',o:['Atteindr
 <p>Idéal pour une première prise en main ou pour découvrir une nation.</p>
 <ol><li>Faites la mise en place comme pour 2 joueurs.</li><li>Exilez les 15 premières cartes de la pioche Principale.</li><li>Mettez 12 jetons Progrès près du Marché : c'est votre sablier.</li><li>Jouez vos tours normalement.</li>
 <li>Au Nettoyage, le Progrès posé sur le Marché vient de ce sablier. Ensuite vous pouvez Exiler une carte du Marché, pour simuler un adversaire qui se sert.</li><li>Résolvez vos effets Solstice après chaque tour.</li><li>La partie dure 12 tours, ou s'arrête si un effet déclenche la fin.</li></ol>
-<p>Repères du livret : 50 points, vous maîtrisez les bases ; 90 points, c'est un exploit.</p>
+<p>Repères du livret : 50 points, vous maîtrisez les bases. 90 points, c'est un exploit.</p>
 <h2>Variante Pacifiste</h2>
 <p>Lors de la mise en place, mettez de côté les cartes communes marquées de l'icône d'Attaque. Une fois le Marché formé, mélangez-les dans la pioche Principale. Les Attaques arrivent ainsi plus tard.</p>
 <h2>Variante Cartes précieuses</h2>
@@ -281,7 +281,7 @@ quiz:[{q:'En mode Entraînement, quand la partie se termine-t-elle normalement ?
 <h2>Mise en place</h2>
 <ol><li>Installez votre nation et le Marché comme pour 2 joueurs.</li><li>Posez les marqueurs d'emplacement 1 à 5 sous les cinq cartes du Marché (voir les niveaux de difficulté).</li>
 <li>Choisissez la nation de la C.I.V. Ses cartes Instabilités de départ rejoignent la pile commune. Sa carte Puissance ne sert qu'à abriter son Histoire.</li>
-<li>Formez sa <b>pioche Dynastie</b> : les Développements classés par valeur, les plus forts au-dessus ; par-dessus l'Avènement face visible ; par-dessus les cartes Nation mélangées, face cachée.</li>
+<li>Formez sa <b>pioche Dynastie</b> : les Développements classés par valeur, les plus forts au-dessus, par-dessus l'Avènement face visible. Par-dessus les cartes Nation mélangées, face cachée.</li>
 <li>Mélangez ses cartes de départ, placez-en une face cachée sous chaque marqueur. Le reste forme le deck C.I.V.</li><li>Posez sa carte État du côté Barbare. La C.I.V. n'utilise ni jetons Action ni jetons Épuisé.</li></ol>
 <h2>Une manche</h2>
 <p>Vous jouez votre tour normalement, puis la C.I.V. joue le sien, puis vous résolvez vos effets Solstice. La C.I.V. ignore le Solstice.</p>
@@ -295,18 +295,18 @@ quiz:[{q:'En mode Entraînement, quand la partie se termine-t-elle normalement ?
 <li>Glissez la carte non résolue à l'emplacement 1, face cachée, puis complétez les autres emplacements depuis le deck C.I.V.</li>
 <li>Deck vide au moment de compléter : la première carte de la pioche Dynastie va dans sa défausse, qu'on mélange pour refaire le deck. Quand c'est l'Avènement, retournez sa carte État et utilisez le nouveau tableau.</li></ol>
 <h2>Comment elle choisit</h2>
-<ul><li><b>Acquérir ou Innover</b> : la carte du Marché qui vaut le plus de points ; à égalité celle qui porte le plus de jetons ; puis le plus petit numéro d'emplacement. Chaque Progrès posé sur une carte la fait valoir 1 point de plus à ses yeux.</li>
+<ul><li><b>Acquérir ou Innover</b> : la carte du Marché qui vaut le plus de points. À égalité celle qui porte le plus de jetons. Puis le plus petit numéro d'emplacement. Chaque Progrès posé sur une carte la fait valoir 1 point de plus à ses yeux.</li>
 <li>Les cartes qu'elle gagne vont <b>sur son deck</b> : la carte d'abord, l'Instabilité par-dessus.</li>
-<li>Si elle doit Innover sans carte valide, elle prend la première de la pioche concernée ; si c'est impossible, elle gagne 2 Progrès.</li>
+<li>Si elle doit Innover sans carte valide, elle prend la première de la pioche concernée. Si c'est impossible, elle gagne 2 Progrès.</li>
 <li><b>Exiler</b> : le plus petit emplacement sans jeton. <b>Abandonner / Rappeler</b> : sa carte Région jouée en dernier (vers sa défausse, ou sur son deck).</li>
 <li>Elle ne mélange sa défausse que pendant son Nettoyage.</li>
 <li>Elle ignore vos effets qui lui feraient Défausser ou Renvoyer une Instabilité. Tout effet de sa part qui vous donne une Instabilité, vous vole, vous fait défausser, Abandonner ou Rappeler compte comme une Attaque : vos protections fonctionnent.</li>
 <li>Pour elle, une carte à points variables vaut 5, et une carte conditionnelle vaut son maximum.</li></ul>
 <h2>Fin de partie</h2>
-<p>Mêmes déclencheurs qu'à plusieurs, plus deux : la pioche Dynastie est épuisée, ou la C.I.V. gagne Roi des rois. <b>Si la partie finit par un Effondrement, vous perdez.</b> Au Décompte, la C.I.V. marque 1 point par Progrès, 1 point par groupe de 10 Matériaux et Population confondus, et les points de ses cartes (main, jeu, deck, défausse, Histoire ; pas la pioche Dynastie ni sa carte Puissance). Il vous faut strictement plus de points qu'elle.</p>
+<p>Mêmes déclencheurs qu'à plusieurs, plus deux : la pioche Dynastie est épuisée, ou la C.I.V. gagne Roi des rois. <b>Si la partie finit par un Effondrement, vous perdez.</b> Au Décompte, la C.I.V. marque 1 point par Progrès, 1 point par groupe de 10 Matériaux et Population confondus, et les points de ses cartes (main, jeu, deck, défausse, Histoire, pas la pioche Dynastie ni sa carte Puissance). Il vous faut strictement plus de points qu'elle.</p>
 <h2>Cinq niveaux de difficulté</h2>
 <div class="tw"><table><tr><th>Niveau</th><th>Réglage</th></tr>
-<tr><td>Chef de clan</td><td>4 emplacements seulement ; un 5 ou un 6 au dé ne couvre rien. Conseillé pour débuter.</td></tr>
+<tr><td>Chef de clan</td><td>4 emplacements seulement, un 5 ou un 6 au dé ne couvre rien. Conseillé pour débuter.</td></tr>
 <tr><td>Seigneur de guerre</td><td>Comme Chef de clan, et à la fin de son tour la première carte du deck C.I.V. est défaussée.</td></tr>
 <tr><td>Imperator</td><td>Les règles standard, 5 emplacements.</td></tr>
 <tr><td>Souverain</td><td>La C.I.V. démarre avec 3 Matériaux, 2 Population, 1 Progrès et marque 1 point par groupe de 5 ressources.</td></tr>

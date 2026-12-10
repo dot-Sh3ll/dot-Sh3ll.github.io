@@ -80,8 +80,8 @@ PAIRES = {
      '<li><b>Nation deck</b>: its top card. If it is the <b>Accession</b>, flip your State card: you are now an Empire. <i>Vikings: their Zenith flips nothing, it triggers the end of the game.</i></li>'),
     ("<li><b>Pioche Nation vide</b> : payez le coût d'une carte Développement, celle que vous voulez. Développer la dernière déclenche le Décompte.</li>",
      '<li><b>Nation deck empty</b>: pay the cost of a Development card of your choice. Developing the last one triggers the Countdown.</li>'),
-    ('<p class="note">Sans jeton libre, mélangez sans ajout. « Si possible » ne fait jamais mélanger ; « jusqu\'à X » mélange si besoin.</p>',
-     '<p class="note">No free token: shuffle without adding. “If possible” never makes you shuffle; “up to X” shuffles if needed.</p>'),
+    ('<p class="note">Sans jeton libre, mélangez sans ajout. « Si possible » ne fait jamais mélanger. « Jusqu\'à X » mélange si besoin.</p>',
+     '<p class="note">No free token: shuffle without adding. “If possible” never makes you shuffle. “Up to X” shuffles if needed.</p>'),
     ('<h2>Le Marché : 5 cartes, toujours complété aussitôt</h2>', '<h2>The Market: 5 cards, always refilled at once</h2>'),
     ('<p>Emplacements : Principale · Principale · Civilisé · Tradition · Région. Une Instabilité sous chaque carte, <b>sauf les Régions</b>.</p>',
      '<p>Slots: Main · Main · Civilised · Uncivilised · Region. One Unrest under each card, <b>except Regions</b>.</p>'),
@@ -99,8 +99,8 @@ PAIRES = {
     ('<li><b>Pacification</b> : toutes celles de votre main, gratuitement. <b>« Renvoyez une Instabilité »</b> : sans coût.</li>',
      '<li><b>Revolt</b>: all of those in your hand, for free. <b>“Return an Unrest”</b>: no cost.</li>'),
     ('<h3>Décompte</h3>', '<h3>Countdown</h3>'),
-    ('<p>Déclenché par : pioche Principale vide ; dernière carte Développée ; Roi des rois retourné face cachée ; un effet de carte.</p>',
-     '<p>Triggered by: Main deck empty; last card Developed; King of Kings flipped face down; a card effect.</p>'),
+    ('<p>Déclenché par : pioche Principale vide, dernière carte Développée, Roi des rois retourné face cachée, un effet de carte.</p>',
+     '<p>Triggered by: Main deck empty, last card Developed, King of Kings flipped face down, a card effect.</p>'),
     ('<p>Finissez la manche (Solstice compris), puis <b>une manche complète</b>. Comptez : le plus de points gagne.</p>',
      '<p>Finish the round (Solstice included), then play <b>one full round</b>. Score: the most points wins.</p>'),
     ('>Effondrement</h3>', '>Collapse</h3>'),
@@ -116,26 +116,26 @@ PAIRES = {
 
 # Mots-clés, termes de l'appli anglaise, condensés comme la version française
 MOTS = [
-    ('Abandon', 'Put a Region in play into your discard pile. Its resources return to your reserve; a card Garrisoned under it is discarded too.'),
+    ('Abandon', 'Put a Region in play into your discard pile. Its resources return to your reserve. A card Garrisoned under it is discarded too.'),
     ('Acquire', 'Take a visible Market card of the stated category, with its resources and the Unrest under it. The Market is refilled at once.'),
     ('Action (gain, spend)', 'Gain: take an Action token from the supply, even beyond three. Spend: remove the number of tokens required, otherwise the effect is impossible.'),
     ('Free action', 'The card is played without an Action token. At most once per turn for the same card. Costs written on the card are still due.'),
     ('Add a resource', 'Take the resource from the supply and place it in the stated area or on the stated card.'),
     ('Attack', 'The effect hits all other players, as much as possible. Some cards let you ignore it.'),
     ('Barbarian / Empire', 'The sides of your State card. A card marked with a State can only be played from your hand if you are in that State. “If you are Barbarian / Empire”: the effect or option only exists in that State.'),
-    ('Cards in play', 'A permanent card stays in play until an effect removes it. Its resources then return to your reserve; an Exhaust token on it only returns at the end of the turn.'),
+    ('Cards in play', 'A permanent card stays in play until an effect removes it. Its resources then return to your reserve. An Exhaust token on it only returns at the end of the turn.'),
     ('Choose', 'Resolve only one of the options separated by OR. A full sentence after the list applies in every case.'),
     ('Consider', 'Treat one icon as another until the end of the turn: the original icon no longer counts. The effect always ends before the Solstice or the Countdown.'),
     ('Discard', 'Put the card into your discard pile.'),
     ('Move a resource', "Move the resource from its owner's reserve to the stated place. No conversion possible. Resources already on cards are not moved."),
     ('Develop', 'Pay the cost of a card in your Development area, your choice, and put it into your discard pile. Through a card effect: even if a marker is already there, and without placing one. The Vikings never Develop.'),
-    ('Give a card', 'Choose a card from your hand; an opponent takes it into their hand.'),
+    ('Give a card', 'Choose a card from your hand. An opponent takes it into their hand.'),
     ('Exchange', 'Replace a Market card with another one. Tokens stay in place, the Unrest is renewed (except Region), and the removed card goes where the other one came from.'),
     ('Exhaust', "During your Activate order, place an Exhaust token on the card to resolve its effect. Once per turn per card. Putting a card down doesn't trigger its Exhaust ability."),
     ('Exile', 'Send the card to the Exile pile. From the Market: the Unrest goes back to its pile, the card is replaced. Impossible if the card carries tokens.'),
     ('Gaining resources from Regions', "Triggers when a Region in play with the stated icon gains you that resource, by its own effect or another card's (Prosperity, for example)."),
     ('History', 'The cards put into History under your Power card. Out of play, but counted for scoring. Only you may look at them. The Vikings have none.'),
-    ('Break through', 'Announce a category, then take a visible Market card (its Unrest goes back to the pile) or the top face-down card of the matching deck. Tributary or empty deck: search the Main deck; nothing found: 2 Progress.'),
+    ('Break through', 'Announce a category, then take a visible Market card (its Unrest goes back to the pile) or the top face-down card of the matching deck. Tributary or empty deck: search the Main deck. Nothing found: 2 Progress.'),
     ('Passive', 'Effect permanently active while the card is in play: during all orders, the Solstice and the Countdown.'),
     ('Pay', 'Return the required tokens from your reserve to the supply. 1 Progress can replace 1 Population or 2 Materials. No other conversion.'),
     ('Nation deck', 'Your Nation cards face down on the Accession. Whatever happens, the Accession stays at the very bottom and is never shuffled with them.'),
@@ -143,7 +143,7 @@ MOTS = [
     ('Draw, if possible', 'Like Draw, but never shuffling the discard pile: empty deck, you stop.'),
     ('Place on your deck', 'Place the card (from your hand, unless stated otherwise) face down on your deck.'),
     ('Recall', 'Take a Region in play back into your hand, with the cards Garrisoned under it. Its resources return to your reserve. If you replay it this turn, you can Exhaust it again with another token.'),
-    ('Recover', 'Take the stated card into your hand, or into the specified area. In a face-up area, you choose. Recovering an Unrest: from the common pile; the last one triggers the Collapse.'),
+    ('Recover', 'Take the stated card into your hand, or into the specified area. In a face-up area, you choose. Recovering an Unrest: from the common pile. The last one triggers the Collapse.'),
     ('Look at', 'Secretly look at the stated cards, then put them back in the order of your choice. Ignore King of Kings (Fame deck) and the Accession (Nation deck), unless it is alone.'),
     ('Return a card', "Put an Unrest back into the common pile. Playing it from your hand: an Action and its cost. Through another card's effect: no cost."),
     ('Return a token', 'Take back an Exhaust token placed on one of your cards and put it back on your State card. You can reuse it this turn.'),
@@ -155,7 +155,7 @@ MOTS = [
     ('Steal resources', "Take the stated tokens from the targeted players' reserves, as much as possible, without conversion."),
 ]
 LEADS = ("The card verbs, exactly as the rulebook defines them. Keywords used only in Horizons (Goods, Haggle, End of Solstice) are left out.",
-         "Each sentence on a card is resolved in order, as much as possible; whatever follows “may” is optional.")
+         "Each sentence on a card is resolved in order, as much as possible. Whatever follows “may” is optional.")
 
 def remplace(s, paires, nom):
     for fr, en in COMMUN + paires:

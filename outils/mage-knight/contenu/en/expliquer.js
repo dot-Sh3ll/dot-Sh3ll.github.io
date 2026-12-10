@@ -14,7 +14,7 @@ ecrans:[
  pl:'Watch out',
  piege:'A card is only used once per turn, for a single one of its effects: basic, stronger, or sideways.'},
 {t:'Mana',
- dire:'“Mana pays for your stronger effects, and it must be the colour the card asks for. There are three ways to get mana: use a Mana die from the Source; or use Crystals, which you will gain and can keep for later; or else mana tokens, to be used during your turn. As for the Source dice, you can only take one per turn.”',
+ dire:'“Mana pays for your stronger effects, and it must be the colour the card asks for. There are three ways to get mana: use a Mana die from the Source. Or use Crystals, which you will gain and can keep for later. Or else mana tokens, to be used during your turn. As for the Source dice, you can only take one per turn.”',
  html:`<div class="trio"><div><h3>Source die</h3><p>Only one per turn, rerolled at the end of your turn.</p></div><div><h3>Crystal</h3><p>You keep it. Three per colour at most.</p></div><div><h3>Token</h3><p>Lost at the end of the turn if unused.</p></div></div>
  <p>Gold mana replaces any basic colour, by Day only.</p>`,
  pl:'A small pitfall to flag',
@@ -26,7 +26,7 @@ ecrans:[
  pl:'A small pitfall to flag',
  piege:'7 cards in hand with a Hand Limit of 5? You discard nothing: you simply don’t draw.'},
 {t:'Moving and exploring',
- dire:'“Depending on the terrain you move across, it will cost you more or fewer Move points. Crossing Plains is fairly easy; crossing a Desert is harder. Some terrains are easier or harder to cross depending on whether it is Day or Night. Yes, Mage Knight has a Day-Night cycle. But don’t worry, it doesn’t change much: I’ll tell you about it during the game. If your Hero is at the edge of a tile, they are considered to be at the edge of the world map: for 2 points, they can reveal a new tile, which will be placed next to theirs.”',
+ dire:'“Depending on the terrain you move across, it will cost you more or fewer Move points. Crossing Plains is fairly easy. Crossing a Desert is harder. Some terrains are easier or harder to cross depending on whether it is Day or Night. Yes, Mage Knight has a Day-Night cycle. But don’t worry, it doesn’t change much: I’ll tell you about it during the game. If your Hero is at the edge of a tile, they are considered to be at the edge of the world map: for 2 points, they can reveal a new tile, which will be placed next to theirs.”',
  html:`<ul class="tags"><li>Plains <b>2</b></li><li>Hills <b>3</b></li><li>Forest <b>3</b></li><li>Wasteland <b>4</b></li><li>Desert <b>5</b></li><li>Swamp <b>5</b></li><li>Lake, mountain: impassable</li></ul>
  <p class="big1">Revealing a tile: 2 points, from a space adjacent to its position. +1 Fame.</p>`,
  pl:'A quick reminder',
@@ -52,7 +52,7 @@ ecrans:[
  piege:'Damage and Wounds are two different things. The little calculation of how many Wounds you take from Damage, I’ll explain when the time comes.'},
 {t:'The end of a Round',
  dire:'“When your Deck is empty, you don’t reshuffle your discard pile to make a new draw pile. In Mage Knight, when your Deck is empty at the start of your turn, you may announce the end of the Round: each of the other players then takes one last turn. After that, and only then, everyone reshuffles all their cards, Wounds included… and Day turns to Night.”',
- html:`<div class="trio"><div><h3>Empty Deck</h3><p>At the start of your turn, you may decide to skip it to end the Round. If your hand is empty too, you must announce the end of the Round.</p></div><div><h3>New Round</h3><p>All your cards are reshuffled, Wounds included. Day turns to Night.</p></div><div><h3>Tactic cards</h3><p>Each Round, the player with the least Fame chooses first; the lowest number goes first.</p></div></div>`,
+ html:`<div class="trio"><div><h3>Empty Deck</h3><p>At the start of your turn, you may decide to skip it to end the Round. If your hand is empty too, you must announce the end of the Round.</p></div><div><h3>New Round</h3><p>All your cards are reshuffled, Wounds included. Day turns to Night.</p></div><div><h3>Tactic cards</h3><p>Each Round, the player with the least Fame chooses first. The lowest number goes first.</p></div></div>`,
  pl:'A small pitfall to flag',
  piege:'You don’t play your turn before announcing the end of the Round: the announcement replaces it entirely.'},
 {t:'The end of the game',
@@ -77,7 +77,7 @@ plus:[
 ['Solo: 4 Rounds and the Dummy player','Only if you play solo.']],
 aide:`<div><h3>Your turn</h3><ul><li>Move (optional), then a single action, then the end of the turn.</li><li>Or Rest.</li><li>At least one card played or discarded.</li></ul></div>
 <div><h3>Cards</h3><ul><li>Basic effect free, stronger for one mana of its colour.</li><li>Sideways = 1 Move, Influence, Attack or Block.</li></ul></div>
-<div><h3>Mana</h3><ul><li>1 Source die per turn.</li><li>Tokens lost at the end of the turn; Crystals kept (3 per colour).</li><li>Gold = any basic colour, by Day.</li></ul></div>
+<div><h3>Mana</h3><ul><li>1 Source die per turn.</li><li>Tokens lost at the end of the turn. Crystals kept (3 per colour).</li><li>Gold = any basic colour, by Day.</li></ul></div>
 <div><h3>Terrain (Day)</h3><ul><li>Plains 2 · Hills 3 · Forest 3</li><li>Wasteland 4 · Desert 5 · Swamp 5</li><li>Revealing a tile: 2 (+1 Fame).</li></ul></div>
 <div><h3>Combat</h3><ul><li>Ranged and Siege → Block → Damage → Attack.</li><li>All or nothing: the Armor in a single attack.</li></ul></div>
 <div><h3>Wounds</h3><ul><li>1 per Armor step, rounded up.</li><li>Rest: to the discard pile, they come back. Healing: removed.</li></ul></div>

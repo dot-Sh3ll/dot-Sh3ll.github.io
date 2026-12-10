@@ -14,13 +14,13 @@ P1 = f"""<section class="pg p">{top("A game round","1 / 4")}
 <p>A game lasts about fifteen rounds. Every round is played the same way:</p>
 <ol>
 <li>The <b>Governor</b> chooses a role card, places it in front of them and performs the action <b>with the advantage</b>.</li>
-<li>Each other player, clockwise, performs the same action <b>without the advantage</b> (once each; for the Captain, keep going clockwise as long as anyone can load).</li>
+<li>Each other player, clockwise, performs the same action <b>without the advantage</b> (once each, for the Captain, keep going clockwise as long as anyone can load).</li>
 <li>The player to the Governor's left chooses one of the remaining roles, and so on until <b>everyone has chosen a role</b>.</li>
-<li><b>End of the round</b>: 1 coin from the Bank on each role not chosen; the cards return next to the board; the Governor card passes to the left.</li>
+<li><b>End of the round</b>: 1 coin from the Bank on each role not chosen. The cards return next to the board. The Governor card passes to the left.</li>
 </ol>
 <h2>Rules for every role</h2>
 <ul>
-<li>Choosing a role is <b>mandatory</b>; performing the action or using the advantage is optional, <b>except for the Captain</b>.</li>
+<li>Choosing a role is <b>mandatory</b>, performing the action or using the advantage is optional, <b>except for the Captain</b>.</li>
 <li>The player who takes the card <b>always acts first</b>, then the others clockwise.</li>
 <li>Coins on a card go to the player who takes it, on top of the advantage.</li>
 <li>A chosen card stays in front of its player until the end of the round: nobody else can take it.</li>
@@ -28,8 +28,8 @@ P1 = f"""<section class="pg p">{top("A game round","1 / 4")}
 </ul>
 <div class="box red"><h2 style="margin-top:0">Game end</h2>
 <p>The game ends <b>at the end of the round</b> in which one of these conditions is met:</p>
-<ul><li>end of the Recruitment phase: not enough workers to refill the Work Register;</li>
-<li>Build phase: a player has filled their 12th City space;</li>
+<ul><li>end of the Recruitment phase: not enough workers to refill the Work Register,</li>
+<li>Build phase: a player has filled their 12th City space,</li>
 <li>Shipment phase: the last VP chip is taken (keep track of the rest on paper).</li></ul>
 <p><b>Score</b> = VP chips + VP of all their Buildings (occupied or not) + bonuses of <b>occupied</b> Large Buildings.<br><b>Tie</b>: most coins and Goods.</p></div>
 <div class="box"><p style="margin:0"><b>Two players</b>: each player chooses <b>3 roles</b> per round, alternating (Governor, other, Governor…). The Governor places 1 coin on the only role left.</p></div>
@@ -48,7 +48,7 @@ roles = [
   "<b>−1 coin</b> (only if they build).",
   "Occupied Quarry: −1 coin each, capped at 1 / 2 / 3 / 4 by section. Never the same Building twice.",
   "School"),
- ("Craftsman", "Everyone produces: Corn = occupied Estate; others = occupied Estate <b>and</b> occupied semicircle in the Production Building.",
+ ("Craftsman", "Everyone produces: Corn = occupied Estate, others = occupied Estate <b>and</b> occupied semicircle in the Production Building.",
   "<b>+1 barrel</b> of a type they just produced.",
   "Supply used up: no Goods. The riskiest role!",
   "Factory"),
@@ -62,7 +62,7 @@ roles = [
   "Warehouses, Harbor, Wharf"),
  ("Adventurer", "<b>No action</b> for the other players.",
   "<b>+1 coin</b> from the Bank.",
-  "None with 3 players; 1 card with 2 and 4 players; 2 cards with 5 players.",
+  "None with 3 players. 1 card with 2 and 4 players. 2 cards with 5 players.",
   ""),
 ]
 rc = "".join(f'<div class="role"><h3>{n}</h3><p><span class="k">Action:</span> {a}</p><p><span class="k">Advantage:</span> {p}</p><p><span class="k">End of phase:</span> {f}</p>{f"<p style=margin:0;color:#7a6650;font-size:7pt><i>Buildings: {bt}</i></p>" if bt else ""}</div>' for n, a, p, f, bt in roles)
@@ -87,11 +87,11 @@ P3 = f"""<section class="pg p">{top("Setup","3 / 4")}
 <p style="font-size:7pt;margin-top:1mm">F = Fruit, C = Corn. The starting Estate goes face up on a Countryside space, without a worker.</p>
 <h2>Every game</h2>
 <ul>
-<li>Central board in the middle, each Building on its space; the 51 coins form the <b>Bank</b>.</li>
+<li>Central board in the middle, each Building on its space. The 51 coins form the <b>Bank</b>.</li>
 <li>Each player: 1 Island board, their coins <b>visible</b> on the Portrait, 1 Estate.</li>
-<li>Check: <b>12 Fruit and 8 Coffee</b> Estates (some first-print copies have 16 Fruit and 4 Coffee; Ravensburger sends the correct tiles).</li>
-<li>The 8 Quarries in a face-up stack; the remaining Estates shuffled face down into stacks.</li>
-<li>Goods sorted by type into 5 supplies; empty Trading House.</li>
+<li>Check: <b>12 Fruit and 8 Coffee</b> Estates (some first-print copies have 16 Fruit and 4 Coffee, Ravensburger sends the correct tiles).</li>
+<li>The 8 Quarries in a face-up stack. The remaining Estates shuffled face down into stacks.</li>
+<li>Goods sorted by type into 5 supplies, empty Trading House.</li>
 <li>Unused pieces go back in the box.</li>
 </ul>
 <div class="box"><h2 style="margin-top:0">Also, with two players</h2><ul style="margin:0">
@@ -103,7 +103,7 @@ P3 = f"""<section class="pg p">{top("Setup","3 / 4")}
 gr = "".join(f'<tr><td>{bl(k)}<b>{GN[k]}</b></td><td class="c"><b>{PRICE[k]}</b> coin{"s" if PRICE[k]!=1 else ""}</td><td class="c"><b>1 VP</b> per barrel</td><td>{["No Building","Fruit Warehouse","Sugar Mill","Tobacco Storage","Coffee Roaster"][i]}</td></tr>' for i, k in enumerate("cfstk"))
 P4 = f"""<section class="pg p">{top("Sell or ship?","4 / 4")}
 <table><tr><th>Good</th><th class="c">Sold by the Trader</th><th class="c">Shipped</th><th>Production Building</th></tr>{gr}</table>
-<p style="font-size:7.4pt;margin-top:1mm">Selling earns <b>coins</b> depending on the type; shipping earns <b>VP</b>, and every barrel is worth the same.</p>
+<p style="font-size:7.4pt;margin-top:1mm">Selling earns <b>coins</b> depending on the type. Shipping earns <b>VP</b>, and every barrel is worth the same.</p>
 <div class="two">
 <div><h2>Selling (Trader)</h2><ul>
 <li>1 Good per player per phase.</li>
@@ -116,12 +116,12 @@ P4 = f"""<section class="pg p">{top("Sell or ship?","4 / 4")}
 <li>Harbor: <b>+1 VP</b> each time you load.</li>
 <li>Wharf: once per phase, all barrels of one type on a Chartered Ship, 1 VP each.</li></ul></div></div>
 <h2>Loading a ship</h2><ul>
-<li>A ship = <b>a single type</b>; never the same type on two ships (even if one is full).</li>
+<li>A ship = <b>a single type</b>, never the same type on two ships (even if one is full).</li>
 <li>On your turn you <b>must</b> load if you can, <b>one type only</b>, but the type of your choice.</li>
-<li>Load <b>as much as possible</b>; between empty ships, take the one that lets you load <b>the most</b>.</li></ul>
+<li>Load <b>as much as possible</b>. Between empty ships, take the one that lets you load <b>the most</b>.</li></ul>
 <div class="box red"><h2 style="margin-top:0">End of the Shipment phase</h2>
 <p>Everyone keeps only <b>one barrel</b> on their Portrait, plus: Small Warehouse = all barrels of <b>1 type</b>, Large Warehouse = <b>2 types</b>, both = <b>3 types</b>. The rest goes back to the supply.</p>
-<p style="margin:0"><b>Full</b> ships are emptied; the others keep their cargo.</p></div>
+<p style="margin:0"><b>Full</b> ships are emptied. The others keep their cargo.</p></div>
 {foot("")}</section>"""
 
 # ---------------- sheet 2: buildings in board order ----------------
@@ -141,9 +141,9 @@ SHORT = {
  "tai": "Production phase: +1 coin per citizen. Counts as a Large Production Building.", "tsq": "+1 VP per citizen.",
  "can": "+1 Fruit / +1 Sugar if produced with the Large Fruit Warehouse / Sugar Mill.", "bmk": "Return 1 worker, 1 Good and/or 1 VP = −1 coin each (max 3), no coins left.",
  "lum": "Estate placed as a Forest. Every 2 Forests: −1 coin per Building.", "sto": "End of Shipment: keep up to 3 more Goods.",
- "boh": "Up to 2 \"guests\" to move during another phase; immediate effect.", "tpo": "Sell to your own Trading Post (no Market bonus).",
+ "boh": "Up to 2 \"guests\" to move during another phase, immediate effect.", "tpo": "Sell to your own Trading Post (no Market bonus).",
  "chu": "When building: +1 VP (section 2 or 3), +2 VP (Large Building).", "swf": "Once per phase: Goods of your choice on a Chartered Ship, 1 VP per 2.",
- "lig": "+1 coin each time you load; Captain: +1 coin.", "pub": "Doubles your role's advantage.",
+ "lig": "+1 coin each time you load. Captain: +1 coin.", "pub": "Doubles your role's advantage.",
  "dis": "Production phase: coins = largest production of one type (not Corn) − 1.", "asm": "Before shipping: +1 VP per pair of identical Goods.",
  "cat": "Sets of 3 identical Countryside tiles: 1 / 2 / 3 / 4 sets → 1 / 3 / 6 / 10 VP.", "mon": "8 VP. No worker needed.",
 }
@@ -172,7 +172,7 @@ def band(name, q, lines):
 
 LEG = '<p class="legend"><span class="coin">2</span> cost in coins · <span class="vp">1</span> VP at game end · ● maximum number of workers · <b style="color:#b3261e">names in red</b>: Expansion II (The Citizens). Discount from occupied Quarries: 1 / 2 / 3 / 4 by section.</p>'
 Q1 = f'<section class="pg l">{top("Buildings · board order","1 / 3")}{band(*BOARD[0])}{band(*BOARD[1])}{LEG}{foot("Only occupied Buildings have an effect")}</section>'
-Q2 = f'<section class="pg l">{top("Buildings · board order","2 / 3")}{band(*BOARD[2])}{band(*BOARD[3])}<div class="box" style="margin-top:1mm"><p style="margin:0;font-size:7.6pt">The 5 Large Buildings are worth <b>4 VP</b> even when unoccupied; their bonus only counts if they are <b>occupied</b> at the end of the game. They take 2 City spaces but count as <b>a single</b> Building. Production Buildings: 1 Good per occupied semicircle, if you have as many occupied Estates.</p></div>{LEG}{foot("Only occupied Buildings have an effect")}</section>'
+Q2 = f'<section class="pg l">{top("Buildings · board order","2 / 3")}{band(*BOARD[2])}{band(*BOARD[3])}<div class="box" style="margin-top:1mm"><p style="margin:0;font-size:7.6pt">The 5 Large Buildings are worth <b>4 VP</b> even when unoccupied. Their bonus only counts if they are <b>occupied</b> at the end of the game. They take 2 City spaces but count as <b>a single</b> Building. Production Buildings: 1 Good per occupied semicircle, if you have as many occupied Estates.</p></div>{LEG}{foot("Only occupied Buildings have an effect")}</section>'
 e1ids = [b["id"] for b in sorted([b for b in B.values() if b["set"] == "e1"], key=lambda b: (b["cost"], b["fr"]))]
 e1band = '<div class="lines">' + "".join('<div class="line">' + "".join(card(i) for i in e1ids[k:k + 5]) + "".join('<div class="empty"></div>' for _ in range(5 - len(e1ids[k:k + 5]))) + "</div>" for k in range(0, len(e1ids), 5)) + "</div>"
 Q3 = f'<section class="pg l">{top("Expansion I · New Buildings","3 / 3")}<p style="font-size:7.6pt">These Buildings are not printed on the board: during setup, players take turns choosing Commercial Buildings (base + Expansion I) and place each on a space of the <b>same cost</b>. Sorted here by cost.</p>{e1band}{LEG.replace("· <b style=\"color:#b3261e\">names in red</b>: Expansion II (The Citizens). ", "· ")}{foot("Names from the English rulebook")}</section>'
