@@ -2,6 +2,11 @@
  "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 2 premiers sont affichés (choix de Paul, 01/12/2026 : 2 entrées dans chaque carte). Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
   {
+   "date": "2026-12-10",
+   "fr": "<b>Deux guides de stratégie.</b> <a href=\"twilight-struggle/\">Twilight Struggle</a>, avec un calculateur de réalignement, et <a href=\"pax-pamir/\">Pax Pamir</a> : les bonnes questions à chaque tour, les coalitions et les régions.",
+   "en": "<b>Two strategy guides.</b> <a href=\"twilight-struggle/\">Twilight Struggle</a>, with a realignment odds calculator, and <a href=\"pax-pamir/\">Pax Pamir</a>: the right questions every turn, the coalitions and the regions."
+  },
+  {
    "date": "2026-12-08",
    "lien": "brass-birmingham/",
    "fr": "<b>Brass Birmingham est complet.</b> Un tutoriel en sept chapitres, le mode « Expliquer le jeu » pour présenter le jeu à la table, un aide-mémoire et une aide de jeu à imprimer.",
