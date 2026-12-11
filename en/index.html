@@ -209,10 +209,10 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .feedback{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#e2dccb,var(--papier) 9%);box-shadow:6px 10px 22px -12px rgba(0,0,0,.7)}
 .me-txt{display:grid;grid-template-columns:134px 1fr;gap:6px 24px;align-items:start}
 .me-txt h3{grid-column:1/-1;margin-bottom:14px}
-.me-pic{grid-row:2/4;position:relative;display:block;width:134px;margin:8px 0 0;padding:9px 9px 30px;background:#fffdf6;box-shadow:0 12px 20px -12px rgba(0,0,0,.7);transform:rotate(-3deg)}
+.me-pic{grid-row:2/4;position:relative;display:block;width:134px;margin:8px 0 0;padding:9px 9px 26px;background:#fffdf6;box-shadow:0 12px 20px -12px rgba(0,0,0,.7);transform:rotate(-3deg)}
 .me-pic img{display:block;width:116px;height:116px;object-fit:cover}
 .me-pic::before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(255,190,4,.78);transform:rotate(4deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.me-sign{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 19px/1 "Caveat",cursive;color:var(--noir)}
+.about p.me-sig{grid-column:2;margin:10px 0 0;font:700 34px/1 "Caveat",cursive;color:var(--noir);transform:rotate(-4deg);transform-origin:left center}
 .sec-head h2,.about h3{margin:0;font-family:var(--cond);font-weight:700;font-size:36px;line-height:1.05;color:var(--noir)}
 .about p{margin:0;max-width:64ch;font-size:16.5px;color:#22302c;text-wrap:pretty}
 @media (min-width:980px){.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;align-items:stretch}}
@@ -269,7 +269,7 @@ footer a{color:var(--gold)}
   .about,.feedback{padding:28px 20px 26px;border-radius:6px;background:var(--papier)}
   .about{margin-bottom:14px}
   .me-txt{grid-template-columns:104px 1fr;gap:6px 18px}
-  .me-pic{width:104px;padding:7px 7px 24px}.me-pic img{width:90px;height:90px}.me-sign{font-size:16px}
+  .me-pic{width:104px;padding:7px 7px 20px}.me-pic img{width:90px;height:90px}.about p.me-sig{font-size:30px}
   .sec-head h2,.about h3{font-size:30px}
   .fb-row{grid-template-columns:1fr}
 }
@@ -818,9 +818,10 @@ footer a{color:var(--gold)}
     <div class="me">
       <div class="me-txt">
       <h3><span class="fr">Qui suis-je ?</span><span class="en">Who am I?</span></h3>
-      <span class="me-pic"><picture><source srcset="../img/paul.webp" type="image/webp"><img src="../img/paul.jpg" alt="Paul" width="112" height="112" loading="lazy" decoding="async"></picture><span class="me-sign" aria-hidden="true">Paul</span></span>
+      <span class="me-pic"><picture><source srcset="../img/paul.webp" type="image/webp"><img src="../img/paul.jpg" alt="Paul" width="112" height="112" loading="lazy" decoding="async"></picture></span>
       <p class="fr">Je m'appelle Paul. Pendant des années, j'ai été responsable UX design : je rendais des logiciels métier plus intuitifs et, quand ils ne pouvaient pas être modifiés, je concevais des tutoriels pour aider à les prendre en main. Aujourd'hui, j'ai créé une association de jeux de société à Strasbourg et j'investis mon temps libre dans tout ce qui touche au jeu de société. Ici, je partage avec vous les tutoriels et les outils que j'aurais aimé avoir quand j'ai appris à jouer à ces jeux.</p>
       <p class="en">My name is Paul. For years I was a UX design lead: I made business software more intuitive and, when it couldn't be changed, I designed tutorials to help people get to grips with it. Today I've founded a board game club in Strasbourg, France, and I spend my free time on everything to do with board games. Here I share with you the tutorials and tools I wish I'd had when I learned to play these games.</p>
+      <p class="me-sig">Paul</p>
       </div>
     </div>
   </section>
