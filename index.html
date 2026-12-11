@@ -886,18 +886,21 @@ footer a{color:var(--gold)}
       if(dt) dt.textContent=u!==c?W("updOn")+fmt(u):"";
     });
   }
+  var norm=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");};
+  /* ordre de chaque étagère : seul ce qui porte « Nouveau » ou « Mis à jour » (dernière date du site) passe en tête,
+     tout le reste par ordre alphabétique (demande de Paul, 11/12/2026) */
+  var DERNIER=[].slice.call(document.querySelectorAll("[data-created]")).map(function(e){ return e.dataset.updated||e.dataset.created }).sort().pop();
+  function aLaUne(e){ var u=e.dataset.updated||e.dataset.created; return u===DERNIER&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH }
+  function nomTri(e){ var n=e.querySelector(".tr-n .fr")||e.querySelector(".tr-n")||e.querySelector(".fi.fr .no-t")||e; return norm(n.textContent) }
   document.querySelectorAll("[data-sort]").forEach(function(box){
     var items=[].slice.call(box.querySelectorAll("[data-created]")), empty=box.querySelector("[data-empty]");
-    /* applis : dernière mise à jour d'abord ; fiches : date de parution */
-    var byUpd=!box.classList.contains("pdfs"), key=function(e){ return byUpd?(e.dataset.updated||e.dataset.created):e.dataset.created };
-    items.sort(function(a,b){ return key(b).localeCompare(key(a))||b.dataset.created.localeCompare(a.dataset.created) });
+    items.sort(function(a,b){ return (aLaUne(b)-aLaUne(a))||nomTri(a).localeCompare(nomTri(b),"fr") });
     box._limit=true;
     items.forEach(function(it){ box.insertBefore(it, empty) });
     box._ordre=items;
   });
 
   /* --- recherche et filtre --- */
-  var norm=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");};
   var NAMES=/*NAMES*/{"mk": "mage knight", "imp": "classics horizons imperium imperium antique imperium: classics", "pr": "puerto rico puerto rico 1897", "nr": "intrus nemesis retaliation nemesis: retaliation primesangs", "si": "spirit island", "bb": "brass birmingham brass: birmingham", "ae": "aeon's end aeons end", "ts": "twilight struggle", "pp": "pax pamir", "an": "ark nova"}/*/NAMES*/;
   var items=[].slice.call(document.querySelectorAll("[data-game]")).map(function(el){ return {el:el,text:norm(el.textContent+" "+(NAMES[el.dataset.game]||""))} });
   /* --- étagères : le premier livre visible est posé de face, les autres par la tranche ; si l'étagère déborde, une pile
