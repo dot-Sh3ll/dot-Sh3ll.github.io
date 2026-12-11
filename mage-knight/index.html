@@ -610,6 +610,17 @@ body.livre .app.feuille{padding-top:10px;padding-bottom:30px}
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=09898fb2">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -658,17 +669,6 @@ body.livre .app.feuille{padding-top:10px;padding-bottom:30px}
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=09898fb2">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -782,7 +782,7 @@ window.lrmpExpliquer=function(boite,D){
   /* Direction « L'étagère » (body.livre, 11/12/2026) : on raconte à la table. La phrase à dire sur une fiche bristol,
      ce que la table voit en cartes sur le tapis, le rappel en post-it collé sous la fiche, la progression en cartes distribuées. */
   const LIVRE=document.body.classList.contains('livre'),
-    LL={fr:{dire:'À dire à la table',voit:'Ce que la table voit',suiv:'Suivant : '},en:{dire:'Say it at the table',voit:'What the table sees',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
+    LL={fr:{dire:'À dire à la table',suiv:'Suivant : '},en:{dire:'Say it at the table',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
   function titreDe(k){return k<N?D.ecrans[k].t:k===N?u.aideTitre:u.plusTitre}
   function dessinerLivre(){
     const fin=i===T-1,e=i<N?D.ecrans[i]:null,c=contenu();
@@ -790,7 +790,7 @@ window.lrmpExpliquer=function(boite,D){
     const piege=e&&e.piege?`<aside class="ex-postit"><b>${e.pl||u.piege}</b><p>${e.piege}</p></aside>`:'';
     const corps=e?e.html:c.corps;
     const milieu=e&&e.dire?`<div class="ex-grille"><div class="ex-gauche"><div class="ex-dire"><p class="ex-dl">${u.direLab||LL.dire}</p><p class="ex-cite">${e.dire}</p></div>${piege}</div>
-      <div class="ex-voit"><p class="ex-lab">${u.voitLab||LL.voit}</p><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
+      <div class="ex-voit"><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
     boite.innerHTML=`<div class="ex-stage ex-livre${i===N+1?' ex-p':''}${i===N?' ex-a':''}">${main}<h2>${c.titre}</h2>${milieu}</div>
       <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>← ${u.precedent}</button>${fin?'':`<button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight">${LL.suiv}${titreDe(i+1)} →</button>`}
       ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;

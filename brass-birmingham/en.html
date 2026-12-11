@@ -341,6 +341,10 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 /*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#e0893a; --accent-ink:#1d0f03; --terra:#c4a0e6; --terra-soft:#2c2236; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --canal:#5fa3e6; --adv:#6f7886; --ch:#0d0d0d; --fe:#e0893a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=09898fb2">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -353,10 +357,6 @@ body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;b
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=09898fb2">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -448,7 +448,7 @@ window.lrmpExpliquer=function(boite,D){
   /* Direction « L'étagère » (body.livre, 11/12/2026) : on raconte à la table. La phrase à dire sur une fiche bristol,
      ce que la table voit en cartes sur le tapis, le rappel en post-it collé sous la fiche, la progression en cartes distribuées. */
   const LIVRE=document.body.classList.contains('livre'),
-    LL={fr:{dire:'À dire à la table',voit:'Ce que la table voit',suiv:'Suivant : '},en:{dire:'Say it at the table',voit:'What the table sees',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
+    LL={fr:{dire:'À dire à la table',suiv:'Suivant : '},en:{dire:'Say it at the table',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
   function titreDe(k){return k<N?D.ecrans[k].t:k===N?u.aideTitre:u.plusTitre}
   function dessinerLivre(){
     const fin=i===T-1,e=i<N?D.ecrans[i]:null,c=contenu();
@@ -456,7 +456,7 @@ window.lrmpExpliquer=function(boite,D){
     const piege=e&&e.piege?`<aside class="ex-postit"><b>${e.pl||u.piege}</b><p>${e.piege}</p></aside>`:'';
     const corps=e?e.html:c.corps;
     const milieu=e&&e.dire?`<div class="ex-grille"><div class="ex-gauche"><div class="ex-dire"><p class="ex-dl">${u.direLab||LL.dire}</p><p class="ex-cite">${e.dire}</p></div>${piege}</div>
-      <div class="ex-voit"><p class="ex-lab">${u.voitLab||LL.voit}</p><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
+      <div class="ex-voit"><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
     boite.innerHTML=`<div class="ex-stage ex-livre${i===N+1?' ex-p':''}${i===N?' ex-a':''}">${main}<h2>${c.titre}</h2>${milieu}</div>
       <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>← ${u.precedent}</button>${fin?'':`<button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight">${LL.suiv}${titreDe(i+1)} →</button>`}
       ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;

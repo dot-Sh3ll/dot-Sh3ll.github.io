@@ -22,7 +22,7 @@ window.lrmpExpliquer=function(boite,D){
   /* Direction « L'étagère » (body.livre, 11/12/2026) : on raconte à la table. La phrase à dire sur une fiche bristol,
      ce que la table voit en cartes sur le tapis, le rappel en post-it collé sous la fiche, la progression en cartes distribuées. */
   const LIVRE=document.body.classList.contains('livre'),
-    LL={fr:{dire:'À dire à la table',voit:'Ce que la table voit',suiv:'Suivant : '},en:{dire:'Say it at the table',voit:'What the table sees',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
+    LL={fr:{dire:'À dire à la table',suiv:'Suivant : '},en:{dire:'Say it at the table',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
   function titreDe(k){return k<N?D.ecrans[k].t:k===N?u.aideTitre:u.plusTitre}
   function dessinerLivre(){
     const fin=i===T-1,e=i<N?D.ecrans[i]:null,c=contenu();
@@ -30,7 +30,7 @@ window.lrmpExpliquer=function(boite,D){
     const piege=e&&e.piege?`<aside class="ex-postit"><b>${e.pl||u.piege}</b><p>${e.piege}</p></aside>`:'';
     const corps=e?e.html:c.corps;
     const milieu=e&&e.dire?`<div class="ex-grille"><div class="ex-gauche"><div class="ex-dire"><p class="ex-dl">${u.direLab||LL.dire}</p><p class="ex-cite">${e.dire}</p></div>${piege}</div>
-      <div class="ex-voit"><p class="ex-lab">${u.voitLab||LL.voit}</p><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
+      <div class="ex-voit"><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
     boite.innerHTML=`<div class="ex-stage ex-livre${i===N+1?' ex-p':''}${i===N?' ex-a':''}">${main}<h2>${c.titre}</h2>${milieu}</div>
       <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>← ${u.precedent}</button>${fin?'':`<button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight">${LL.suiv}${titreDe(i+1)} →</button>`}
       ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
