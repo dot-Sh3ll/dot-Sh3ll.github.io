@@ -204,13 +204,15 @@ body.filtre .suite{display:none}
 
 /* --- qui suis-je, avis, pied --- */
 .about{padding-top:64px}
-.about .me{display:grid;grid-template-columns:130px 1fr;gap:34px;align-items:center}
-.me-pic{flex:none;display:block;position:relative;width:112px;height:112px;margin:8px 4px 8px 10px}
+.bas::after{content:"";display:block;clear:both}
+.me-txt::after{content:"";display:block;clear:both}
+.me-pic{float:left;display:block;position:relative;width:112px;height:112px;margin:24px 30px 10px 10px}
 .me-pic::before{content:"";position:absolute;inset:-7px;border:2px solid var(--gold);border-radius:62% 38% 55% 45% / 42% 60% 40% 58%;transform:rotate(-11deg);opacity:.75;pointer-events:none}
 .me-pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:44% 56% 40% 60% / 58% 42% 58% 42%;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .sec-head h2,.about h3{margin:0;font-family:var(--cond);font-weight:700;font-size:clamp(32px,3.8vw,44px);line-height:1.05}
 .about p{margin:12px 0 0;max-width:64ch;text-wrap:pretty}
 .feedback{padding-top:64px}
+@media (min-width:980px){.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:start}.bas .fb{max-width:none}}
 .sec-head{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;padding-bottom:20px}
 .sec-sub{margin:0;color:var(--doux)}
 .fb{max-width:780px;background:var(--papier);color:var(--noir);padding:24px;display:flex;flex-direction:column;gap:16px}
@@ -259,7 +261,7 @@ footer a{color:var(--gold)}
   .pdf:has(.fi.pays){flex-basis:100%}
   .no{left:3%;right:3%;bottom:9%;padding:9px 9px 8px 10px}.no-t{font-size:20px}.no-f,.no-l{font-size:16px}.no-l{white-space:normal}
   .rangs{grid-template-columns:1fr}
-  .about .me{grid-template-columns:1fr;gap:14px;align-items:start}.me-pic{width:92px;height:92px;margin:12px 0 4px 8px}
+  .me-pic{width:92px;height:92px;margin:18px 22px 8px 8px}
   .fb-row{grid-template-columns:1fr}.fb{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -792,11 +794,12 @@ footer a{color:var(--gold)}
 
   <!--actu--><!--/actu-->
 
+  <div class="bas">
   <section class="about">
     <div class="me">
-      <picture class="me-pic"><source srcset="img/paul.webp" type="image/webp"><img src="img/paul.jpg" alt="Paul" width="112" height="112" loading="lazy" decoding="async"></picture>
       <div class="me-txt">
       <h3><span class="fr">Qui suis-je ?</span><span class="en">Who am I?</span></h3>
+      <picture class="me-pic"><source srcset="img/paul.webp" type="image/webp"><img src="img/paul.jpg" alt="Paul" width="112" height="112" loading="lazy" decoding="async"></picture>
       <p class="fr">Je m'appelle Paul. Pendant des années, j'ai été responsable UX design : je rendais des logiciels métier plus intuitifs et, quand ils ne pouvaient pas être modifiés, je concevais des tutoriels pour aider à les prendre en main. Aujourd'hui, j'ai créé une association de jeux de société à Strasbourg et j'investis mon temps libre dans tout ce qui touche au jeu de société. Ici, je partage avec vous les tutoriels et les outils que j'aurais aimé avoir quand j'ai appris à jouer à ces jeux.</p>
       <p class="en">My name is Paul. For years I was a UX design lead: I made business software more intuitive and, when it couldn't be changed, I designed tutorials to help people get to grips with it. Today I've founded a board game club in Strasbourg, France, and I spend my free time on everything to do with board games. Here I share with you the tutorials and tools I wish I'd had when I learned to play these games.</p>
       </div>
@@ -840,6 +843,7 @@ footer a{color:var(--gold)}
       </div>
     </form>
   </section>
+  </div>
 </main>
 
 <footer><div class="wrap">
