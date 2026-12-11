@@ -159,7 +159,6 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .badge.beta{width:auto;height:auto;border-radius:3px;font-size:15px;padding:4px 9px}
 .livre:not(.une) .badges{display:none}
 .fi .badges{top:-12px;right:-10px}.fi .badge{width:60px;height:60px;font-size:15px}
-.pdf.rang .badges{display:none}
 /* pile « Voir les n autres » quand l'étagère déborde */
 .pile{flex:none;align-self:flex-end;margin-left:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .pile-e{display:block;background:var(--gold);color:#000;font-weight:700;font-size:15px;line-height:1.2;padding:9px 13px;border-radius:3px;max-width:140px;text-align:left;transform:rotate(-3deg);box-shadow:0 3px 0 rgba(0,0,0,.35)}
@@ -178,33 +177,26 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .pdf .desc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fi{position:relative;display:block;transform:rotate(var(--r));transform-origin:bottom center;text-decoration:none;color:#1c2a52}
 .fi img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
-.no{position:absolute;left:3%;right:3%;bottom:13%;display:flex;flex-direction:column;gap:1px;padding:12px 10px 10px 12px;background:#fffdf6;border:1px solid #d9d3c4;box-shadow:0 6px 14px -4px rgba(0,0,0,.45);font-family:"Caveat","Segoe Print","Comic Sans MS",cursive;color:#1c2a52;line-height:1.05;text-align:left;transform:rotate(var(--rn))}
-.sc{position:absolute;top:-11px;left:50%;width:62px;height:20px;margin-left:-31px;background:rgba(255,190,4,.78);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.no{position:absolute;left:3%;right:3%;bottom:13%;display:flex;flex-direction:column;gap:1px;padding:14px 10px 10px 12px;background:var(--gold);box-shadow:0 6px 14px -4px rgba(0,0,0,.5);font-family:"Caveat","Segoe Print","Comic Sans MS",cursive;color:var(--noir);line-height:1.05;text-align:left;transform:rotate(var(--rn))}
+.sc{position:absolute;top:-11px;left:50%;width:62px;height:20px;margin-left:-31px;background:rgba(23,56,49,.9);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .no-t{font-weight:700;font-size:23px}
 .no-t .j::after{content:","}.no-t .sep{display:none}.no-t .nm{display:block}.no-t .nm::first-letter{text-transform:lowercase}
-.no-f{font-weight:600;font-size:19px;color:#3a4566}
+.no-f{font-weight:600;font-size:19px;color:#3a2c00}
 .vf{font-size:.85em}
 .no-l{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-weight:700;font-size:18px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .no-l svg{flex:none}
-.fi:hover .no,.fi:focus-visible .no{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 6px 14px -4px rgba(0,0,0,.45)}
+.fi:hover .no,.fi:focus-visible .no{box-shadow:0 0 0 3px var(--clair),0 6px 14px -4px rgba(0,0,0,.5)}
 .fi:focus-visible{outline:none}
-.suite{padding-top:40px}
-.suite h3{margin:0 0 4px;font-family:var(--cond);font-weight:700;font-size:24px}
-.rangs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
-.rangs:empty,.suite:has(.rangs:empty){display:none}
-body.filtre .suite{display:none}
-.pdf.rang{flex:none}
-.pdf.rang .fi{transform:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:46px;padding:11px 0;border-bottom:1px solid #4d6b63;color:var(--clair)}
-.pdf.rang img,.pdf.rang .sc{display:none}
-.pdf.rang .no{position:static;transform:none;background:none;border:0;box-shadow:none;padding:0;font-family:var(--body);color:var(--clair);display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 6px;flex:1;line-height:1.35}
-.pdf.rang .no-t{font-size:17px;font-weight:600}
-.pdf.rang .no-t .j::after{content:","}.pdf.rang .no-t .nm{display:inline;font-weight:400;margin-left:.3em}
-.pdf.rang .no-f{font-size:14.5px;font-weight:400;color:var(--doux)}
-.pdf.rang .no-f::before{content:"("}.pdf.rang .no-f::after{content:")"}
-.pdf.rang .no-l{margin:0 0 0 auto;font-size:0;text-decoration:none;color:var(--gold)}
-.pdf.rang .no-l::after{content:"PDF";font-size:16px;font-weight:700}
-.pdf.rang .no-l svg{display:none}
-.pdf.rang .fi:hover .no{box-shadow:none}.pdf.rang .fi:hover .no-t{color:var(--gold)}
+.pdf.cache{display:none}
+/* fiches en trop : une petite pile de feuilles « Voir les n autres fiches » ; ouverte, chaque planche est remplie avant la suivante */
+.rayon-f .pile{margin-bottom:8px}
+.rayon-f.ouvert,.rayon-f.tout{row-gap:0}
+.rayon-f .planche-sup{flex-basis:calc(100% + 52px);margin:0 -26px 58px}
+.pile-f .pile-b{position:relative;display:block;width:104px;height:138px;margin:6px 0 0 10px}
+.pile-f .pile-b i,.pile-f .pile-b i+i,.pile-f .pile-b i+i+i{position:absolute;inset:0;width:auto;height:auto;margin:0;border:1px solid #d9d3c4;border-radius:1px;box-shadow:0 5px 12px -7px rgba(0,0,0,.7)}
+.pile-f .pile-b i{background:#e7e1cf;transform:rotate(-8deg)}
+.pile-f .pile-b i+i{background:#f3efe2;transform:rotate(5deg)}
+.pile-f .pile-b i+i+i{transform:rotate(-1.5deg);background:linear-gradient(#8792a6,#8792a6) 12px 15px/50px 5px no-repeat,repeating-linear-gradient(transparent 0 9px,#ddd7c6 9px 10px) 12px 32px/78px 86px no-repeat,#fffdf6}
 
 /* --- qui suis-je, avis, pied --- */
 .about{padding-top:64px}
@@ -259,12 +251,12 @@ footer a{color:var(--gold)}
   .livre.plus{display:none}.rayon.ouvert .livre.plus:not(.cache){display:block}
   .pile{order:99;width:100%;margin:8px 0 10px;align-self:stretch}
   .pile-e{max-width:none;width:100%;transform:none;text-align:center;background:var(--papier);color:var(--noir);min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:4px;box-shadow:none}
-  .pile-b{display:none}
+  .pile-b,.pile-f .pile-b{display:none}
   .rayon-f{padding:0 14px;gap:16px 10px}
   .pdf{flex-basis:calc(50% - 5px)}
   .pdf:has(.fi.pays){flex-basis:100%}
   .no{left:3%;right:3%;bottom:9%;padding:9px 9px 8px 10px}.no-t{font-size:20px}.no-f,.no-l{font-size:16px}.no-l{white-space:normal}
-  .rangs{grid-template-columns:1fr}
+  .rayon-f.ouvert,.rayon-f.tout{row-gap:16px}
   .me-pic{width:92px;height:92px;margin:18px 22px 8px 8px}
   .fb-row{grid-template-columns:1fr}.fb{padding:16px}
 }
@@ -328,6 +320,16 @@ footer a{color:var(--gold)}
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off" placeholder="Rechercher un jeu, une fiche…" aria-label="Rechercher">
+    </label>
+    <label class="jeux">
+      <select id="cat" aria-label="Filtrer par catégorie">
+        <option value="all" data-fr="Toutes les catégories" data-en="All categories">Toutes les catégories</option>
+        <option value="tuto" data-fr="Tutoriels" data-en="Tutorials">Tutoriels</option>
+        <option value="outil" data-fr="Outils" data-en="Tools">Outils</option>
+        <option value="guide" data-fr="Guides de stratégie" data-en="Strategy guides">Guides de stratégie</option>
+        <option value="fiche" data-fr="Fiches à imprimer" data-en="Printables">Fiches à imprimer</option>
+      </select>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </label>
     <label class="jeux">
       <select id="jeu" aria-label="Filtrer par jeu">
@@ -614,7 +616,7 @@ footer a{color:var(--gold)}
   </section>
 
   <section class="etagere fiches" data-bloc="fiche" id="fiches" aria-labelledby="et-fiche">
-  <div class="rayon-f pdfs" data-sort data-max="4">
+  <div class="rayon-f pdfs" data-sort>
     <article class="pdf bb" data-game="bb" data-created="2026-12-07" data-updated="2026-12-07">
       <a class="fi fr" href="../fiches/brass-birmingham-aide-de-jeu.pdf" download style="--r:1.4deg"><img src="../img/fiches/brass-birmingham-aide-de-jeu.webp" alt="" width="380" height="539" loading="lazy" decoding="async"><span class="no" style="--rn:-4.4deg"><span class="sc" aria-hidden="true"></span><span class="no-t"><span class="j">Brass Birmingham</span><span class="sep"> · </span><span class="nm">Aide de jeu</span></span><span class="no-f">Format A5</span><span class="no-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger le PDF</span></span></a><a class="fi en" href="../fiches/brass-birmingham-game-aid.pdf" download style="--r:1.4deg"><img src="../img/fiches/brass-birmingham-game-aid.webp" alt="" width="380" height="539" loading="lazy" decoding="async"><span class="no" style="--rn:-4.4deg"><span class="sc" aria-hidden="true"></span><span class="no-t"><span class="j">Brass: Birmingham</span><span class="sep"> · </span><span class="nm">Game aid</span></span><span class="no-f">Format A5</span><span class="no-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the PDF</span></span></a>
       <p class="desc fr">Le tour et les six actions, puis où récupérer le charbon, le fer et la bière, et comment compter les points à la fin de chaque Période. Recto verso.</p>
@@ -666,9 +668,9 @@ footer a{color:var(--gold)}
       <p class="desc en">Module rules, reward table, Day and Night quests across three tiers (villages, monasteries, cities) and six homemade scenarios: three solo, three two-player co-op.<br>12 pages.</p>
     </article>
     <p class="empty" data-empty hidden><span class="fr">Pas encore de fiche pour cette recherche.</span><span class="en">No printable matches your search yet.</span></p>
+    <button class="pile pile-f" type="button" hidden><span class="pile-e"></span><span class="pile-b" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
   <div class="planche"><h2 id="et-fiche"><span class="fr">Fiches à imprimer</span><span class="en">Printables</span></h2><p class="sous"><span class="fr">À garder près du plateau</span><span class="en">To keep by the board</span></p></div>
-  <div class="suite" data-suite><h3><span class="fr">Les autres fiches</span><span class="en">More printables</span></h3><div class="rangs"></div></div>
   </section>
 
   <section class="etagere" data-bloc="autres" data-vue="autres" aria-labelledby="et-autres">
@@ -861,7 +863,7 @@ footer a{color:var(--gold)}
 <script>
 (function(){
   var body=document.body, langBtns=document.querySelectorAll(".lang [data-set]"), q=document.getElementById("q"),
-      sel=document.getElementById("jeu"), game="all", lang="fr", DAY=864e5, NOW=Date.now(), FRESH=30;
+      sel=document.getElementById("jeu"), selC=document.getElementById("cat"), game="all", cat="all", lang="fr", DAY=864e5, NOW=Date.now(), FRESH=30;
 
   /* textes de l'interface par langue : générés par outils/site/home_lang.py */
   var WORDS=/*WORDS*/{"fr":{"new":"Nouveau","upd":"Mis à jour","updOn":"Mis à jour le ","added":"Ajouté le ","ph":"Rechercher un jeu, une fiche…","search":"Rechercher","filter":"Filtrer par jeu","locale":"fr-FR"},"en":{"new":"New","upd":"Updated","updOn":"Updated ","added":"Added ","ph":"Search a game or a printable…","search":"Search","filter":"Filter by game","locale":"en-GB"}}/*/WORDS*/;
@@ -948,44 +950,73 @@ footer a{color:var(--gold)}
     vus.forEach(function(e){ var p=e.previousElementSibling; if(p&&p.classList.contains("planche-sup")){ rang.slice(-2).forEach(function(x){ x.classList.add("dr") }); rang=[] } rang.push(e) });
     rang.slice(-2).forEach(function(x){ if(!x.classList.contains("une")) x.classList.add("dr") });
   }
+  /* fiches : celles qui tiennent sur la planche, puis une petite pile « Voir les n autres fiches » ; ouverte (ou en filtrant),
+     toutes les fiches, chaque planche remplie avant la suivante (demande de Paul, 11/12/2026) */
+  function etiquetteF(n,ouvert){
+    if(ouvert) return lang==="fr"?"Voir moins de fiches":"Show fewer printables";
+    if(n===1) return lang==="fr"?"Voir l'autre fiche":"See the other printable";
+    return lang==="fr"?"Voir les "+n+" autres fiches":"See the "+n+" other printables";
+  }
+  function rangerFiches(box,libre){
+    var pile=box.querySelector(".pile"), empty=box.querySelector("[data-empty]"), ouvert=box.classList.contains("ouvert");
+    [].forEach.call(box.querySelectorAll(".planche-sup"),function(p){ p.remove() });
+    (box._ordre||[]).forEach(function(it){ it.classList.remove("cache"); box.insertBefore(it,empty) });
+    var fiches=(box._ordre||[]).filter(function(e){ return !e.hidden }), tout=ouvert||!libre;
+    box.classList.toggle("tout",!libre); pile.hidden=true;
+    if(!fiches.length) return;
+    if(TEL()){
+      var lim=!libre||fiches.length<=5?fiches.length:4;
+      if(!ouvert) fiches.forEach(function(e,i){ if(i>=lim) e.classList.add("cache") });
+      if(fiches.length>lim){ pile.hidden=false; pile.querySelector(".pile-e").textContent=etiquetteF(fiches.length-lim,ouvert) }
+      return;
+    }
+    var place=box.clientWidth-52, ecart=16, larg=function(e){ return e.querySelector(".fi.pays")?290:190 };
+    var total=fiches.reduce(function(a,e){ return a+larg(e)+ecart },-ecart);
+    if(!tout&&total>place){
+      var reste=place-150, k=0;
+      fiches.forEach(function(e,i){ var w=larg(e)+ecart; if(k===i&&reste-w>=0){ reste-=w; k++ } else e.classList.add("cache") });
+      pile.hidden=false; pile.querySelector(".pile-e").textContent=etiquetteF(fiches.length-k,false);
+    }else if(total>place){
+      var w=0;
+      fiches.forEach(function(e){ var d=larg(e); if(w&&w+ecart+d>place){ var p=document.createElement("div"); p.className="planche-sup"; p.setAttribute("aria-hidden","true"); box.insertBefore(p,e); w=0 } w+=(w?ecart:0)+d });
+    }
+  }
+  function estLibre(){ return game==="all"&&cat==="all"&&!norm(q.value).trim() }
   function ranger(libre){
     document.querySelectorAll(".rayon").forEach(mettreEnRayon);
-    /* fiches : sans filtre, les 4 dernières posées sur la planche, les autres en liste dessous ; en filtrant, toutes sur la planche */
-    document.querySelectorAll(".rayon-f").forEach(function(box){
-      var rangs=box.parentNode.querySelector(".rangs"), empty=box.querySelector("[data-empty]");
-      (box._ordre||[]).forEach(function(it,i){
-        var bas=libre&&i>=+box.dataset.max;
-        it.classList.toggle("rang",bas);
-        if(bas) rangs.appendChild(it); else box.insertBefore(it,empty);
-      });
-    });
+    document.querySelectorAll(".rayon-f").forEach(function(box){ rangerFiches(box,libre) });
   }
   document.querySelectorAll(".pile").forEach(function(b){ b.addEventListener("click",function(){
-    var r=b.closest(".rayon"); r.classList.toggle("ouvert"); mettreEnRayon(r);
+    var r=b.closest(".rayon,.rayon-f"); r.classList.toggle("ouvert");
+    if(r.classList.contains("rayon-f")) rangerFiches(r,estLibre()); else mettreEnRayon(r);
   }) });
-  var tRe; window.addEventListener("resize",function(){ clearTimeout(tRe); tRe=setTimeout(function(){ ranger(game==="all"&&!norm(q.value).trim()) },120) });
+  var tRe; window.addEventListener("resize",function(){ clearTimeout(tRe); tRe=setTimeout(function(){ ranger(estLibre()) },120) });
 
   function apply(){
     var terms=norm(q.value).split(/\s+/).filter(Boolean);
     items.forEach(function(it){
       var vue=it.el.closest("[data-vue]"), v=vue&&vue.getAttribute("data-vue");
       /* accueil filtré sur un jeu : la planche « jeu » montre ses livres, « Tous les autres jeux » les autres */
-      if(v==="autres"){ it.el.hidden=game==="all"||it.el.dataset.game===game; return }
-      it.el.hidden=!((game==="all"||it.el.dataset.game===game)&&terms.every(function(t){return it.text.indexOf(t)>-1}));
+      /* catégorie : le genre du livre (tuto, outil, guide), ou « fiche » */
+      var genre=it.el.dataset.genre||"fiche", bonneCat=cat==="all"||cat===genre;
+      if(v==="autres"){ it.el.hidden=game==="all"||it.el.dataset.game===game||!bonneCat; return }
+      it.el.hidden=!(bonneCat&&(game==="all"||it.el.dataset.game===game)&&terms.every(function(t){return it.text.indexOf(t)>-1}));
     });
     var tj=document.getElementById("et-jeu"), oj=sel.querySelector('option[value="'+game+'"]'); if(tj) tj.textContent=oj?oj.textContent:"";
-    var libre=game==="all"&&!terms.length;
-    body.classList.toggle("filtre",game!=="all"||terms.length>0); body.classList.toggle("parjeu",game!=="all");
-    ranger(libre); /* après les classes du corps : une étagère masquée n'a pas de largeur */
+    var libre=game==="all"&&cat==="all"&&!terms.length;
+    body.classList.toggle("filtre",!libre); body.classList.toggle("parjeu",game!=="all");
     document.querySelectorAll("[data-empty]").forEach(function(m){ m.hidden=[].some.call(m.parentNode.querySelectorAll("[data-game]"),function(e){return !e.hidden}) });
     /* filtre ou recherche : une section sans résultat disparaît ; si plus rien ne reste, seule la première reste, avec son message */
     var blocs=[].slice.call(document.querySelectorAll("[data-bloc]")), vus=blocs.map(function(bl){ return [].some.call(bl.querySelectorAll("[data-game]"),function(e){return !e.hidden}) }), aucun=!vus.some(Boolean);
     var premier=blocs.filter(function(bl){ return !bl.hasAttribute("data-vue") })[0];
-    blocs.forEach(function(bl,i){ bl.hidden=(game!=="all"||terms.length>0)&&!vus[i]&&!(aucun&&bl===premier) });
-    try{ var u=new URL(location.href); game==="all"?u.searchParams.delete("jeu"):u.searchParams.set("jeu",game); history.replaceState(null,"",u) }catch(e){}
+    blocs.forEach(function(bl,i){ bl.hidden=!libre&&!vus[i]&&!(aucun&&bl===premier) });
+    ranger(libre); /* après les classes du corps et l'affichage des sections : une étagère masquée n'a pas de largeur */
+    try{ var u=new URL(location.href); game==="all"?u.searchParams.delete("jeu"):u.searchParams.set("jeu",game);
+      cat==="all"?u.searchParams.delete("cat"):u.searchParams.set("cat",cat); history.replaceState(null,"",u) }catch(e){}
   }
   function setGame(g){ game=g; sel.value=g; apply() }
   sel.addEventListener("change",function(){ setGame(sel.value) });
+  selC.addEventListener("change",function(){ cat=selC.value; apply() });
   q.addEventListener("input",apply);
 
   /* --- langue : chaque langue a sa page (/, /en/, /de/) ; le bouton mène à l'autre page --- */
@@ -994,7 +1025,8 @@ footer a{color:var(--gold)}
     langBtns.forEach(function(x){ x.dataset.set===l?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current") });
     q.placeholder=W("ph");
     q.setAttribute("aria-label",W("search"));
-    sel.setAttribute("aria-label",W("filter")); [].forEach.call(sel.querySelectorAll("option[data-fr]"),function(o){ o.textContent=o.getAttribute("data-"+l)||o.getAttribute("data-en") });
+    sel.setAttribute("aria-label",W("filter")); selC.setAttribute("aria-label",l==="fr"?"Filtrer par catégorie":"Filter by category");
+    [].forEach.call(document.querySelectorAll("#jeu option[data-fr],#cat option[data-fr]"),function(o){ o.textContent=o.getAttribute("data-"+l)||o.getAttribute("data-en") });
     // au chargement (init), ne pas écraser une langue que l'accueil ne propose pas (ancien choix d'une langue retirée)
     try{ var HL=Object.keys(WORDS), cur=localStorage.getItem("site-lang"), nv=(navigator.language||"").slice(0,2).toLowerCase();
       if(!init || (cur ? HL.indexOf(cur)>=0 : HL.indexOf(nv)>=0)) localStorage.setItem("site-lang",l) }catch(e){}
@@ -1007,7 +1039,8 @@ footer a{color:var(--gold)}
     if(s||location.hash){ ev.preventDefault(); location.href=x.getAttribute("href")+s+location.hash }
   } });
 
-  var start="all"; try{ var j=new URL(location.href).searchParams.get("jeu"); if(NAMES[j]) start=j }catch(e){}
+  var start="all"; try{ var u0=new URL(location.href).searchParams, j=u0.get("jeu"), c0=u0.get("cat"); if(NAMES[j]) start=j;
+    if(selC.querySelector('option[value="'+c0+'"]')){ cat=c0; selC.value=c0 } }catch(e){}
   setGame(start);
 })();
 

@@ -193,11 +193,11 @@ def etageres(cat):
     corps = "".join(fiche(f, J[f["jeu"]]) for f in cat["fiches"])
     h.append(f'''
   <section class="etagere fiches" data-bloc="fiche" id="fiches" aria-labelledby="et-fiche">
-  <div class="rayon-f pdfs" data-sort data-max="4">{corps}
+  <div class="rayon-f pdfs" data-sort>{corps}
     <p class="empty" data-empty hidden><span class="fr">Pas encore de fiche pour cette recherche.</span><span class="en">No printable matches your search yet.</span></p>
+    <button class="pile pile-f" type="button" hidden><span class="pile-e"></span><span class="pile-b" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
   <div class="planche"><h2 id="et-fiche">{deux("Fiches à imprimer", "Printables")}</h2><p class="sous">{deux("À garder près du plateau", "To keep by the board")}</p></div>
-  <div class="suite" data-suite><h3>{deux("Les autres fiches", "More printables")}</h3><div class="rangs"></div></div>
   </section>
 
   <section class="etagere" data-bloc="autres" data-vue="autres" aria-labelledby="et-autres">

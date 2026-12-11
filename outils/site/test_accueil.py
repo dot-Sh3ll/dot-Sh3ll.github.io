@@ -5,6 +5,7 @@ Depuis la racine du dépôt :  python3 outils/site/test_accueil.py [--captures]
 Lance un petit serveur local, ouvre l'accueil français et anglais sur ordinateur (1280 px) et téléphone (390 px), puis vérifie :
   - aucune erreur JavaScript, aucun défilement horizontal ;
   - sur chaque étagère visible : un livre posé de face, aucun livre qui dépasse de la planche, la pile « Voir les n autres » qui ouvre tout ;
+  - la pile « Voir les n autres fiches » qui ouvre toutes les fiches ; pour chaque catégorie (?cat=…) : sa section seulement ;
   - pour chaque jeu du menu (?jeu=…) : ses livres et ses fiches seulement, « Tous les autres jeux » sans lui ;
   - une recherche sans résultat affiche le message, une recherche « aide » ne garde que des fiches et livres qui contiennent le mot ;
   - chaque lien de livre et de fiche mène à un fichier qui existe.
@@ -102,6 +103,17 @@ async def main():
                 e2 = await pg.evaluate(ETAT)
                 for r in e2["rayons"]:
                     if r["deborde"]: faute(f"{lg} {w} : pile ouverte, étagère {r['bloc']} qui dépasse : {r['deborde']}")
+                    if r["bloc"] == "fiche" and r["n"] != len(cat["fiches"]): faute(f"{lg} {w} : pile des fiches ouverte, {r['n']} fiches visibles sur {len(cat['fiches'])}")
+                # 2 bis. chaque catégorie (?cat=…) : sa section seulement, avec tout son contenu
+                for c in ("tuto", "outil", "guide", "fiche"):
+                    await pg.goto(base + "&cat=" + c); await pg.wait_for_timeout(350)
+                    e = await pg.evaluate(ETAT)
+                    attendus = len(cat["fiches"]) if c == "fiche" else len([x for x in cat["livres"] if x["genre"] == c])
+                    if [r["bloc"] for r in e["rayons"]] != [c]: faute(f"{lg} {w} ?cat={c} : sections visibles {[r['bloc'] for r in e['rayons']]}")
+                    for r in e["rayons"]:
+                        if r["deborde"]: faute(f"{lg} {w} ?cat={c} : étagère qui dépasse : {r['deborde']}")
+                        if w > 760 and not r["pile"] and r["n"] != attendus: faute(f"{lg} {w} ?cat={c} : {r['n']} éléments visibles sur {attendus}")
+                    if e["deb"] > 0: faute(f"{lg} {w} ?cat={c} : défilement horizontal")
                 # 3. chaque jeu filtré
                 for g in cat["jeux"]:
                     await pg.goto(base + "&jeu=" + g); await pg.wait_for_timeout(350)
