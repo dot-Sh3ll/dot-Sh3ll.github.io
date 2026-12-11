@@ -1,15 +1,34 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 10 h 50)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 12 h)
 
-À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent les guides Twilight Struggle et Pax Pamir jusqu'au 11/12/2026).
+À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent le guide Ark Nova et les retouches de l'accueil du 11/12/2026).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
 
-## Fait le 11/12/2026 (matin) : guide de stratégie Ark Nova en ligne (FR, EN), voir `CLAUDE.md`. Restent : lien du 6e texte crédité, entrée « Quoi de neuf » (texte à soumettre), accroche de l'accueil (Paul veut y amener l'axe « guides de stratégie »).
+## État au 11/12/2026, midi : guide Ark Nova en ligne et annoncé, plus rien de prévu
+
+- **Guide de stratégie Ark Nova en ligne (FR, EN)** : 7 chapitres, 15 étapes, quiz de mi-parcours (fin du chapitre 3, 5 questions) et quiz final (8 questions).
+  Synthèse de cinq posts de joueurs (BGG et Reddit) et de l'expérience de Paul ; crédits en bas de page comme Nemesis (texte de Paul). Police Bitter, vert émeraude, code `an`.
+  Noms français tirés du fichier de cartes VF de Paul (`Ark_Nova_Mondes_marins_cartes_stats_FR.ods`, non versé au dépôt). Plan : Claude Doc https://claude.ai/artifact/TvWbL7QFyo3r7BK6ZUNKxr
+  (il annonce 18 étapes, la version en ligne en a 15 : chapitre 5 réduit à une étape « Maîtriser la pause », 3.2 fondu dans 3.1, 4.3 dans 2.2, 6.1 dans 6.2).
+- **Moteur des guides** (Twilight Struggle, Pax Pamir, Ark Nova, copié dans les trois `page.html`) : accepte désormais plusieurs quiz (`quiz:"clé"` sur une étape,
+  `GUIDE.quizzes`) ; seul le quiz final (étape `quiz`) ouvre l'encart de fin.
+- **Accueil** : accroche « Apprenez à jouer *en jouant*. » (tutoriels + guides de stratégie), menu « Tous les jeux » par ordre alphabétique, « Quoi de neuf » sans dates
+  (entrée Ark Nova en tête), plus de date d'ajout sous les cartes (seulement « Mis à jour le … »).
+- **Publications BGG et Reddit d'Ark Nova** rédigées (avec un paragraphe « Why a website and not one big post here? ») : Paul les a postées. Il répond lui-même aux commentaires ;
+  une réponse lui a été proposée le 11/12 pour un commentaire qui relevait l'usage de l'IA (réponse : l'IA aide à construire le site, la stratégie vient de ses parties et des joueurs crédités).
+
+## Points ouverts (11/12/2026)
+
+- Guides : « 1 bonnes réponses sur 5 » au singulier (`q_score` des `i18n` des trois guides, pas d'accord du nombre) : à corriger si Paul le remarque ou le demande.
+- **Fiche A5 du guide Twilight Struggle** : demandée par Paul, pas faite (la dessiner d'abord dans un artefact Design et la lui montrer).
+- Twilight Struggle : orthographe exacte du livret (« Élection », « Instabilité sud-africaine ») et placement soviétique à 9 points au lieu de 6 : questions posées, sans réponse.
+- Pax Pamir : anglais de ma traduction, « East India Company » à confirmer.
+- Prochain jeu : « À venir » dit toujours « Le prochain jeu est en cours de réflexion. » ; rien de décidé.
 
 ## Recette des guides de stratégie (suivie pour Ark Nova)
 
 - Même forme que les guides Twilight Struggle et Pax Pamir (en ligne depuis le 10/12/2026, réorganisés le 11/12) : **pas de tutoriel ni d'aide-mémoire**, un sommaire
-  à gauche (chapitres repliables, étapes numérotées, ✓ des étapes lues, « Étapes lues : n sur t »), Précédent / Étape suivante, **un seul quiz final** (dernier chapitre,
+  à gauche (chapitres repliables, étapes numérotées, ✓ des étapes lues, « Étapes lues : n sur t »), Précédent / Étape suivante, **un quiz final** (et, si Paul le veut, un quiz de mi-parcours comme Ark Nova) (dernier chapitre,
   étape `quiz`, une question à la fois, bilan avec « Revoir « étape » » par erreur, terminé quel que soit le score), encart de fin « Bravo ! Stratégie étudiée 🔥 » dans le
   sommaire sous la barre (type `'fin-guide'` de `commun/soutien.js`, achat Ludum en français seulement). Thème sombre par défaut, bouton ◐.
 - **Recette suivie pour Pax Pamir, à refaire pour Ark Nova** :
