@@ -144,6 +144,10 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 /*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d8b4e8; --bleu-soft:#2a1d31; --rouge-soft:#2b1a33; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=8c97ac5c">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -156,10 +160,6 @@ body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=8c97ac5c">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -183,7 +183,7 @@ try{new MutationObserver(maj).observe(d,{attributes:true,attributeFilter:['data-
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#theme,#lrmp-theme'))setTimeout(maj,0)},true);
 document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})();</script>
 <header class="apphead"><div class="in">
-<a class="lrmp-retour" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Retour à l'étagère</a><span class="lrmp-genre">Guide de stratégie</span>
+<span class="lrmp-genre">Guide de stratégie</span>
   <p class="title">Pax Pamir<small>Guide de stratégie</small></p>
   <button type="button" class="themebtn" id="theme" aria-label="Changer de thème">◐</button>
 </div></header>
@@ -482,7 +482,6 @@ if(C&&box){
 })();
 </script>
 <footer class="lrmp-pied">
-<a href="../">← Retour à l'étagère</a>
 <a href="../?app=Pax%20Pamir#avis">💌 Signaler un problème</a>
 <a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Cet outil vous a plu ? Offrez-moi un café ❤️</a>
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>

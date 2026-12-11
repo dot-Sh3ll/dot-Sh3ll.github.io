@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pied de page du site sur les pages d'une appli : retour à l'accueil, « Signaler un problème » (ouvre le formulaire
+"""Pied de page du site sur les pages d'une appli : « Signaler un problème » (ouvre le formulaire
 « Votre avis » de l'accueil avec le jeu déjà choisi), Ko-fi, mention « création de fan ».
 
 usage (depuis la racine du dépôt) :
@@ -16,9 +16,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from langs import available, page_file
 
 T = {
-    "fr": ("← Retour à l'étagère", "💌 Signaler un problème", "Cet outil vous a plu ? Offrez-moi un café ❤️",
+    "fr": ("💌 Signaler un problème", "Cet outil vous a plu ? Offrez-moi un café ❤️",
            "Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu."),
-    "en": ("← Back to the shelf", "💌 Report a problem", "Enjoyed this tool? Buy me a coffee ❤️",
+    "en": ("💌 Report a problem", "Enjoyed this tool? Buy me a coffee ❤️",
            "Unofficial, free fan-made tool, not affiliated with the game's publisher."),
 }
 SAUVE = {
@@ -39,10 +39,9 @@ def ligne_sauvegarde(code, racine="../"):
 
 
 def footer(code, game):
-    back, report, kofi, fan = T.get(code, T["en"])
+    report, kofi, fan = T.get(code, T["en"])
     # styles : .lrmp-pied dans commun/composants.css
     return ('<footer class="lrmp-pied">\n'
-            f'<a href="../">{back}</a>\n'
             f'<a href="../?app={quote(game)}#avis">{report}</a>\n'
             f'<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">{kofi}</a>\n'
             + ligne_sauvegarde(code) +

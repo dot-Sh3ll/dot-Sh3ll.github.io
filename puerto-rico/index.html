@@ -448,6 +448,10 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 /*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#4fc0b8; --accent-ink:#0b1a19; --terra:#e58a5f; --terra-soft:#3a241a; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --sugar:#e9e4d8; --cof:#4a3a2e; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=8c97ac5c">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -460,10 +464,6 @@ body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;b
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=8c97ac5c">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -487,7 +487,7 @@ try{new MutationObserver(maj).observe(d,{attributes:true,attributeFilter:['data-
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#theme,#lrmp-theme'))setTimeout(maj,0)},true);
 document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})();</script>
 <header class="apphead"><div class="in">
-<a class="lrmp-retour" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Retour à l'étagère</a><span class="lrmp-genre">Tutoriel</span>
+<span class="lrmp-genre">Tutoriel</span>
   <p class="title">Puerto Rico 1897</p>
   <div class="lrmp-onglets" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">Apprendre</button>
@@ -2240,7 +2240,6 @@ window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
 <script src="../commun/soutien.js?v=e0b9fa14f9" defer></script>
 <footer class="page small muted" style="padding-top:0">Aide de jeu de fan, gratuite et non officielle, sans lien avec Ravensburger ni alea. Puerto Rico 1897 © Andreas Seyfarth / Ravensburger. Règles résumées d'après le livret de règles français.</footer>
 <footer class="lrmp-pied">
-<a href="../">← Retour à l'étagère</a>
 <a href="../?app=Puerto%20Rico#avis">💌 Signaler un problème</a>
 <a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Cet outil vous a plu ? Offrez-moi un café ❤️</a>
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>

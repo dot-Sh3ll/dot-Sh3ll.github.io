@@ -117,20 +117,19 @@ s = re.sub(r'\n?<script id="theme-libelle">.*?</script>', '', s, flags=re.S)
 s = re.sub(r"(<body[^>]*>)\n?", lambda m: m.group(1) + "\n" + bar, s, count=1)
 
 # Direction « L'étagère » (11/12/2026) : les applis converties reçoivent la classe « livre » sur <body> (styles : section
-# « livre » de commun/composants.css) et, dans leur couverture (.apphead), le retour à l'étagère et leur genre.
+# « livre » de commun/composants.css) et, dans leur couverture (.apphead), leur genre.
 LIVRE = {"brass-birmingham": "tuto", "spirit-island": "tuto", "nemesis": "tuto", "puerto-rico": "tuto",
          "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil", "imperium": "tuto", "mage-knight": "tuto"}
-GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide de stratégie", "outil": "Outils", "retour": "Retour à l'étagère"},
-          "en": {"tuto": "Tutorial", "guide": "Strategy guide", "outil": "Tools", "retour": "Back to the shelf"}}
+GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide de stratégie", "outil": "Outils"},
+          "en": {"tuto": "Tutorial", "guide": "Strategy guide", "outil": "Tools"}}
 dossier = os.path.basename(os.path.dirname(os.path.abspath(path)))
-s = re.sub(r'<a class="lrmp-retour".*?</a><span class="lrmp-genre">.*?</span>\n?', '', s, flags=re.S)
+s = re.sub(r'(?:<a class="lrmp-retour".*?</a>)?<span class="lrmp-genre">.*?</span>\n?', '', s, flags=re.S)
 if dossier in LIVRE:
     G = GENRES.get(mode, GENRES["en"])
     if not re.search(r'<body[^>]*class="[^"]*livre', s):
         s = re.sub(r"<body(\s[^>]*)?>", lambda m: '<body class="livre"' + (m.group(1) or "") + ">", s, count=1)
-    meta = ('<a class="lrmp-retour" href="%s"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>%s</a><span class="lrmp-genre">%s</span>\n'
-            % ("../", G["retour"], G[LIVRE[dossier]]))
+    # plus de lien « Retour à l'étagère » : le logo de la barre ramène à l'accueil (demande de Paul, 11/12/2026)
+    meta = '<span class="lrmp-genre">%s</span>\n' % G[LIVRE[dossier]]
     s = re.sub(r'(<header class="apphead"><div class="in">\n?)', lambda m: m.group(1) + meta, s, count=1)
 open(path, "w", encoding="utf-8").write(s)
 print("ok", mode, path)
