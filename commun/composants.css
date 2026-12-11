@@ -416,3 +416,64 @@ body.livre .lab button:not([class]):not(:disabled):hover{border-color:var(--da-j
 body.livre .sc .out{margin:10px 0 4px;padding:10px 14px;border-radius:4px;border:0;border-left:5px solid currentColor}
 body.livre .sc .out.ok,body.livre .sc .out.good{background:#c6efd6;color:#14532f}
 body.livre .sc .out.bad,body.livre .sc .out.warn{background:#f6cfc8;color:#7d2416}
+
+/* ---------- quiz et mini-jeux dans la direction « L'étagère » (11/12/2026, 17 h 42, demande de Paul) ----------
+   Chaque panneau d'exercice est un tapis de jeu : feutre à fin grain, couture crème à quelques pixels du bord, ombre portée.
+   Son titre devient une étiquette crème en Barlow Condensed, posée de travers à cheval sur le bord, comme les titres des planches de l'accueil.
+   Les dessins posés dessus ont un cadre en pointillés crème. */
+body.livre :is(.rappel,.lab,.quiz,.q:not(.rap):not(:is(.rappel,.lab,.quiz,.panel,.q) .q)),body.livre .app-tuto .coursemain .panel:is(.rappel,:has(>.q)){
+  position:relative;border:0;border-radius:8px;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px);background-size:5px 5px;
+  box-shadow:inset 0 0 0 6px var(--bg-tapis,rgba(0,0,0,0)),inset 0 0 0 7.5px rgba(242,239,230,.22),0 12px 22px -14px rgba(0,0,0,.7)}
+body.livre :is(.rappel,.lab,.quiz,.q){--bg-tapis:#173831}
+body.livre .q:has(> .q){background-image:none;box-shadow:none}
+/* l'étiquette */
+body.livre .rappel>.rappel-t,body.livre .lab>h3,body.livre .quiz>h2,body.livre .app-tuto .coursemain .panel:is(.rappel,:has(>.q))>h2{
+  display:table;margin:-30px 0 14px -6px;padding:5px 14px 6px;border-radius:2px;background:var(--papier);color:var(--da-encre);
+  font:700 19px/1.15 var(--cond);letter-spacing:.01em;text-transform:none;transform:rotate(-1.2deg);box-shadow:0 4px 8px -4px rgba(0,0,0,.55)}
+body.livre .rappel>.rappel-t{margin-bottom:10px}
+body.livre :is(.rappel,.lab,.quiz){margin-top:34px}
+body.livre .app-tuto .coursemain .panel:is(.rappel,:has(>.q)){margin-top:30px}
+/* les dessins posés sur le tapis */
+body.livre :is(.lab,.sc,.mjz) .fig,body.livre .sc .planfig{border:1px dashed rgba(242,239,230,.24);border-radius:6px;background-color:rgba(0,0,0,.12)}
+@media (max-width:640px){
+  body.livre .rappel>.rappel-t,body.livre .lab>h3,body.livre .quiz>h2,body.livre .app-tuto .coursemain .panel:is(.rappel,:has(>.q))>h2{font-size:17.5px;margin-left:-4px}
+}
+
+/* ---------- outils dans la direction « L'étagère » (11/12/2026, 17 h 42, demande de Paul) ----------
+   Solo d'Imperium, S'entraîner et Compagnon de partie de Mage Knight, Salles de Nemesis (et fiches des bâtiments de Puerto Rico).
+   Panneaux = tapis cousu (couture en pointillés à 7 px du bord, qui suit la couleur du texte : crème sur le tapis, encre sur le papier),
+   titres = étiquettes crème en Barlow Condensed, choix retenu = filet jaune, action principale = bouton jaune,
+   sous-onglets et filtres = étiquettes posées sur une planche de bois, fiches = cartes bristol. */
+body.livre :is(#tab-solo .panel,#app-comp .panel,#app-tuto .courselay.free .panel){position:relative;border:0;border-radius:8px;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px);background-size:5px 5px;
+  outline:1.5px dashed color-mix(in srgb,currentColor 22%,transparent);outline-offset:-7px;box-shadow:0 12px 22px -14px rgba(0,0,0,.7)}
+body.livre #tab-solo{border:0}
+body.livre #tab-solo #prompt,body.livre #tab-solo #prompt:focus,body.livre #tab-solo #prompt:focus-within{border:1.5px dashed color-mix(in srgb,currentColor 30%,transparent)!important;background:rgba(0,0,0,.1);box-shadow:none!important;outline:0}
+/* titres en étiquettes */
+body.livre :is(#tab-solo .panel>h2,#app-comp .panel>h2,#app-comp .panel>.row.between>h2,#app-tuto .courselay.free .panel>h2){
+  display:table;width:max-content;max-width:100%;margin:0 0 14px;padding:5px 14px 6px;border:0;border-radius:2px;background:var(--papier);color:var(--da-encre);
+  font:700 20px/1.15 var(--cond);letter-spacing:.01em;text-transform:none;font-variant:normal;transform:rotate(-1.2deg);box-shadow:0 4px 8px -4px rgba(0,0,0,.55)}
+body.livre #tab-solo #hd{font:700 18px/1.2 var(--cond);letter-spacing:.02em;text-transform:none;font-variant:normal;color:var(--da-jaune)}
+body.livre :is(#app-comp .sub,#app-tuto .courselay.free .sub,#app-tuto .courselay.free .step,#tab-solo .panel>h3){font:700 16.5px/1.2 var(--cond);letter-spacing:.02em;text-transform:none}
+/* choix retenu : filet jaune */
+body.livre #tab-solo button.sel,body.livre #app-comp :is(.row,.pick)>button.on{border-color:var(--da-jaune);box-shadow:inset 0 0 0 1px var(--da-jaune);background:rgba(255,190,4,.13);color:inherit}
+/* action principale : jaune */
+body.livre #tab-solo button.pri,body.livre #app-comp button.primary,body.livre #app-tuto .courselay.free button.primary{background:var(--da-jaune);border-color:var(--da-jaune);color:#000;font-weight:700}
+body.livre :is(#tab-solo button.pri,#app-comp button.primary,#app-tuto .courselay.free button.primary):hover{background:#ffcf3d;border-color:#ffcf3d;color:#000}
+body.livre #app-comp button.primary.big{font:700 22px/1.1 var(--cond);border-radius:6px}
+/* sous-onglets et filtres : étiquettes sur une planche */
+body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg){display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:7px 14px;border:0;border-top:8px solid #dcbd92;border-radius:0;background:#b98f5c;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+body.livre :is(#sallespage,#aide) .seg{display:inline-flex}
+body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg)>button{min-height:34px;padding:4px 12px;border:0;border-radius:2px;background:transparent;color:#24170a;font:700 17.5px/1 var(--cond);letter-spacing:0;box-shadow:none}
+body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg)>button:hover{background:rgba(255,253,246,.25);color:#24170a}
+body.livre :is(#app-comp #tabs>button.on,#sallespage .seg>button.sel,#aide .seg>button.sel){background:var(--papier);color:var(--da-encre);transform:rotate(-1.2deg);box-shadow:0 3px 6px -3px rgba(0,0,0,.5)}
+/* fiches des salles et des bâtiments : cartes bristol */
+body.livre :is(.rcard,.bcard){border-radius:3px;border-left:0;border-right:0;border-bottom:0;box-shadow:0 10px 16px -12px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,currentColor 12%,transparent)}
+body.livre :is(.rcard,.bcard):nth-child(3n+1){transform:rotate(-.35deg)}
+body.livre :is(.rcard,.bcard):nth-child(3n+2){transform:rotate(.3deg)}
+body.livre :is(.rcard,.bcard) :is(.nm,.hd b,.hd .nm){font-family:var(--cond);font-size:19px;font-weight:700}
+@media (max-width:640px){
+  body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg){padding:6px 8px}
+  body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg)>button{padding:4px 8px;font-size:16px}
+}
