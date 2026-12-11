@@ -1,4 +1,6 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 17 h 10, complétée à 19 h 15)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 17 h 10, complétée à 20 h 30)
+
+**État au 11/12/2026, 20 h 30 : aucun chantier en cours.** Fait ce soir (détail à la fin de `CLAUDE.md`) : guide Brass abandonné, Aeon's End réduit aux six mises en place officielles nommées, livres de l'accueil (survol, toucher sur téléphone), contrastes en cours de jeu audités et corrigés (`outils/site/contraste_jeu.py`). À proposer si Paul cherche quoi faire : un tutoriel pour un nouveau jeu (Greenwood demande le livret VF), ou un guide pour un jeu déjà sur le site après avoir regardé ce qui existe.
 
 À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent la nouvelle direction « L'étagère » dans les dix applis).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
@@ -59,10 +61,10 @@ avec une majuscule. Pas de statistiques non vérifiables (Paul a retiré « Ce q
 
 ## Reste à faire (rien n'est demandé ; à proposer seulement si Paul cherche quoi faire)
 
-1. **Contrastes non couverts par l'audit** (Paul : « pas grave pour l'instant ») : simulateurs et mini-jeux en cours de partie, états remplis d'Aeon's End, solo d'Imperium après le départ.
+1. **Contrastes en cours de jeu : faits le 11/12/2026** (outil `contraste_jeu.py`, voir `CLAUDE.md`).
    Le bouton « Annuler » désactivé du compagnon de Mage Knight est pâle exprès.
 2. **Vers le 24/12/2026** : relire les clics GoatCounter d'achat (`clic-achat-sommaire-…`, `-fin-…`, `-epreuve-…`, `-fin-guide-…`) et proposer l'emplacement à garder ; relire la couverture Search Console.
-3. **Anciennes fiches au gabarit** : Mage Knight FR (PDF d'images, 4 Mo), Imperium (bleu au lieu du corail), Puerto Rico (polices). À lui demander avant.
+3. **Anciennes fiches au gabarit : rien à faire** (vérifié le 11/12/2026, les trois sont déjà au gabarit, la note était périmée).
 4. **Prochain jeu** : pas encore choisi (« À venir » : « Le prochain jeu est en cours de réflexion. »). Recette d'un tutoriel : `CLAUDE.md`, « Ajouter un jeu » ; d'un guide : plus bas.
 5. Petits points restés sans réponse (à ne relancer que s'il revient sur le jeu) : Brass « parfois deux » industries par case, coûts du tour montré, voisinages du plan ;
    Spirit Island, deux simplifications du mini-jeu 5.6 ; Spirit Island en vrai français le jour d'une boîte VF (9 photos listées dans `CLAUDE.md`).

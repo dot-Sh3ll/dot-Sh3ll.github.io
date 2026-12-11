@@ -548,7 +548,9 @@ body.livre :is(.cj.k-muted,.cj.lent,.cj.rapide)>.cj-n,body:has(#tab-solo).livre 
 /* contrastes en cours de jeu (audit du 11/12/2026, outils/site/contraste_jeu.py) : nom blanc sur les bandeaux foncés du thème clair (pouvoir inné, carte Peur),
    et carte défaussée ou non jouée encore lisible (nom foncé sur le bandeau pâle, carte moins effacée) */
 body.livre .cj.k-x>.cj-n{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-html:not(.lrmp-fond-sombre) body.livre :is(.cj.innee,.cj.peur,.cj.k-ren)>.cj-n{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* trois bandeaux à couleur fixe et nom blanc : leur couleur de page changeait selon que la carte est sur le papier ou sur le tapis, et le nom devenait illisible sur l'une des deux */
+body.livre .cj.innee{border-top-color:#9a4f1c}body.livre .cj.peur{border-top-color:#247768}body.livre .cj.k-ren{border-top-color:#7d4aa3}
+body.livre :is(.cj.innee,.cj.peur,.cj.k-ren)>.cj-n{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 body.livre .cj.x{opacity:.62}
 body.livre .cj.x[class]>.cj-n{color:#2d2b24;text-shadow:none}
 /* Mage Knight, mini-jeux et S'entraîner : cartes crème, nom dans le bandeau */

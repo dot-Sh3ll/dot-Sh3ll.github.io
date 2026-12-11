@@ -12,6 +12,8 @@ main>header h1{padding-right:48px}
 :root[data-theme="light"] body.livre select,:root[data-theme="light"] body.livre input[type=text],:root[data-theme="light"] body.livre input[type=date]{box-shadow:inset 0 0 0 1px var(--line);background:#fffdf6}
 :root[data-theme="light"] body.livre .dist span,:root[data-theme="light"] body.livre .mode{border-color:#b9ae95}
 :root[data-theme="light"] body.livre .dist input:checked+span,:root[data-theme="light"] body.livre .mode[aria-pressed="true"]{background:#173831;border-color:#173831;color:#f2efe6}
+/* mise en place cochée, thème clair : ses lignes gardent le fond vert de la carte (elles restaient crème, signalé par Paul le 11/12/2026) */
+:root[data-theme="light"] body.livre .dist input:checked+span i{background:none;color:#f2efe6}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .t{color:#f2efe6}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .d{color:#c9d4cd}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .k{color:#ffbe04}

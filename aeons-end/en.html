@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .dist input:checked+span i{color:var(--gold)}
 .dist label.setup-l{flex:1 1 290px;max-width:340px;align-self:stretch}
 .dist span.setup{border-radius:12px;padding:9px 13px;display:flex;flex-direction:column;gap:3px;height:100%}
-.dist span.setup b{font-weight:600;margin-bottom:2px}
+.dist span.setup b{font-weight:600;margin-bottom:4px;padding-bottom:5px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 .dist span.setup b small{font-weight:400;font-size:12.5px;opacity:.8;margin-left:6px;font-variant-numeric:tabular-nums}
 .dist span.setup i{display:block;font-size:13px}
 .dist span.setup em{font-style:normal;display:inline-block;min-width:64px;opacity:.85}
@@ -359,6 +359,7 @@ body.livre .hunt .chip.lost{border-color:#e2705a;color:#f6b7a8}
   body.livre #ask .dist label.setup-l{flex:1 1 100%;max-width:none}
   body.livre #ask .dist span.setup{padding:6px 8px;font-size:12px;line-height:1.3;gap:0}
   body.livre #ask .dist span.setup b{font-size:13px}
+  body.livre #ask .dist span.setup b{margin-bottom:3px;padding-bottom:3px}
   body.livre #ask .modes{grid-template-columns:minmax(0,1fr);gap:9px}
   body.livre #ask .mode{padding:11px 13px}
   body.livre #ask .mode .d{font-size:13.5px}
@@ -394,6 +395,8 @@ main>header h1{padding-right:48px}
 :root[data-theme="light"] body.livre select,:root[data-theme="light"] body.livre input[type=text],:root[data-theme="light"] body.livre input[type=date]{box-shadow:inset 0 0 0 1px var(--line);background:#fffdf6}
 :root[data-theme="light"] body.livre .dist span,:root[data-theme="light"] body.livre .mode{border-color:#b9ae95}
 :root[data-theme="light"] body.livre .dist input:checked+span,:root[data-theme="light"] body.livre .mode[aria-pressed="true"]{background:#173831;border-color:#173831;color:#f2efe6}
+/* mise en place cochée, thème clair : ses lignes gardent le fond vert de la carte (elles restaient crème, signalé par Paul le 11/12/2026) */
+:root[data-theme="light"] body.livre .dist input:checked+span i{background:none;color:#f2efe6}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .t{color:#f2efe6}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .d{color:#c9d4cd}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .k{color:#ffbe04}
@@ -428,7 +431,7 @@ main>header h1{padding-right:48px}
 <!--/theme-->
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=cd115ccb">
+<link rel="stylesheet" href="../commun/composants.css?v=63200716">
 <!--/commun-->
 <style id="sitehead-css-ae">
 body:not(.livre) main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
