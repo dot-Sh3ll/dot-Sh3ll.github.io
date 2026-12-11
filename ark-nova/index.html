@@ -258,6 +258,12 @@ const GUIDE = {
      "id": "mecenes",
      "t": "Les mécènes : moteur ou piège ?",
      "html": "<p>Un mécène peut rapporter de l'argent, des cartes, des bâtiments qui ouvrent votre plateau, de l'Attrait et de la Conservation tout de suite ou en fin de partie. Mais un mécène mal choisi peut ne rien rapporter du tout.</p>\n<div class=\"encadre\"><b>Deux écoles</b><p><b>Les mécènes sont la meilleure action</b> : jamais bloquée, contrairement aux autres (il faut de l'argent pour construire, des enclos pour les animaux, des bénévoles pour l'Association). Améliorée, elle permet souvent de jouer deux mécènes pas chers d'un coup, presque un tour en plus !</p><p><b>On les surestime</b> : deux ou trois par partie suffisent souvent, et l'on peut gagner presque sans eux.</p></div>\n<p>Le terrain commun est simple : jouez un mécène qui rapporte des points ou qui fait tourner votre moteur <b>maintenant</b>. S'il ne fait ni l'un ni l'autre, jouez Mécènes pour de l'argent, sans hésiter. Jouer un mécène inutile pour ne pas défausser une carte à la pause, c'est un tour perdu.</p>\n<p>Les mécènes deviennent indispensables si vous visez une carte Décompte final liée aux mécènes ou à la recherche, ou si vous voulez remplir votre plateau grâce à leurs bâtiments.</p>"
+    },
+    {
+     "id": "quiz-mi",
+     "t": "Quiz de mi-parcours",
+     "quiz": "mi",
+     "html": "<p>Cinq situations pour vérifier ce que vous avez retenu des trois premiers chapitres. Quel que soit votre score, vous pourrez continuer, et chaque erreur vous renverra vers l'étape à relire !</p><div class=\"quizbox\"></div>"
     }
    ]
   },
@@ -408,7 +414,61 @@ const GUIDE = {
    "x": "Quand vous menez, chaque tour de plus laisse l'adversaire revenir. Fermez !",
    "e": "preparer-fin"
   }
- ]
+ ],
+ "quizzes": {
+  "mi": [
+   {
+    "q": "Début de partie, vous avez 12 crédits et rien de cher en vue. Que faites-vous ?",
+    "o": [
+     "Je les dépense pour gagner de l'Attrait tout de suite.",
+     "J'économise pour un gros animal.",
+     "Je construis des enclos pour plus tard."
+    ],
+    "x": "L'Attrait gagné tôt se rembourse en revenus à chaque pause.",
+    "e": "economie"
+   },
+   {
+    "q": "Quel repère viser avant la première pause ?",
+    "o": [
+     "5 d'Attrait, soit 10 de revenu.",
+     "15 d'Attrait.",
+     "2 points de Conservation."
+    ],
+    "x": "Puis 15 d'Attrait au plus vite.",
+    "e": "economie"
+   },
+   {
+    "q": "Pour vos premières actions Association, quel enchaînement est le plus courant ?",
+    "o": [
+     "Partenaire, projet, partenaire.",
+     "Université, université, projet.",
+     "Réputation, partenaire, projet."
+    ],
+    "x": "Le deuxième partenaire donne une amélioration d'action, le troisième vient une fois Association améliorée.",
+    "e": "partenaires"
+   },
+   {
+    "q": "Sur quelle action tout le monde est-il d'accord ?",
+    "o": [
+     "Association s'améliore en dernier.",
+     "Mécènes s'améliore en premier.",
+     "Il faut améliorer les quatre actions."
+    ],
+    "x": "Elle sert surtout en milieu et fin de partie, quand bénévoles et jetons X permettent de soutenir un projet et de faire autre chose dans la même action.",
+    "e": "ameliorer"
+   },
+   {
+    "q": "Vous voulez une carte de la rivière et vous pouvez la payer. Que faites-vous ?",
+    "o": [
+     "Je la joue directement depuis la rivière.",
+     "Je prends l'action Cartes pour l'avoir en main.",
+     "Je pioche plutôt dans le paquet."
+    ],
+    "x": "Le temps vaut plus que l'argent : vous économisez une action.",
+    "e": "cartes"
+   }
+  ]
+ }
 };
 </script>
 <script src="../commun/soutien.js?v=4c65940998" defer></script>
@@ -420,7 +480,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSO
           set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s);
 const T={prec:"Précédent",suiv:"Étape suivante",chap:"Chapitre {c} sur {t} · {titre} · étape {e} sur {n}",lues:"Étapes lues : {n} sur {t}",voir:"Afficher le sommaire",cacher:"Masquer le sommaire",
-  qn:"Question {n} sur {t}",qsuiv:"Question suivante",qbilan:"Voir le bilan",bon:"Bonne réponse !",faux:"Pas tout à fait.",score:"{n} bonnes réponses sur {t}",tout:"Sans faute, bravo ! Le guide est terminé, à vous de jouer !",fin:"Le guide est terminé ! Chaque lien ci-dessous vous ramène à l'étape à relire.",revoir:"Revoir « {e} »",refaire:"Refaire le quiz",
+  qn:"Question {n} sur {t}",qsuiv:"Question suivante",qbilan:"Voir le bilan",bon:"Bonne réponse !",faux:"Pas tout à fait.",score:"{n} bonnes réponses sur {t}",tout:"Sans faute, bravo ! Le guide est terminé, à vous de jouer !",fin:"Le guide est terminé ! Chaque lien ci-dessous vous ramène à l'étape à relire.",toutMi:"Sans faute, bravo ! Vous pouvez continuer le guide.",finMi:"Chaque lien ci-dessous vous ramène à l'étape à relire. Vous pouvez aussi continuer le guide !",revoir:"Revoir « {e} »",refaire:"Refaire le quiz",
   theme:{dark:"Thème sombre",light:"Thème clair"}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* étapes à plat : {id, t, html, b (chapitre), i (rang dans le chapitre)} */
@@ -460,36 +520,39 @@ $("#guide").innerHTML=CH.map((e,k)=>{const c=GUIDE.chap[e.b];
 $("#guide").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b&&b.dataset.go)voir(b.dataset.go,true)});
 function voir(id,haut){
   id=cible(id)||CH[0].id;const e=CH[IDX(id)];
-  ST.cur=id;if(id!=="quiz"&&!ST.lues.includes(id))ST.lues.push(id);save();
+  ST.cur=id;if(!QZ(id).length&&!ST.lues.includes(id))ST.lues.push(id);save();
   OUV.clear();OUV.add(e.b);
   document.querySelectorAll(".etape").forEach(s=>s.classList.toggle("on",s.id==="e-"+id));
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
-  toc();if(id==="quiz")quiz();
+  toc();if(QZ(id).length)quiz(id);
   if(haut)window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ST.cur)voir(h,true)});
-/* quiz final : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score */
-const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
+/* quiz : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score.
+   Étape « quiz » = quiz final (GUIDE.quiz, ouvre l'encart de fin) ; une étape qui porte quiz:"clé" = quiz de mi-parcours (GUIDE.quizzes[clé], Ark Nova, 11/12/2026). */
+const QZ=id=>{if(id==="quiz")return GUIDE.quiz||[];const e=CH[IDX(id)];return e&&e.quiz&&GUIDE.quizzes?GUIDE.quizzes[e.quiz]||[]:[]};
+const QSS={};
 function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
-function quiz(){
-  const box=$("#quiz");if(!box)return;
+function quiz(id){
+  const box=document.querySelector("#e-"+id+" .quizbox");if(!box)return;
+  const Q=QZ(id),fin=id==="quiz",QS=QSS[id]||(QSS[id]={i:0,rep:[]});
   if(QS.i>=Q.length){
     const n=QS.rep.filter(Boolean).length;
-    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
+    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${fin?(n===Q.length?T.tout:T.fin):(n===Q.length?T.toutMi:T.finMi)}</p>
     <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
-    <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
-    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
-    $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
+    <div class="act"><button type="button" class="qre">${T.refaire}</button></div>`;
+    if(!ST.lues.includes(id))ST.lues.push(id);if(fin)ST.quiz={n,t:Q.length};else(ST.qz||(ST.qz={}))[id]={n,t:Q.length};save();toc();
+    box.querySelector(".qre").onclick=()=>{QSS[id]={i:0,rep:[]};quiz(id)};return;
   }
   const q=Q[QS.i],o=opts(q,QS.i);
   box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
-  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;
+  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div class="qwhy"></div>`;
   box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
     const j=+b.dataset.j,ok=o[j].ok;QS.rep[QS.i]=ok;
     box.querySelectorAll(".opts button").forEach((c,k)=>{c.disabled=true;if(o[k].ok)c.classList.add("right");else if(k===j)c.classList.add("wrong")});
-    $("#qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
-    <div class="act"><button type="button" class="pri" id="qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
-    $("#qnext").onclick=()=>{QS.i++;quiz()};
+    box.querySelector(".qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
+    <div class="act"><button type="button" class="pri qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
+    box.querySelector(".qnext").onclick=()=>{QS.i++;quiz(id)};
   });
 }
 /* départ */

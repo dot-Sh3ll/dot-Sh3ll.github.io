@@ -22,5 +22,7 @@
  "q_tout": "Sans faute, bravo ! Le guide est terminé, à vous de jouer !",
  "q_fin": "Le guide est terminé ! Chaque lien ci-dessous vous ramène à l'étape à relire.",
  "q_revoir": "Revoir « {e} »",
- "q_refaire": "Refaire le quiz"
+ "q_refaire": "Refaire le quiz",
+ "q_tout_mi": "Sans faute, bravo ! Vous pouvez continuer le guide.",
+ "q_fin_mi": "Chaque lien ci-dessous vous ramène à l'étape à relire. Vous pouvez aussi continuer le guide !"
 }

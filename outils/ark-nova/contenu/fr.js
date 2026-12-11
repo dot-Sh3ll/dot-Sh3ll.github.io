@@ -64,6 +64,12 @@ const GUIDE = {
      "id": "mecenes",
      "t": "Les mécènes : moteur ou piège ?",
      "html": "<p>Un mécène peut rapporter de l'argent, des cartes, des bâtiments qui ouvrent votre plateau, de l'Attrait et de la Conservation tout de suite ou en fin de partie. Mais un mécène mal choisi peut ne rien rapporter du tout.</p>\n<div class=\"encadre\"><b>Deux écoles</b><p><b>Les mécènes sont la meilleure action</b> : jamais bloquée, contrairement aux autres (il faut de l'argent pour construire, des enclos pour les animaux, des bénévoles pour l'Association). Améliorée, elle permet souvent de jouer deux mécènes pas chers d'un coup, presque un tour en plus !</p><p><b>On les surestime</b> : deux ou trois par partie suffisent souvent, et l'on peut gagner presque sans eux.</p></div>\n<p>Le terrain commun est simple : jouez un mécène qui rapporte des points ou qui fait tourner votre moteur <b>maintenant</b>. S'il ne fait ni l'un ni l'autre, jouez Mécènes pour de l'argent, sans hésiter. Jouer un mécène inutile pour ne pas défausser une carte à la pause, c'est un tour perdu.</p>\n<p>Les mécènes deviennent indispensables si vous visez une carte Décompte final liée aux mécènes ou à la recherche, ou si vous voulez remplir votre plateau grâce à leurs bâtiments.</p>"
+    },
+    {
+     "id": "quiz-mi",
+     "t": "Quiz de mi-parcours",
+     "quiz": "mi",
+     "html": "<p>Cinq situations pour vérifier ce que vous avez retenu des trois premiers chapitres. Quel que soit votre score, vous pourrez continuer, et chaque erreur vous renverra vers l'étape à relire !</p><div class=\"quizbox\"></div>"
     }
    ]
   },
@@ -214,5 +220,59 @@ const GUIDE = {
    "x": "Quand vous menez, chaque tour de plus laisse l'adversaire revenir. Fermez !",
    "e": "preparer-fin"
   }
- ]
+ ],
+ "quizzes": {
+  "mi": [
+   {
+    "q": "Début de partie, vous avez 12 crédits et rien de cher en vue. Que faites-vous ?",
+    "o": [
+     "Je les dépense pour gagner de l'Attrait tout de suite.",
+     "J'économise pour un gros animal.",
+     "Je construis des enclos pour plus tard."
+    ],
+    "x": "L'Attrait gagné tôt se rembourse en revenus à chaque pause.",
+    "e": "economie"
+   },
+   {
+    "q": "Quel repère viser avant la première pause ?",
+    "o": [
+     "5 d'Attrait, soit 10 de revenu.",
+     "15 d'Attrait.",
+     "2 points de Conservation."
+    ],
+    "x": "Puis 15 d'Attrait au plus vite.",
+    "e": "economie"
+   },
+   {
+    "q": "Pour vos premières actions Association, quel enchaînement est le plus courant ?",
+    "o": [
+     "Partenaire, projet, partenaire.",
+     "Université, université, projet.",
+     "Réputation, partenaire, projet."
+    ],
+    "x": "Le deuxième partenaire donne une amélioration d'action, le troisième vient une fois Association améliorée.",
+    "e": "partenaires"
+   },
+   {
+    "q": "Sur quelle action tout le monde est-il d'accord ?",
+    "o": [
+     "Association s'améliore en dernier.",
+     "Mécènes s'améliore en premier.",
+     "Il faut améliorer les quatre actions."
+    ],
+    "x": "Elle sert surtout en milieu et fin de partie, quand bénévoles et jetons X permettent de soutenir un projet et de faire autre chose dans la même action.",
+    "e": "ameliorer"
+   },
+   {
+    "q": "Vous voulez une carte de la rivière et vous pouvez la payer. Que faites-vous ?",
+    "o": [
+     "Je la joue directement depuis la rivière.",
+     "Je prends l'action Cartes pour l'avoir en main.",
+     "Je pioche plutôt dans le paquet."
+    ],
+    "x": "Le temps vaut plus que l'argent : vous économisez une action.",
+    "e": "cartes"
+   }
+  ]
+ }
 };

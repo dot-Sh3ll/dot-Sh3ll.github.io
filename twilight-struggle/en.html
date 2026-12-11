@@ -141,7 +141,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 @media print{.apphead,nav.toc,.pager{display:none}}
 </style>
 <!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
 <link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
 <!--/commun-->
 <!--pwa-->
@@ -361,7 +361,7 @@ const GUIDE = {
  }
 };
 </script>
-<script src="../commun/soutien.js?v=17226bff12" defer></script>
+<script src="../commun/soutien.js?v=4c65940998" defer></script>
 <script>
 (function(){
 "use strict";
@@ -370,7 +370,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSO
           set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s);
 const T={prec:"Previous",suiv:"Next step",chap:"Chapter {c} of {t} · {titre} · step {e} of {n}",lues:"Steps read: {n} of {t}",voir:"Show contents",cacher:"Hide contents",
-  qn:"Question {n} of {t}",qsuiv:"Next question",qbilan:"See the results",bon:"Correct!",faux:"Not quite.",score:"{n} correct answers out of {t}",tout:"Perfect score, well done! The guide is complete, now go and play!",fin:"The guide is complete! Each link below takes you back to the step to read again.",revoir:"Review “{e}”",refaire:"Retake the quiz",
+  qn:"Question {n} of {t}",qsuiv:"Next question",qbilan:"See the results",bon:"Correct!",faux:"Not quite.",score:"{n} correct answers out of {t}",tout:"Perfect score, well done! The guide is complete, now go and play!",fin:"The guide is complete! Each link below takes you back to the step to read again.",toutMi:"Perfect score, well done! You can carry on with the guide.",finMi:"Each link below takes you back to the step to read again. You can also carry on with the guide!",revoir:"Review “{e}”",refaire:"Retake the quiz",
   theme:{dark:"Dark theme",light:"Light theme"}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* étapes à plat : {id, t, html, b (chapitre), i (rang dans le chapitre)} */
@@ -410,36 +410,39 @@ $("#guide").innerHTML=CH.map((e,k)=>{const c=GUIDE.chap[e.b];
 $("#guide").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b&&b.dataset.go)voir(b.dataset.go,true)});
 function voir(id,haut){
   id=cible(id)||CH[0].id;const e=CH[IDX(id)];
-  ST.cur=id;if(id!=="quiz"&&!ST.lues.includes(id))ST.lues.push(id);save();
+  ST.cur=id;if(!QZ(id).length&&!ST.lues.includes(id))ST.lues.push(id);save();
   OUV.clear();OUV.add(e.b);
   document.querySelectorAll(".etape").forEach(s=>s.classList.toggle("on",s.id==="e-"+id));
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
-  toc();if(id==="quiz")quiz();
+  toc();if(QZ(id).length)quiz(id);
   if(haut)window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ST.cur)voir(h,true)});
-/* quiz final : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score */
-const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
+/* quiz : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score.
+   Étape « quiz » = quiz final (GUIDE.quiz, ouvre l'encart de fin) ; une étape qui porte quiz:"clé" = quiz de mi-parcours (GUIDE.quizzes[clé], Ark Nova, 11/12/2026). */
+const QZ=id=>{if(id==="quiz")return GUIDE.quiz||[];const e=CH[IDX(id)];return e&&e.quiz&&GUIDE.quizzes?GUIDE.quizzes[e.quiz]||[]:[]};
+const QSS={};
 function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
-function quiz(){
-  const box=$("#quiz");if(!box)return;
+function quiz(id){
+  const box=document.querySelector("#e-"+id+" .quizbox");if(!box)return;
+  const Q=QZ(id),fin=id==="quiz",QS=QSS[id]||(QSS[id]={i:0,rep:[]});
   if(QS.i>=Q.length){
     const n=QS.rep.filter(Boolean).length;
-    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
+    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${fin?(n===Q.length?T.tout:T.fin):(n===Q.length?T.toutMi:T.finMi)}</p>
     <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
-    <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
-    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
-    $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
+    <div class="act"><button type="button" class="qre">${T.refaire}</button></div>`;
+    if(!ST.lues.includes(id))ST.lues.push(id);if(fin)ST.quiz={n,t:Q.length};else(ST.qz||(ST.qz={}))[id]={n,t:Q.length};save();toc();
+    box.querySelector(".qre").onclick=()=>{QSS[id]={i:0,rep:[]};quiz(id)};return;
   }
   const q=Q[QS.i],o=opts(q,QS.i);
   box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
-  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;
+  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div class="qwhy"></div>`;
   box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
     const j=+b.dataset.j,ok=o[j].ok;QS.rep[QS.i]=ok;
     box.querySelectorAll(".opts button").forEach((c,k)=>{c.disabled=true;if(o[k].ok)c.classList.add("right");else if(k===j)c.classList.add("wrong")});
-    $("#qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
-    <div class="act"><button type="button" class="pri" id="qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
-    $("#qnext").onclick=()=>{QS.i++;quiz()};
+    box.querySelector(".qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
+    <div class="act"><button type="button" class="pri qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
+    box.querySelector(".qnext").onclick=()=>{QS.i++;quiz(id)};
   });
 }
 /* départ */

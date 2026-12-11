@@ -63,6 +63,12 @@ const GUIDE = {
      "id": "mecenes",
      "t": "Sponsors: engine or trap?",
      "html": "<p>A sponsor can bring money, cards, buildings that open up your map, Appeal and Conservation, right away or at the end of the game. But a poorly chosen sponsor can bring nothing at all.</p>\n<div class=\"encadre\"><b>Two schools</b><p><b>Sponsors are the best action</b>: never blocked, unlike the others (Build needs money, Animals needs enclosures, Association needs workers). Upgraded, it often lets you play two cheap sponsors at once, almost an extra turn!</p><p><b>They are overrated</b>: two or three per game is often enough, and you can win with hardly any.</p></div>\n<p>Common ground is simple: play a sponsor that scores points or drives your engine <b>now</b>. If it does neither, take the Sponsors action for money, without hesitation. Playing a useless sponsor just to avoid discarding a card at the break is a wasted turn.</p>\n<p>Sponsors become essential if you are going for a final scoring card linked to sponsors or research, or if you want to fill your map with their buildings.</p>"
+    },
+    {
+     "id": "quiz-mi",
+     "t": "Halfway quiz",
+     "quiz": "mi",
+     "html": "<p>Five situations to check what you remember from the first three chapters. Whatever your score, you can carry on, and each mistake will send you back to the step to read again!</p><div class=\"quizbox\"></div>"
     }
    ]
   },
@@ -213,5 +219,59 @@ const GUIDE = {
    "x": "When you are ahead, every extra turn lets your opponent catch up. Close it!",
    "e": "preparer-fin"
   }
- ]
+ ],
+ "quizzes": {
+  "mi": [
+   {
+    "q": "Early in the game, you have 12 money and nothing expensive in sight. What do you do?",
+    "o": [
+     "I spend it to gain Appeal right away.",
+     "I save up for a big animal.",
+     "I build enclosures for later."
+    ],
+    "x": "Appeal gained early pays itself back as income at every break.",
+    "e": "economie"
+   },
+   {
+    "q": "What benchmark should you aim for before the first break?",
+    "o": [
+     "5 Appeal, that is 10 income.",
+     "15 Appeal.",
+     "2 Conservation points."
+    ],
+    "x": "Then 15 Appeal as soon as possible.",
+    "e": "economie"
+   },
+   {
+    "q": "For your first Association actions, what is the most common sequence?",
+    "o": [
+     "Partner zoo, project, partner zoo.",
+     "University, university, project.",
+     "Reputation, partner zoo, project."
+    ],
+    "x": "The second partner zoo gives an action upgrade, the third comes once Association is upgraded.",
+    "e": "partenaires"
+   },
+   {
+    "q": "Which action does everyone agree on?",
+    "o": [
+     "Association is upgraded last.",
+     "Sponsors is upgraded first.",
+     "You need to upgrade all four actions."
+    ],
+    "x": "It mostly pays off in the mid and late game, when workers and X-tokens let you support a project and do something else in the same action.",
+    "e": "ameliorer"
+   },
+   {
+    "q": "You want a card from the display and you can afford it. What do you do?",
+    "o": [
+     "I play it straight from the display.",
+     "I take the Cards action to get it into my hand.",
+     "I draw from the deck instead."
+    ],
+    "x": "Time is worth more than money: you save an action.",
+    "e": "cartes"
+   }
+  ]
+ }
 };

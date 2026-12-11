@@ -563,7 +563,8 @@ footer p{margin:0 0 6px}
       }
       if(beta){ var bb=document.createElement("span"); bb.className="badge beta"; bb.textContent=lang==="fr"?"Bêta":"Beta"; box.appendChild(bb) }
       var dt=el.querySelector(".date");
-      if(dt) dt.textContent=(u!==c?W("updOn"):W("added"))+fmt(u);
+      /* seulement la date de mise à jour, jamais la date d'ajout (demande de Paul, 11/12/2026) */
+      if(dt) dt.textContent=u!==c?W("updOn")+fmt(u):"";
     });
   }
   document.querySelectorAll("[data-sort]").forEach(function(box){

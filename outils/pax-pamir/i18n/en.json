@@ -21,5 +21,7 @@
  "q_tout": "Perfect score, well done! The guide is complete, now go and play!",
  "q_fin": "The guide is complete! Each link below takes you back to the step to read again.",
  "q_revoir": "Review “{e}”",
- "q_refaire": "Retake the quiz"
+ "q_refaire": "Retake the quiz",
+ "q_tout_mi": "Perfect score, well done! You can carry on with the guide.",
+ "q_fin_mi": "Each link below takes you back to the step to read again. You can also carry on with the guide!"
 }
