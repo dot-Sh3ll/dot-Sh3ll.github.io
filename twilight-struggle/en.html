@@ -35,17 +35,17 @@
 <link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--/polices-->
 <style>
-/* Guide de stratégie (Twilight Struggle) : un onglet par partie du guide de Paul, calculateur de réalignement.
+/* Guide de stratégie (Twilight Struggle) : sommaire par chapitres et étapes comme les tutoriels, quiz final unique, calculateur de réalignement.
    Couleurs : le rouge et le bleu de la guerre froide. Thème sombre par défaut, clair en option (bouton ◐).
    Même gabarit que outils/pax-pamir/page.html (sans le calculateur). */
 :root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
   --bg:#f4f2ee; --surface:#ffffff; --sunk:#e9e5de; --ink:#1d1a17; --muted:#5d5750; --line:#d9d2c6;
-  --accent:#b3352d; --accent-ink:#ffffff; --bleu:#2f5ea8; --bleu-soft:#e4ecf8; --rouge-soft:#f8e3e1;
+  --accent:#b3352d; --accent-ink:#ffffff; --bleu:#2f5ea8; --bleu-soft:#e4ecf8; --rouge-soft:#f8e3e1; --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
   --display:"Playfair Display",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
 :root:not([data-theme="light"]){color-scheme:dark;
   --bg:#121417; --surface:#1b1e23; --sunk:#16181c; --ink:#ece9e4; --muted:#a8a29a; --line:#30343b;
-  --accent:#e0574f; --accent-ink:#1c0605; --bleu:#7ea9e8; --bleu-soft:#1a2535; --rouge-soft:#33191a;}
+  --accent:#e0574f; --accent-ink:#1c0605; --bleu:#7ea9e8; --bleu-soft:#1a2535; --rouge-soft:#33191a; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -57,11 +57,28 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
 .apphead .title small{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:8px}
-.themebtn{order:3;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
-.apphead .lrmp-onglets{order:2;margin-left:auto;width:auto}
-@media (max-width:640px){.apphead .title{font-size:19px}.apphead .title small{display:block;margin:2px 0 0}.themebtn{order:2;margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
-main{max-width:760px;margin:0 auto;padding:26px var(--site-pad,20px) 40px}
-.partie{display:none}.partie.on{display:block}
+.themebtn{margin-left:auto;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .title small{display:block;margin:2px 0 0}.themebtn{width:32px;height:32px}}
+.learn{max-width:var(--site-w,1080px);margin:0 auto;padding:0 var(--site-pad,20px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;max-height:calc(100vh - var(--sitehead-h,0px) - 76px);overflow:auto;padding:22px 4px 20px 0}
+.toc .brand{font-family:var(--display);font-size:20px;font-weight:700;margin:0 6px 2px}
+.toc .brand small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.tbar{height:6px;background:var(--sunk);border-radius:3px;margin:12px 6px 4px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.barlabel{font-size:13px;color:var(--muted);margin:0 6px 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc ol[hidden]{display:none}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--sunk)}.toc a.on{background:var(--accent);color:var(--accent-ink)}
+.toc a .n{font-variant-numeric:tabular-nums;font-size:12px;width:18px;color:var(--muted);flex:none}.toc a.on .n{color:inherit}
+.toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}.toc a.on .tick{color:inherit}
+.toc .part{margin:6px 0 2px}
+.toc .part button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}
+.toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
+.tocbtn{display:none;width:100%;margin:10px 0 0}
+@media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc #toclist{display:none}.toc.open #toclist{display:block}.tocbtn{display:block}}
+main{min-width:0;max-width:760px;padding:26px 0 40px}
+.etape{display:none}.etape.on{display:block}
 .num{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin:0}
 h1,h2,h3{font-family:var(--display);line-height:1.2}
 h1{font-size:2rem;font-weight:700;margin:.15em 0 .5em}
@@ -100,9 +117,27 @@ details.tables{margin:16px 0}details.tables summary{cursor:pointer;font-weight:6
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface)}
 caption{font-weight:700;text-align:left;padding:4px 0}
 th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
-.nav button{font-weight:600}.nav .pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.nav button[hidden]{display:none}.nav span{flex:1}
+/* quiz final */
+.quizbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.quizbox .qn{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 6px}
+.quizbox .qq{font-weight:600;font-size:18px;margin:0 0 12px}
+.quizbox .opts{display:flex;flex-direction:column;gap:8px}
+.quizbox .opts button{text-align:left;padding:10px 14px;border-radius:9px}
+.quizbox .opts button.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.quizbox .opts button.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.quizbox .opts button:disabled{cursor:default}
+.quizbox .why{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:0 8px 8px 0}
+.quizbox .why.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.quizbox .why b{display:block}
+.quizbox .act{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.quizbox .score{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:0 0 6px}
+.quizbox ul.bilan{list-style:none;padding:0;margin:12px 0}.quizbox ul.bilan li{display:flex;gap:8px;margin:6px 0}
+.quizbox ul.bilan .ok{color:var(--ok);font-weight:700}.quizbox ul.bilan .ko{color:var(--bad);font-weight:700}
+.quizbox ul.bilan a{cursor:pointer}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
+@media print{.apphead,nav.toc,.pager{display:none}}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=f147a0dd">
@@ -135,115 +170,193 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 <header class="apphead"><div class="in">
   <p class="title">Twilight Struggle<small>Strategy guide</small></p>
   <button type="button" class="themebtn" id="theme" aria-label="Switch theme">◐</button>
-  <div class="lrmp-onglets" role="tablist" aria-label="Guide sections" id="onglets"></div>
 </div></header>
 
-<main id="guide"></main>
+<div class="learn">
+  <nav class="toc" id="toc" aria-label="Guide contents">
+    <p class="brand">Twilight Struggle<small>Strategy guide</small></p>
+    <div class="tbar"><i id="tbar"></i></div>
+    <p class="barlabel" id="barlabel"></p>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show contents</button>
+    <div id="toclist"></div>
+  </nav>
+  <main id="guide"></main>
+</div>
 
 <script>
 /* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
-/* Twilight Struggle: Paul Moussard's general strategy guide, English translation. One part = one tab. */
+/* English version. Same structure as fr.js: chap (chapters of steps), quiz (right answer first, e = step to review). */
 const GUIDE = {
-intro: "This guide does not restate the rules. It gathers general strategy pointers, from the opening setup to realignment, to help you make good choices from your very first games.",
-calc: {
-  net: "Net bonus", ops: "Ops value", dec: ".", pc: "%",
-  auMoins: "At least {n} point{s}",
-  note: "Each Op is one realignment roll. The odds assume the net bonus stays the same from one roll to the next.",
-  tNet: "Net bonus", tLigne: "At least {n}"
-},
-parties: [
-{id: "depart", onglet: "Setup and turn 1", titre: "Opening setup and turn 1", html: `
-<h2>Initial influence placement</h2>
-<div class="camps">
-  <div class="camp urss"><h3>USSR player</h3><p>3 in East Germany, 4 in Austria and 2 in Yugoslavia.</p></div>
-  <div class="camp us"><h3>US player</h3><p>4 in West Germany and 3 in Italy.</p><p>If you hold the Marshall Plan: 3 in West Germany, 2 in Italy, 1 in Greece and 1 in Turkey.</p></div>
-</div>
-<h2>Best cards for the turn 1 Headline</h2>
-<div class="camps">
-  <div class="camp urss"><h3>USSR player</h3><ul class="cartes">
-    <li><b>Red Scare/Purge</b></li><li><b>Suez Crisis</b></li><li><b>Arab-Israeli War</b></li>
-    <li><b>Socialist Governments</b></li><li><b>Vietnam Revolts</b></li></ul></div>
-  <div class="camp us"><h3>US player</h3><ul class="cartes"><li><b>Marshall Plan</b></li></ul></div>
-</div>
-<h2>Countries worth targeting on turn 1</h2>
-<div class="camps">
-  <div class="camp urss"><h3>USSR player</h3><p>A coup in Iran or Italy. Iran is ideal, because it opens the road to India and lets you secure Asia.</p></div>
-  <div class="camp us"><h3>US player</h3><ul>
-    <li>Secure Israel through Lebanon or Jordan.</li>
-    <li>Go through Egypt to reach Lebanon before Nasser.</li>
-    <li>Head for Thailand, by way of Malaysia.</li>
-    <li>Consolidate South Korea.</li>
-    <li>Take Greece and Turkey before the USSR.</li></ul></div>
-</div>`},
-
-{id: "cartes", onglet: "Cards and space", titre: "The reshuffle and the Space Race", html: `
-<h2>When do cards come back?</h2>
-<p>Knowing when a card will come back helps you decide whether to play it, discard it or send it to space.</p>
-<ul>
-  <li>Cards played and discarded on turns 1 and 2 will be drawn again between turns 3 and 7.</li>
-  <li>Those from turns 3 to 6 will not be drawn again before turns 7 to 10.</li>
-  <li>Those from turn 7 will probably not be drawn again, or only on turn 10.</li>
-</ul>
-<ul>
-  <li>All Early War cards will be drawn between turns 1 and 3.</li>
-  <li>Mid War cards are shuffled into the deck on turn 4, and will all be drawn between turns 4 and 7.</li>
-  <li>Late War cards are shuffled into the deck on turn 8, and will be drawn between turns 8 and 10.</li>
-</ul>
-<div class="encadre"><b>Remember!</b> If you want to discard one of your opponent's cards, do it on turn 3 or turn 7.</div>
-
-<h2>The Space Race: which cards should go to the Moon?</h2>
-<p>The cards you want to send to space are the ones:</p>
-<ul>
-  <li>that would cause a DEFCON suicide,</li>
-  <li>that would give your opponent access to a country,</li>
-  <li>that would cut you off from a region,</li>
-  <li>whose Ops value does not make up for the damage of the event,</li>
-  <li>and otherwise, a recurring card with a nasty opponent event.</li>
-</ul>
-<div class="camps">
-  <div class="camp urss"><h3>USSR player</h3>
-    <h4>Top priority, because of the DEFCON suicide risk</h4><ul class="cartes">
-    <li><b>CIA Created</b></li><li><b>Grain Sales to Soviets</b></li><li><b>Star Wars</b></li><li><b>Tear Down this Wall</b></li></ul>
-    <h4>Next</h4><ul class="cartes">
-    <li><b>East European Unrest</b></li><li><b>Five Year Plan</b></li><li><b>NORAD</b></li><li><b>Special Relationship</b></li>
-    <li><b>Alliance for Progress</b></li><li><b>Bear Trap</b></li><li><b>Colonial Rear Guards</b></li><li><b>John Paul II Elected Pope</b></li>
-    <li><b>Our Man in Tehran</b></li><li><b>Puppet Governments</b></li><li><b>The Voice of America</b></li><li><b>Ussuri River Skirmish</b></li>
-    <li><b>AWACS Sale to Saudis</b></li><li><b>Solidarity</b></li></ul></div>
-  <div class="camp us"><h3>US player</h3>
-    <h4>Top priority, because of the DEFCON suicide risk</h4><ul class="cartes">
-    <li><b>Lone Gunman</b></li><li><b>We Will Bury You</b></li><li><b>Ortega Elected in Nicaragua</b></li></ul>
-    <h4>Next</h4><ul class="cartes">
-    <li><b>Decolonization</b></li><li><b>De-Stalinization</b></li><li><b>Fidel</b></li><li><b>Socialist Governments</b></li>
-    <li><b>Liberation Theology</b></li><li><b>Muslim Revolution</b></li><li><b>OPEC</b></li><li><b>Quagmire</b></li>
-    <li><b>South African Unrest</b></li><li><b>Glasnost</b></li><li><b>Iranian Hostage Crisis</b></li><li><b>The Reformer</b></li></ul></div>
-</div>`},
-
-{id: "fin-de-tour", onglet: "End of turn", titre: "AR7, the last action of the turn", html: `
-<p>AR stands for Action Round. AR1 is the first of the turn and AR7 the last (the sixth on turns 1 to 3). What you do last carries a lot of weight, because your opponent can only answer next turn!</p>
-<h3>Breaking Soviet control</h3>
-<p>One strategy is to break control of a battleground country where the USSR has all the influence, ideally on a continent where it has Domination or Control. On AR1 of the next turn, the USSR player then has to choose. Either they coup to lower DEFCON and lock out the US player, at the risk of letting them take back control of an important battleground. Or they retake the battleground they just lost, but leave the door open to a US coup.</p>
-<h3>Investing in a non-battleground country</h3>
-<p>Some countries, such as Colombia, give access to more interesting countries whose control is often contested. If the US player takes such a country on AR7, they are sure to enjoy it at least until the Headline phase of the next turn.</p>
-<div class="encadre rouge"><b>The Soviet answer on AR1 of the next turn</b><p>The USSR player's best option is to play US cards for their Ops whose event lowers DEFCON. That kills two birds with one stone: they add influence to a country while preventing the US player from making a coup.</p></div>`},
-
-{id: "realignement", onglet: "Realignment", titre: "Realignment", html: `
-<p>The calculator gives your odds of removing at least 1, 2, 3, 4 or 5 influence points, depending on your net bonus and the Ops value of the card you play. For example, if the country you want to realign gives you a −1 modifier and you play a 3 Ops card, choose “−1” and “3”.</p>
-<div class="encadre"><b>Quick reminder</b><p>The net bonus is your modifiers minus your opponent's. Each side gets +1 per adjacent country they control, +1 if they have more influence than the other in the target country and +1 if their superpower is adjacent to it.</p></div>
-<div class="calc" id="calc"></div>
-<details class="tables"><summary>See all the tables</summary><div class="tabs" id="tables"></div></details>
-
-<h2>A few key countries to realign</h2>
-<div class="fiche">
-<h3>Cuba</h3><p>If the US realigns it, the USSR will struggle to settle in North America.</p>
-<h3>Nicaragua and Haiti</h3><p>Two fairly popular targets for <b>Puppet Governments</b>.</p>
-<h3>South Africa</h3><p>If the USSR controls Angola and Botswana, it can easily realign this country and drive the US out of Africa.</p>
-<h3>Venezuela, Brazil, Argentina, Chile</h3><p>South America is a playground built for realignments, and <b>Junta</b> works very well there.</p>
-<h3>Angola</h3><p>Often the target of US realignment attempts.</p>
-<h3>Algeria</h3><p>A battleground that can prove very stable, which makes it a prime target for a strategic realignment to consolidate Domination, or even Control, of the continent.</p>
-<h3>Mexico</h3><p>A prime target for the US player, who can drive the USSR out with <b>Liberation Theology</b>.</p>
-<h3>Europe</h3><p>Realignment attempts are fairly rare there, but they matter. The US player readily tries Italy, France or East Germany, because they often have several allied countries around, and therefore several favorable modifiers.</p>
-</div>`}
-]
+ "intro": "This guide does not restate the rules. It gathers general strategy pointers, from the opening setup to realignment, to help you make good choices from your very first games.",
+ "chap": [
+  {
+   "id": "depart",
+   "t": "Setup and turn 1",
+   "etapes": [
+    {
+     "id": "placement",
+     "t": "Initial influence placement",
+     "html": "<div class=\"camps\">\n  <div class=\"camp urss\"><h3>USSR player</h3><p>3 in East Germany, 4 in Austria and 2 in Yugoslavia.</p></div>\n  <div class=\"camp us\"><h3>US player</h3><p>4 in West Germany and 3 in Italy.</p><p>If you hold the Marshall Plan: 3 in West Germany, 2 in Italy, 1 in Greece and 1 in Turkey.</p></div>\n</div>"
+    },
+    {
+     "id": "premier-evenement",
+     "t": "Best cards for the turn 1 Headline",
+     "html": "<div class=\"camps\">\n  <div class=\"camp urss\"><h3>USSR player</h3><ul class=\"cartes\">\n    <li><b>Red Scare/Purge</b></li><li><b>Suez Crisis</b></li><li><b>Arab-Israeli War</b></li>\n    <li><b>Socialist Governments</b></li><li><b>Vietnam Revolts</b></li></ul></div>\n  <div class=\"camp us\"><h3>US player</h3><ul class=\"cartes\"><li><b>Marshall Plan</b></li></ul></div>\n</div>"
+    },
+    {
+     "id": "cibles",
+     "t": "Countries worth targeting on turn 1",
+     "html": "<div class=\"camps\">\n  <div class=\"camp urss\"><h3>USSR player</h3><p>A coup in Iran or Italy. Iran is ideal, because it opens the road to India and lets you secure Asia.</p></div>\n  <div class=\"camp us\"><h3>US player</h3><ul>\n    <li>Secure Israel through Lebanon or Jordan.</li>\n    <li>Go through Egypt to reach Lebanon before Nasser.</li>\n    <li>Head for Thailand, by way of Malaysia.</li>\n    <li>Consolidate South Korea.</li>\n    <li>Take Greece and Turkey before the USSR.</li></ul></div>\n</div>"
+    }
+   ]
+  },
+  {
+   "id": "cartes",
+   "t": "The cards",
+   "etapes": [
+    {
+     "id": "melange",
+     "t": "When do cards come back?",
+     "html": "<p>Knowing when a card will come back helps you decide whether to play it, discard it or send it to space.</p>\n<ul>\n  <li>Cards played and discarded on turns 1 and 2 will be drawn again between turns 3 and 7.</li>\n  <li>Those from turns 3 to 6 will not be drawn again before turns 7 to 10.</li>\n  <li>Those from turn 7 will probably not be drawn again, or only on turn 10.</li>\n</ul>\n<ul>\n  <li>All Early War cards will be drawn between turns 1 and 3.</li>\n  <li>Mid War cards are shuffled into the deck on turn 4, and will all be drawn between turns 4 and 7.</li>\n  <li>Late War cards are shuffled into the deck on turn 8, and will be drawn between turns 8 and 10.</li>\n</ul>\n<div class=\"encadre\"><b>Remember!</b> If you want to discard one of your opponent's cards, do it on turn 3 or turn 7.</div>"
+    },
+    {
+     "id": "espace",
+     "t": "The Space Race: which cards should go to the Moon?",
+     "html": "<p>The cards you want to send to space are the ones:</p>\n<ul>\n  <li>that would cause a DEFCON suicide,</li>\n  <li>that would give your opponent access to a country,</li>\n  <li>that would cut you off from a region,</li>\n  <li>whose Ops value does not make up for the damage of the event,</li>\n  <li>and otherwise, a recurring card with a nasty opponent event.</li>\n</ul>\n<div class=\"camps\">\n  <div class=\"camp urss\"><h3>USSR player</h3>\n    <h4>Top priority, because of the DEFCON suicide risk</h4><ul class=\"cartes\">\n    <li><b>CIA Created</b></li><li><b>Grain Sales to Soviets</b></li><li><b>Star Wars</b></li><li><b>Tear Down this Wall</b></li></ul>\n    <h4>Next</h4><ul class=\"cartes\">\n    <li><b>East European Unrest</b></li><li><b>Five Year Plan</b></li><li><b>NORAD</b></li><li><b>Special Relationship</b></li>\n    <li><b>Alliance for Progress</b></li><li><b>Bear Trap</b></li><li><b>Colonial Rear Guards</b></li><li><b>John Paul II Elected Pope</b></li>\n    <li><b>Our Man in Tehran</b></li><li><b>Puppet Governments</b></li><li><b>The Voice of America</b></li><li><b>Ussuri River Skirmish</b></li>\n    <li><b>AWACS Sale to Saudis</b></li><li><b>Solidarity</b></li></ul></div>\n  <div class=\"camp us\"><h3>US player</h3>\n    <h4>Top priority, because of the DEFCON suicide risk</h4><ul class=\"cartes\">\n    <li><b>Lone Gunman</b></li><li><b>We Will Bury You</b></li><li><b>Ortega Elected in Nicaragua</b></li></ul>\n    <h4>Next</h4><ul class=\"cartes\">\n    <li><b>Decolonization</b></li><li><b>De-Stalinization</b></li><li><b>Fidel</b></li><li><b>Socialist Governments</b></li>\n    <li><b>Liberation Theology</b></li><li><b>Muslim Revolution</b></li><li><b>OPEC</b></li><li><b>Quagmire</b></li>\n    <li><b>South African Unrest</b></li><li><b>Glasnost</b></li><li><b>Iranian Hostage Crisis</b></li><li><b>The Reformer</b></li></ul></div>\n</div>"
+    }
+   ]
+  },
+  {
+   "id": "fin-de-tour",
+   "t": "End of turn",
+   "etapes": [
+    {
+     "id": "ar7",
+     "t": "AR7, the last action of the turn",
+     "html": "<p>AR stands for Action Round. AR1 is the first of the turn and AR7 the last (the sixth on turns 1 to 3). What you do last carries a lot of weight, because your opponent can only answer next turn!</p>\n<h3>Breaking Soviet control</h3>\n<p>One strategy is to break control of a battleground country where the USSR has all the influence, ideally on a continent where it has Domination or Control. On AR1 of the next turn, the USSR player then has to choose. Either they coup to lower DEFCON and lock out the US player, at the risk of letting them take back control of an important battleground. Or they retake the battleground they just lost, but leave the door open to a US coup.</p>\n<h3>Investing in a non-battleground country</h3>\n<p>Some countries, such as Colombia, give access to more interesting countries whose control is often contested. If the US player takes such a country on AR7, they are sure to enjoy it at least until the Headline phase of the next turn.</p>\n<div class=\"encadre rouge\"><b>The Soviet answer on AR1 of the next turn</b><p>The USSR player's best option is to play US cards for their Ops whose event lowers DEFCON. That kills two birds with one stone: they add influence to a country while preventing the US player from making a coup.</p></div>"
+    }
+   ]
+  },
+  {
+   "id": "realignement",
+   "t": "Realignment",
+   "etapes": [
+    {
+     "id": "calculateur",
+     "t": "The realignment calculator",
+     "html": "<p>The calculator gives your odds of removing at least 1, 2, 3, 4 or 5 influence points, depending on your net bonus and the Ops value of the card you play. For example, if the country you want to realign gives you a −1 modifier and you play a 3 Ops card, choose “−1” and “3”.</p>\n<div class=\"encadre\"><b>Quick reminder</b><p>The net bonus is your modifiers minus your opponent's. Each side gets +1 per adjacent country they control, +1 if they have more influence than the other in the target country and +1 if their superpower is adjacent to it.</p></div>\n<div class=\"calc\" id=\"calc\"></div>\n<details class=\"tables\"><summary>See all the tables</summary><div class=\"tabs\" id=\"tables\"></div></details>"
+    },
+    {
+     "id": "pays-cles",
+     "t": "A few key countries to realign",
+     "html": "<div class=\"fiche\">\n<h3>Cuba</h3><p>If the US realigns it, the USSR will struggle to settle in North America.</p>\n<h3>Nicaragua and Haiti</h3><p>Two fairly popular targets for <b>Puppet Governments</b>.</p>\n<h3>South Africa</h3><p>If the USSR controls Angola and Botswana, it can easily realign this country and drive the US out of Africa.</p>\n<h3>Venezuela, Brazil, Argentina, Chile</h3><p>South America is a playground built for realignments, and <b>Junta</b> works very well there.</p>\n<h3>Angola</h3><p>Often the target of US realignment attempts.</p>\n<h3>Algeria</h3><p>A battleground that can prove very stable, which makes it a prime target for a strategic realignment to consolidate Domination, or even Control, of the continent.</p>\n<h3>Mexico</h3><p>A prime target for the US player, who can drive the USSR out with <b>Liberation Theology</b>.</p>\n<h3>Europe</h3><p>Realignment attempts are fairly rare there, but they matter. The US player readily tries Italy, France or East Germany, because they often have several allied countries around, and therefore several favorable modifiers.</p>\n</div>"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "t": "The final quiz",
+   "etapes": [
+    {
+     "id": "quiz",
+     "t": "The final quiz",
+     "html": "<p>Eight questions to check what you remember from the guide. Whatever your score, the guide will be complete, and every mistake points you to the step to read again!</p><div class=\"quizbox\" id=\"quiz\"></div>"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "You are playing the USSR. Which of these cards makes a good Headline on turn 1?",
+   "o": [
+    "Suez Crisis",
+    "Marshall Plan",
+    "Five Year Plan"
+   ],
+   "x": "Suez Crisis is one of the USSR's best Headlines on turn 1, along with Red Scare/Purge, Arab-Israeli War, Socialist Governments and Vietnam Revolts.",
+   "e": "premier-evenement"
+  },
+  {
+   "q": "Why is Iran the ideal target for a Soviet coup on turn 1?",
+   "o": [
+    "It opens the road to India and lets you secure Asia.",
+    "It protects Eastern Europe from a US coup.",
+    "It gives access to South America."
+   ],
+   "x": "From Iran, the USSR can move into India and secure Asia.",
+   "e": "cibles"
+  },
+  {
+   "q": "A card is discarded on turn 2. When might it come back?",
+   "o": [
+    "Between turns 3 and 7.",
+    "Never, it is removed from the game.",
+    "Only on turn 10."
+   ],
+   "x": "Cards played and discarded on turns 1 and 2 are drawn again between turns 3 and 7.",
+   "e": "melange"
+  },
+  {
+   "q": "On which turns is it best to discard one of your opponent's cards?",
+   "o": [
+    "On turns 3 and 7.",
+    "On turns 1 and 2.",
+    "On turns 8 and 9."
+   ],
+   "x": "Discarded on turns 3 and 7, cards come back as late as possible, or not at all.",
+   "e": "melange"
+  },
+  {
+   "q": "You are playing the USSR and can send only one card to space. Which one comes first?",
+   "o": [
+    "CIA Created",
+    "Solidarity",
+    "NORAD"
+   ],
+   "x": "CIA Created is one of the top-priority cards, because of the DEFCON suicide risk. Solidarity and NORAD come next.",
+   "e": "espace"
+  },
+  {
+   "q": "On AR7, the US player breaks control of a Soviet battleground. What choice does the USSR face on AR1 of the next turn?",
+   "o": [
+    "Lower DEFCON with a coup or retake the lost country, but not both.",
+    "Discard their whole hand.",
+    "Skip their Headline phase."
+   ],
+   "x": "Either the USSR locks out the US player by lowering DEFCON, at the risk of losing an important battleground, or it retakes the lost country and leaves the door open to a US coup.",
+   "e": "ar7"
+  },
+  {
+   "q": "What is the best Soviet answer on AR1 of the next turn?",
+   "o": [
+    "Play US cards for their Ops whose event lowers DEFCON.",
+    "Send a card to space.",
+    "Attempt a realignment in Europe."
+   ],
+   "x": "Two birds with one stone: the USSR gains influence and prevents the US player from making a coup.",
+   "e": "ar7"
+  },
+  {
+   "q": "Why does the US player readily attempt a realignment in Italy or France?",
+   "o": [
+    "They often have several allied countries around, and therefore several favorable modifiers.",
+    "The USSR cannot place influence in those countries.",
+    "A realignment there always removes all of the opponent's points."
+   ],
+   "x": "Neighboring allied countries give the US player several favorable modifiers, so a better net bonus.",
+   "e": "pays-cles"
+  }
+ ],
+ "calc": {
+  "net": "Net bonus",
+  "ops": "Ops value",
+  "dec": ".",
+  "pc": "%",
+  "auMoins": "At least {n} point{s}",
+  "note": "Each Op is one realignment roll. The odds assume the net bonus stays the same from one roll to the next.",
+  "tNet": "Net bonus",
+  "tLigne": "At least {n}"
+ }
 };
 </script>
 <script>
@@ -252,23 +365,80 @@ parties: [
 const CLE="ts-";
 const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
           set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
-const $=s=>document.querySelector(s), P=GUIDE.parties;
-const T={prec:"Previous",suiv:"Next",partie:"Part {n} of {total}",theme:{dark:"Dark theme",light:"Light theme"}};
-$("#onglets").innerHTML=P.map(p=>`<button type="button" role="tab" data-p="${p.id}" aria-selected="false">${p.onglet||p.titre}</button>`).join("");
-$("#guide").innerHTML=P.map((p,i)=>`<section class="partie" id="p-${p.id}" role="tabpanel">
-  <p class="num">${T.partie.replace("{n}",i+1).replace("{total}",P.length)}</p><h1>${p.titre}</h1>${i===0&&GUIDE.intro?`<p class="chapo">${GUIDE.intro}</p>`:""}${p.html}
-  <div class="nav"><button type="button" data-p="${i?P[i-1].id:""}"${i?"":" hidden"}>← ${i?P[i-1].onglet||P[i-1].titre:""}</button><span></span>
-  <button type="button" class="pri" data-p="${i<P.length-1?P[i+1].id:""}"${i<P.length-1?"":" hidden"}>${i<P.length-1?(P[i+1].onglet||P[i+1].titre):""} →</button></div></section>`).join("");
+const $=s=>document.querySelector(s);
+const T={prec:"Previous",suiv:"Next step",chap:"Chapter {c} of {t} · {titre} · step {e} of {n}",lues:"Steps read: {n} of {t}",voir:"Show contents",cacher:"Hide contents",
+  qn:"Question {n} of {t}",qsuiv:"Next question",qbilan:"See the results",bon:"Correct!",faux:"Not quite.",score:"{n} correct answers out of {t}",tout:"Perfect score, well done! The guide is complete, now go and play!",fin:"The guide is complete! Each link below takes you back to the step to read again.",revoir:"Review “{e}”",refaire:"Retake the quiz",
+  theme:{dark:"Dark theme",light:"Light theme"}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* étapes à plat : {id, t, html, b (chapitre), i (rang dans le chapitre)} */
+const CH=[];GUIDE.chap.forEach((c,b)=>c.etapes.forEach((e,i)=>CH.push(Object.assign({b,i},e))));
+const NB=GUIDE.chap.length, IDX=id=>CH.findIndex(e=>e.id===id);
+/* sauvegarde : étape en cours, étapes lues, dernier quiz ; l'ancienne clé « partie » (un onglet par partie, 10/12/2026) sert de point de départ */
+const ST=Object.assign({cur:null,lues:[],quiz:null},LS.get("guide",{}));
+if(!Array.isArray(ST.lues))ST.lues=[];
+if(!ST.cur){const p=LS.get("partie",null),c=GUIDE.chap.find(x=>x.id===p);ST.cur=c?c.etapes[0].id:CH[0].id}
+const save=()=>LS.set("guide",ST);
+/* une ancienne adresse #partie ouvre la première étape de son chapitre */
+const cible=h=>{if(IDX(h)>=0)return h;const c=GUIDE.chap.find(x=>x.id===h);return c?c.etapes[0].id:null};
+/* sommaire */
+const OUV=new Set();
+function toc(){
+  const lues=ST.lues.filter(id=>IDX(id)>=0).length;
+  $("#tbar").style.width=(100*lues/CH.length)+"%";
+  $("#barlabel").textContent=T.lues.replace("{n}",lues).replace("{t}",CH.length);
+  $("#toclist").innerHTML=GUIDE.chap.map((c,b)=>{
+    const n=c.etapes.filter(e=>ST.lues.includes(e.id)).length, fini=n===c.etapes.length, o=OUV.has(b);
+    return `<div class="part"><button type="button" data-b="${b}" aria-expanded="${o}"><span>${b+1}. ${esc(c.t)}</span><span class="pn${fini?" ok":""}">${fini?"✓":n+"/"+c.etapes.length}</span></button>
+    <ol${o?"":" hidden"}>${c.etapes.map((e,i)=>`<li><a href="#${e.id}" data-e="${e.id}"${e.id===ST.cur?' class="on" aria-current="step"':""}><span class="n">${i+1}</span><span>${esc(e.t)}</span>${ST.lues.includes(e.id)?'<span class="tick">✓</span>':""}</a></li>`).join("")}</ol></div>`}).join("");
+}
+$("#toclist").addEventListener("click",ev=>{
+  const bt=ev.target.closest("button[data-b]");if(bt){const b=+bt.dataset.b;OUV.has(b)?OUV.delete(b):OUV.add(b);toc();return}
+  const a=ev.target.closest("a[data-e]");if(a){ev.preventDefault();voir(a.dataset.e,true);$("#toc").classList.remove("open");$("#tocbtn").setAttribute("aria-expanded","false");$("#tocbtn").textContent=T.voir}
+});
+$("#tocbtn").onclick=()=>{const o=$("#toc").classList.toggle("open");$("#tocbtn").setAttribute("aria-expanded",String(o));$("#tocbtn").textContent=o?T.cacher:T.voir};
+/* étapes */
+$("#guide").innerHTML=CH.map((e,k)=>{const c=GUIDE.chap[e.b];
+  return `<section class="etape" id="e-${e.id}"><p class="num">${T.chap.replace("{c}",e.b+1).replace("{t}",NB).replace("{titre}",esc(c.t)).replace("{e}",e.i+1).replace("{n}",c.etapes.length)}</p>
+  <h1>${esc(e.t)}</h1>${k===0&&GUIDE.intro?`<p class="chapo">${GUIDE.intro}</p>`:""}${e.html}
+  <div class="pager"><button type="button" data-go="${k?CH[k-1].id:""}"${k?"":" hidden"}>← ${T.prec}</button><span></span>
+  <button type="button" class="pri" data-go="${k<CH.length-1?CH[k+1].id:""}"${k<CH.length-1?"":" hidden"}>${T.suiv} →</button></div></section>`}).join("");
+$("#guide").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b&&b.dataset.go)voir(b.dataset.go,true)});
 function voir(id,haut){
-  if(!P.some(p=>p.id===id))id=P[0].id;
-  document.querySelectorAll("#onglets button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.p===id)));
-  document.querySelectorAll(".partie").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));
-  LS.set("partie",id); if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  id=cible(id)||CH[0].id;const e=CH[IDX(id)];
+  ST.cur=id;if(id!=="quiz"&&!ST.lues.includes(id))ST.lues.push(id);save();
+  OUV.clear();OUV.add(e.b);
+  document.querySelectorAll(".etape").forEach(s=>s.classList.toggle("on",s.id==="e-"+id));
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  toc();if(id==="quiz")quiz();
   if(haut)window.scrollTo(0,0);
 }
-document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>voir(b.dataset.p,true)));
-window.addEventListener("hashchange",()=>voir(location.hash.slice(1),true));
-voir(location.hash.slice(1)||LS.get("partie",P[0].id),false);
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ST.cur)voir(h,true)});
+/* quiz final : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score */
+const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
+function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
+function quiz(){
+  const box=$("#quiz");if(!box)return;
+  if(QS.i>=Q.length){
+    const n=QS.rep.filter(Boolean).length;
+    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
+    <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
+    <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
+    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
+    $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
+  }
+  const q=Q[QS.i],o=opts(q,QS.i);
+  box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
+  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;
+  box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,ok=o[j].ok;QS.rep[QS.i]=ok;
+    box.querySelectorAll(".opts button").forEach((c,k)=>{c.disabled=true;if(o[k].ok)c.classList.add("right");else if(k===j)c.classList.add("wrong")});
+    $("#qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
+    <div class="act"><button type="button" class="pri" id="qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
+    $("#qnext").onclick=()=>{QS.i++;quiz()};
+  });
+}
+/* départ */
+voir(cible(location.hash.slice(1))||ST.cur,false);
 /* thème */
 const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
 const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
