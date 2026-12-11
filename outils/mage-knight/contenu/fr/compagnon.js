@@ -566,7 +566,7 @@ function carnetPs(dr){const n=+dr.n||1,ps=[];for(let k=0;k<n;k++){const h=String
 function carnetText(){return 'Carnet de campagne Mage Knight\n'+CB.entries.map(e=>`${e.date} · ${scName(e.scen)} (${e.mode==='coop'?'coop':'solo'}) · ${e.result==='win'?'réussite':e.result==='lose'?'échec':'partie'}${e.ps&&e.ps.length?' · '+e.ps.map(x=>(x.h||'?')+(x.s!==''&&x.s!=null?' '+x.s+' pts':'')).join(', '):(e.score!==''&&e.score!=null?' · '+e.score+' pts':'')+(e.heroes?' · '+e.heroes:'')}${e.note?' · '+e.note:''}`).join('\n')}
 
 /* ---------- Onglet Outils ---------- */
-function renderTools(){if(T.sub==='chef')T.sub='combat';return `<div class="seg subnav">${[['combat','Combat'],['score','Score de fin de partie']].map(([v,l])=>`<button data-set="T.sub|${v}" class="${T.sub===v?'on':''}">${l}</button>`).join('')}</div>`+
+function renderTools(){if(T.sub==='chef')T.sub='combat';return `<div class="seg subnav">${[['combat','Combat'],['score','Score final']].map(([v,l])=>`<button data-set="T.sub|${v}" class="${T.sub===v?'on':''}">${l}</button>`).join('')}</div>`+
   (T.sub==='score'?renderScore():renderCalc())}
 
 /* ---------- Événements ---------- */
@@ -585,7 +585,7 @@ APPROOT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
   else if(a==='clrBlk'){T.calc.blk=z4()}
   else if(a==='clrAtk'){T.calc.atk={ranged:z4(),siege:z4(),norm:z4()}}
   else if(a==='scoreClear'){T.score=Object.assign(tBlank().score,{scen:T.score.scen})}
-  else if(a==='toScore'){T.sub='score';T.score.scen=S.scen||'';S.view='tools'}
+  else if(a==='toScore'){T.sub='score';T.score.scen=S.scen||'';S.view='score'}
   else if(a==='scoreSave'){const r=scoreCalc(),gi=(S.phase==='over'&&T.score.scen===(S.scen||''))?gameEntry():-1;if(gi>=0){const e=CB.entries[gi];Object.assign(e,{mode:r.two?'coop':'solo',heroes:T.score.heroes||e.heroes,result:T.score.win?'win':'lose',score:Math.round(r.total*10)/10});S.view='carnet'}else CB.entries.push({date:today(),scen:T.score.scen,mode:r.two?'coop':'solo',heroes:T.score.heroes,result:(r.sc&&r.sc.src!=='Maison'&&!(SCO[T.score.scen]||[]).length&&!T.score.win)?'none':T.score.win?'win':'lose',score:Math.round(r.total*10)/10,note:''});S.view='carnet'}
   else if(a==='carnetAdd'){const dr=CB.draft,sc=SCEN.find(z=>z.id===dr.scen);CB.entries.push({date:dr.date||today(),scen:dr.scen,mode:sc?sc.mode:(+dr.n>1?'coop':'solo'),...carnetPs(dr),result:dr.result,note:dr.note});CB.draft=Object.assign(cBlank().draft,{date:today(),n:dr.n})}
   else if(a==='carnetDel'){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Toucher encore pour supprimer';return}CB.entries.splice(+x,1)}
@@ -594,9 +594,12 @@ APPROOT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
 
 function render(){
   $('#when').textContent=S.phase==='setup'?'Aide de jeu pour le solo et la coopération':S.phase==='over'?'Partie terminée':`Manche ${S.round}/${S.rounds} · ${isDay()?'Jour':'Nuit'}`;
-  $('#tabs').innerHTML=[['game','Partie'],['tools','Outils'],['scen','Scénarios'],['carnet','Carnet']].map(([v,l])=>`<button data-view="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('');
+  $('#tabs').innerHTML=[['game','Partie'],['scen','Scénarios'],['carnet','Carnet'],['combat','Combat'],['score','Score final']].map(([v,l])=>`<button data-view="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('');
   if(S.view==='scen'){$('#app').innerHTML=renderScen();return}
-  if(S.view==='tools'){$('#app').innerHTML=renderTools();return}
+  /* « Outils » retiré (demande de Paul, 11/12/2026) : ses deux calculateurs sont des onglets ; une partie enregistrée sur « tools » rouvre le bon */
+  if(S.view==='tools'){S.view=T.sub==='score'?'score':'combat'}
+  if(S.view==='combat'){T.sub='combat';$('#app').innerHTML=renderCalc();return}
+  if(S.view==='score'){T.sub='score';$('#app').innerHTML=renderScore();return}
   if(S.view==='carnet'){$('#app').innerHTML=renderCarnet();return}
   const sc=scen();let h=sc?`<section class="panel"><div class="row between"><h2>${sc.n}</h2><button data-view="scen">Changer</button></div>${scenChips(sc)}<details><summary>Rappel du scénario</summary>${scenBody(sc)}</details></section>`:'';
   if(S.phase==='setup'&&volk())h+=volkSetup();

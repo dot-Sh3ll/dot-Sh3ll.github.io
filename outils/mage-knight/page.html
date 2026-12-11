@@ -358,8 +358,9 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-comp ol.log{margin:0;padding-left:1.6rem;display:flex;flex-direction:column;gap:5px;font-size:.93rem;color:var(--muted)}
 .app-comp ol.log li::marker{font-variant-numeric:tabular-nums;font-size:.8rem}
 .app-comp ol.log li:first-child{color:var(--ink)}
-.app-comp .tabs{grid-template-columns:repeat(4,1fr)}
+.app-comp .tabs{grid-template-columns:repeat(5,1fr)}
 .app-comp .tabs button{font-size:.96rem;padding:.5rem .2rem}
+@media(max-width:560px){.app-comp .tabs{grid-template-columns:repeat(6,1fr);border-radius:22px}.app-comp .tabs button{grid-column:span 2}.app-comp .tabs button:nth-child(n+4){grid-column:span 3}}
 .app-comp .seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--sunk);border:1px solid var(--line);border-radius:22px}
 .app-comp .seg button{flex:1 1 auto;border:0;background:none;border-radius:999px;font-size:.92rem;padding:.4rem .7rem;min-height:36px;color:var(--muted)}
 .app-comp .seg button.on{background:var(--gold);color:var(--gold-ink);font-weight:700}
