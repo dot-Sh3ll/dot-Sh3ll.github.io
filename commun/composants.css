@@ -285,6 +285,18 @@ body.livre .apphead .lrmp-onglets>button{flex:0 0 auto;min-height:42px;padding:0
 body.livre .apphead .lrmp-onglets>button:hover{background:color-mix(in srgb,var(--couv-t,#fff) 30%,transparent);color:var(--couv-t,#fff)}
 body.livre .apphead .lrmp-onglets>[aria-selected="true"],body.livre .apphead .lrmp-onglets>[aria-selected="true"]:hover{min-height:48px;background:var(--bg);color:var(--ink)}
 body.livre .apphead .lrmp-onglets>button:focus-visible,body.livre .lrmp-retour:focus-visible,body.livre .apphead :is(.themebtn,.lrmp-theme):focus-visible{outline:2px solid var(--da-jaune);outline-offset:2px}
+/* bouton de thème : le mode en cours écrit en toutes lettres (script theme-libelle de chrome.py) */
+body.livre .apphead :is(.themebtn,.lrmp-theme).a-libelle{width:auto;min-width:0;height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 13px 0 9px;border-radius:999px;font:600 14px/1 var(--font-ui)}
+body.livre .apphead :is(.themebtn,.lrmp-theme).a-libelle>span:first-child{font-size:17px;line-height:1}
+body.livre .apphead :is(.themebtn,.lrmp-theme).a-libelle{font-size:18px}
+body.livre .apphead :is(.themebtn,.lrmp-theme) .th-l{display:inline;font:600 14px/1 var(--font-ui)}
+/* onglets en liens (Mage Knight) et état actif par classe (Imperium) */
+body.livre .apphead .lrmp-onglets>a{flex:0 0 auto;display:flex;align-items:center;min-height:42px;padding:0 17px;border-radius:7px 7px 0 0;background:color-mix(in srgb,var(--couv-t,#fff) 17%,transparent);color:var(--couv-t,#fff);font:700 18.5px/1 var(--cond);text-decoration:none}
+body.livre .apphead .lrmp-onglets>a:hover{background:color-mix(in srgb,var(--couv-t,#fff) 30%,transparent);color:var(--couv-t,#fff)}
+body.livre .apphead .lrmp-onglets>:is(.on,[aria-current="page"]),body.livre .apphead .lrmp-onglets>:is(.on,[aria-current="page"]):hover{min-height:48px;background:var(--bg);color:var(--ink)}
+/* une feuille par onglet (Imperium, Mage Knight) */
+body.livre .feuille{max-width:var(--site-w);width:calc(100% - 2 * var(--site-pad));margin:0 auto;padding:0;background:var(--bg);color:var(--ink);box-shadow:5px 5px 0 -1px var(--tr1),9px 9px 0 -2px var(--tr2)}
+body.livre .tab.feuille{padding:0}
 /* la page : une feuille posée sur le mur, avec la tranche des pages suivantes */
 body.livre .tab{padding:0 var(--site-pad)}
 body.livre .learn,body.livre .tab>.page{max-width:var(--site-w);background:var(--bg);color:var(--ink);box-shadow:5px 5px 0 -1px var(--tr1),9px 9px 0 -2px var(--tr2)}
@@ -338,6 +350,10 @@ body.livre .lrmp-pied{max-width:none;margin:64px 0 0;padding:22px max(var(--site
   body.livre .apphead .lrmp-onglets>[aria-selected="true"]{min-height:44px}
   body.livre .learn{padding:0 16px 26px;box-shadow:none}
   body.livre .tab>.page{padding:20px 16px 44px;box-shadow:none}
+  body.livre .feuille{box-shadow:none}
+  body.livre .apphead :is(.themebtn,.lrmp-theme).a-libelle{height:32px;padding:0 10px 0 7px;font-size:13px}
+  body.livre .apphead .lrmp-onglets>a{flex:1 0 auto;min-height:40px;padding:0 11px;font-size:17px}
+  body.livre .apphead .lrmp-onglets:has(>:nth-child(4))>a{padding:0 8px;font-size:15.5px}
   body.livre .lrmp-pied{padding-left:16px;padding-right:16px}
 }
 @media (max-width:380px){

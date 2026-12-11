@@ -58,7 +58,13 @@ def poser(dossier, tapis):
     # 2. palettes : la première ligne de variables est la claire, les suivantes sont sombres
     n = [0]
     def pal(m):
-        P = CLAIR if n[0] == 0 else SOMBRE; n[0] += 1
+        # palette sombre si le bloc est sous un sélecteur ou une requête « dark », claire sinon
+        avant = s[:m.start()]
+        k = avant.rfind("{")
+        sel = avant[max(avant.rfind("}", 0, k), 0):k] if k >= 0 else ""
+        media = avant[max(0, k - 400):k]
+        P = SOMBRE if ("dark" in sel or ("prefers-color-scheme: dark" in media and media.rfind("@media") > media.rfind("}"))) else CLAIR
+        n[0] += 1
         return "--bg:%s; --surface:%s; --sunk:%s; --ink:%s; --muted:%s; --line:%s;" % tuple(P[k] for k in ("bg", "surface", "sunk", "ink", "muted", "line"))
     s = re.sub(r"--bg:[^;]+;\s*--surface:[^;]+;\s*--sunk:[^;]+;\s*--ink:[^;]+;\s*--muted:[^;]+;\s*--line:[^;]+;", pal, s)
     assert n[0] >= 2, "palettes introuvables dans " + chemin

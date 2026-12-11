@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
-<!--polices:Cinzel,Marcellus,Source Sans 3-->
+<!--polices:Cinzel,Marcellus,Source Sans 3,Barlow Condensed,Caveat-->
 <link rel="stylesheet" href="../commun/polices.css">
 <link rel="preload" href="../commun/polices/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../commun/polices/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,8 +12,8 @@
 <!--/polices-->
 <style>
 /* Plan : sommaire fixe à gauche (progression), colonne de lecture à droite, ateliers interactifs encadrés comme des tablettes. */
-:root{
-  --bg:#edf0f4; --surface:#ffffff; --sunk:#e2e7ee; --ink:#14233b; --muted:#56657c; --line:#c9d2de;
+:root{--couv-f:#f1e3cf;--couv-t:#a3301f;
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
   --accent:#1d4f91; --accent-ink:#ffffff; --gold:#8d6317; --gold-soft:#f5ead2;
   --ok:#1f7a4d; --ok-soft:#dff3e8; --bad:#b3372f; --bad-soft:#f9e1de;
   --mat:#a2436f; --pop:#2b6cb0; --prog:#22272e; --reg:#886615; --tra:#367a31; --civ:#676c73; --vas:#2a5db0; --ren:#7d4aa3; --ins:#c23a2b;
@@ -23,7 +23,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#0f1826; --surface:#182436; --sunk:#111c2c; --ink:#e8edf5; --muted:#9daabd; --line:#2e3d54;
+    --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
     --accent:#6fa5ec; --accent-ink:#0c1522; --gold:#e0b054; --gold-soft:#33290f;
     --ok:#5fcf97; --ok-soft:#143424; --bad:#f08a80; --bad-soft:#3b1a17;
     --mat:#d77aa4; --pop:#6aa8e8; --prog:#aab4c2; --reg:#dcae42; --tra:#74c56e; --civ:#a5abb3; --vas:#6f9cea; --ren:#b58bd6; --ins:#ee6a5a;
@@ -31,7 +31,7 @@
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0f1826; --surface:#182436; --sunk:#111c2c; --ink:#e8edf5; --muted:#9daabd; --line:#2e3d54;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#6fa5ec; --accent-ink:#0c1522; --gold:#e0b054; --gold-soft:#33290f;
   --ok:#5fcf97; --ok-soft:#143424; --bad:#f08a80; --bad-soft:#3b1a17;
   --mat:#d77aa4; --pop:#6aa8e8; --prog:#aab4c2; --reg:#dcae42; --tra:#74c56e; --civ:#a5abb3; --vas:#6f9cea; --ren:#b58bd6; --ins:#ee6a5a;
@@ -290,18 +290,18 @@ ol.setup{padding-left:22px}ol.setup li{margin-bottom:6px}
 
 /* ===== Thème « marbre et bronze » ===== */
 :root{
-  --bg:#edf0f4; --surface:#ffffff; --sunk:#e7eaef; --ink:#151e2d; --muted:#5a6578; --line:#d2d8e1;
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
   --accent:#243a6e; --accent-ink:#ffffff; --gold:#86601a; --gold-soft:#f6efe1; --laurel:#4f7a46;
   --head:#141d33; --head-ink:#f3e6c4; --head-gold:#c9a24e;
   --shadow:0 1px 2px rgba(20,30,50,.06),0 6px 20px rgba(20,30,50,.06);
   --display:"Cinzel","Marcellus",Georgia,serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0c111c; --surface:#141c2b; --sunk:#0f1623; --ink:#e9edf4; --muted:#9aa6b8; --line:#273348;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#8fb0ec; --accent-ink:#0c1522; --gold:#e1b45c; --gold-soft:#2b2312; --laurel:#86b779;
   --head:#080d17; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}}
 :root[data-theme="dark"]{
-  --bg:#0c111c; --surface:#141c2b; --sunk:#0f1623; --ink:#e9edf4; --muted:#9aa6b8; --line:#273348;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#8fb0ec; --accent-ink:#0c1522; --gold:#e1b45c; --gold-soft:#2b2312; --laurel:#86b779;
   --head:#080d17; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
 body{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
@@ -513,6 +513,17 @@ button.natb.sel small{color:inherit}
 #tab-solo.fon .fopen{display:none}
 <!--PARTAGE:expliquer.css-->
 .imp-ex{--ex-accent:var(--gold);--ex-accent-ink:var(--surface);max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,32px) 32px}
+/* direction « L'étagère » (11/12/2026) */
+body.livre .apphead .title{font-family:var(--display);font-weight:600;letter-spacing:.02em}
+body.livre #tab-solo{background:#0d2420}
+body.livre:has(#tab-solo.on) .apphead .lrmp-onglets>.on{background:#0d2420;color:#f2efe6}
+body.livre #tab-solo .panel{background:#173831;border-color:rgba(242,239,230,.13)}
+body.livre .quiz .q{background:none;padding:0;box-shadow:none}
+body.livre #nav a.on{background:#ffbe04;color:#000;font-weight:700;border-radius:0;transform:rotate(-.7deg);box-shadow:0 3px 5px -2px rgba(0,0,0,.35)}
+body.livre #nav a.on .n{background:#000;color:#ffbe04;border-color:#000}
+body.livre #nav .brand{font-family:var(--cond);font-size:24px;letter-spacing:0;text-transform:none}
+/*tapis*/body.livre :is(.quiz,.rappel,.lab,#tab-solo){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#6fa5ec; --accent-ink:#0c1522; --gold:#e0b054; --gold-soft:#33290f; --ok:#5fcf97; --ok-soft:#143424; --bad:#f08a80; --bad-soft:#3b1a17; --mat:#d77aa4; --pop:#6aa8e8; --prog:#aab4c2; --reg:#dcae42; --tra:#74c56e; --civ:#a5abb3; --vas:#6f9cea; --ren:#b58bd6; --ins:#ee6a5a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.quiz,.rappel,.lab,#tab-solo) :is(.quiz,.rappel,.lab,#tab-solo){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
 </head>
 <body>
@@ -523,8 +534,8 @@ button.natb.sel small{color:inherit}
 
 
 
-<header class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 22V6M13 22c-4 0-7-3-8-7 3 0 6 2 8 5M13 22c4 0 7-3 8-7-3 0-6 2-8 5M13 14c-3 0-5-2-6-5 3 0 5 2 6 4M13 14c3 0 5-2 6-5-3 0-5 2-6 4M13 7c-1.5-1-2-3-1.5-4.5C13 3.5 13.5 5 13 7z" fill="none" stroke="#c9a24e" stroke-width="1.5" stroke-linecap="round"/></svg>{{nom_jeu}}</div><div class="lrmp-onglets" role="group" aria-label="Sections"><button type="button" data-tab="apprendre">{{onglet_apprendre}}</button><button type="button" data-tab="expliquer">{{onglet_expliquer}}</button><button type="button" data-tab="solo">{{onglet_solo}}</button><button type="button" data-tab="aide">{{onglet_aide}}</button></div><button type="button" class="lrmp-theme" id="lrmp-theme" aria-label="{{bouton_theme}}"><span aria-hidden="true">◐</span></button></header>
-<div class="tab" id="tab-apprendre"><div class="app">
+<header class="apphead"><div class="in"><p class="title">{{nom_jeu}}</p><div class="lrmp-onglets" role="group" aria-label="Sections"><button type="button" data-tab="apprendre">{{onglet_apprendre}}</button><button type="button" data-tab="expliquer">{{onglet_expliquer}}</button><button type="button" data-tab="solo">{{onglet_solo}}</button><button type="button" data-tab="aide">{{onglet_aide}}</button></div></div></header>
+<div class="tab feuille" id="tab-apprendre"><div class="app">
 <nav id="nav">
   <p class="brand">{{apprendre_titre}}<small>{{apprendre_sous_titre}}</small></p>
   <div class="bar"><i id="bar"></i></div>
@@ -539,12 +550,12 @@ button.natb.sel small{color:inherit}
 </nav>
 <main id="main"><div id="rech-zone"></div></main>
 </div></div>
-<div class="tab" id="tab-solo"><p id="hd"></p><div class="wrap">
+<div class="tab feuille" id="tab-solo"><p id="hd"></p><div class="wrap">
   <section class="panel" aria-live="polite"><h2 id="title">{{nouvelle_partie}}</h2><ul id="log"></ul><div id="prompt"></div></section>
   <aside class="panel" id="board"></aside>
 </div></div>
-<div class="tab" id="tab-expliquer"><div class="lrmp-ex imp-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p><p class="lrmp-ex-duree">{{ex_duree}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
-<div class="tab" id="tab-aide"><div class="aide" id="aide"></div></div>
+<div class="tab feuille" id="tab-expliquer"><div class="lrmp-ex imp-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p><p class="lrmp-ex-duree">{{ex_duree}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<div class="tab feuille" id="tab-aide"><div class="aide" id="aide"></div></div>
 <div id="help" hidden><div role="dialog" aria-labelledby="helpt"><h2 id="helpt"></h2><p id="helpb"></p><button type="button" class="pri" id="helpx">{{fermer}}</button></div></div>
 <script>
 (function(){

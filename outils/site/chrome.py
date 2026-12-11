@@ -67,6 +67,18 @@ bar = f"""<header class="sitehead">
 </div>
 </header><!--/sitehead-->
 """
+LIBELLE = r"""<script id="theme-libelle">/* bouton de thème des applis converties : le mode en cours écrit en toutes lettres (demande de Paul, 11/12/2026) */
+(function(){var d=document.documentElement,fr=(d.lang||'fr').slice(0,2)==='fr',sonde;
+function lum(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 1;var v=m.slice(0,3).map(function(x){x=x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function maj(){if(!document.body||!document.body.classList.contains('livre'))return;var b=document.querySelector('.apphead #theme,.apphead #lrmp-theme');if(!b)return;
+if(!sonde){sonde=document.createElement('i');sonde.style.cssText='position:absolute;width:0;height:0;overflow:hidden;background:var(--bg)';document.body.appendChild(sonde)}
+var s=lum(getComputedStyle(sonde).backgroundColor)<.25,t=s?(fr?'Sombre':'Dark'):(fr?'Clair':'Light'),l=b.querySelector('.th-l');
+if(!l){l=document.createElement('span');l.className='th-l';b.appendChild(l)}if(l.textContent!==t)l.textContent=t;b.classList.add('a-libelle')}
+try{new MutationObserver(maj).observe(d,{attributes:true,attributeFilter:['data-theme','class']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',maj)}catch(e){}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#theme,#lrmp-theme'))setTimeout(maj,0)},true);
+document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})();</script>
+"""
+bar += LIBELLE
 
 # app-specific offsets so the app's own sticky bars sit below the site header
 extra = ""
@@ -101,12 +113,13 @@ body:not(.livre) main{max-width:var(--site-w)!important;padding-left:var(--site-
 """
 s = re.sub(r'<style id="sitehead-css-(imp|mk|ae)">.*?</style>\n?', '', s, flags=re.S)
 s = s.replace("</head>", css + extra + "</head>", 1)
+s = re.sub(r'\n?<script id="theme-libelle">.*?</script>', '', s, flags=re.S)
 s = re.sub(r"(<body[^>]*>)\n?", lambda m: m.group(1) + "\n" + bar, s, count=1)
 
 # Direction « L'étagère » (11/12/2026) : les applis converties reçoivent la classe « livre » sur <body> (styles : section
 # « livre » de commun/composants.css) et, dans leur couverture (.apphead), le retour à l'étagère et leur genre.
 LIVRE = {"brass-birmingham": "tuto", "spirit-island": "tuto", "nemesis": "tuto", "puerto-rico": "tuto",
-         "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil"}
+         "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil", "imperium": "tuto"}
 GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide de stratégie", "outil": "Outils", "retour": "Retour à l'étagère"},
           "en": {"tuto": "Tutorial", "guide": "Strategy guide", "outil": "Tools", "retour": "Back to the shelf"}}
 dossier = os.path.basename(os.path.dirname(os.path.abspath(path)))

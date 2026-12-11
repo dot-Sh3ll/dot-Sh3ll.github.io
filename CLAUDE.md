@@ -860,3 +860,8 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   « Expliquer le jeu » : `outils/site/partage/expliquer.js` dessine autrement quand `body.livre` (`dessinerLivre()`) : progression en cartes distribuées, la phrase à dire sur une fiche bristol (« À dire à la table »),
   ce que la table voit en cartes crème sur le tapis, « Ce qu'il faut retenir » (`big1`) sur une planche de bois, le rappel en post-it **collé sous la fiche, ruban crème** (Paul : le scotch vert sur le tapis vert ne marche pas),
   « Pour plus tard » en fiches avec le moment écrit à la main en rouge, bouton « Suivant : <écran suivant> ». Styles en fin de `partage/expliquer.css`. Imperium et Mage Knight gardent l'ancien rendu.
+- **Imperium dans la nouvelle direction (11/12/2026, 16 h)** : `"imperium": "tuto"` dans `LIVRE` ; couverture `.apphead` dans `outils/imperium/page.html` (plus de `header.top` ni de logo ; `ateliers.js` vise `.apphead .lrmp-onglets`) ;
+  chaque onglet est une feuille (`.tab.feuille`) ; papier par défaut, thème clair / sombre seulement (`theme.py` : `["light", "dark"]`, plus de mode automatique) ; tapis : `.quiz,.rappel,.lab,#tab-solo`.
+  `livre.py` choisit désormais la palette d'un bloc d'après son sélecteur (« dark » = tapis), pour les pages qui redéfinissent leurs couleurs plusieurs fois.
+  **Bouton de thème : le mode en cours écrit en toutes lettres (« Clair » / « Sombre », demande de Paul)** : script `theme-libelle` posé par `chrome.py` avec la barre, lit la couleur de `--bg`.
+  Aeon's End : les trois étapes de « Nouveau marché » côte à côte au-dessus de 980 px (demande de Paul). **Mage Knight : pas encore converti.**

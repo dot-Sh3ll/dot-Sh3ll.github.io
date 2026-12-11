@@ -24,7 +24,7 @@ from langs import available
 
 # dossier : (code, modes, ancre). L'ancre est une expression régulière ; le bouton est posé juste après.
 APPS = {
-    "imperium": ("imp", ["auto", "dark", "light"], r'(<header class="top">.*?<div class="lrmp-onglets"[^>]*>.*?</div>)'),
+    "imperium": ("imp", ["light", "dark"], r'(<header class="apphead"><div class="in">.*?<p class="title">.*?</p>)'),
     "aeons-end": ("ae", ["dark", "light"], r'(<header class="apphead"><div class="in">.*?<p class="title">.*?</p>)'),
     "mage-knight": ("mk", ["dark", "light"], r'(<nav class="modes lrmp-onglets".*?</nav>)'),
 }
