@@ -321,8 +321,10 @@ body.livre ol.rules>li{padding:15px 0 15px 46px;background:none;border:0;border-
 body.livre ol.rules>li::before{left:0;top:12px;width:auto;height:auto;display:block;background:none;border-radius:0;color:var(--accent);font:700 30px/1 var(--display)}
 /* post-it : le bon réflexe ; feuille scotchée : l'encadré d'un guide */
 body.livre .reflexe{position:relative;max-width:600px;margin:34px auto 28px;padding:24px 22px 16px;border:0;border-radius:0;background:var(--da-jaune);color:var(--da-encre);transform:rotate(-.7deg);box-shadow:0 14px 22px -14px rgba(0,0,0,.6)}
-body.livre .reflexe::before,body.livre .encadre::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:25px;margin-left:-48px;background:rgba(23,56,49,.9);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-:root[data-theme="dark"] body.livre .reflexe::before,:root[data-theme="dark"] body.livre .encadre::before{background:rgba(58,118,105,.96)}
+body.livre .reflexe::before,body.livre .encadre::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:25px;margin-left:-48px;background:var(--scotch);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+/* scotch : vert sur le papier, crème sur un fond sombre (classe lrmp-fond-sombre posée par le script theme-libelle) */
+body.livre{--scotch:rgba(23,56,49,.9)}
+html.lrmp-fond-sombre body.livre{--scotch:rgba(255,253,246,.85)}
 body.livre .reflexe>b{margin-bottom:5px;color:var(--da-encre);font:700 20px/1.1 var(--cond);letter-spacing:0;text-transform:none}
 body.livre .encadre{position:relative;margin:36px 4px 28px;padding:28px 22px 14px;border:0;border-radius:0;background:#fffdf6;color:var(--da-encre);transform:rotate(-.35deg);box-shadow:0 14px 24px -16px rgba(0,0,0,.6),0 0 0 1px #e4ddca}
 body.livre .encadre b,body.livre .encadre.rouge b{color:var(--da-encre)}
@@ -361,3 +363,4 @@ body.livre .lrmp-pied{max-width:none;margin:64px 0 0;padding:22px max(var(--site
   body.livre .apphead .lrmp-onglets:has(>:nth-child(4))>button{padding:0 6px;font-size:14.5px}
 }
 @media print{body.livre{background:#fff}body.livre .learn,body.livre .tab>.page{box-shadow:none}}
+body.livre .badge.cap{color:#2a1205}

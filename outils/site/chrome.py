@@ -70,9 +70,9 @@ bar = f"""<header class="sitehead">
 LIBELLE = r"""<script id="theme-libelle">/* bouton de thème des applis converties : le mode en cours écrit en toutes lettres (demande de Paul, 11/12/2026) */
 (function(){var d=document.documentElement,fr=(d.lang||'fr').slice(0,2)==='fr',sonde;
 function lum(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 1;var v=m.slice(0,3).map(function(x){x=x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
-function maj(){if(!document.body||!document.body.classList.contains('livre'))return;var b=document.querySelector('.apphead #theme,.apphead #lrmp-theme');if(!b)return;
+function maj(){if(!document.body||!document.body.classList.contains('livre'))return;var b=document.querySelector('.apphead #theme,.apphead #lrmp-theme');
 if(!sonde){sonde=document.createElement('i');sonde.style.cssText='position:absolute;width:0;height:0;overflow:hidden;background:var(--bg)';document.body.appendChild(sonde)}
-var s=lum(getComputedStyle(sonde).backgroundColor)<.25,t=s?(fr?'Sombre':'Dark'):(fr?'Clair':'Light'),l=b.querySelector('.th-l');
+var s=lum(getComputedStyle(sonde).backgroundColor)<.25;d.classList.toggle('lrmp-fond-sombre',s);if(!b)return;var t=s?(fr?'Sombre':'Dark'):(fr?'Clair':'Light'),l=b.querySelector('.th-l');
 if(!l){l=document.createElement('span');l.className='th-l';b.appendChild(l)}if(l.textContent!==t)l.textContent=t;b.classList.add('a-libelle')}
 try{new MutationObserver(maj).observe(d,{attributes:true,attributeFilter:['data-theme','class']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',maj)}catch(e){}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#theme,#lrmp-theme'))setTimeout(maj,0)},true);
