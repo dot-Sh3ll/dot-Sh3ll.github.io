@@ -135,6 +135,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .quizbox ul.bilan{list-style:none;padding:0;margin:12px 0}.quizbox ul.bilan li{display:flex;gap:8px;margin:6px 0}
 .quizbox ul.bilan .ok{color:var(--ok);font-weight:700}.quizbox ul.bilan .ko{color:var(--bad);font-weight:700}
 .quizbox ul.bilan a{cursor:pointer}
+.qsout{max-width:420px}.qsout[hidden]{display:none}.qsout .lrmp-soutien{margin-top:18px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
 @media print{.apphead,nav.toc,.pager{display:none}}
@@ -361,6 +362,7 @@ const GUIDE = {
  }
 };
 </script>
+<script src="../commun/soutien.js?v=379d2e2a87" defer></script>
 <script>
 (function(){
 "use strict";
@@ -420,14 +422,17 @@ const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
 function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
 function quiz(){
   const box=$("#quiz");if(!box)return;
+  /* encart de fin (commun/soutien.js, type fin-guide) : sous le quiz dès qu'il a été fini une fois, quel que soit le score */
+  let so=$("#qsout");if(!so){so=document.createElement("div");so.id="qsout";so.className="qsout";so.setAttribute("data-lrmp-soutien","fin-guide");box.after(so)}
   if(QS.i>=Q.length){
     const n=QS.rep.filter(Boolean).length;
     box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
     <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
     <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
-    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
+    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();so.hidden=false;
     $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
   }
+  so.hidden=!ST.quiz;
   const q=Q[QS.i],o=opts(q,QS.i);
   box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
   <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;

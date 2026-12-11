@@ -3,6 +3,7 @@
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
      'fin'     : encart compact dans le sommaire d'« Apprendre », entre la progression et la recherche, une fois tout le parcours terminé ;
+     'fin-guide' : encart de fin d'un guide de stratégie (Twilight Struggle, Pax Pamir), sous le bilan du quiz final quel que soit le score : don + achat en français seulement ;
      'boite'   : petit encart « Il vous manque la boîte ? » + achat du jeu, en français seulement (guides de stratégie) ;
      'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu sur Ludum, en français seulement) ;
      'ligne-achat' : une ligne discrète en bas du sommaire d'« Apprendre » tant que le parcours n'est pas terminé (achat du jeu, en français seulement ;
@@ -27,11 +28,13 @@
   var T=EN?{
     epreuve:['Did this tutorial help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
     fin:'Well done! Tutorial finished \uD83D\uDD25<br>Was it useful?',
+    finGuide:'Well done! Strategy studied \uD83D\uDD25<br>Was it useful?',
     partie:['Did this companion help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
     don:'Buy me a coffee', gratuit:'This tool is free.'
   }:{
     epreuve:['Ce tutoriel vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     fin:'Bravo ! Tutoriel terminé \uD83D\uDD25<br>Il vous a été utile ?',
+    finGuide:'Bravo ! Stratégie étudiée \uD83D\uDD25<br>Elle vous a été utile ?', achatCourt:'Acheter sur Ludum',
     partie:['Ce compagnon vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} sur Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} sur Ludum',
     affilie:'Lien affilié : en achetant par ce lien, vous soutenez mon travail. Ludum me reverse une commission sur votre achat.'
@@ -41,6 +44,9 @@
     if(type==='fin'){ var f=JEUX[jeu]; return '<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.fin+'</p>'
       +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin">'+T.don+' \u2764\uFE0F</a></p>'
       +(!EN&&f?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+f[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin">'+T.achat.replace('{j}',f[0])+'</a> '+T.aff+'</p>':'')+'</aside>'; }
+    if(type==='fin-guide'){ var g2=JEUX[jeu]; return '<aside class="lrmp-soutien lrmp-soutien-c lrmp-soutien-g"><p class="lrmp-soutien-t">'+T.finGuide+'</p>'
+      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin-guide">'+T.don+' \u2764\uFE0F</a></p>'
+      +(!EN&&g2?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+g2[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin-guide">'+T.achatCourt+'</a> '+T.aff+'</p>':'')+'</aside>'; }
     if(type==='boite'){ var x=JEUX[jeu]; return EN||!x?'':'<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.boite+'</p>'
       +'<p class="lrmp-soutien-n"><a href="'+x[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-guide">'+T.achat.replace('{j}',x[0])+'</a> '+T.aff+'</p></aside>'; }
     if(type==='ligne-don') return '<p class="lrmp-soutien-l">'+T.gratuit+' <a href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-ligne">'+T.don+'</a></p>';
