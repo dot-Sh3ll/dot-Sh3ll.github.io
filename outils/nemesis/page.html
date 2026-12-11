@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{titre}}
 <meta name="description" {{description}}>
-<!--polices:Rajdhani,Source Sans 3--><!--/polices-->
+<!--polices:Rajdhani,Source Sans 3,Barlow Condensed,Caveat--><!--/polices-->
 <style>
 /* Plan : barre d'onglets collante, sommaire à gauche avec progression, colonne de lecture à droite.
    Couleurs : complexe sombre, vert acide (Intrus), orange d'alerte. Sections A, B, C en vert, violet, rouge comme sur l'aide de jeu. */
-:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
-  --bg:#eef0ec; --surface:#fbfcfa; --sunk:#e1e5df; --ink:#1b211d; --muted:#5b665e; --line:#c9d1c8;
+:root{--couv-f:#0f1510;--couv-t:#a4dc45;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
   --accent:#4b7711; --accent-ink:#ffffff; --terra:#b4491c; --terra-soft:#f7e3d8;
   --ok:#2c7a3f; --ok-soft:#e1f1e3; --bad:#b3372f; --bad-soft:#f8e1dd;
   --secA:#27795a; --secB:#7a4fc4; --secC:#c43a3a; --secX:#656d68;
@@ -21,14 +21,14 @@
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0f1311; --surface:#171d19; --sunk:#111613; --ink:#e3eae4; --muted:#9aa89d; --line:#2c3630;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#9bd33a; --accent-ink:#0d1509; --terra:#ff8a4c; --terra-soft:#3a2214;
   --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#0f1311; --surface:#171d19; --sunk:#111613; --ink:#e3eae4; --muted:#9aa89d; --line:#2c3630;
+    --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
     --accent:#9bd33a; --accent-ink:#0d1509; --terra:#ff8a4c; --terra-soft:#3a2214;
     --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
   }
@@ -296,6 +296,8 @@ h1{font-weight:700;text-transform:uppercase}
 @media print{.apphead,nav.toc,.pager,.lab button{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 <!--PARTAGE:expliquer.css-->
+/*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#9bd33a; --accent-ink:#0d1509; --terra:#ff8a4c; --terra-soft:#3a2214; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
 </head>
 <body>

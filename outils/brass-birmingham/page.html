@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titre_page}}</title>
-<!--polices:{{_police}},Source Sans 3--><!--/polices-->
+<!--polices:{{_police}},Source Sans 3,Barlow Condensed,Caveat--><!--/polices-->
 <style>
 /* Brass Birmingham : sommaire par chapitres à gauche, colonne de lecture à droite (même plan que Spirit Island).
    Couleurs : la nuit des Midlands, le cuivre des fours. Thème sombre par défaut (« Black by day, red by night »), clair en option. */
-:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
-  --bg:#f6f1ea; --surface:#ffffff; --sunk:#ece4d8; --ink:#231b14; --muted:#655648; --line:#d9cdbd;
-  --accent:{{_accent_clair}}; --accent-ink:#ffffff; --terra:#7a4fa0; --terra-soft:#efe6f5;
+:root{--couv-f:#23160b;--couv-t:#eba864;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
+  --accent:#9a4b10; --accent-ink:#ffffff; --terra:#7a4fa0; --terra-soft:#efe6f5;
   --ok:#2c7a3f; --ok-soft:#e1f1e3; --bad:#b3372f; --bad-soft:#f8e1dd;
   --canal:#4b8fd0; --adv:#6f7886; --ch:#2b2b2b; --fe:#d9822b;
   --display:"{{_police}}",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
-:root:not([data-theme="light"]){color-scheme:dark;
-  --bg:#14100d; --surface:#1e1814; --sunk:#17120f; --ink:#efe6dc; --muted:#b3a291; --line:#3a2f27;
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#e0893a; --accent-ink:#1d0f03; --terra:#c4a0e6; --terra-soft:#2c2236;
   --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
   --canal:#5fa3e6; --adv:#6f7886; --ch:#0d0d0d; --fe:#e0893a;}
@@ -156,6 +156,8 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 @media print{.apphead,nav.toc,.pager{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
 <!--PARTAGE:expliquer.css-->
+/*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#e0893a; --accent-ink:#1d0f03; --terra:#c4a0e6; --terra-soft:#2c2236; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --canal:#5fa3e6; --adv:#6f7886; --ch:#0d0d0d; --fe:#e0893a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
 </head>
 <body>
@@ -457,8 +459,8 @@ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.
 $('#aide').innerHTML=PARC.aide;
 function tab(t){$$('.lrmp-onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='tab-'+t));LS.set('bb-tab',t);window.scrollTo(0,0)}
 $$('.lrmp-onglets button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-const TH=['dark','light'];let th=LS.get('bb-theme','dark');
-if(!TH.includes(th))th='dark';const applyTh=()=>{document.documentElement.setAttribute('data-theme',th);$('#theme').title=U.theme[th]};
+const TH=['dark','light'];let th=LS.get('bb-theme','light');
+if(!TH.includes(th))th='light';const applyTh=()=>{document.documentElement.setAttribute('data-theme',th);$('#theme').title=U.theme[th]};
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set('bb-theme',th);applyTh()};applyTh();
 const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:CUR0,false);
 if(!CH.some(c=>c.id===h0)){const t=LS.get('bb-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}

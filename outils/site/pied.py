@@ -16,9 +16,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from langs import available, page_file
 
 T = {
-    "fr": ("← Toutes les aides de jeu", "💌 Signaler un problème", "Cet outil vous a plu ? Offrez-moi un café ❤️",
+    "fr": ("← Retour à l'étagère", "💌 Signaler un problème", "Cet outil vous a plu ? Offrez-moi un café ❤️",
            "Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu."),
-    "en": ("← All game aids", "💌 Report a problem", "Enjoyed this tool? Buy me a coffee ❤️",
+    "en": ("← Back to the shelf", "💌 Report a problem", "Enjoyed this tool? Buy me a coffee ❤️",
            "Unofficial, free fan-made tool, not affiliated with the game's publisher."),
 }
 SAUVE = {

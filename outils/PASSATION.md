@@ -17,6 +17,16 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 - **Publications BGG et Reddit d'Ark Nova** rédigées (avec un paragraphe « Why a website and not one big post here? ») : Paul les a postées. Il répond lui-même aux commentaires ;
   une réponse lui a été proposée le 11/12 pour un commentaire qui relevait l'usage de l'IA (réponse : l'IA aide à construire le site, la stratégie vient de ses parties et des joueurs crédités).
 
+## Nouvelle direction dans les applis (11/12/2026, soir) : sept applis converties, trois à faire
+
+- Validée par Paul sur maquette (https://claude.ai/artifact/Jn1cyrscBeRsADy6FXB1Es) et poussée : Brass Birmingham, Spirit Island, Nemesis, Puerto Rico, Ark Nova, Twilight Struggle, Pax Pamir.
+  Mécanique et recette : `CLAUDE.md`, « Applis dans la direction « L'étagère » » (`LIVRE` de `chrome.py`, `outils/site/livre.py`, section `body.livre` de `commun/composants.css`).
+- **À faire : Imperium, Mage Knight, Aeon's End.** Leurs pages ont un en-tête et un thème propres (`theme.py`, palettes `outils/site/themes/<code>.css`) : il faut d'abord leur donner
+  `.apphead .in` + `.title` + `.lrmp-onglets` (ou adapter la section `body.livre`), puis poser le compagnon de Mage Knight, le solo d'Imperium et les outils d'Aeon's End sur le tapis,
+  avec les sous-onglets en étiquettes sur une planche de bois (planche « Outils » de la maquette). Livre Outils : `LIVRE[...]="outil"` (Aeon's End).
+- Questions posées à Paul, sans réponse : texte courant en Barlow ou police de chaque appli (gardée pour l'instant) ; Mage Knight et Aeon's End sombres (tapis) par défaut ?
+- Demandes de Paul du même soir, faites : post-it « Bon réflexe » centré, tasse d'origine gardée dans la barre, autocollant « Mis à jour » sans date sur les couvertures de l'accueil.
+
 ## Points ouverts (11/12/2026)
 
 - Guides : « 1 bonnes réponses sur 5 » au singulier (`q_score` des `i18n` des trois guides, pas d'accord du nombre) : à corriger si Paul le remarque ou le demande.

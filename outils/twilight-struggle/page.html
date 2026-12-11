@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titre_page}}</title>
-<!--polices:{{_police}},Source Sans 3--><!--/polices-->
+<!--polices:{{_police}},Source Sans 3,Barlow Condensed,Caveat--><!--/polices-->
 <style>
 /* Guide de stratégie (Twilight Struggle) : sommaire par chapitres et étapes comme les tutoriels, quiz final unique, calculateur de réalignement.
    Couleurs : le rouge et le bleu de la guerre froide. Thème sombre par défaut, clair en option (bouton ◐).
    Même gabarit que outils/pax-pamir/page.html (sans le calculateur). */
-:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
-  --bg:#f4f2ee; --surface:#ffffff; --sunk:#e9e5de; --ink:#1d1a17; --muted:#5d5750; --line:#d9d2c6;
-  --accent:#b3352d; --accent-ink:#ffffff; --bleu:#2f5ea8; --bleu-soft:#e4ecf8; --rouge-soft:#f8e3e1; --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
+:root{--couv-f:#a8231b;--couv-t:#ffffff;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
+  --accent:#b3352d; --accent-ink:#ffffff; --bleu:#2f5ea8; --bleu-soft:#e4ecf8; --rouge-soft:#f8e3e1; --ok:#2c784b; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
   --display:"{{_police}}",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
-:root:not([data-theme="light"]){color-scheme:dark;
-  --bg:#121417; --surface:#1b1e23; --sunk:#16181c; --ink:#ece9e4; --muted:#a8a29a; --line:#30343b;
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#e0574f; --accent-ink:#1c0605; --bleu:#7ea9e8; --bleu-soft:#1a2535; --rouge-soft:#33191a; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a;}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -110,6 +110,8 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
 @media print{.apphead,nav.toc,.pager{display:none}}
+/*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#e0574f; --accent-ink:#1c0605; --bleu:#7ea9e8; --bleu-soft:#1a2535; --rouge-soft:#33191a; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
 </head>
 <body>
@@ -221,7 +223,7 @@ function quiz(id){
 /* départ */
 voir(cible(location.hash.slice(1))||ST.cur,false);
 /* thème */
-const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const TH=["dark","light"];let th=LS.get("theme","light");if(!TH.includes(th))th="light";
 const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
 $("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
 /* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */

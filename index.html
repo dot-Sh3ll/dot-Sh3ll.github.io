@@ -143,6 +143,8 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .cv p{margin:0;font-size:15.5px;line-height:1.42;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
 .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .date{font-size:13px;font-weight:500;opacity:.85}
+/* livre mis à jour depuis moins de 30 jours : un petit autocollant « Mis à jour », sans date (demande de Paul, 11/12/2026) */
+.date.maj{align-self:flex-end;margin:0 0 4px 2px;padding:4px 9px 5px;background:var(--gold);color:#000;opacity:1;font-family:var(--cond);font-weight:700;font-size:15px;line-height:1;white-space:nowrap;transform:rotate(-5deg);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .go{background:var(--t);color:var(--f);font-weight:700;font-size:15px;padding:9px 18px;border-radius:3px;white-space:nowrap}
 .livre.inv .go{background:var(--f);color:var(--t)}
 /* le livre à la une (le premier de chaque étagère) est posé de face */
@@ -888,8 +890,9 @@ footer a{color:var(--gold)}
         if(beta){ var bb=document.createElement("span"); bb.className="badge beta"; bb.textContent=lang==="fr"?"Bêta":"Beta"; box.appendChild(bb) }
       });
       var dt=el.querySelector(".date");
-      /* seulement la date de mise à jour, jamais la date d'ajout (demande de Paul, 11/12/2026) */
-      if(dt) dt.textContent=u!==c?W("updOn")+fmt(u):"";
+      /* ni date d'ajout ni date de mise à jour : un petit autocollant « Mis à jour » pendant 30 jours,
+         sauf sur le livre qui porte déjà la grande pastille (demande de Paul, 11/12/2026) */
+      if(dt){ var maj=u!==c&&!isUpd&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH; dt.textContent=maj?W("upd"):""; dt.classList.toggle("maj",maj) }
     });
   }
   var norm=function(t){return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");};

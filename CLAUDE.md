@@ -85,13 +85,29 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
   sans filtre, celles qui tiennent sur la planche (même ordre : la fiche « Nouveau » ou « Mis à jour » en tête, puis l'alphabet), puis une petite pile de feuilles « Voir les n autres fiches » (`.pile-f`, `rangerFiches()`), qui remplace la liste « Les autres fiches » (retirée à la demande de Paul, 11/12/2026) ; ouverte, ou en filtrant, toutes les fiches, chaque planche remplie avant la suivante. Téléphone : 4 fiches puis le bouton.
   **Tri par catégorie (demande de Paul, 11/12/2026)** : menu « Toutes les catégories » entre la recherche et le menu des jeux (`#cat` : Tutoriels, Outils, Guides de stratégie, Fiches à imprimer ; adresse `?cat=tuto|outil|guide|fiche`, cumulable avec `?jeu=`). Une catégorie choisie ne laisse que sa section ; avec un jeu, la planche du jeu et « Tous les autres jeux » ne gardent que ce genre. Dans `apply()`, les sections sont affichées ou masquées **avant** `ranger()` : une étagère masquée n'a pas de largeur. Qui suis-je (cadre de photo d'origine), formulaire crème, pied vert foncé avec chant de bois.
   **Ne jamais écrire les livres ni les fiches dans index.html à la main : source unique `outils/site/accueil/catalogue.json`, écrite par `etagere.py` (voir « Accueil : catalogue et contrôles »).** La barre et le pied des applis n'ont pas changé (à décider avec Paul).
-- **Maquette des applis dans la nouvelle direction (11/12/2026, proposée à Paul, pas encore validée ni codée)** : Design « Less Rules, More Play · les applis dans la nouvelle direction »
-  (https://claude.ai/artifact/Jn1cyrscBeRsADy6FXB1Es ; générateur gardé dans `outils/maquettes/applis/gen.py`, il lit aussi `commun.py` de la maquette de l'accueil, hors dépôt).
-  Idée : le livre sorti de l'étagère. La couverture du jeu (couleurs et police de son livre) coiffe la page, les onglets sont des intercalaires, « Retour à l'étagère » en haut.
-  Trois matières : on lit sur le papier crème, on joue sur le tapis vert (quiz, exercices, outils), on retient sur un post-it jaune à scotch vert (bon réflexe).
-  Étape en cours du sommaire en bande jaune, encouragement en Caveat, sous-onglets d'un outil en étiquettes sur une planche de bois, thème sombre = toute la page sur le tapis.
-  Planches : le principe, tutoriel (Brass Birmingham : ordinateur, téléphone, sombre), guide (Ark Nova, « Deux écoles » en deux feuilles scotchées), outils (Mage Knight, compagnon).
-  **Ne rien coder dans les applis avant l'accord de Paul** (changement d'identité visuelle : chaque jeu perdrait son thème propre au profit de la page crème).
+- **Applis dans la direction « L'étagère » : validée par Paul le 11/12/2026 (« parfait, tu peux pousser la nouvelle DA »), en ligne sur sept applis** :
+  Brass Birmingham, Spirit Island, Nemesis, Puerto Rico (tutoriels), Ark Nova, Twilight Struggle, Pax Pamir (guides). **Restent à convertir : Imperium, Mage Knight, Aeon's End**
+  (en-têtes et thèmes propres : `header.top`, `header.topbar`, `theme.py` ; compagnon et outils sur le tapis, sous-onglets en étiquettes sur une planche de bois, voir la maquette).
+  Maquette : Design « Less Rules, More Play · les applis dans la nouvelle direction » (https://claude.ai/artifact/Jn1cyrscBeRsADy6FXB1Es ; générateur `outils/maquettes/applis/gen.py`,
+  il lit aussi `commun.py` de la maquette de l'accueil, hors dépôt).
+  Idée : le livre sorti de l'étagère. La couverture du jeu (couleurs `fond` / `texte` de son livre dans `catalogue.json`, sa police de titre) coiffe la page, avec « Retour à l'étagère »,
+  le genre souligné (Tutoriel, Guide de stratégie) et les onglets en intercalaires. Trois matières : on lit sur le papier crème (`#f2efe6`), on joue sur le tapis vert
+  (quiz, rappels, exercices, calculateur : panneaux `#173831`, réponses crème), on retient sur un post-it jaune à scotch vert (« Bon réflexe », **centré**, demande de Paul).
+  Étape en cours du sommaire en bande jaune, encouragement en Caveat, repères en Barlow Condensed, encadrés des guides (« Deux écoles », « Petit rappel ») en feuille scotchée,
+  bouton « Étape suivante » jaune, pied vert foncé avec chant de bois sur toute la largeur, mur vert autour de la feuille. Thème sombre = toute la page sur le tapis (`#0d2420`).
+  **La barre du site ne change pas de contenu : logo, FR · EN, « Offrir un café » et la tasse d'origine (demande de Paul).**
+  **Mécanique (à suivre pour convertir une appli)** :
+  1. `LIVRE` dans `outils/site/chrome.py` (`dossier: "tuto" | "guide" | "outil"`) : pose `class="livre"` sur `<body>`, et dans `.apphead .in` le lien `.lrmp-retour` et le genre `.lrmp-genre`.
+  2. `python3 outils/site/livre.py <dossier> "<sélecteurs du tapis>"` écrit dans `outils/<dossier>/page.html` la palette claire (papier), la palette sombre (tapis), `--couv-f` / `--couv-t`,
+     le bloc `/*tapis*/…/*/tapis*/` (ne pas l'écrire à la main) et les polices Barlow Condensed et Caveat. Tutoriels : `".q,.rappel,.lab"` ; guides : `".quizbox,.calc"`.
+     Il signale les couleurs trop pâles sur le papier (AA 4,5:1) : les assombrir dans `page.html` (fait : accent clair de Brass `#9a4b10`, de Spirit Island `#247768`, `--ok` des guides `#2c784b`).
+  3. `sh outils/<dossier>/build.sh`, `seo.py`, `verifier.py`, puis le test au navigateur (FR, EN, 1280 et 390 px, clair et sombre : aucune erreur, aucun débordement, onglets, thème).
+  Tous les styles communs sont dans la section « direction « L'étagère » dans les applis » de `commun/composants.css`, sous `body.livre` : une appli hors de `LIVRE` ne change pas.
+  Thème par défaut : clair (le papier) pour Brass Birmingham et les trois guides, qui étaient sombres par défaut (un choix déjà enregistré par le visiteur est gardé, aucune clé changée) ;
+  Nemesis, Puerto Rico et Spirit Island suivent toujours le système.
+  Sur téléphone : la couverture défile, seuls les intercalaires restent collés en haut ; quatre onglets tiennent à 360 px, au-delà la bande défile.
+  **Écarts avec la maquette, signalés à Paul** : le texte courant garde la police de chaque appli (Source Sans 3, pas Barlow) ; les schémas dessinés dans un exercice restent en palette sombre
+  (la maquette les posait sur une carte blanche) ; « Deux écoles » est une seule feuille scotchée, pas deux côte à côte.
 - Maquettes : artefact Design « Less Rules, More Play · maquette du nouveau logo » (https://claude.ai/artifact/6kzgCKHjFaG5YpiGCrQ2SZ), propositions de cartes A à F.
 
 ### Blocs générés dans les pages (ne pas les écrire à la main)
@@ -808,6 +824,7 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - **« Quoi de neuf » sans dates (demande de Paul, 11/12/2026)** : `nouveautes.py` n'affiche plus la date (gardée dans le JSON pour l'ordre) ; chaque entrée a une puce, comme « À venir » (`.actu-c li::before` d'`index.html`).
 - **Menu « Tous les jeux » de l'accueil par ordre alphabétique (demande de Paul, 11/12/2026)** : « Tous les jeux (n) » en tête, puis les jeux triés par nom ; `trier_menu()` d'`accueil.py` le refait à chaque nouveau jeu.
 - **Accueil : plus de date d'ajout (demande de Paul, 11/12/2026)** : sous une carte d'appli ou de fiche, seule « Mis à jour le … » s'affiche, quand `data-updated` diffère de `data-created` (`decorate()` d'`index.html`) ; les badges « Nouveau » / « Mis à jour » ne changent pas.
+- **Accueil : autocollant « Mis à jour » sans date (demande de Paul, 11/12/2026, remplace « Mis à jour le … »)** : sur la couverture d'un livre mis à jour depuis moins de 30 jours, un petit autocollant jaune penché « Mis à jour » (`.date.maj`, posé par `decorate()`), sans date ; rien au-delà de 30 jours ; le livre qui porte la grande pastille ronde (dernière date du site) n'a pas l'autocollant en plus.
 - **Quiz de mi-parcours dans les guides (demande de Paul, 11/12/2026, Ark Nova)** : une étape qui porte `quiz:"clé"` affiche `GUIDE.quizzes[clé]` dans son `.quizbox` ; l'étape `quiz` reste le quiz final (`GUIDE.quiz`), le seul qui ouvre l'encart de fin. Moteur `QZ(id)`, `QSS`, `quiz(id)` dans les trois `page.html` des guides (Twilight Struggle et Pax Pamir n'en ont pas) ; résultats `ST.qz[id]` ; textes `q_tout_mi`, `q_fin_mi` des `i18n`. Ark Nova : `quiz-mi` « Quiz de mi-parcours », fin du chapitre 3 (5 questions validées par Paul, sans calcul, aucune reprise du quiz final).
 
 - **Mage Knight, Compagnon de partie : onglet « Outils » retiré (demande de Paul, 11/12/2026)** : ses deux calculateurs sont des onglets de la grande ligne, « Partie · Scénarios · Carnet · Combat · Score final » (EN « Game · Scenarios · Log · Combat · Final score » ; vues `combat` et `score` de `compagnon.js`, une partie enregistrée sur l'ancienne vue `tools` rouvre le bon calculateur, aucune clé changée). Sur téléphone : trois onglets puis deux. Le bouton « Calculer le score » de fin de partie ouvre « Score final ».

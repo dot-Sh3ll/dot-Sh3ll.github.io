@@ -29,23 +29,25 @@
 <meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/ark-nova.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://lessrulesmoreplay.com/ark-nova/en.html#appli","name":"Ark Nova: strategy guide","url":"https://lessrulesmoreplay.com/ark-nova/en.html","description":"Free Ark Nova strategy guide: the race, your first conservation project, which actions to upgrade, the maps and how to close the game.","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://lessrulesmoreplay.com/img/og/ark-nova.jpg","author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"about":{"@type":"Game","name":"Ark Nova"},"isPartOf":{"@type":"WebSite","name":"Less Rules, More Play","url":"https://lessrulesmoreplay.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Less Rules, More Play · Game aids","item":"https://lessrulesmoreplay.com/en/"},{"@type":"ListItem","position":2,"name":"Ark Nova","item":"https://lessrulesmoreplay.com/ark-nova/en.html"}]}]}</script>
 <!--/seo-->
-<!--polices:Bitter,Source Sans 3-->
+<!--polices:Bitter,Source Sans 3,Barlow Condensed,Caveat-->
 <link rel="stylesheet" href="../commun/polices.css">
 <link rel="preload" href="../commun/polices/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/caveat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--/polices-->
 <style>
 /* Guide de stratégie (Ark Nova) : sommaire par chapitres et étapes comme les tutoriels, quiz final unique.
    Couleurs : vert émeraude, or du logo de la boîte en second (--bleu garde son nom de variable). Thème sombre par défaut, clair en option.
    Même gabarit que outils/twilight-struggle/page.html et outils/pax-pamir/page.html (pas de calculateur).
    Anglais seulement pour l'instant (11/12/2026) : ark-nova/index.html renvoie vers en.html. */
-:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
-  --bg:#f2f6f1; --surface:#ffffff; --sunk:#e3ece2; --ink:#162019; --muted:#4f5f53; --line:#cfdccf;
-  --accent:#1f7a43; --accent-ink:#ffffff; --bleu:#7a5a0e; --bleu-soft:#f7efdc; --rouge-soft:#e4f1e7; --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
+:root{--couv-f:#1c6e3c;--couv-t:#f6e7b6;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
+  --accent:#1f7a43; --accent-ink:#ffffff; --bleu:#7a5a0e; --bleu-soft:#f7efdc; --rouge-soft:#e4f1e7; --ok:#2c784b; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
   --display:"Bitter",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
-:root:not([data-theme="light"]){color-scheme:dark;
-  --bg:#111712; --surface:#1b231d; --sunk:#141a15; --ink:#e8efe9; --muted:#a3b1a6; --line:#2f3d32;
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#6fd08f; --accent-ink:#0d2015; --bleu:#e6b54a; --bleu-soft:#2a2416; --rouge-soft:#1a2b1f; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a;}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -144,11 +146,9 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
 @media print{.apphead,nav.toc,.pager{display:none}}
+/*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#6fd08f; --accent-ink:#0d2015; --bleu:#e6b54a; --bleu-soft:#2a2416; --rouge-soft:#1a2b1f; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
-<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -161,8 +161,12 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=80c07a7a">
+<!--/commun-->
 </head>
-<body>
+<body class="livre">
 <header class="sitehead">
 <div class="sh-in">
 <a class="sh-brand" href="../" aria-label="Back to the game aids home page"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
@@ -174,6 +178,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 </div>
 </header><!--/sitehead-->
 <header class="apphead"><div class="in">
+<a class="lrmp-retour" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back to the shelf</a><span class="lrmp-genre">Strategy guide</span>
   <p class="title">Ark Nova<small>Strategy guide</small></p>
   <button type="button" class="themebtn" id="theme" aria-label="Switch theme">◐</button>
 </div></header>
@@ -557,7 +562,7 @@ function quiz(id){
 /* départ */
 voir(cible(location.hash.slice(1))||ST.cur,false);
 /* thème */
-const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const TH=["dark","light"];let th=LS.get("theme","light");if(!TH.includes(th))th="light";
 const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
 $("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
 /* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */
@@ -581,7 +586,7 @@ if(C&&box){
 </script>
 <footer class="mention">Free, unofficial fan-made guide, not affiliated with Feuerland Spiele or its partner publishers. Ark Nova © Feuerland Spiele. Guide by Paul Moussard. Thanks to the authors of these analyses for adding to my own experience: <a href="https://boardgamegeek.com/thread/3201460/what-i-learned-from-100-games-of-ark-nova" rel="noopener">What I learned from 100 games of Ark Nova</a>, by <a href="https://boardgamegeek.com/profile/IirionClaus" rel="noopener">IirionClaus</a> · <a href="https://boardgamegeek.com/thread/3088087/the-ultimate-indisputable-ark-nova-map-tier-list" rel="noopener">The ultimate indisputable Ark Nova map tier list</a>, by <a href="https://boardgamegeek.com/profile/montu" rel="noopener">montu</a> · <a href="https://boardgamegeek.com/thread/3165962/how-to-be-ok-at-ark-nova-strategy-guide" rel="noopener">How to be OK at Ark Nova</a>, by <a href="https://boardgamegeek.com/profile/TheLand" rel="noopener">TheLand</a> · <a href="https://boardgamegeek.com/thread/3441836/my-ark-nova-lessons" rel="noopener">My Ark Nova lessons</a>, by <a href="https://boardgamegeek.com/profile/victorbr" rel="noopener">victorbr</a> · <a href="https://www.reddit.com/r/ArkNova/comments/1e3t63c/i_analysed_10000_games_of_ark_nova/" rel="noopener">I analysed 10,000 games of Ark Nova</a>, by <a href="https://www.reddit.com/user/Runedk93/" rel="noopener">Runedk93</a>.</footer>
 <footer class="lrmp-pied">
-<a href="../">← All game aids</a>
+<a href="../">← Back to the shelf</a>
 <a href="../?app=Ark%20Nova#avis">💌 Report a problem</a>
 <a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Enjoyed this tool? Buy me a coffee ❤️</a>
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>

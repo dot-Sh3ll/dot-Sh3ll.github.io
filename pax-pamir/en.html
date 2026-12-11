@@ -29,22 +29,24 @@
 <meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/pax-pamir.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://lessrulesmoreplay.com/pax-pamir/en.html#appli","name":"Pax Pamir: strategy guide","url":"https://lessrulesmoreplay.com/pax-pamir/en.html","description":"Free Pax Pamir strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions.","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://lessrulesmoreplay.com/img/og/pax-pamir.jpg","author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"about":{"@type":"Game","name":"Pax Pamir"},"isPartOf":{"@type":"WebSite","name":"Less Rules, More Play","url":"https://lessrulesmoreplay.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Less Rules, More Play · Game aids","item":"https://lessrulesmoreplay.com/en/"},{"@type":"ListItem","position":2,"name":"Pax Pamir","item":"https://lessrulesmoreplay.com/pax-pamir/en.html"}]}]}</script>
 <!--/seo-->
-<!--polices:Cinzel,Source Sans 3-->
+<!--polices:Cinzel,Source Sans 3,Barlow Condensed,Caveat-->
 <link rel="stylesheet" href="../commun/polices.css">
 <link rel="preload" href="../commun/polices/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/caveat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--/polices-->
 <style>
 /* Guide de stratégie (Pax Pamir) : sommaire par chapitres et étapes comme les tutoriels, quiz final unique.
    Couleurs : le violet aubergine de la boîte, partout. Thème sombre par défaut, clair en option (bouton ◐).
    Même gabarit que outils/twilight-struggle/page.html (le calculateur ne sert pas ici). */
-:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
-  --bg:#f5f1f6; --surface:#ffffff; --sunk:#ebe3ee; --ink:#1e1621; --muted:#5f5363; --line:#dacfdf;
-  --accent:#6b2f80; --accent-ink:#ffffff; --bleu:#5a2a6b; --bleu-soft:#f1e6f5; --rouge-soft:#f1e4f5; --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
+:root{--couv-f:#4a2059;--couv-t:#e6caf2;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
+  --accent:#6b2f80; --accent-ink:#ffffff; --bleu:#5a2a6b; --bleu-soft:#f1e6f5; --rouge-soft:#f1e4f5; --ok:#2c784b; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
   --display:"Cinzel",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
-:root:not([data-theme="light"]){color-scheme:dark;
-  --bg:#151018; --surface:#1f1823; --sunk:#18121b; --ink:#eee8f0; --muted:#ada1b2; --line:#3a2f40;
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d8b4e8; --bleu-soft:#2a1d31; --rouge-soft:#2b1a33; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a;}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -139,11 +141,9 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
 @media print{.apphead,nav.toc,.pager{display:none}}
+/*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d8b4e8; --bleu-soft:#2a1d31; --rouge-soft:#2b1a33; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
-<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -156,8 +156,12 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=80c07a7a">
+<!--/commun-->
 </head>
-<body>
+<body class="livre">
 <header class="sitehead">
 <div class="sh-in">
 <a class="sh-brand" href="../" aria-label="Back to the game aids home page"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
@@ -169,6 +173,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 </div>
 </header><!--/sitehead-->
 <header class="apphead"><div class="in">
+<a class="lrmp-retour" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back to the shelf</a><span class="lrmp-genre">Strategy guide</span>
   <p class="title">Pax Pamir<small>Strategy guide</small></p>
   <button type="button" class="themebtn" id="theme" aria-label="Switch theme">◐</button>
 </div></header>
@@ -443,7 +448,7 @@ function quiz(id){
 /* départ */
 voir(cible(location.hash.slice(1))||ST.cur,false);
 /* thème */
-const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const TH=["dark","light"];let th=LS.get("theme","light");if(!TH.includes(th))th="light";
 const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
 $("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
 /* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */
@@ -466,7 +471,7 @@ if(C&&box){
 })();
 </script>
 <footer class="lrmp-pied">
-<a href="../">← All game aids</a>
+<a href="../">← Back to the shelf</a>
 <a href="../?app=Pax%20Pamir#avis">💌 Report a problem</a>
 <a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Enjoyed this tool? Buy me a coffee ❤️</a>
 <script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
