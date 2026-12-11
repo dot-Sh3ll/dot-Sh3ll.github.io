@@ -1,7 +1,7 @@
 {
   "name": "Less Rules, More Play",
   "short_name": "Less Rules",
-  "description": "Tutoriels interactifs, compagnons solo et fiches pour Mage Knight, Imperium Antique, Aeon's End, Puerto Rico 1897, Nemesis: Retaliation, Spirit Island, Brass Birmingham, Twilight Struggle et Pax Pamir.",
+  "description": "Tutoriels interactifs, compagnons solo et fiches pour Mage Knight, Imperium Antique, Aeon's End, Puerto Rico 1897, Nemesis: Retaliation, Spirit Island, Brass Birmingham, Twilight Struggle, Pax Pamir et Ark Nova.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -110,6 +110,16 @@
     {
       "name": "Pax Pamir",
       "url": "pax-pamir/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Ark Nova",
+      "url": "ark-nova/",
       "icons": [
         {
           "src": "icons/icon-192.png",

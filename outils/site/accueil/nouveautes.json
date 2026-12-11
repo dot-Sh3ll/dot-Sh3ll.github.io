@@ -1,5 +1,5 @@
 {
- "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 2 premiers sont affichés (choix de Paul, 01/12/2026 : 2 entrées dans chaque carte). Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul. Après modification : python3 outils/site/nouveautes.py puis seo.py.",
+ "_lire": "Blocs « Quoi de neuf » et « À venir » de l'accueil. neuf : du plus récent au plus ancien, les 2 premiers sont affichés (choix de Paul, 01/12/2026 : 2 entrées dans chaque carte). Toujours nommer les jeux concernés (jamais « les quatre jeux » : d'autres sortiront). Dates données par Paul, gardées pour l'ordre mais plus affichées (demande de Paul, 11/12/2026). Après modification : python3 outils/site/nouveautes.py puis seo.py.",
  "neuf": [
   {
    "date": "2026-12-10",

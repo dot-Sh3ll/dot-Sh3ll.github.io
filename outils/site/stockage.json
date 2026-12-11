@@ -77,6 +77,14 @@
     "partie",
     "theme"
    ]
+  },
+  "ark-nova": {
+   "cles": [
+    "calc",
+    "guide",
+    "partie",
+    "theme"
+   ]
   }
  }
 }

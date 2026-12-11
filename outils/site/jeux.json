@@ -226,5 +226,30 @@
    "Guide de stratégie",
    "Strategy guide"
   ]
+ },
+ "ark-nova": {
+  "code": "an",
+  "formulaire": "Ark Nova",
+  "couleur": "#48b46a",
+  "police": "Bitter",
+  "jeu": {
+   "fr": "Ark Nova",
+   "en": "Ark Nova"
+  },
+  "seo": {
+   "fr": [
+    "Ark Nova : guide de stratégie",
+    "Guide de stratégie gratuit pour Ark Nova : la course, le premier projet de conservation, les actions à améliorer, les plateaux et comment fermer la partie."
+   ],
+   "en": [
+    "Ark Nova: strategy guide",
+    "Free Ark Nova strategy guide: the race, your first conservation project, which actions to upgrade, the maps and how to close the game."
+   ]
+  },
+  "og": [
+   "Ark Nova",
+   "Guide de stratégie",
+   "Strategy guide"
+  ]
  }
 }

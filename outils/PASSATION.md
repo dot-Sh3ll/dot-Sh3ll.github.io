@@ -4,7 +4,9 @@
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
 
-## Suite prévue : un guide de stratégie pour Ark Nova (demande de Paul, 11/12/2026)
+## Fait le 11/12/2026 (matin) : guide de stratégie Ark Nova en ligne (FR, EN), voir `CLAUDE.md`. Restent : lien du 6e texte crédité, entrée « Quoi de neuf » (texte à soumettre), accroche de l'accueil (Paul veut y amener l'axe « guides de stratégie »).
+
+## Recette des guides de stratégie (suivie pour Ark Nova)
 
 - Même forme que les guides Twilight Struggle et Pax Pamir (en ligne depuis le 10/12/2026, réorganisés le 11/12) : **pas de tutoriel ni d'aide-mémoire**, un sommaire
   à gauche (chapitres repliables, étapes numérotées, ✓ des étapes lues, « Étapes lues : n sur t »), Précédent / Étape suivante, **un seul quiz final** (dernier chapitre,

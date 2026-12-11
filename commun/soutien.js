@@ -22,7 +22,8 @@
     'spirit-island':['Spirit Island','https://www.ludum.fr/8496-gamme-spirit-island'],
     'brass-birmingham':['Brass Birmingham','https://www.ludum.fr/gestion-optimisation/brass-birmingham-642'],
     'twilight-struggle':['Twilight Struggle','https://www.ludum.fr/gestion-optimisation/twilight-struggle-edition-694'],
-    'pax-pamir':['Pax Pamir','https://www.ludum.fr/gestion-optimisation/pax-pamir-seconde-edition-1156']
+    'pax-pamir':['Pax Pamir','https://www.ludum.fr/gestion-optimisation/pax-pamir-seconde-edition-1156'],
+    'ark-nova':['Ark Nova','https://www.ludum.fr/jeux-de-societe-expert/ark-nova-2414']
   };
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{

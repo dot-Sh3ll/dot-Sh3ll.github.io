@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script id="site-lang-js">(function(){try{var C="fr",A=["fr", "en"],F={"fr":"./","en":"en.html"},B="en",ls=localStorage,P=Storage.prototype;if(!P.__lrmp)P.__lrmp={g:P.getItem,s:P.setItem,r:P.removeItem};if(C==="en"&&!P.__lrmp.g.call(ls,"lrmp-mig-de")){for(var i=0;i<ls.length;i++){var x=ls.key(i);if(x&&x.indexOf("de:")===0&&P.__lrmp.g.call(ls,"en:"+x.slice(3))===null)P.__lrmp.s.call(ls,"en:"+x.slice(3),P.__lrmp.g.call(ls,x))}P.__lrmp.s.call(ls,"lrmp-mig-de","1")}if(C!=="fr"){var g=P.__lrmp.g,st=P.__lrmp.s,r=P.__lrmp.r,k=function(x){x=String(x);return x==="site-lang"?x:C+":"+x};P.getItem=function(x){return g.call(this,k(x))};P.setItem=function(x,v){return st.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))}}var q=/[?&]lang=([a-z]{2})/.exec(location.search);if(q&&q[1]===C)return;var sl=ls.getItem("site-lang"),t=null;if(sl)t=sl;else if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)){var n=(navigator.language||"").slice(0,2).toLowerCase();if(n&&n!=="fr")t=n}if(t&&A.indexOf(t)<0)t=A.indexOf(B)>-1?B:null;if(t&&t!==C)location.replace(F[t]+location.hash)}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ark Nova : guide de stratégie</title>
+<!--seo-->
+<meta name="description" content="Guide de stratégie gratuit pour Ark Nova : la course, le premier projet de conservation, les actions à améliorer, les plateaux et comment fermer la partie.">
+<link rel="canonical" href="https://lessrulesmoreplay.com/ark-nova/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/ark-nova/">
+<link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/ark-nova/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lessrulesmoreplay.com/ark-nova/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Less Rules, More Play">
+<meta property="og:title" content="Ark Nova : guide de stratégie">
+<meta property="og:description" content="Guide de stratégie gratuit pour Ark Nova : la course, le premier projet de conservation, les actions à améliorer, les plateaux et comment fermer la partie.">
+<meta property="og:url" content="https://lessrulesmoreplay.com/ark-nova/">
+<meta property="og:image" content="https://lessrulesmoreplay.com/img/og/ark-nova.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ark Nova · Less Rules, More Play">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ark Nova : guide de stratégie">
+<meta name="twitter:description" content="Guide de stratégie gratuit pour Ark Nova : la course, le premier projet de conservation, les actions à améliorer, les plateaux et comment fermer la partie.">
+<meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/ark-nova.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://lessrulesmoreplay.com/ark-nova/#appli","name":"Ark Nova : guide de stratégie","url":"https://lessrulesmoreplay.com/ark-nova/","description":"Guide de stratégie gratuit pour Ark Nova : la course, le premier projet de conservation, les actions à améliorer, les plateaux et comment fermer la partie.","inLanguage":"fr","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://lessrulesmoreplay.com/img/og/ark-nova.jpg","author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"about":{"@type":"Game","name":"Ark Nova"},"isPartOf":{"@type":"WebSite","name":"Less Rules, More Play","url":"https://lessrulesmoreplay.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Less Rules, More Play · Aides de jeu","item":"https://lessrulesmoreplay.com/"},{"@type":"ListItem","position":2,"name":"Ark Nova","item":"https://lessrulesmoreplay.com/ark-nova/"}]}]}</script>
+<!--/seo-->
+<!--polices:Bitter,Source Sans 3-->
+<link rel="stylesheet" href="../commun/polices.css">
+<link rel="preload" href="../commun/polices/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--/polices-->
+<style>
+/* Guide de stratégie (Ark Nova) : sommaire par chapitres et étapes comme les tutoriels, quiz final unique.
+   Couleurs : vert émeraude, or du logo de la boîte en second (--bleu garde son nom de variable). Thème sombre par défaut, clair en option.
+   Même gabarit que outils/twilight-struggle/page.html et outils/pax-pamir/page.html (pas de calculateur).
+   Anglais seulement pour l'instant (11/12/2026) : ark-nova/index.html renvoie vers en.html. */
+:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2f6f1; --surface:#ffffff; --sunk:#e3ece2; --ink:#162019; --muted:#4f5f53; --line:#cfdccf;
+  --accent:#1f7a43; --accent-ink:#ffffff; --bleu:#7a5a0e; --bleu-soft:#f7efdc; --rouge-soft:#e4f1e7; --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
+  --display:"Bitter",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#111712; --surface:#1b231d; --sunk:#141a15; --ink:#e8efe9; --muted:#a3b1a6; --line:#2f3d32;
+  --accent:#6fd08f; --accent-ink:#0d2015; --bleu:#e6b54a; --bleu-soft:#2a2416; --rouge-soft:#1a2b1f; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
+.apphead .title small{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.themebtn{margin-left:auto;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .title small{display:block;margin:2px 0 0}.themebtn{width:32px;height:32px}}
+.learn{max-width:var(--site-w,1080px);margin:0 auto;padding:0 var(--site-pad,20px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;max-height:calc(100vh - var(--sitehead-h,0px) - 76px);overflow:auto;padding:22px 4px 20px 0}
+.toc .brand{font-family:var(--display);font-size:20px;font-weight:700;margin:0 6px 2px}
+.toc .brand small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.tbar{height:6px;background:var(--sunk);border-radius:3px;margin:12px 6px 4px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.barlabel{font-size:13px;color:var(--muted);margin:0 6px 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc ol[hidden]{display:none}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--sunk)}.toc a.on{background:var(--accent);color:var(--accent-ink)}
+.toc a .n{font-variant-numeric:tabular-nums;font-size:12px;width:18px;color:var(--muted);flex:none}.toc a.on .n{color:inherit}
+.toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}.toc a.on .tick{color:inherit}
+.toc .part{margin:6px 0 2px}
+.toc .part button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}
+.toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
+.tocbtn{display:none;width:100%;margin:10px 0 0}
+#lrmp-fin{margin:0 6px}
+@media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc #toclist{display:none}.toc.open #toclist{display:block}.tocbtn{display:block}}
+main{min-width:0;max-width:760px;padding:26px 0 40px}
+.etape{display:none}.etape.on{display:block}
+.num{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.2}
+h1{font-size:2rem;font-weight:700;margin:.15em 0 .5em}
+h2{font-size:1.4rem;font-weight:700;margin:1.8em 0 .5em;padding-top:.2em}
+h3{font-size:1.12rem;font-weight:700;margin:1.4em 0 .3em;color:var(--accent)}
+.chapo{font-size:18px;color:var(--muted)}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:640px){.camps{grid-template-columns:1fr}}
+.camp{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 16px}
+.camp.urss{--c:var(--accent)}.camp.us{--c:var(--bleu)}.camp.or{--c:var(--accent)}
+.camp h3,.camp h4{margin:0 0 .4em;color:var(--c);font-family:var(--display);font-size:1.05rem}
+.camp h4{font-family:var(--body);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:.9em 0 .2em}
+.camp ul{margin:.2em 0;padding-left:1.1em}
+.cartes li b{font-weight:600}.cartes li span{color:var(--muted)}
+.encadre{background:var(--bleu-soft);border-left:4px solid var(--bleu);border-radius:0 10px 10px 0;padding:10px 16px;margin:16px 0}
+.encadre b{color:var(--bleu)}
+.encadre.rouge{background:var(--rouge-soft);border-left-color:var(--accent)}.encadre.rouge b{color:var(--accent)}
+table.ouv{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.ouv :is(th,td){text-align:left;vertical-align:top;padding:8px 12px;border:0;border-bottom:1px solid var(--line)}table.ouv th{background:none;color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase}table.ouv tr:last-child td{border-bottom:0}table.ouv td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:640px){table.ouv td:first-child{white-space:normal}table.ouv :is(th,td){padding:7px 9px}}
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;margin:14px 0}
+.fiche h3{margin-top:.8em}
+/* calculateur de réalignement */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px 16px;margin:18px 0}
+.calc .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.calc .lab{font-weight:600;min-width:110px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:999px;background:var(--sunk)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;min-width:48px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.res{list-style:none;padding:0;margin:14px 0 4px;display:flex;flex-direction:column;gap:7px}
+.res li{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:10px;margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.res li{grid-template-columns:112px 1fr 58px;font-size:15px}}
+.res .bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}.res .bar i{display:block;height:100%;background:var(--bleu);border-radius:6px}
+.res .pc{text-align:right;font-weight:700}
+.calc .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+details.tables{margin:16px 0}details.tables summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface)}
+caption{font-weight:700;text-align:left;padding:4px 0}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
+/* quiz final */
+.quizbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.quizbox .qn{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 6px}
+.quizbox .qq{font-weight:600;font-size:18px;margin:0 0 12px}
+.quizbox .opts{display:flex;flex-direction:column;gap:8px}
+.quizbox .opts button{text-align:left;padding:10px 14px;border-radius:9px}
+.quizbox .opts button.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.quizbox .opts button.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.quizbox .opts button:disabled{cursor:default}
+.quizbox .why{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:0 8px 8px 0}
+.quizbox .why.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.quizbox .why b{display:block}
+.quizbox .act{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.quizbox .score{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:0 0 6px}
+.quizbox ul.bilan{list-style:none;padding:0;margin:12px 0}.quizbox ul.bilan li{display:flex;gap:8px;margin:6px 0}
+.quizbox ul.bilan .ok{color:var(--ok);font-weight:700}.quizbox ul.bilan .ko{color:var(--bad);font-weight:700}
+.quizbox ul.bilan a{cursor:pointer}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
+@media print{.apphead,nav.toc,.pager{display:none}}
+</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=5ade410a">
+<!--/commun-->
+<!--pwa-->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png">
+<meta name="theme-color" content="#0d0f16">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Less Rules">
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
+<script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!--/pwa-->
+</head>
+<body>
+<header class="sitehead">
+<div class="sh-in">
+<a class="sh-brand" href="../" aria-label="Retour à l'accueil des aides de jeu"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
+<div class="sh-act">
+<div class="sh-lang" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en.html?lang=en" hreflang="en" lang="en" aria-label="Switch to English" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}">EN</a></div>
+<span class="sh-sep" aria-hidden="true"></span>
+<a class="sh-kofi" href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><g transform="translate(-0.5 2)"><path d="M12.5 2.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3M17.5 1.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3" fill="none" stroke="#f3ead8" stroke-width="1.7" stroke-linecap="round" opacity=".7"/><path d="M24.6 17.2h1.6a3.4 3.4 0 0 1 0 6.8h-2.4" fill="none" stroke="#FFBE04" stroke-width="2.6" stroke-linecap="round"/><path d="M5.5 15.5h20v4.2c0 4.9-4 8.8-8.8 8.8h-2.4c-4.9 0-8.8-3.9-8.8-8.8z" fill="#FFBE04"/><ellipse cx="15.5" cy="15.5" rx="10" ry="2.6" fill="#ffd65a"/><ellipse cx="15.5" cy="15.6" rx="8.2" ry="1.7" fill="#5b3318"/><path d="M13.4 15.2c.7-.6 1.6.1 2.1.6.5-.5 1.4-1.2 2.1-.6.6.6-.5 1.4-2.1 1.9-1.6-.5-2.7-1.3-2.1-1.9z" fill="#e8c49a"/><path d="M8.6 19.5v.8c0 2.8 1.6 5.1 3.9 6.1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></g></svg><span class="sh-kofi-t">Offrir un café</span></a>
+</div>
+</div>
+</header><!--/sitehead-->
+<header class="apphead"><div class="in">
+  <p class="title">Ark Nova<small>Guide de stratégie</small></p>
+  <button type="button" class="themebtn" id="theme" aria-label="Changer de thème">◐</button>
+</div></header>
+
+<div class="learn">
+  <nav class="toc" id="toc" aria-label="Sommaire du guide">
+    <p class="brand">Ark Nova<small>Guide de stratégie</small></p>
+    <div class="tbar"><i id="tbar"></i></div>
+    <p class="barlabel" id="barlabel"></p>
+    <div id="lrmp-fin" data-lrmp-soutien="fin-guide" hidden></div>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Afficher le sommaire</button>
+    <div id="toclist"></div>
+  </nav>
+  <main id="guide"></main>
+</div>
+
+<script>
+/* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
+/* Version française. Même structure que en.js : chap (chapitres d'étapes), quiz (bonne réponse en premier, e = étape à revoir).
+   Synthèse de six textes de joueurs (crédits dans GUIDE.intro), recoupés : consensus dit directement, désaccords en encadré « Deux écoles ».
+   Noms des cartes, plateaux et capacités : fichier de cartes VF fourni par Paul (11/12/2026). */
+const GUIDE = {
+ "intro": "Ce guide ne redit pas les règles. Il rassemble ce que des joueurs expérimentés ont appris sur des centaines de parties, recoupé et mis en ordre : ce qui fait consensus est dit directement, et quand ils ne sont pas d'accord, les deux écoles sont présentées. Une règle d'or pour tout le reste : dans Ark Nova, presque tout dépend de la situation. Prenez ces repères comme des points de départ, pas comme des lois.<div class=\"encadre\"><b>Merci à ceux qui ont écrit ces analyses</b><p><a href=\"https://boardgamegeek.com/thread/3201460/what-i-learned-from-100-games-of-ark-nova\" rel=\"noopener\">What I learned from 100 games of Ark Nova</a>, par <a href=\"https://boardgamegeek.com/profile/IirionClaus\" rel=\"noopener\">IirionClaus</a> · <a href=\"https://boardgamegeek.com/thread/3088087/the-ultimate-indisputable-ark-nova-map-tier-list\" rel=\"noopener\">The ultimate indisputable Ark Nova map tier list</a>, par <a href=\"https://boardgamegeek.com/profile/montu\" rel=\"noopener\">montu</a> · <a href=\"https://boardgamegeek.com/thread/3165962/how-to-be-ok-at-ark-nova-strategy-guide\" rel=\"noopener\">How to be OK at Ark Nova</a>, par <a href=\"https://boardgamegeek.com/profile/TheLand\" rel=\"noopener\">TheLand</a> · <a href=\"https://boardgamegeek.com/thread/3441836/my-ark-nova-lessons\" rel=\"noopener\">My Ark Nova lessons</a>, par <a href=\"https://boardgamegeek.com/profile/victorbr\" rel=\"noopener\">victorbr</a> · <a href=\"https://www.reddit.com/r/ArkNova/comments/1e3t63c/i_analysed_10000_games_of_ark_nova/\" rel=\"noopener\">I analysed 10,000 games of Ark Nova</a>, par <a href=\"https://www.reddit.com/user/Runedk93/\" rel=\"noopener\">Runedk93</a> · et un guide pour jouer plus efficacement, publié sur Reddit par un joueur de 2 000 parties. Synthèse et parcours : Paul Moussard.</p></div>",
+ "chap": [
+  {
+   "id": "course",
+   "t": "Une course, pas un moteur",
+   "etapes": [
+    {
+     "id": "temps",
+     "t": "Le temps est votre vraie monnaie",
+     "html": "<p>Tous les joueurs expérimentés le répètent : Ark Nova est une <b>course</b>. Une partie se termine presque toujours avant votre 34<sup>e</sup> tour, et souvent avant le 32<sup>e</sup> chez les bons joueurs. Vous n'aurez donc pas le temps de tout faire !</p>\n<p>L'argent, les cartes et les bénévoles finissent souvent par s'accumuler en fin de partie. Ce qui manque toujours, ce sont les actions. Avant chaque tour, posez-vous une seule question : <b>cette action me rapproche-t-elle de la ligne d'arrivée ?</b></p>\n<div class=\"fiche\">\n<h3>Ce qui fait gagner du temps</h3><p>Jouer deux animaux en une action, relâcher un animal plutôt que construire un nouvel enclos, les cartes qui donnent une action en plus (aigles, Ours malais, serpents hypnotiques).</p>\n<h3>Ce que disent les chiffres</h3><p>Sur 10 000 parties analysées, le premier signe de victoire est d'avoir déclenché la fin de partie. Ce sont des corrélations, pas des recettes, mais le message est clair : celui qui ferme la partie la gagne le plus souvent.</p>\n</div>"
+    },
+    {
+     "id": "points",
+     "t": "Ce que valent vos points",
+     "html": "<p>Pour bien choisir entre deux actions, il faut savoir ce que vaut chaque piste.</p>\n<ul>\n  <li><b>1 point de Conservation vaut 3 d'Attrait</b> au décompte final, puisque les deux pistes avancent l'une vers l'autre.</li>\n  <li>Vos <b>2 premiers points de Conservation</b> et votre <b>premier Attrait</b> valent plus que les suivants, car ils lancent votre développement : amélioration d'une action, revenu, bonus de la piste.</li>\n  <li>La <b>Réputation</b> ne compte pas au décompte, mais elle vaut quelque chose entre l'Attrait et la Conservation : elle améliore une action, élargit les cartes à portée de réputation et donne des bonus au-delà de 9.</li>\n</ul>\n<div class=\"encadre\"><b>C'est l'écart qui compte !</b><p>Seule compte la différence avec vos adversaires. Soutenir un projet au niveau 4 quand l'adversaire ne peut pas le soutenir du tout vaut bien plus que le soutenir au niveau 5 quand il le soutient au niveau 4. De même, laisser à l'adversaire un animal qui lui rapporte gros peut coûter plus cher que le point que vous gagnez ailleurs.</p></div>"
+    },
+    {
+     "id": "plan",
+     "t": "Un plan, et peu d'objectifs",
+     "html": "<p>Au fil de la partie, vous avez des objectifs à long terme (vos cartes Décompte final, les projets de conservation à gros niveau) et à court terme (l'icône qui manque à un projet, l'enclos qui accueillera votre prochain animal). L'erreur la plus courante est d'en poursuivre trop à la fois.</p>\n<ul>\n  <li>Visez <b>un ou deux projets</b> à la fois, idéalement un projet d'animaux et un projet de continent que les mêmes cartes font avancer.</li>\n  <li>Évitez les objectifs qui se contredisent, comme les grands et les petits animaux en même temps.</li>\n  <li>Gardez seulement les cartes que vous vous voyez <b>vraiment jouer</b>.</li>\n</ul>\n<div class=\"encadre rouge\"><b>Le piège de l'éléphant</b><p>Construire tout son début de partie autour d'un gros animal de sa main de départ est tentant… et coûteux. Deux éléphants, un rhinocéros et un aigle dans la même main ? Vous n'aurez pas le temps de tous les jouer avant que la partie se termine ! Ne tombez pas amoureux de vos cartes : jouez celles qui vous font avancer maintenant.</p></div>\n<p>Gardez quand même la tête froide : quand une meilleure occasion se présente, changer de plan est souvent la bonne décision.</p>"
+    }
+   ]
+  },
+  {
+   "id": "depart",
+   "t": "Bien démarrer",
+   "etapes": [
+    {
+     "id": "economie",
+     "t": "Lancer votre économie",
+     "html": "<p>L'argent du début de partie vaut bien plus que celui de la fin, car il fait boule de neige. Au début, dépensez tout votre argent à chaque tour : un Attrait gagné tôt se rembourse en revenus à chaque pause.</p>\n<div class=\"fiche\">\n<h3>Deux repères</h3><p><b>5 d'Attrait avant la première pause</b>, c'est-à-dire 10 de revenu, puis <b>15 d'Attrait au plus vite</b>.</p>\n<h3>Ce qui peut attendre</h3><p>Économiser pour un animal cher avant le milieu de partie, ou construire des enclos dont vous n'avez pas besoin tout de suite.</p>\n</div>\n<p>Il n'y a pas qu'une façon de bien démarrer. Vous pouvez aussi lancer votre revenu sans jouer d'animal à fort Attrait, grâce aux bonus de votre plateau ou aux mécènes qui rapportent de l'argent. Certains joueurs ont fini la première manche plus riches que leur adversaire sans avoir joué un seul animal !</p>"
+    },
+    {
+     "id": "premier-projet",
+     "t": "Votre premier projet de conservation",
+     "html": "<p>Les projets de conservation sont l'action la plus forte du jeu, et toutes les sources s'accordent : <b>soutenez-en un tôt</b>, dès la manche 1 ou 2.</p>\n<p>Pour ce premier projet, prenez le bonus qui donne un <b>bénévole</b> de plus. Si la pause ne tombe pas trop vite, vous pourrez ainsi jouer une deuxième action Association dans la même manche, souvent pour prendre un zoo partenaire. Le 3<sup>e</sup> et le 4<sup>e</sup> bénévole valent beaucoup moins : si vous ne prenez pas celui-ci tôt, vous n'en aurez peut-être jamais besoin.</p>\n<h3>Relâcher pour aller vite</h3><p>Les projets <b>Relâcher</b> (Parc national du Serengeti, Savane, Jungle…) peuvent décider d'une partie dès la première manche. Relâcher un animal vous fait gagner de la Conservation et libère son enclos pour un autre animal. Huit animaux se jouent et se relâchent facilement avant la première pause :</p>\n<ul>\n  <li>Guépard, Loup, Alligator d'Amérique, Caïman à museau large, Messager sagittaire, Vautour moine, Cigogne blanche et Pélican à lunettes.</li>\n  <li>Le Messager sagittaire donne en plus 1 point de Conservation à lui seul.</li>\n</ul>\n<p>Les animaux qui ont peu d'Attrait pour leur taille sont les meilleurs à relâcher, comme les animaux Emblématiques. Avant de jouer un projet Relâcher de votre main, vérifiez que vous en profitez plus que vos adversaires.</p>\n<div class=\"encadre\"><b>Les points de Conservation faciles</b><p>Recherches de base et Diffusion de brevets mènent assez facilement à 2 points de Conservation, ou à 5 avec un projet. Le Tapir des montagnes, le Tamarin pinché, le Messager sagittaire, le Bec-en-sabot du Nil, L'école du zoo et Sorties scolaires en donnent un et se jouent tôt.</p></div>"
+    },
+    {
+     "id": "partenaires",
+     "t": "Les zoos partenaires d'abord",
+     "html": "<p>Les zoos partenaires sont au cœur de votre moteur : ils réduisent le coût des animaux de leur continent, en rendent certains jouables, améliorent une action, donnent un bénévole, et fournissent les icônes de continent des projets.</p>\n<p>L'enchaînement le plus courant pour vos premières actions Association : <b>partenaire, projet, partenaire</b>. Le deuxième partenaire donne une amélioration d'action, le troisième vient une fois Association améliorée.</p>\n<div class=\"fiche\">\n<h3>Et les universités ?</h3><p>Elles comptent, mais plus tard. Augmenter tôt sa limite de cartes en main est rarement le meilleur choix : apprenez plutôt à arriver à chaque pause avec 3 cartes utiles. Si vous en prenez une tôt, prenez celle qui donne 2 de Réputation.</p>\n<h3>L'exception : la recherche</h3><p>Les icônes Recherche débloquent des mécènes très forts, qui peuvent valoir 3 points de Conservation ou plus chacun. Si votre carte Décompte final ou votre main va dans ce sens, allez-y franchement : prenez les universités tôt et les mécènes qui vont avec.</p>\n</div>\n<p>L'Asie est souvent citée comme le meilleur continent, notamment pour l'Ours malais. Avoir son zoo partenaire, c'est être prêt le jour où vous le piochez !</p>"
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "t": "Les actions et leurs améliorations",
+   "etapes": [
+    {
+     "id": "ameliorer",
+     "t": "Quelle action améliorer, et à quelle force jouer ?",
+     "html": "<p>C'est la question la plus débattue du jeu. Un point met tout le monde d'accord : <b>Association s'améliore en dernier</b>. L'améliorer tout de suite pour les dons à 2 ou 5 crédits vous prive de cartes ou de constructions plus utiles. Elle sert surtout en milieu et fin de partie, quand vos bénévoles et vos jetons X permettent de soutenir un projet et de faire autre chose dans la même action.</p>\n<div class=\"encadre\"><b>Deux écoles pour la première amélioration</b><p><b>Mécènes d'abord, puis Cartes.</b> Mécènes améliorée est toujours jouable, rapporte des points gratuitement et donne la main sur le moment de la pause. Dans les statistiques, c'est l'amélioration la plus liée à la victoire, sans doute aussi parce qu'on la fait quand on a déjà un bon mécène en main.</p><p><b>Animaux d'abord, ou Construction tôt.</b> Animaux améliorée donne de la Réputation gratuite à chaque animal joué en force 5. Construction améliorée permet plusieurs bâtiments par action, des kiosques et des pavillons, et d'atteindre plus vite les bonus du plateau.</p><p>Le terrain commun : améliorez l'action que vous jouerez le plus souvent à pleine force. Vous n'êtes pas obligé de tout améliorer pour gagner !</p></div>\n<h3>La force de vos actions</h3><p>Visez la pleine force pour Animaux, Cartes et Construction. Mais une action en force 2 ou 3 qui suffit à jouer l'animal dont vous avez besoin vaut mieux qu'une force 5 inutile. Si vous ne pourrez jouer Animaux ou Construction qu'une fois avant la pause, laissez-les à droite et jouez d'abord vos autres actions.</p>\n<h3>L'action X n'est pas une passe</h3><p>Prendre un jeton X et ramener une action en position 1 fait monter toutes les autres. Si votre Association est en position 5 sans bénévole libre, la ramener renforce vos prochains tours et vous garde un X. Et ces X, dépensez-les : ils renforcent vos actions, et les joueurs qui en utilisent beaucoup gagnent plus souvent.</p>"
+    },
+    {
+     "id": "cartes",
+     "t": "Les cartes, sans gaspiller d'action",
+     "html": "<p>Dans Ark Nova, vous voyez peu de cartes, et la plupart des cartes que vous ne pouvez pas jouer finissent défaussées. La conséquence fait consensus : <b>piocher au hasard dans le paquet est presque toujours un mauvais calcul</b>.</p>\n<ul>\n  <li>Prenez vos cartes <b>dans la rivière</b>, ou attendez d'y voir celle qui vous sert.</li>\n  <li>Une carte de la rivière que vous pouvez payer ? Jouez-la directement depuis la rivière plutôt que de dépenser une action pour la prendre : le temps vaut plus que l'argent.</li>\n  <li>Utilisez <b>Saisir</b> seulement pour une carte dont vous êtes sûr.</li>\n  <li>Jouez Cartes en force 4 si besoin, rarement en dessous.</li>\n  <li>Ne négligez pas les animaux qui font piocher, même l'Hermine qui ne vous donne qu'une partie de carte.</li>\n</ul>\n<div class=\"encadre\"><b>Deux écoles sur l'action Cartes</b><p><b>L'améliorer tôt</b>, souvent juste après la première amélioration : piocher plus, choisir à découvert dans la rivière et monter en Réputation.</p><p><b>L'utiliser le moins possible</b>, car elle ne rapporte aucun point par elle-même.</p><p>Le terrain commun : chaque action Cartes doit vous apporter une carte que vous jouerez.</p></div>\n<p>Pensez aussi à l'adversaire : prendre une carte dont il a besoin peut valoir plus que celle que vous auriez prise pour vous.</p>"
+    },
+    {
+     "id": "mecenes",
+     "t": "Les mécènes : moteur ou piège ?",
+     "html": "<p>Un mécène peut rapporter de l'argent, des cartes, des bâtiments qui ouvrent votre plateau, de l'Attrait et de la Conservation tout de suite ou en fin de partie. Mais un mécène mal choisi peut ne rien rapporter du tout.</p>\n<div class=\"encadre\"><b>Deux écoles</b><p><b>Les mécènes sont la meilleure action</b> : jamais bloquée, contrairement aux autres (il faut de l'argent pour construire, des enclos pour les animaux, des bénévoles pour l'Association). Améliorée, elle permet souvent de jouer deux mécènes pas chers d'un coup, presque un tour en plus !</p><p><b>On les surestime</b> : deux ou trois par partie suffisent souvent, et l'on peut gagner presque sans eux.</p></div>\n<p>Le terrain commun est simple : jouez un mécène qui rapporte des points ou qui fait tourner votre moteur <b>maintenant</b>. S'il ne fait ni l'un ni l'autre, jouez Mécènes pour de l'argent, sans hésiter. Jouer un mécène inutile pour ne pas défausser une carte à la pause, c'est un tour perdu.</p>\n<p>Les mécènes deviennent indispensables si vous visez une carte Décompte final liée aux mécènes ou à la recherche, ou si vous voulez remplir votre plateau grâce à leurs bâtiments.</p>"
+    }
+   ]
+  },
+  {
+   "id": "animaux",
+   "t": "Choisir ses animaux",
+   "etapes": [
+    {
+     "id": "garder",
+     "t": "Quels animaux garder ?",
+     "html": "<p>Les animaux donnent l'essentiel de votre Attrait et la plupart des icônes qui font avancer projets et mécènes. Pour décider lesquels garder, regardez dans cet ordre :</p>\n<ol>\n  <li><b>Pourrez-vous le jouer bientôt ?</b> Un animal aux conditions hors d'atteinte n'a rien à faire dans votre main.</li>\n  <li><b>Sert-il vos objectifs ?</b> Projets de conservation, cartes Décompte final.</li>\n  <li><b>Pourrez-vous utiliser sa capacité ?</b> Les animaux aux capacités fortes ont souvent peu d'Attrait pour compenser.</li>\n  <li>Sinon, jouez-le pour son <b>Attrait</b>.</li>\n</ol>\n<p>En début de partie, avec une main faible, jouer n'importe quel animal pour quitter le 0 d'Attrait est parfois le bon choix.</p>\n<div class=\"fiche\">\n<h3>Les grosses capacités</h3><p>Elles viennent des gros animaux chers. Les cartes en plus (Décompte final, projets) sont un pari : elles rapportent parfois 4 ou 5 points, parfois 1 ou 2. Les actions en plus sont la seule exception à la règle « tout le monde joue le même nombre de tours », mais il faut préparer leur usage.</p>\n<h3>Gardez de la place</h3><p>Un plateau rempli d'enclos de taille 2 ne laisse plus de place aux enclos de taille 4 ou 5. Si vous comptez jouer de gros animaux plus tard, réservez-leur l'espace.</p>\n</div>"
+    },
+    {
+     "id": "familles",
+     "t": "Les familles qui gagnent",
+     "html": "<p>Toutes les cartes dépendent de la situation, mais certaines familles reviennent dans les parties gagnées.</p>\n<div class=\"fiche\">\n<h3>Les ours, en tête</h3><p>Avec plus de 3 icônes Ours, c'est la famille la plus liée à la victoire dans les statistiques. La Fosse des ours polaires ouvre votre plateau et donne deux icônes d'animal. Ours lippu, Ours malais et Raton laveur jouent sur l'action Association, le goulot de la fin de partie : l'Ours malais vous permet même de reprendre la main après la fin déclenchée par l'adversaire. Le Coati roux et le Panda roux sont deux autres valeurs sûres.</p>\n<h3>Les oiseaux, généreux en cartes</h3><p>Beaucoup de leurs capacités font piocher ou aident l'économie du début. L'Abri des chouettes est un moteur de pioche à lui seul, et quatre des huit animaux faciles à relâcher tôt sont des oiseaux.</p>\n<h3>L'Asie et l'Afrique</h3><p>Les deux continents les plus liés à la victoire dans les statistiques.</p>\n</div>\n<div class=\"encadre\"><b>Deux écoles sur le reste</b><p><b>Les herbivores</b> sont, selon un joueur, un mélange de mécaniques sans fil conducteur. Selon les statistiques, c'est la meilleure famille d'animaux classique.</p><p><b>Les primates</b> sont jugés faibles par l'un (peu de bons singes, aucun en Europe ni en Australie, aucun facile à relâcher tôt). Les statistiques les placent au milieu.</p><p><b>L'Australie</b> est jugée lourde à jouer (peu de petits animaux bon marché, des conditions étranges, comme pour l'Émeu d'Australie). Les statistiques la placent 4<sup>e</sup> sur 5.</p><p>Le terrain commun : laissez les projets de conservation en jeu décider pour vous.</p></div>"
+    }
+   ]
+  },
+  {
+   "id": "pause",
+   "t": "La pause et l'adversaire",
+   "etapes": [
+    {
+     "id": "pause",
+     "t": "Maîtriser la pause",
+     "html": "<p>La pause est le grand rythme de la partie. Avant de la déclencher, ou de la laisser venir, <b>comparez votre situation à celle de votre adversaire</b>. Si vous avez tous deux trois icônes de continent pour le même projet et que son Association est en position 5, déclencher la pause lui fait un cadeau !</p>\n<div class=\"encadre\"><b>Deux écoles</b><p><b>Déclencher la pause plus souvent</b> : elle oblige l'adversaire à défausser des cartes et lui reprend ses bénévoles. Si vous êtes à court d'argent et de bénévoles et pas lui, c'est clairement à votre avantage.</p><p><b>La déclencher le moins possible</b> : chaque tour productif compte. Dans les statistiques, les joueurs qui déclenchent beaucoup de pauses perdent plus souvent.</p><p>Le terrain commun : la pause est une arme quand elle gêne plus l'adversaire que vous, jamais une fin en soi.</p></div>\n<h3>Ne pas être gourmand</h3><p>Le jeu punit presque toujours la gourmandise. Vous pouvez soutenir un projet au niveau 2 et c'est le seul que vous pouvez soutenir ? Faites-le ! En attendant le niveau 5, vous risquez de rester bloqué à 4 icônes pendant que l'adversaire prend la place. Même chose avec l'argent : à force de garder des cartes pour plus tard, la pause arrive et vous les défaussez. La seule chose dont il faut être gourmand, c'est le tempo.</p>\n<h3>Levez la tête de votre zoo</h3><p>Regardez au moins la rivière, et autant que possible ce que prépare l'adversaire : ses icônes, ses projets, la position de ses actions. Quand il joue un projet Relâcher, voyez si vous pouvez en profiter vous aussi. Quand vous piochez, réévaluez toute la situation plutôt que de juger les cartes à l'aune de votre seul plan.</p>"
+    }
+   ]
+  },
+  {
+   "id": "plateaux",
+   "t": "Les plateaux",
+   "etapes": [
+    {
+     "id": "ouvertures",
+     "t": "Choisir son plateau et l'ouvrir",
+     "html": "<p>Les meilleurs plateaux ont trois points communs : ils sont <b>souples</b> (ils marchent avec la plupart des mains de départ), ils donnent de l'<b>argent ou de la Réputation tôt</b>, et ils aident à <b>fermer la partie</b>. Un seul fait l'unanimité contre lui : les Hauteurs de Hollywood, le plus faible.</p>\n<div class=\"encadre\"><b>Le cas du Lac d'argent</b><p>Classé meilleur plateau par un testeur expérimenté, et premier en points par tour dans les statistiques : de l'argent autour du lac, deux bonus de Réputation faciles à atteindre, et surtout son bonus Détermination qui permet de finir la partie par deux actions Association de suite. Mais il n'est que dans la moyenne en nombre de tours pour gagner.</p></div>\n<p>Pour le reste, avis et statistiques divergent (le Restaurant du zoo, par exemple, est très bien classé par un joueur et dernier dans les chiffres). Voici les ouvertures conseillées par un joueur de 100 parties :</p>\n<table class=\"ouv\">\n<tr><th>Plateau</th><th>Ouverture conseillée</th></tr>\n<tr><td>Aires extérieures</td><td>Association pour un zoo partenaire. Partez du haut, deuxième case depuis la gauche, pour obtenir le zoo partenaire gratuit dès la manche 1 et améliorer une action.</td></tr>\n<tr><td>Le lac d'argent</td><td>Partez de la gauche et construisez autour du lac. Prenez l'action en plus plutôt tôt pour mettre l'adversaire sous pression.</td></tr>\n<tr><td>Port commercial</td><td>Partez du port, puis longez le lac du haut pour la Réputation et les X. Améliorez Cartes en premier pour vendre aussi souvent que possible.</td></tr>\n<tr><td>Restaurant du zoo</td><td>Partez du haut et entourez le restaurant au plus vite, parfois avec un Parc animalier. Le bonus Intelligent du haut est facile à prendre.</td></tr>\n<tr><td>Institut de recherche</td><td>Association pour une université. Partez du bonus de 5 crédits à droite, puis allez chercher l'université gratuite. Le bonus qui monte deux actions à chaque pause est très fort.</td></tr>\n<tr><td>Stands de glaces</td><td>Partez du haut pour le premier stand et la Réputation, puis allez vers la droite et le bas pour les deux autres. Le plateau le plus dépendant du tirage.</td></tr>\n</table>\n<p>Pour la Tour d'observation, partez plutôt en haut à gauche, et pour les Hauteurs de Hollywood, du bonus de Réputation de droite, puis improvisez.</p>"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "t": "Fermer la partie",
+   "etapes": [
+    {
+     "id": "preparer-fin",
+     "t": "Préparer la fin dès le milieu de partie",
+     "html": "<p>La plupart des parties suivent la même courbe : en début de partie, deux zoos partenaires ou deux universités et un premier projet. En milieu de partie, on choisit les projets qui rapporteront 4 ou 5 points. En fin de partie, une rafale de 30 à 40 points sur une dernière manche, souvent grâce à deux gros projets et quelques animaux.</p>\n<p>La partie accélère beaucoup à la fin, et vous êtes souvent plus près de 100 que vous ne le pensez. <b>Vers 50 points, pensez déjà à la façon de fermer.</b> De 70 à 100, il ne faut parfois que quelques tours !</p>\n<ul>\n  <li>Préparez vos enclos et gardez en main les cartes de la fin.</li>\n  <li>Gardez assez de X pour jouer Association en force 5 au bon moment.</li>\n  <li>Comptez : additionnez ce que vous rapporteront vos animaux et vos projets.</li>\n  <li>En fin de partie, piochez et construisez le moins possible : c'est le moment d'encaisser.</li>\n</ul>\n<div class=\"encadre rouge\"><b>Fermez quand vous menez</b><p>Soutenir un projet au niveau 5 plutôt qu'au niveau 2 vous rapporte 3 points de Conservation, soit 9 points. Si l'adversaire en marque 10 pendant que vous attendez, vous avez perdu au change. Et il n'est pas nécessaire de compléter votre carte Décompte final avant de fermer !</p></div>\n<p>Seule exception : si vous avez une carte qui vous donne un tour après la fin (un aigle, l'Ours malais), vous pouvez vous permettre d'attendre un peu.</p>"
+    },
+    {
+     "id": "raccourcir",
+     "t": "Les cartes qui raccourcissent la partie",
+     "html": "<p>Certaines cartes cassent la courbe habituelle et permettent de fermer bien plus tôt que prévu. Gardez-les à l'œil, pour les jouer ou pour vous préparer si l'adversaire les a.</p>\n<div class=\"fiche\">\n<h3>Représentante et Archéologue</h3><p>Deux des mécènes les plus forts du début de partie. La Représentante fait monter la Réputation bien plus vite que d'habitude. L'Archéologue dépend du plateau, mais peut déclencher tôt un bonus puissant (zoo partenaire, université, Réputation).</p>\n<h3>Les animaux Emblématiques et la Meute</h3><p>Un animal Emblématique gagne un bonus d'Attrait selon le nombre d'animaux de son continent chez tous les joueurs, jusqu'à 8. Avec deux projets de continent en jeu, ils atteignent souvent ce maximum. Le Lion, grâce à Meute, peut aussi rapporter énormément d'Attrait pour son prix.</p>\n<h3>La recherche en masse</h3><p>Beaucoup de mécènes de recherche rapportent des points. La Bibliothèque, le projet Recherche et les mécènes qui donnent des points en fin de partie peuvent prendre l'adversaire par surprise.</p>\n<h3>Télésiège et Aquarium</h3><p>Deux grands bâtiments qui ouvrent le plateau et donnent 2 d'Attrait pour chaque icône Rocher ou Eau jouée ensuite, tout en préparant les projets Géologique ou Aquatique.</p>\n<h3>Grande migration</h3><p>Elle permet de garder un petit zoo en jouant et relâchant des animaux dans les mêmes enclos, et peut raccourcir la partie d'une manche.</p>\n</div>"
+    }
+   ]
+  },
+  {
+   "id": "quiz-final",
+   "t": "Le quiz final",
+   "etapes": [
+    {
+     "id": "quiz",
+     "t": "Le quiz final",
+     "html": "<p>Huit situations de jeu pour vérifier ce que vous avez retenu du guide. Quel que soit votre score, le guide sera terminé, et chaque erreur vous renverra vers l'étape à relire !</p>\n<div class=\"quizbox\" id=\"quiz\"></div>"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Vous pouvez soutenir un projet au niveau 2 tout de suite, ou attendre de pouvoir le soutenir au niveau 5. Votre adversaire a les mêmes icônes que vous. Que faites-vous ?",
+   "o": [
+    "Je le soutiens au niveau 2 maintenant.",
+    "J'attends le niveau 5, qui rapporte 3 points de Conservation de plus.",
+    "Je pioche des cartes pour trouver les icônes qui me manquent."
+   ],
+   "x": "En attendant, vous risquez de rester bloqué pendant que l'adversaire prend la place. Le jeu punit la gourmandise.",
+   "e": "pause"
+  },
+  {
+   "q": "Vous soutenez votre premier projet de conservation en manche 1. Quel bonus prenez-vous en priorité ?",
+   "o": [
+    "Un bénévole de plus.",
+    "12 crédits.",
+    "3 jetons X."
+   ],
+   "x": "Il permet souvent une deuxième action Association dans la même manche, pour un zoo partenaire.",
+   "e": "premier-projet"
+  },
+  {
+   "q": "Le seul mécène de votre main ne vous rapporte rien dans votre situation, et votre carte Mécènes est en position 5. Que faites-vous ?",
+   "o": [
+    "Je joue Mécènes pour de l'argent.",
+    "Je joue le mécène pour ne pas le défausser à la pause.",
+    "Je garde la carte pour plus tard et je joue Cartes en force 1."
+   ],
+   "x": "Un mécène qui ne rapporte rien maintenant, c'est un tour perdu. L'argent, lui, vous fait avancer.",
+   "e": "mecenes"
+  },
+  {
+   "q": "Votre carte Association est en position 5, vous n'avez aucun bénévole libre et la pause est encore loin. Que vaut l'action X ?",
+   "o": [
+    "Elle ramène Association en position 1, fait monter vos autres actions et vous donne un jeton X.",
+    "Rien : c'est une passe, à garder pour quand on n'a plus rien à faire.",
+    "Elle déclenche la pause."
+   ],
+   "x": "Bien utilisée, l'action X renforce vos prochains tours et vous garde un X pour plus tard.",
+   "e": "ameliorer"
+  },
+  {
+   "q": "Au décompte final, que vaut 1 point de Conservation ?",
+   "o": [
+    "3 d'Attrait.",
+    "1 d'Attrait.",
+    "2 d'Attrait."
+   ],
+   "x": "C'est pourquoi un projet de conservation est souvent l'action la plus rentable du jeu.",
+   "e": "points"
+  },
+  {
+   "q": "Votre main de départ contient un éléphant que vous ne pourrez pas jouer avant deux manches. Qu'en faites-vous ?",
+   "o": [
+    "Je ne bâtis pas mon début de partie autour de lui, et je le défausse s'il ne sert pas.",
+    "Je garde l'argent et la place pour lui dès le premier tour.",
+    "Je pioche pour trouver d'autres gros animaux qui vont avec."
+   ],
+   "x": "C'est le piège de l'éléphant : jouez ce qui vous fait avancer maintenant.",
+   "e": "plan"
+  },
+  {
+   "q": "Vous avez tous deux trois icônes de continent pour le même projet, et l'Association de votre adversaire est en position 5. Déclenchez-vous la pause ?",
+   "o": [
+    "Plutôt non : elle lui offrirait le projet.",
+    "Oui, une pause est toujours bonne à prendre.",
+    "Oui, pour récupérer mes bénévoles."
+   ],
+   "x": "Avant une pause, comparez toujours votre situation à celle de l'adversaire.",
+   "e": "pause"
+  },
+  {
+   "q": "Vous menez et pouvez fermer la partie en deux tours en soutenant un projet au niveau 2. Que faites-vous ?",
+   "o": [
+    "Je ferme la partie.",
+    "J'attends de compléter ma carte Décompte final.",
+    "J'attends de pouvoir soutenir le projet au niveau 5."
+   ],
+   "x": "Quand vous menez, chaque tour de plus laisse l'adversaire revenir. Fermez !",
+   "e": "preparer-fin"
+  }
+ ]
+};
+</script>
+<script src="../commun/soutien.js?v=4c65940998" defer></script>
+<script>
+(function(){
+"use strict";
+const CLE="an-";
+const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const T={prec:"Précédent",suiv:"Étape suivante",chap:"Chapitre {c} sur {t} · {titre} · étape {e} sur {n}",lues:"Étapes lues : {n} sur {t}",voir:"Afficher le sommaire",cacher:"Masquer le sommaire",
+  qn:"Question {n} sur {t}",qsuiv:"Question suivante",qbilan:"Voir le bilan",bon:"Bonne réponse !",faux:"Pas tout à fait.",score:"{n} bonnes réponses sur {t}",tout:"Sans faute, bravo ! Le guide est terminé, à vous de jouer !",fin:"Le guide est terminé ! Chaque lien ci-dessous vous ramène à l'étape à relire.",revoir:"Revoir « {e} »",refaire:"Refaire le quiz",
+  theme:{dark:"Thème sombre",light:"Thème clair"}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* étapes à plat : {id, t, html, b (chapitre), i (rang dans le chapitre)} */
+const CH=[];GUIDE.chap.forEach((c,b)=>c.etapes.forEach((e,i)=>CH.push(Object.assign({b,i},e))));
+const NB=GUIDE.chap.length, IDX=id=>CH.findIndex(e=>e.id===id);
+/* sauvegarde : étape en cours, étapes lues, dernier quiz ; l'ancienne clé « partie » (un onglet par partie, 10/12/2026) sert de point de départ */
+const ST=Object.assign({cur:null,lues:[],quiz:null},LS.get("guide",{}));
+if(!Array.isArray(ST.lues))ST.lues=[];
+if(!ST.cur){const p=LS.get("partie",null),c=GUIDE.chap.find(x=>x.id===p);ST.cur=c?c.etapes[0].id:CH[0].id}
+const save=()=>LS.set("guide",ST);
+/* une ancienne adresse #partie ouvre la première étape de son chapitre */
+const cible=h=>{if(IDX(h)>=0)return h;const c=GUIDE.chap.find(x=>x.id===h);return c?c.etapes[0].id:null};
+/* sommaire */
+const OUV=new Set();
+function toc(){
+  const lues=ST.lues.filter(id=>IDX(id)>=0).length;
+  $("#tbar").style.width=(100*lues/CH.length)+"%";
+  /* encart de fin (commun/soutien.js, type fin-guide) : sous la barre, comme dans les tutoriels, dès que le quiz final a été fini une fois */
+  $("#lrmp-fin").hidden=!ST.quiz;
+  $("#barlabel").textContent=T.lues.replace("{n}",lues).replace("{t}",CH.length);
+  $("#toclist").innerHTML=GUIDE.chap.map((c,b)=>{
+    const n=c.etapes.filter(e=>ST.lues.includes(e.id)).length, fini=n===c.etapes.length, o=OUV.has(b);
+    return `<div class="part"><button type="button" data-b="${b}" aria-expanded="${o}"><span>${b+1}. ${esc(c.t)}</span><span class="pn${fini?" ok":""}">${fini?"✓":n+"/"+c.etapes.length}</span></button>
+    <ol${o?"":" hidden"}>${c.etapes.map((e,i)=>`<li><a href="#${e.id}" data-e="${e.id}"${e.id===ST.cur?' class="on" aria-current="step"':""}><span class="n">${i+1}</span><span>${esc(e.t)}</span>${ST.lues.includes(e.id)?'<span class="tick">✓</span>':""}</a></li>`).join("")}</ol></div>`}).join("");
+}
+$("#toclist").addEventListener("click",ev=>{
+  const bt=ev.target.closest("button[data-b]");if(bt){const b=+bt.dataset.b;OUV.has(b)?OUV.delete(b):OUV.add(b);toc();return}
+  const a=ev.target.closest("a[data-e]");if(a){ev.preventDefault();voir(a.dataset.e,true);$("#toc").classList.remove("open");$("#tocbtn").setAttribute("aria-expanded","false");$("#tocbtn").textContent=T.voir}
+});
+$("#tocbtn").onclick=()=>{const o=$("#toc").classList.toggle("open");$("#tocbtn").setAttribute("aria-expanded",String(o));$("#tocbtn").textContent=o?T.cacher:T.voir};
+/* étapes */
+$("#guide").innerHTML=CH.map((e,k)=>{const c=GUIDE.chap[e.b];
+  return `<section class="etape" id="e-${e.id}"><p class="num">${T.chap.replace("{c}",e.b+1).replace("{t}",NB).replace("{titre}",esc(c.t)).replace("{e}",e.i+1).replace("{n}",c.etapes.length)}</p>
+  <h1>${esc(e.t)}</h1>${k===0&&GUIDE.intro?`<p class="chapo">${GUIDE.intro}</p>`:""}${e.html}
+  <div class="pager"><button type="button" data-go="${k?CH[k-1].id:""}"${k?"":" hidden"}>← ${T.prec}</button><span></span>
+  <button type="button" class="pri" data-go="${k<CH.length-1?CH[k+1].id:""}"${k<CH.length-1?"":" hidden"}>${T.suiv} →</button></div></section>`}).join("");
+$("#guide").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b&&b.dataset.go)voir(b.dataset.go,true)});
+function voir(id,haut){
+  id=cible(id)||CH[0].id;const e=CH[IDX(id)];
+  ST.cur=id;if(id!=="quiz"&&!ST.lues.includes(id))ST.lues.push(id);save();
+  OUV.clear();OUV.add(e.b);
+  document.querySelectorAll(".etape").forEach(s=>s.classList.toggle("on",s.id==="e-"+id));
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  toc();if(id==="quiz")quiz();
+  if(haut)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ST.cur)voir(h,true)});
+/* quiz final : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score */
+const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
+function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
+function quiz(){
+  const box=$("#quiz");if(!box)return;
+  if(QS.i>=Q.length){
+    const n=QS.rep.filter(Boolean).length;
+    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
+    <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
+    <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
+    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
+    $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
+  }
+  const q=Q[QS.i],o=opts(q,QS.i);
+  box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
+  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;
+  box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,ok=o[j].ok;QS.rep[QS.i]=ok;
+    box.querySelectorAll(".opts button").forEach((c,k)=>{c.disabled=true;if(o[k].ok)c.classList.add("right");else if(k===j)c.classList.add("wrong")});
+    $("#qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
+    <div class="act"><button type="button" class="pri" id="qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
+    $("#qnext").onclick=()=>{QS.i++;quiz()};
+  });
+}
+/* départ */
+voir(cible(location.hash.slice(1))||ST.cur,false);
+/* thème */
+const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
+$("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
+/* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */
+const C=GUIDE.calc, box=$("#calc");
+if(C&&box){
+  const proba=(net,ops)=>{let d={};for(let a=1;a<7;a++)for(let b=1;b<7;b++){const k=Math.max(0,a-b+net);d[k]=(d[k]||0)+1/36}
+    let t={0:1};for(let o=0;o<ops;o++){const n={};for(const s in t)for(const k in d)n[+s+ +k]=(n[+s+ +k]||0)+t[s]*d[k];t=n}
+    return [1,2,3,4,5].map(k=>Object.keys(t).reduce((x,s)=>x+(+s>=k?t[s]:0),0))};
+  const pc=x=>(x*100).toFixed(2).replace(".",C.dec)+C.pc;
+  const nets=[-2,-1,0,1,2], sg=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+  let st=LS.get("calc",{net:0,ops:3});
+  const seg=(k,vals,lab)=>`<div class="ligne"><span class="lab">${lab}</span><span class="seg" role="group" aria-label="${lab}">${vals.map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="false">${k==="net"?sg(v):v}</button>`).join("")}</span></div>`;
+  box.innerHTML=seg("net",nets,C.net)+seg("ops",[1,2,3,4],C.ops)+`<ul class="res" aria-live="polite"></ul><p class="note">${C.note}</p>`;
+  const rendre=()=>{box.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(st[b.dataset.k]===+b.dataset.v)));
+    box.querySelector(".res").innerHTML=proba(st.net,st.ops).map((x,i)=>`<li><span>${C.auMoins.replace("{n}",i+1).replace("{s}",i?"s":"")}</span><span class="bar"><i style="width:${(x*100).toFixed(1)}%"></i></span><span class="pc">${pc(x)}</span></li>`).join("")};
+  box.addEventListener("click",e=>{const b=e.target.closest(".seg button");if(!b)return;st[b.dataset.k]=+b.dataset.v;LS.set("calc",st);rendre()});rendre();
+  const tb=$("#tables");
+  if(tb)tb.innerHTML=nets.map(n=>`<table><caption>${C.tNet} ${sg(n)}</caption><tr><th></th>${[1,2,3,4].map(o=>`<th>${o} Op${o>1?"s":""}</th>`).join("")}</tr>${[0,1,2,3,4].map(k=>`<tr><td>${C.tLigne.replace("{n}",k+1)}</td>${[1,2,3,4].map(o=>{const x=proba(n,o)[k];return `<td>${x>0?pc(x):"–"}</td>`}).join("")}</tr>`).join("")}</table>`).join("");
+}
+})();
+</script>
+<footer class="lrmp-pied">
+<a href="../">← Toutes les aides de jeu</a>
+<a href="../?app=Ark%20Nova#avis">💌 Signaler un problème</a>
+<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Cet outil vous a plu ? Offrez-moi un café ❤️</a>
+<script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
+<small>Création de fan non officielle et gratuite, sans lien avec l'éditeur du jeu.</small>
+</footer>
+</body>
+</html>

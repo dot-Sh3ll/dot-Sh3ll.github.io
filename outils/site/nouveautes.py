@@ -15,8 +15,8 @@ def deux(fr, en, tag="span"):
 def ligne(e):
     t = deux(e["fr"], e["en"])
     if e.get("lien"): t += f' <a href="{e["lien"]}">{deux("Voir", "See it")}</a>'
-    d = f'<time datetime="{e["date"]}">{deux(jour(e["date"], "fr"), jour(e["date"], "en"))}</time>' if e.get("date") else ""
-    return f"<li>{d}<span>{t}</span></li>"
+    # plus de date affichée (demande de Paul, 11/12/2026) : « date » reste dans le JSON pour l'ordre et l'historique
+    return f"<li><span>{t}</span></li>"
 actu = (f'<section class="actu" id="actu" aria-labelledby="actu-t">\n'
         f'    <div class="actu-c"><h3 id="actu-t">{deux("Quoi de neuf", "What\'s new")}</h3><ul>{"".join(ligne(e) for e in D["neuf"][:2])}</ul></div>\n'
         f'    <div class="actu-c avenir"><h3>{deux("À venir", "What\'s next")}</h3><ul>{"".join(ligne(e) for e in D["avenir"][:2])}</ul>'

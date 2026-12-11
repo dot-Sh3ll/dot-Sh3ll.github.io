@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="{{_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre_page}}</title>
+<!--polices:{{_police}},Source Sans 3--><!--/polices-->
+<style>
+/* Guide de stratégie (Ark Nova) : sommaire par chapitres et étapes comme les tutoriels, quiz final unique.
+   Couleurs : vert émeraude, or du logo de la boîte en second (--bleu garde son nom de variable). Thème sombre par défaut, clair en option.
+   Même gabarit que outils/twilight-struggle/page.html et outils/pax-pamir/page.html (pas de calculateur).
+   Anglais seulement pour l'instant (11/12/2026) : ark-nova/index.html renvoie vers en.html. */
+:root{--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2f6f1; --surface:#ffffff; --sunk:#e3ece2; --ink:#162019; --muted:#4f5f53; --line:#cfdccf;
+  --accent:#1f7a43; --accent-ink:#ffffff; --bleu:#7a5a0e; --bleu-soft:#f7efdc; --rouge-soft:#e4f1e7; --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3352d; --bad-soft:#f8e3e1;
+  --display:"{{_police}}",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#111712; --surface:#1b231d; --sunk:#141a15; --ink:#e8efe9; --muted:#a3b1a6; --line:#2f3d32;
+  --accent:#6fd08f; --accent-ink:#0d2015; --bleu:#e6b54a; --bleu-soft:#2a2416; --rouge-soft:#1a2b1f; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;margin:0}
+.apphead .title small{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.themebtn{margin-left:auto;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .title small{display:block;margin:2px 0 0}.themebtn{width:32px;height:32px}}
+.learn{max-width:var(--site-w,1080px);margin:0 auto;padding:0 var(--site-pad,20px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;max-height:calc(100vh - var(--sitehead-h,0px) - 76px);overflow:auto;padding:22px 4px 20px 0}
+.toc .brand{font-family:var(--display);font-size:20px;font-weight:700;margin:0 6px 2px}
+.toc .brand small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.tbar{height:6px;background:var(--sunk);border-radius:3px;margin:12px 6px 4px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.barlabel{font-size:13px;color:var(--muted);margin:0 6px 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc ol[hidden]{display:none}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--sunk)}.toc a.on{background:var(--accent);color:var(--accent-ink)}
+.toc a .n{font-variant-numeric:tabular-nums;font-size:12px;width:18px;color:var(--muted);flex:none}.toc a.on .n{color:inherit}
+.toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}.toc a.on .tick{color:inherit}
+.toc .part{margin:6px 0 2px}
+.toc .part button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}
+.toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
+.tocbtn{display:none;width:100%;margin:10px 0 0}
+#lrmp-fin{margin:0 6px}
+@media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc #toclist{display:none}.toc.open #toclist{display:block}.tocbtn{display:block}}
+main{min-width:0;max-width:760px;padding:26px 0 40px}
+.etape{display:none}.etape.on{display:block}
+.num{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.2}
+h1{font-size:2rem;font-weight:700;margin:.15em 0 .5em}
+h2{font-size:1.4rem;font-weight:700;margin:1.8em 0 .5em;padding-top:.2em}
+h3{font-size:1.12rem;font-weight:700;margin:1.4em 0 .3em;color:var(--accent)}
+.chapo{font-size:18px;color:var(--muted)}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:640px){.camps{grid-template-columns:1fr}}
+.camp{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 16px}
+.camp.urss{--c:var(--accent)}.camp.us{--c:var(--bleu)}.camp.or{--c:var(--accent)}
+.camp h3,.camp h4{margin:0 0 .4em;color:var(--c);font-family:var(--display);font-size:1.05rem}
+.camp h4{font-family:var(--body);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:.9em 0 .2em}
+.camp ul{margin:.2em 0;padding-left:1.1em}
+.cartes li b{font-weight:600}.cartes li span{color:var(--muted)}
+.encadre{background:var(--bleu-soft);border-left:4px solid var(--bleu);border-radius:0 10px 10px 0;padding:10px 16px;margin:16px 0}
+.encadre b{color:var(--bleu)}
+.encadre.rouge{background:var(--rouge-soft);border-left-color:var(--accent)}.encadre.rouge b{color:var(--accent)}
+table.ouv{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.ouv :is(th,td){text-align:left;vertical-align:top;padding:8px 12px;border:0;border-bottom:1px solid var(--line)}table.ouv th{background:none;color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase}table.ouv tr:last-child td{border-bottom:0}table.ouv td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:640px){table.ouv td:first-child{white-space:normal}table.ouv :is(th,td){padding:7px 9px}}
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px;margin:14px 0}
+.fiche h3{margin-top:.8em}
+/* calculateur de réalignement */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px 16px;margin:18px 0}
+.calc .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.calc .lab{font-weight:600;min-width:110px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:999px;background:var(--sunk)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;min-width:48px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.res{list-style:none;padding:0;margin:14px 0 4px;display:flex;flex-direction:column;gap:7px}
+.res li{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:10px;margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.res li{grid-template-columns:112px 1fr 58px;font-size:15px}}
+.res .bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}.res .bar i{display:block;height:100%;background:var(--bleu);border-radius:6px}
+.res .pc{text-align:right;font-weight:700}
+.calc .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+details.tables{margin:16px 0}details.tables summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface)}
+caption{font-weight:700;text-align:left;padding:4px 0}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{background:var(--sunk)}td:first-child,th:first-child{text-align:left}
+/* quiz final */
+.quizbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.quizbox .qn{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 6px}
+.quizbox .qq{font-weight:600;font-size:18px;margin:0 0 12px}
+.quizbox .opts{display:flex;flex-direction:column;gap:8px}
+.quizbox .opts button{text-align:left;padding:10px 14px;border-radius:9px}
+.quizbox .opts button.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.quizbox .opts button.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.quizbox .opts button:disabled{cursor:default}
+.quizbox .why{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:0 8px 8px 0}
+.quizbox .why.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.quizbox .why b{display:block}
+.quizbox .act{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.quizbox .score{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:0 0 6px}
+.quizbox ul.bilan{list-style:none;padding:0;margin:12px 0}.quizbox ul.bilan li{display:flex;gap:8px;margin:6px 0}
+.quizbox ul.bilan .ok{color:var(--ok);font-weight:700}.quizbox ul.bilan .ko{color:var(--bad);font-weight:700}
+.quizbox ul.bilan a{cursor:pointer}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
+@media print{.apphead,nav.toc,.pager{display:none}}
+</style>
+</head>
+<body>
+<header class="apphead"><div class="in">
+  <p class="title">{{nom_jeu}}<small>{{guide}}</small></p>
+  <button type="button" class="themebtn" id="theme" aria-label="{{theme}}">◐</button>
+</div></header>
+
+<div class="learn">
+  <nav class="toc" id="toc" aria-label="{{sommaire}}">
+    <p class="brand">{{nom_jeu}}<small>{{guide}}</small></p>
+    <div class="tbar"><i id="tbar"></i></div>
+    <p class="barlabel" id="barlabel"></p>
+    <div id="lrmp-fin" data-lrmp-soutien="fin-guide" hidden></div>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">{{voir_sommaire}}</button>
+    <div id="toclist"></div>
+  </nav>
+  <main id="guide"></main>
+</div>
+
+<script>
+/* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
+<!--CONTENU-->
+</script>
+<!--COMMUN:soutien.js-->
+<script>
+(function(){
+"use strict";
+const CLE="{{_code}}-";
+const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const T={prec:"{{precedent}}",suiv:"{{etape_suivante}}",chap:"{{chap_sur}}",lues:"{{lues}}",voir:"{{voir_sommaire}}",cacher:"{{cacher_sommaire}}",
+  qn:"{{q_n}}",qsuiv:"{{q_suivante}}",qbilan:"{{q_bilan}}",bon:"{{q_bon}}",faux:"{{q_faux}}",score:"{{q_score}}",tout:"{{q_tout}}",fin:"{{q_fin}}",revoir:"{{q_revoir}}",refaire:"{{q_refaire}}",
+  theme:{dark:"{{theme_sombre}}",light:"{{theme_clair}}"}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* étapes à plat : {id, t, html, b (chapitre), i (rang dans le chapitre)} */
+const CH=[];GUIDE.chap.forEach((c,b)=>c.etapes.forEach((e,i)=>CH.push(Object.assign({b,i},e))));
+const NB=GUIDE.chap.length, IDX=id=>CH.findIndex(e=>e.id===id);
+/* sauvegarde : étape en cours, étapes lues, dernier quiz ; l'ancienne clé « partie » (un onglet par partie, 10/12/2026) sert de point de départ */
+const ST=Object.assign({cur:null,lues:[],quiz:null},LS.get("guide",{}));
+if(!Array.isArray(ST.lues))ST.lues=[];
+if(!ST.cur){const p=LS.get("partie",null),c=GUIDE.chap.find(x=>x.id===p);ST.cur=c?c.etapes[0].id:CH[0].id}
+const save=()=>LS.set("guide",ST);
+/* une ancienne adresse #partie ouvre la première étape de son chapitre */
+const cible=h=>{if(IDX(h)>=0)return h;const c=GUIDE.chap.find(x=>x.id===h);return c?c.etapes[0].id:null};
+/* sommaire */
+const OUV=new Set();
+function toc(){
+  const lues=ST.lues.filter(id=>IDX(id)>=0).length;
+  $("#tbar").style.width=(100*lues/CH.length)+"%";
+  /* encart de fin (commun/soutien.js, type fin-guide) : sous la barre, comme dans les tutoriels, dès que le quiz final a été fini une fois */
+  $("#lrmp-fin").hidden=!ST.quiz;
+  $("#barlabel").textContent=T.lues.replace("{n}",lues).replace("{t}",CH.length);
+  $("#toclist").innerHTML=GUIDE.chap.map((c,b)=>{
+    const n=c.etapes.filter(e=>ST.lues.includes(e.id)).length, fini=n===c.etapes.length, o=OUV.has(b);
+    return `<div class="part"><button type="button" data-b="${b}" aria-expanded="${o}"><span>${b+1}. ${esc(c.t)}</span><span class="pn${fini?" ok":""}">${fini?"✓":n+"/"+c.etapes.length}</span></button>
+    <ol${o?"":" hidden"}>${c.etapes.map((e,i)=>`<li><a href="#${e.id}" data-e="${e.id}"${e.id===ST.cur?' class="on" aria-current="step"':""}><span class="n">${i+1}</span><span>${esc(e.t)}</span>${ST.lues.includes(e.id)?'<span class="tick">✓</span>':""}</a></li>`).join("")}</ol></div>`}).join("");
+}
+$("#toclist").addEventListener("click",ev=>{
+  const bt=ev.target.closest("button[data-b]");if(bt){const b=+bt.dataset.b;OUV.has(b)?OUV.delete(b):OUV.add(b);toc();return}
+  const a=ev.target.closest("a[data-e]");if(a){ev.preventDefault();voir(a.dataset.e,true);$("#toc").classList.remove("open");$("#tocbtn").setAttribute("aria-expanded","false");$("#tocbtn").textContent=T.voir}
+});
+$("#tocbtn").onclick=()=>{const o=$("#toc").classList.toggle("open");$("#tocbtn").setAttribute("aria-expanded",String(o));$("#tocbtn").textContent=o?T.cacher:T.voir};
+/* étapes */
+$("#guide").innerHTML=CH.map((e,k)=>{const c=GUIDE.chap[e.b];
+  return `<section class="etape" id="e-${e.id}"><p class="num">${T.chap.replace("{c}",e.b+1).replace("{t}",NB).replace("{titre}",esc(c.t)).replace("{e}",e.i+1).replace("{n}",c.etapes.length)}</p>
+  <h1>${esc(e.t)}</h1>${k===0&&GUIDE.intro?`<p class="chapo">${GUIDE.intro}</p>`:""}${e.html}
+  <div class="pager"><button type="button" data-go="${k?CH[k-1].id:""}"${k?"":" hidden"}>← ${T.prec}</button><span></span>
+  <button type="button" class="pri" data-go="${k<CH.length-1?CH[k+1].id:""}"${k<CH.length-1?"":" hidden"}>${T.suiv} →</button></div></section>`}).join("");
+$("#guide").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b&&b.dataset.go)voir(b.dataset.go,true)});
+function voir(id,haut){
+  id=cible(id)||CH[0].id;const e=CH[IDX(id)];
+  ST.cur=id;if(id!=="quiz"&&!ST.lues.includes(id))ST.lues.push(id);save();
+  OUV.clear();OUV.add(e.b);
+  document.querySelectorAll(".etape").forEach(s=>s.classList.toggle("on",s.id==="e-"+id));
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  toc();if(id==="quiz")quiz();
+  if(haut)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ST.cur)voir(h,true)});
+/* quiz final : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score */
+const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
+function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
+function quiz(){
+  const box=$("#quiz");if(!box)return;
+  if(QS.i>=Q.length){
+    const n=QS.rep.filter(Boolean).length;
+    box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
+    <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
+    <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
+    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
+    $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
+  }
+  const q=Q[QS.i],o=opts(q,QS.i);
+  box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
+  <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;
+  box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,ok=o[j].ok;QS.rep[QS.i]=ok;
+    box.querySelectorAll(".opts button").forEach((c,k)=>{c.disabled=true;if(o[k].ok)c.classList.add("right");else if(k===j)c.classList.add("wrong")});
+    $("#qwhy").innerHTML=`<div class="why${ok?"":" bad"}"><b>${ok?T.bon:T.faux}</b>${esc(q.x)}</div>
+    <div class="act"><button type="button" class="pri" id="qnext">${QS.i<Q.length-1?T.qsuiv:T.qbilan} →</button></div>`;
+    $("#qnext").onclick=()=>{QS.i++;quiz()};
+  });
+}
+/* départ */
+voir(cible(location.hash.slice(1))||ST.cur,false);
+/* thème */
+const TH=["dark","light"];let th=LS.get("theme","dark");if(!TH.includes(th))th="dark";
+const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
+$("#theme").onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
+/* calculateur de réalignement : chaque Op = un jet, on retire max(0, dé - dé adverse + bonus net) ; probabilité d'en retirer au moins k */
+const C=GUIDE.calc, box=$("#calc");
+if(C&&box){
+  const proba=(net,ops)=>{let d={};for(let a=1;a<7;a++)for(let b=1;b<7;b++){const k=Math.max(0,a-b+net);d[k]=(d[k]||0)+1/36}
+    let t={0:1};for(let o=0;o<ops;o++){const n={};for(const s in t)for(const k in d)n[+s+ +k]=(n[+s+ +k]||0)+t[s]*d[k];t=n}
+    return [1,2,3,4,5].map(k=>Object.keys(t).reduce((x,s)=>x+(+s>=k?t[s]:0),0))};
+  const pc=x=>(x*100).toFixed(2).replace(".",C.dec)+C.pc;
+  const nets=[-2,-1,0,1,2], sg=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+  let st=LS.get("calc",{net:0,ops:3});
+  const seg=(k,vals,lab)=>`<div class="ligne"><span class="lab">${lab}</span><span class="seg" role="group" aria-label="${lab}">${vals.map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="false">${k==="net"?sg(v):v}</button>`).join("")}</span></div>`;
+  box.innerHTML=seg("net",nets,C.net)+seg("ops",[1,2,3,4],C.ops)+`<ul class="res" aria-live="polite"></ul><p class="note">${C.note}</p>`;
+  const rendre=()=>{box.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(st[b.dataset.k]===+b.dataset.v)));
+    box.querySelector(".res").innerHTML=proba(st.net,st.ops).map((x,i)=>`<li><span>${C.auMoins.replace("{n}",i+1).replace("{s}",i?"s":"")}</span><span class="bar"><i style="width:${(x*100).toFixed(1)}%"></i></span><span class="pc">${pc(x)}</span></li>`).join("")};
+  box.addEventListener("click",e=>{const b=e.target.closest(".seg button");if(!b)return;st[b.dataset.k]=+b.dataset.v;LS.set("calc",st);rendre()});rendre();
+  const tb=$("#tables");
+  if(tb)tb.innerHTML=nets.map(n=>`<table><caption>${C.tNet} ${sg(n)}</caption><tr><th></th>${[1,2,3,4].map(o=>`<th>${o} Op${o>1?"s":""}</th>`).join("")}</tr>${[0,1,2,3,4].map(k=>`<tr><td>${C.tLigne.replace("{n}",k+1)}</td>${[1,2,3,4].map(o=>{const x=proba(n,o)[k];return `<td>${x>0?pc(x):"–"}</td>`}).join("")}</tr>`).join("")}</table>`).join("");
+}
+})();
+</script>
+</body>
+</html>
