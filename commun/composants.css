@@ -364,3 +364,38 @@ body.livre .lrmp-pied{max-width:none;margin:64px 0 0;padding:22px max(var(--site
 }
 @media print{body.livre{background:#fff}body.livre .learn,body.livre .tab>.page{box-shadow:none}}
 body.livre .badge.cap{color:#2a1205}
+
+/* ---------- aide-mémoire dans la direction « L'étagère » (11/12/2026, demande de Paul) ----------
+   Le tour se pose sur le tapis en cartes crème, « À ne pas oublier » sur un post-it scotché, les fiches à imprimer sur une fiche bristol,
+   les autres rappels en simple filet. Racines : #aide (Nemesis, Puerto Rico, Imperium, Spirit Island, Brass) et #app-aide (Mage Knight). */
+body.livre :is(#aide,#app-aide) .lrmp-fiches{position:relative;margin:30px 0 30px;padding:24px 20px 16px;border:0;border-radius:0;background:#fffdf6;color:var(--da-encre);transform:rotate(-.3deg);box-shadow:0 14px 24px -16px rgba(0,0,0,.6),0 0 0 1px #e4ddca}
+body.livre :is(#aide,#app-aide) .lrmp-fiches::before{content:"";position:absolute;top:-12px;left:28px;width:86px;height:24px;background:var(--scotch);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+body.livre :is(#aide,#app-aide) .lrmp-fiches .k{color:var(--da-encre);opacity:.7;font:700 15px/1.1 var(--cond);letter-spacing:.06em}
+body.livre :is(#aide,#app-aide) .lrmp-fiches .t{font:600 22px/1.15 var(--main);color:var(--da-encre)}
+body.livre :is(#aide,#app-aide) .lrmp-fiches li+li{padding-top:8px;border-top:1px dashed #d9d1bc}
+body.livre :is(#aide,#app-aide) .lrmp-fiches a.d{border:0;border-radius:4px;background:var(--da-jaune);color:#000}
+body.livre :is(#aide,#app-aide) .lrmp-fiches a.d:hover{background:#ffcf3d}
+body.livre #aide>h2{display:table;padding-bottom:3px;border-bottom:2px solid var(--accent)}
+body.livre #aide .toolbar a{font:700 17px/1.2 var(--cond)}
+/* le tour : cartes crème sur le tapis */
+body.livre #aide>ol:first-of-type,body.livre #aide ol.phases{list-style:none;counter-reset:am;display:flex;flex-direction:column;gap:8px;margin:14px 0 24px;padding:18px;border-radius:6px;background:#173831;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre #aide>ol:first-of-type>li,body.livre #aide ol.phases>li{counter-increment:am;position:relative;margin:0;padding:10px 14px 10px 52px;border:0;border-radius:4px;background:var(--papier);color:var(--da-encre);box-shadow:0 4px 8px -5px rgba(0,0,0,.6)}
+body.livre #aide>ol:first-of-type>li::before,body.livre #aide ol.phases>li::before{content:counter(am);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--da-jaune);color:#000;font:700 17px/28px var(--cond);text-align:center}
+body.livre #aide>ol:first-of-type>li b,body.livre #aide ol.phases>li b{color:inherit}
+/* Imperium : les douze rappels restent en grille de cartes */
+body.livre #aide.aide>ol:first-of-type{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+/* À ne pas oublier : le post-it */
+body.livre #aide>ul.quand:first-of-type,body.livre #app-aide .panel.oubli{position:relative;margin:34px 0 28px;padding:28px 24px 16px;border:0;border-radius:0;background:var(--da-jaune);color:var(--da-encre);transform:rotate(-.4deg);box-shadow:0 14px 22px -14px rgba(0,0,0,.6)}
+body.livre #aide>ul.quand:first-of-type::before,body.livre #app-aide .panel.oubli::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:25px;margin-left:-48px;background:var(--scotch);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+body.livre #aide>ul.quand:first-of-type>li,body.livre #app-aide .panel.oubli ul.quand>li{margin:0;padding:8px 0;border:0;border-bottom:1px dashed rgba(20,33,30,.28);border-radius:0;background:none;color:var(--da-encre)}
+body.livre #aide>ul.quand:first-of-type>li:last-child{border-bottom:0}
+body.livre #aide>ul.quand:first-of-type :is(b,a),body.livre #app-aide .panel.oubli :is(h3,b,a){color:var(--da-encre)}
+body.livre #app-aide .panel.oubli h3{font-family:var(--cond);font-weight:700;font-size:22px}
+body.livre #app-aide .panel.oubli ul.quand{gap:0 22px}
+/* les autres listes « Quand… » : un simple filet */
+body.livre #aide>ul.quand:not(:first-of-type)>li{padding:7px 0 7px 14px;border:0;border-left:3px solid var(--accent);border-radius:0;background:none}
+body.livre :is(#aide,#app-aide) th{font-family:var(--cond);font-size:16px;letter-spacing:0;text-transform:none}
+@media (max-width:640px){
+  body.livre #aide>ol:first-of-type,body.livre #aide ol.phases{padding:12px;margin-left:-4px;margin-right:-4px}
+  body.livre #aide>ul.quand:first-of-type,body.livre #app-aide .panel.oubli{padding:26px 16px 12px}
+}

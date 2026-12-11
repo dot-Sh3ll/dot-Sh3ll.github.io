@@ -15,6 +15,7 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 - **Couleurs** : audit `python3 outils/site/contraste.py` (onglets, deux thèmes, écrans d'« Expliquer ») ; tous les parcours relus étape par étape, rien sous le seuil.
 - **Plus de « Retour à l'étagère » / « Back to the shelf »** (couverture et pied) : le logo ramène à l'accueil.
 - Accueil : piles « Voir les n autres » qui filtrent par catégorie (`?cat=`), autocollant « Mis à jour » sans date. Guide Ark Nova : « Deux écoles » en feuilles côte à côte.
+- 11/12/2026, 17 h 30 : accueil, « Qui suis-je ? » et formulaire en carnet ouvert ; aide-mémoire des six tutoriels dans la nouvelle direction (post-it, tour sur le tapis, fiche bristol). Détail dans `CLAUDE.md`.
 - Publication Ark Nova : mention « Who is this guide for? » rédigée pour Paul (il la poste lui-même).
 
 ## Reste à faire (rien n'est demandé ; à proposer seulement si Paul cherche quoi faire)
