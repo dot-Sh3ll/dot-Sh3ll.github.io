@@ -1029,6 +1029,23 @@ footer a{color:var(--gold)}
     l.classList.add("une");
     var t=l.getBoundingClientRect().top; if(t<70||t>window.innerHeight-200) window.scrollTo({top:window.scrollY+t-90,behavior:"smooth"});
   });
+  /* slogan : jamais plus large que l'accroche dessous (demande de Paul, 11/12/2026) ; sur téléphone les tuiles passent à la ligne, rien à faire */
+  function ajusterSlogan(){
+    var acc=document.querySelector(".hero p.accroche");
+    document.querySelectorAll(".hero .sl").forEach(function(sl){
+      sl.style.fontSize=""; if(!acc||sl.offsetParent===null||TEL()) return;
+      var t=sl.querySelectorAll(".tl"), r0=t[0].getBoundingClientRect(), r1=t[t.length-1].getBoundingClientRect();
+      var large=r1.right-r0.left, place=acc.getBoundingClientRect().width;
+      if(r1.top>r0.bottom-4) large=place+1; /* déjà sur deux lignes : on réduit aussi */
+      for(var k=0;k<12&&large>place;k++){
+        var f=parseFloat(getComputedStyle(sl).fontSize); sl.style.fontSize=(f*Math.max(.8,place/large)-.5)+"px";
+        t=sl.querySelectorAll(".tl"); r0=t[0].getBoundingClientRect(); r1=t[t.length-1].getBoundingClientRect();
+        large=r1.top>r0.bottom-4?place+1:r1.right-r0.left;
+      }
+    });
+  }
+  ajusterSlogan(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusterSlogan);
+  window.addEventListener("resize",ajusterSlogan);
   var tRe; window.addEventListener("resize",function(){ clearTimeout(tRe); tRe=setTimeout(function(){ ranger(estLibre()) },120) });
 
   function apply(){
