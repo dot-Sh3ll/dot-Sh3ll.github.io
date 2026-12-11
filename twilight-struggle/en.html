@@ -144,6 +144,10 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 /*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#e0574f; --accent-ink:#1c0605; --bleu:#7ea9e8; --bleu-soft:#1a2535; --rouge-soft:#33191a; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=a5ac3528">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -156,10 +160,6 @@ body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=80c07a7a">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -366,7 +366,7 @@ const GUIDE = {
  }
 };
 </script>
-<script src="../commun/soutien.js?v=4c65940998" defer></script>
+<script src="../commun/soutien.js?v=e0b9fa14f9" defer></script>
 <script>
 (function(){
 "use strict";

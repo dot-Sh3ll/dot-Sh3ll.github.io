@@ -239,6 +239,19 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .lrmp-soutien.lrmp-soutien-c{container-type:inline-size}
 .lrmp-soutien-c .lrmp-soutien-t{white-space:nowrap;font-size:min(1em,6.5cqw)}
 .lrmp-soutien-c .lrmp-soutien-n a{font-size:inherit;line-height:inherit}
+/* encart de fin en marque-page (11/12/2026) : ruban de la couleur de la couverture, coupon d'achat à découper */
+body.livre .lrmp-soutien.lrmp-mp{position:relative;margin:14px 0 14px;padding:14px 14px 0 40px;border:0;border-radius:6px;background:#173831;color:#f2efe6;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13);text-wrap:pretty}
+body.livre .lrmp-mp .lrmp-mp-ruban{position:absolute;top:-7px;left:12px;width:17px;height:58px;background:var(--couv-f,var(--app-accent,#ffbe04));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:inset 0 0 0 1px rgba(242,239,230,.28)}
+body.livre .lrmp-mp .lrmp-soutien-t{white-space:normal;font:600 18px/1.15 var(--cond,"Barlow Condensed",sans-serif);margin:0 0 2px;text-wrap:balance}
+body.livre .lrmp-mp .lrmp-mp-s{font:600 20px/1.1 var(--main,"Caveat",cursive);color:#ffbe04;margin:0 0 11px;text-wrap:balance}
+body.livre .lrmp-mp a.lrmp-soutien-don{background:#ffbe04;color:#000;border-radius:6px;padding:7px 13px;font-weight:600}
+body.livre .lrmp-mp .lrmp-soutien-b{margin:0}
+body.livre .lrmp-mp .lrmp-mp-coupon{position:relative;margin:14px -14px 0 -40px;padding:9px 14px 12px 40px;border-top:1.5px dashed rgba(242,239,230,.35);font-size:12.5px;line-height:1.45;color:#c9d4cd;opacity:1;text-wrap:pretty}
+body.livre .lrmp-mp .lrmp-mp-coupon a{color:#f2efe6}
+body.livre .lrmp-mp .lrmp-mp-ciseaux{position:absolute;left:15px;top:10px;color:#c9d4cd}
+.lrmp-mp-ruban,.lrmp-mp-ciseaux{display:none}
+body.livre .lrmp-mp-ruban,body.livre .lrmp-mp-ciseaux{display:block}
+.lrmp-soutien-c .lrmp-mp-s{font-weight:700;margin-bottom:8px}
 /* phrase d'encouragement sous la barre de progression d'« Apprendre » (outils/site/partage/elan.js) */
 .lrmp-elan{margin:-4px 6px 12px;font-size:.86rem;font-weight:600;font-style:italic;line-height:1.35;color:var(--app-accent,inherit)}
 .lrmp-elan[hidden]{display:none}

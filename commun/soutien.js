@@ -28,26 +28,27 @@
   var GAMMES={'aeons-end':['Aeon\u2019s End','https://www.ludum.fr/8384-gamme-aeon-s-end']};
   var T=EN?{
     epreuve:['Did this tutorial help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
-    fin:'Well done! Tutorial finished \uD83D\uDD25<br>Was it useful?',
-    finGuide:'Well done! Strategy studied \uD83D\uDD25<br>Was it useful?',
+    fin:['Well done! Tutorial finished\u00A0\uD83D\uDD25','Was it\u00A0useful?'],
+    finGuide:['Well done! Strategy studied\u00A0\uD83D\uDD25','Was it\u00A0useful?'],
     partie:['Did this companion help?','It is free. If you would like to thank me, a coffee helps me prepare the next game.'],
     don:'Buy me a coffee', gratuit:'This tool is free.'
   }:{
     epreuve:['Ce tutoriel vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
-    fin:'Bravo ! Tutoriel terminé \uD83D\uDD25<br>Il vous a été utile ?',
-    finGuide:'Bravo ! Stratégie étudiée \uD83D\uDD25<br>Elle vous a été utile ?',
+    fin:['Bravo\u00A0! Tutoriel terminé\u00A0\uD83D\uDD25','Il vous a été\u00A0utile\u00A0?'],
+    finGuide:['Bravo\u00A0! Stratégie étudiée\u00A0\uD83D\uDD25','Elle vous a été\u00A0utile\u00A0?'],
     partie:['Ce compagnon vous a servi ?','Il est gratuit. Si vous voulez me remercier, un café m’aide à préparer le prochain jeu.'],
     don:'Offrir un café', gratuit:'Cet outil est gratuit.', manque:'Il vous manque une boîte ?', gamme:'Voir la gamme {j} sur Ludum', aff:'(lien affilié pour soutenir mon travail)', boite:'Il vous manque la boîte ?', achat:'Acheter {j} sur Ludum',
     affilie:'Lien affilié : en achetant par ce lien, vous soutenez mon travail. Ludum me reverse une commission sur votre achat.'
   };
   var jeu=location.pathname.split('/').filter(Boolean)[0]||'';
   window.lrmpSoutien=function(type){
-    if(type==='fin'){ var f=JEUX[jeu]; return '<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.fin+'</p>'
-      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin">'+T.don+' \u2764\uFE0F</a></p>'
-      +(!EN&&f?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+f[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin">'+T.achat.replace('{j}',f[0])+'</a> '+T.aff+'</p>':'')+'</aside>'; }
-    if(type==='fin-guide'){ var g2=JEUX[jeu]; return '<aside class="lrmp-soutien lrmp-soutien-c lrmp-soutien-g"><p class="lrmp-soutien-t">'+T.finGuide+'</p>'
-      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-fin-guide">'+T.don+' \u2764\uFE0F</a></p>'
-      +(!EN&&g2?'<p class="lrmp-soutien-n">'+T.boite+' <a href="'+g2[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-fin-guide">'+T.achat.replace('{j}',g2[0])+'</a> '+T.aff+'</p>':'')+'</aside>'; }
+    if(type==='fin'||type==='fin-guide'){ var G=type==='fin-guide', f=JEUX[jeu], tt=G?T.finGuide:T.fin, k=G?'fin-guide':'fin';
+      var nb=function(t){ return t.replace(/ ([!?:;»])/g,' $1').replace(/ (\S+)$/,' $1'); };
+      return '<aside class="lrmp-soutien lrmp-soutien-c lrmp-mp'+(G?' lrmp-soutien-g':'')+'"><span class="lrmp-mp-ruban" aria-hidden="true"></span>'
+      +'<p class="lrmp-soutien-t">'+tt[0]+'</p><p class="lrmp-mp-s">'+tt[1]+'</p>'
+      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-'+k+'">'+T.don+' ❤️</a></p>'
+      +(!EN&&f?'<p class="lrmp-soutien-n lrmp-mp-coupon"><svg class="lrmp-mp-ciseaux" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>'
+        +nb(T.boite)+' <a href="'+f[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-'+k+'">'+nb(T.achat.replace('{j}',f[0]))+'</a> '+nb(T.aff)+'</p>':'')+'</aside>'; }
     if(type==='boite'){ var x=JEUX[jeu]; return EN||!x?'':'<aside class="lrmp-soutien lrmp-soutien-c"><p class="lrmp-soutien-t">'+T.boite+'</p>'
       +'<p class="lrmp-soutien-n"><a href="'+x[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-guide">'+T.achat.replace('{j}',x[0])+'</a> '+T.aff+'</p></aside>'; }
     if(type==='ligne-don') return '<p class="lrmp-soutien-l">'+T.gratuit+' <a href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-ligne">'+T.don+'</a></p>';
