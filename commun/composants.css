@@ -276,7 +276,7 @@ body.livre .apphead .in{margin:0 auto;display:grid;grid-template-columns:auto mi
 .lrmp-retour,.lrmp-genre{display:none}
 body.livre .lrmp-retour{grid-area:retour;justify-self:start;align-self:center;display:inline-flex;align-items:center;gap:6px;height:36px;color:inherit;font:600 14.5px/1 var(--font-ui);text-decoration:none}
 body.livre .lrmp-retour:hover{text-decoration:underline;text-underline-offset:3px}
-body.livre .lrmp-genre{grid-area:genre;justify-self:start;display:block;height:20px;border-bottom:2px solid currentColor;font:700 16px/18px var(--cond)}
+body.livre .lrmp-genre{grid-area:genre;justify-self:start;display:block;height:20px;margin-top:12px;border-bottom:2px solid currentColor;font:700 16px/18px var(--cond)}
 body.livre .apphead .title{grid-area:title;margin:0;padding:5px 0 9px;font-size:27px;line-height:30px;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.livre .apphead .title small{display:none}
 body.livre .apphead :is(.themebtn,.lrmp-theme){position:static;grid-area:theme;justify-self:end;align-self:center;width:32px;height:32px;margin:0;padding:0;background:transparent;color:inherit;border:1.5px solid color-mix(in srgb,var(--couv-t,#fff) 50%,transparent)}
@@ -340,7 +340,7 @@ body.livre .rappel{padding:16px 18px 18px}
 /* pied : celui de l'accueil, sur toute la largeur */
 body.livre .lrmp-pied{max-width:none;margin:64px 0 0;padding:22px max(var(--site-pad),calc((100% - var(--site-w)) / 2 + var(--site-pad))) 34px;border-top:8px solid var(--chant);background:var(--mur-fonce);color:#c9d4cd}
 @media (max-width:640px){
-  body.livre{--site-pad:0px;--couv-a:104px}
+  body.livre{--site-pad:0px;--couv-a:108px}
   body.livre .sitehead .sh-in{padding:0 16px}
   body.livre .apphead .in{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"retour theme" "genre genre" "title title" "tabs tabs";padding:6px 16px 0;border-radius:0}
   body.livre .apphead:not(:has(.lrmp-onglets)){position:static}
@@ -399,3 +399,20 @@ body.livre :is(#aide,#app-aide) th{font-family:var(--cond);font-size:16px;letter
   body.livre #aide>ol:first-of-type,body.livre #aide ol.phases{padding:12px;margin-left:-4px;margin-right:-4px}
   body.livre #aide>ul.quand:first-of-type,body.livre #app-aide .panel.oubli{padding:26px 16px 12px}
 }
+
+/* ---------- quiz et mini-jeux, repasse esthétique (11/12/2026, demande de Paul) ----------
+   Sur le tapis, une seule grammaire : les réponses sont des cartes crème (comme .opts), l'action qui fait avancer est jaune,
+   « Recommencer » est un bouton fantôme crème, les autres gestes (dés, Jouer, Vendre…) sont des jetons à filet crème. */
+body.livre :is(.sc,.mjz) .row.choix:not(:has(>.pri)){display:flex;flex-direction:column;align-items:stretch;gap:8px}
+body.livre :is(.sc,.mjz) .row.choix>button:not(.pri):not(.ghost){width:100%;min-height:46px;margin:0;padding:9px 14px;border:0;border-radius:4px;background:var(--papier);color:var(--da-encre);font-weight:500;text-align:left;box-shadow:0 3px 6px -4px rgba(0,0,0,.5)}
+body.livre :is(.sc,.mjz) .row.choix>button:not(.pri):not(.ghost):hover{box-shadow:inset 0 0 0 2px var(--da-jaune)}
+body.livre :is(.lab,.mjz,.sc,.q,.rappel) button.pri,body.livre .endnav button.pri{background:var(--da-jaune);border-color:var(--da-jaune);color:#000;font-weight:700}
+body.livre :is(.lab,.mjz,.sc,.q,.rappel) button.pri:hover,body.livre .endnav button.pri:hover{background:#ffcf3d;border-color:#ffcf3d;color:#000}
+body.livre :is(.lab,.mjz) button.ghost{background:transparent;border:1.5px solid rgba(242,239,230,.5);color:var(--papier);border-radius:6px}
+body.livre :is(.lab,.mjz) button.ghost:hover{border-color:var(--da-jaune)}
+body.livre .lab button:not([class]):not(:disabled){border-radius:6px;border-color:rgba(242,239,230,.35);font-weight:600}
+body.livre .lab button:not([class]):not(:disabled):hover{border-color:var(--da-jaune)}
+/* retour d'une décision : une étiquette crème bordée de vert ou de rouge, lisible sur le tapis */
+body.livre .sc .out{margin:10px 0 4px;padding:10px 14px;border-radius:4px;border:0;border-left:5px solid currentColor}
+body.livre .sc .out.ok,body.livre .sc .out.good{background:#c6efd6;color:#14532f}
+body.livre .sc .out.bad,body.livre .sc .out.warn{background:#f6cfc8;color:#7d2416}
