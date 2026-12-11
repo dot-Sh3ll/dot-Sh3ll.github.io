@@ -1,4 +1,4 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 17 h 10)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 17 h 10, complétée à 19 h 15)
 
 À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent la nouvelle direction « L'étagère » dans les dix applis).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
@@ -17,6 +17,43 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 - Accueil : piles « Voir les n autres » qui filtrent par catégorie (`?cat=`), autocollant « Mis à jour » sans date. Guide Ark Nova : « Deux écoles » en feuilles côte à côte.
 - 11/12/2026, 17 h 30 : accueil, « Qui suis-je ? » et formulaire en carnet ouvert ; aide-mémoire des six tutoriels dans la nouvelle direction (post-it, tour sur le tapis, fiche bristol). Détail dans `CLAUDE.md`.
 - Publication Ark Nova : mention « Who is this guide for? » rédigée pour Paul (il la poste lui-même).
+
+## Chantier suivant (demande de Paul, 11/12/2026, 19 h 12) : un guide de stratégie pour Brass Birmingham
+
+**Rien n'est commencé.** Brass Birmingham a déjà son tutoriel (`brass-birmingham/`, code `bb`, cuivre `#e0893a`, Playfair Display, thème sombre par défaut).
+Le guide est **un second livre du même jeu** sur l'étagère « Guides de stratégie », comme Ark Nova, Twilight Struggle et Pax Pamir.
+
+### À demander à Paul avant d'écrire (ne rien construire sans ses réponses)
+
+1. **La source.** Les autres guides viennent d'un document de Paul (Twilight Struggle : son PDF ; Pax Pamir : son résumé signé Shell) ou d'une synthèse de textes de joueurs qu'il a validée (Ark Nova).
+   Lui demander : a-t-il un document à lui, ou veut-il une synthèse ? Dans ce cas, lui proposer une liste de sources (fils BGG de stratégie, guides de joueurs) **avant** d'écrire.
+   Attention : depuis l'environnement, BGG renvoie une erreur et Reddit est bloqué (constat d'Ark Nova). S'il veut une synthèse de fils BGG ou Reddit, il faudra qu'il colle les textes ou les joigne en PDF.
+2. **Le plan** : le soumettre dans un Claude Doc (chapitres, étapes, quiz), comme pour Ark Nova (« version courte » : 7 chapitres, une quinzaine d'étapes). Il choisit.
+3. **L'adresse** : je propose `brass-birmingham-strategie/` (un dossier à part, le tutoriel garde `brass-birmingham/`). Changer d'avis plus tard casserait une URL : la faire valider.
+4. **Quiz de mi-parcours** en plus du quiz final ? (Ark Nova en a un, Twilight Struggle et Pax Pamir non.)
+
+### Recette (adaptée de celle des guides, plus bas)
+
+1. **Créer le dossier** en copiant `outils/ark-nova/` (le gabarit le plus récent : quiz de mi-parcours, « Deux écoles » en feuilles côte à côte, mention des sources en bas de page) vers `outils/brass-birmingham-strategie/`.
+   `nouvelle_appli.py` crée aussi un **nouveau jeu** (catalogue, menu « Tous les jeux », formulaire, `--jeu-*`) : ici, c'est le même jeu que le tutoriel. Soit l'utiliser puis retirer à la main
+   le jeu en double (catalogue `jeux`, menu de l'accueil, option du formulaire), soit, plus propre, n'ajouter que ce qui manque : entrée dans `outils/site/jeux.json` (dossier, code propre au registre,
+   titres et descriptions SEO ≤ 60 et ≤ 160 caractères, image de partage, couleur, `formulaire` = l'option déjà existante de Brass), `LIVRE` de `chrome.py` (`"brass-birmingham-strategie": "guide"`).
+   Vérifier avec `verifier.py` et `test_accueil.py` qu'aucun contrôle ne suppose « un dossier = un jeu ».
+2. **Couleurs** : celles de Brass (cuivre, fond `#23160b`, texte `#eba864` de son livre dans `catalogue.json`), police Playfair Display (déjà hébergée). Remplacer les verts d'Ark Nova dans les deux thèmes de `page.html`,
+   puis `python3 outils/site/livre.py brass-birmingham-strategie ".quizbox,.calc"` (palettes, couverture, tapis) : il signale les couleurs trop pâles sur le papier (le cuivre clair a déjà été assombri en `#9a4b10` dans le tutoriel).
+3. **Contenu** `contenu/{fr,en}.js` : `GUIDE = {intro, chap:[{id, t, etapes:[{id, t, html, quiz?}]}], quizzes?, quiz:[{q, o (bonne en premier), x, e}]}` ; mention des sources dans la clé `pied_mentions` des `i18n` si c'est une synthèse.
+   **Termes** : ceux du tutoriel (livret VF Funforge) : Réseau, relié, Liaison, Manche, Période des canaux / des chemins de fer, tuiles retournées, Marchand, Tonneau, Développement, Emprunt, Prospection, Marché du charbon et du fer, Niveau de revenu. Anglais : ceux de `outils/brass-birmingham/contenu/en/`.
+   Les règles se vérifient contre le tutoriel et le livret, jamais de mémoire ; un désaccord entre deux sources s'écrit comme un désaccord (« Deux écoles »).
+4. **Accueil** : un livre `{"jeu":"bb","genre":"guide","lien":"brass-birmingham-strategie/", "texte":{fr,en}, "cree", "maj", "epaisseur"}` par `accueil.py appli` (ou à la main dans `catalogue.json`, puis `etagere.py`) ;
+   le filtre `?jeu=bb` montrera alors les deux livres. Lien Ludum : déjà dans `JEUX` de `commun/soutien.js` sous `brass-birmingham` ; l'encart de fin lit la table par dossier, donc ajouter la même entrée sous le nouveau dossier.
+5. **Clés de sauvegarde** : copier Ark Nova donne `an-guide`, `an-theme` : **les renommer avant la première mise en ligne** (par exemple `bbs-guide`, `bbs-theme`), puis `python3 outils/site/stockage.py --maj`.
+6. Puis `sh outils/brass-birmingham-strategie/build.sh`, `seo.py`, `verifier.py`, `contraste.py`, `test_accueil.py`, test Playwright (FR, EN, 1280 et 390 px, clair et sombre, toutes les étapes et les quiz),
+   entrée « Quoi de neuf » (texte soumis à Paul avant), table des applis de `CLAUDE.md`.
+
+### Règles d'écriture à tenir (rappel)
+
+Vouvoiement, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus, pas de titres secs en « X, Y ». Feuilles « Deux écoles » : le texte suit le titre gras sans virgule ni deux-points en tête,
+avec une majuscule. Pas de statistiques non vérifiables (Paul a retiré « Ce que disent les chiffres » d'Ark Nova). Quiz : pas de question dont la réponse va de soi, un seul calcul au plus.
 
 ## Reste à faire (rien n'est demandé ; à proposer seulement si Paul cherche quoi faire)
 
