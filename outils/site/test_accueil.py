@@ -48,6 +48,20 @@ ETAT = """() => {
 }"""
 
 
+# chaque couverture, posée de face ou ouverte au survol : le texte doit tenir en entier (demande de Paul, 11/12/2026)
+COUPE = """() => { const out = [];
+  for (const l of document.querySelectorAll('.etagere:not([data-vue]) .livre')) {
+    const une = l.classList.contains('une'), cv = l.querySelector('.cv');
+    for (const m of [true, false]) {
+      l.classList.toggle('une', m); cv.style.cssText = 'opacity:1;visibility:visible;transform:none';
+      const p = [...cv.querySelectorAll('p')].find(x => x.offsetParent);
+      if (p && p.scrollHeight - p.clientHeight > 1) out.push(l.dataset.game + ' ' + l.dataset.genre + (m ? ' (de face)' : ' (survol)'));
+    }
+    l.classList.toggle('une', une); cv.style.cssText = '';
+  }
+  return [...new Set(out)]; }"""
+
+
 def faute(m):
     fautes.append(m)
     print("  ✗", m)
@@ -79,6 +93,8 @@ async def main():
                     f = f + "index.html" if f.endswith("/") else f
                     if not os.path.exists(os.path.join(R, page, f) if not f.startswith("/") else os.path.join(R, f.lstrip("/"))):
                         if not os.path.exists(os.path.join(R, f)): faute(f"{lg} {w} : lien mort {h}")
+                if w > 760:
+                    for x in await pg.evaluate(COUPE): faute(f"{lg} {w} : texte de couverture coupé, à raccourcir dans le catalogue : {x}")
                 if CAPT: await pg.screenshot(path=f"/tmp/lrmp-accueil/{lg}-{w}.png", full_page=True)
                 # 2. piles : ouvrir montre tout, sans débordement
                 for i in range(await pg.locator(".pile:visible").count()):

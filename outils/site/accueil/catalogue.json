@@ -1,501 +1,501 @@
 {
- "_lisez_moi": "Source unique des étagères de l'accueil (livres et fiches). Ne pas écrire ces blocs dans index.html à la main : python3 outils/site/etagere.py les écrit, puis seo.py. Ajouter un livre ou une fiche : outils/site/accueil.py.",
- "jeux": {
-  "mk": {
-   "fond": "#12233f",
-   "texte": "#a9d0f7",
-   "police": "Marcellus",
-   "graisse": 400,
-   "tranche": 30,
-   "couv": 36,
-   "hauteur": 330,
-   "nom": {
-    "fr": "Mage Knight",
-    "en": "Mage Knight"
-   }
+  "_lisez_moi": "Source unique des étagères de l'accueil (livres et fiches). Ne pas écrire ces blocs dans index.html à la main : python3 outils/site/etagere.py les écrit, puis seo.py. Ajouter un livre ou une fiche : outils/site/accueil.py.",
+  "jeux": {
+    "mk": {
+      "fond": "#12233f",
+      "texte": "#a9d0f7",
+      "police": "Marcellus",
+      "graisse": 400,
+      "tranche": 30,
+      "couv": 36,
+      "hauteur": 330,
+      "nom": {
+        "fr": "Mage Knight",
+        "en": "Mage Knight"
+      }
+    },
+    "imp": {
+      "fond": "#f1e3cf",
+      "texte": "#a3301f",
+      "police": "Cinzel",
+      "graisse": 700,
+      "tranche": 20,
+      "couv": 27,
+      "hauteur": 312,
+      "nom": {
+        "fr": "Imperium Antique",
+        "en": "Imperium: Classics"
+      },
+      "recherche": [
+        "imperium",
+        "classics",
+        "horizons"
+      ]
+    },
+    "pr": {
+      "fond": "#e2cc9f",
+      "texte": "#3a2810",
+      "police": "Fraunces",
+      "graisse": 600,
+      "tranche": 26,
+      "couv": 34,
+      "hauteur": 300,
+      "nom": {
+        "fr": "Puerto Rico 1897",
+        "en": "Puerto Rico 1897"
+      },
+      "recherche": [
+        "puerto rico"
+      ]
+    },
+    "nr": {
+      "fond": "#0f1510",
+      "texte": "#a4dc45",
+      "police": "Rajdhani",
+      "graisse": 700,
+      "tranche": 28,
+      "couv": 36,
+      "hauteur": 340,
+      "nom": {
+        "fr": "Nemesis: Retaliation",
+        "en": "Nemesis: Retaliation"
+      },
+      "recherche": [
+        "nemesis retaliation",
+        "primesangs",
+        "intrus"
+      ]
+    },
+    "si": {
+      "fond": "#0f4f46",
+      "texte": "#8eead8",
+      "police": "Alegreya",
+      "graisse": 700,
+      "tranche": 30,
+      "couv": 36,
+      "hauteur": 320,
+      "nom": {
+        "fr": "Spirit Island",
+        "en": "Spirit Island"
+      }
+    },
+    "bb": {
+      "fond": "#23160b",
+      "texte": "#eba864",
+      "police": "Playfair Display",
+      "graisse": 700,
+      "tranche": 25,
+      "couv": 34,
+      "hauteur": 300,
+      "nom": {
+        "fr": "Brass Birmingham",
+        "en": "Brass: Birmingham"
+      }
+    },
+    "ae": {
+      "fond": "#2a1c47",
+      "texte": "#d6b8fb",
+      "police": "Marcellus",
+      "graisse": 400,
+      "tranche": 28,
+      "couv": 36,
+      "hauteur": 284,
+      "nom": {
+        "fr": "Aeon's End",
+        "en": "Aeon's End"
+      },
+      "recherche": [
+        "aeons end"
+      ]
+    },
+    "ts": {
+      "fond": "#a8231b",
+      "texte": "#ffffff",
+      "police": "Playfair Display",
+      "graisse": 700,
+      "tranche": 26,
+      "couv": 34,
+      "hauteur": 330,
+      "nom": {
+        "fr": "Twilight Struggle",
+        "en": "Twilight Struggle"
+      }
+    },
+    "pp": {
+      "fond": "#4a2059",
+      "texte": "#e6caf2",
+      "police": "Cinzel",
+      "graisse": 700,
+      "tranche": 24,
+      "couv": 30,
+      "hauteur": 252,
+      "nom": {
+        "fr": "Pax Pamir",
+        "en": "Pax Pamir"
+      }
+    },
+    "an": {
+      "fond": "#1c6e3c",
+      "texte": "#f6e7b6",
+      "police": "Bitter",
+      "graisse": 700,
+      "tranche": 32,
+      "couv": 36,
+      "hauteur": 320,
+      "nom": {
+        "fr": "Ark Nova",
+        "en": "Ark Nova"
+      }
+    }
   },
-  "imp": {
-   "fond": "#f1e3cf",
-   "texte": "#a3301f",
-   "police": "Cinzel",
-   "graisse": 700,
-   "tranche": 20,
-   "couv": 27,
-   "hauteur": 312,
-   "nom": {
-    "fr": "Imperium Antique",
-    "en": "Imperium: Classics"
-   },
-   "recherche": [
-    "imperium",
-    "classics",
-    "horizons"
-   ]
-  },
-  "pr": {
-   "fond": "#e2cc9f",
-   "texte": "#3a2810",
-   "police": "Fraunces",
-   "graisse": 600,
-   "tranche": 26,
-   "couv": 34,
-   "hauteur": 300,
-   "nom": {
-    "fr": "Puerto Rico 1897",
-    "en": "Puerto Rico 1897"
-   },
-   "recherche": [
-    "puerto rico"
-   ]
-  },
-  "nr": {
-   "fond": "#0f1510",
-   "texte": "#a4dc45",
-   "police": "Rajdhani",
-   "graisse": 700,
-   "tranche": 28,
-   "couv": 36,
-   "hauteur": 340,
-   "nom": {
-    "fr": "Nemesis: Retaliation",
-    "en": "Nemesis: Retaliation"
-   },
-   "recherche": [
-    "nemesis retaliation",
-    "primesangs",
-    "intrus"
-   ]
-  },
-  "si": {
-   "fond": "#0f4f46",
-   "texte": "#8eead8",
-   "police": "Alegreya",
-   "graisse": 700,
-   "tranche": 30,
-   "couv": 36,
-   "hauteur": 320,
-   "nom": {
-    "fr": "Spirit Island",
-    "en": "Spirit Island"
-   }
-  },
-  "bb": {
-   "fond": "#23160b",
-   "texte": "#eba864",
-   "police": "Playfair Display",
-   "graisse": 700,
-   "tranche": 25,
-   "couv": 34,
-   "hauteur": 300,
-   "nom": {
-    "fr": "Brass Birmingham",
-    "en": "Brass: Birmingham"
-   }
-  },
-  "ae": {
-   "fond": "#2a1c47",
-   "texte": "#d6b8fb",
-   "police": "Marcellus",
-   "graisse": 400,
-   "tranche": 28,
-   "couv": 36,
-   "hauteur": 284,
-   "nom": {
-    "fr": "Aeon's End",
-    "en": "Aeon's End"
-   },
-   "recherche": [
-    "aeons end"
-   ]
-  },
-  "ts": {
-   "fond": "#a8231b",
-   "texte": "#ffffff",
-   "police": "Playfair Display",
-   "graisse": 700,
-   "tranche": 26,
-   "couv": 34,
-   "hauteur": 330,
-   "nom": {
-    "fr": "Twilight Struggle",
-    "en": "Twilight Struggle"
-   }
-  },
-  "pp": {
-   "fond": "#4a2059",
-   "texte": "#e6caf2",
-   "police": "Cinzel",
-   "graisse": 700,
-   "tranche": 24,
-   "couv": 30,
-   "hauteur": 252,
-   "nom": {
-    "fr": "Pax Pamir",
-    "en": "Pax Pamir"
-   }
-  },
-  "an": {
-   "fond": "#1c6e3c",
-   "texte": "#f6e7b6",
-   "police": "Bitter",
-   "graisse": 700,
-   "tranche": 32,
-   "couv": 36,
-   "hauteur": 320,
-   "nom": {
-    "fr": "Ark Nova",
-    "en": "Ark Nova"
-   }
-  }
- },
- "livres": [
-  {
-   "jeu": "bb",
-   "genre": "tuto",
-   "lien": "brass-birmingham/",
-   "texte": {
-    "fr": "Apprenez le jeu pas à pas en bâtissant votre réseau dans les Midlands : vos deux premières Manches montrées, des mini-jeux pour acheminer le charbon et vendre votre production, des quiz sur la carte. Avec aide-mémoire.",
-    "en": "Learn the game step by step as you build your network across the Midlands: your first two rounds shown, mini-games to consume coal and sell your goods, quizzes on the map. Includes a reference sheet."
-   },
-   "cree": "2026-12-04",
-   "maj": "2026-12-08",
-   "epaisseur": 105
-  },
-  {
-   "jeu": "si",
-   "genre": "tuto",
-   "lien": "spirit-island/",
-   "texte": {
-    "fr": "Apprenez le jeu pas à pas en incarnant la Rivière : un tour complet montré, des exercices sur le plateau de l'île, des quiz et une épreuve finale. Avec aide-mémoire et aide de jeu A5 recto verso.",
-    "en": "Learn the game step by step playing the River: a full turn shown, exercises on the island board, quizzes and a final test. Includes a reference sheet and a double-sided A5 game aid."
-   },
-   "cree": "2026-12-03",
-   "maj": "2026-12-03",
-   "epaisseur": 104
-  },
-  {
-   "jeu": "nr",
-   "genre": "tuto",
-   "lien": "nemesis/",
-   "texte": {
-    "fr": "Apprenez chaque point de règle avec des simulateurs (sac Intrus, jet de bruit, tir, rafale, risque d'éclosion), des mini-jeux et des quiz. Avec aide-mémoire.",
-    "en": "Learn every rule with simulators (Intruder bag, Noise roll, shooting, Burst fire, hatching risk), mini-games and quizzes. Includes a reference sheet."
-   },
-   "cree": "2026-11-25",
-   "maj": "2026-11-25",
-   "epaisseur": 119
-  },
-  {
-   "jeu": "pr",
-   "genre": "tuto",
-   "lien": "puerto-rico/",
-   "texte": {
-    "fr": "Apprenez chaque point de règle avec des simulateurs (chargement des navires, Maison de commerce, coûts de construction), des mini-jeux et des quiz. Avec aide-mémoire des bâtiments.",
-    "en": "Learn every rule with simulators (ship loading, Trading House, building costs), mini-games and quizzes. Includes a building reference."
-   },
-   "cree": "2026-11-23",
-   "maj": "2026-12-01",
-   "epaisseur": 105
-  },
-  {
-   "jeu": "mk",
-   "genre": "tuto",
-   "lien": "mage-knight/",
-   "texte": {
-    "fr": "Apprenez le jeu pas à pas avec des mini-jeux et des quiz, entraînez-vous sur un plateau simulé, puis expliquez-le à votre table. Avec aide-mémoire.",
-    "en": "Learn the game step by step with mini-games and quizzes, practise on a simulated board, then teach it at your table. Includes a rules reference."
-   },
-   "cree": "2026-11-22",
-   "maj": "2026-12-01",
-   "epaisseur": 136
-  },
-  {
-   "jeu": "imp",
-   "genre": "tuto",
-   "lien": "imperium/",
-   "texte": {
-    "fr": "Un tutoriel avec un tour guidé et des situations à résoudre, pour apprendre le jeu puis l'expliquer à votre table. Avec aide-mémoire.",
-    "en": "A tutorial with a guided turn and situations to solve, to learn the game and then teach it at your table. Includes a rules reference."
-   },
-   "cree": "2026-11-16",
-   "maj": "2026-12-02",
-   "epaisseur": 106
-  },
-  {
-   "jeu": "mk",
-   "genre": "outil",
-   "lien": "mage-knight/#compagnon",
-   "texte": {
-    "fr": "Le compagnon de partie : le Fantôme en solo, les scénarios, votre carnet de campagne, et les calculateurs de combat et de score final.",
-    "en": "The game companion: the solo Dummy player, scenarios, your campaign log, and the combat and final score calculators."
-   },
-   "cree": "2026-11-22",
-   "maj": "2026-12-01",
-   "epaisseur": 101
-  },
-  {
-   "jeu": "imp",
-   "genre": "outil",
-   "lien": "imperium/#solo",
-   "texte": {
-    "fr": "Le mode solo : l'appli gère entièrement la C.I.V. et raconte chacun de ses tours. Avec campagne et historique des parties.",
-    "en": "Solo mode: the app fully runs the Bot and narrates each of its turns. Includes campaign mode and game history."
-   },
-   "cree": "2026-11-16",
-   "maj": "2026-12-02",
-   "epaisseur": 70
-  },
-  {
-   "jeu": "nr",
-   "genre": "outil",
-   "lien": "nemesis/#onglet-salles",
-   "texte": {
-    "fr": "Toutes les salles du complexe, avec leur effet, à consulter pendant la partie.",
-    "en": "Every Room of the complex, with its effect, to look up during the game."
-   },
-   "cree": "2026-11-25",
-   "maj": "2026-11-25",
-   "epaisseur": 70
-  },
-  {
-   "jeu": "ae",
-   "genre": "outil",
-   "lien": "aeons-end/",
-   "texte": {
-    "fr": "Générez un marché pour chaque combat (optimisé, original ou aléatoire) avec toute la gamme : 28 boîtes et 383 cartes. Notez victoires et défaites, et suivez vos expéditions.",
-    "en": "Generate a market for every fight (optimised, combo-seeking or random) across the whole range: 28 boxes and 383 cards. Log wins and losses, and track your expeditions."
-   },
-   "cree": "2026-11-14",
-   "maj": "2026-11-25",
-   "epaisseur": 80
-  },
-  {
-   "jeu": "an",
-   "genre": "guide",
-   "lien": "ark-nova/",
-   "texte": {
-    "fr": "Un guide de stratégie qui recoupe les meilleures analyses de joueurs : la course, le premier projet, quelles actions améliorer, les plateaux et comment fermer la partie.",
-    "en": "A strategy guide that cross-checks the best player analyses: the race, your first project, which actions to upgrade, the maps and how to close the game."
-   },
-   "cree": "2026-12-11",
-   "maj": "2026-12-11",
-   "epaisseur": 74
-  },
-  {
-   "jeu": "pp",
-   "genre": "guide",
-   "lien": "pax-pamir/",
-   "texte": {
-    "fr": "Un guide de stratégie : les questions à vous poser à chaque tour, les cartes à surveiller, les trois coalitions et les six régions.",
-    "en": "A strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions."
-   },
-   "cree": "2026-12-10",
-   "maj": "2026-12-10",
-   "epaisseur": 62
-  },
-  {
-   "jeu": "ts",
-   "genre": "guide",
-   "lien": "twilight-struggle/",
-   "texte": {
-    "fr": "Un guide de stratégie générale : placement de départ, tour 1, course à l'espace, fin de tour, et un calculateur de réalignement.",
-    "en": "A general strategy guide: opening setup, turn 1, Space Race, end of turn, and a realignment odds calculator."
-   },
-   "cree": "2026-12-10",
-   "maj": "2026-12-10",
-   "epaisseur": 68
-  }
- ],
- "fiches": [
-  {
-   "jeu": "bb",
-   "titre": {
-    "fr": "Aide de jeu",
-    "en": "Game aid"
-   },
-   "texte": {
-    "fr": "Le tour et les six actions, puis où récupérer le charbon, le fer et la bière, et comment compter les points à la fin de chaque Période. Recto verso.",
-    "en": "The turn and the six actions, then where coal, iron and beer come from, and how to score at the end of each Era. Front and back."
-   },
-   "format": {
-    "fr": "A5, recto verso",
-    "en": "A5, double-sided"
-   },
-   "pdf_fr": "brass-birmingham-aide-de-jeu.pdf",
-   "pdf_en": "brass-birmingham-game-aid.pdf",
-   "cree": "2026-12-07",
-   "maj": "2026-12-07"
-  },
-  {
-   "jeu": "si",
-   "titre": {
-    "fr": "Aide de jeu",
-    "en": "Game aid"
-   },
-   "texte": {
-    "fr": "Le tour phase par phase, avec ce que rien sur la table ne rappelle, puis comment jouer un Pouvoir : portée, Site Sacré, glossaire des cartes, pouvoir inné. Recto verso.",
-    "en": "The turn phase by phase, with what nothing on the table reminds you of, then how to use a Power: range, Sacred Site, card glossary, Innate Powers. Front and back."
-   },
-   "format": {
-    "fr": "A5, recto verso",
-    "en": "A5, double-sided"
-   },
-   "pdf_fr": "spirit-island-aide-de-jeu.pdf",
-   "pdf_en": "spirit-island-game-aid.pdf",
-   "cree": "2026-12-03",
-   "maj": "2026-12-03"
-  },
-  {
-   "jeu": "nr",
-   "titre": {
-    "fr": "Salles",
-    "en": "Rooms"
-   },
-   "texte": {
-    "fr": "Les 25 salles : section, icônes Objet, effet et précisions, FAQ officielle comprise.<br>3 pages.",
-    "en": "All 25 Rooms: Section, Item icons, effect and clarifications, official FAQ included.<br>3 pages."
-   },
-   "format": {
-    "fr": "A5 paysage, 3 pages",
-    "en": "A5 landscape, 3 pages"
-   },
-   "pdf_fr": "nemesis-salles.pdf",
-   "pdf_en": "nemesis-rooms.pdf",
-   "cree": "2026-11-25",
-   "maj": "2026-11-25"
-  },
-  {
-   "jeu": "nr",
-   "titre": {
-    "fr": "Aide de jeu",
-    "en": "Game aid"
-   },
-   "texte": {
-    "fr": "Les 4 phases d'une manche, les actions, le jet de bruit, le sac Intrus, les objets, le combat, l'évasion et la fin de partie.<br>3 pages.",
-    "en": "The 4 phases of a round, the actions, the Noise roll, the Intruder bag, Items, combat, escaping and game end.<br>3 pages."
-   },
-   "format": {
-    "fr": "A5, 3 pages",
-    "en": "A5, 3 pages"
-   },
-   "pdf_fr": "nemesis-aide-de-jeu.pdf",
-   "pdf_en": "nemesis-game-aid.pdf",
-   "cree": "2026-11-25",
-   "maj": "2026-11-25"
-  },
-  {
-   "jeu": "imp",
-   "titre": {
-    "fr": "Mots-clés",
-    "en": "Keywords"
-   },
-   "texte": {
-    "fr": "Les 37 mots-clés des cartes, d'Abandonner à Voler, au sens exact des règles.<br>2 pages.",
-    "en": "The 37 card keywords, from Abandon to Steal, exactly as the rules define them.<br>2 pages."
-   },
-   "format": {
-    "fr": "A5, 2 pages",
-    "en": "A5, 2 pages"
-   },
-   "pdf_fr": "imperium-mots-cles.pdf",
-   "pdf_en": "imperium-keywords.pdf",
-   "cree": "2026-11-24",
-   "maj": "2026-11-25"
-  },
-  {
-   "jeu": "imp",
-   "titre": {
-    "fr": "Aide de jeu",
-    "en": "Game aid"
-   },
-   "texte": {
-    "fr": "Votre tour, les trois ordres, le Nettoyage, le Solstice, le mélange du deck, le Marché et la fin de partie.<br>2 pages.",
-    "en": "Your turn, the three orders, Cleanup, Solstice, reshuffling your deck, the Market and game end.<br>2 pages."
-   },
-   "format": {
-    "fr": "A5, 2 pages",
-    "en": "A5, 2 pages"
-   },
-   "pdf_fr": "imperium-aide-de-jeu.pdf",
-   "pdf_en": "imperium-game-aid.pdf",
-   "cree": "2026-11-24",
-   "maj": "2026-11-25"
-  },
-  {
-   "jeu": "pr",
-   "titre": {
-    "fr": "Aide de jeu",
-    "en": "Game aid"
-   },
-   "texte": {
-    "fr": "Un tour de jeu, les Personnages, la mise en place de 2 à 5 joueurs, vendre ou expédier.<br>4 pages.",
-    "en": "A game round, the roles, setup for 2 to 5 players, selling vs shipping.<br>4 pages."
-   },
-   "format": {
-    "fr": "A5, 4 pages",
-    "en": "A5, 4 pages"
-   },
-   "pdf_fr": "puerto-rico-aide-de-jeu.pdf",
-   "pdf_en": "puerto-rico-game-aid.pdf",
-   "cree": "2026-11-23",
-   "maj": "2026-11-25"
-  },
-  {
-   "jeu": "pr",
-   "titre": {
-    "fr": "Bâtiments",
-    "en": "Buildings"
-   },
-   "texte": {
-    "fr": "Tous les bâtiments dans l'ordre du plateau, extension 2 comprise, puis ceux de l'extension 1 par coût.<br>3 pages.",
-    "en": "Every building in board order, including expansion 2, then expansion 1 by cost.<br>3 pages."
-   },
-   "format": {
-    "fr": "A5 paysage, 3 pages",
-    "en": "A5 landscape, 3 pages"
-   },
-   "pdf_fr": "puerto-rico-batiments.pdf",
-   "pdf_en": "puerto-rico-buildings.pdf",
-   "cree": "2026-11-23",
-   "maj": "2026-11-25"
-  },
-  {
-   "jeu": "mk",
-   "titre": {
-    "fr": "Aide de jeu",
-    "en": "Game aid"
-   },
-   "texte": {
-    "fr": "Récapitulatifs du tour, du déplacement, du combat, des sites et des capacités des ennemis.<br>8 pages.",
-    "en": "Summaries of the turn, movement, combat, sites and enemy abilities.<br>8 pages."
-   },
-   "format": {
-    "fr": "A5, 8 pages",
-    "en": "A5, 8 pages"
-   },
-   "pdf_fr": "mage-knight-aide-de-jeu.pdf",
-   "pdf_en": "mage-knight-game-aid.pdf",
-   "cree": "2026-11-23",
-   "maj": "2026-11-26"
-  },
-  {
-   "jeu": "mk",
-   "titre": {
-    "fr": "Module de quêtes maison",
-    "en": "Homemade quest module"
-   },
-   "texte": {
-    "fr": "Règles du module, barème des récompenses, quêtes de Jour et de Nuit sur trois paliers (villages, monastères, cités) et six scénarios maison : trois en solo, trois en coopération à deux.<br>12 pages.",
-    "en": "Module rules, reward table, Day and Night quests across three tiers (villages, monasteries, cities) and six homemade scenarios: three solo, three two-player co-op.<br>12 pages."
-   },
-   "format": {
-    "fr": "A5, 12 pages",
-    "en": "A5, 12 pages"
-   },
-   "pdf_fr": "mage-knight-module-quetes.pdf",
-   "pdf_en": "mage-knight-quest-module.pdf",
-   "cree": "2026-11-23",
-   "maj": "2026-11-25"
-  }
- ]
+  "livres": [
+    {
+      "jeu": "bb",
+      "genre": "tuto",
+      "lien": "brass-birmingham/",
+      "texte": {
+        "fr": "Apprenez le jeu pas à pas : deux Manches montrées, des mini-jeux sur le charbon et la vente, des quiz. Avec aide-mémoire.",
+        "en": "Learn the game step by step: two rounds shown, mini-games on coal and selling, quizzes. Includes a reference sheet."
+      },
+      "cree": "2026-12-04",
+      "maj": "2026-12-08",
+      "epaisseur": 105
+    },
+    {
+      "jeu": "si",
+      "genre": "tuto",
+      "lien": "spirit-island/",
+      "texte": {
+        "fr": "Apprenez le jeu en incarnant la Rivière : un tour montré, des exercices sur l'île et des quiz. Avec aide-mémoire.",
+        "en": "Learn the game playing the River: a full turn shown, exercises on the island and quizzes. Includes a reference sheet."
+      },
+      "cree": "2026-12-03",
+      "maj": "2026-12-03",
+      "epaisseur": 104
+    },
+    {
+      "jeu": "nr",
+      "genre": "tuto",
+      "lien": "nemesis/",
+      "texte": {
+        "fr": "Apprenez chaque règle avec des simulateurs (jet de bruit, tir, rafale), des mini-jeux et des quiz. Avec aide-mémoire.",
+        "en": "Learn every rule with simulators (Noise roll, shooting, Burst fire), mini-games and quizzes. Includes a reference sheet."
+      },
+      "cree": "2026-11-25",
+      "maj": "2026-11-25",
+      "epaisseur": 119
+    },
+    {
+      "jeu": "pr",
+      "genre": "tuto",
+      "lien": "puerto-rico/",
+      "texte": {
+        "fr": "Apprenez chaque règle avec des mini-jeux (navires, Maison de commerce) et des quiz. Avec aide-mémoire des bâtiments.",
+        "en": "Learn every rule with mini-games (ships, Trading House) and quizzes. Includes a building reference."
+      },
+      "cree": "2026-11-23",
+      "maj": "2026-12-01",
+      "epaisseur": 105
+    },
+    {
+      "jeu": "mk",
+      "genre": "tuto",
+      "lien": "mage-knight/",
+      "texte": {
+        "fr": "Apprenez le jeu pas à pas avec des mini-jeux et des quiz, entraînez-vous sur un plateau simulé, puis expliquez-le à votre table. Avec aide-mémoire.",
+        "en": "Learn the game step by step with mini-games and quizzes, practise on a simulated board, then teach it at your table. Includes a rules reference."
+      },
+      "cree": "2026-11-22",
+      "maj": "2026-12-01",
+      "epaisseur": 136
+    },
+    {
+      "jeu": "imp",
+      "genre": "tuto",
+      "lien": "imperium/",
+      "texte": {
+        "fr": "Un tutoriel avec un tour guidé et des situations à résoudre, pour apprendre le jeu puis l'expliquer à votre table. Avec aide-mémoire.",
+        "en": "A tutorial with a guided turn and situations to solve, to learn the game and then teach it at your table. Includes a rules reference."
+      },
+      "cree": "2026-11-16",
+      "maj": "2026-12-02",
+      "epaisseur": 106
+    },
+    {
+      "jeu": "mk",
+      "genre": "outil",
+      "lien": "mage-knight/#compagnon",
+      "texte": {
+        "fr": "Le compagnon de partie : le Fantôme en solo, les scénarios, votre carnet de campagne, et les calculateurs de combat et de score final.",
+        "en": "The game companion: the solo Dummy player, scenarios, your campaign log, and the combat and final score calculators."
+      },
+      "cree": "2026-11-22",
+      "maj": "2026-12-01",
+      "epaisseur": 101
+    },
+    {
+      "jeu": "imp",
+      "genre": "outil",
+      "lien": "imperium/#solo",
+      "texte": {
+        "fr": "Le mode solo : l'appli gère entièrement la C.I.V. et raconte chacun de ses tours. Avec campagne et historique des parties.",
+        "en": "Solo mode: the app fully runs the Bot and narrates each of its turns. Includes campaign mode and game history."
+      },
+      "cree": "2026-11-16",
+      "maj": "2026-12-02",
+      "epaisseur": 70
+    },
+    {
+      "jeu": "nr",
+      "genre": "outil",
+      "lien": "nemesis/#onglet-salles",
+      "texte": {
+        "fr": "Toutes les salles du complexe, avec leur effet, à consulter pendant la partie.",
+        "en": "Every Room of the complex, with its effect, to look up during the game."
+      },
+      "cree": "2026-11-25",
+      "maj": "2026-11-25",
+      "epaisseur": 70
+    },
+    {
+      "jeu": "ae",
+      "genre": "outil",
+      "lien": "aeons-end/",
+      "texte": {
+        "fr": "Générez un marché pour chaque combat avec les 28 boîtes de la gamme. Notez victoires et défaites, et suivez vos expéditions.",
+        "en": "Generate a market for every fight from all 28 boxes. Log wins and losses, and track your expeditions."
+      },
+      "cree": "2026-11-14",
+      "maj": "2026-11-25",
+      "epaisseur": 80
+    },
+    {
+      "jeu": "an",
+      "genre": "guide",
+      "lien": "ark-nova/",
+      "texte": {
+        "fr": "Un guide de stratégie qui recoupe les meilleures analyses de joueurs : la course, le premier projet, quelles actions améliorer, les plateaux et comment fermer la partie.",
+        "en": "A strategy guide that cross-checks the best player analyses: the race, your first project, which actions to upgrade, the maps and how to close the game."
+      },
+      "cree": "2026-12-11",
+      "maj": "2026-12-11",
+      "epaisseur": 74
+    },
+    {
+      "jeu": "pp",
+      "genre": "guide",
+      "lien": "pax-pamir/",
+      "texte": {
+        "fr": "Un guide de stratégie : les questions à vous poser à chaque tour, les cartes à surveiller, les trois coalitions et les six régions.",
+        "en": "A strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions."
+      },
+      "cree": "2026-12-10",
+      "maj": "2026-12-10",
+      "epaisseur": 62
+    },
+    {
+      "jeu": "ts",
+      "genre": "guide",
+      "lien": "twilight-struggle/",
+      "texte": {
+        "fr": "Un guide de stratégie générale : placement de départ, tour 1, course à l'espace, fin de tour, et un calculateur de réalignement.",
+        "en": "A general strategy guide: opening setup, turn 1, Space Race, end of turn, and a realignment odds calculator."
+      },
+      "cree": "2026-12-10",
+      "maj": "2026-12-10",
+      "epaisseur": 68
+    }
+  ],
+  "fiches": [
+    {
+      "jeu": "bb",
+      "titre": {
+        "fr": "Aide de jeu",
+        "en": "Game aid"
+      },
+      "texte": {
+        "fr": "Le tour et les six actions, puis où récupérer le charbon, le fer et la bière, et comment compter les points à la fin de chaque Période. Recto verso.",
+        "en": "The turn and the six actions, then where coal, iron and beer come from, and how to score at the end of each Era. Front and back."
+      },
+      "format": {
+        "fr": "A5, recto verso",
+        "en": "A5, double-sided"
+      },
+      "pdf_fr": "brass-birmingham-aide-de-jeu.pdf",
+      "pdf_en": "brass-birmingham-game-aid.pdf",
+      "cree": "2026-12-07",
+      "maj": "2026-12-07"
+    },
+    {
+      "jeu": "si",
+      "titre": {
+        "fr": "Aide de jeu",
+        "en": "Game aid"
+      },
+      "texte": {
+        "fr": "Le tour phase par phase, avec ce que rien sur la table ne rappelle, puis comment jouer un Pouvoir : portée, Site Sacré, glossaire des cartes, pouvoir inné. Recto verso.",
+        "en": "The turn phase by phase, with what nothing on the table reminds you of, then how to use a Power: range, Sacred Site, card glossary, Innate Powers. Front and back."
+      },
+      "format": {
+        "fr": "A5, recto verso",
+        "en": "A5, double-sided"
+      },
+      "pdf_fr": "spirit-island-aide-de-jeu.pdf",
+      "pdf_en": "spirit-island-game-aid.pdf",
+      "cree": "2026-12-03",
+      "maj": "2026-12-03"
+    },
+    {
+      "jeu": "nr",
+      "titre": {
+        "fr": "Salles",
+        "en": "Rooms"
+      },
+      "texte": {
+        "fr": "Les 25 salles : section, icônes Objet, effet et précisions, FAQ officielle comprise.<br>3 pages.",
+        "en": "All 25 Rooms: Section, Item icons, effect and clarifications, official FAQ included.<br>3 pages."
+      },
+      "format": {
+        "fr": "A5 paysage, 3 pages",
+        "en": "A5 landscape, 3 pages"
+      },
+      "pdf_fr": "nemesis-salles.pdf",
+      "pdf_en": "nemesis-rooms.pdf",
+      "cree": "2026-11-25",
+      "maj": "2026-11-25"
+    },
+    {
+      "jeu": "nr",
+      "titre": {
+        "fr": "Aide de jeu",
+        "en": "Game aid"
+      },
+      "texte": {
+        "fr": "Les 4 phases d'une manche, les actions, le jet de bruit, le sac Intrus, les objets, le combat, l'évasion et la fin de partie.<br>3 pages.",
+        "en": "The 4 phases of a round, the actions, the Noise roll, the Intruder bag, Items, combat, escaping and game end.<br>3 pages."
+      },
+      "format": {
+        "fr": "A5, 3 pages",
+        "en": "A5, 3 pages"
+      },
+      "pdf_fr": "nemesis-aide-de-jeu.pdf",
+      "pdf_en": "nemesis-game-aid.pdf",
+      "cree": "2026-11-25",
+      "maj": "2026-11-25"
+    },
+    {
+      "jeu": "imp",
+      "titre": {
+        "fr": "Mots-clés",
+        "en": "Keywords"
+      },
+      "texte": {
+        "fr": "Les 37 mots-clés des cartes, d'Abandonner à Voler, au sens exact des règles.<br>2 pages.",
+        "en": "The 37 card keywords, from Abandon to Steal, exactly as the rules define them.<br>2 pages."
+      },
+      "format": {
+        "fr": "A5, 2 pages",
+        "en": "A5, 2 pages"
+      },
+      "pdf_fr": "imperium-mots-cles.pdf",
+      "pdf_en": "imperium-keywords.pdf",
+      "cree": "2026-11-24",
+      "maj": "2026-11-25"
+    },
+    {
+      "jeu": "imp",
+      "titre": {
+        "fr": "Aide de jeu",
+        "en": "Game aid"
+      },
+      "texte": {
+        "fr": "Votre tour, les trois ordres, le Nettoyage, le Solstice, le mélange du deck, le Marché et la fin de partie.<br>2 pages.",
+        "en": "Your turn, the three orders, Cleanup, Solstice, reshuffling your deck, the Market and game end.<br>2 pages."
+      },
+      "format": {
+        "fr": "A5, 2 pages",
+        "en": "A5, 2 pages"
+      },
+      "pdf_fr": "imperium-aide-de-jeu.pdf",
+      "pdf_en": "imperium-game-aid.pdf",
+      "cree": "2026-11-24",
+      "maj": "2026-11-25"
+    },
+    {
+      "jeu": "pr",
+      "titre": {
+        "fr": "Aide de jeu",
+        "en": "Game aid"
+      },
+      "texte": {
+        "fr": "Un tour de jeu, les Personnages, la mise en place de 2 à 5 joueurs, vendre ou expédier.<br>4 pages.",
+        "en": "A game round, the roles, setup for 2 to 5 players, selling vs shipping.<br>4 pages."
+      },
+      "format": {
+        "fr": "A5, 4 pages",
+        "en": "A5, 4 pages"
+      },
+      "pdf_fr": "puerto-rico-aide-de-jeu.pdf",
+      "pdf_en": "puerto-rico-game-aid.pdf",
+      "cree": "2026-11-23",
+      "maj": "2026-11-25"
+    },
+    {
+      "jeu": "pr",
+      "titre": {
+        "fr": "Bâtiments",
+        "en": "Buildings"
+      },
+      "texte": {
+        "fr": "Tous les bâtiments dans l'ordre du plateau, extension 2 comprise, puis ceux de l'extension 1 par coût.<br>3 pages.",
+        "en": "Every building in board order, including expansion 2, then expansion 1 by cost.<br>3 pages."
+      },
+      "format": {
+        "fr": "A5 paysage, 3 pages",
+        "en": "A5 landscape, 3 pages"
+      },
+      "pdf_fr": "puerto-rico-batiments.pdf",
+      "pdf_en": "puerto-rico-buildings.pdf",
+      "cree": "2026-11-23",
+      "maj": "2026-11-25"
+    },
+    {
+      "jeu": "mk",
+      "titre": {
+        "fr": "Aide de jeu",
+        "en": "Game aid"
+      },
+      "texte": {
+        "fr": "Récapitulatifs du tour, du déplacement, du combat, des sites et des capacités des ennemis.<br>8 pages.",
+        "en": "Summaries of the turn, movement, combat, sites and enemy abilities.<br>8 pages."
+      },
+      "format": {
+        "fr": "A5, 8 pages",
+        "en": "A5, 8 pages"
+      },
+      "pdf_fr": "mage-knight-aide-de-jeu.pdf",
+      "pdf_en": "mage-knight-game-aid.pdf",
+      "cree": "2026-11-23",
+      "maj": "2026-11-26"
+    },
+    {
+      "jeu": "mk",
+      "titre": {
+        "fr": "Module de quêtes maison",
+        "en": "Homemade quest module"
+      },
+      "texte": {
+        "fr": "Règles du module, barème des récompenses, quêtes de Jour et de Nuit sur trois paliers (villages, monastères, cités) et six scénarios maison : trois en solo, trois en coopération à deux.<br>12 pages.",
+        "en": "Module rules, reward table, Day and Night quests across three tiers (villages, monasteries, cities) and six homemade scenarios: three solo, three two-player co-op.<br>12 pages."
+      },
+      "format": {
+        "fr": "A5, 12 pages",
+        "en": "A5, 12 pages"
+      },
+      "pdf_fr": "mage-knight-module-quetes.pdf",
+      "pdf_en": "mage-knight-quest-module.pdf",
+      "cree": "2026-11-23",
+      "maj": "2026-11-25"
+    }
+  ]
 }

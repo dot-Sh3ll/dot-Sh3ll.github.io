@@ -818,5 +818,6 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   vérifie le catalogue (liens vers une page existante, PDF présents, dates, genres, doublons) et crée les vignettes manquantes (pdftoppm). Le script de la page (fin d'`index.html`) range les livres : `mettreEnRayon()`, `ranger()`.
 - `fiches.py` (encarts « À imprimer » des applis) et `seo.py` (métadonnées des PDF) lisent le catalogue, plus le HTML de l'accueil.
 - **`verifier.py` contrôle l'accueil** (`ctrl_accueil`) : catalogue valide, vignettes présentes, blocs d'`index.html` identiques à ce qu'`etagere.py` écrirait, chaque jeu dans le menu « Tous les jeux ».
+- **Texte d'une couverture** : il doit tenir en entier, de face comme au survol (`test_accueil.py` signale « texte de couverture coupé ») ; viser 120 caractères environ quand le nom du jeu tient sur deux lignes.
 - **Après toute retouche de l'accueil** (CSS, script, catalogue) : `etagere.py`, `seo.py`, `verifier.py`, **`test_accueil.py`** (doit dire « accueil : ok »), et regarder les captures (`--captures`) avant de pousser.
 - Recette « ajouter une appli à l'accueil » : `accueil.py appli <json>` (`genre`, `lien` vers l'onglet pour un livre Outils, `epaisseur` ; `nouveau_jeu` avec `fond`, `texte`, `police` pour un nouveau jeu) ; « ajouter une fiche » : `accueil.py fiche <json>` (avec `format`).
