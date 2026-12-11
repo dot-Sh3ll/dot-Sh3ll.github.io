@@ -846,3 +846,11 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - **Texte d'une couverture** : il doit tenir en entier, de face comme au survol (`test_accueil.py` signale « texte de couverture coupé ») ; viser 120 caractères environ quand le nom du jeu tient sur deux lignes.
 - **Après toute retouche de l'accueil** (CSS, script, catalogue) : `etagere.py`, `seo.py`, `verifier.py`, **`test_accueil.py`** (doit dire « accueil : ok »), et regarder les captures (`--captures`) avant de pousser.
 - Recette « ajouter une appli à l'accueil » : `accueil.py appli <json>` (`genre`, `lien` vers l'onglet pour un livre Outils, `epaisseur` ; `nouveau_jeu` avec `fond`, `texte`, `police` pour un nouveau jeu) ; « ajouter une fiche » : `accueil.py fiche <json>` (avec `format`).
+- **Retouches du 11/12/2026, après-midi (demandes de Paul)** :
+  encart de fin des tutoriels et des guides (`'fin'` / `'fin-guide'` de `commun/soutien.js`) en marque-page dans les applis converties : panneau du tapis, ruban de la couleur de la couverture (`--couv-f`),
+  titre en Barlow Condensed avec 🔥, sous-titre en Caveat, « Offrir un café ❤️ », coupon d'achat à découper (pointillés, ciseaux) ; espaces insécables avant la ponctuation et entre les deux derniers mots :
+  **aucune ligne ne doit finir sur un signe ou un mot seul (règle de Paul)**. Styles `.lrmp-mp` sous `body.livre` ; Imperium et Mage Knight gardent l'ancien encart.
+  Aide-mémoire : même en-tête partout que Brass (titre « Aide-mémoire » / « Reference » seul, puis recherche et fiches ; plus de surtitre ni de « … en une page »).
+  Guides : plus de nom du jeu ni de genre en tête du sommaire (déjà sur la couverture).
+  Accueil : la pile d'une étagère de genre (« Voir les n autres jeux / fiches ») choisit la catégorie dans le menu (`?cat=`) au lieu d'ouvrir l'étagère ; avec une catégorie choisie, plus de pile.
+  Maquette de la refonte des outils d'Aeon's End : planches « Outils-aeons-end » et « …-telephone » du Design des applis (sections en intercalaires, marché posé en cartes sur le tapis, étiquettes Gemmes / Reliques / Sorts), en attente de l'avis de Paul.
