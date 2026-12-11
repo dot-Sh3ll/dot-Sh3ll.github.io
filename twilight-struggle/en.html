@@ -76,6 +76,7 @@ nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;
 .toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}
 .toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
 .tocbtn{display:none;width:100%;margin:10px 0 0}
+#lrmp-fin{margin:0 6px}
 @media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc #toclist{display:none}.toc.open #toclist{display:block}.tocbtn{display:block}}
 main{min-width:0;max-width:760px;padding:26px 0 40px}
 .etape{display:none}.etape.on{display:block}
@@ -135,7 +136,6 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .quizbox ul.bilan{list-style:none;padding:0;margin:12px 0}.quizbox ul.bilan li{display:flex;gap:8px;margin:6px 0}
 .quizbox ul.bilan .ok{color:var(--ok);font-weight:700}.quizbox ul.bilan .ko{color:var(--bad);font-weight:700}
 .quizbox ul.bilan a{cursor:pointer}
-.qsout{max-width:420px}.qsout[hidden]{display:none}.qsout .lrmp-soutien{margin-top:18px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
 @media print{.apphead,nav.toc,.pager{display:none}}
@@ -178,6 +178,7 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
     <p class="brand">Twilight Struggle<small>Strategy guide</small></p>
     <div class="tbar"><i id="tbar"></i></div>
     <p class="barlabel" id="barlabel"></p>
+    <div id="lrmp-fin" data-lrmp-soutien="fin-guide" hidden></div>
     <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show contents</button>
     <div id="toclist"></div>
   </nav>
@@ -360,7 +361,7 @@ const GUIDE = {
  }
 };
 </script>
-<script src="../commun/soutien.js?v=379d2e2a87" defer></script>
+<script src="../commun/soutien.js?v=17226bff12" defer></script>
 <script>
 (function(){
 "use strict";
@@ -387,6 +388,8 @@ const OUV=new Set();
 function toc(){
   const lues=ST.lues.filter(id=>IDX(id)>=0).length;
   $("#tbar").style.width=(100*lues/CH.length)+"%";
+  /* encart de fin (commun/soutien.js, type fin-guide) : sous la barre, comme dans les tutoriels, dès que le quiz final a été fini une fois */
+  $("#lrmp-fin").hidden=!ST.quiz;
   $("#barlabel").textContent=T.lues.replace("{n}",lues).replace("{t}",CH.length);
   $("#toclist").innerHTML=GUIDE.chap.map((c,b)=>{
     const n=c.etapes.filter(e=>ST.lues.includes(e.id)).length, fini=n===c.etapes.length, o=OUV.has(b);
@@ -420,17 +423,14 @@ const Q=GUIDE.quiz||[];let QS={i:0,rep:[],vu:false};
 function opts(q,k){const o=q.o.map((t,j)=>({t,ok:j===0})),r=k%o.length;return o.slice(r).concat(o.slice(0,r))}
 function quiz(){
   const box=$("#quiz");if(!box)return;
-  /* encart de fin (commun/soutien.js, type fin-guide) : sous le quiz dès qu'il a été fini une fois, quel que soit le score */
-  let so=$("#qsout");if(!so){so=document.createElement("div");so.id="qsout";so.className="qsout";so.setAttribute("data-lrmp-soutien","fin-guide");box.after(so)}
   if(QS.i>=Q.length){
     const n=QS.rep.filter(Boolean).length;
     box.innerHTML=`<p class="score">${T.score.replace("{n}",n).replace("{t}",Q.length)}</p><p>${n===Q.length?T.tout:T.fin}</p>
     <ul class="bilan">${Q.map((q,k)=>{const e=CH[IDX(q.e)];return `<li><span class="${QS.rep[k]?"ok":"ko"}">${QS.rep[k]?"✓":"✗"}</span><span>${esc(q.q)}${QS.rep[k]||!e?"":` <a data-go="${e.id}">${T.revoir.replace("{e}",esc(e.t))}</a>`}</span></li>`}).join("")}</ul>
     <div class="act"><button type="button" id="qre">${T.refaire}</button></div>`;
-    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();so.hidden=false;
+    if(!ST.lues.includes("quiz"))ST.lues.push("quiz");ST.quiz={n,t:Q.length};save();toc();
     $("#qre").onclick=()=>{QS={i:0,rep:[],vu:false};quiz()};return;
   }
-  so.hidden=!ST.quiz;
   const q=Q[QS.i],o=opts(q,QS.i);
   box.innerHTML=`<p class="qn">${T.qn.replace("{n}",QS.i+1).replace("{t}",Q.length)}</p><p class="qq">${esc(q.q)}</p>
   <div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.t)}</button>`).join("")}</div><div id="qwhy"></div>`;
