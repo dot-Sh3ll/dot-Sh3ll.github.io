@@ -334,10 +334,10 @@ footer p{margin:0 0 6px}
 
   <section data-bloc="outil">
   <div class="sec-head">
-    <h2><span class="fr">Outils</span><span class="en">Tools</span></h2>
+    <h2><span class="une"><span class="fr">Outils à la une</span><span class="en">Featured tools</span></span><span class="tout"><span class="fr">Outils</span><span class="en">Tools</span></span></h2>
     <p class="sec-sub"><span class="fr">Pour vos parties, à garder ouverts sur la table</span><span class="en">For your games, to keep open at the table</span></p>
   </div>
-  <div class="grid" data-sort data-genre="outil">
+  <div class="grid" data-sort data-max="3" data-genre="outil">
     <a class="card mk" data-game="mk" data-genre="outil" data-created="2026-11-22" data-updated="2026-12-01" href="mage-knight/#compagnon">
       <div class="banner"><h3>Mage Knight</h3></div>
       <div class="body">
@@ -615,7 +615,7 @@ footer p{margin:0 0 6px}
   function apply(){
     var terms=norm(q.value).split(/\s+/).filter(Boolean);
     items.forEach(function(it){ it.el.hidden=!((game==="all"||it.el.dataset.game===game)&&terms.every(function(t){return it.text.indexOf(t)>-1})) });
-    /* sans filtre ni recherche : seulement les 3 premières des tutoriels et des fiches (data-max) ; outils et guides en entier */
+    /* sans filtre ni recherche : seulement les 3 premières des tutoriels, des outils et des fiches (data-max) ; guides en entier */
     if(game==="all"&&!terms.length) document.querySelectorAll("[data-sort][data-max]").forEach(function(box){
       [].slice.call(box.querySelectorAll("[data-created]")).slice(+box.dataset.max).forEach(function(e){ e.hidden=true });
     });
