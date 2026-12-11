@@ -36,7 +36,7 @@
 <!--/polices-->
 <style>
 /* Une seule page : une barre de navigation commune, puis le tutoriel (Apprendre) ou le compagnon (Jouer), chacun avec ses styles isolés. */
-:root{--app-accent:var(--gold);--app-accent-ink:var(--gold-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);color-scheme:dark;--bg:#0a0f18;--ink:#efe6d2;--muted:#9eabbd;--line:#26324a;--gold:#d9b66c;--gold-ink:#141a26;--sunk:#0e1520;
+:root{--app-accent:var(--gold);--app-accent-ink:var(--gold-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);color-scheme:dark;--couv-f:#12233f;--couv-t:#a9d0f7;--bg:#0d2420;--ink:#f2efe6;--muted:#b7c5be;--line:#2f4d45;--gold:#d9b66c;--gold-ink:#141a26;--sunk:#0a1c19;
  --f-display:'Marcellus','Palatino Linotype',Georgia,serif;--f-body:'Figtree','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -282,7 +282,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 @media (prefers-reduced-motion:no-preference){.app-tuto .card{transition:transform .12s}
 .app-tuto .card:hover{transform:translateY(-2px)}}
 .app-tuto{color-scheme:dark;background:transparent;font-size:16px;
- --bg:#0a0f18; --panel:#131b28; --ink:#efe6d2; --muted:#9eabbd; --line:#26324a;
+ --bg:#0d2420; --panel:#173831; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
  --accent:#d9b66c; --accent-ink:#141a26; --gold:#d9b66c; --good:#7fb565; --bad:#e2705a;
  --t-plaine:#7d9659; --t-collines:#8f7c52; --t-foret:#3f6f45; --t-desol:#6f6862; --t-desert:#a8955c;
  --t-marais:#52705f; --t-lac:#447a9c; --t-montagne:#5e606b; --t-fog:#1c2738; --hexline:#0a0f18;
@@ -294,7 +294,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-comp{
   
   color-scheme:dark;
-  --bg:#0a0f18; --panel:#131b28; --sunk:#0e1520; --ink:#efe6d2; --muted:#9eabbd; --line:#26324a;
+  --bg:#0d2420; --panel:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
   --gold:#d9b66c; --gold-2:#c39d4f; --gold-ink:#141a26;
   --gem:#6ea6e6; --relic:#7fb565; --spell:#c98552; --bad:#e2705a;
   --m-r:#c9432f; --m-g:#3d8f4b; --m-b:#2f6fb8; --m-w:#f2efe2;
@@ -602,21 +602,14 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
   body.livre .lrmp-ex .ex-nav button.pri{order:-1;flex:1 1 100%}
 }
 .mk-ex{max-width:1080px;margin:0 auto;padding:18px 16px 28px;font-family:var(--f-body);--ex-surface:#131b28;--ex-sunk:var(--sunk);--ex-accent:var(--gold);--ex-accent-ink:var(--gold-ink);--ex-display:var(--f-display)}
+
+/* direction « L'étagère » (11/12/2026) */
+body.livre .apphead .title{font-family:var(--f-display);font-weight:400}
+body.livre .app.feuille{padding-top:10px;padding-bottom:30px}
 </style>
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=45c07682">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -639,15 +632,15 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 .lrmp-theme:hover{border-color:var(--gold)}
 .lrmp-theme:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 :root[data-theme="light"]{color-scheme:light;
-  --bg:#edf0f5; --ink:#1b2433; --muted:#566275; --line:#c7d0dc; --gold:#86621a; --gold-ink:#ffffff; --sunk:#e0e5ed}
-:root[data-theme="light"] body{background:radial-gradient(ellipse 110% 300px at 50% -70px,rgba(84,160,232,.24),rgba(40,92,170,.07) 55%,transparent 80%) no-repeat,var(--bg)}
+  --bg:#f2efe6; --ink:#14211e; --muted:#46544f; --line:#d6cfbd; --gold:#86621a; --gold-ink:#ffffff; --sunk:#e8e2d1}
+:root[data-theme="light"] body:not(.livre){background:radial-gradient(ellipse 110% 300px at 50% -70px,rgba(84,160,232,.24),rgba(40,92,170,.07) 55%,transparent 80%) no-repeat,var(--bg)}
 :root[data-theme="light"] .app-tuto{color-scheme:light;
-  --bg:#edf0f5; --panel:#ffffff; --ink:#1b2931; --muted:#566772; --line:#c6d0d7;
+  --bg:#f2efe6; --panel:#fffdf6; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
   --accent:#86621a; --accent-ink:#ffffff; --gold:#86621a; --good:#2b7a4b; --bad:#b03b2b;
   --t-plaine:#bcd492; --t-collines:#cdb682; --t-foret:#69a36c; --t-desol:#aaa099; --t-desert:#e8d292;
   --t-marais:#86a394; --t-lac:#86b9d8; --t-montagne:#9597a1; --t-fog:#d3dae0; --hexline:#52636e}
 :root[data-theme="light"] .app-comp{color-scheme:light;
-  --bg:#edf0f5; --panel:#ffffff; --sunk:#e9edf3; --ink:#1b2433; --muted:#566275; --line:#c7d0dc;
+  --bg:#f2efe6; --panel:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
   --gold:#86621a; --gold-2:#a07a26; --gold-ink:#ffffff;
   --gem:#2b65a8; --relic:#3d7a2d; --spell:#a0511d; --bad:#b03b2b}
 :root[data-theme="light"] .app button:disabled,:root[data-theme="light"] .app button.primary:disabled,
@@ -665,8 +658,19 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=09898fb2">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 </head>
-<body>
+<body class="livre">
 <header class="sitehead">
 <div class="sh-in">
 <a class="sh-brand" href="../" aria-label="Back to the game aids home page"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
@@ -677,6 +681,16 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 </div>
 </div>
 </header><!--/sitehead-->
+<script id="theme-libelle">/* bouton de thème des applis converties : le mode en cours écrit en toutes lettres (demande de Paul, 11/12/2026) */
+(function(){var d=document.documentElement,fr=(d.lang||'fr').slice(0,2)==='fr',sonde;
+function lum(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 1;var v=m.slice(0,3).map(function(x){x=x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function maj(){if(!document.body||!document.body.classList.contains('livre'))return;var b=document.querySelector('.apphead #theme,.apphead #lrmp-theme');if(!b)return;
+if(!sonde){sonde=document.createElement('i');sonde.style.cssText='position:absolute;width:0;height:0;overflow:hidden;background:var(--bg)';document.body.appendChild(sonde)}
+var s=lum(getComputedStyle(sonde).backgroundColor)<.25,t=s?(fr?'Sombre':'Dark'):(fr?'Clair':'Light'),l=b.querySelector('.th-l');
+if(!l){l=document.createElement('span');l.className='th-l';b.appendChild(l)}if(l.textContent!==t)l.textContent=t;b.classList.add('a-libelle')}
+try{new MutationObserver(maj).observe(d,{attributes:true,attributeFilter:['data-theme','class']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',maj)}catch(e){}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#theme,#lrmp-theme'))setTimeout(maj,0)},true);
+document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})();</script>
 
 
 
@@ -684,11 +698,9 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 
 
 
-<header class="topbar">
-  <p class="brand">Mage Knight</p>
-  <nav class="modes lrmp-onglets" aria-label="Sections"><a href="#apprendre" data-mode="apprendre">Learn</a><a href="#libre" data-mode="libre">Practice</a><a href="#expliquer" data-mode="expliquer">Teach the game</a><a href="#jouer" data-mode="jouer">Game companion</a><a href="#aide" data-mode="aide">Reference</a></nav><button type="button" class="lrmp-theme" id="lrmp-theme" aria-label="Change theme (light / dark)"><span aria-hidden="true">◐</span></button>
-</header>
-<div class="app app-tuto" id="app-tuto">
+<header class="apphead"><div class="in"><a class="lrmp-retour" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back to the shelf</a><span class="lrmp-genre">Tutorial</span>
+<p class="title">Mage Knight</p><nav class="modes lrmp-onglets" aria-label="Sections"><a href="#apprendre" data-mode="apprendre">Learn</a><a href="#libre" data-mode="libre">Practice</a><a href="#expliquer" data-mode="expliquer">Teach the game</a><a href="#jouer" data-mode="jouer">Game companion</a><a href="#aide" data-mode="aide">Reference</a></nav><button type="button" class="lrmp-theme" id="lrmp-theme" aria-label="Change theme (light / dark)"><span aria-hidden="true">◐</span></button></div></header>
+<div class="app feuille app-tuto" id="app-tuto">
 <div class="wrap">
   <header class="top"><div class="navhead"><h1>Learn the rules</h1><!--sources--><p class="lrmp-sources">Based on the Ultimate Edition rulebook<br>With the Q&amp;A Compendium clarifications (August 2026).</p><!--/sources--></div>
     <div class="chap" id="chap"></div>
@@ -726,7 +738,7 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 
 </div>
 
-<div class="app app-ex" id="app-ex" hidden><div class="lrmp-ex mk-ex"><div class="lrmp-ex-tete"><h1>Teach the game</h1><p>A guide for teaching the game at the table, built for a first game of First Reconnaissance: about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later.</p><p class="lrmp-ex-duree">Estimated teaching time: about 10 minutes, once the game is fully set up.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
+<div class="app feuille app-ex" id="app-ex" hidden><div class="lrmp-ex mk-ex"><div class="lrmp-ex-tete"><h1>Teach the game</h1><p>A guide for teaching the game at the table, built for a first game of First Reconnaissance: about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later.</p><p class="lrmp-ex-duree">Estimated teaching time: about 10 minutes, once the game is fully set up.</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></div></div>
 <script>/* Phrase d'encouragement sous la barre de progression d'« Apprendre » (textes de Paul, 02/12/2026).
    lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
 function lrmpElan(ch,nb){
@@ -896,7 +908,7 @@ aide:`<div><h3>Your turn</h3><ul><li>Move (optional), then a single action, then
 };
 
 lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
-<div class="app app-tuto app-aide" id="app-aide" hidden>
+<div class="app feuille app-tuto app-aide" id="app-aide" hidden>
 <div class="wrap">
   <header class="top">
     <div>
@@ -960,7 +972,7 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
   </section>
 </div>
 </div>
-<div class="app app-comp" id="app-comp">
+<div class="app feuille app-comp" id="app-comp">
 <div class="wrap">
   <header class="sky">
     <h1>Game companion</h1>

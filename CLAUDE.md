@@ -864,4 +864,6 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   chaque onglet est une feuille (`.tab.feuille`) ; papier par défaut, thème clair / sombre seulement (`theme.py` : `["light", "dark"]`, plus de mode automatique) ; tapis : `.quiz,.rappel,.lab,#tab-solo`.
   `livre.py` choisit désormais la palette d'un bloc d'après son sélecteur (« dark » = tapis), pour les pages qui redéfinissent leurs couleurs plusieurs fois.
   **Bouton de thème : le mode en cours écrit en toutes lettres (« Clair » / « Sombre », demande de Paul)** : script `theme-libelle` posé par `chrome.py` avec la barre, lit la couleur de `--bg`.
-  Aeon's End : les trois étapes de « Nouveau marché » côte à côte au-dessus de 980 px (demande de Paul). **Mage Knight : pas encore converti.**
+  Aeon's End : les trois étapes de « Nouveau marché » côte à côte au-dessus de 980 px (demande de Paul).
+  **Mage Knight converti le même jour** : `"mage-knight": "tuto"` dans `LIVRE`, couverture `.apphead` (onglets en liens `.modes a`, actif par `aria-current`), chaque `.app` est une feuille,
+  sombre par défaut (palettes `.app-tuto` / `.app-comp` passées au tapis), papier en option (`themes/mk.css`). **Les dix applis du site sont dans la nouvelle direction.**
