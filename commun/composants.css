@@ -477,3 +477,38 @@ body.livre :is(.rcard,.bcard) :is(.nm,.hd b,.hd .nm){font-family:var(--cond);fon
   body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg){padding:6px 8px}
   body.livre :is(#app-comp #tabs,#sallespage .seg,#aide .seg)>button{padding:4px 8px;font-size:16px}
 }
+
+/* ---------- Mage Knight, « Apprendre » : quiz et mini-jeux dans la direction (11/12/2026, 17 h 50, demande de Paul) ----------
+   Les panneaux d'exercice (#c-top>.panel sans repère d'étape) et les rappels deviennent des tapis cousus, leur titre une étiquette,
+   les réponses (.opts2) des cartes crème, la phase en cours du combat et l'action principale en jaune, « Étape suivante » en jaune. */
+body.livre .app-tuto #c-top>.panel:not(.rappel):not(:has(>.eyebrow)){position:relative;border:0;border-radius:8px;background-color:#173831;color:var(--papier);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px);background-size:5px 5px;
+  box-shadow:inset 0 0 0 6px #173831,inset 0 0 0 7.5px rgba(242,239,230,.22),0 12px 22px -14px rgba(0,0,0,.7);margin-top:30px}
+body.livre .app-tuto #c-top>.panel:not(.rappel):not(:has(>.eyebrow))>.row.between:first-child>h2{
+  margin:-30px 0 4px -6px;padding:5px 14px 6px;border-radius:2px;background:var(--papier);color:var(--da-encre);
+  font:700 19px/1.15 var(--cond);transform:rotate(-1.2deg);box-shadow:0 4px 8px -4px rgba(0,0,0,.55)}
+body.livre .rappel>.rappel-t,body.livre .lab>h3,body.livre .quiz>h2,body.livre .app-tuto .coursemain .panel:is(.rappel,:has(>.q))>h2,
+body.livre :is(#tab-solo .panel>h2,#app-comp .panel>h2,#app-comp .panel>.row.between>h2,#app-tuto .courselay.free .panel>h2){align-self:flex-start;width:max-content;max-width:100%}
+body.livre .app-tuto .panel.rappel{background-color:#173831;color:var(--papier)}
+body.livre .opts2 button{min-height:44px;padding:9px 14px;border:0;border-radius:4px;background:var(--papier);color:var(--da-encre);font-weight:500;box-shadow:0 3px 6px -4px rgba(0,0,0,.5)}
+body.livre .opts2 button:hover{box-shadow:inset 0 0 0 2px var(--da-jaune)}
+body.livre .opts2 button.right{background:#c6efd6;box-shadow:inset 0 0 0 3px #1b6b3f;color:var(--da-encre);font-weight:700}
+body.livre .opts2 button.wrong{background:#f6cfc8;box-shadow:inset 0 0 0 3px #a3301f;color:var(--da-encre)}
+body.livre .opts2 button:disabled{opacity:1}
+body.livre .app-tuto .coursemain ol.phases li.cur{background:var(--da-jaune);border-color:var(--da-jaune);color:#000}
+body.livre .app-tuto .coursemain button.primary{background:var(--da-jaune);border-color:var(--da-jaune);color:#000;font-weight:700}
+body.livre .app-tuto .coursemain button.primary:hover{background:#ffcf3d;border-color:#ffcf3d;color:#000}
+body.livre .app-tuto .coursemain .pool.on{border-color:var(--da-jaune);background:rgba(255,190,4,.14)}
+body.livre .app-tuto #c-bot .row.between>button:last-child{background:var(--da-jaune);border-color:var(--da-jaune);color:#000;font-weight:700}
+body.livre .app-tuto #c-bot .row.between>button:last-child:hover{background:#ffcf3d;border-color:#ffcf3d}
+body.livre .app-tuto .coursemain .arena .card,body.livre .app-tuto .coursemain .mjz .card{border-radius:6px}
+/* Mage Knight en thème clair : les panneaux d'exercice et les rappels restent sur le tapis, avec la palette sombre du tutoriel */
+body.livre .app-tuto #c-top>.panel:is(.rappel,:not(:has(>.eyebrow))){color-scheme:dark;
+  --bg:#0d2420;--panel:#173831;--ink:#f2efe6;--muted:#b7c5be;--line:#2f4d45;--accent:#d9b66c;--accent-ink:#141a26;--gold:#d9b66c;--good:#7fb565;--bad:#e2705a;
+  --t-plaine:#7d9659;--t-collines:#8f7c52;--t-foret:#3f6f45;--t-desol:#6f6862;--t-desert:#a8955c;--t-marais:#52705f;--t-lac:#447a9c;--t-montagne:#5e606b;--t-fog:#1c2738;--hexline:#0a0f18;
+  background-color:#173831;color:#f2efe6}
+body.livre .app-tuto #c-top>.panel.rappel{position:relative;border:0;border-radius:8px;margin-top:30px;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px);background-size:5px 5px;
+  box-shadow:inset 0 0 0 6px #173831,inset 0 0 0 7.5px rgba(242,239,230,.22),0 12px 22px -14px rgba(0,0,0,.7)}
+/* plus de filet résiduel sous la dernière question d'un panneau */
+body.livre .app-tuto #c-top>.panel .q:last-child{border-bottom:0;padding-bottom:0}
