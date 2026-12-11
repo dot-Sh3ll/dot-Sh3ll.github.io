@@ -224,7 +224,7 @@ function arEnd(){AR.over=true;const all=AR.enemies.every(e=>e.dead);let err=all?
 function arHtml(){const d=AR.d,p=AR.phase,ph=['Ranged and Siege','Block','Damage','Attack'];
   const etag=e=>[e.fort||d.site?'Fortified':'',...e.ab,e.res.length?'Resists: '+e.res.map(r=>({phys:'physical',fire:'Fire',ice:'Ice'})[r]).join(', '):''].filter(Boolean).map(x=>`<span class="tag">${x}</span>`).join('');
   let ctl='';
-  if(AR.over)ctl=`<div class="goal ${AR.ok?'done':''}"><div class="lab">${AR.ok?'Solved':'Try again'}</div>${AR.msg}</div>`;
+  if(AR.over)ctl=`<div class="goal ${AR.ok?'done':''}"><div class="goal-l">${AR.ok?'Solved':'Try again'}</div>${AR.msg}</div>`;
   else if(p===0||p===3){const r=arTotals();ctl=`<p>${p===0?'Only your Ranged and Siege Attacks count. Tap the targeted enemies, play your cards, then attack.':'All your Attacks count, sideways cards included. Tap the targeted enemies.'}</p>
     <div class="pools"><span class="pool on">Attack <b>${r.total}</b> / ${r.need||'?'}</span>${r.half?`<span class="pool">of which ${r.half} halved</span>`:''}${r.ign?`<span class="pool">${r.ign} out of phase</span>`:''}</div>
     <div class="row"><button class="primary" data-ar="attack">Attack the selection</button>${p===0?'<button data-ar="next">Go to Block</button>':'<button data-ar="end">End the combat</button>'}</div>`}
@@ -248,7 +248,7 @@ function arHtml(){const d=AR.d,p=AR.phase,ph=['Ranged and Siege','Block','Damage
 /* --- Récits à étapes et sélections --- */
 function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():{}}}
 const stVal=(v)=>typeof v==='function'?v(ST.x):v;
-function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="lab">Solved</div>You have gone through the whole example.</div><div class="row"><button data-st="restart">Replay the example</button></div>`;
+function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="goal-l">Solved</div>You have gone through the whole example.</div><div class="row"><button data-st="restart">Replay the example</button></div>`;
   const s=d.steps[ST.i],o=stVal(s.o),p=ST.pick;
   return `<div class="story"><div class="step">Decision ${ST.i+1} of ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
    <div class="opts2">${o.map((x,k)=>`<button data-st="${k}" class="${p===k?(x[1]?'right':'wrong'):''}" ${p!==null&&o[p][1]?'disabled':''}>${x[0]}</button>`).join('')}</div>

@@ -91,7 +91,7 @@ body{color:var(--ink);font-family:var(--f-body);min-height:100vh;
 .app-tuto .coach .txt b{color:var(--accent)}
 .app-tuto .goal{border-left:4px solid var(--gold);padding:6px 10px;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:0 6px 6px 0}
 .app-tuto .goal.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
-.app-tuto .goal .lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.app-tuto .goal .goal-l{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .app-tuto details.hint summary{cursor:pointer;color:var(--accent);font-weight:500}
 .app-tuto details.hint p{margin-top:6px;color:var(--muted)}
 .app-tuto .log{font-size:.9rem;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:8px}
@@ -663,7 +663,7 @@ body.livre .app-tuto #side-nav button.cur .n,body.livre .app-tuto #side-nav butt
 <!--/theme-->
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=00bf30ea">
+<link rel="stylesheet" href="../commun/composants.css?v=cd115ccb">
 <!--/commun-->
 <style id="sitehead-css-mk">
 .app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
@@ -1420,7 +1420,7 @@ function renderHand(){
   $('#played').textContent=S.played.length?'Jouées ce tour : '+S.played.map(c=>c.def.n).join(', ')+'.':''}
 function renderCoach(){const L=LESSONS[LI],ok=L.ok(S),free=!!L.free;
   $('#coach').innerHTML=`<div class="step">${free?'Entraînement':'Mini-jeu'}</div><h2>${L.h}</h2><div class="txt">${L.txt}</div>
-   <div class="goal ${ok?'done':''}"><div class="lab">${ok?'Objectif atteint':'Objectif'}</div>${L.goal}</div>
+   <div class="goal ${ok?'done':''}"><div class="goal-l">${ok?'Objectif atteint':'Objectif'}</div>${L.goal}</div>
    <details class="hint"><summary>Un indice</summary><p>${L.hint}</p></details>
    <div class="row"><button data-lesson="again">${free?'Nouvelle partie':'Recommencer ce cas'}</button></div>
    <div class="log" aria-live="polite">${S.log.map(l=>`<div class="${l.cls||''}">${l.m}</div>`).join('')}</div>`}
@@ -2734,7 +2734,7 @@ function arEnd(){AR.over=true;const all=AR.enemies.every(e=>e.dead);let err=all?
 function arHtml(){const d=AR.d,p=AR.phase,ph=['Distance et Siège','Parade','Dégâts','Attaque'];
   const etag=e=>[e.fort||d.site?'Fortifié':'',...e.ab,e.res.length?'Résiste : '+e.res.map(r=>({phys:'physique',fire:'Feu',ice:'Glace'})[r]).join(', '):''].filter(Boolean).map(x=>`<span class="tag">${x}</span>`).join('');
   let ctl='';
-  if(AR.over)ctl=`<div class="goal ${AR.ok?'done':''}"><div class="lab">${AR.ok?'Réussi':'À refaire'}</div>${AR.msg}</div>`;
+  if(AR.over)ctl=`<div class="goal ${AR.ok?'done':''}"><div class="goal-l">${AR.ok?'Réussi':'À refaire'}</div>${AR.msg}</div>`;
   else if(p===0||p===3){const r=arTotals();ctl=`<p>${p===0?'Seules vos Attaques à distance et de Siège comptent. Touchez les ennemis visés, jouez vos cartes, puis attaquez.':'Toutes vos Attaques comptent, cartes inclinées comprises. Touchez les ennemis visés.'}</p>
     <div class="pools"><span class="pool on">Attaque <b>${r.total}</b> / ${r.need||'?'}</span>${r.half?`<span class="pool">dont ${r.half} réduits de moitié</span>`:''}${r.ign?`<span class="pool">${r.ign} hors phase</span>`:''}</div>
     <div class="row"><button class="primary" data-ar="attack">Attaquer la sélection</button>${p===0?'<button data-ar="next">Passer à la Parade</button>':'<button data-ar="end">Terminer le combat</button>'}</div>`}
@@ -2758,7 +2758,7 @@ function arHtml(){const d=AR.d,p=AR.phase,ph=['Distance et Siège','Parade','Dé
 /* --- Récits à étapes et sélections --- */
 function stStart(id){const d=CASES[id];ST={id,d,i:0,pick:null,x:d.init?d.init():{}}}
 const stVal=(v)=>typeof v==='function'?v(ST.x):v;
-function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="lab">Réussi</div>Vous avez déroulé tout l'exemple.</div><div class="row"><button data-st="restart">Rejouer l'exemple</button></div>`;
+function stHtml(){const d=ST.d;if(ST.i>=d.steps.length)return `<div class="goal done"><div class="goal-l">Réussi</div>Vous avez déroulé tout l'exemple.</div><div class="row"><button data-st="restart">Rejouer l'exemple</button></div>`;
   const s=d.steps[ST.i],o=stVal(s.o),p=ST.pick;
   return `<div class="story"><div class="step">Décision ${ST.i+1} sur ${d.steps.length}</div><p class="sit">${stVal(s.t)}</p>${typeof stMain==='function'?stMain(ST.id,ST.i):''}
    <div class="opts2">${o.map((x,k)=>`<button data-st="${k}" class="${p===k?(x[1]?'right':'wrong'):''}" ${p!==null&&o[p][1]?'disabled':''}>${x[0]}</button>`).join('')}</div>
@@ -2928,7 +2928,7 @@ function psHtml(){const P=PARC.ps;if(!PS)psNew();
  if(!PS.fin)bas=`<div class="row"><button data-ps="recruter">${P.recruter.replace('{u}',UNITS.villageois.n)}</button><button class="primary" data-ps="fin">${P.finir}</button><button data-ps="re">${P.re}</button></div>`;
  else if(PS.ok===null)bas=`<div class="mkd-qbox"><p><b>${P.finQ}</b></p>${PS.ordre.map(i=>`<button type="button" data-ps="q:${i}" aria-pressed="${PS.q.has(i)}" class="${PS.q.has(i)?'on':''}">${PS.q.has(i)?'☑':'☐'} ${P.finO[i]}</button>`).join('')}<div class="row"><button class="primary" data-ps="valider">${P.valider}</button></div></div>`;
  else{const L=[['mvt',P.b.mvt,'se-deplacer'],['mana',P.b.mana,'mana-source'],['inter',P.b.inter,'interagir'],['apres',P.b.apres,'le-tour'],['fin',P.b.fin,'le-tour']];
-  bas=`<div class="goal ${PS.ok?'done':''}"><div class="lab">${PS.ok?P.reussi:P.aRefaire}</div>${PS.nb===5?P.bravo:verdictT(PS.nb,5)}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
+  bas=`<div class="goal ${PS.ok?'done':''}"><div class="goal-l">${PS.ok?P.reussi:P.aRefaire}</div>${PS.nb===5?P.bravo:verdictT(PS.nb,5)}</div><ul class="mkd-bilan">${L.map(([k,t,s])=>{const ko=k==='inter'?(PS.f.inter||!PS.u):PS.f[k];
    return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${t}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===s)}">${P.voir}</button>`:''}</li>`}).join('')}</ul><div class="row"><button data-ps="re">${P.re}</button></div>`}
  return `<div class="mkd"><p class="mkd-t">${P.situation}</p><p class="muted">${P.limites}</p>
   <div class="mkd-plateau">${svg}</div>${PS.fin?'':clic}
@@ -2987,7 +2987,7 @@ function mjHtml(id){if(!MJS[id])mjNew(id);const M=MJ=MJS[id],D=MJD[id],P=PARC.ps
  const cartes=D.main.map(c0=>{if(c0==='W')return `<div class="mkd-carte bless"><div class="t"><i></i>${T.bless}</div><div class="e">${T.blessT}</div></div>`;const c=C[c0],j=M.j[c0];
   return `<div class="mkd-carte ${j?'jou':''}"><div class="t"><i class="${DCOL[c.c]}"></i>${c.n}</div><div class="e">${P.base} : ${c.bt}<br>${P.am} (${COL[c.c]}) : ${c.st}</div>
    ${j?`<div class="e"><b>${P.jouee}</b></div>`:M.ok!==null?'':`<div class="b"><button data-mj="j:${c0}:base">${P.base}</button>${D.des?`<button data-mj="j:${c0}:am">${P.am}</button>`:''}<button data-mj="j:${c0}:inc">${D.inc==='m'?P.incM:P.incI}</button></div>`}</div>`}).join('');
- const fin=M.ok===null?'':`<div class="goal ${M.ok?'done':''}"><div class="lab">${M.ok?P.reussi:P.aRefaire}</div>${M.ok?X.ok:X.ko}</div>`;
+ const fin=M.ok===null?'':`<div class="goal ${M.ok?'done':''}"><div class="goal-l">${M.ok?P.reussi:P.aRefaire}</div>${M.ok?X.ok:X.ko}</div>`;
  return `<div class="mkd"><p class="mkd-t">${X.sit}</p>
   ${D.cells?`<div class="mkd-plateau">${mjSvg(D,M,L)}<p class="mkd-leg">${T.leg}</p></div>`:''}${clic}
   <div class="mkd-etat">${D.inc==='m'?`<span><b>${T.mvt}</b> ${M.m}</span>`:`<span><b>${T.inf}</b> ${M.i}</span><span><b>${L.rep}</b> ${L.repV}</span>`}${D.des?`<span><b>${T.source}</b> ${D.des.map((d,k)=>`<i class="mkd-de mc-${d} ${M.de===k?'pris':''}" title="${COL[d]}"></i>${COL[d]} `).join('')}</span>`:''}${D.nuit?`<span><b>${L.nuit}</b></span>`:''}</div>
@@ -3006,7 +3006,7 @@ let DC=null;
 const dcCons=id=>id!=='ep'&&id!=='rp'&&id!=='av'; /* consolidation de fin de chapitre : terminée à partir de 70 % de règles sans erreur */
 function dcNew(id){const X=PARC.cs[id];DC={id,i:0,pick:null,ko:new Set(),ord:X.pas.map(p=>shuffle(p.o.map((o,k)=>k))),fin:false}}
 function dcHtml(id){if(!DC||DC.id!==id)dcNew(id);const X=PARC.cs[id],U=PARC.cs.ui;
- if(DC.fin){const ok=!DC.ko.size,ep=id==='ep',tot=Object.keys(X.b).length,nb=tot-DC.ko.size,cons=dcCons(id),pas=cons&&nb>=seuil(tot);return `<div class="mkd"><div class="goal ${ok||ep||pas?'done':''}"><div class="lab">${ok||pas?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:cons?verdictT(nb,tot):U.revoir}</div>
+ if(DC.fin){const ok=!DC.ko.size,ep=id==='ep',tot=Object.keys(X.b).length,nb=tot-DC.ko.size,cons=dcCons(id),pas=cons&&nb>=seuil(tot);return `<div class="mkd"><div class="goal ${ok||ep||pas?'done':''}"><div class="goal-l">${ok||pas?PARC.ps.reussi:ep?X.finiT:PARC.ps.aRefaire}</div>${ok?X.bravo:ep?X.fini:cons?verdictT(nb,tot):U.revoir}</div>
   <ul class="mkd-bilan">${Object.keys(X.b).map(k=>{const ko=DC.ko.has(k);return `<li class="${ko?'ko':'ok'}">${ko?'✗':'✓'} ${X.b[k][0]}${ko?` <button data-topic="${COURSE.findIndex(x=>x.id===X.b[k][1])}">${PARC.ps.voir}</button>`:''}</li>`}).join('')}</ul>
   <div class="row"><button data-dc="re">${PARC.ps.re}</button></div>${id==='ep'&&(ok||chapDone(COURSE.findIndex(x=>x.id==='epreuve')))?'<div data-lrmp-soutien="epreuve"></div>':''}</div>`}
  const p=X.pas[DC.i],o=DC.pick===null?null:p.o[DC.pick];

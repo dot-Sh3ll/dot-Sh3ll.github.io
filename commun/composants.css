@@ -545,6 +545,12 @@ body.livre .cj.x{border-top-width:36px}
 body.livre .cj.x>.cj-n{color:#5f5b4f;text-shadow:none}
 /* bandeaux foncés (contraste du blanc au-dessus de 4,5:1) : nom en blanc */
 body.livre :is(.cj.k-muted,.cj.lent,.cj.rapide)>.cj-n,body:has(#tab-solo).livre .cj:not([class*="k-"])>.cj-n,body.livre .ca:not(.ind):not(.l-or):not(.l-tq)>b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* contrastes en cours de jeu (audit du 11/12/2026, outils/site/contraste_jeu.py) : nom blanc sur les bandeaux foncés du thème clair (pouvoir inné, carte Peur),
+   et carte défaussée ou non jouée encore lisible (nom foncé sur le bandeau pâle, carte moins effacée) */
+body.livre .cj.k-x>.cj-n{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html:not(.lrmp-fond-sombre) body.livre :is(.cj.innee,.cj.peur,.cj.k-ren)>.cj-n{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+body.livre .cj.x{opacity:.62}
+body.livre .cj.x[class]>.cj-n{color:#2d2b24;text-shadow:none}
 /* Mage Knight, mini-jeux et S'entraîner : cartes crème, nom dans le bandeau */
 body.livre .app-tuto .card{background:#fffdf6;color:#14211e;border:0;border-radius:8px;box-shadow:0 9px 15px -10px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.09);--muted:#5f5b4f;--ink:#14211e;--line:#ddd5c1}
 body.livre .app-tuto .card .band{height:36px}

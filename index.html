@@ -155,6 +155,11 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .livre.une .cv p{font-size:16px;-webkit-line-clamp:6}
 .livre.une .cv h3{-webkit-line-clamp:2}
 .livre.une:hover .cv{box-shadow:5px 0 0 -1px #ebe3cf,7px 0 0 -1px #c9bfa6,0 0 0 3px var(--gold)}
+/* ordinateur : plus de bouton « Ouvrir » (tout le livre se clique), et la couverture d'une tranche survolée est surlignée en jaune comme le premier livre (demande de Paul, 11/12/2026) */
+@media (min-width:761px){
+  .go{display:none}
+  .livre:not(.une):hover .cv,.livre:not(.une):focus-visible .cv{box-shadow:5px 0 0 -1px #ebe3cf,7px 0 0 -1px #c9bfa6,0 0 0 3px var(--gold),0 18px 34px -10px rgba(0,0,0,.65)}
+}
 /* pastille « Nouveau » / « Mis à jour » */
 .badges{position:absolute;top:-16px;right:-14px;z-index:4;display:flex;flex-direction:column;gap:4px}
 .badge{width:78px;height:78px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--cond);font-weight:700;font-size:17px;line-height:1;transform:rotate(11deg);padding:6px}
@@ -268,8 +273,10 @@ footer a{color:var(--gold)}
   .bas{margin-top:56px}.bas::before{left:0;right:0}
   .about,.feedback{padding:28px 20px 26px;border-radius:6px;background:var(--papier)}
   .about{margin-bottom:14px}
-  .me-txt{grid-template-columns:104px 1fr;gap:6px 18px}
-  .me-pic{width:104px;padding:7px 7px 20px}.me-pic img{width:90px;height:90px}.about p.me-sig{font-size:30px}
+  /* téléphone : la photo centrée, le texte dessous (demande de Paul, 11/12/2026) */
+  .me-txt{grid-template-columns:1fr;gap:6px}
+  .me-pic{grid-row:auto;justify-self:center;width:150px;margin:8px 0 18px;padding:9px 9px 26px}.me-pic img{width:132px;height:132px}
+  .about p.me-sig{grid-column:1;font-size:30px}
   .sec-head h2,.about h3{font-size:30px}
   .fb-row{grid-template-columns:1fr}
 }
@@ -1012,6 +1019,16 @@ footer a{color:var(--gold)}
     r.classList.toggle("ouvert");
     if(r.classList.contains("rayon-f")) rangerFiches(r,estLibre()); else mettreEnRayon(r);
   }) });
+  /* téléphone : toucher une tranche ouvre sa couverture et referme celle qui était ouverte ; toucher la couverture ouvre le livre (demande de Paul, 11/12/2026) */
+  document.addEventListener("click",function(ev){
+    if(!TEL()) return;
+    var l=ev.target.closest&&ev.target.closest(".livre"); if(!l||l.classList.contains("une")) return;
+    var r=l.closest(".rayon"); if(!r) return;
+    ev.preventDefault();
+    [].forEach.call(r.querySelectorAll(".livre.une"),function(x){ x.classList.remove("une") });
+    l.classList.add("une");
+    var t=l.getBoundingClientRect().top; if(t<70||t>window.innerHeight-200) window.scrollTo({top:window.scrollY+t-90,behavior:"smooth"});
+  });
   var tRe; window.addEventListener("resize",function(){ clearTimeout(tRe); tRe=setTimeout(function(){ ranger(estLibre()) },120) });
 
   function apply(){

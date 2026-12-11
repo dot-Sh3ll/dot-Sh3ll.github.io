@@ -415,7 +415,7 @@ function renderHand(){
   $('#played').textContent=S.played.length?'Played this turn: '+S.played.map(c=>c.def.n).join(', ')+'.':''}
 function renderCoach(){const L=LESSONS[LI],ok=L.ok(S),free=!!L.free;
   $('#coach').innerHTML=`<div class="step">${free?'Practice':'Mini-game'}</div><h2>${L.h}</h2><div class="txt">${L.txt}</div>
-   <div class="goal ${ok?'done':''}"><div class="lab">${ok?'Goal reached':'Goal'}</div>${L.goal}</div>
+   <div class="goal ${ok?'done':''}"><div class="goal-l">${ok?'Goal reached':'Goal'}</div>${L.goal}</div>
    <details class="hint"><summary>A hint</summary><p>${L.hint}</p></details>
    <div class="row"><button data-lesson="again">${free?'New game':'Restart this case'}</button></div>
    <div class="log" aria-live="polite">${S.log.map(l=>`<div class="${l.cls||''}">${l.m}</div>`).join('')}</div>`}

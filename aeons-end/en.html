@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .mode .d{color:var(--muted);font-size:14.5px}
 
 .dist{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;border:0;padding:0}
-.dist legend{float:left;margin-right:6px;color:var(--muted);font-size:14.5px;padding:0}
+.dist legend{float:left;width:100%;margin:0 0 8px;color:var(--muted);font-size:14.5px;padding:0}
 .dist label{position:relative}
 .dist input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .dist span{display:block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:14px;font-variant-numeric:tabular-nums}
@@ -84,6 +84,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .dist label.setup-l{flex:1 1 290px;max-width:340px;align-self:stretch}
 .dist span.setup{border-radius:12px;padding:9px 13px;display:flex;flex-direction:column;gap:3px;height:100%}
 .dist span.setup b{font-weight:600;margin-bottom:2px}
+.dist span.setup b small{font-weight:400;font-size:12.5px;opacity:.8;margin-left:6px;font-variant-numeric:tabular-nums}
 .dist span.setup i{display:block;font-size:13px}
 .dist span.setup em{font-style:normal;display:inline-block;min-width:64px;opacity:.85}
 .dist .dist-sub{flex-basis:100%;color:var(--muted);font-size:13.5px;margin-top:4px}
@@ -288,6 +289,7 @@ body.livre .dist input:checked+span,body.livre .dist input:checked+span i{backgr
 body.livre .mode{background:none;border:1.5px solid rgba(242,239,230,.38);border-radius:6px}
 body.livre .mode:hover{background:rgba(242,239,230,.06);border-color:var(--gold);transform:none}
 body.livre .mode[aria-pressed="true"]{background:var(--papier);border-color:var(--papier);color:#14211e}
+body.livre .mode[aria-pressed="true"] .t{color:#14211e}
 body.livre .mode[aria-pressed="true"] .d{color:#46544f}
 body.livre .mode[aria-pressed="true"] .k{color:#7a5a00}
 body.livre .mode .k{font-family:var(--cond);font-size:16px;letter-spacing:0;text-transform:none}
@@ -392,6 +394,7 @@ main>header h1{padding-right:48px}
 :root[data-theme="light"] body.livre select,:root[data-theme="light"] body.livre input[type=text],:root[data-theme="light"] body.livre input[type=date]{box-shadow:inset 0 0 0 1px var(--line);background:#fffdf6}
 :root[data-theme="light"] body.livre .dist span,:root[data-theme="light"] body.livre .mode{border-color:#b9ae95}
 :root[data-theme="light"] body.livre .dist input:checked+span,:root[data-theme="light"] body.livre .mode[aria-pressed="true"]{background:#173831;border-color:#173831;color:#f2efe6}
+:root[data-theme="light"] body.livre .mode[aria-pressed="true"] .t{color:#f2efe6}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .d{color:#c9d4cd}
 :root[data-theme="light"] body.livre .mode[aria-pressed="true"] .k{color:#ffbe04}
 :root[data-theme="light"] body.livre .btn.primary{color:#000;background:#ffbe04;border-color:#ffbe04}
@@ -425,7 +428,7 @@ main>header h1{padding-right:48px}
 <!--/theme-->
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=00bf30ea">
+<link rel="stylesheet" href="../commun/composants.css?v=cd115ccb">
 <!--/commun-->
 <style id="sitehead-css-ae">
 body:not(.livre) main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
@@ -469,7 +472,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
 
 <main>
 <div class="view" id="view-gen">
-<div class="vue-t"><h1>New market</h1><p>Nine piles of gems, relics and spells drawn from the boxes you own. Pick the split and the market type before each fight.</p></div>
+<div class="vue-t"><h1>New market</h1><p>Nine piles of gems, relics and spells drawn from the boxes you own. Pick the setup and the market type before each fight.</p></div>
 <section class="ask" id="ask">
   <div class="etape">
   <h3 class="etape-t"><span>Step 1</span> Choose your nemesis and mages</h3>
@@ -482,14 +485,14 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
   </div>
   </div>
   <div class="etape">
-  <h3 class="etape-t"><span>Step 2</span> Choose a split or a setup</h3>
+  <h3 class="etape-t"><span>Step 2</span> Choose a setup</h3>
     <details class="boxes" id="boxes">
       <summary><b>Boxes used</b> · <span id="boxsum"></span></summary>
       <div data-lrmp-soutien="ligne-gamme"></div>
       <div class="boxlist" id="boxlist"></div>
       <p class="warn" id="warn" hidden></p>
     </details>
-  <fieldset class="dist" id="dist"><legend>Split of the 9 piles</legend></fieldset>
+  <fieldset class="dist" id="dist"><legend>The six official setups (Market Setup cards)</legend></fieldset>
   </div>
   <div class="etape">
   <h3 class="etape-t"><span>Step 3</span> Market direction</h3>
@@ -1084,11 +1087,10 @@ const BOXES = [
 ];
 const BOXNAME = Object.fromEntries(BOXES.map(b=>[b[0],b[1]])), BOXLEG = new Set(BOXES.filter(b=>b[3]).map(b=>b[0]));
 const TYPES = [["Gem","Gems"],["Relic","Relics"],["Spell","Spells"]];
-/* répartitions gemmes · reliques · sorts, toujours 9 piles */
+/* mises en place officielles (cartes « Mise en place du marché »), chacune avec un nom : gemmes · reliques · sorts, toujours 9 piles.
+   Les répartitions libres (Classique 3·2·4, Surprise…) ont été retirées le 11/12/2026 à la demande de Paul. */
 const DISTS = [
-  ["324","Classic",[3,2,4]],["315","More spells",[3,1,5]],["225","All-out attack",[2,2,5]],
-  ["234","More relics",[2,3,4]],["333","Balanced",[3,3,3]],["any","Surprise",null],
-  ["m1","Market setup 1",[3,2,4]],["m2","Market setup 2",[3,2,4]],["m3","Market setup 3",[3,1,5]],["m4","Market setup 4",[3,3,3]],["m5","Market setup 5",[3,2,4]],["m6","Market setup 6",[2,3,4]]
+  ["m1","Classic",[3,2,4]],["m2","Costly gems",[3,2,4]],["m3","More spells",[3,1,5]],["m4","Balanced",[3,3,3]],["m5","Stepped costs",[3,2,4]],["m6","More relics",[2,3,4]]
 ];
 let distChoice="";
 try{ const d=localStorage.getItem("ae-dist"); if(DISTS.some(x=>x[0]===d)) distChoice=d; }catch(e){}
@@ -1575,16 +1577,15 @@ function showResult(){
 function showWarn(){
   const w=$("warn");
   if(enough()){w.hidden=true;return}
-  w.hidden=false; w.textContent="Not enough cards for this split: tick one more box or choose another split.";
+  w.hidden=false; w.textContent="Not enough cards for this setup: tick one more box or choose another setup.";
 }
 function distText(d){ return d.Gem+(d.Gem>1?" gems, ":" gem, ")+d.Relic+(d.Relic>1?" relics, ":" relic, ")+d.Spell+" spells" }
 function renderDist(){
   const f=$("dist");
   DISTS.forEach(([k,name,a])=>{
-    if(k==="m1"){ const h=document.createElement("div"); h.className="dist-sub"; h.textContent="Official setups (Market Setup cards):"; f.appendChild(h); }
     const l=document.createElement("label"); if(SETUPS[k]) l.className="setup-l";
     l.innerHTML='<input type="radio" name="dist" id="dist-'+k+'" value="'+k+'"'+(k===distChoice?" checked":"")+'>'+(SETUPS[k]
-      ? '<span class="setup"><b>'+esc(name)+'</b>'+setupLines(k)+'</span>'
+      ? '<span class="setup"><b>'+esc(name)+' <small>'+a.join(" · ")+'</small></b>'+setupLines(k)+'</span>'
       : '<span>'+esc(name)+(a?' <i>'+a.join(" · ")+'</i>':'')+'</span>');
     l.querySelector("input").onchange=()=>{ distChoice=k; try{localStorage.setItem("ae-dist",k)}catch(e){} showWarn(); majGo(); };
     f.appendChild(l);
@@ -1633,7 +1634,7 @@ function boxSum(){
 let modeChoice="";
 function majGo(){
   const ok=[!!$("f-nem").value, MSEL.some(id=>$(id).value), !!distChoice, !!modeChoice];
-  const M=["the nemesis","at least one mage","a split or a setup","the market direction"], manque=M.filter((x,i)=>!ok[i]);
+  const M=["the nemesis","at least one mage","a setup","the market direction"], manque=M.filter((x,i)=>!ok[i]);
   $("go").disabled=manque.length>0;
   $("go-st").textContent=manque.length?"Still missing: "+(manque.length>1?manque.slice(0,-1).join(", ")+" and "+manque[manque.length-1]:manque[0])+".":"";
 }

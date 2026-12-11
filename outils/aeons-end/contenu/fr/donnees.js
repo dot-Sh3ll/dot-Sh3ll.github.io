@@ -447,11 +447,10 @@ const BOXES = [
 ];
 const BOXNAME = Object.fromEntries(BOXES.map(b=>[b[0],b[1]])), BOXLEG = new Set(BOXES.filter(b=>b[3]).map(b=>b[0]));
 const TYPES = [["Gem","Gemmes"],["Relic","Reliques"],["Spell","Sorts"]];
-/* répartitions gemmes · reliques · sorts, toujours 9 piles */
+/* mises en place officielles (cartes « Mise en place du marché »), chacune avec un nom : gemmes · reliques · sorts, toujours 9 piles.
+   Les répartitions libres (Classique 3·2·4, Surprise…) ont été retirées le 11/12/2026 à la demande de Paul. */
 const DISTS = [
-  ["324","Classique",[3,2,4]],["315","Plus de sorts",[3,1,5]],["225","Tout pour l'attaque",[2,2,5]],
-  ["234","Plus de reliques",[2,3,4]],["333","Équilibrée",[3,3,3]],["any","Surprise",null],
-  ["m1","Mise en place 1",[3,2,4]],["m2","Mise en place 2",[3,2,4]],["m3","Mise en place 3",[3,1,5]],["m4","Mise en place 4",[3,3,3]],["m5","Mise en place 5",[3,2,4]],["m6","Mise en place 6",[2,3,4]]
+  ["m1","Classique",[3,2,4]],["m2","Gemmes chères",[3,2,4]],["m3","Plus de sorts",[3,1,5]],["m4","Équilibrée",[3,3,3]],["m5","En escalier",[3,2,4]],["m6","Plus de reliques",[2,3,4]]
 ];
 let distChoice="";
 try{ const d=localStorage.getItem("ae-dist"); if(DISTS.some(x=>x[0]===d)) distChoice=d; }catch(e){}

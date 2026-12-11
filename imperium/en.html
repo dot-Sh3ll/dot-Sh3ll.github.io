@@ -493,6 +493,10 @@ details.pl summary{list-style:none;cursor:pointer}details.pl .mini{font-size:12p
 .ct.ex{opacity:.7;box-shadow:inset 0 0 0 2px var(--gold)}
 .cb{color:#fff;padding:6px 9px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:700;font-size:13.5px;line-height:1.2}
 .cb small{font-weight:600;font-size:10.5px;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+/* contrastes du solo sur le tapis (audit du 11/12/2026) : texte foncé sur les bandeaux de catégorie, pastille lisible sur l'étiquette crème, mot-clé d'Instabilité éclairci */
+body.livre #tab-solo .cb{color:#14211e}
+body.livre #tab-solo h2 .pill{color:#5c4300;border-color:#5c4300}
+body.livre #tab-solo .tg.i{color:#9fd08f;border-color:#9fd08f}
 .cx{padding:7px 9px;flex:1;display:flex;flex-direction:column;gap:4px}.cx p{margin:0;line-height:1.35}
 .cx .cost{color:var(--muted);font-size:12px}.cx .und{color:var(--ins);font-weight:700;font-size:12px}.cx .tok,.cx .rsv{font-size:12px}
 .tgs{display:flex;flex-wrap:wrap;gap:3px}.tg{font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}
@@ -731,7 +735,7 @@ body.livre :is(.quiz,.rappel,.lab,#tab-solo) :is(.quiz,.rappel,.lab,#tab-solo){p
 <!--/theme-->
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=00bf30ea">
+<link rel="stylesheet" href="../commun/composants.css?v=cd115ccb">
 <!--/commun-->
 <style id="sitehead-css-imp">
 html{scroll-padding-top:calc(var(--sitehead-h) + 84px)!important}
