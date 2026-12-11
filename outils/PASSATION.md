@@ -18,7 +18,9 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 - 11/12/2026, 17 h 30 : accueil, « Qui suis-je ? » et formulaire en carnet ouvert ; aide-mémoire des six tutoriels dans la nouvelle direction (post-it, tour sur le tapis, fiche bristol). Détail dans `CLAUDE.md`.
 - Publication Ark Nova : mention « Who is this guide for? » rédigée pour Paul (il la poste lui-même).
 
-## Chantier suivant (demande de Paul, 11/12/2026, 19 h 12) : un guide de stratégie pour Brass Birmingham
+## Chantier abandonné le 11/12/2026, 19 h 25 : le guide de stratégie de Brass Birmingham
+
+**Abandonné par Paul avant toute construction (« il y a déjà un guide qui a été fait, imbattable ») : ne plus le proposer.** Rien n'a été créé. La recette ci-dessous reste valable pour le guide d'un jeu qui a déjà son tutoriel.
 
 **Rien n'est commencé.** Brass Birmingham a déjà son tutoriel (`brass-birmingham/`, code `bb`, cuivre `#e0893a`, Playfair Display, thème sombre par défaut).
 Le guide est **un second livre du même jeu** sur l'étagère « Guides de stratégie », comme Ark Nova, Twilight Struggle et Pax Pamir.
@@ -68,6 +70,7 @@ avec une majuscule. Pas de statistiques non vérifiables (Paul a retiré « Ce q
 ## Points ouverts (11/12/2026)
 
 - **Paul a abandonné le 11/12/2026, 16 h 53 (« tout ça tu peux oublier »), ne plus les proposer** : fiche A5 de Twilight Struggle, vérifications du guide Ark Nova (plateaux, cartes, crédit du post Reddit), questions de Twilight Struggle (orthographe, placement à 9), « East India Company » de Pax Pamir, accord « 1 bonnes réponses », tri des 20 schémas interactifs, noms français de Spirit Island, « À venir », texte de la publication Brass.
+- **Abandonné le 11/12/2026, 19 h 25** : le guide de stratégie de Brass Birmingham (un guide existant suffit, selon Paul).
 
 ## Recette des guides de stratégie (suivie pour Ark Nova)
 

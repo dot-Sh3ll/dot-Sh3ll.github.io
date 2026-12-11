@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 11/12/2026, 19 h 15 : chantier suivant = guide de stratégie de Brass Birmingham, questions à poser à Paul avant d'écrire).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 11/12/2026, 19 h 25 : guide de stratégie de Brass Birmingham abandonné par Paul, aucun chantier en cours).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
