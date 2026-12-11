@@ -66,7 +66,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 
 ### Identité visuelle (26/11/2026, choix de Paul)
 
-- **Logo** : `img/logo/logo.svg` (carré jaune « Less Rules, More Play ») et `img/logo/icone.svg` (monogramme « mp ») ; icônes PWA et favicon
+- **Logo** : `img/logo/logo.svg` (carré jaune « Less Rules, More Play ») et `img/logo/icone.svg` (monogramme « mp ») ; **dans la barre (accueil, applis, 404) : `img/logo/logo-barre.svg`, le même logo élargi de jaune à gauche et à droite (rapport 1,44, demande de Paul, 11/12/2026, 20 h 10)** : 89 × 62 px dans la barre des applis (72 × 50 sur téléphone), 109 × 76 sur l'accueil (86 × 60 sur téléphone) ; icônes PWA et favicon
   (`icons/`) tirées de `icone.svg`. Jaune du logo `#ffbe04` = `--site-gold` (`commun/tokens.css`) et `--gold` de l'accueil.
 - **Barre du haut** (accueil : `index.html` ; applis : `chrome.py` + `commun/composants.css`, même dessin) : logo complet à gauche (62 px, barre 80 px) ;
   sur téléphone (≤ 640 px) le même logo complet en 50 px (demande de Paul, 02/12/2026 : le monogramme « mp » est réservé aux icônes, favicon et PWA ; plus d'icône ni de texte dans la barre). À droite : FR · EN soulignés en jaune,
