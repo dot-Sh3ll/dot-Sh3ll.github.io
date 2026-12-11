@@ -928,11 +928,11 @@ footer a{color:var(--gold)}
     if(pile) pile.hidden=true;
     if(!livres.length) return;
     if(!pile){ livres.forEach(function(e){ e.classList.add("une") }); return }
-    var dos=r.classList.contains("autres")?livres:livres.slice(1), ouvert=r.classList.contains("ouvert");
+    var dos=r.classList.contains("autres")?livres:livres.slice(1), ouvert=r.classList.contains("ouvert")||cat!=="all";
     if(dos!==livres) livres[0].classList.add("une");
     if(TEL()){
       /* pas de bouton pour une seule boîte de plus : elle reste visible */
-      var lim=dos.length>5?4:dos.length;
+      var lim=dos.length>5&&cat==="all"?4:dos.length;
       dos.forEach(function(e,i){ if(i>=lim) e.classList.add("plus") });
       if(dos.length>lim){ pile.hidden=false; pile.querySelector(".pile-e").textContent=etiquette(dos.length-lim,ouvert) }
       return;
@@ -989,8 +989,15 @@ footer a{color:var(--gold)}
     document.querySelectorAll(".rayon").forEach(mettreEnRayon);
     document.querySelectorAll(".rayon-f").forEach(function(box){ rangerFiches(box,libre) });
   }
+  /* pile d'une étagère de genre (Tutoriels, Outils, Guides, Fiches) : filtre l'accueil sur cette catégorie (demande de Paul, 11/12/2026) */
   document.querySelectorAll(".pile").forEach(function(b){ b.addEventListener("click",function(){
-    var r=b.closest(".rayon,.rayon-f"); r.classList.toggle("ouvert");
+    var r=b.closest(".rayon,.rayon-f"), sec=b.closest("[data-bloc]"), g=sec&&sec.getAttribute("data-bloc");
+    if(cat==="all"&&game==="all"&&/^(tuto|outil|guide|fiche)$/.test(g||"")){
+      cat=g; selC.value=g; apply();
+      var t=sec.getBoundingClientRect().top+window.scrollY-12; window.scrollTo({top:Math.max(0,t),behavior:"smooth"});
+      return;
+    }
+    r.classList.toggle("ouvert");
     if(r.classList.contains("rayon-f")) rangerFiches(r,estLibre()); else mettreEnRayon(r);
   }) });
   var tRe; window.addEventListener("resize",function(){ clearTimeout(tRe); tRe=setTimeout(function(){ ranger(estLibre()) },120) });
