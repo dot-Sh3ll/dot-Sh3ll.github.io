@@ -132,6 +132,10 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .livre.inv .cv{background:var(--t);color:var(--f)}
 .livre.dr .cv{left:auto;right:-6px;transform-origin:right center;transform:perspective(900px) rotateY(70deg)}
 .livre:hover .cv,.livre:focus-visible .cv{opacity:1;visibility:visible;transform:none;transition:transform .28s ease,opacity .2s ease}
+/* couverture d'une tranche survolée : un aperçu qui ne capte pas la souris. Les tranches qu'elle recouvre restent survolables,
+   on feuillette d'un livre à l'autre et un clic ouvre toujours le livre dont la couverture est affichée (demande de Paul, 11/12/2026) */
+.livre:not(.une) .cv{pointer-events:none}
+.livre:not(.une) .go{display:none}
 .livre:focus-visible{outline:none}.livre:focus-visible .cv{box-shadow:0 0 0 3px var(--gold),0 18px 34px -10px rgba(0,0,0,.65)}
 .banner{display:flex;flex-direction:column;gap:9px}
 .cv-g{align-self:flex-start;margin:-6px 0 2px;padding:0 0 3px;border-bottom:2px solid currentColor;font-family:var(--cond);font-weight:700;font-size:17px;line-height:1.1}
