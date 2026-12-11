@@ -32,3 +32,11 @@ main>header h1{padding-right:48px}
 :root[data-theme="light"] .pchip.doubt{border-color:#b08a3a;background:rgba(133,96,15,.08)}
 :root[data-theme="light"] .picker li button:hover,:root[data-theme="light"] .picker li button:focus-visible{background:rgba(0,0,0,.04)}
 :root[data-theme="light"] main a:not([class]){color:var(--gem)}
+
+:root[data-theme="light"] body.livre :is(.xpanel,.logform,.stat){background:#fffdf6;box-shadow:0 0 0 1px #d6cfbd}
+:root[data-theme="light"] body.livre .xstep{background:#e8e2d1;box-shadow:none;color:#14211e}
+:root[data-theme="light"] body.livre .xstep.won{background:#173831;color:#f2efe6}
+:root[data-theme="light"] body.livre .win{box-shadow:0 0 0 1px #d6cfbd,0 14px 22px -16px rgba(0,0,0,.4)}
+:root[data-theme="light"] body.livre .hunt .chip{border-color:#b9ae95;color:#46544f}
+:root[data-theme="light"] body.livre .hunt .chip.done{background:#173831;border-color:#173831;color:#f2efe6}
+:root[data-theme="light"] body.livre .hunt .chip.lost{border-color:#a3301f;color:#a3301f}

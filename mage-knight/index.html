@@ -607,6 +607,8 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 /* direction « L'étagère » (11/12/2026) */
 body.livre .apphead .title{font-family:var(--f-display);font-weight:400}
 body.livre .app.feuille{padding-top:10px;padding-bottom:30px}
+body.livre .app-tuto #side-nav button.cur{background:#ffbe04;color:#000;font-weight:700;border-radius:0;transform:rotate(-.7deg);box-shadow:0 3px 5px -2px rgba(0,0,0,.35)}
+body.livre .app-tuto #side-nav button.cur .n,body.livre .app-tuto #side-nav button.cur .tick{color:#000}
 </style>
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>

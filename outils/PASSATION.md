@@ -29,11 +29,7 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 
 ## Points ouverts (11/12/2026)
 
-- Guides : « 1 bonnes réponses sur 5 » au singulier (`q_score` des `i18n` des trois guides, pas d'accord du nombre) : à corriger si Paul le remarque ou le demande.
-- **Fiche A5 du guide Twilight Struggle** : demandée par Paul, pas faite (la dessiner d'abord dans un artefact Design et la lui montrer).
-- Twilight Struggle : orthographe exacte du livret (« Élection », « Instabilité sud-africaine ») et placement soviétique à 9 points au lieu de 6 : questions posées, sans réponse.
-- Pax Pamir : anglais de ma traduction, « East India Company » à confirmer.
-- Prochain jeu : « À venir » dit toujours « Le prochain jeu est en cours de réflexion. » ; rien de décidé.
+- **Paul a abandonné le 11/12/2026, 16 h 53 (« tout ça tu peux oublier »), ne plus les proposer** : fiche A5 de Twilight Struggle, vérifications du guide Ark Nova (plateaux, cartes, crédit du post Reddit), questions de Twilight Struggle (orthographe, placement à 9), « East India Company » de Pax Pamir, accord « 1 bonnes réponses », tri des 20 schémas interactifs, noms français de Spirit Island, « À venir », texte de la publication Brass.
 
 ## Recette des guides de stratégie (suivie pour Ark Nova)
 
@@ -60,12 +56,7 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 
 ## Points ouverts sur les guides (11/12/2026)
 
-- **Fiche A5 du guide Twilight Struggle** : demandée par Paul, pas faite. La dessiner d'abord dans un artefact Design, d'après le gabarit des fiches, et la lui montrer avant le site.
-- Twilight Struggle : orthographe exacte du livret ou non (« Élection » avec accent, « Instabilité sud-africaine » au lieu de « Instabilité Sud Africaine ») : question posée, sans réponse.
-  Placement soviétique : le guide additionne 9 points (3 RDA + 4 Autriche + 2 Yougoslavie) alors que l'URSS en pose 6 : laissé tel quel, signalé, sans réponse.
-- Pax Pamir : anglais de ma traduction, « East India Company » à confirmer.
-- Publications BGG des deux guides rédigées pour Paul (11/12) ; il répond lui-même aux commentaires (réponse proposée : le résumé est sur BGG en français depuis des années,
-  le site en fait un parcours avec un quiz final pour retenir).
+- Abandonnés par Paul le 11/12/2026 (voir plus haut).
 
 ## État du 09/12/2026 (1 h) : Brass Birmingham complet, sans bêta
 
