@@ -223,7 +223,7 @@ CSS = (".app-tuto .lrmp-att{margin:14px 0 0;padding:10px 13px;border-left:4px so
        ".app-tuto details.lrmp-prec summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--accent)}"
        ".app-tuto details.lrmp-prec ul{margin:0 0 6px;padding-left:18px}.app-tuto details.lrmp-prec li{margin:0 0 6px;line-height:1.45}"
        ".app-tuto details.lrmp-prec .src{font-size:.85em;color:var(--muted);margin:0 0 10px}"
-       ".app-tuto header.top{display:none}"
+       ".app-tuto:not(.app-aide) header.top{display:none}"
        ".app-tuto #side-nav .navhead{margin:2px 4px 12px}.app-tuto #side-nav .navhead h1{font-size:1.3rem;margin:0 0 6px;line-height:1.2}"
        ".app-tuto #side-nav .bar{flex:none;height:8px;border-radius:4px;margin:4px 6px 6px;background:color-mix(in srgb,var(--muted) 25%,transparent)}"
        ".app-tuto #side-nav .bar i{background:var(--accent);border-radius:4px}"
