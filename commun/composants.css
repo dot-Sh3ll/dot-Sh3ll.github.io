@@ -559,3 +559,10 @@ body.livre .app-tuto .card.wound .in{color:#5f5b4f}
 body.livre .app-tuto .card .btns button{background:transparent;color:#14211e;border:1.5px solid #cfc7b2;border-radius:6px;box-shadow:none}
 body.livre .app-tuto .card .btns button:hover:not(:disabled){border-color:#14211e;background:#f4efe2}
 body.livre .app-tuto .card .btns button:disabled{opacity:.45}
+/* Mage Knight : le nom porte lui-même la couleur du bandeau (lisible et mesurable) */
+body.livre .app-tuto .card .cname{margin:-45px -10px 0;padding:0 10px;border-radius:8px 8px 0 0}
+body.livre .app-tuto .card:has(.band.mc-r) .cname{background:var(--m-r)}
+body.livre .app-tuto .card:has(.band.mc-g) .cname{background:var(--m-g)}
+body.livre .app-tuto .card:has(.band.mc-b) .cname{background:var(--m-b)}
+body.livre .app-tuto .card:has(.band.mc-w) .cname{background:#e4dfcf}
+body.livre .app-tuto .card.wound .cname{background:var(--bad)}
