@@ -1,10 +1,42 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 09/12/2026, 1 h 30)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 10 h 50)
 
-À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent Brass Birmingham jusqu'au 08/12/2026).
+À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent les guides Twilight Struggle et Pax Pamir jusqu'au 11/12/2026).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
 
-## Où on en est (09/12/2026, 1 h) : Brass Birmingham complet, sans bêta
+## Suite prévue : un guide de stratégie pour Ark Nova (demande de Paul, 11/12/2026)
+
+- Même forme que les guides Twilight Struggle et Pax Pamir (en ligne depuis le 10/12/2026, réorganisés le 11/12) : **pas de tutoriel ni d'aide-mémoire**, un sommaire
+  à gauche (chapitres repliables, étapes numérotées, ✓ des étapes lues, « Étapes lues : n sur t »), Précédent / Étape suivante, **un seul quiz final** (dernier chapitre,
+  étape `quiz`, une question à la fois, bilan avec « Revoir « étape » » par erreur, terminé quel que soit le score), encart de fin « Bravo ! Stratégie étudiée 🔥 » dans le
+  sommaire sous la barre (type `'fin-guide'` de `commun/soutien.js`, achat Ludum en français seulement). Thème sombre par défaut, bouton ◐.
+- **Recette suivie pour Pax Pamir, à refaire pour Ark Nova** :
+  1. `python3 outils/nouvelle_appli.py ark-nova an "Ark Nova" "Ark Nova" "#<couleur>" "<glyphe>" "<police>"` (code, couleur et police à proposer à Paul ; vérifier
+     que le code `an` n'est pas déjà pris dans `outils/site/jeux.json`, et que la police est hébergée dans `commun/polices/`, sinon l'ajouter à `FICHIERS` de `polices.py`).
+  2. Remplacer `outils/ark-nova/page.html` et `i18n/{fr,en}.json` par des copies de `outils/twilight-struggle/` (ou `pax-pamir/`), puis changer les couleurs des deux thèmes
+     dans le CSS (accent, `--bleu` = couleur seconde), sans le bloc du calculateur si Ark Nova n'en a pas (`GUIDE.calc` absent : la page s'en passe).
+     **Le moteur est copié dans chaque guide : une retouche du moteur se fait dans tous les guides.**
+  3. Contenu `outils/ark-nova/contenu/{fr,en}.js` : `const GUIDE = {intro, chap:[{id, t, etapes:[{id, t, html}]}], quiz:[{q, o (bonne réponse en premier), x (explication), e (id de l'étape à revoir)}]}`.
+  4. `build.sh` = `python3 outils/site/assembler.py ark-nova` ; carte de l'accueil `carte.json` (étiquette « Guide de stratégie ») puis `accueil.py appli` ; `--jeu-an` dans
+     `commun/tokens.css` et la carte de `index.html` aux bonnes couleurs (pour Pax Pamir, la règle `.pp{--accent;--c1;--c2}` d'`index.html` a dû être corrigée à la main).
+  5. Lien Ludum dans `JEUX` de `commun/soutien.js` (page produit Ark Nova sur ludum.fr, à trouver), mention légale de l'accueil (`index.html` FR et EN, `ACCUEIL` de `seo.py`),
+     `python3 outils/site/stockage.py --maj` (clés `an-guide`, `an-theme`), `seo.py`, `verifier.py`, test Playwright (FR, EN, 1280 et 390 px, toutes les étapes et le quiz),
+     entrée « Quoi de neuf » (texte à soumettre à Paul), table des applis de `CLAUDE.md`.
+- **Source** : le guide se fait **d'après un document de Paul** (pour Twilight Struggle : son PDF ; pour Pax Pamir : photos de son résumé signé Shell). Le lui demander
+  s'il ne l'a pas joint. Ne rien inventer de stratégie : mes ajouts se signalent. **Noms de cartes : vérifier l'anglais et le français sur une liste ou un livret**
+  (pour Twilight Struggle, mes noms de mémoire étaient faux en français : Paul a fourni le livret de cartes, et twilightstrategy.com pour l'anglais).
+- Quiz : environ huit questions, de ma rédaction, tirées du guide, poussées sans relecture (Paul corrige en ligne). Pas de question dont la réponse va de soi.
+
+## Points ouverts sur les guides (11/12/2026)
+
+- **Fiche A5 du guide Twilight Struggle** : demandée par Paul, pas faite. La dessiner d'abord dans un artefact Design, d'après le gabarit des fiches, et la lui montrer avant le site.
+- Twilight Struggle : orthographe exacte du livret ou non (« Élection » avec accent, « Instabilité sud-africaine » au lieu de « Instabilité Sud Africaine ») : question posée, sans réponse.
+  Placement soviétique : le guide additionne 9 points (3 RDA + 4 Autriche + 2 Yougoslavie) alors que l'URSS en pose 6 : laissé tel quel, signalé, sans réponse.
+- Pax Pamir : anglais de ma traduction, « East India Company » à confirmer.
+- Publications BGG des deux guides rédigées pour Paul (11/12) ; il répond lui-même aux commentaires (réponse proposée : le résumé est sur BGG en français depuis des années,
+  le site en fait un parcours avec un quiz final pour retenir).
+
+## État du 09/12/2026 (1 h) : Brass Birmingham complet, sans bêta
 
 - **Brass Birmingham en ligne, bêta retirée le 08/12/2026** (FR, EN) : tutoriel de 7 chapitres et épreuve finale, « Expliquer le jeu » (11 écrans, 14 entrées
   « Pour plus tard », écrans 3 et 4 retouchés par Paul), aide-mémoire, aide de jeu A5 recto verso (`fiches/brass-birmingham-aide-de-jeu.pdf`, `brass-birmingham-game-aid.pdf`).
