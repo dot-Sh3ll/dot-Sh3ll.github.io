@@ -210,17 +210,15 @@ def main():
     plan.insert(0, ("index.html", alts[:-1], None))
 
     # ---- PDF : métadonnées d'après les cartes de l'accueil
-    s = open("index.html", encoding="utf-8").read()
+    # titres et sujets lus dans la source unique des étagères de l'accueil (outils/site/accueil/catalogue.json, etagere.py)
+    cat = json.load(open(os.path.join("outils", "site", "accueil", "catalogue.json"), encoding="utf-8"))
+    un = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
     pdfs = []
-    for art in re.findall(r'<article class="pdf[^"]*".*?</article>', s, re.S):
-        un = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
-        h3 = re.search(r"<h3>(.*?)</h3>", art, re.S).group(1)
-        titres = dict(re.findall(r'<span class="(fr|en)">(.*?)</span>', h3, re.S))
-        textes = dict(re.findall(r'<p class="(fr|en)">(.*?)</p>', art, re.S))
-        liens = re.findall(r'href="fiches/([^"]+\.pdf)"', art)
-        for i, f in enumerate(liens):
-            c = "en" if i == 1 else "fr"
-            pdfs.append((f, c, un(titres.get(c, "")), un(textes.get(c, ""))))
+    for f in cat["fiches"]:
+        nom = cat["jeux"][f["jeu"]]["nom"]
+        for c, pdf in (("fr", f["pdf_fr"]), ("en", f.get("pdf_en"))):
+            if pdf:
+                pdfs.append((pdf, c, f"{nom[c]} · {f['titre'][c]}", un(f["texte"][c])))
     try:
         from pypdf import PdfReader, PdfWriter
         from pypdf.generic import NameObject, TextStringObject

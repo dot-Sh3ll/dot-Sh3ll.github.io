@@ -79,7 +79,7 @@ def main():
         "texte": {"fr": f"Apprenez {nom} pas à pas avec un tutoriel interactif, puis gardez l'aide-mémoire sous la main.",
                   "en": f"Learn {nom_en} step by step with an interactive tutorial, then keep the reference sheet at hand."},
         "genre": "tuto",
-        "nouveau_jeu": {"chip": nom, "recherche": nom.lower(), "accent": couleur, "c1": foncer(couleur, .45), "c2": foncer(couleur, .12)},
+        "nouveau_jeu": {"chip": nom, "recherche": nom.lower(), "accent": couleur, "fond": foncer(couleur, .18), "texte": couleur, "police": police, "graisse": 700},
     }
     open(os.path.join(src, "carte.json"), "w", encoding="utf-8").write(json.dumps(carte, ensure_ascii=False, indent=1) + "\n")
     run = lambda *x: subprocess.run([sys.executable, *x], check=True)

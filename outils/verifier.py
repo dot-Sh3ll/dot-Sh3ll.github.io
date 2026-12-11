@@ -212,8 +212,32 @@ def ctrl_stockage():
     stockage.controler(err, att)
 
 
+def ctrl_accueil():
+    """Étagères de l'accueil : catalogue valide (liens, PDF, vignettes, dates) et blocs d'index.html à jour avec lui."""
+    sys.path.insert(0, os.path.join(RACINE, "outils", "site"))
+    import etagere
+    cat = etagere.charger()
+    for m in etagere.verifier(cat):
+        err("accueil", m)
+    for f in cat["fiches"]:
+        for p in (f["pdf_fr"], f.get("pdf_en")):
+            if p and not os.path.exists(os.path.join(RACINE, etagere.vignette(p))):
+                err("accueil", f"vignette {etagere.vignette(p)} absente : python3 outils/site/etagere.py")
+    s = lire(os.path.join(RACINE, "index.html"))
+    for a, b, neuf in (("<!--etageres-->", "<!--/etageres-->", lambda: etagere.etageres(cat)),
+                       ("/*jeux*/", "/*/jeux*/", lambda: etagere.css_jeux(cat)), ("/*NAMES*/", "/*/NAMES*/", lambda: etagere.names(cat))):
+        if a not in s or b not in s:
+            err("accueil", f"repère {a} absent d'index.html")
+        elif s[s.index(a) + len(a):s.index(b)] != neuf():
+            err("accueil", f"index.html n'est pas à jour avec le catalogue ({a}) : python3 outils/site/etagere.py puis seo.py")
+    jeux = {g for g in re.findall(r'<option value="([a-z]+)">', s[s.index('id="jeu"'):s.index("</select>", s.index('id="jeu"'))])}
+    for g in cat["jeux"]:
+        if g not in jeux:
+            err("accueil", f"le jeu {g} manque dans le menu « Tous les jeux » de l'accueil")
+
+
 def main():
-    etapes = [ctrl_pages, ctrl_liens, ctrl_sitemap, ctrl_langues, ctrl_poids, ctrl_cache, ctrl_stockage]
+    etapes = [ctrl_pages, ctrl_liens, ctrl_sitemap, ctrl_langues, ctrl_poids, ctrl_cache, ctrl_stockage, ctrl_accueil]
     if not RAPIDE:
         etapes += [ctrl_vouvoiement, ctrl_html]
     for f in etapes:

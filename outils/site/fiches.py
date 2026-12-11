@@ -58,23 +58,22 @@ run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(docum
 
 
 def fiches_accueil():
-    t = open(os.path.join(RACINE, "index.html"), encoding="utf-8").read()
-    jeux = dict(re.findall(r'<a class="card [^"]*" data-game="([a-z]+)"[^>]*href="([a-z0-9-]+)/"', t))
+    """Fiches de chaque appli, lues dans la source unique des étagères de l'accueil (outils/site/accueil/catalogue.json)."""
+    cat = json.load(open(os.path.join(RACINE, "outils", "site", "accueil", "catalogue.json"), encoding="utf-8"))
+    dossiers = {}
+    for b in cat["livres"]:
+        dossiers.setdefault(b["jeu"], b["lien"].split("#")[0].strip("/"))
     out = {}
-    for m in re.finditer(r'<article class="pdf [^"]*" data-game="([a-z]+)".*?</article>', t, re.S):
-        a, g = m.group(0), m.group(1)
-        get = lambda cls, tag: (re.search(rf'<{tag} class="{cls}">(.*?)</{tag}>', a, re.S) or [None, ""])[1]
-        h3 = re.search(r"<h3>(.*?)</h3>", a, re.S).group(1)
-        tit = {c: re.sub(r"<[^>]+>", "", (re.search(rf'<span class="{c}"[^>]*>(.*?)</span>', h3, re.S) or [None, ""])[1]) for c in ("fr", "en")}
-        pdf = {c: (re.search(rf'<a class="dl {c}" href="([^"]+)"', a) or [None, None])[1] for c in ("fr", "en")}
-        ico = (re.search(r'<span class="ico"[^>]*>(.*?)</span>', a) or [None, "📄"])[1]
-        dossier = jeux.get(g)
+    for f in cat["fiches"]:
+        dossier = dossiers.get(f["jeu"])
         if not dossier:
             continue
-        out.setdefault(dossier, []).append({"ico": ico, "t": tit, "d": {"fr": get("fr", "p"), "en": get("en", "p")}, "pdf": pdf})
-    # l'aide de jeu d'abord, puis les autres de la plus ancienne à la plus récente (l'accueil va du plus récent au plus ancien)
+        nom = cat["jeux"][f["jeu"]]["nom"]
+        out.setdefault(dossier, []).append({"ico": "📄", "t": {c: f"{nom[c]} · {f['titre'][c]}" for c in ("fr", "en")},
+                                            "d": dict(f["texte"]), "pdf": {"fr": "fiches/" + f["pdf_fr"], "en": ("fiches/" + f["pdf_en"]) if f.get("pdf_en") else None}})
+    # l'aide de jeu d'abord, puis les autres dans l'ordre du catalogue
     for d in out:
-        out[d] = sorted(reversed(out[d]), key=lambda f: 0 if "aide-de-jeu" in (f["pdf"]["fr"] or "") else 1)
+        out[d] = sorted(out[d], key=lambda f: 0 if "aide-de-jeu" in (f["pdf"]["fr"] or "") else 1)
     return out
 
 

@@ -1,7 +1,6 @@
 {
  "dossier": "puerto-rico",
  "jeu": "pr",
- "glyphe": "⛵",
  "cree": "2026-11-23",
  "nom": {
   "fr": "Puerto Rico 1897"
@@ -10,5 +9,7 @@
   "fr": "Apprenez chaque point de règle avec des ateliers interactifs (simulateur de chargement des navires, Maison de commerce, coûts de construction), des cas pratiques et des quiz. Avec aide-mémoire des bâtiments et calculateur de score.",
   "en": "Learn every rule with interactive labs (ship-loading simulator, Trading House, building costs), hands-on cases and quizzes. Includes a building reference and a score calculator."
  },
- "genre": "tuto"
+ "genre": "tuto",
+ "lien": "puerto-rico/",
+ "epaisseur": 90
 }

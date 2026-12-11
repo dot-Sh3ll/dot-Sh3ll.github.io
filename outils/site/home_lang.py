@@ -32,7 +32,7 @@ D = os.path.join(H, "accueil")
 ORDER = ["fr", "en"]
 LANGS = {}
 for f in sorted(os.listdir(D)):
-    if f.endswith(".json") and not f.endswith(".todo.json") and f != "nouveautes.json":  # nouveautes.json : « Quoi de neuf », pas une langue
+    if f.endswith(".json") and not f.endswith(".todo.json") and f not in ("nouveautes.json", "catalogue.json"):  # « Quoi de neuf » et étagères, pas des langues
         LANGS[f[:-5]] = json.load(open(os.path.join(D, f), encoding="utf-8"))
 # Langues gardées en réserve : leur JSON reste à jour mais l'accueil ne les propose pas (aucune : allemand et espagnol abandonnés).
 INACTIFS = set()
@@ -104,8 +104,8 @@ for c in codes:
     for o in others:
         if o == "en" and app_lang(c) == "en": sel.append(f'[data-lang="{c}"] .en:not(.dl)')
         else: sel.append(f'[data-lang="{c}"] .{o}')
-    css.append(",".join(sel) + "{display:none}")
-css.append(".soon{margin:14px 0 0;max-width:640px;font-size:.92rem;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}")
+    css.append(",".join(sel) + "{display:none!important}")  # !important : les livres et fiches de l'étagère ont leur propre display
+css.append(".soon{margin:14px 0 0;max-width:640px;font-size:.92rem;color:var(--doux)}")
 s = block(s, "/*langs*/", "/*/langs*/", "\n" + "\n".join(css) + "\n")
 s = block(s, "<!--soon-->", "<!--/soon-->", "".join(f'<p class="soon {c}">{LANGS[c]["_soon"]}</p>' for c in extra if LANGS[c].get("_soon")))
 s = block(s, "/*WORDS*/", "/*/WORDS*/", json.dumps({c: dict(LANGS[c]["_words"], locale=LANGS[c]["_locale"]) for c in codes}, ensure_ascii=False, separators=(",", ":")))

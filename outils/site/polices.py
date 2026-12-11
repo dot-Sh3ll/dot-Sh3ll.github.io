@@ -26,6 +26,10 @@ FICHIERS = {
     "Alegreya": "alegreya-latin.woff2",
     "Playfair Display": "playfair-display-latin.woff2",
     "Bitter": "bitter-latin.woff2",
+    "Barlow": "barlow-400-latin.woff2",
+    "Barlow Condensed": "barlow-condensed-700-latin.woff2",
+    "Rubik": "rubik-900-latin.woff2",
+    "Caveat": "caveat-700-latin.woff2",
 }
 RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 GOOGLE = [r'\n?<link rel="preconnect" href="https://fonts\.googleapis\.com"[^>]*>',

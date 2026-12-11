@@ -1,19 +1,18 @@
 {
  "jeu": "pr",
- "icone": "🏛️",
  "pdf_fr": "puerto-rico-batiments.pdf",
  "pdf_en": "puerto-rico-buildings.pdf",
  "cree": "2026-11-23",
  "titre": {
-  "fr": "Puerto Rico 1897 · Bâtiments",
-  "en": "Puerto Rico 1897 · Buildings"
+  "fr": "Bâtiments",
+  "en": "Buildings"
  },
  "texte": {
   "fr": "Tous les bâtiments dans l'ordre du plateau, extension 2 comprise, puis ceux de l'extension 1 par coût. 3 pages.",
   "en": "Every building in board order, including expansion 2, then expansion 1 by cost. 3 pages."
  },
- "meta": {
-  "fr": "PDF · format A5 paysage · français ou anglais",
-  "en": "PDF · A5 landscape · English or French"
+ "format": {
+  "fr": "A5 paysage, 3 pages",
+  "en": "A5 landscape, 3 pages"
  }
 }
