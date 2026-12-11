@@ -11,22 +11,12 @@
   "fr": "Apprenez le jeu pas à pas en bâtissant votre réseau dans les Midlands : vos deux premières Manches montrées, des mini-jeux pour acheminer le charbon et vendre votre production, des quiz sur la carte. Avec aide-mémoire.",
   "en": "Learn the game step by step as you build your network across the Midlands: your first two rounds shown, mini-games to consume coal and sell your goods, quizzes on the map. Includes a reference sheet."
  },
- "tags": [
-  {
-   "fr": "Tutoriel",
-   "en": "Tutorial"
-  },
-  {
-   "fr": "Aide-mémoire",
-   "en": "Reference"
-  }
- ],
- "langues": "FR · EN",
  "nouveau_jeu": {
   "chip": "Brass Birmingham",
   "recherche": "brass birmingham",
   "accent": "#e0893a",
   "c1": "#643d1a",
   "c2": "#1a1006"
- }
+ },
+ "genre": "tuto"
 }

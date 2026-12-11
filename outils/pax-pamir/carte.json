@@ -11,18 +11,12 @@
   "fr": "Un guide de stratégie : les questions à vous poser à chaque tour, les cartes à surveiller, les trois coalitions et les six régions.",
   "en": "A strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions."
  },
- "tags": [
-  {
-   "fr": "Guide de stratégie",
-   "en": "Strategy guide"
-  }
- ],
- "langues": "FR · EN",
  "nouveau_jeu": {
   "chip": "Pax Pamir",
   "recherche": "pax pamir",
   "accent": "#8e4fa8",
   "c1": "#3f234b",
   "c2": "#110914"
- }
+ },
+ "genre": "guide"
 }

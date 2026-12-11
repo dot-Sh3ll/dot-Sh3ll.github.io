@@ -11,22 +11,12 @@
   "fr": "Un guide de stratégie qui recoupe les meilleures analyses de joueurs : la course, le premier projet, quelles actions améliorer, les plateaux et comment fermer la partie.",
   "en": "A strategy guide that cross-checks the best player analyses: the race, your first project, which actions to upgrade, the maps and how to close the game."
  },
- "tags": [
-  {
-   "fr": "Guide de stratégie",
-   "en": "Strategy guide"
-  },
-  {
-   "fr": "Quiz final",
-   "en": "Final quiz"
-  }
- ],
- "langues": "FR · EN",
  "nouveau_jeu": {
   "chip": "Ark Nova",
   "recherche": "ark nova",
   "accent": "#48b46a",
   "c1": "#20512f",
   "c2": "#08150c"
- }
+ },
+ "genre": "guide"
 }

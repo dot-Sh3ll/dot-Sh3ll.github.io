@@ -11,22 +11,12 @@
   "fr": "Un guide de stratégie générale : placement de départ, tour 1, course à l'espace, fin de tour, et un calculateur de réalignement.",
   "en": "A general strategy guide: opening setup, turn 1, Space Race, end of turn, and a realignment odds calculator."
  },
- "tags": [
-  {
-   "fr": "Guide de stratégie",
-   "en": "Strategy guide"
-  },
-  {
-   "fr": "Calculateur",
-   "en": "Calculator"
-  }
- ],
- "langues": "FR · EN",
  "nouveau_jeu": {
   "chip": "Twilight Struggle",
   "recherche": "twilight struggle",
   "accent": "#e0574f",
   "c1": "#642723",
   "c2": "#1a0a09"
- }
+ },
+ "genre": "guide"
 }

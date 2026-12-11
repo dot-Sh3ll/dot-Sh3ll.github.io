@@ -10,19 +10,5 @@
   "fr": "Apprenez chaque point de règle avec des ateliers interactifs (simulateur de chargement des navires, Maison de commerce, coûts de construction), des cas pratiques et des quiz. Avec aide-mémoire des bâtiments et calculateur de score.",
   "en": "Learn every rule with interactive labs (ship-loading simulator, Trading House, building costs), hands-on cases and quizzes. Includes a building reference and a score calculator."
  },
- "tags": [
-  {
-   "fr": "Tutoriel",
-   "en": "Tutorial"
-  },
-  {
-   "fr": "Aide-mémoire",
-   "en": "Reference"
-  },
-  {
-   "fr": "Décompte",
-   "en": "Scoring"
-  }
- ],
- "langues": "FR · EN"
+ "genre": "tuto"
 }

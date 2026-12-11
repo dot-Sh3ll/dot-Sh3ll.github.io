@@ -14,8 +14,9 @@ appli.json (exemple dans accueil/exemples/exemple-appli.json) :
   {"dossier": "puerto-rico", "jeu": "pr", "glyphe": "⛵",
    "nom": {"fr": "Puerto Rico 1897"},                    une seule langue = même nom partout
    "texte": {"fr": "...", "en": "..."},
-   "tags": [{"fr": "Tutoriel", "en": "Tutorial"}],
-   "langues": "FR · EN",                                   langues de l'appli (ex. "FR · EN · DE")
+   "genre": "tuto",                                        tuto, outil ou guide : la grille de l'accueil (défaut : tuto)
+   "lien": "mage-knight/#compagnon",                       facultatif : adresse de la carte (défaut : dossier/)
+   (plus de pastilles sous les cartes depuis le 11/12/2026 : "tags" et "langues" sont ignorés)
    "nouveau_jeu": {"chip": "Puerto Rico", "recherche": "puerto rico 1897",
                    "accent": "#e2cc9f", "c1": "#8a6a43", "c2": "#2b1f14"}}   seulement si le jeu n'est pas encore sur le site
 fiche.json (exemple dans accueil/exemples/exemple-fiche.json) :
@@ -118,26 +119,24 @@ def new_game(s, jeu, g):
 
 
 def appli(s, j):
-    old = next((m for m in blocks(s, "card") if f'href="{j["dossier"]}/"' in m.group(0)), None)
+    g = j.get("genre", "tuto"); lien = j.get("lien", j["dossier"] + "/")
+    old = next((m for m in blocks(s, "card") if f'href="{lien}"' in m.group(0)), None)
     created = re.search(r'data-created="([^"]+)"', old.group(0)).group(1) if old else j.get("cree", TODAY)
     if "nouveau_jeu" in j:
         s = new_game(s, j["jeu"], j["nouveau_jeu"])
-    tags = "".join(multi(t, "li") if not isinstance(t, str) else f"<li>{t}</li>" for t in j.get("tags", []))
-    tags += f'<li>{j.get("langues", "FR · EN")}</li>'
     tx = j["texte"]; remember(tx)
     card = f'''
-    <a class="card {j["jeu"]}" data-game="{j["jeu"]}" data-created="{created}" data-updated="{TODAY}" href="{j["dossier"]}/">
+    <a class="card {j["jeu"]}" data-game="{j["jeu"]}" data-genre="{g}" data-created="{created}" data-updated="{TODAY}" href="{lien}">
       <div class="banner"><h3>{multi(j["nom"], "span")}</h3></div>
       <div class="body">
         <p class="fr">{tx["fr"]}</p>
         <p class="en">{tx["en"]}</p>
-        <ul class="tags">{tags}</ul>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-{j["jeu"]}">Open</span></span><span class="date"></span></div>
       </div>
     </a>'''
     if old:
         return s[:old.start()] + card + s[old.end():]
-    i = s.index('<div class="grid" data-sort>') + len('<div class="grid" data-sort>')
+    k = s.index(f'data-genre="{g}">', s.index('<div class="grid" data-sort')); i = k + len(f'data-genre="{g}">')
     return s[:i] + card + s[i:]
 
 

@@ -131,8 +131,6 @@ body:not(.filtre) .tout,body.filtre .une,body:not(.parjeu) .tout.jeu{display:non
 .banner h3{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:0;color:#fff;line-height:1.15}
 .body{padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body p{margin:0;color:var(--muted);font-size:.96rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tags li{font-size:.76rem;font-weight:600;padding:.24rem .58rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .go{font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px}
 .go::after{content:"→";transition:transform .18s ease}
@@ -273,116 +271,149 @@ footer p{margin:0 0 6px}
 </div>
 
 <main class="wrap">
+  <!-- Trois genres d'applis, une grille chacun (demande de Paul, 11/12/2026) : tutoriels, outils, guides de stratégie.
+       Un jeu qui a un tutoriel et des outils a deux cartes (même data-game, data-genre différent ; la carte Outils ouvre l'onglet des outils).
+       Pour ajouter une appli : outils/site/accueil.py appli <json> (champ "genre" : tuto, outil ou guide). -->
+  <section data-bloc="tuto">
   <div class="sec-head">
     <h2><span class="une"><span class="fr">Tutoriels à la une</span><span class="en">Featured tutorials</span></span><span class="tout"><span class="fr">Tutoriels</span><span class="en">Tutorials</span></span></h2>
-    <p class="sec-sub"><span class="une"><span class="fr">Les 3 plus récemment mises à jour</span><span class="en">The 3 most recently updated</span></span><span class="tout jeu"><span class="fr">Toutes les applis pour ce jeu</span><span class="en">All the apps for this game</span></span></p>
+    <p class="sec-sub"><span class="fr">Pour apprendre les règles en les jouant</span><span class="en">To learn the rules by playing them</span></p>
   </div>
-
-  <!-- Pour ajouter une appli : copier un bloc <a class="card ...">, l'adapter, et mettre à jour data-created / data-updated (AAAA-MM-JJ). -->
-  <div class="grid" data-sort>
-    <a class="card an" data-game="an" data-created="2026-12-11" data-updated="2026-12-11" href="ark-nova/">
-      <div class="banner"><h3><span class="fr">Ark Nova</span><span class="en">Ark Nova</span></h3></div>
-      <div class="body">
-        <p class="fr">Un guide de stratégie qui recoupe les meilleures analyses de joueurs : la course, le premier projet, quelles actions améliorer, les plateaux et comment fermer la partie.</p>
-        <p class="en">A strategy guide that cross-checks the best player analyses: the race, your first project, which actions to upgrade, the maps and how to close the game.</p>
-        <ul class="tags"><li class="fr">Guide de stratégie</li><li class="en">Strategy guide</li><li class="fr">Quiz final</li><li class="en">Final quiz</li><li>FR · EN</li></ul>
-        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-an">Open</span></span><span class="date"></span></div>
-      </div>
-    </a>
-    <a class="card pp" data-game="pp" data-created="2026-12-10" data-updated="2026-12-10" href="pax-pamir/">
-      <div class="banner"><h3><span class="fr">Pax Pamir</span><span class="en">Pax Pamir</span></h3></div>
-      <div class="body">
-        <p class="fr">Un guide de stratégie : les questions à vous poser à chaque tour, les cartes à surveiller, les trois coalitions et les six régions.</p>
-        <p class="en">A strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions.</p>
-        <ul class="tags"><li class="fr">Guide de stratégie</li><li class="en">Strategy guide</li><li>FR · EN</li></ul>
-        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-pp">Open</span></span><span class="date"></span></div>
-      </div>
-    </a>
-    <a class="card ts" data-game="ts" data-created="2026-12-10" data-updated="2026-12-10" href="twilight-struggle/">
-      <div class="banner"><h3><span class="fr">Twilight Struggle</span><span class="en">Twilight Struggle</span></h3></div>
-      <div class="body">
-        <p class="fr">Un guide de stratégie générale : placement de départ, tour 1, course à l'espace, fin de tour, et un calculateur de réalignement.</p>
-        <p class="en">A general strategy guide: opening setup, turn 1, Space Race, end of turn, and a realignment odds calculator.</p>
-        <ul class="tags"><li class="fr">Guide de stratégie</li><li class="en">Strategy guide</li><li class="fr">Calculateur</li><li class="en">Calculator</li><li>FR · EN</li></ul>
-        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-ts">Open</span></span><span class="date"></span></div>
-      </div>
-    </a>
-    <a class="card bb" data-game="bb" data-created="2026-12-04" data-updated="2026-12-08" href="brass-birmingham/">
+  <div class="grid" data-sort data-max="3" data-genre="tuto">
+    <a class="card bb" data-game="bb" data-genre="tuto" data-created="2026-12-04" data-updated="2026-12-08" href="brass-birmingham/">
       <div class="banner"><h3><span class="fr">Brass Birmingham</span><span class="en">Brass: Birmingham</span></h3></div>
       <div class="body">
         <p class="fr">Apprenez le jeu pas à pas en bâtissant votre réseau dans les Midlands : vos deux premières Manches montrées, des mini-jeux pour acheminer le charbon et vendre votre production, des quiz sur la carte. Avec aide-mémoire.</p>
         <p class="en">Learn the game step by step as you build your network across the Midlands: your first two rounds shown, mini-games to consume coal and sell your goods, quizzes on the map. Includes a reference sheet.</p>
-        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li>FR · EN</li></ul>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-bb">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-    <a class="card si" data-game="si" data-created="2026-12-03" data-updated="2026-12-03" href="spirit-island/">
+    <a class="card si" data-game="si" data-genre="tuto" data-created="2026-12-03" data-updated="2026-12-03" href="spirit-island/">
       <div class="banner"><h3><span class="fr">Spirit Island</span><span class="en">Spirit Island</span></h3></div>
       <div class="body">
         <p class="fr">Apprenez le jeu pas à pas en incarnant la Rivière : un tour complet montré, des exercices sur le plateau de l'île, des quiz et une épreuve finale. Avec aide-mémoire et aide de jeu A5 recto verso.</p>
         <p class="en">Learn the game step by step playing the River: a full turn shown, exercises on the island board, quizzes and a final test. Includes a reference sheet and a double-sided A5 game aid.</p>
-        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li>FR · EN</li></ul>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-si">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-    <a class="card nr" data-game="nr" data-created="2026-11-25" data-updated="2026-11-25" href="nemesis/">
+    <a class="card nr" data-game="nr" data-genre="tuto" data-created="2026-11-25" data-updated="2026-11-25" href="nemesis/">
       <div class="banner"><h3>Nemesis: Retaliation</h3></div>
       <div class="body">
-        <p class="fr">Apprenez chaque point de règle avec des simulateurs (sac Intrus, jet de bruit, tir, rafale, risque d'éclosion), des mini-jeux et des quiz. Avec aide-mémoire et toutes les salles du complexe.</p>
-        <p class="en">Learn every rule with simulators (Intruder bag, Noise roll, shooting, Burst fire, hatching risk), mini-games and quizzes. Includes a reference sheet and every Room of the complex.</p>
-        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li class="fr">Salles</li><li class="en">Rooms</li><li>FR · EN</li></ul>
+        <p class="fr">Apprenez chaque point de règle avec des simulateurs (sac Intrus, jet de bruit, tir, rafale, risque d'éclosion), des mini-jeux et des quiz. Avec aide-mémoire.</p>
+        <p class="en">Learn every rule with simulators (Intruder bag, Noise roll, shooting, Burst fire, hatching risk), mini-games and quizzes. Includes a reference sheet.</p>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-nr">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-    <a class="card pr" data-game="pr" data-created="2026-11-23" data-updated="2026-12-01" href="puerto-rico/">
+    <a class="card pr" data-game="pr" data-genre="tuto" data-created="2026-11-23" data-updated="2026-12-01" href="puerto-rico/">
       <div class="banner"><h3>Puerto Rico 1897</h3></div>
       <div class="body">
         <p class="fr">Apprenez chaque point de règle avec des simulateurs (chargement des navires, Maison de commerce, coûts de construction), des mini-jeux et des quiz. Avec aide-mémoire des bâtiments.</p>
         <p class="en">Learn every rule with simulators (ship loading, Trading House, building costs), mini-games and quizzes. Includes a building reference.</p>
-        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li>FR · EN</li></ul>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-pr">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-
-    <a class="card mk" data-game="mk" data-created="2026-11-22" data-updated="2026-12-01" href="mage-knight/">
+    <a class="card mk" data-game="mk" data-genre="tuto" data-created="2026-11-22" data-updated="2026-12-01" href="mage-knight/">
       <div class="banner"><h3>Mage Knight</h3></div>
       <div class="body">
-        <p class="fr">Apprenez le jeu pas à pas avec des mini-jeux et des quiz, puis jouez avec le compagnon : outils de combat, Fantôme en solo, scénarios, score et carnet de campagne.</p>
-        <p class="en">Learn the game step by step with mini-games and quizzes, then play with the companion: combat tools, solo Dummy player, scenarios, scoring and campaign log.</p>
-        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Compagnon solo</li><li class="en">Solo companion</li><li class="fr">Module de quêtes</li><li class="en">Quest module</li><li>FR · EN</li></ul>
+        <p class="fr">Apprenez le jeu pas à pas avec des mini-jeux et des quiz, entraînez-vous sur un plateau simulé, puis expliquez-le à votre table. Avec aide-mémoire.</p>
+        <p class="en">Learn the game step by step with mini-games and quizzes, practise on a simulated board, then teach it at your table. Includes a rules reference.</p>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-mk">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-
-    <a class="card imp" data-game="imp" data-created="2026-11-16" data-updated="2026-12-02" href="imperium/">
+    <a class="card imp" data-game="imp" data-genre="tuto" data-created="2026-11-16" data-updated="2026-12-02" href="imperium/">
       <div class="banner"><h3><span class="fr">Imperium Antique</span><span class="en">Imperium: Classics</span></h3></div>
       <div class="body">
-        <p class="fr">Un tutoriel en six étapes avec un tour guidé, puis le mode solo : l'appli gère entièrement la C.I.V. et raconte chacun de ses tours. Avec aide-mémoire, campagne et historique.</p>
-        <p class="en">A six-step tutorial with a guided turn, then solo mode: the app fully runs the Bot and narrates each of its turns. Includes a rules reference, campaign mode and game history.</p>
-        <ul class="tags"><li class="fr">Tutoriel</li><li class="en">Tutorial</li><li class="fr">Automa solo</li><li class="en">Solo bot</li><li class="fr">Aide-mémoire</li><li class="en">Reference</li><li>FR · EN</li></ul>
+        <p class="fr">Un tutoriel avec un tour guidé et des situations à résoudre, pour apprendre le jeu puis l'expliquer à votre table. Avec aide-mémoire.</p>
+        <p class="en">A tutorial with a guided turn and situations to solve, to learn the game and then teach it at your table. Includes a rules reference.</p>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-imp">Open</span></span><span class="date"></span></div>
       </div>
     </a>
+    <p class="empty" data-empty hidden><span class="fr">Rien ne correspond à votre recherche.</span><span class="en">Nothing matches your search.</span></p>
+  </div>
+  </section>
 
-    <a class="card ae" data-game="ae" data-created="2026-11-14" data-updated="2026-11-25" href="aeons-end/">
+  <section data-bloc="outil">
+  <div class="sec-head">
+    <h2><span class="fr">Outils</span><span class="en">Tools</span></h2>
+    <p class="sec-sub"><span class="fr">Pour vos parties, à garder ouverts sur la table</span><span class="en">For your games, to keep open at the table</span></p>
+  </div>
+  <div class="grid" data-sort data-genre="outil">
+    <a class="card mk" data-game="mk" data-genre="outil" data-created="2026-11-22" data-updated="2026-12-01" href="mage-knight/#compagnon">
+      <div class="banner"><h3>Mage Knight</h3></div>
+      <div class="body">
+        <p class="fr">Le compagnon de partie : le Fantôme en solo, les scénarios, votre carnet de campagne, et les calculateurs de combat et de score final.</p>
+        <p class="en">The game companion: the solo Dummy player, scenarios, your campaign log, and the combat and final score calculators.</p>
+        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-mk">Open</span></span><span class="date"></span></div>
+      </div>
+    </a>
+    <a class="card imp" data-game="imp" data-genre="outil" data-created="2026-11-16" data-updated="2026-12-02" href="imperium/#solo">
+      <div class="banner"><h3><span class="fr">Imperium Antique</span><span class="en">Imperium: Classics</span></h3></div>
+      <div class="body">
+        <p class="fr">Le mode solo : l'appli gère entièrement la C.I.V. et raconte chacun de ses tours. Avec campagne et historique des parties.</p>
+        <p class="en">Solo mode: the app fully runs the Bot and narrates each of its turns. Includes campaign mode and game history.</p>
+        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-imp">Open</span></span><span class="date"></span></div>
+      </div>
+    </a>
+    <a class="card nr" data-game="nr" data-genre="outil" data-created="2026-11-25" data-updated="2026-11-25" href="nemesis/#onglet-salles">
+      <div class="banner"><h3>Nemesis: Retaliation</h3></div>
+      <div class="body">
+        <p class="fr">Toutes les salles du complexe, avec leur effet, à consulter pendant la partie.</p>
+        <p class="en">Every Room of the complex, with its effect, to look up during the game.</p>
+        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-nr">Open</span></span><span class="date"></span></div>
+      </div>
+    </a>
+    <a class="card ae" data-game="ae" data-genre="outil" data-created="2026-11-14" data-updated="2026-11-25" href="aeons-end/">
       <div class="banner"><h3>Aeon's End</h3></div>
       <div class="body">
         <p class="fr">Générez un marché pour chaque combat (optimisé, original ou aléatoire) avec toute la gamme : 28 boîtes et 383 cartes. Notez victoires et défaites, et suivez vos expéditions.</p>
         <p class="en">Generate a market for every fight (optimised, combo-seeking or random) across the whole range: 28 boxes and 383 cards. Log wins and losses, and track your expeditions.</p>
-        <ul class="tags"><li class="fr">Générateur de marché</li><li class="en">Market generator</li><li class="fr">Journal</li><li class="en">Game log</li><li class="fr">Expéditions</li><li class="en">Expeditions</li><li>FR · EN</li></ul>
         <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-ae">Open</span></span><span class="date"></span></div>
       </div>
     </a>
-    <p class="empty" data-empty hidden><span class="fr">Aucune appli ne correspond à votre recherche.</span><span class="en">No app matches your search.</span></p>
   </div>
+  </section>
 
+  <section data-bloc="guide">
+  <div class="sec-head">
+    <h2><span class="fr">Guides de stratégie</span><span class="en">Strategy guides</span></h2>
+    <p class="sec-sub"><span class="fr">Pour aller plus loin, une fois les règles acquises</span><span class="en">To go further, once you know the rules</span></p>
+  </div>
+  <div class="grid" data-sort data-genre="guide">
+    <a class="card an" data-game="an" data-genre="guide" data-created="2026-12-11" data-updated="2026-12-11" href="ark-nova/">
+      <div class="banner"><h3><span class="fr">Ark Nova</span><span class="en">Ark Nova</span></h3></div>
+      <div class="body">
+        <p class="fr">Un guide de stratégie qui recoupe les meilleures analyses de joueurs : la course, le premier projet, quelles actions améliorer, les plateaux et comment fermer la partie.</p>
+        <p class="en">A strategy guide that cross-checks the best player analyses: the race, your first project, which actions to upgrade, the maps and how to close the game.</p>
+        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-an">Open</span></span><span class="date"></span></div>
+      </div>
+    </a>
+    <a class="card pp" data-game="pp" data-genre="guide" data-created="2026-12-10" data-updated="2026-12-10" href="pax-pamir/">
+      <div class="banner"><h3><span class="fr">Pax Pamir</span><span class="en">Pax Pamir</span></h3></div>
+      <div class="body">
+        <p class="fr">Un guide de stratégie : les questions à vous poser à chaque tour, les cartes à surveiller, les trois coalitions et les six régions.</p>
+        <p class="en">A strategy guide: the questions to ask every turn, the cards to watch, the three coalitions and the six regions.</p>
+        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-pp">Open</span></span><span class="date"></span></div>
+      </div>
+    </a>
+    <a class="card ts" data-game="ts" data-genre="guide" data-created="2026-12-10" data-updated="2026-12-10" href="twilight-struggle/">
+      <div class="banner"><h3><span class="fr">Twilight Struggle</span><span class="en">Twilight Struggle</span></h3></div>
+      <div class="body">
+        <p class="fr">Un guide de stratégie générale : placement de départ, tour 1, course à l'espace, fin de tour, et un calculateur de réalignement.</p>
+        <p class="en">A general strategy guide: opening setup, turn 1, Space Race, end of turn, and a realignment odds calculator.</p>
+        <div class="foot"><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-ts">Open</span></span><span class="date"></span></div>
+      </div>
+    </a>
+  </div>
+  </section>
+
+  <section data-bloc="fiche">
   <div class="sec-head" id="fiches">
     <h2><span class="une"><span class="fr">Fiches à la une</span><span class="en">Featured printables</span></span><span class="tout"><span class="fr">Fiches</span><span class="en">Printables</span></span></h2>
     <p class="sec-sub"><span class="une"><span class="fr">Les 3 dernières parues, à imprimer et garder près du plateau</span><span class="en">The 3 latest, to print and keep by the board</span></span><span class="tout jeu"><span class="fr">Toutes les fiches pour ce jeu, à imprimer et garder près du plateau</span><span class="en">All the printables for this game, to print and keep by the board</span></span></p>
   </div>
 
   <!-- Pour ajouter une fiche : déposer le PDF dans le dossier « fiches », copier ce bloc <article> et l'adapter (dates comprises). -->
-  <div class="pdfs" data-sort>
+  <div class="pdfs" data-sort data-max="3">
     <article class="pdf bb" data-game="bb" data-created="2026-12-07" data-updated="2026-12-07">
       <div>
         <h3><span class="fr">Brass Birmingham · Aide de jeu</span><span class="en">Brass Birmingham · Game aid</span></h3>
@@ -475,6 +506,7 @@ footer p{margin:0 0 6px}
     </article>
     <p class="empty" data-empty hidden><span class="fr">Pas encore de fiche pour cette recherche.</span><span class="en">No printable matches your search yet.</span></p>
   </div>
+  </section>
 
   <!--actu--><!--/actu-->
 
@@ -583,12 +615,15 @@ footer p{margin:0 0 6px}
   function apply(){
     var terms=norm(q.value).split(/\s+/).filter(Boolean);
     items.forEach(function(it){ it.el.hidden=!((game==="all"||it.el.dataset.game===game)&&terms.every(function(t){return it.text.indexOf(t)>-1})) });
-    /* sans filtre ni recherche : seulement les 3 premières de chaque section */
-    if(game==="all"&&!terms.length) document.querySelectorAll("[data-sort]").forEach(function(box){
-      [].slice.call(box.querySelectorAll("[data-created]")).slice(3).forEach(function(e){ e.hidden=true });
+    /* sans filtre ni recherche : seulement les 3 premières des tutoriels et des fiches (data-max) ; outils et guides en entier */
+    if(game==="all"&&!terms.length) document.querySelectorAll("[data-sort][data-max]").forEach(function(box){
+      [].slice.call(box.querySelectorAll("[data-created]")).slice(+box.dataset.max).forEach(function(e){ e.hidden=true });
     });
     body.classList.toggle("filtre",game!=="all"||terms.length>0); body.classList.toggle("parjeu",game!=="all");
     document.querySelectorAll("[data-empty]").forEach(function(m){ m.hidden=[].some.call(m.parentNode.querySelectorAll("[data-game]"),function(e){return !e.hidden}) });
+    /* filtre ou recherche : une section sans résultat disparaît ; si plus rien ne reste, seule la première reste, avec son message */
+    var blocs=[].slice.call(document.querySelectorAll("[data-bloc]")), vus=blocs.map(function(bl){ return [].some.call(bl.querySelectorAll("[data-game]"),function(e){return !e.hidden}) }), aucun=!vus.some(Boolean);
+    blocs.forEach(function(bl,i){ bl.hidden=(game!=="all"||terms.length>0)&&!vus[i]&&!(aucun&&i===0) });
     try{ var u=new URL(location.href); game==="all"?u.searchParams.delete("jeu"):u.searchParams.set("jeu",game); history.replaceState(null,"",u) }catch(e){}
   }
   function setGame(g){ game=g; sel.value=g; apply() }

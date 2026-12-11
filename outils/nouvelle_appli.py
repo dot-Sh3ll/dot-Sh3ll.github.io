@@ -78,8 +78,7 @@ def main():
         "nom": {"fr": nom, "en": nom_en},
         "texte": {"fr": f"Apprenez {nom} pas à pas avec un tutoriel interactif, puis gardez l'aide-mémoire sous la main.",
                   "en": f"Learn {nom_en} step by step with an interactive tutorial, then keep the reference sheet at hand."},
-        "tags": [{"fr": "Tutoriel", "en": "Tutorial"}, {"fr": "Aide-mémoire", "en": "Reference"}],
-        "langues": "FR · EN",
+        "genre": "tuto",
         "nouveau_jeu": {"chip": nom, "recherche": nom.lower(), "accent": couleur, "c1": foncer(couleur, .45), "c2": foncer(couleur, .12)},
     }
     open(os.path.join(src, "carte.json"), "w", encoding="utf-8").write(json.dumps(carte, ensure_ascii=False, indent=1) + "\n")

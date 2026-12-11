@@ -2242,8 +2242,10 @@ const applyTh=()=>{if(th==='auto')document.documentElement.removeAttribute('data
 $('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%3];LS.set('nemr-theme',th);applyTh()};applyTh();
 aide();salles();
 /* au chargement, on ne rouvre jamais un raccourci « Vous avez déjà joué à ce jeu ? » (reprise, mini-quiz) resté ouvert à la dernière visite : on reprend à la première étape non terminée du parcours (demande de Paul, 02/12/2026) ; une adresse #reprise ou #avant-de-jouer l'ouvre toujours */
+/* #onglet-salles ouvre l'onglet Salles (lien « Outils » de l'accueil, 11/12/2026) ; #salles reste l'ancienne adresse de l'étape « Utiliser une salle » */
+const OS=location.hash==='#onglet-salles';
 const h=ALIAS[location.hash.slice(1)]||location.hash.slice(1),dep=CH.find(c=>c.id===ST.cur);show(CH.some(c=>c.id===h)?h:dep&&dep.libre?(CH.find(c=>!c.hp&&!ST.done[c.id])||CH[0]).id:ST.cur,false);
-if(!CH.some(c=>c.id===h))tab(LS.get('nemr-tab','learn'));
+if(OS)tab('salles');else if(!CH.some(c=>c.id===h))tab(LS.get('nemr-tab','learn'));
 /* ---------- recherche dans le tutoriel (commun/recherche.js) : le texte de chaque chapitre, tel que show() l'affiche ---------- */
 window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),entier:'.rcard',ignorer:'.lrmp-inter',
  chapitres:()=>CH.map((c,i)=>({id:c.id,n:i+1,partie:c.part,titre:c.t,html:`<p>${c.lead}</p><ol>${c.rules.map(x=>`<li>${x}</li>`).join('')}</ol>${(c.pieges||[]).map(x=>`<p><b>${PARC.ui.br}.</b> ${x[1]}</p>`).join('')}${typeof FIG!=='undefined'&&FIG[c.fig||c.id]?`<figure><figcaption>${FIG[c.fig||c.id].cap}</figcaption></figure>`:''}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.faq&&c.faq.length?`<h3>Précisions</h3><ul>${c.faq.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.html||''}${/id="salles-ch"/.test(c.html||'')?SALLES.filter(x=>x.s!=='?').map(roomCard).join(''):''}`})),

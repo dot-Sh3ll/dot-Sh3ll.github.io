@@ -11,22 +11,12 @@
   "fr": "Apprenez le jeu pas à pas en incarnant la Rivière : un tour complet montré, des exercices sur le plateau de l'île, des quiz et une épreuve finale. Avec aide-mémoire et aide de jeu A5 recto verso.",
   "en": "Learn the game step by step playing the River: a full turn shown, exercises on the island board, quizzes and a final test. Includes a reference sheet and a double-sided A5 game aid."
  },
- "tags": [
-  {
-   "fr": "Tutoriel",
-   "en": "Tutorial"
-  },
-  {
-   "fr": "Aide-mémoire",
-   "en": "Reference"
-  }
- ],
- "langues": "FR · EN",
  "nouveau_jeu": {
   "chip": "Spirit Island",
   "recherche": "spirit island",
   "accent": "#3fc9b0",
   "c1": "#1c5a4f",
   "c2": "#071815"
- }
+ },
+ "genre": "tuto"
 }
