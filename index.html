@@ -201,24 +201,30 @@ body:not(.parjeu) [data-vue],body.parjeu [data-bloc="tuto"],body.parjeu [data-bl
 .pile-f .pile-b i+i+i{transform:rotate(-1.5deg);background:linear-gradient(#8792a6,#8792a6) 12px 15px/50px 5px no-repeat,repeating-linear-gradient(transparent 0 9px,#ddd7c6 9px 10px) 12px 32px/78px 86px no-repeat,#fffdf6}
 
 /* --- qui suis-je, avis, pied --- */
-.about{padding-top:64px}
-.bas::after{content:"";display:block;clear:both}
-.me-txt::after{content:"";display:block;clear:both}
-.me-pic{float:left;display:block;position:relative;width:112px;height:112px;margin:24px 30px 10px 10px}
-.me-pic::before{content:"";position:absolute;inset:-7px;border:2px solid var(--gold);border-radius:62% 38% 55% 45% / 42% 60% 40% 58%;transform:rotate(-11deg);opacity:.75;pointer-events:none}
-.me-pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:44% 56% 40% 60% / 58% 42% 58% 42%;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.sec-head h2,.about h3{margin:0;font-family:var(--cond);font-weight:700;font-size:clamp(32px,3.8vw,44px);line-height:1.05}
-.about p{margin:12px 0 0;max-width:64ch;text-wrap:pretty}
-.feedback{padding-top:64px}
-@media (min-width:980px){.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:start}.bas .fb{max-width:none}}
-.sec-head{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;padding-bottom:20px}
-.sec-sub{margin:0;color:var(--doux)}
-.fb{max-width:780px;background:var(--papier);color:var(--noir);padding:24px;display:flex;flex-direction:column;gap:16px}
+/* carnet ouvert posé sur une planche (choix de Paul, 11/12/2026) : page de gauche Qui suis-je, page de droite le formulaire */
+.bas{position:relative;margin-top:72px;padding:0 0 26px}
+.bas::before{content:"";position:absolute;left:-18px;right:-18px;bottom:0;height:46px;background:var(--chant);border-top:10px solid var(--bois);box-shadow:0 7px 0 rgba(0,0,0,.28);z-index:0}
+.about,.feedback{position:relative;z-index:1;padding:40px 40px 34px;background:var(--papier);color:var(--noir)}
+.about{border-radius:6px 0 0 6px;background:linear-gradient(90deg,var(--papier) 88%,#e2dccb);box-shadow:-6px 10px 22px -12px rgba(0,0,0,.7)}
+.feedback{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#e2dccb,var(--papier) 9%);box-shadow:6px 10px 22px -12px rgba(0,0,0,.7)}
+.me-txt{display:grid;grid-template-columns:134px 1fr;gap:6px 24px;align-items:start}
+.me-txt h3{grid-column:1/-1;margin-bottom:14px}
+.me-pic{grid-row:2/4;position:relative;display:block;width:134px;margin:8px 0 0;padding:9px 9px 30px;background:#fffdf6;box-shadow:0 12px 20px -12px rgba(0,0,0,.7);transform:rotate(-3deg)}
+.me-pic img{display:block;width:116px;height:116px;object-fit:cover}
+.me-pic::before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(255,190,4,.78);transform:rotate(4deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.me-sign{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 19px/1 "Caveat",cursive;color:var(--noir)}
+.sec-head h2,.about h3{margin:0;font-family:var(--cond);font-weight:700;font-size:36px;line-height:1.05;color:var(--noir)}
+.about p{margin:0;max-width:64ch;font-size:16.5px;color:#22302c;text-wrap:pretty}
+@media (min-width:980px){.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;align-items:stretch}}
+.sec-head{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;padding-bottom:16px}
+.sec-sub{margin:0;color:#3b4a45;font:700 22px/1 "Caveat",cursive}
+.fb{background:none;color:var(--noir);padding:0;display:flex;flex-direction:column;gap:16px}
 .fb-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.fb label{display:flex;flex-direction:column;gap:6px;font-weight:600}
-.fb label small{font-weight:400;color:#3b4a45;font-size:15px}
-.fb select,.fb textarea,.fb input{font:inherit;font-weight:400;color:var(--noir);background:#fff;border:2px solid var(--mur);border-radius:4px;padding:11px 13px;width:100%}
+.fb label{display:flex;flex-direction:column;gap:6px;font-family:var(--cond);font-weight:700;font-size:19px}
+.fb label small{font-family:var(--body);font-weight:400;color:#3b4a45;font-size:14.5px}
+.fb select,.fb textarea,.fb input{font:400 17px/1.4 var(--body);color:var(--noir);background:#fffdf6;border:1.5px solid #cfc7b2;border-radius:3px;padding:11px 13px;width:100%}
 .fb textarea{resize:vertical;min-height:110px}
+.fb select:hover,.fb textarea:hover,.fb input:hover{border-color:#a99f86}
 .fb select:focus,.fb textarea:focus,.fb input:focus{outline:2px solid var(--gold);outline-offset:2px}
 .fb [aria-invalid="true"]{border-color:#a3301f}
 .fb-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -259,8 +265,13 @@ footer a{color:var(--gold)}
   .pdf:has(.fi.pays){flex-basis:100%}
   .no{left:3%;right:3%;bottom:9%;padding:9px 9px 8px 10px}.no-t{font-size:20px}.no-f,.no-l{font-size:16px}.no-l{white-space:normal}
   .rayon-f.ouvert,.rayon-f.tout{row-gap:16px}
-  .me-pic{width:92px;height:92px;margin:18px 22px 8px 8px}
-  .fb-row{grid-template-columns:1fr}.fb{padding:16px}
+  .bas{margin-top:56px}.bas::before{left:0;right:0}
+  .about,.feedback{padding:28px 20px 26px;border-radius:6px;background:var(--papier)}
+  .about{margin-bottom:14px}
+  .me-txt{grid-template-columns:104px 1fr;gap:6px 18px}
+  .me-pic{width:104px;padding:7px 7px 24px}.me-pic img{width:90px;height:90px}.me-sign{font-size:16px}
+  .sec-head h2,.about h3{font-size:30px}
+  .fb-row{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /*jeux*/
@@ -807,7 +818,7 @@ footer a{color:var(--gold)}
     <div class="me">
       <div class="me-txt">
       <h3><span class="fr">Qui suis-je ?</span><span class="en">Who am I?</span></h3>
-      <picture class="me-pic"><source srcset="img/paul.webp" type="image/webp"><img src="img/paul.jpg" alt="Paul" width="112" height="112" loading="lazy" decoding="async"></picture>
+      <span class="me-pic"><picture><source srcset="img/paul.webp" type="image/webp"><img src="img/paul.jpg" alt="Paul" width="112" height="112" loading="lazy" decoding="async"></picture><span class="me-sign" aria-hidden="true">Paul</span></span>
       <p class="fr">Je m'appelle Paul. Pendant des années, j'ai été responsable UX design : je rendais des logiciels métier plus intuitifs et, quand ils ne pouvaient pas être modifiés, je concevais des tutoriels pour aider à les prendre en main. Aujourd'hui, j'ai créé une association de jeux de société à Strasbourg et j'investis mon temps libre dans tout ce qui touche au jeu de société. Ici, je partage avec vous les tutoriels et les outils que j'aurais aimé avoir quand j'ai appris à jouer à ces jeux.</p>
       <p class="en">My name is Paul. For years I was a UX design lead: I made business software more intuitive and, when it couldn't be changed, I designed tutorials to help people get to grips with it. Today I've founded a board game club in Strasbourg, France, and I spend my free time on everything to do with board games. Here I share with you the tutorials and tools I wish I'd had when I learned to play these games.</p>
       </div>
