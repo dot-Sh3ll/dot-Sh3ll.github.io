@@ -96,7 +96,7 @@ elif "mage-knight" in path:
 """
 elif "aeons-end" in path:
     extra = """<style id="sitehead-css-ae">
-main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+body:not(.livre) main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
 </style>
 """
 s = re.sub(r'<style id="sitehead-css-(imp|mk|ae)">.*?</style>\n?', '', s, flags=re.S)
@@ -106,7 +106,7 @@ s = re.sub(r"(<body[^>]*>)\n?", lambda m: m.group(1) + "\n" + bar, s, count=1)
 # Direction « L'étagère » (11/12/2026) : les applis converties reçoivent la classe « livre » sur <body> (styles : section
 # « livre » de commun/composants.css) et, dans leur couverture (.apphead), le retour à l'étagère et leur genre.
 LIVRE = {"brass-birmingham": "tuto", "spirit-island": "tuto", "nemesis": "tuto", "puerto-rico": "tuto",
-         "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide"}
+         "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil"}
 GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide de stratégie", "outil": "Outils", "retour": "Retour à l'étagère"},
           "en": {"tuto": "Tutorial", "guide": "Strategy guide", "outil": "Tools", "retour": "Back to the shelf"}}
 dossier = os.path.basename(os.path.dirname(os.path.abspath(path)))

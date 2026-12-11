@@ -35,17 +35,18 @@
 <link rel="preload" href="../commun/polices/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--/polices-->
 <style>
-:root{--app-accent:var(--gold);--app-accent-ink:#17130a;--app-piste:var(--surface);--app-onglet:var(--muted);
+:root{--app-accent:var(--gold);--app-accent-ink:#000;--app-piste:var(--surface);--app-onglet:var(--muted);
   /* Layout : une colonne centrée ; la question du mode en haut, le marché en 3 rangées (gemmes / reliques / sorts). Un seul univers visuel, sombre, assumé. */
   color-scheme: dark;
-  --bg:#15131f;
-  --surface:#211e31;
-  --surface-2:#2b2740;
-  --line:#3b3655;
-  --ink:#eee8da;
-  --muted:#a59fb8;
-  --gold:#e3c170;
-  --gem:#c495f5;
+  --couv-f:#2a1c47;--couv-t:#d6b8fb;
+  --bg:#0d2420;
+  --surface:#173831;
+  --surface-2:#1f4740;
+  --line:#2f4d45;
+  --ink:#f2efe6;
+  --muted:#b7c5be;
+  --gold:#ffbe04;
+  --gem:#c9a3f7;
   --relic:#6cc3d2;
   --spell:#f2a45c;
   --display:"Marcellus", "Iowan Old Style", Georgia, serif;
@@ -270,13 +271,58 @@ footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padd
 [hidden]{display:none!important}
 @media (max-width:720px){.modes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.mode{transition:none}.mode:hover{transform:none}}
+
+/* direction « L'étagère » (11/12/2026) : le livre ouvert, le marché posé en cartes sur le tapis */
+body.livre{background-image:none}
+body.livre .apphead .title{max-width:none;margin:0;color:inherit;font-family:var(--display);font-size:30px;font-weight:400}
+body.livre main{gap:26px}
+body.livre main{max-width:var(--site-w);width:calc(100% - 2 * var(--site-pad));margin:0 auto;padding:30px 28px 50px;background:var(--bg);box-shadow:5px 5px 0 -1px var(--tr1),9px 9px 0 -2px var(--tr2)}
+body.livre .vue-t h1{font-size:clamp(30px,4.2vw,42px);line-height:1.05}
+body.livre .vue-t p{margin:8px 0 0;color:var(--muted);max-width:64ch}
+body.livre .etape-t{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:0}
+body.livre .etape-t span{display:block;font-size:17px;color:var(--gold);text-transform:none;letter-spacing:0}
+body.livre select,body.livre input[type=text],body.livre input[type=date]{background:var(--papier);color:#14211e;border:0;border-radius:4px;min-height:44px}
+body.livre .fld>span{text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--muted)}
+body.livre .dist span{border:1.5px solid rgba(242,239,230,.38);border-radius:4px;background:none;font-weight:600}
+body.livre .dist input:checked+span,body.livre .dist input:checked+span i{background:var(--papier);border-color:var(--papier);color:#14211e}
+body.livre .mode{background:none;border:1.5px solid rgba(242,239,230,.38);border-radius:6px}
+body.livre .mode:hover{background:rgba(242,239,230,.06);border-color:var(--gold);transform:none}
+body.livre .mode[aria-pressed="true"]{background:var(--papier);border-color:var(--papier);color:#14211e}
+body.livre .mode[aria-pressed="true"] .d{color:#46544f}
+body.livre .mode[aria-pressed="true"] .k{color:#7a5a00}
+body.livre .mode .k{font-family:var(--cond);font-size:16px;letter-spacing:0;text-transform:none}
+body.livre .btn{border-radius:4px}
+body.livre .btn.primary{background:var(--gold);border-color:var(--gold);color:#000;font-weight:700}
+body.livre .btn.primary:disabled{background:none;border-color:var(--line);color:var(--muted)}
+body.livre .note{border:0;border-left:4px solid var(--gold);border-radius:0}
+body.livre .group h3{align-self:flex-start;position:relative;padding:9px 14px 8px 18px;background:var(--papier);color:#14211e;font-family:var(--cond);font-weight:700;font-size:21px;transform:rotate(-1.2deg);box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}
+body.livre .group h3::before{position:absolute;left:0;top:0;bottom:0;width:6px;height:auto;transform:none;background:var(--ban)}
+body.livre .group h3 small{color:#46544f}
+body.livre .g-Gem{--ban:#7a4fc4} body.livre .g-Relic{--ban:#1d7f88} body.livre .g-Spell{--ban:#b8571a}
+body.livre .card{padding:0 0 12px;gap:0;background:#fffdf6;color:#14211e;border:0;border-radius:8px;overflow:hidden;box-shadow:0 10px 16px -10px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.08)}
+body.livre .card.key{box-shadow:0 0 0 3px var(--gold),0 10px 16px -10px rgba(0,0,0,.7)}
+body.livre .card .top{padding:10px 12px;background:var(--ban);color:#fff;align-items:center}
+body.livre .card .cost{border:0;background:#fff;color:var(--ban);font-family:var(--cond);font-size:19px}
+body.livre .card .en{color:rgba(255,255,255,.8)}
+body.livre .card .fx{padding:10px 12px 0;color:#14211e}
+body.livre .card .fx b{color:var(--ban)}
+body.livre .card .fx .or{color:#6b6556}
+body.livre .card .foot{padding:10px 12px 0}
+body.livre .card .chip{background:#ebe5d4;border:0;color:#46544f;border-radius:3px;font-weight:600}
+body.livre .card .chip.role{background:var(--gold);color:#000}
+body.livre .card .swap{color:#46544f}
+body.livre .card.free{background:none;border:2px dashed rgba(242,239,230,.4);box-shadow:none;padding:0}
+body.livre .card.free .addbtn{color:var(--muted)}
+body.livre .card.free .addbtn b{color:var(--ink)}
+body.livre .card.free .plus{border-color:rgba(242,239,230,.55);color:var(--papier)}
+@media (max-width:640px){body.livre main{padding:22px 16px 40px;box-shadow:none}}
 </style>
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=a5ac3528">
+<link rel="stylesheet" href="../commun/composants.css?v=45c07682">
 <!--/commun-->
 <style id="sitehead-css-ae">
-main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+body:not(.livre) main{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
 </style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -300,9 +346,19 @@ main>header h1{padding-right:48px}
 .lrmp-theme:hover{border-color:var(--gold)}
 .lrmp-theme:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 :root[data-theme="light"]{color-scheme:light;--app-accent-ink:#ffffff;
-  --bg:#f3f0f7; --surface:#ffffff; --surface-2:#ece7f4; --line:#d4cce2; --ink:#221d33; --muted:#5d5672;
-  --gold:#85600f; --gem:#7440b8; --relic:#17707f; --spell:#a24e0c}
-:root[data-theme="light"] body{background-image:radial-gradient(900px 420px at 50% -120px,#ddd0f5 0%,transparent 70%)}
+  --bg:#f2efe6; --surface:#fffdf6; --surface-2:#e8e2d1; --line:#d6cfbd; --ink:#14211e; --muted:#46544f;
+  --gold:#7a5a00; --gem:#6a3fb0; --relic:#17707f; --spell:#a24e0c}
+:root[data-theme="light"] body:not(.livre){background-image:radial-gradient(900px 420px at 50% -120px,#ddd0f5 0%,transparent 70%)}
+:root[data-theme="light"] body.livre select,:root[data-theme="light"] body.livre input[type=text],:root[data-theme="light"] body.livre input[type=date]{box-shadow:inset 0 0 0 1px var(--line);background:#fffdf6}
+:root[data-theme="light"] body.livre .dist span,:root[data-theme="light"] body.livre .mode{border-color:#b9ae95}
+:root[data-theme="light"] body.livre .dist input:checked+span,:root[data-theme="light"] body.livre .mode[aria-pressed="true"]{background:#173831;border-color:#173831;color:#f2efe6}
+:root[data-theme="light"] body.livre .mode[aria-pressed="true"] .d{color:#c9d4cd}
+:root[data-theme="light"] body.livre .mode[aria-pressed="true"] .k{color:#ffbe04}
+:root[data-theme="light"] body.livre .btn.primary{color:#000;background:#ffbe04;border-color:#ffbe04}
+:root[data-theme="light"] body.livre .group h3{background:#173831;color:#f2efe6}
+:root[data-theme="light"] body.livre .group h3 small{color:#c9d4cd}
+:root[data-theme="light"] body.livre .card.free{border-color:#b9ae95}
+:root[data-theme="light"] body.livre .card.free .plus{border-color:#b9ae95;color:#46544f}
 :root[data-theme="light"] .hunt .chip.done,:root[data-theme="light"] .btn.primary{color:#fff}
 :root[data-theme="light"] .btn.win-b{border-color:#5f9a6a;color:#2b6b39}
 :root[data-theme="light"] .btn.loss-b{border-color:#c4847d;color:#a3362b}
@@ -320,7 +376,7 @@ main>header h1{padding-right:48px}
 <script>try{if(localStorage.getItem("ae-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
 </head>
-<body>
+<body class="livre">
 <header class="sitehead">
 <div class="sh-in">
 <a class="sh-brand" href="../" aria-label="Back to the game aids home page"><img class="sh-logo" src="../img/logo/logo.svg" alt="" width="62" height="62"></a>
@@ -336,19 +392,19 @@ main>header h1{padding-right:48px}
 
 
 
+<header class="apphead"><div class="in">
+<a class="lrmp-retour" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back to the shelf</a><span class="lrmp-genre">Tools</span>
+  <p class="title">Aeon's End</p><button type="button" class="lrmp-theme" id="lrmp-theme" aria-label="Change theme (light / dark)"><span aria-hidden="true">◐</span></button>
+  <nav class="lrmp-onglets" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-gen" aria-selected="true">New market</button>
+    <button type="button" role="tab" id="tab-exp" aria-selected="false">Expedition</button>
+    <button type="button" role="tab" id="tab-wins" aria-selected="false">Log <span class="n" id="nwins"></span></button>
+  </nav>
+</div></header>
+
 <main>
-<header>
-  <h1><span>Aeon's End</span> Market</h1><button type="button" class="lrmp-theme" id="lrmp-theme" aria-label="Change theme (light / dark)"><span aria-hidden="true">◐</span></button>
-  <p>Nine piles of gems, relics and spells drawn from the boxes you own. Pick the split and the market type before each fight.</p>
-</header>
-
-<nav class="lrmp-onglets" role="tablist" aria-label="Sections">
-  <button type="button" role="tab" id="tab-gen" aria-selected="true">New market</button>
-  <button type="button" role="tab" id="tab-exp" aria-selected="false">Expedition</button>
-  <button type="button" role="tab" id="tab-wins" aria-selected="false">Log <span class="n" id="nwins"></span></button>
-</nav>
-
 <div class="view" id="view-gen">
+<div class="vue-t"><h1>New market</h1><p>Nine piles of gems, relics and spells drawn from the boxes you own. Pick the split and the market type before each fight.</p></div>
 <section class="ask" id="ask">
   <div class="etape">
   <h3 class="etape-t"><span>Step 1</span> Choose your nemesis and mages</h3>
@@ -467,6 +523,7 @@ main>header h1{padding-right:48px}
   Unofficial tool. Card effects are summarised: when in doubt, the card is right. Power ratings for cards from the newer boxes are estimated automatically. Power ratings and nemesis and mage profiles are a personal assessment. Expedition mode follows a summary of The New Age rules. Card, mage and nemesis data: <a href="https://github.com/on3iro/aeons-end-randomizer" target="_blank" rel="noopener">aeons-end-randomizer</a> © 2019 Theo Salzmann, MIT licence.
 </footer>
 </main>
+
 
 <script>
 /* Stockage local du journal (remplace la base de données de Claude hors de claude.ai).
