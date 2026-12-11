@@ -92,12 +92,22 @@ def compter_jeux(s):
         f'<option value="all" data-fr="Tous les jeux ({n})" data-en="All games ({n})">Tous les jeux ({n})</option>', s[i:j], count=1) + s[j:]
 
 
+def trier_menu(s):
+    """menu « Tous les jeux » de l'accueil par ordre alphabétique (demande de Paul, 11/12/2026) ; « Tous les jeux » reste en tête"""
+    i = s.index('id="jeu"'); i = s.index("\n", i) + 1; j = s.index("      </select>", i)
+    lignes = [l for l in s[i:j].split("\n") if l.strip()]
+    tete = [l for l in lignes if 'value="all"' in l]
+    reste = sorted((l for l in lignes if 'value="all"' not in l), key=lambda l: re.sub(r"<[^>]+>", "", l).strip().casefold())
+    return s[:i] + "\n".join(tete + reste) + "\n" + s[j:]
+
+
 def new_game(s, jeu, g):
     if f'<option value="{jeu}">' in s:
         return s
     s = s.replace("\n.pr{--accent", f"\n.{jeu}{{--accent:{g['accent']};--c1:{g['c1']};--c2:{g['c2']}}}\n.pr{{--accent", 1)
     i = s.index('</option>\n      </select>', s.index('id="jeu"'))  # menu « Tous les jeux » de l'accueil
     s = s[:i + 9] + f'\n        <option value="{jeu}">{g["chip"]}</option>' + s[i + 9:]
+    s = trier_menu(s)
     s = s.replace('var NAMES={', f'var NAMES={{{jeu}:"{g["recherche"]}",', 1)
     s = compter_jeux(s)
     # formulaire d'avis : le nouveau jeu va à la fin du menu (« Le site en général » et « Une idée pour un autre jeu » restent en tête, choix de Paul du 09/12/2026)
