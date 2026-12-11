@@ -854,3 +854,9 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   Guides : plus de nom du jeu ni de genre en tête du sommaire (déjà sur la couverture).
   Accueil : la pile d'une étagère de genre (« Voir les n autres jeux / fiches ») choisit la catégorie dans le menu (`?cat=`) au lieu d'ouvrir l'étagère ; avec une catégorie choisie, plus de pile.
   Maquette de la refonte des outils d'Aeon's End : planches « Outils-aeons-end » et « …-telephone » du Design des applis (sections en intercalaires, marché posé en cartes sur le tapis, étiquettes Gemmes / Reliques / Sorts), en attente de l'avis de Paul.
+- **Aeon's End et « Expliquer le jeu » dans la nouvelle direction (11/12/2026, 16 h, maquettes validées par Paul)** :
+  Aeon's End : `"aeons-end": "outil"` dans `LIVRE` ; couverture (`.apphead`) écrite dans `contenu/<langue>/interface.html`, avant `<main>` ; tout sur le tapis (sombre par défaut, papier en option dans `themes/ae.css`) ;
+  cartes du marché crème à bandeau de couleur, étiquettes de rangée (bloc « direction » en fin du `<style>` de `outils/aeons-end/page.html`). Paul a retiré la phrase « Avant chaque combat » de la maquette.
+  « Expliquer le jeu » : `outils/site/partage/expliquer.js` dessine autrement quand `body.livre` (`dessinerLivre()`) : progression en cartes distribuées, la phrase à dire sur une fiche bristol (« À dire à la table »),
+  ce que la table voit en cartes crème sur le tapis, « Ce qu'il faut retenir » (`big1`) sur une planche de bois, le rappel en post-it **collé sous la fiche, ruban crème** (Paul : le scotch vert sur le tapis vert ne marche pas),
+  « Pour plus tard » en fiches avec le moment écrit à la main en rouge, bouton « Suivant : <écran suivant> ». Styles en fin de `partage/expliquer.css`. Imperium et Mage Knight gardent l'ancien rendu.

@@ -271,9 +271,83 @@ ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;widt
 .lrmp-ex-boite:fullscreen .ex-stage>*{zoom:var(--ex-z,1)}
 .lrmp-ex-boite:fullscreen .ex-stage{min-height:min(84vh,calc(100vh - 2vh - 2vh - 64px))}
 .lrmp-ex-boite:fullscreen .ex-nav{margin-top:10px}
+
+/* ---- direction « L'étagère » (body.livre, 11/12/2026) : on raconte à la table ---- */
+body.livre .lrmp-ex{--xs:#173831;--xk:#0d2420;--xl:rgba(242,239,230,.17);--xi:#f2efe6;--xm:#c9d4cd;--xa:#ffbe04;--xai:#000}
+body.livre .lrmp-ex-tete{max-width:none}
+body.livre .lrmp-ex-tete h1{color:var(--ink);font-size:clamp(30px,4vw,40px)}
+body.livre .lrmp-ex-tete p{color:var(--muted)}
+body.livre .lrmp-ex-tete .lrmp-ex-duree{margin-top:8px;font:700 24px/1 var(--main);color:var(--accent);transform:rotate(-1.2deg);transform-origin:left}
+body.livre .lrmp-ex-boite{max-width:none}
+body.livre .lrmp-ex-boite:fullscreen{background:#173831;padding:3vh 4vw}
+body.livre .ex-stage.ex-livre{min-height:0;padding:22px 26px 26px;background:#173831;color:#f2efe6;border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13);overflow:visible}
+body.livre .lrmp-ex-boite:fullscreen .ex-stage.ex-livre{box-shadow:none;padding:0;font-size:1.08em}
+body.livre .ex-stage.ex-livre::before{display:none}
+body.livre .ex-main{display:flex;align-items:flex-end;gap:5px;flex-wrap:wrap;min-height:42px}
+body.livre .ex-main i{display:block;width:24px;height:34px;border-radius:3px;background:rgba(242,239,230,.16);box-shadow:inset 0 0 0 1px rgba(242,239,230,.25)}
+body.livre .ex-main i.vu{background:#f2efe6}
+body.livre .ex-main i.on{width:28px;height:40px;background:#ffbe04;transform:translateY(-3px) rotate(-3deg);box-shadow:0 6px 8px -4px rgba(0,0,0,.6)}
+body.livre .ex-main i.fin{border-radius:3px 12px 3px 3px}
+body.livre .ex-livre .ex-num{margin-top:8px;font:700 18px/1.1 var(--cond);letter-spacing:0;text-transform:none;color:#ffbe04}
+body.livre .ex-livre h2{margin:6px 0 0;color:#f2efe6;font-size:clamp(28px,3.6vw,40px);line-height:1.08}
+body.livre .ex-grille{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:start;margin-top:22px}
+body.livre .ex-dire{position:relative;padding:18px 22px 20px;background:#fffdf6;color:#14211e;border-radius:3px;transform:rotate(-.5deg);box-shadow:0 16px 24px -16px rgba(0,0,0,.75);
+  background-image:linear-gradient(#fffdf6 33px,#e7a1a1 33px,#e7a1a1 35px,transparent 35px),repeating-linear-gradient(transparent 0 27px,#dbe5ee 27px 28px);background-position:0 0,0 35px}
+body.livre .ex-dl{margin:0;height:35px;padding-top:2px;font:700 23px/1 var(--main);color:#a3301f}
+body.livre .ex-livre .ex-cite{margin:6px 0 0;max-width:none;font:italic 17px/28px Georgia,"Times New Roman",serif;color:#14211e}
+body.livre .ex-lab{margin:0 0 10px;font:700 23px/1 var(--main);color:#ffbe04}
+body.livre .ex-livre .ex-corps{margin-top:0;font-size:17px;line-height:1.45;color:#f2efe6}
+body.livre .ex-livre>.ex-corps{margin-top:20px}
+body.livre .ex-livre .ex-corps h3{margin:0 0 4px;font:700 21px/1.1 var(--cond);color:#14211e}
+body.livre .ex-livre .ex-corps :is(.duo,.trio,.quad){gap:12px;margin:0 0 12px}
+body.livre .ex-voit .ex-corps :is(.duo,.trio,.quad){grid-template-columns:minmax(0,1fr)}
+body.livre .ex-livre .ex-corps :is(.duo,.trio,.quad)>div,body.livre .ex-livre .ex-corps ol.steps li,body.livre .ex-livre .ex-corps .flow>div{background:#f2efe6;color:#2b3633;border:0;border-radius:6px;box-shadow:0 10px 14px -10px rgba(0,0,0,.7)}
+body.livre .ex-livre .ex-corps :is(.duo,.trio,.quad)>div p{font-size:16px;color:#2b3633}
+body.livre .ex-livre .ex-corps .flow>div small{color:#46544f}
+body.livre .ex-livre .ex-corps .flow>span{color:#ffbe04}
+body.livre .ex-livre .ex-corps ol.steps li::before{background:#173831;color:#ffbe04}
+body.livre .ex-livre .ex-corps .ex-cadre{border:2px dashed rgba(242,239,230,.45);border-radius:6px;padding:12px 16px 4px}
+body.livre .ex-livre .ex-corps .ex-cadre h4{font:700 20px/1.1 var(--cond);letter-spacing:0;text-transform:none;color:#f2efe6}
+body.livre .ex-livre .ex-corps .ex-cadre p{color:#c9d4cd}
+body.livre .ex-livre .ex-corps .big1{max-width:none;margin:16px 0 4px;padding:14px 18px;background:#b98f5c;border-top:8px solid #dcbd92;color:#24170a;font-weight:600;font-size:17.5px;box-shadow:0 7px 0 rgba(0,0,0,.3)}
+body.livre .ex-livre .ex-corps .tags li{background:#f2efe6;color:#14211e}
+body.livre .ex-livre .ex-corps .tags b{color:#7a5a00}
+body.livre .ex-livre .ex-corps .hl{outline-color:#ffbe04}
+/* le rappel : un post-it collé sous la fiche, retenu par un ruban de papier crème */
+body.livre .ex-postit{position:relative;margin:-6px 10px 0 22px;padding:22px 20px 14px;background:#ffbe04;color:#14211e;transform:rotate(1deg);box-shadow:0 14px 22px -14px rgba(0,0,0,.7)}
+body.livre .ex-livre>.ex-postit{max-width:560px;margin:30px auto 0}
+body.livre .ex-postit::before{content:"";position:absolute;top:-11px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,253,246,.88);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+body.livre .ex-postit b{display:block;font:700 20px/1.1 var(--cond)}
+body.livre .ex-postit p{margin:4px 0 0;font-size:16.5px;line-height:1.4;font-weight:500}
+/* aide-mémoire et « Pour plus tard » */
+body.livre .ex-livre .ex-ref>div{background:#f2efe6;color:#14211e;border-radius:6px}
+body.livre .ex-livre .ex-ref h3{color:#14211e}
+body.livre .ex-p .ex-corps>.big1{background:none;border:0;box-shadow:none;padding:0;margin:6px 0 4px;color:#c9d4cd;font-weight:400}
+body.livre .ex-livre .ex-plus{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+body.livre .ex-livre .ex-plus li{display:block;padding:14px 16px 16px;background:#fffdf6;color:#14211e;border-radius:3px;box-shadow:0 12px 18px -12px rgba(0,0,0,.75);transform:rotate(-.6deg)}
+body.livre .ex-livre .ex-plus li:nth-child(2n){transform:rotate(.5deg)}
+body.livre .ex-livre .ex-plus b{display:block;font:700 19px/1.15 var(--cond)}
+body.livre .ex-livre .ex-plus span{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed #cfc6b0;font:700 20px/1.1 var(--main);color:#a3301f}
+/* boutons */
+body.livre .lrmp-ex .ex-nav{margin-top:18px}
+body.livre .lrmp-ex .ex-nav button{min-height:50px;border-radius:4px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:none;color:var(--ink)}
+body.livre .lrmp-ex .ex-nav button.pri{background:#ffbe04;border-color:#ffbe04;color:#000;font-weight:700}
+body.livre .lrmp-ex-boite:fullscreen .ex-nav button{color:#f2efe6;border-color:rgba(242,239,230,.4)}
+body.livre .lrmp-ex-boite:fullscreen .ex-nav button.pri{color:#000}
+body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
+@media (max-width:760px){
+  body.livre .ex-grille{grid-template-columns:minmax(0,1fr);gap:20px}
+  body.livre .ex-stage.ex-livre{padding:16px 14px 20px}
+  body.livre .ex-main i{width:17px;height:25px}body.livre .ex-main i.on{width:21px;height:30px}
+  body.livre .lrmp-ex .ex-nav button.pri{order:-1;flex:1 1 100%}
+}
 /*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#3fc9b0; --accent-ink:#06201b; --terra:#e9a26c; --terra-soft:#36261a; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --tj:#4f9455; --tm:#83868f; --ts:#c79d4a; --tw:#6fb5bf; --oc:#2f65a0; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=45c07682">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -286,10 +360,6 @@ body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;b
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=45c07682">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -368,7 +438,27 @@ window.lrmpExpliquer=function(boite,D){
     if(i===N)return {num:u.aide,titre:u.aideTitre,cite:'',corps:`<div class="ex-ref">${D.aide}</div>`};
     return {num:u.plus,titre:u.plusTitre,cite:'',
       corps:`<p class="big1">${u.plusIntro}</p><ul class="ex-plus">${D.plus.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`}}
+  /* Direction « L'étagère » (body.livre, 11/12/2026) : on raconte à la table. La phrase à dire sur une fiche bristol,
+     ce que la table voit en cartes sur le tapis, le rappel en post-it collé sous la fiche, la progression en cartes distribuées. */
+  const LIVRE=document.body.classList.contains('livre'),
+    LL={fr:{dire:'À dire à la table',voit:'Ce que la table voit',suiv:'Suivant : '},en:{dire:'Say it at the table',voit:'What the table sees',suiv:'Next: '}}[lg==='fr'?'fr':'en'];
+  function titreDe(k){return k<N?D.ecrans[k].t:k===N?u.aideTitre:u.plusTitre}
+  function dessinerLivre(){
+    const fin=i===T-1,e=i<N?D.ecrans[i]:null,c=contenu();
+    const main=`<div class="ex-main" aria-hidden="true">${Array.from({length:T},(_,k)=>`<i class="${k===i?'on':k<i?'vu':''}${k>=N?' fin':''}"></i>`).join('')}</div><div class="ex-num">${c.num}</div>`;
+    const piege=e&&e.piege?`<aside class="ex-postit"><b>${e.pl||u.piege}</b><p>${e.piege}</p></aside>`:'';
+    const corps=e?e.html:c.corps;
+    const milieu=e&&e.dire?`<div class="ex-grille"><div class="ex-gauche"><div class="ex-dire"><p class="ex-dl">${u.direLab||LL.dire}</p><p class="ex-cite">${e.dire}</p></div>${piege}</div>
+      <div class="ex-voit"><p class="ex-lab">${u.voitLab||LL.voit}</p><div class="ex-corps">${corps}</div></div></div>`:`<div class="ex-corps">${corps}</div>${piege}`;
+    boite.innerHTML=`<div class="ex-stage ex-livre${i===N+1?' ex-p':''}${i===N?' ex-a':''}">${main}<h2>${c.titre}</h2>${milieu}</div>
+      <div class="ex-nav"><button type="button" data-x="prec" aria-keyshortcuts="ArrowLeft" ${i?'':'disabled'}>← ${u.precedent}</button>${fin?'':`<button type="button" class="pri" data-x="suiv" aria-keyshortcuts="ArrowRight">${LL.suiv}${titreDe(i+1)} →</button>`}
+      ${document.fullscreenEnabled?`<button type="button" data-x="fs">${u.pleinEcran}</button>`:''}${astuce}</div>`;
+    const b=k=>boite.querySelector(`[data-x="${k}"]`);
+    b('prec').onclick=()=>aller(i-1);if(b('suiv'))b('suiv').onclick=()=>aller(i+1);
+    ajuster();
+    if(b('fs'))b('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():boite.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
   function dessiner(){
+    if(LIVRE)return dessinerLivre();
     const c=contenu(),fin=i===T-1;
     boite.innerHTML=`<div class="ex-stage">
       <div class="ex-num">${c.num}</div><h2>${c.titre}</h2>${c.cite?`<p class="ex-cite">${c.cite}</p>`:''}<div class="ex-corps">${c.corps}</div>
