@@ -1,31 +1,31 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 12 h)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 17 h 10)
 
-À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent le guide Ark Nova et les retouches de l'accueil du 11/12/2026).
+À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent la nouvelle direction « L'étagère » dans les dix applis).
 Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
 
-## État au 11/12/2026, midi : guide Ark Nova en ligne et annoncé, plus rien de prévu
+## État au 11/12/2026, 17 h : les dix applis dans la nouvelle direction, rien en cours
 
-- **Guide de stratégie Ark Nova en ligne (FR, EN)** : 7 chapitres, 15 étapes, quiz de mi-parcours (fin du chapitre 3, 5 questions) et quiz final (8 questions).
-  Synthèse de cinq posts de joueurs (BGG et Reddit) et de l'expérience de Paul ; crédits en bas de page comme Nemesis (texte de Paul). Police Bitter, vert émeraude, code `an`.
-  Noms français tirés du fichier de cartes VF de Paul (`Ark_Nova_Mondes_marins_cartes_stats_FR.ods`, non versé au dépôt). Plan : Claude Doc https://claude.ai/artifact/TvWbL7QFyo3r7BK6ZUNKxr
-  (il annonce 18 étapes, la version en ligne en a 15 : chapitre 5 réduit à une étape « Maîtriser la pause », 3.2 fondu dans 3.1, 4.3 dans 2.2, 6.1 dans 6.2).
-- **Moteur des guides** (Twilight Struggle, Pax Pamir, Ark Nova, copié dans les trois `page.html`) : accepte désormais plusieurs quiz (`quiz:"clé"` sur une étape,
-  `GUIDE.quizzes`) ; seul le quiz final (étape `quiz`) ouvre l'encart de fin.
-- **Accueil** : accroche « Apprenez à jouer *en jouant*. » (tutoriels + guides de stratégie), menu « Tous les jeux » par ordre alphabétique, « Quoi de neuf » sans dates
-  (entrée Ark Nova en tête), plus de date d'ajout sous les cartes (seulement « Mis à jour le … »).
-- **Publications BGG et Reddit d'Ark Nova** rédigées (avec un paragraphe « Why a website and not one big post here? ») : Paul les a postées. Il répond lui-même aux commentaires ;
-  une réponse lui a été proposée le 11/12 pour un commentaire qui relevait l'usage de l'IA (réponse : l'IA aide à construire le site, la stratégie vient de ses parties et des joueurs crédités).
+- **Direction « L'étagère » dans les dix applis** (tutoriels, guides, outils d'Aeon's End), validée par Paul : couverture du livre, papier, tapis, post-its, planches.
+  Mécanique : `LIVRE` de `chrome.py`, `outils/site/livre.py`, section `body.livre` de `commun/composants.css`. Imperium, Mage Knight et Aeon's End convertis le 11/12 :
+  couverture `.apphead` dans leurs sources, thème Clair / Sombre écrit en toutes lettres sur le bouton (script `theme-libelle` de `chrome.py`).
+- **« Expliquer le jeu »** redessiné (fiche « À dire à la table », cartes sur le tapis, post-it à ruban crème, « Pour plus tard » en fiches) : `partage/expliquer.js` (`dessinerLivre()`) et `expliquer.css`.
+- **Encart de fin** (tutoriels et guides) en marque-page avec coupon à découper (`.lrmp-mp`, `commun/soutien.js`) ; aucune ligne ne finit sur un signe ou un mot seul.
+- **Scotch adaptatif** : vert sur le papier, crème sur fond sombre (`--scotch`, classe `lrmp-fond-sombre` sur `<html>`).
+- **Couleurs** : audit `python3 outils/site/contraste.py` (onglets, deux thèmes, écrans d'« Expliquer ») ; tous les parcours relus étape par étape, rien sous le seuil.
+- **Plus de « Retour à l'étagère » / « Back to the shelf »** (couverture et pied) : le logo ramène à l'accueil.
+- Accueil : piles « Voir les n autres » qui filtrent par catégorie (`?cat=`), autocollant « Mis à jour » sans date. Guide Ark Nova : « Deux écoles » en feuilles côte à côte.
+- Publication Ark Nova : mention « Who is this guide for? » rédigée pour Paul (il la poste lui-même).
 
-## Nouvelle direction dans les applis (11/12/2026, soir) : sept applis converties, trois à faire
+## Reste à faire (rien n'est demandé ; à proposer seulement si Paul cherche quoi faire)
 
-- Validée par Paul sur maquette (https://claude.ai/artifact/Jn1cyrscBeRsADy6FXB1Es) et poussée : Brass Birmingham, Spirit Island, Nemesis, Puerto Rico, Ark Nova, Twilight Struggle, Pax Pamir.
-  Mécanique et recette : `CLAUDE.md`, « Applis dans la direction « L'étagère » » (`LIVRE` de `chrome.py`, `outils/site/livre.py`, section `body.livre` de `commun/composants.css`).
-- **À faire : Imperium, Mage Knight, Aeon's End.** Leurs pages ont un en-tête et un thème propres (`theme.py`, palettes `outils/site/themes/<code>.css`) : il faut d'abord leur donner
-  `.apphead .in` + `.title` + `.lrmp-onglets` (ou adapter la section `body.livre`), puis poser le compagnon de Mage Knight, le solo d'Imperium et les outils d'Aeon's End sur le tapis,
-  avec les sous-onglets en étiquettes sur une planche de bois (planche « Outils » de la maquette). Livre Outils : `LIVRE[...]="outil"` (Aeon's End).
-- Questions posées à Paul, sans réponse : texte courant en Barlow ou police de chaque appli (gardée pour l'instant) ; Mage Knight et Aeon's End sombres (tapis) par défaut ?
-- Demandes de Paul du même soir, faites : post-it « Bon réflexe » centré, tasse d'origine gardée dans la barre, autocollant « Mis à jour » sans date sur les couvertures de l'accueil.
+1. **Contrastes non couverts par l'audit** (Paul : « pas grave pour l'instant ») : simulateurs et mini-jeux en cours de partie, états remplis d'Aeon's End, solo d'Imperium après le départ.
+   Le bouton « Annuler » désactivé du compagnon de Mage Knight est pâle exprès.
+2. **Vers le 24/12/2026** : relire les clics GoatCounter d'achat (`clic-achat-sommaire-…`, `-fin-…`, `-epreuve-…`, `-fin-guide-…`) et proposer l'emplacement à garder ; relire la couverture Search Console.
+3. **Anciennes fiches au gabarit** : Mage Knight FR (PDF d'images, 4 Mo), Imperium (bleu au lieu du corail), Puerto Rico (polices). À lui demander avant.
+4. **Prochain jeu** : pas encore choisi (« À venir » : « Le prochain jeu est en cours de réflexion. »). Recette d'un tutoriel : `CLAUDE.md`, « Ajouter un jeu » ; d'un guide : plus bas.
+5. Petits points restés sans réponse (à ne relancer que s'il revient sur le jeu) : Brass « parfois deux » industries par case, coûts du tour montré, voisinages du plan ;
+   Spirit Island, deux simplifications du mini-jeu 5.6 ; Spirit Island en vrai français le jour d'une boîte VF (9 photos listées dans `CLAUDE.md`).
 
 ## Points ouverts (11/12/2026)
 
@@ -114,19 +114,6 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
   `?app=` = lien « Signaler un problème » du pied (formulaire), `?jeu=` = accueil filtré : canonique vers l'accueil, voulu ; `aeons-end/de.html` : redirection voulue ;
   PDF et `aeons-end/en.html` : « détectée, non indexée », normal pour un domaine d'une semaine. Conseil donné : « Demander une indexation » de `/en/`,
   `imperium/en.html` et `puerto-rico/en.html` (« explorée, non indexée » au 1er décembre). À revoir dans deux ou trois semaines.
-
-## Ensuite
-
-1. **Brass Birmingham**, prochain jeu (Paul a la boîte). Lui demander le livret de règles VF et des photos du matériel ; puis plan du tutoriel
-   dans un Claude Doc, à faire valider avant de construire (procédure « Ajouter un jeu » de `CLAUDE.md`, modèle de plan : celui de Spirit Island).
-   Les exercices de fin de chapitre : **demander à Paul** s'il veut des quiz de décisions dessinées (comme Spirit Island) ou des mini-jeux (comme 5.6),
-   au lieu de supposer ; il a retiré le mini-jeu du chapitre 2 mais demandé celui du 5.6.
-2. **Durée d'« Expliquer le jeu » de Spirit Island** (`ex_duree`) : quand Paul aura fini sa relecture et donné la durée.
-3. **Tri des 20 schémas restants** (interactif ou fixe) : liste avec une recommandation pour chacun, à soumettre à Paul.
-4. **Anciennes fiches au gabarit** : Mage Knight FR (PDF d'images, 4 Mo), Imperium (bleu au lieu du corail), Puerto Rico (polices).
-5. **Vers le 24/12/2026** : relire les clics GoatCounter d'achat (`clic-achat-sommaire-…`, `-fin-…`, `-epreuve-…`) et proposer l'emplacement à garder ;
-   relire aussi la couverture Search Console.
-6. Spirit Island en vrai français le jour d'une boîte VF : 9 photos listées dans `CLAUDE.md`.
 
 ## Brass Birmingham (04/12/2026)
 
