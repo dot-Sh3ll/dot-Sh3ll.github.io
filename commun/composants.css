@@ -535,3 +535,27 @@ body.livre .app-tuto .mkd-carte .e{padding:0 10px;color:#4b4a42}
 body.livre .app-tuto .mkd-carte .e b{color:#14211e}
 body.livre .app-tuto .mkd-carte .b{padding:0 10px}
 body.livre .app-tuto .mkd-carte.nouv{background:transparent;color:inherit;box-shadow:none;border:1.5px dashed color-mix(in srgb,currentColor 40%,transparent);padding:12px;opacity:.85}
+
+/* ===== le nom de la carte dans son bandeau de couleur (demande de Paul, 11/12/2026, 19 h) ===== */
+body.livre .cj{border-top-width:36px;padding-top:9px}
+body.livre .cj>.cj-n{order:-1;display:flex;align-items:center;min-height:36px;margin:-45px 0 2px;color:#14211e;line-height:1.05}
+body.livre .ca{border-top-width:32px;padding:7px 8px 6px}
+body.livre .ca>b{order:-1;display:flex;align-items:center;min-height:32px;margin:-39px 0 3px;color:#14211e;line-height:1.05;font-size:15.5px}
+body.livre .cj.x{border-top-width:36px}
+body.livre .cj.x>.cj-n{color:#5f5b4f;text-shadow:none}
+/* bandeaux foncés (contraste du blanc au-dessus de 4,5:1) : nom en blanc */
+body.livre :is(.cj.k-muted,.cj.lent,.cj.rapide)>.cj-n,body:has(#tab-solo).livre .cj:not([class*="k-"])>.cj-n,body.livre .ca:not(.ind):not(.l-or):not(.l-tq)>b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* Mage Knight, mini-jeux et S'entraîner : cartes crème, nom dans le bandeau */
+body.livre .app-tuto .card{background:#fffdf6;color:#14211e;border:0;border-radius:8px;box-shadow:0 9px 15px -10px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.09);--muted:#5f5b4f;--ink:#14211e;--line:#ddd5c1}
+body.livre .app-tuto .card .band{height:36px}
+body.livre .app-tuto .card .band.mc-w{background:#e4dfcf}
+body.livre .app-tuto .card .in{padding:9px 10px 10px}
+body.livre .app-tuto .card .cname{display:flex;align-items:center;gap:6px;min-height:36px;margin:-45px 0 0;font:700 18px/1.05 var(--cond);letter-spacing:.01em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+body.livre .app-tuto .card:has(.band.mc-w) .cname{color:#14211e;text-shadow:none}
+body.livre .app-tuto .card .cname small{font:600 12px var(--cond);opacity:.85}
+body.livre .app-tuto .card .eff{color:#14211e}
+body.livre .app-tuto .card .eff i{font:700 12.5px var(--cond);letter-spacing:.06em;color:#5f5b4f}
+body.livre .app-tuto .card.wound .in{color:#5f5b4f}
+body.livre .app-tuto .card .btns button{background:transparent;color:#14211e;border:1.5px solid #cfc7b2;border-radius:6px;box-shadow:none}
+body.livre .app-tuto .card .btns button:hover:not(:disabled){border-color:#14211e;background:#f4efe2}
+body.livre .app-tuto .card .btns button:disabled{opacity:.45}
