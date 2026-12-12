@@ -8,7 +8,7 @@ outils/site/accueil/catalogue.json (jeux, livres, fiches).
 puis python3 outils/site/seo.py (accueil /en/, cache, métadonnées des PDF).
 
 Ce que le script écrit dans index.html (ne jamais écrire ces blocs à la main) :
-  <!--etageres-->…<!--/etageres-->   les trois étagères de livres (Tutoriels, Outils, Guides de stratégie) et l'étagère des fiches
+  <!--etageres-->…<!--/etageres-->   les trois étagères de livres (Tutoriels, Outils, Guides stratégiques) et l'étagère des fiches
   /*jeux*/…/*/jeux*/                  couleurs et police de chaque jeu (classes .livre.<code>)
   /*NAMES*/…/*/NAMES*/                mots de recherche de chaque jeu (script de l'accueil)
 Un livre = un jeu et un genre (tuto, outil, guide). Un jeu qui a un tutoriel et des outils a deux livres ; le livre Outils
@@ -21,12 +21,12 @@ R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..
 CAT = os.path.join(R, "outils", "site", "accueil", "catalogue.json")
 INDEX = os.path.join(R, "index.html")
 GENRES = ("tuto", "outil", "guide")
-GENRE = {"tuto": ("Tutoriel", "Tutorial"), "outil": ("Outils", "Tools"), "guide": ("Guide de stratégie", "Strategy guide")}
+GENRE = {"tuto": ("Tutoriel", "Tutorial"), "outil": ("Outils", "Tools"), "guide": ("Guide stratégique", "Strategy guide")}
 TRANCHE = {"tuto": ("Tutoriel", "Tutorial"), "outil": ("Outils", "Tools"), "guide": ("Guide", "Guide")}
 ETAGERES = {
     "tuto": (("Tutoriels", "Tutorials"), ("Pour apprendre les règles en les jouant", "To learn the rules by playing them")),
     "outil": (("Outils", "Tools"), ("Pour vos parties, à garder ouverts sur la table", "For your games, to keep open at the table")),
-    "guide": (("Guides de stratégie", "Strategy guides"), ("Pour aller plus loin, une fois les règles acquises", "To go further, once you know the rules")),
+    "guide": (("Guides stratégiques", "Strategy guides"), ("Pour aller plus loin, une fois les règles acquises", "To go further, once you know the rules")),
 }
 BAS = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>'
 

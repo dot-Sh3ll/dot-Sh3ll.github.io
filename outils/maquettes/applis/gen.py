@@ -1,4 +1,4 @@
-# Maquette « Les applis dans la nouvelle DA » : tutoriel, guide de stratégie et outils, d'après l'accueil « L'étagère ».
+# Maquette « Les applis dans la nouvelle DA » : tutoriel, guide stratégique et outils, d'après l'accueil « L'étagère ».
 # Principe : on a sorti le livre de l'étagère. La couverture du jeu coiffe la page, les onglets sont des intercalaires,
 # on lit sur le papier, on joue sur le tapis vert, on retient sur un post-it jaune.
 import os, sys, json, re
@@ -461,7 +461,7 @@ def guide():
              '<u>The ultimate indisputable Ark Nova map tier list</u>, par montu, <u>How to be OK at Ark Nova</u>, par TheLand, <u>My Ark Nova lessons</u>, par victorbr, '
              '<u>I analysed 10,000 games of Ark Nova</u>, par Runedk93.</p>'
              '</article>') % pips(1, 4)
-    return racine("an", haut() + '<main class="livre">' + couv("an", "Guide de stratégie")
+    return racine("an", haut() + '<main class="livre">' + couv("an", "Guide stratégique")
                   + '<div class="page">' + sommaire_an() + etape + "</div></main>" + pied())
 
 
@@ -533,7 +533,7 @@ def pieces():
         '<div><p class="g" style="font-family:var(--cond);font-weight:700">Repères</p><p class="l">Barlow Condensed, pour le sommaire, les intercalaires et les étiquettes.</p></div>'
         '<div><p class="g" style="font-family:var(--main);font-weight:700;color:var(--gold);font-size:46px">Mots à la main</p><p class="l">Caveat, pour les encouragements et les notes.</p></div>'
         '</div></div>' % (ico(COCHE, 22, 3),
-                          mini("bb", "Tutoriel", ONG_BB), mini("an", "Guide de stratégie", ()),
+                          mini("bb", "Tutoriel", ONG_BB), mini("an", "Guide stratégique", ()),
                           mini("mk", "Outils", ("Apprendre", "S'entraîner", "Expliquer le jeu", "Compagnon de partie", "Aide-mémoire"), 3),
                           mini("nr", "Tutoriel", ("Apprendre", "Expliquer le jeu", "Salles", "Aide-mémoire")),
                           mini("pr", "Tutoriel", ONG_BB),
@@ -545,7 +545,7 @@ PLANCHES = [
     ("Tutoriel", "Tutoriel, une étape (Brass Birmingham)", tutoriel, 1280),
     ("Tutoriel-telephone", "Tutoriel, téléphone", tutoriel_tel, 390),
     ("Tutoriel-sombre", "Tutoriel, thème sombre", tutoriel_nuit, 1280),
-    ("Guide", "Guide de stratégie (Ark Nova)", guide, 1280),
+    ("Guide", "Guide stratégique (Ark Nova)", guide, 1280),
     ("Outils", "Outils (Mage Knight, compagnon de partie)", outils, 1280),
 ]
 
@@ -557,7 +557,7 @@ if __name__ == "__main__":
     # canevas : les pièces à gauche, puis tutoriel (ordinateur, téléphone, sombre), puis guide et outils
     boards, order, notes, x = {}, [], {}, 0
     groupes = [("Le principe", ["Main"]), ("Tutoriel", ["Tutoriel", "Tutoriel-telephone", "Tutoriel-sombre"]),
-               ("Guide de stratégie", ["Guide"]), ("Outils", ["Outils"])]
+               ("Guide stratégique", ["Guide"]), ("Outils", ["Outils"])]
     larg = {n: w for n, _, _, w in PLANCHES}
     titres = {n: t for n, t, _, _ in PLANCHES}
     for i, (g, noms) in enumerate(groupes):

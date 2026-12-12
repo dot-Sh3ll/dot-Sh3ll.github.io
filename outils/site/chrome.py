@@ -120,7 +120,7 @@ s = re.sub(r"(<body[^>]*>)\n?", lambda m: m.group(1) + "\n" + bar, s, count=1)
 # « livre » de commun/composants.css) et, dans leur couverture (.apphead), leur genre.
 LIVRE = {"brass-birmingham": "tuto", "spirit-island": "tuto", "nemesis": "tuto", "puerto-rico": "tuto",
          "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil", "imperium": "tuto", "mage-knight": "tuto"}
-GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide de stratégie", "outil": "Outils"},
+GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide stratégique", "outil": "Outils"},
           "en": {"tuto": "Tutorial", "guide": "Strategy guide", "outil": "Tools"}}
 dossier = os.path.basename(os.path.dirname(os.path.abspath(path)))
 s = re.sub(r'(?:<a class="lrmp-retour".*?</a>)?<span class="lrmp-genre">.*?</span>\n?', '', s, flags=re.S)

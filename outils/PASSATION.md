@@ -20,12 +20,12 @@ Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu
 - 11/12/2026, 17 h 30 : accueil, « Qui suis-je ? » et formulaire en carnet ouvert ; aide-mémoire des six tutoriels dans la nouvelle direction (post-it, tour sur le tapis, fiche bristol). Détail dans `CLAUDE.md`.
 - Publication Ark Nova : mention « Who is this guide for? » rédigée pour Paul (il la poste lui-même).
 
-## Chantier abandonné le 11/12/2026, 19 h 25 : le guide de stratégie de Brass Birmingham
+## Chantier abandonné le 11/12/2026, 19 h 25 : le guide stratégique de Brass Birmingham
 
 **Abandonné par Paul avant toute construction (« il y a déjà un guide qui a été fait, imbattable ») : ne plus le proposer.** Rien n'a été créé. La recette ci-dessous reste valable pour le guide d'un jeu qui a déjà son tutoriel.
 
 **Rien n'est commencé.** Brass Birmingham a déjà son tutoriel (`brass-birmingham/`, code `bb`, cuivre `#e0893a`, Playfair Display, thème sombre par défaut).
-Le guide est **un second livre du même jeu** sur l'étagère « Guides de stratégie », comme Ark Nova, Twilight Struggle et Pax Pamir.
+Le guide est **un second livre du même jeu** sur l'étagère « Guides stratégiques », comme Ark Nova, Twilight Struggle et Pax Pamir.
 
 ### À demander à Paul avant d'écrire (ne rien construire sans ses réponses)
 
@@ -72,9 +72,9 @@ avec une majuscule. Pas de statistiques non vérifiables (Paul a retiré « Ce q
 ## Points ouverts (11/12/2026)
 
 - **Paul a abandonné le 11/12/2026, 16 h 53 (« tout ça tu peux oublier »), ne plus les proposer** : fiche A5 de Twilight Struggle, vérifications du guide Ark Nova (plateaux, cartes, crédit du post Reddit), questions de Twilight Struggle (orthographe, placement à 9), « East India Company » de Pax Pamir, accord « 1 bonnes réponses », tri des 20 schémas interactifs, noms français de Spirit Island, « À venir », texte de la publication Brass.
-- **Abandonné le 11/12/2026, 19 h 25** : le guide de stratégie de Brass Birmingham (un guide existant suffit, selon Paul).
+- **Abandonné le 11/12/2026, 19 h 25** : le guide stratégique de Brass Birmingham (un guide existant suffit, selon Paul).
 
-## Recette des guides de stratégie (suivie pour Ark Nova)
+## Recette des guides stratégiques (suivie pour Ark Nova)
 
 - Même forme que les guides Twilight Struggle et Pax Pamir (en ligne depuis le 10/12/2026, réorganisés le 11/12) : **pas de tutoriel ni d'aide-mémoire**, un sommaire
   à gauche (chapitres repliables, étapes numérotées, ✓ des étapes lues, « Étapes lues : n sur t »), Précédent / Étape suivante, **un quiz final** (et, si Paul le veut, un quiz de mi-parcours comme Ark Nova) (dernier chapitre,
@@ -87,7 +87,7 @@ avec une majuscule. Pas de statistiques non vérifiables (Paul a retiré « Ce q
      dans le CSS (accent, `--bleu` = couleur seconde), sans le bloc du calculateur si Ark Nova n'en a pas (`GUIDE.calc` absent : la page s'en passe).
      **Le moteur est copié dans chaque guide : une retouche du moteur se fait dans tous les guides.**
   3. Contenu `outils/ark-nova/contenu/{fr,en}.js` : `const GUIDE = {intro, chap:[{id, t, etapes:[{id, t, html}]}], quiz:[{q, o (bonne réponse en premier), x (explication), e (id de l'étape à revoir)}]}`.
-  4. `build.sh` = `python3 outils/site/assembler.py ark-nova` ; carte de l'accueil `carte.json` (étiquette « Guide de stratégie ») puis `accueil.py appli` ; `--jeu-an` dans
+  4. `build.sh` = `python3 outils/site/assembler.py ark-nova` ; carte de l'accueil `carte.json` (étiquette « Guide stratégique ») puis `accueil.py appli` ; `--jeu-an` dans
      `commun/tokens.css` et la carte de `index.html` aux bonnes couleurs (pour Pax Pamir, la règle `.pp{--accent;--c1;--c2}` d'`index.html` a dû être corrigée à la main).
   5. Lien Ludum dans `JEUX` de `commun/soutien.js` (page produit Ark Nova sur ludum.fr, à trouver), mention légale de l'accueil (`index.html` FR et EN, `ACCUEIL` de `seo.py`),
      `python3 outils/site/stockage.py --maj` (clés `an-guide`, `an-theme`), `seo.py`, `verifier.py`, test Playwright (FR, EN, 1280 et 390 px, toutes les étapes et le quiz),

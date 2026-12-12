@@ -3,8 +3,8 @@
      'epreuve' : sous le bilan d'une épreuve finale réussie (don + « Acheter le jeu » en français) ;
      'partie'  : à la fin d'une partie jouée avec un compagnon (don seul) ;
      'fin'     : encart compact dans le sommaire d'« Apprendre », entre la progression et la recherche, une fois tout le parcours terminé ;
-     'fin-guide' : encart de fin d'un guide de stratégie (Twilight Struggle, Pax Pamir), dans le sommaire, sous la barre de progression, une fois le quiz final fini, quel que soit le score : don + achat en français seulement ;
-     'boite'   : petit encart « Il vous manque la boîte ? » + achat du jeu, en français seulement (guides de stratégie) ;
+     'fin-guide' : encart de fin d'un guide stratégique (Twilight Struggle, Pax Pamir), dans le sommaire, sous la barre de progression, une fois le quiz final fini, quel que soit le score : don + achat en français seulement ;
+     'boite'   : petit encart « Il vous manque la boîte ? » + achat du jeu, en français seulement (guides stratégiques) ;
      'ligne-don', 'ligne-gamme' : une ligne discrète (don ; gamme du jeu sur Ludum, en français seulement) ;
      'ligne-achat' : une ligne discrète en bas du sommaire d'« Apprendre » tant que le parcours n'est pas terminé (achat du jeu, en français seulement ;
                      parcours terminé, la page la masque : l'encart 'fin' prend le relais).

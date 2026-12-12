@@ -1,4 +1,4 @@
-/* Twilight Struggle : guide de stratégie générale de Paul Moussard, en français.
+/* Twilight Struggle : guide stratégique générale de Paul Moussard, en français.
    chap = chapitres du sommaire, chacun fait d'étapes {id, t, html} ; le dernier chapitre est le quiz final (quiz : {q, o, x, e}, bonne réponse en premier, e = étape à revoir).
    Vouvoiement, pas de point-virgule. */
 const GUIDE = {
