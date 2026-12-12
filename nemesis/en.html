@@ -272,6 +272,10 @@ h1{font-weight:700;text-transform:uppercase}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
 .rcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;border-top:5px solid var(--rc,var(--line))}
 .rcard .hd{display:flex;justify-content:space-between;gap:8px;align-items:center}
+/* le nom de la salle est écrit dans la bande de couleur de sa section (demande de Paul, 12/12/2026) : quatre couleurs foncées, texte blanc lisible sur chacune */
+.rcard{border-top:0;overflow:hidden}
+.rcard .hd{background:var(--rc,var(--secX));color:#fff;margin:-10px -12px 3px;padding:8px 12px 7px}
+.rcard .hd .sec{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
 .rcard .nm{font-weight:700;line-height:1.2}
 .rcard .meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rcard .fx{font-size:14.5px}
@@ -481,6 +485,10 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 /*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#9bd33a; --accent-ink:#0d1509; --terra:#ff8a4c; --terra-soft:#3a2214; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
+<link rel="stylesheet" href="../commun/composants.css?v=de66f994">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -493,10 +501,6 @@ body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;b
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=2212d2ab">
-<link rel="stylesheet" href="../commun/composants.css?v=de66f994">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
