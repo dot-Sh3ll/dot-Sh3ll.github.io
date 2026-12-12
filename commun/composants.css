@@ -29,7 +29,7 @@ html{scroll-padding-top:calc(var(--sitehead-h) + 8px)}
 .sitehead .sh-sep{flex:none;width:2px;height:30px;border-radius:1px;background:var(--site-line)}
 .sitehead .sh-kofi{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-bottom:2px;font-size:15px;line-height:18px;white-space:nowrap}
 .sitehead .sh-kofi:hover{color:var(--site-gold)}
-.sitehead .sh-kofi svg{display:block;width:34px;height:34px;flex:none;order:2;position:relative;top:-5px}
+.sitehead .sh-kofi svg{display:block;width:34px;height:34px;flex:none;order:2}
 .sitehead a:focus-visible{outline:2px solid var(--site-gold);outline-offset:2px}
 @media (max-width:640px){.sitehead .sh-in{height:64px}.sitehead .sh-logo{width:72px;height:50px;border-radius:10px}
   .sitehead .sh-act{gap:14px}.sitehead .sh-lang{gap:14px}.sitehead .sh-sep{height:24px}
