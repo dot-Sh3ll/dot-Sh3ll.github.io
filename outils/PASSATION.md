@@ -1,10 +1,38 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 11/12/2026, 17 h 10, complétée à 20 h 30)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 14/12/2026, 10 h 50)
 
-**État au 11/12/2026, 20 h 30 : aucun chantier en cours.** Fait ce soir (détail à la fin de `CLAUDE.md`) : guide Brass abandonné, Aeon's End réduit aux six mises en place officielles nommées, livres de l'accueil (survol, toucher sur téléphone), contrastes en cours de jeu audités et corrigés (`outils/site/contraste_jeu.py`). À proposer si Paul cherche quoi faire : un tutoriel pour un nouveau jeu (Greenwood demande le livret VF), ou un guide pour un jeu déjà sur le site après avoir regardé ce qui existe.
+**Chantier suivant (Paul, 14/12/2026) : un automa pour le Wakhan de Pax Pamir (seconde édition).** Rien n'est commencé. Paul relance lui-même le sujet : on peut donc en parler.
+Fait depuis le 11/12 (détail à la fin de `CLAUDE.md`) : tasse centrée sur FR · EN, « guide stratégique » partout (plus « guide de stratégie »), onglet Salles de Nemesis (nom dans la bande de couleur),
+Mage Knight (filtre des scénarios cohérent avec le module Quêtes, bonne réponse de nouveau verte dans les décisions, question « dé de Faction bleu » retirée).
 
-À lire avec `CLAUDE.md` (il suffit pour travailler ; ses dernières entrées décrivent la nouvelle direction « L'étagère » dans les dix applis).
-Avant de toucher à un tutoriel : `outils/PEDAGOGIE.md` ; à « Expliquer le jeu » : `outils/EXPLIQUER.md`. Préférences de Paul : celles de sa mémoire
+À lire avec `CLAUDE.md` (il suffit pour travailler). Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
+
+## Chantier : l'automa du Wakhan (Pax Pamir, seconde édition)
+
+**Ce qui existe** : `pax-pamir/` est un **guide stratégique** (code `pp`, violet aubergine `#8e4fa8`, Cinzel, gabarit de Twilight Struggle : `outils/pax-pamir/page.html`, `contenu/<langue>.js` = `GUIDE`, sauvegarde `pp-guide`).
+Il n'y a aucun outil de jeu pour Pax Pamir. L'automa serait un **livre « Outils »** du même jeu sur l'accueil, comme le compagnon de Mage Knight (`mage-knight/#compagnon`) ou le solo d'Imperium (`imperium/#solo`).
+
+### À demander à Paul avant d'écrire (ne rien construire sans ses réponses)
+
+1. **Les règles du Wakhan.** Lui demander le livret (PDF ou photos) de la partie solo / Wakhan et **le texte ou des photos de toutes les cartes Wakhan** (flèches de priorité, actions, pragmatisme…).
+   Ne rien écrire de mémoire : ce qui n'est pas dans ses documents n'entre pas dans l'outil. Préciser l'édition et la langue de sa boîte (termes français à reprendre tels quels).
+2. **Ce que l'outil fait vraiment.** Trois niveaux possibles, à lui faire choisir (avis franc demandé) :
+   a) un **pas-à-pas guidé** : l'outil tire la carte Wakhan et dit, dans l'ordre, quoi regarder sur la table et quelle action le Wakhan fait, la personne répond par oui / non (le plus fiable : on ne modélise pas le plateau) ;
+   b) un **suivi partiel** (pioche Wakhan, ordre des priorités, rappel des règles de fin de tour) sans décision automatique ;
+   c) une **simulation complète** de la table (rivière, régions, coalitions) : très lourd, risque d'erreur élevé, déconseillé.
+   Mon avis à lui donner : a), sur le modèle du compagnon Fantôme de Mage Knight.
+3. **L'adresse** (une URL ne doit jamais casser ensuite) : proposer un onglet de l'appli existante (`pax-pamir/#wakhan`, comme `mage-knight/#compagnon`), donc un onglet « Wakhan » à côté du guide.
+   Variante : dossier à part `pax-pamir-wakhan/`. Faire valider avant de construire.
+4. **Thème et dessin** : même couverture que le guide (couleurs `fond` / `texte` du livre Pax Pamir dans `outils/site/accueil/catalogue.json`), outil sur le tapis (direction « L'étagère »).
+
+### Points techniques
+
+- Le gabarit des guides n'a pas d'onglets depuis le 11/12 (un sommaire et des étapes). Un onglet « Wakhan » demande d'ajouter une barre d'intercalaires `.lrmp-onglets` dans `outils/pax-pamir/page.html`
+  (voir comment Mage Knight sépare ses `.app` par `.modes a`), sans casser les adresses du guide (`#depart`, `#fin-de-tour`… ouvrent toujours la bonne étape).
+- Nouvelle sauvegarde (partie en cours, pioche Wakhan) : une **clé neuve** (`pp-wakhan`), jamais réutiliser `pp-guide`. L'ajouter au registre (`python3 outils/site/stockage.py --maj`).
+- Accueil : livre Outils par `accueil.py appli <json>` (`genre: "outil"`, `lien: "pax-pamir/#wakhan"`), couleurs inversées automatiquement (le jeu a déjà un livre).
+- Fin de partie : encart de don discret comme les autres compagnons (type `'partie'` de `commun/soutien.js`), à confirmer avec Paul (il a retiré tout soutien des guides le 10/12).
+- Contrôles avant de pousser : `build.sh`, `seo.py`, `verifier.py`, test au navigateur (FR, EN, 1280 et 390 px, clair et sombre), `contraste_jeu.py pax-pamir`, `test_accueil.py`.
 
 ## État au 11/12/2026, 17 h : les dix applis dans la nouvelle direction, rien en cours
 
