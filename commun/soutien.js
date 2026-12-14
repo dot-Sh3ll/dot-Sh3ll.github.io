@@ -60,7 +60,7 @@
     var nb2=function(t){ return t.replace(/ ([!?:;»])/g,'\u00A0$1').replace(/ (\S+)$/,'\u00A0$1'); };
     return '<aside class="lrmp-soutien lrmp-mp lrmp-mp-l"><span class="lrmp-mp-ruban" aria-hidden="true"></span>'
       +'<p class="lrmp-soutien-t">'+nb2(t[0])+'</p><p class="lrmp-mp-s">'+nb2(t[1])+'</p>'
-      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-'+type+'">'+T.don+(type==='epreuve'?' \u2764\uFE0F':'')+'</a></p>'
+      +'<p class="lrmp-soutien-b"><a class="lrmp-soutien-don" href="'+KOFI+'" target="_blank" rel="noopener" data-lrmp-clic="don-'+type+'">'+T.don+' \u2764\uFE0F'+'</a></p>'
       +(achat?'<div class="lrmp-mp-coupon"><svg class="lrmp-mp-ciseaux" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>'
         +'<p class="lrmp-soutien-b"><span>'+nb2(T.boite)+'</span> <a class="lrmp-soutien-achat" href="'+j[1]+AFF+'" target="_blank" rel="sponsored noopener" data-lrmp-clic="achat-'+type+'">'+nb2(T.achat.replace('{j}',j[0]))+'</a></p>'
         +'<p class="lrmp-soutien-n">'+nb2(T.affilie)+'</p></div>':'')
