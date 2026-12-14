@@ -244,6 +244,7 @@ body.livre:has(#tab-wakhan.on) .apphead .lrmp-onglets>[aria-selected="true"]{bac
 .wk-pan summary{cursor:pointer;font-weight:600}
 .wk-pan details ol,.wk-pan details ul{margin:8px 0;padding-left:1.25em;font-size:15.5px}
 .wk-pan details p{font-size:15.5px}
+.wk-pan details.wk-prec{border:0;padding:2px 0 6px}.wk-pan details.wk-prec summary{font-weight:400;font-size:14.5px;color:var(--muted)}
 .wk-pan details h4{font:700 17px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04;margin:12px 0 2px}
 .wk-pan p.wk-pioche{font-size:14.5px;color:var(--muted);margin:16px 0 0}
 .wk-fin{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 10px}
@@ -616,7 +617,7 @@ if(C&&box){
    « lignes » = le texte des cartes IA, recopié tel quel. Les accolades ({coal}, {fav}, {ligne}, {col}, {cote}, {joueur}, {dom}) sont remplies par l'outil. */
 const WAKHAN={
 t:"Jouer avec Wakhan",
-chapo:"Wakhan est l'adversaire virtuelle de Pax Pamir : elle affronte un ou deux joueurs, et elle peut gagner la partie comme n'importe qui ! Cet outil remplace sa pioche de 24 cartes IA. Il tire sa carte, lit les deux flèches à votre place, puis vous dit quoi regarder sur la table, et dans quel ordre, pour jouer son tour sans rien oublier.",
+chapo:"Cet outil remplace les 24 cartes IA de Wakhan : il tire sa carte, lit les flèches et vous dit quoi faire, étape par étape.",
 coal:{a:"Afghans",b:"Anglais",r:"Russes"},
 sect:{pol:"politique",mil:"militaire",eco:"économique",esp:"espionnage"},
 /* nom des régions, à côté de leur symbole : orthographe du plateau français (photo de Paul, 14/12/2026) */
@@ -642,147 +643,125 @@ lignes:{
 },
 /* conditions que l'outil ne peut pas connaître : la question, puis les réponses [texte, la condition est remplie ?] */
 cond:{
- sansdep:{q:"Wakhan a-t-elle dans sa cour une carte qui porte l'action Déplacer ?",r:[["Non, elle n'en a aucune",true],["Oui, elle en a une",false]]},
- roup:{q:"Wakhan a-t-elle moins de 2 roupies ?",r:[["Oui, elle a moins de 2 roupies",true],["Non, elle a 2 roupies ou plus",false]]},
- lim:{q:"La cour de Wakhan a-t-elle atteint sa limite ?",r:[["Oui, sa cour est pleine",true],["Non, il lui reste de la place",false]]},
- moinsesp:{q:"Wakhan a-t-elle moins d'espions qu'un autre joueur ?",r:[["Oui, un joueur en a plus qu'elle",true],["Non, personne n'en a plus qu'elle",false]]}
+ sansdep:{q:"A-t-elle une carte de cour avec l'action Déplacer ?",r:[["Non",true],["Oui",false]]},
+ roup:{q:"A-t-elle moins de 2 roupies ?",r:[["Oui",true],["Non",false]]},
+ lim:{q:"Sa cour est-elle pleine ?",r:[["Oui",true],["Non",false]]},
+ moinsesp:{q:"Un joueur a-t-il plus d'espions qu'elle ?",r:[["Oui",true],["Non",false]]}
 },
 /* pourquoi une ligne est passée d'office */
-auto:{mil:"le secteur militaire n'est pas favorisé",eco:"le secteur politique n'est pas favorisé",dom:"aucune coalition ne domine",esp:"une coalition domine"},
-/* actions de cour : comportement par défaut de Wakhan. {j2:…} = phrase affichée seulement à deux joueurs */
+auto:{mil:"secteur militaire non favorisé",eco:"secteur politique non favorisé",dom:"aucune coalition dominante",esp:"une coalition domine"},
+/* actions de cour. Texte simple = affiché. {j2:…} affiché à deux joueurs. {d:…} dans « Précisions ». {d2:…} dans « Précisions », à deux joueurs */
 cour:{
- Tx:["Wakhan taxe un joueur plutôt que le marché chaque fois qu'elle le peut, et elle vise d'abord celui qui a le plus de roupies.",
-  {j2:"Si les deux joueurs ont autant de roupies, la flèche rouge désigne {joueur}."},
-  "Comme tout joueur, elle ne peut taxer quelqu'un que si elle gouverne une région qui correspond à l'une de ses cartes de cour, et si ce joueur a des roupies hors de sa niche fiscale.",
-  "Si aucun joueur ne peut être taxé, elle taxe le marché : elle prend les roupies des cartes les plus à gauche des deux lignes. À égalité entre les deux lignes, la flèche rouge lui fait prendre la ligne {ligne}."],
- Tr:["Wakhan trahit la carte de plus haute priorité qui porte une récompense et sur laquelle elle a un espion. Les cartes de sa propre cour comptent aussi !",
-  "Elle prend toujours la récompense."],
- Co:["Wakhan lève des armées de sa loyauté pragmatique ({coal}) dans une région qu'elle gouverne. Si elle en gouverne plusieurs, elle choisit celle dont le symbole est le plus à gauche sur la carte IA.",
-  "Elle dépense autant de roupies que possible."],
- Cb:["Wakhan livre bataille dans une région où un autre joueur a des pièces (tribus, armées ou routes de sa loyauté) et où elle-même a au moins une armée de sa loyauté pragmatique ({coal}).",
-  "Si plusieurs régions conviennent, elle choisit celle dont le symbole est le plus à gauche sur la carte IA.",
-  "Elle y détruit d'abord les tribus, puis les armées, puis les routes.",
-  "Si aucune région ne convient, elle se bat sur la carte de cour de plus haute priorité où elle-même et un autre joueur ont tous deux des espions.",
-  {j2:"Si les deux joueurs peuvent être attaqués, la flèche rouge désigne {joueur}."}],
- cbt:["Ici, Wakhan ne cherche pas de région : elle se bat sur la carte de cour que décrit la ligne.",
-  {j2:"Si les deux joueurs peuvent être attaqués, la flèche rouge désigne {joueur}."},
-  "Si aucune carte de cour ne remplit ces conditions, la ligne est ignorée."],
- De:["Wakhan ne déplace que des armées, et elle n'a pas besoin de routes pour cela.",
-  "Elle déplace les armées de sa loyauté pragmatique ({coal}) vers des régions voisines où d'autres joueurs ont des tribus, pour y avoir autant d'armées qu'il y a de tribus.",
-  "Elle ne déplace jamais une armée si cela lui fait perdre un jeton de gouvernement.",
-  "Pour choisir les régions de départ et d'arrivée, suivez la priorité des régions de la carte IA."],
- Ca:["Wakhan achète le cadeau le moins cher possible et le pose sur sa carte d'aide.",
-  "Ce cadeau compte comme une influence pour les trois coalitions."]
+ Tx:["Elle taxe le joueur le plus riche si elle le peut, sinon le marché (cartes les plus à gauche).",
+  {d2:"Égalité entre les deux joueurs : {joueur}."},
+  {d:"Pour taxer un joueur, elle gouverne une région d'une de ses cartes de cour, et il a des roupies hors de sa niche fiscale."},
+  {d:"Égalité entre les deux lignes du marché : la ligne {ligne}."}],
+ Tr:["La carte de plus haute priorité qui a une récompense et un de ses espions, sa propre cour comprise. Elle prend la récompense."],
+ Co:["Des armées {coal}, dans la région qu'elle gouverne la plus à gauche de la priorité, autant que ses roupies le permettent."],
+ Cb:["Dans la première région de la priorité où un adversaire a des pièces et elle une armée {coal}. Elle détruit les tribus, puis les armées, puis les routes.",
+  {d:"Aucune région ne convient ? Elle se bat sur la carte de cour de plus haute priorité où elle et un adversaire ont des espions."},
+  {d2:"Les deux joueurs peuvent être attaqués : {joueur}."}],
+ cbt:["Sur la carte de cour que décrit la ligne. S'il n'y en a aucune, la ligne est impossible.",
+  {d2:"Les deux joueurs peuvent être attaqués : {joueur}."}],
+ De:["Des armées {coal}, sans besoin de routes, vers les régions voisines où des adversaires ont des tribus, jusqu'à avoir autant d'armées que de tribus.",
+  "Jamais si elle perd ainsi un jeton de gouvernement.",
+  {d:"Régions de départ et d'arrivée : dans l'ordre de la priorité des régions."}],
+ Ca:["Le cadeau le moins cher, posé sur sa carte d'aide. Il compte pour les trois coalitions."]
 },
 courNom:{Tx:"Taxer",Tr:"Trahir",Co:"Construire",Cb:"Combattre",De:"Déplacer",Ca:"Cadeau"},
 ui:{
  dp:" : ",
- /* mise en place */
+ prec:"Précisions",
  nouv:"Nouvelle partie",
- nbQ:"Combien de joueurs affrontent Wakhan ?",nb1:"Un joueur",nb2:"Deux joueurs",
- loy1:"Votre loyauté",loyG:"Loyauté du joueur assis à gauche de Wakhan",loyD:"Loyauté du joueur assis à droite de Wakhan",
- favDep:"Au début de la partie, c'est toujours le secteur politique.",
- favQ:"Secteur favorisé",
- go:"Commencer la partie",manque:"Choisissez d'abord chaque loyauté et le secteur favorisé.",
- prepT:"Avant de commencer",
- prep:["Comptez Wakhan comme un joueur pour fixer la taille de la pioche.",
-  "Laissez ses 24 cartes IA dans la boîte : l'outil les remplace ! Gardez seulement sa carte d'aide. Wakhan n'a pas de cadran de loyauté, c'est donc sur cette carte qu'elle posera ses cadeaux.",
-  "Posez ses cylindres et ses 4 roupies de départ à droite du joueur qui choisit sa loyauté en dernier.",
-  "Wakhan joue le premier tour de la partie."],
- /* entre deux tours */
+ nbQ:"Combien de joueurs contre Wakhan ?",nb1:"Un joueur",nb2:"Deux joueurs",
+ loy1:"Votre loyauté",loyG:"Loyauté du joueur à gauche de Wakhan",loyD:"Loyauté du joueur à droite de Wakhan",
+ go:"Commencer la partie",manque:"Choisissez d'abord chaque loyauté.",
+ prepT:"Mise en place",
+ prep:["Wakhan compte comme un joueur pour la taille de la pioche.",
+  "Ses cartes IA restent dans la boîte. Gardez sa carte d'aide, ses cadeaux iront dessus.",
+  "Ses cylindres et ses 4 roupies vont à droite du dernier joueur à choisir sa loyauté.",
+  "Wakhan joue en premier."],
  tourT:"Tour de Wakhan",
- premier:"Wakhan joue en premier : tirez sa première carte !",
- aVous1:"À vous de jouer ! Quand votre tour est terminé, revenez tirer la carte de Wakhan.",
- aVous2:"À vous de jouer ! Quand vient le tour de Wakhan, revenez tirer sa carte.",
- avant:"Avant de tirer, vérifiez dans « La table » que les loyautés et le secteur favorisé sont à jour : l'outil s'en sert pour lire la carte.",
- tirer:"Tirer une carte IA",
- /* la carte */
+ premier:"Wakhan commence : tirez sa carte !",
+ aVous:"À vous de jouer ! Revenez ici au tour de Wakhan.",
+ avant:"Le secteur favorisé ou une loyauté a changé ? Corrigez-le dans « La table » avant de tirer.",
+ tirer:"Tirer la carte de Wakhan",
  carteT:"Carte IA",tourN:"tour {n}",
- lp:"Loyauté pragmatique",lpCe:"ce tour",lpPris:"déjà prise par un joueur",
- lpExp:"La première loyauté de la carte qu'aucun joueur ne partage : ce tour-ci, Wakhan place, déplace et engage au combat des blocs de cette coalition.",
- actT:"Actions de Wakhan",boucle:"S'il reste des actions à mener, recommencez au début de cette carte.",
+ lp:"Loyauté pragmatique",lpCe:"ce tour",lpPris:"prise",
+ actT:"Actions",
  regT:"Priorité des régions",regExp:"de gauche à droite",
  flR:"Flèche rouge",flN:"Flèche noire",
- flRx:"ligne {ligne} du marché, extrême {cote} de sa cour",flNx:"colonne {col} du marché",
- ligneM:{S:"du haut",I:"du bas"},cote:{S:"gauche",I:"droite"},joueur:{S:"le joueur assis à sa gauche",I:"le joueur assis à sa droite"},
- melange:"La pioche IA était vide : l'outil a mélangé la défausse pour refaire une pioche, puis il a tiré de nouveau.",
- e:{fait:"faite",bonus:"faite en bonus",saute:"impossible",auto:"sans objet"},
- /* le pas-à-pas */
- actN:"Action {n} sur 2",ligneN:"Ligne {n} de la carte",
- reprise:"Il reste une action à mener : on reprend en haut de la carte.",
- qDom:"Une carte Contrôle de Domination est-elle au marché ?",oui:"Oui",non:"Non",
- qCD:"Une coalition est-elle dominante en ce moment ?",cdNon:"Aucune",
- pDom:"Contrôle de Domination au marché",pCD:"Coalition dominante",modif:"modifier",
- ambT:"L'ambition de Wakhan",
- amb:"Avant de lire la ligne, vérifiez ceci : si Wakhan peut acheter le Contrôle de Domination et marquer ainsi plus de points de victoire que n'importe quel joueur, ou gagner la partie, elle utilise son action pour l'acheter tout de suite.",
- ambB:"Wakhan achète le Contrôle de Domination",
- courCommun:"Il faut à Wakhan une carte de cour qui porte cette action et qui n'a pas encore servi ce tour. Si plusieurs cartes conviennent, elle utilise celle de plus haute priorité.",
- courFav:"C'est fait, avec une carte du secteur favorisé ({fav}) : c'est une action bonus, elle ne compte pas dans les deux actions",
- courAutre:"C'est fait, avec une carte d'un autre secteur",
- imp:"Impossible : on passe à la ligne suivante",
- raSpec:"Cherchez cette carte au marché. Si plusieurs cartes conviennent, Wakhan prend la moins chère, puis celle qui porte le numéro le plus élevé.",
+ flRx:"ligne {ligne}, extrême {cote} de sa cour",flNx:"colonne {col} du marché",
+ ligneM:{S:"du haut",I:"du bas"},cote:{S:"gauche",I:"droite"},joueur:{S:"le joueur à sa gauche",I:"le joueur à sa droite"},
+ melange:"Pioche vide : la défausse a été remélangée.",
+ e:{fait:"faite",bonus:"bonus",saute:"impossible",auto:"sans objet"},
+ actN:"Action {n} sur 2",ligneN:"Ligne {n}",
+ reprise:"Encore une action : on repart du haut de la carte.",
+ qDom:"Un Contrôle de Domination est-il au marché ?",oui:"Oui",non:"Non",
+ qCD:"Quelle coalition domine ?",cdNon:"Aucune",
+ pDom:"Domination au marché",pCD:"Coalition dominante",modif:"modifier",
+ ambT:"Ambition",
+ amb:"Si acheter le Contrôle de Domination la met en tête aux points ou la fait gagner, elle l'achète à la place.",
+ ambB:"Elle l'achète",
+ courCommun:"Elle utilise sa carte de cour de plus haute priorité qui porte cette action et n'a pas encore servi ce tour.",
+ courFav:"Fait avec une carte {fav} (bonus)",
+ courAutre:"Fait avec une autre carte",
+ imp:"Impossible",
+ raSpec:"Cherchez-la au marché. Plusieurs conviennent ? La moins chère, puis le plus haut numéro.",
  raDomCoal:"Coalition dominante : {dom}.",
- gouv:"Pour savoir qui gouverne une région, Wakhan compte ses tribus, plus les armées de la coalition qui a le plus d'armées dans cette région.",
- achete:"Wakhan achète cette carte",
- aucune:"Aucune carte ne convient, ou elle ne peut pas la payer : on passe à la ligne suivante",
- raFl:["Suivez les flèches ! Wakhan achète la carte de la ligne {ligne} du marché, dans la colonne {col}.",
-  "Si cette carte n'est pas un choix possible, elle prend la première carte valable à sa gauche. Arrivée au bout de la ligne, elle repart de la colonne {col} sur l'autre ligne.",
-  "Comme tout joueur, elle ne peut pas acheter une carte sur laquelle elle a posé une roupie pendant ce tour."],
+ gouv:"Elle gouverne si ses tribus, plus les armées de la coalition majoritaire, l'emportent.",
+ achete:"Achetée",
+ aucune:"Aucune, ou trop chère",
+ raFl:["Elle achète la carte de la ligne {ligne}, colonne {col}.",
+  "Pas possible ? La première carte valable à sa gauche, puis l'autre ligne depuis la colonne {col}.",
+  "Jamais une carte où elle a posé une roupie ce tour."],
  marche:"Le marché",mHaut:"haut",mBas:"bas",mAlt:"Ligne {ligne} du marché, colonne {col}, en comptant de 0 à 5 depuis la gauche.",
- raDom:"Un Contrôle de Domination est au marché, et une coalition domine ({dom}). Wakhan choisit le patriote le moins cher de cette coalition, puis la carte la moins chère avec le plus grand nombre d'icônes d'impact d'armées ou de routes.",
- raDomNon:"Un Contrôle de Domination est au marché, et aucune coalition ne domine. Wakhan choisit la carte la moins chère avec le plus grand nombre d'icônes d'impact d'espions ou de tribus.",
- raDomTie:"Si plusieurs cartes conviennent, elle prend celle qui porte le numéro le plus élevé.",
- raDomAmb:"Elle n'achète le Contrôle de Domination lui-même que si son ambition est remplie.",
- aucuneGen:"Wakhan ne peut acheter aucune carte : on passe à la ligne suivante",
- jouerT:"Wakhan joue la carte tout de suite",
- jouer:["Elle paie le coût de la carte, comme n'importe quel joueur.",
-  "Si un autre joueur gouverne la région de la carte, elle doit lui payer le pot-de-vin pour la jouer. Si elle ne peut pas le payer, elle défausse la carte.",
-  "Elle place la carte à l'extrême {cote} de sa cour, comme l'indique la flèche rouge.",
-  "Elle résout les icônes d'impact comme d'habitude, avec trois particularités :"],
- impact:["<b>Les espions</b> vont sur la carte de plus haute priorité dont la région correspond à la carte jouée, et sur laquelle Wakhan n'a pas le plus d'espions.",
-  "<b>Les routes</b> sont des blocs de sa loyauté pragmatique ({coal}). Posez-les une à une sur les frontières de la région de la carte, en suivant la priorité des régions de la carte IA, de gauche à droite. S'il reste des routes à poser, reprenez la séquence au début.",
-  "<b>Les patriotes</b> ne changent rien à la couleur des blocs : Wakhan pose toujours des armées et des routes de sa loyauté pragmatique ({coal}), quelle que soit la couleur des icônes d'impact."],
- jouee:"La carte est jouée",defaussee:"La carte est défaussée, faute de pouvoir payer le pot-de-vin",
- rien:"Plus aucune ligne de la carte n'est faisable : Wakhan s'arrête là pour ses actions.",
+ raDom:"Elle achète le patriote {dom} le moins cher, sinon la carte la moins chère qui a le plus d'icônes d'armées ou de routes.",
+ raDomNon:"Elle achète la carte la moins chère qui a le plus d'icônes d'espions ou de tribus.",
+ raDomTie:"En cas d'égalité, le plus haut numéro.",
+ raDomAmb:"Le Contrôle de Domination lui-même, seulement si son ambition est remplie.",
+ aucuneGen:"Rien d'achetable",
+ jouerT:"Elle la joue aussitôt",
+ jouer:["Elle paie la carte et l'éventuel pot-de-vin. Pot-de-vin impossible à payer ? Elle la défausse.",
+  "Elle la pose à l'extrême {cote} de sa cour."],
+ impact:["<b>Espions</b> sur la carte de plus haute priorité de la même région, où elle n'a pas le plus d'espions.",
+  "<b>Routes</b> une à une sur les frontières de la région, dans l'ordre de la priorité, en boucle.",
+  "<b>Armées et routes</b> toujours en {coal}, même pour un patriote."],
+ jouee:"Jouée",defaussee:"Défaussée",
+ rien:"Plus aucune ligne n'est faisable : fin de ses actions.",
  bonusT:"Actions bonus",
- bonus:["Wakhan fait maintenant toutes les actions bonus possibles, avec ses cartes de cour du secteur favorisé ({fav}) qui n'ont pas encore servi ce tour.",
-  "Commencez par la carte inutilisée la plus à gauche de sa cour, et faites l'action la plus à gauche de cette carte. Sautez les actions impossibles, et souvenez-vous qu'une carte de cour ne sert qu'à une seule action par tour."],
+ bonus:"Pour chaque carte {fav} de sa cour pas encore utilisée, de gauche à droite, elle fait l'action la plus à gauche possible.",
  bonusN:"Actions bonus faites : {n}",
- bonusFait:"Une action bonus est faite, je regarde la carte suivante",bonusFin:"Il n'y a plus d'action bonus possible",
- netT:"Phase de nettoyage",
- net:["Wakhan termine son tour par la phase de nettoyage, comme tout joueur.",
-  "Si elle doit défausser des cartes de sa cour, elle se sépare d'abord, dans cet ordre :"],
- netL:["des cartes non politiques","des cartes non patriotes","des cartes sans effet de levier","des cartes où un autre joueur a plus d'espions qu'elle","des cartes qui ont le moins d'espions","des cartes de plus bas rang","des cartes qui ne sont pas du secteur favorisé ({fav})","de la carte qui porte le numéro le plus bas"],
- netLev:"Si Wakhan doit se défausser d'une carte à effet de levier et qu'elle n'a pas de roupies, elle n'a pas besoin de défausser des cartes.",
- finTour:"Le tour de Wakhan est terminé",
- retour:"Revenir en arrière",
- /* la table */
+ bonusFait:"Une de faite",bonusFin:"Plus aucune",
+ netT:"Nettoyage",
+ net:"Comme un joueur. Si sa cour déborde, elle défausse dans cet ordre les cartes :",
+ netL:["non politiques","non patriotes","sans effet de levier","où un adversaire a plus d'espions qu'elle","avec le moins d'espions","de plus bas rang","hors du secteur {fav}","au plus petit numéro"],
+ netLev:"Une carte à effet de levier à défausser alors qu'elle n'a pas de roupies ? Elle ne défausse rien.",
+ finTour:"Fin du tour de Wakhan",
+ retour:"Annuler",
  table:"La table",loy1c:"Votre loyauté",loyGc:"Joueur à gauche de Wakhan",loyDc:"Joueur à droite de Wakhan",fav:"Secteur favorisé",
  pioche:"Pioche IA : {n} cartes, défausse : {m}.",
- /* rappels */
  rappels:"Rappels",
  rPrio:"Quelle carte Wakhan choisit-elle ?",
- prioI:"Dès que Wakhan doit choisir une carte, elle suit cette liste de haut en bas : le premier critère désigne les cartes possibles, et les suivants départagent les égalités.",
+ prioI:"Elle descend cette liste : le premier critère trie, les suivants départagent.",
  prio:["une carte d'un adversaire","une carte du secteur favorisé ({fav})","un patriote de la coalition dominante","une carte qui porte une récompense de la coalition dominante","un autre patriote","une carte à effet de levier","la carte de plus haut rang","la carte qui porte le numéro le plus élevé"],
- prioEx:"Par exemple, pour trahir, Wakhan regarde d'abord les cartes de ses adversaires où elle a un espion. S'il y en a plusieurs, elle garde celles du secteur favorisé, puis les patriotes de la coalition dominante, et ainsi de suite.",
  rGen:"Les règles propres à Wakhan",
- gen:["Wakhan paie et perçoit tous les coûts comme un joueur, y compris les pots-de-vin.",
+ gen:["Elle paie et perçoit tout comme un joueur, pots-de-vin compris.",
   "La règle du renversement la touche aussi.",
-  "Quand une de ses cartes de cour dit qu'elle « peut » faire quelque chose, elle le fait toujours.",
-  "Wakhan n'est loyale à aucune coalition en particulier : elle est loyale à toutes ! Elle peut cumuler des récompenses et des patriotes de coalitions différentes, et ses cadeaux comptent pour chaque coalition.",
-  "Sa loyauté pragmatique sert seulement à savoir quels blocs elle place, déplace et engage dans les combats.",
-  "Pour savoir si elle gouverne une région, comptez ses tribus, plus les armées de la coalition qui a le plus d'armées dans cette région.",
-  "Si elle doit choisir un secteur, elle choisit toujours le secteur favorisé.",
-  "Si elle doit se défausser d'une carte à effet de levier et qu'elle n'a pas de roupies, elle n'a pas besoin de défausser des cartes."],
- rCour:"Comment Wakhan fait chaque action de cour",
- rNet:"La phase de nettoyage",
+  "Quand une de ses cartes dit qu'elle « peut » faire quelque chose, elle le fait toujours.",
+  "Elle est loyale à toutes les coalitions : récompenses et patriotes de toutes couleurs, cadeaux qui comptent partout.",
+  "Sa loyauté pragmatique dit seulement quels blocs elle place, déplace et engage au combat.",
+  "Elle gouverne une région si ses tribus, plus les armées de la coalition majoritaire, l'emportent.",
+  "Si elle doit choisir un secteur, elle prend le secteur favorisé.",
+  "Une carte à effet de levier à défausser alors qu'elle n'a pas de roupies ? Elle ne défausse rien."],
+ rCour:"Ses actions de cour",
+ rNet:"Le nettoyage",
  rDC:"Contrôle de Domination et victoire",
- dc:"Wakhan marque des points et revendique la victoire comme un joueur normal. Comme elle est loyale à toutes les coalitions, elle est en lice quelle que soit la coalition dominante !",
+ dc:"Elle marque et gagne comme un joueur, quelle que soit la coalition dominante, puisqu'elle est loyale à toutes !",
  rPrep:"La mise en place",
- /* fin de partie */
  fin:"La partie est terminée",finT:"Partie terminée",
  finP:"Bravo, vous avez mené cette partie contre Wakhan jusqu'au bout !",
- nouvelle:"Nouvelle partie",conf:"Abandonner la partie en cours et en préparer une nouvelle ?",confOui:"Oui, nouvelle partie",confNon:"Non, je continue"
+ nouvelle:"Nouvelle partie",conf:"Abandonner la partie en cours ?",confOui:"Oui, nouvelle partie",confNon:"Non, je continue"
 }};
 
 </script>
@@ -819,7 +798,7 @@ function charger(){
   if(!Array.isArray(s.hist))s.hist=[];
   if(s.t&&(!CARTE[s.t.c]||!CARTE[s.t.s]))s.t=null;
   if(s.t){s.t=Object.assign(TOUR(),s.t);if(!Array.isArray(s.t.etat))s.t.etat=[null,null,null]}
-  if(s.on&&!(s.loy[0]&&s.fav))s.on=false;
+  if(s.on&&!s.loy[0])s.on=false;
   return s}
 let S=charger(),CONF=false;
 const sauver=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -872,7 +851,7 @@ function agir(a,v){
     case "loy0":S.loy[0]=v;break;
     case "loy1":S.loy[1]=v;break;
     case "fav":S.fav=v;break;
-    case "go":if(!pret())return;S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
+    case "go":if(!pret())return;S.fav="pol";S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
     case "tirer":tirer();break;
     case "dom":pousser();t.dom=v==="1";break;
     case "cd":pousser();t.cd=v;break;
@@ -912,15 +891,20 @@ const seg=(a,vals,cur)=>`<div class="wk-seg" role="group">${vals.map(x=>`<button
 const segCoal=(a,cur)=>seg(a,COALS.map(k=>[k,pastille(k)+esc(W.coal[k])]),cur);
 const reps=l=>`<div class="wk-reps">${l.map(x=>`<button type="button" class="rep" data-a="${x[0]}"${x[1]===undefined?"":` data-v="${x[1]}"`}>${x[2]}</button>`).join("")}</div>`;
 /* une phrase {j2:…} n'apparaît qu'à deux joueurs (la flèche rouge départage les joueurs) */
-const liste=(l,x)=>`<ul class="wk-liste">${l.filter(p=>typeof p==="string"||S.nj===2).map(p=>`<li>${fmt(typeof p==="string"?p:p.j2,x)}</li>`).join("")}</ul>`;
-const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1])&&S.fav);
+const liste=(l,x,tout)=>{
+  const ok=p=>typeof p==="string"||p.j2!==undefined&&S.nj===2||p.d!==undefined||p.d2!==undefined&&S.nj===2;
+  const txt=p=>fmt(typeof p==="string"?p:p.j2||p.d||p.d2,x),det=p=>typeof p!=="string"&&(p.d!==undefined||p.d2!==undefined);
+  const m=l.filter(p=>ok(p)&&(tout||!det(p))),d=tout?[]:l.filter(p=>ok(p)&&det(p));
+  return `<ul class="wk-liste">${m.map(p=>`<li>${txt(p)}</li>`).join("")}</ul>`+prec(d.map(txt))};
+const prec=l=>l.length?`<details class="wk-prec"><summary>${U.prec}</summary><ul class="wk-liste">${l.map(p=>`<li>${p}</li>`).join("")}</ul></details>`:"";
+const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1]));
 
 function reglages(dep){
   let h="";
   if(dep)h+=`<p class="wk-lab">${U.nbQ}</p>`+seg("nj",[["1",U.nb1],["2",U.nb2]],String(S.nj));
   if(S.nj===1)h+=`<p class="wk-lab">${dep?U.loy1:U.loy1c}</p>`+segCoal("loy0",S.loy[0]);
   else h+=`<p class="wk-lab">${dep?U.loyG:U.loyGc}</p>`+segCoal("loy0",S.loy[0])+`<p class="wk-lab">${dep?U.loyD:U.loyDc}</p>`+segCoal("loy1",S.loy[1]);
-  return h+`<p class="wk-lab">${dep?U.favQ:U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav)+(dep?`<p class="wk-exp">${U.favDep}</p>`:"");
+  return dep?h:h+`<p class="wk-lab">${U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav);
 }
 const prepH=()=>`<ul class="wk-liste">${U.prep.map(p=>`<li>${p}</li>`).join("")}</ul>`;
 function depart(){
@@ -929,7 +913,7 @@ function depart(){
   <section class="wk-pan"><h2>${U.prepT}</h2>${prepH()}</section></div>`;
 }
 function attente(){
-  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?(S.nj===2?U.aVous2:U.aVous1):U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
+  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?U.aVous:U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
   <p class="wk-go"><button type="button" class="pri big" data-a="tirer">${U.tirer}</button></p></section>`;
 }
 function carte(){
@@ -937,8 +921,8 @@ function carte(){
   const st=i=>{const e=t.etat[i];if(!e)return "";const k=e.split(":");
     return k[0]==="auto"?`<span class="st non long">${U.e.auto}${U.dp}${W.auto[k[1]]}</span>`:`<span class="st${k[0]==="saute"?" non":""}">${U.e[k[0]]}</span>`};
   return `<div class="wk-carte"><div class="wk-c-hd"><b>${U.carteT}</b><span>${fmt(U.tourN,{n:S.tour})}</span></div><div class="wk-c-b">
-  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol><p class="wk-c-x">${U.lpExp}</p>
-  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol><p class="wk-boucle">${U.boucle}</p>
+  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol>
+  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol>
   <p class="wk-c-l">${U.regT}<small>${U.regExp}</small></p>${regs()}
   <div class="wk-fls"><div class="wk-fl r"><b>${U.flR}</b><strong>${esc(W.fl[r])}</strong>${fmt(U.flRx,x)}</div><div class="wk-fl n"><b>${U.flN}</b><strong>${noire()}</strong>${fmt(U.flNx,x)}</div></div>
   </div></div>`;
@@ -960,11 +944,11 @@ function marche(r,n,x){
 }
 function radGen(x){
   const t=S.t,fin=reps([["achete",undefined,U.achete],["imp",undefined,U.aucuneGen]]);
-  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p><p>${U.raDomTie} ${U.raDomAmb}</p>`+fin;
-  return `<p>${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<ul class="wk-liste">${U.raFl.slice(1).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`+fin;
+  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p>`+prec([U.raDomTie,U.raDomAmb])+fin;
+  return `<p class="wk-q">${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<p>${fmt(U.raFl[1],x)}</p>`+prec([U.raFl[2]])+fin;
 }
 function jouer(x){
-  return `<h3>${U.jouerT}</h3><ol class="wk-liste">${U.jouer.map((p,i)=>`<li>${fmt(p,x)}${i===3?`<ul>${U.impact.map(q=>`<li>${fmt(q,x)}</li>`).join("")}</ul>`:""}</li>`).join("")}</ol>`
+  return `<h3>${U.jouerT}</h3><ul class="wk-liste">${U.jouer.concat(U.impact).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`
     +regLigne()+reps([["jouee",undefined,U.jouee],["defaussee",undefined,U.defaussee]]);
 }
 function etapeAct(){
@@ -984,12 +968,12 @@ function etapeAct(){
   if(k==="Ra")return h+radGen(x);
   return h+`<p>${U.raSpec}</p>`+(k==="dom"?`<p><b>${fmt(U.raDomCoal,x)}</b></p>`:"")+(k==="gouv"?`<p>${U.gouv}</p>`:"")+reps([["achete",undefined,U.achete],["imp",undefined,U.aucune]]);
 }
-const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x)}`).join("");
-const netRef=x=>`<p>${U.net[0]}</p><p>${U.net[1]}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
+const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x,1)}`).join("");
+const netRef=x=>`<p>${U.net}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
 function etapeBonus(){
   const t=S.t,x=ctx();
-  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}${U.bonus.map(p=>`<p>${fmt(p,x)}</p>`).join("")}${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
-    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details open><summary>${U.rCour}</summary>${courRef(x)}</details>`;
+  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}<p>${fmt(U.bonus,x)}</p>${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
+    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details><summary>${U.rCour}</summary>${courRef(x)}</details>`;
 }
 function etape(){
   const t=S.t,h=t.ph==="act"?etapeAct():t.ph==="bonus"?etapeBonus():`<h2>${U.netT}</h2>${netRef(ctx())}<p class="wk-go"><button type="button" class="pri big" data-a="fintour">${U.finTour}</button></p>`;
@@ -1001,7 +985,7 @@ function cote(){
   const x=ctx(),det=(id,t,h)=>`<details data-d="${id}"${OUV.has(id)?" open":""}><summary>${t}</summary>${h}</details>`;
   return `<section class="wk-pan"><h2>${U.table}</h2>${reglages(false)}<p class="wk-pioche">${fmt(U.pioche,{n:S.pioche.length,m:S.def.length})}</p></section>
   <section class="wk-pan"><h2>${U.rappels}</h2>
-  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.prioEx}</p>`)}
+  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol>`)}
   ${det("gen",U.rGen,`<ul>${U.gen.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
   ${S.t?det("cour",U.rCour,courRef(x)):""}
   ${det("net",U.rNet,netRef(x))}

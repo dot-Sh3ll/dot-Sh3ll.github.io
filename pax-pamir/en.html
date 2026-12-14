@@ -244,6 +244,7 @@ body.livre:has(#tab-wakhan.on) .apphead .lrmp-onglets>[aria-selected="true"]{bac
 .wk-pan summary{cursor:pointer;font-weight:600}
 .wk-pan details ol,.wk-pan details ul{margin:8px 0;padding-left:1.25em;font-size:15.5px}
 .wk-pan details p{font-size:15.5px}
+.wk-pan details.wk-prec{border:0;padding:2px 0 6px}.wk-pan details.wk-prec summary{font-weight:400;font-size:14.5px;color:var(--muted)}
 .wk-pan details h4{font:700 17px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04;margin:12px 0 2px}
 .wk-pan p.wk-pioche{font-size:14.5px;color:var(--muted);margin:16px 0 0}
 .wk-fin{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 10px}
@@ -615,7 +616,7 @@ if(C&&box){
    The braces ({coal}, {fav}, {ligne}, {col}, {cote}, {joueur}, {dom}) are filled in by the tool. */
 const WAKHAN={
 t:"Play with Wakhan",
-chapo:"Wakhan is the automated opponent of Pax Pamir: she plays against one or two players, and she can win the game like anyone else! This tool replaces her deck of 24 AI cards. It draws her card, reads both arrows for you, then tells you what to look at on the table, and in what order, so you can play her turn without forgetting anything.",
+chapo:"This tool replaces Wakhan's 24 AI cards: it draws her card, reads the arrows and tells you what to do, step by step.",
 coal:{a:"Afghan",b:"British",r:"Russian"},
 sect:{pol:"political",mil:"military",eco:"economic",esp:"intelligence"},
 /* region names next to their symbol (mapping read on the French board, photo of 14/12/2026 ; English names as in the guide) */
@@ -640,138 +641,123 @@ lignes:{
  Tx:"Tax.",Tr:"Betray.",Co:"Build.",De:"Move.",Cb:"Battle.",Ra:"Radicalize."
 },
 cond:{
- sansdep:{q:"Does Wakhan have a card with the Move action in her court?",r:[["No, she has none",true],["Yes, she has one",false]]},
- roup:{q:"Does Wakhan have fewer than 2 rupees?",r:[["Yes, she has fewer than 2 rupees",true],["No, she has 2 rupees or more",false]]},
- lim:{q:"Is Wakhan's court at its limit?",r:[["Yes, her court is full",true],["No, she still has room",false]]},
- moinsesp:{q:"Does Wakhan have fewer spies than another player?",r:[["Yes, a player has more than she does",true],["No, nobody has more than she does",false]]}
+ sansdep:{q:"Does she have a court card with the Move action?",r:[["No",true],["Yes",false]]},
+ roup:{q:"Does she have fewer than 2 rupees?",r:[["Yes",true],["No",false]]},
+ lim:{q:"Is her court full?",r:[["Yes",true],["No",false]]},
+ moinsesp:{q:"Does a player have more spies than she does?",r:[["Yes",true],["No",false]]}
 },
-auto:{mil:"military cards are not favored",eco:"political cards are not favored",dom:"no coalition is dominant",esp:"a coalition is dominant"},
+auto:{mil:"military not favored",eco:"political not favored",dom:"no dominant coalition",esp:"a coalition is dominant"},
 cour:{
- Tx:["Wakhan taxes a player rather than the market whenever she can, and she targets the player with the most rupees first.",
-  {j2:"If both players have the same number of rupees, the red arrow points to {joueur}."},
-  "Like any player, she can only tax someone if she rules a region matching one of that player's court cards, and if that player has rupees outside their tax shelter.",
-  "If no player can be taxed, she taxes the market: she takes the rupees from the leftmost cards of both rows. If the two rows are tied, the red arrow makes her take the {ligne} row."],
- Tr:["Wakhan betrays the highest priority card that has a prize and on which she has a spy. Cards in her own court count too!",
-  "She always takes the prize."],
- Co:["Wakhan builds armies of her pragmatic loyalty ({coal}) in a region she rules. If she rules several, she picks the one whose symbol is leftmost on the AI card.",
-  "She spends as many rupees as she can."],
- Cb:["Wakhan battles in a region where another player has pieces (tribes, or armies or roads of their loyalty) and where she has at least one army of her pragmatic loyalty ({coal}).",
-  "If several regions qualify, she picks the one whose symbol is leftmost on the AI card.",
-  "There she removes tribes first, then armies, then roads.",
-  "If no region qualifies, she battles on the highest priority court card where both she and another player have spies.",
-  {j2:"If both players can be attacked, the red arrow points to {joueur}."}],
- cbt:["Here Wakhan does not look for a region: she battles on the court card the line describes.",
-  {j2:"If both players can be attacked, the red arrow points to {joueur}."},
-  "If no court card meets these conditions, the line is ignored."],
- De:["Wakhan only moves armies, and she does not need roads to do so.",
-  "She moves armies of her pragmatic loyalty ({coal}) to adjacent regions where other players have tribes, so that she has as many armies there as there are tribes.",
-  "She never moves an army if that would make her lose a ruler token.",
-  "To choose the origin and destination regions, follow the region priority of the AI card."],
- Ca:["Wakhan buys the cheapest gift she can and places it on her player aid.",
-  "That gift counts as influence for all three coalitions."]
+ Tx:["She taxes the richest player if she can, otherwise the market (leftmost cards).",
+  {d2:"Both players tied: {joueur}."},
+  {d:"To tax a player, she must rule a region matching one of their court cards, and they must have rupees outside their tax shelter."},
+  {d:"Both market rows tied: the {ligne} row."}],
+ Tr:["The highest priority card with a prize and one of her spies, her own court included. She takes the prize."],
+ Co:["{coal} armies, in the region she rules that comes first in the priority, as many as her rupees allow."],
+ Cb:["In the first region of the priority where an opponent has pieces and she has a {coal} army. She removes tribes, then armies, then roads.",
+  {d:"No region qualifies? She battles on the highest priority court card where both she and an opponent have spies."},
+  {d2:"Both players can be attacked: {joueur}."}],
+ cbt:["On the court card the line describes. If there is none, the line is not possible.",
+  {d2:"Both players can be attacked: {joueur}."}],
+ De:["{coal} armies, no roads needed, to adjacent regions where opponents have tribes, until she has as many armies as there are tribes.",
+  "Never if that would lose her a ruler token.",
+  {d:"Origin and destination regions: in region priority order."}],
+ Ca:["The cheapest gift, placed on her player aid. It counts for all three coalitions."]
 },
 courNom:{Tx:"Tax",Tr:"Betray",Co:"Build",Cb:"Battle",De:"Move",Ca:"Gift"},
 ui:{
  dp:": ",
+ prec:"Details",
  nouv:"New game",
- nbQ:"How many players are facing Wakhan?",nb1:"One player",nb2:"Two players",
- loy1:"Your loyalty",loyG:"Loyalty of the player sitting to Wakhan's left",loyD:"Loyalty of the player sitting to Wakhan's right",
- favDep:"At the start of the game, it is always the political suit.",
- favQ:"Favored suit",
- go:"Start the game",manque:"First choose each loyalty and the favored suit.",
- prepT:"Before you start",
- prep:["Count Wakhan as a player when you set the size of the deck.",
-  "Leave her 24 AI cards in the box: the tool replaces them! Keep only her player aid. Wakhan has no loyalty dial, so this is where she will place her gifts.",
-  "Place her cylinders and her 4 starting rupees to the right of the player who chooses their loyalty last.",
-  "Wakhan takes the first turn of the game."],
+ nbQ:"How many players against Wakhan?",nb1:"One player",nb2:"Two players",
+ loy1:"Your loyalty",loyG:"Loyalty of the player to Wakhan's left",loyD:"Loyalty of the player to Wakhan's right",
+ go:"Start the game",manque:"First choose each loyalty.",
+ prepT:"Setup",
+ prep:["Wakhan counts as a player for the size of the deck.",
+  "Her AI cards stay in the box. Keep her player aid, her gifts go on it.",
+  "Her cylinders and 4 rupees go to the right of the last player to choose a loyalty.",
+  "Wakhan goes first."],
  tourT:"Wakhan's turn",
- premier:"Wakhan goes first: draw her first card!",
- aVous1:"Your turn! When you are done, come back and draw Wakhan's card.",
- aVous2:"Your turn! When it is Wakhan's turn again, come back and draw her card.",
- avant:"Before drawing, check under “The table” that the loyalties and the favored suit are up to date: the tool uses them to read the card.",
- tirer:"Draw an AI card",
+ premier:"Wakhan goes first: draw her card!",
+ aVous:"Your turn! Come back here on Wakhan's turn.",
+ avant:"Has the favored suit or a loyalty changed? Fix it under “The table” before drawing.",
+ tirer:"Draw Wakhan's card",
  carteT:"AI card",tourN:"turn {n}",
- lp:"Pragmatic loyalty",lpCe:"this turn",lpPris:"already a player's loyalty",
- lpExp:"The first loyalty on the card that no player shares: this turn, Wakhan places, moves and battles with blocks of that coalition.",
- actT:"Wakhan's actions",boucle:"If there are actions left to take, start again from the top of this card.",
+ lp:"Pragmatic loyalty",lpCe:"this turn",lpPris:"taken",
+ actT:"Actions",
  regT:"Region priority",regExp:"from left to right",
  flR:"Red arrow",flN:"Black arrow",
- flRx:"{ligne} row of the market, far {cote} of her court",flNx:"column {col} of the market",
- ligneM:{S:"top",I:"bottom"},cote:{S:"left",I:"right"},joueur:{S:"the player sitting to her left",I:"the player sitting to her right"},
- melange:"The AI deck was empty: the tool shuffled the discard pile into a new deck, then drew again.",
- e:{fait:"done",bonus:"done as a bonus",saute:"not possible",auto:"does not apply"},
- actN:"Action {n} of 2",ligneN:"Line {n} of the card",
+ flRx:"{ligne} row, far {cote} of her court",flNx:"market column {col}",
+ ligneM:{S:"top",I:"bottom"},cote:{S:"left",I:"right"},joueur:{S:"the player to her left",I:"the player to her right"},
+ melange:"Deck empty: the discard pile was reshuffled.",
+ e:{fait:"done",bonus:"bonus",saute:"not possible",auto:"does not apply"},
+ actN:"Action {n} of 2",ligneN:"Line {n}",
  reprise:"One action left: back to the top of the card.",
- qDom:"Is there a Dominance Check card in the market?",oui:"Yes",non:"No",
- qCD:"Is a coalition dominant right now?",cdNon:"None",
- pDom:"Dominance Check in the market",pCD:"Dominant coalition",modif:"change",
- ambT:"Wakhan's ambition",
- amb:"Before reading the line, check this: if Wakhan can buy the Dominance Check and would then score more victory points than any player, or win the game, she uses her action to buy it right away.",
- ambB:"Wakhan buys the Dominance Check",
- courCommun:"Wakhan needs a court card that has this action and has not been used this turn. If several cards qualify, she uses the one with the highest priority.",
- courFav:"Done, with a card of the favored suit ({fav}): it is a bonus action and does not count toward her two actions",
- courAutre:"Done, with a card of another suit",
- imp:"Not possible: on to the next line",
- raSpec:"Look for that card in the market. If several cards qualify, Wakhan takes the cheapest, then the one with the highest card number.",
+ qDom:"Is a Dominance Check in the market?",oui:"Yes",non:"No",
+ qCD:"Which coalition is dominant?",cdNon:"None",
+ pDom:"Dominance Check in market",pCD:"Dominant coalition",modif:"change",
+ ambT:"Ambition",
+ amb:"If buying the Dominance Check puts her ahead on points or wins her the game, she buys it instead.",
+ ambB:"She buys it",
+ courCommun:"She uses her highest priority court card that has this action and has not been used this turn.",
+ courFav:"Done with a {fav} card (bonus)",
+ courAutre:"Done with another card",
+ imp:"Not possible",
+ raSpec:"Find it in the market. Several qualify? The cheapest, then the highest number.",
  raDomCoal:"Dominant coalition: {dom}.",
- gouv:"To work out who rules a region, Wakhan counts her tribes plus the armies of the coalition with the most armies in that region.",
- achete:"Wakhan buys that card",
- aucune:"No card qualifies, or she cannot afford it: on to the next line",
- raFl:["Follow the arrows! Wakhan buys the card in the {ligne} row of the market, in column {col}.",
-  "If that card is not a valid choice, she takes the first valid card to its left. When she runs out of cards on that row, she starts again from column {col} on the other row.",
-  "Like any player, she cannot buy a card on which she placed a rupee this turn."],
+ gouv:"She rules a region if her tribes, plus the armies of the coalition with the most armies, come out ahead.",
+ achete:"Bought",
+ aucune:"None, or too expensive",
+ raFl:["She buys the card in the {ligne} row, column {col}.",
+  "Not possible? The first valid card to its left, then the other row from column {col}.",
+  "Never a card she placed a rupee on this turn."],
  marche:"The market",mHaut:"top",mBas:"bottom",mAlt:"{ligne} row of the market, column {col}, counting from 0 to 5 from the left.",
- raDom:"A Dominance Check is in the market, and a coalition is dominant ({dom}). Wakhan picks the cheapest patriot of that coalition, then the cheapest card with the most army or road impact icons.",
- raDomNon:"A Dominance Check is in the market, and no coalition is dominant. Wakhan picks the cheapest card with the most spy or tribe impact icons.",
- raDomTie:"If several cards qualify, she takes the one with the highest card number.",
- raDomAmb:"She only buys the Dominance Check itself if her ambition is met.",
- aucuneGen:"Wakhan cannot buy any card: on to the next line",
- jouerT:"Wakhan plays the card right away",
- jouer:["She pays the cost of the card, like any player.",
-  "If another player rules the card's region, she must pay them the bribe to play it. If she cannot pay it, she discards the card.",
-  "She places the card at the far {cote} of her court, as the red arrow shows.",
-  "She resolves the impact icons as usual, with three differences:"],
- impact:["<b>Spies</b> go on the highest priority card whose region matches the card played, and on which Wakhan does not have the most spies.",
-  "<b>Roads</b> are blocks of her pragmatic loyalty ({coal}). Place them one at a time on the borders of the card's region, following the region priority of the AI card from left to right. If there are roads left to place, start the sequence again.",
-  "<b>Patriots</b> do not change the colour of the blocks: Wakhan always places armies and roads of her pragmatic loyalty ({coal}), whatever the colour of the impact icons."],
- jouee:"The card is played",defaussee:"The card is discarded, because she cannot pay the bribe",
- rien:"No line of the card can be carried out any more: Wakhan stops her actions here.",
+ raDom:"She buys the cheapest {dom} patriot, otherwise the cheapest card with the most army or road icons.",
+ raDomNon:"She buys the cheapest card with the most spy or tribe icons.",
+ raDomTie:"If tied, the highest number.",
+ raDomAmb:"The Dominance Check itself only if her ambition is met.",
+ aucuneGen:"Nothing she can buy",
+ jouerT:"She plays it at once",
+ jouer:["She pays for the card and any bribe. Can't pay the bribe? She discards it.",
+  "She places it at the far {cote} of her court."],
+ impact:["<b>Spies</b> on the highest priority card of the same region where she does not have the most spies.",
+  "<b>Roads</b> one at a time on the region's borders, in priority order, looping around.",
+  "<b>Armies and roads</b> always {coal}, even for a patriot."],
+ jouee:"Played",defaussee:"Discarded",
+ rien:"No line can be carried out any more: her actions end here.",
  bonusT:"Bonus actions",
- bonus:["Wakhan now takes every bonus action she can, with her court cards of the favored suit ({fav}) that have not been used this turn.",
-  "Start with the leftmost unused card in her court, and take the leftmost action on that card. Skip the actions that are not possible, and remember that a court card can only be used for one action per turn."],
+ bonus:"For each unused {fav} card in her court, from left to right, she takes the leftmost possible action.",
  bonusN:"Bonus actions taken: {n}",
- bonusFait:"A bonus action is done, I move on to the next card",bonusFin:"There is no bonus action left",
- netT:"Cleanup phase",
- net:["Wakhan ends her turn with the cleanup phase, like any player.",
-  "If she has to discard cards from her court, she lets go of these first, in this order:"],
- netL:["non-political cards","non-patriot cards","cards without leverage","cards where another player has more spies than she does","cards with the fewest spies","the lowest ranked cards","cards that are not of the favored suit ({fav})","the card with the lowest card number"],
- netLev:"If Wakhan has to discard a card with leverage and she has no rupees, she does not need to discard cards.",
- finTour:"Wakhan's turn is over",
- retour:"Go back",
+ bonusFait:"One done",bonusFin:"No more",
+ netT:"Cleanup",
+ net:"Like a player. If her court is over its limit, she discards cards in this order:",
+ netL:["non-political","non-patriot","without leverage","where an opponent has more spies than she does","with the fewest spies","lowest ranked","not of the {fav} suit","lowest card number"],
+ netLev:"A leverage card to discard while she has no rupees? She discards nothing.",
+ finTour:"End of Wakhan's turn",
+ retour:"Undo",
  table:"The table",loy1c:"Your loyalty",loyGc:"Player to Wakhan's left",loyDc:"Player to Wakhan's right",fav:"Favored suit",
  pioche:"AI deck: {n} cards, discard pile: {m}.",
  rappels:"Reminders",
  rPrio:"Which card does Wakhan choose?",
- prioI:"Whenever Wakhan has to choose a card, she goes down this list: the first criterion gives the possible cards, and the next ones break ties.",
+ prioI:"She goes down this list: the first criterion sorts, the next ones break ties.",
  prio:["a card of an opponent","a card of the favored suit ({fav})","a patriot of the dominant coalition","a card with a prize of the dominant coalition","another patriot","a card with leverage","the highest ranked card","the card with the highest card number"],
- prioEx:"For example, to betray, Wakhan first looks at her opponents' cards where she has a spy. If there are several, she keeps those of the favored suit, then the patriots of the dominant coalition, and so on.",
  rGen:"Wakhan's own rules",
- gen:["Wakhan pays and collects all costs like a player, including bribes.",
+ gen:["She pays and collects everything like a player, bribes included.",
   "The overthrow rule applies to her too.",
-  "When one of her court cards says she “may” do something, she always does it.",
-  "Wakhan is not loyal to any one coalition: she is loyal to all of them! She can collect prizes and patriots of different coalitions, and her gifts count for every coalition.",
-  "Her pragmatic loyalty only tells you which blocks she places, moves and battles with.",
-  "To work out whether she rules a region, count her tribes plus the armies of the coalition with the most armies in that region.",
-  "If she has to choose a suit, she always chooses the favored suit.",
-  "If she has to discard a card with leverage and she has no rupees, she does not need to discard cards."],
- rCour:"How Wakhan takes each court action",
- rNet:"The cleanup phase",
+  "When one of her cards says she “may” do something, she always does it.",
+  "She is loyal to every coalition: prizes and patriots of any colour, gifts that count everywhere.",
+  "Her pragmatic loyalty only says which blocks she places, moves and battles with.",
+  "She rules a region if her tribes, plus the armies of the coalition with the most armies, come out ahead.",
+  "If she has to choose a suit, she takes the favored suit.",
+  "A leverage card to discard while she has no rupees? She discards nothing."],
+ rCour:"Her court actions",
+ rNet:"Cleanup",
  rDC:"Dominance Check and victory",
- dc:"Wakhan scores points and claims victory like a normal player. As she is loyal to every coalition, she is in the running whichever coalition is dominant!",
+ dc:"She scores and wins like a player, whichever coalition is dominant, since she is loyal to all of them!",
  rPrep:"Setup",
  fin:"The game is over",finT:"Game over",
  finP:"Well done, you played this game against Wakhan right to the end!",
- nouvelle:"New game",conf:"Abandon the current game and set up a new one?",confOui:"Yes, new game",confNon:"No, keep playing"
+ nouvelle:"New game",conf:"Abandon the current game?",confOui:"Yes, new game",confNon:"No, keep playing"
 }};
 
 </script>
@@ -808,7 +794,7 @@ function charger(){
   if(!Array.isArray(s.hist))s.hist=[];
   if(s.t&&(!CARTE[s.t.c]||!CARTE[s.t.s]))s.t=null;
   if(s.t){s.t=Object.assign(TOUR(),s.t);if(!Array.isArray(s.t.etat))s.t.etat=[null,null,null]}
-  if(s.on&&!(s.loy[0]&&s.fav))s.on=false;
+  if(s.on&&!s.loy[0])s.on=false;
   return s}
 let S=charger(),CONF=false;
 const sauver=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -861,7 +847,7 @@ function agir(a,v){
     case "loy0":S.loy[0]=v;break;
     case "loy1":S.loy[1]=v;break;
     case "fav":S.fav=v;break;
-    case "go":if(!pret())return;S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
+    case "go":if(!pret())return;S.fav="pol";S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
     case "tirer":tirer();break;
     case "dom":pousser();t.dom=v==="1";break;
     case "cd":pousser();t.cd=v;break;
@@ -901,15 +887,20 @@ const seg=(a,vals,cur)=>`<div class="wk-seg" role="group">${vals.map(x=>`<button
 const segCoal=(a,cur)=>seg(a,COALS.map(k=>[k,pastille(k)+esc(W.coal[k])]),cur);
 const reps=l=>`<div class="wk-reps">${l.map(x=>`<button type="button" class="rep" data-a="${x[0]}"${x[1]===undefined?"":` data-v="${x[1]}"`}>${x[2]}</button>`).join("")}</div>`;
 /* une phrase {j2:…} n'apparaît qu'à deux joueurs (la flèche rouge départage les joueurs) */
-const liste=(l,x)=>`<ul class="wk-liste">${l.filter(p=>typeof p==="string"||S.nj===2).map(p=>`<li>${fmt(typeof p==="string"?p:p.j2,x)}</li>`).join("")}</ul>`;
-const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1])&&S.fav);
+const liste=(l,x,tout)=>{
+  const ok=p=>typeof p==="string"||p.j2!==undefined&&S.nj===2||p.d!==undefined||p.d2!==undefined&&S.nj===2;
+  const txt=p=>fmt(typeof p==="string"?p:p.j2||p.d||p.d2,x),det=p=>typeof p!=="string"&&(p.d!==undefined||p.d2!==undefined);
+  const m=l.filter(p=>ok(p)&&(tout||!det(p))),d=tout?[]:l.filter(p=>ok(p)&&det(p));
+  return `<ul class="wk-liste">${m.map(p=>`<li>${txt(p)}</li>`).join("")}</ul>`+prec(d.map(txt))};
+const prec=l=>l.length?`<details class="wk-prec"><summary>${U.prec}</summary><ul class="wk-liste">${l.map(p=>`<li>${p}</li>`).join("")}</ul></details>`:"";
+const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1]));
 
 function reglages(dep){
   let h="";
   if(dep)h+=`<p class="wk-lab">${U.nbQ}</p>`+seg("nj",[["1",U.nb1],["2",U.nb2]],String(S.nj));
   if(S.nj===1)h+=`<p class="wk-lab">${dep?U.loy1:U.loy1c}</p>`+segCoal("loy0",S.loy[0]);
   else h+=`<p class="wk-lab">${dep?U.loyG:U.loyGc}</p>`+segCoal("loy0",S.loy[0])+`<p class="wk-lab">${dep?U.loyD:U.loyDc}</p>`+segCoal("loy1",S.loy[1]);
-  return h+`<p class="wk-lab">${dep?U.favQ:U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav)+(dep?`<p class="wk-exp">${U.favDep}</p>`:"");
+  return dep?h:h+`<p class="wk-lab">${U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav);
 }
 const prepH=()=>`<ul class="wk-liste">${U.prep.map(p=>`<li>${p}</li>`).join("")}</ul>`;
 function depart(){
@@ -918,7 +909,7 @@ function depart(){
   <section class="wk-pan"><h2>${U.prepT}</h2>${prepH()}</section></div>`;
 }
 function attente(){
-  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?(S.nj===2?U.aVous2:U.aVous1):U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
+  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?U.aVous:U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
   <p class="wk-go"><button type="button" class="pri big" data-a="tirer">${U.tirer}</button></p></section>`;
 }
 function carte(){
@@ -926,8 +917,8 @@ function carte(){
   const st=i=>{const e=t.etat[i];if(!e)return "";const k=e.split(":");
     return k[0]==="auto"?`<span class="st non long">${U.e.auto}${U.dp}${W.auto[k[1]]}</span>`:`<span class="st${k[0]==="saute"?" non":""}">${U.e[k[0]]}</span>`};
   return `<div class="wk-carte"><div class="wk-c-hd"><b>${U.carteT}</b><span>${fmt(U.tourN,{n:S.tour})}</span></div><div class="wk-c-b">
-  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol><p class="wk-c-x">${U.lpExp}</p>
-  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol><p class="wk-boucle">${U.boucle}</p>
+  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol>
+  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol>
   <p class="wk-c-l">${U.regT}<small>${U.regExp}</small></p>${regs()}
   <div class="wk-fls"><div class="wk-fl r"><b>${U.flR}</b><strong>${esc(W.fl[r])}</strong>${fmt(U.flRx,x)}</div><div class="wk-fl n"><b>${U.flN}</b><strong>${noire()}</strong>${fmt(U.flNx,x)}</div></div>
   </div></div>`;
@@ -949,11 +940,11 @@ function marche(r,n,x){
 }
 function radGen(x){
   const t=S.t,fin=reps([["achete",undefined,U.achete],["imp",undefined,U.aucuneGen]]);
-  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p><p>${U.raDomTie} ${U.raDomAmb}</p>`+fin;
-  return `<p>${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<ul class="wk-liste">${U.raFl.slice(1).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`+fin;
+  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p>`+prec([U.raDomTie,U.raDomAmb])+fin;
+  return `<p class="wk-q">${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<p>${fmt(U.raFl[1],x)}</p>`+prec([U.raFl[2]])+fin;
 }
 function jouer(x){
-  return `<h3>${U.jouerT}</h3><ol class="wk-liste">${U.jouer.map((p,i)=>`<li>${fmt(p,x)}${i===3?`<ul>${U.impact.map(q=>`<li>${fmt(q,x)}</li>`).join("")}</ul>`:""}</li>`).join("")}</ol>`
+  return `<h3>${U.jouerT}</h3><ul class="wk-liste">${U.jouer.concat(U.impact).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`
     +regLigne()+reps([["jouee",undefined,U.jouee],["defaussee",undefined,U.defaussee]]);
 }
 function etapeAct(){
@@ -973,12 +964,12 @@ function etapeAct(){
   if(k==="Ra")return h+radGen(x);
   return h+`<p>${U.raSpec}</p>`+(k==="dom"?`<p><b>${fmt(U.raDomCoal,x)}</b></p>`:"")+(k==="gouv"?`<p>${U.gouv}</p>`:"")+reps([["achete",undefined,U.achete],["imp",undefined,U.aucune]]);
 }
-const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x)}`).join("");
-const netRef=x=>`<p>${U.net[0]}</p><p>${U.net[1]}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
+const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x,1)}`).join("");
+const netRef=x=>`<p>${U.net}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
 function etapeBonus(){
   const t=S.t,x=ctx();
-  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}${U.bonus.map(p=>`<p>${fmt(p,x)}</p>`).join("")}${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
-    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details open><summary>${U.rCour}</summary>${courRef(x)}</details>`;
+  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}<p>${fmt(U.bonus,x)}</p>${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
+    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details><summary>${U.rCour}</summary>${courRef(x)}</details>`;
 }
 function etape(){
   const t=S.t,h=t.ph==="act"?etapeAct():t.ph==="bonus"?etapeBonus():`<h2>${U.netT}</h2>${netRef(ctx())}<p class="wk-go"><button type="button" class="pri big" data-a="fintour">${U.finTour}</button></p>`;
@@ -990,7 +981,7 @@ function cote(){
   const x=ctx(),det=(id,t,h)=>`<details data-d="${id}"${OUV.has(id)?" open":""}><summary>${t}</summary>${h}</details>`;
   return `<section class="wk-pan"><h2>${U.table}</h2>${reglages(false)}<p class="wk-pioche">${fmt(U.pioche,{n:S.pioche.length,m:S.def.length})}</p></section>
   <section class="wk-pan"><h2>${U.rappels}</h2>
-  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.prioEx}</p>`)}
+  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol>`)}
   ${det("gen",U.rGen,`<ul>${U.gen.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
   ${S.t?det("cour",U.rCour,courRef(x)):""}
   ${det("net",U.rNet,netRef(x))}

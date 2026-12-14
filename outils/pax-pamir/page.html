@@ -213,6 +213,7 @@ body.livre:has(#tab-wakhan.on) .apphead .lrmp-onglets>[aria-selected="true"]{bac
 .wk-pan summary{cursor:pointer;font-weight:600}
 .wk-pan details ol,.wk-pan details ul{margin:8px 0;padding-left:1.25em;font-size:15.5px}
 .wk-pan details p{font-size:15.5px}
+.wk-pan details.wk-prec{border:0;padding:2px 0 6px}.wk-pan details.wk-prec summary{font-weight:400;font-size:14.5px;color:var(--muted)}
 .wk-pan details h4{font:700 17px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04;margin:12px 0 2px}
 .wk-pan p.wk-pioche{font-size:14.5px;color:var(--muted);margin:16px 0 0}
 .wk-fin{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 10px}
@@ -409,7 +410,7 @@ function charger(){
   if(!Array.isArray(s.hist))s.hist=[];
   if(s.t&&(!CARTE[s.t.c]||!CARTE[s.t.s]))s.t=null;
   if(s.t){s.t=Object.assign(TOUR(),s.t);if(!Array.isArray(s.t.etat))s.t.etat=[null,null,null]}
-  if(s.on&&!(s.loy[0]&&s.fav))s.on=false;
+  if(s.on&&!s.loy[0])s.on=false;
   return s}
 let S=charger(),CONF=false;
 const sauver=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -462,7 +463,7 @@ function agir(a,v){
     case "loy0":S.loy[0]=v;break;
     case "loy1":S.loy[1]=v;break;
     case "fav":S.fav=v;break;
-    case "go":if(!pret())return;S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
+    case "go":if(!pret())return;S.fav="pol";S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
     case "tirer":tirer();break;
     case "dom":pousser();t.dom=v==="1";break;
     case "cd":pousser();t.cd=v;break;
@@ -502,15 +503,20 @@ const seg=(a,vals,cur)=>`<div class="wk-seg" role="group">${vals.map(x=>`<button
 const segCoal=(a,cur)=>seg(a,COALS.map(k=>[k,pastille(k)+esc(W.coal[k])]),cur);
 const reps=l=>`<div class="wk-reps">${l.map(x=>`<button type="button" class="rep" data-a="${x[0]}"${x[1]===undefined?"":` data-v="${x[1]}"`}>${x[2]}</button>`).join("")}</div>`;
 /* une phrase {j2:…} n'apparaît qu'à deux joueurs (la flèche rouge départage les joueurs) */
-const liste=(l,x)=>`<ul class="wk-liste">${l.filter(p=>typeof p==="string"||S.nj===2).map(p=>`<li>${fmt(typeof p==="string"?p:p.j2,x)}</li>`).join("")}</ul>`;
-const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1])&&S.fav);
+const liste=(l,x,tout)=>{
+  const ok=p=>typeof p==="string"||p.j2!==undefined&&S.nj===2||p.d!==undefined||p.d2!==undefined&&S.nj===2;
+  const txt=p=>fmt(typeof p==="string"?p:p.j2||p.d||p.d2,x),det=p=>typeof p!=="string"&&(p.d!==undefined||p.d2!==undefined);
+  const m=l.filter(p=>ok(p)&&(tout||!det(p))),d=tout?[]:l.filter(p=>ok(p)&&det(p));
+  return `<ul class="wk-liste">${m.map(p=>`<li>${txt(p)}</li>`).join("")}</ul>`+prec(d.map(txt))};
+const prec=l=>l.length?`<details class="wk-prec"><summary>${U.prec}</summary><ul class="wk-liste">${l.map(p=>`<li>${p}</li>`).join("")}</ul></details>`:"";
+const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1]));
 
 function reglages(dep){
   let h="";
   if(dep)h+=`<p class="wk-lab">${U.nbQ}</p>`+seg("nj",[["1",U.nb1],["2",U.nb2]],String(S.nj));
   if(S.nj===1)h+=`<p class="wk-lab">${dep?U.loy1:U.loy1c}</p>`+segCoal("loy0",S.loy[0]);
   else h+=`<p class="wk-lab">${dep?U.loyG:U.loyGc}</p>`+segCoal("loy0",S.loy[0])+`<p class="wk-lab">${dep?U.loyD:U.loyDc}</p>`+segCoal("loy1",S.loy[1]);
-  return h+`<p class="wk-lab">${dep?U.favQ:U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav)+(dep?`<p class="wk-exp">${U.favDep}</p>`:"");
+  return dep?h:h+`<p class="wk-lab">${U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav);
 }
 const prepH=()=>`<ul class="wk-liste">${U.prep.map(p=>`<li>${p}</li>`).join("")}</ul>`;
 function depart(){
@@ -519,7 +525,7 @@ function depart(){
   <section class="wk-pan"><h2>${U.prepT}</h2>${prepH()}</section></div>`;
 }
 function attente(){
-  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?(S.nj===2?U.aVous2:U.aVous1):U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
+  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?U.aVous:U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
   <p class="wk-go"><button type="button" class="pri big" data-a="tirer">${U.tirer}</button></p></section>`;
 }
 function carte(){
@@ -527,8 +533,8 @@ function carte(){
   const st=i=>{const e=t.etat[i];if(!e)return "";const k=e.split(":");
     return k[0]==="auto"?`<span class="st non long">${U.e.auto}${U.dp}${W.auto[k[1]]}</span>`:`<span class="st${k[0]==="saute"?" non":""}">${U.e[k[0]]}</span>`};
   return `<div class="wk-carte"><div class="wk-c-hd"><b>${U.carteT}</b><span>${fmt(U.tourN,{n:S.tour})}</span></div><div class="wk-c-b">
-  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol><p class="wk-c-x">${U.lpExp}</p>
-  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol><p class="wk-boucle">${U.boucle}</p>
+  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol>
+  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol>
   <p class="wk-c-l">${U.regT}<small>${U.regExp}</small></p>${regs()}
   <div class="wk-fls"><div class="wk-fl r"><b>${U.flR}</b><strong>${esc(W.fl[r])}</strong>${fmt(U.flRx,x)}</div><div class="wk-fl n"><b>${U.flN}</b><strong>${noire()}</strong>${fmt(U.flNx,x)}</div></div>
   </div></div>`;
@@ -550,11 +556,11 @@ function marche(r,n,x){
 }
 function radGen(x){
   const t=S.t,fin=reps([["achete",undefined,U.achete],["imp",undefined,U.aucuneGen]]);
-  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p><p>${U.raDomTie} ${U.raDomAmb}</p>`+fin;
-  return `<p>${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<ul class="wk-liste">${U.raFl.slice(1).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`+fin;
+  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p>`+prec([U.raDomTie,U.raDomAmb])+fin;
+  return `<p class="wk-q">${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<p>${fmt(U.raFl[1],x)}</p>`+prec([U.raFl[2]])+fin;
 }
 function jouer(x){
-  return `<h3>${U.jouerT}</h3><ol class="wk-liste">${U.jouer.map((p,i)=>`<li>${fmt(p,x)}${i===3?`<ul>${U.impact.map(q=>`<li>${fmt(q,x)}</li>`).join("")}</ul>`:""}</li>`).join("")}</ol>`
+  return `<h3>${U.jouerT}</h3><ul class="wk-liste">${U.jouer.concat(U.impact).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`
     +regLigne()+reps([["jouee",undefined,U.jouee],["defaussee",undefined,U.defaussee]]);
 }
 function etapeAct(){
@@ -574,12 +580,12 @@ function etapeAct(){
   if(k==="Ra")return h+radGen(x);
   return h+`<p>${U.raSpec}</p>`+(k==="dom"?`<p><b>${fmt(U.raDomCoal,x)}</b></p>`:"")+(k==="gouv"?`<p>${U.gouv}</p>`:"")+reps([["achete",undefined,U.achete],["imp",undefined,U.aucune]]);
 }
-const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x)}`).join("");
-const netRef=x=>`<p>${U.net[0]}</p><p>${U.net[1]}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
+const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x,1)}`).join("");
+const netRef=x=>`<p>${U.net}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
 function etapeBonus(){
   const t=S.t,x=ctx();
-  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}${U.bonus.map(p=>`<p>${fmt(p,x)}</p>`).join("")}${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
-    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details open><summary>${U.rCour}</summary>${courRef(x)}</details>`;
+  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}<p>${fmt(U.bonus,x)}</p>${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
+    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details><summary>${U.rCour}</summary>${courRef(x)}</details>`;
 }
 function etape(){
   const t=S.t,h=t.ph==="act"?etapeAct():t.ph==="bonus"?etapeBonus():`<h2>${U.netT}</h2>${netRef(ctx())}<p class="wk-go"><button type="button" class="pri big" data-a="fintour">${U.finTour}</button></p>`;
@@ -591,7 +597,7 @@ function cote(){
   const x=ctx(),det=(id,t,h)=>`<details data-d="${id}"${OUV.has(id)?" open":""}><summary>${t}</summary>${h}</details>`;
   return `<section class="wk-pan"><h2>${U.table}</h2>${reglages(false)}<p class="wk-pioche">${fmt(U.pioche,{n:S.pioche.length,m:S.def.length})}</p></section>
   <section class="wk-pan"><h2>${U.rappels}</h2>
-  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.prioEx}</p>`)}
+  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol>`)}
   ${det("gen",U.rGen,`<ul>${U.gen.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
   ${S.t?det("cour",U.rCour,courRef(x)):""}
   ${det("net",U.rNet,netRef(x))}
