@@ -203,9 +203,9 @@ body.livre:has(#tab-wakhan.on) .apphead .lrmp-onglets>[aria-selected="true"]{bac
 .wk-lig .st{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:#cfe9d8;color:#14532f}
 .wk-lig .st.non{background:#e6e0cf;color:#4a5550}
 .wk-boucle{margin:6px 0 0;font-style:italic;font-size:14.5px;color:#4a5550}
-.wk-reg{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:0}
-.wk-reg li{display:flex;align-items:center;gap:5px;margin:0;font-weight:600;font-size:15px}
-.wk-reg li+li::before{content:"›";margin:0 3px 0 1px;color:#6b6652;font-weight:700}
+.wk-reg{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 3px;margin:0;padding:0}
+.wk-reg li{display:flex;align-items:center;gap:5px;margin:0;font-weight:600;font-size:15px;white-space:nowrap}
+.wk-reg li:not(:last-child)::after{content:"›";margin:0 4px 0 2px;color:#6b6652;font-weight:700}
 .wk-forme{flex:none;color:#14211e}
 .wk-fls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 @media (max-width:520px){.wk-fls{grid-template-columns:1fr}}
@@ -619,8 +619,8 @@ t:"Jouer avec Wakhan",
 chapo:"Wakhan est l'adversaire virtuelle de Pax Pamir : elle affronte un ou deux joueurs, et elle peut gagner la partie comme n'importe qui ! Cet outil remplace sa pioche de 24 cartes IA. Il tire sa carte, lit les deux flèches à votre place, puis vous dit quoi regarder sur la table, et dans quel ordre, pour jouer son tour sans rien oublier.",
 coal:{a:"Afghans",b:"Anglais",r:"Russes"},
 sect:{pol:"politique",mil:"militaire",eco:"économique",esp:"espionnage"},
-/* nom des régions, à côté de leur symbole (vide tant que Paul n'a pas donné la correspondance) */
-reg:{o:"",p:"",g:"",c:"",s:"",q:""},
+/* nom des régions, à côté de leur symbole : orthographe du plateau français (photo de Paul, 14/12/2026) */
+reg:{o:"Herat",p:"Kaboul",g:"Transcaspie",c:"Penjab",s:"Perse",q:"Kandahar"},
 forme:{o:"octogone",p:"pentagone",g:"étoile à huit branches",c:"cercle",s:"étoile à cinq branches",q:"carré"},
 fl:{S:"Supérieur (Gauche)",I:"Inférieur (Droite)"},
 lignes:{

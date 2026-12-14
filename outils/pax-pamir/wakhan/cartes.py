@@ -13,6 +13,8 @@ import json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__))
 # pastilles des cartes : vert à l'oiseau, rose au lion, jaune à l'ours
 COAL = {"vert": "a", "rose": "b", "jaune": "r"}          # a = Afghans, b = Anglais, r = Russes
+# symboles des régions, lus sur le plateau (photo de Paul, 14/12/2026) : octogone = Herat, pentagone = Kaboul, étoile à huit branches = Transcaspie,
+# cercle = Penjab, étoile à cinq branches = Perse, carré = Kandahar. Les noms affichés sont dans WAKHAN.reg (contenu/<langue>/wakhan.js).
 FORME = {"octogone": "o", "pentagone": "p", "etoile8": "g", "cercle": "c", "etoile5": "s", "carre": "q"}
 LIGNE = {
     "Si une coalition est dominante, radicalisez un patriote correspondant.": "dom",

@@ -7,8 +7,8 @@ t:"Play with Wakhan",
 chapo:"Wakhan is the automated opponent of Pax Pamir: she plays against one or two players, and she can win the game like anyone else! This tool replaces her deck of 24 AI cards. It draws her card, reads both arrows for you, then tells you what to look at on the table, and in what order, so you can play her turn without forgetting anything.",
 coal:{a:"Afghan",b:"British",r:"Russian"},
 sect:{pol:"political",mil:"military",eco:"economic",esp:"intelligence"},
-/* region names next to their symbol (empty until the mapping is confirmed) */
-reg:{o:"",p:"",g:"",c:"",s:"",q:""},
+/* region names next to their symbol (mapping read on the French board, photo of 14/12/2026 ; English names as in the guide) */
+reg:{o:"Herat",p:"Kabul",g:"Transcaspia",c:"Punjab",s:"Persia",q:"Kandahar"},
 forme:{o:"octagon",p:"pentagon",g:"eight-pointed star",c:"circle",s:"five-pointed star",q:"square"},
 fl:{S:"Top (Left)",I:"Bottom (Right)"},
 lignes:{

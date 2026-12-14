@@ -17,8 +17,9 @@ Il n'y a aucun outil de jeu pour Pax Pamir. L'automa serait un **livre « Outils
 - **En ligne** : onglet « Jouer avec Wakhan » de `pax-pamir/` (adresse `pax-pamir/#wakhan`), FR et EN, livre Outils sur l'accueil. Tout est décrit à la fin de `CLAUDE.md`
   (section « Pax Pamir : outil « Jouer avec Wakhan » ») : sources, cartes, moteur, sauvegarde `pp-wakhan`, tests.
 - **Décisions de Paul** : pas-à-pas guidé, adresse `pax-pamir/#wakhan`, encart de don discret en fin de partie. Rien après la page 18 du livret.
-- **Cinq points à confirmer par Paul** (posés le 14/12/2026, l'outil a été construit avec la lecture la plus naturelle) : coalitions des trois pastilles, nom des six régions (symboles seuls pour l'instant),
+- **Quatre points à confirmer par Paul** (posés le 14/12/2026, l'outil a été construit avec la lecture la plus naturelle) : coalitions des trois pastilles,
   flèche rouge entre deux joueurs, colonne 0 du marché à gauche, « marché » et « Combattre » plutôt que « rivière » et « Bataille ».
+  Le nom des six régions est réglé (photo du plateau, 14/12/2026) : l'outil les affiche à côté des symboles, avec l'orthographe du plateau (Kaboul, Penjab, Herat), à confirmer face au guide (Kabul, Punjab, Hérat).
 - **À proposer à Paul** : le texte de l'entrée « Quoi de neuf » (rien n'est annoncé sur l'accueil tant qu'il ne l'a pas validé), une relecture du pas-à-pas en jouant une vraie partie, l'image de partage (elle dit encore « Guide stratégique » seulement).
 - **Idées non faites, à ne proposer que s'il demande** : une fiche A5 du tour de Wakhan, le suivi des roupies ou de la cour de Wakhan dans l'outil.
 

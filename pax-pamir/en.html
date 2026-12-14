@@ -203,9 +203,9 @@ body.livre:has(#tab-wakhan.on) .apphead .lrmp-onglets>[aria-selected="true"]{bac
 .wk-lig .st{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:#cfe9d8;color:#14532f}
 .wk-lig .st.non{background:#e6e0cf;color:#4a5550}
 .wk-boucle{margin:6px 0 0;font-style:italic;font-size:14.5px;color:#4a5550}
-.wk-reg{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:0}
-.wk-reg li{display:flex;align-items:center;gap:5px;margin:0;font-weight:600;font-size:15px}
-.wk-reg li+li::before{content:"›";margin:0 3px 0 1px;color:#6b6652;font-weight:700}
+.wk-reg{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 3px;margin:0;padding:0}
+.wk-reg li{display:flex;align-items:center;gap:5px;margin:0;font-weight:600;font-size:15px;white-space:nowrap}
+.wk-reg li:not(:last-child)::after{content:"›";margin:0 4px 0 2px;color:#6b6652;font-weight:700}
 .wk-forme{flex:none;color:#14211e}
 .wk-fls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 @media (max-width:520px){.wk-fls{grid-template-columns:1fr}}
@@ -618,8 +618,8 @@ t:"Play with Wakhan",
 chapo:"Wakhan is the automated opponent of Pax Pamir: she plays against one or two players, and she can win the game like anyone else! This tool replaces her deck of 24 AI cards. It draws her card, reads both arrows for you, then tells you what to look at on the table, and in what order, so you can play her turn without forgetting anything.",
 coal:{a:"Afghan",b:"British",r:"Russian"},
 sect:{pol:"political",mil:"military",eco:"economic",esp:"intelligence"},
-/* region names next to their symbol (empty until the mapping is confirmed) */
-reg:{o:"",p:"",g:"",c:"",s:"",q:""},
+/* region names next to their symbol (mapping read on the French board, photo of 14/12/2026 ; English names as in the guide) */
+reg:{o:"Herat",p:"Kabul",g:"Transcaspia",c:"Punjab",s:"Persia",q:"Kandahar"},
 forme:{o:"octagon",p:"pentagon",g:"eight-pointed star",c:"circle",s:"five-pointed star",q:"square"},
 fl:{S:"Top (Left)",I:"Bottom (Right)"},
 lignes:{

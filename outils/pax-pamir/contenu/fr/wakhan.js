@@ -6,8 +6,8 @@ t:"Jouer avec Wakhan",
 chapo:"Wakhan est l'adversaire virtuelle de Pax Pamir : elle affronte un ou deux joueurs, et elle peut gagner la partie comme n'importe qui ! Cet outil remplace sa pioche de 24 cartes IA. Il tire sa carte, lit les deux flèches à votre place, puis vous dit quoi regarder sur la table, et dans quel ordre, pour jouer son tour sans rien oublier.",
 coal:{a:"Afghans",b:"Anglais",r:"Russes"},
 sect:{pol:"politique",mil:"militaire",eco:"économique",esp:"espionnage"},
-/* nom des régions, à côté de leur symbole (vide tant que Paul n'a pas donné la correspondance) */
-reg:{o:"",p:"",g:"",c:"",s:"",q:""},
+/* nom des régions, à côté de leur symbole : orthographe du plateau français (photo de Paul, 14/12/2026) */
+reg:{o:"Herat",p:"Kaboul",g:"Transcaspie",c:"Penjab",s:"Perse",q:"Kandahar"},
 forme:{o:"octogone",p:"pentagone",g:"étoile à huit branches",c:"cercle",s:"étoile à cinq branches",q:"carré"},
 fl:{S:"Supérieur (Gauche)",I:"Inférieur (Droite)"},
 lignes:{

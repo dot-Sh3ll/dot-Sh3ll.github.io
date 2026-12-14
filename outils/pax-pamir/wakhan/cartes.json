@@ -5,7 +5,7 @@
   "loyaute": "de gauche à droite sur la carte ; vert = rond vert à l'oiseau, rose = rond rose au lion, jaune = rond jaune à l'ours (coalitions à confirmer par Paul)",
   "fleche_rouge": "chevron rouge du bord gauche, en haut (à côté de Loyauté Pragmatique) ou en bas (à côté des régions) : il désigne la mention du haut ou du bas du verso de la première carte de la pioche",
   "fleche_noire": "case du bord gauche où se trouve l'ornement noir, de 1 (en haut) à 6 (en bas) : il désigne le nombre de même rang sur le verso de la première carte de la pioche",
-  "regions": "de gauche à droite sur la carte ; formes à relier aux régions du plateau (à confirmer par Paul)",
+  "regions": "de gauche à droite sur la carte. Symboles lus sur le plateau français (photo de Paul, 14/12/2026) : octogone = Herat, pentagone = Kaboul, etoile8 = Transcaspie, cercle = Penjab, etoile5 = Perse, carre = Kandahar",
   "actions": "toutes les cartes finissent par « S'il reste des actions à mener, recommencez au début de cette carte. »",
   "verso": "mention du haut, mention du bas, et les six nombres du bord droit, de haut en bas ; la flèche rouge de la carte tirée désigne la mention du haut ou du bas, la flèche noire le nombre de même rang, sur le verso de la carte suivante de la pioche"
  },
