@@ -387,12 +387,12 @@ function howTo(sc){if(sc.volk)return '';
   return `<details class="howto"><summary>Mise en place pas à pas</summary><ol>${li.map(x=>`<li>${x}</li>`).join('')}</ol><p class="muted"><small>Règles générales du livret. Ce que le scénario précise au-dessus l'emporte.</small></p></details>`}
 function scenChips(sc){return `<div class="row chips"><span class="chip">${sc.mode==='solo'?'Solo':'Coop à 2'}</span><span class="chip ${sc.src==='Maison'?'home':'off'}">${sc.src}</span>${sc.ext?`<span class="chip long">${sc.ext}</span>`:''}${sc.quest?`<span class="chip quest">Module Quêtes (maison)</span>`:''}${(()=>{const b=carnetStats()[sc.id];return b?`<span class="chip done">${b.win?'Réussi':'Tenté'}</span>`:''})()}<span class="chip">${sc.r} Manches</span><span class="chip ${sc.long?'long':''}">${sc.t}</span>${pips(sc.d)}</div>`}
 function renderScen(){
-  const list=SCEN.filter(x=>(F.mode==='all'||x.mode===F.mode)&&(F.src==='all'||(F.src==='off'?x.src!=='Maison':x.src==='Maison'))&&(!F.short||!x.long)&&(F.box==='all'||(F.box==='quest'?!!x.quest:(F.box==='ext')===!!x.ext))).sort((a,b)=>a.d-b.d);
+  const list=SCEN.filter(x=>(F.mode==='all'||x.mode===F.mode)&&(F.src==='all'||(F.src==='off'?x.src!=='Maison':x.src==='Maison'))&&(!F.short||!x.long)&&(QM!=='off'||!x.quest)&&(F.box==='all'||(F.box==='quest'?!!x.quest:F.box==='ext'?!!x.ext:!x.ext&&!x.quest))).sort((a,b)=>a.d-b.d);
   const fb=(k,v,l)=>`<button data-f="${k}:${v}" class="${String(F[k])===String(v)?'on':''}">${l}</button>`;
   return `<section class="panel"><h2>Choisir un scénario</h2>
     <div class="row">${fb('mode','all','Tous')}${fb('mode','solo','Solo')}${fb('mode','coop','Coop à 2')}</div>
     <div class="row">${fb('src','all','Toutes origines')}${fb('src','off','Livret')}${fb('src','home','Maison')}</div>
-    <div class="row">${fb('box','all','Tout matériel')}${fb('box','base','Boîte de base')}${fb('box','ext','Avec extension')}${fb('box','quest','Module Quêtes')}</div>
+    <div class="row">${fb('box','all','Tout matériel')}${fb('box','base','Boîte de base')}${fb('box','ext','Avec extension')}${QM!=='off'?fb('box','quest','Module Quêtes'):''}</div>
     <div class="sub">Module Quêtes</div><div class="row">${['off','normal','merc','hero'].map(m=>`<button data-qm="${m}" class="${QM===m?'on':''}">${QML[m]}</button>`).join('')}</div>
     <p class="muted"><small>${QM==='normal'?'Mode Normal : chaque Cité gagne +1 niveau dans les scénarios classiques, pour compenser les récompenses des quêtes.':QM==='off'?'Module désactivé : les scénarios se jouent comme au livret.':'Mode '+QML[QM]+' : un seul lancer de dé, la difficulté vient du tirage, les Cités gardent leur niveau.'} Les scénarios marqués « Module Quêtes » sont déjà calibrés.</small></p>
     <div class="row">${fb('short',!F.short,F.short?'Parties de plus de 3 h masquées':'Parties de plus de 3 h affichées')}</div>
@@ -662,7 +662,7 @@ let confirmReset=false,confirmUse=null,confirmFinish=false;
 APPROOT.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
   if(d.view){S.view=d.view;save();return render()}
   if(d.f){const [k,v]=d.f.split(':');F[k]=k==='short'?v==='true':v;return render()}
-  if(d.qm){QM=d.qm;try{localStorage.setItem('mk-quetes-mode',QM)}catch(e){}return render()}
+  if(d.qm){QM=d.qm;if(QM==='off'&&F.box==='quest')F.box='all';try{localStorage.setItem('mk-quetes-mode',QM)}catch(e){}return render()}
   if(d.use){if(S.phase!=='setup'&&S.phase!=='over'&&confirmUse!==d.use){confirmUse=d.use;t.textContent='Une partie est en cours : toucher encore pour la remplacer';return}confirmUse=null;return useScen(d.use)}
   if(d.mode){S.mode=d.mode;save();return render()}
   if(d.dc){const [i,k]=d.dc.split(':');S.dummyCrys[+i]=k;save();return render()}
