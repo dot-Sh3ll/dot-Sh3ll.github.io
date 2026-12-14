@@ -1,11 +1,17 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 14/12/2026, 10 h 50, mise à jour à 13 h)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 14/12/2026, 23 h 30)
 
-**Chantier suivant (Paul, 14/12/2026) : un automa pour le Wakhan de Pax Pamir (seconde édition).** L'outil « Jouer avec Wakhan » est construit et en ligne (voir « État au 14/12/2026, 13 h »). Paul relance lui-même le sujet : on peut donc en parler.
-Fait depuis le 11/12 (détail à la fin de `CLAUDE.md`) : tasse centrée sur FR · EN, « guide stratégique » partout (plus « guide de stratégie »), onglet Salles de Nemesis (nom dans la bande de couleur),
-Mage Knight (filtre des scénarios cohérent avec le module Quêtes, bonne réponse de nouveau verte dans les décisions, question « dé de Faction bleu » retirée).
+**État : rien en cours.** L'outil « Jouer avec Wakhan » de Pax Pamir est terminé, en ligne et annoncé sur l'accueil (« Quoi de neuf » du 14/12/2026).
+Publication BGG de l'outil rédigée pour Paul le 14/12/2026 au soir (il la poste lui-même).
+Fait le 14/12 après la mise en ligne (détail à la fin de `CLAUDE.md`) : quatre points confirmés par Paul, secteur favorisé imposé à « politique » au départ,
+textes du pas-à-pas raccourcis (cas rares repliés dans « Précisions »), « Rappels » sous le bloc des actions, encarts de soutien `'epreuve'` et `'partie'` en marque-page
+(toutes les applis), cœur sur le bouton café de fin de partie (tous les compagnons : Paul n'a pas dit s'il le veut seulement sur Wakhan).
+Fait avant (11 au 14/12) : tasse centrée sur FR · EN, « guide stratégique » partout, onglet Salles de Nemesis, Mage Knight (filtre des scénarios, bonne réponse verte, question « dé de Faction » retirée).
 
 À lire avec `CLAUDE.md` (il suffit pour travailler). Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
+
+**Idées non faites, à ne proposer que si Paul demande** : relecture du pas-à-pas de Wakhan en jouant une vraie partie, image de partage de Pax Pamir (elle dit seulement « Guide stratégique »),
+fiche A5 du tour de Wakhan, suivi des roupies ou de la cour de Wakhan dans l'outil.
 
 ## Chantier : l'automa du Wakhan (Pax Pamir, seconde édition)
 
@@ -20,7 +26,7 @@ Il n'y a aucun outil de jeu pour Pax Pamir. L'automa serait un **livre « Outils
 - **Quatre points confirmés par Paul le 14/12/2026 (« c'est bon pour tes questions »)** : coalitions des trois pastilles,
   flèche rouge entre deux joueurs, colonne 0 du marché à gauche, « marché » et « Combattre » plutôt que « rivière » et « Bataille ».
   Le nom des six régions est réglé (photo du plateau, 14/12/2026) : l'outil les affiche à côté des symboles, avec l'orthographe du plateau (Kaboul, Penjab, Herat), gardée.
-- **À proposer à Paul** : le texte de l'entrée « Quoi de neuf » (rien n'est annoncé sur l'accueil tant qu'il ne l'a pas validé), une relecture du pas-à-pas en jouant une vraie partie, l'image de partage (elle dit encore « Guide stratégique » seulement).
+- **« Quoi de neuf »** : entrée du 14/12/2026 en ligne (texte validé par Paul).
 - **Idées non faites, à ne proposer que s'il demande** : une fiche A5 du tour de Wakhan, le suivi des roupies ou de la cour de Wakhan dans l'outil.
 
 ### Questions posées à Paul avant d'écrire (fait le 14/12/2026, gardé pour mémoire)
