@@ -252,6 +252,20 @@ body.livre .lrmp-mp .lrmp-mp-ciseaux{position:absolute;left:15px;top:10px;color:
 .lrmp-mp-ruban,.lrmp-mp-ciseaux{display:none}
 body.livre .lrmp-mp-ruban,body.livre .lrmp-mp-ciseaux{display:block}
 .lrmp-soutien-c .lrmp-mp-s{font-weight:700;margin-bottom:8px}
+/* marque-page en grand : sous le bilan de l'épreuve finale et en fin de partie (14/12/2026, demande de Paul) */
+body.livre .lrmp-soutien.lrmp-mp-l{margin:20px 0 6px;padding:18px 20px 0 52px;font-size:1rem}
+body.livre .lrmp-mp-l .lrmp-mp-ruban{left:16px;width:20px;height:68px}
+body.livre .lrmp-mp-l .lrmp-soutien-t{font-size:23px;margin-bottom:4px}
+body.livre .lrmp-mp-l .lrmp-mp-s{font-size:22px;line-height:1.15;margin-bottom:14px}
+body.livre .lrmp-mp-l a.lrmp-soutien-don{padding:9px 16px;font-size:1rem}
+body.livre .lrmp-mp-l>.lrmp-soutien-b{padding-bottom:18px}
+body.livre .lrmp-mp-l .lrmp-mp-coupon{margin:0 -20px 0 -52px;padding:12px 20px 14px 52px;border-top:1.5px dashed rgba(242,239,230,.35);color:#c9d4cd;font-size:.95rem}
+body.livre .lrmp-mp-l .lrmp-mp-coupon .lrmp-mp-ciseaux{left:20px;top:14px;position:absolute}
+body.livre .lrmp-mp-l .lrmp-mp-coupon .lrmp-soutien-b{margin:0 0 6px;color:#f2efe6}
+body.livre .lrmp-mp-l a.lrmp-soutien-achat{border:1.5px solid rgba(242,239,230,.6);border-radius:6px;padding:6px 12px;color:#f2efe6;font-weight:600}
+body.livre .lrmp-mp-l a.lrmp-soutien-achat:hover{background:rgba(242,239,230,.1);filter:none}
+body.livre .lrmp-mp-l .lrmp-soutien-n{font-size:12.5px;opacity:1;color:#c9d4cd;margin:0}
+@media (max-width:640px){body.livre .lrmp-soutien.lrmp-mp-l{padding-left:44px}body.livre .lrmp-mp-l .lrmp-mp-ruban{left:12px}body.livre .lrmp-mp-l .lrmp-mp-coupon{margin-left:-44px;padding-left:44px}body.livre .lrmp-mp-l .lrmp-mp-coupon .lrmp-mp-ciseaux{left:15px}}
 /* phrase d'encouragement sous la barre de progression d'« Apprendre » (outils/site/partage/elan.js) */
 .lrmp-elan{margin:-4px 6px 12px;font-size:.86rem;font-weight:600;font-style:italic;line-height:1.35;color:var(--app-accent,inherit)}
 .lrmp-elan[hidden]{display:none}
