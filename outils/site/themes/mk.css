@@ -17,7 +17,7 @@
   --bg:#f2efe6; --panel:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
   --gold:#86621a; --gold-2:#a07a26; --gold-ink:#ffffff;
   --gem:#2b65a8; --relic:#3d7a2d; --spell:#a0511d; --bad:#b03b2b}
-:root[data-theme="light"] .app button:disabled,:root[data-theme="light"] .app button.primary:disabled,
+:root[data-theme="light"] .app button:disabled:not(.opts2 button),:root[data-theme="light"] .app button.primary:disabled,
 :root[data-theme="light"] .app button.on:disabled{color:#7a8596!important;border-color:#b9c3d1!important}
 :root[data-theme="light"] .app-comp .card{background:#f6f8fb}
 :root[data-theme="light"] .app-comp input::placeholder{color:#7a8596}
