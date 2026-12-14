@@ -65,6 +65,7 @@ ui:{
  nouv:"New game",
  nbQ:"How many players are facing Wakhan?",nb1:"One player",nb2:"Two players",
  loy1:"Your loyalty",loyG:"Loyalty of the player sitting to Wakhan's left",loyD:"Loyalty of the player sitting to Wakhan's right",
+ favDep:"At the start of the game, it is always the political suit.",
  favQ:"Favored suit",
  go:"Start the game",manque:"First choose each loyalty and the favored suit.",
  prepT:"Before you start",

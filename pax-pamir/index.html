@@ -681,6 +681,7 @@ ui:{
  nouv:"Nouvelle partie",
  nbQ:"Combien de joueurs affrontent Wakhan ?",nb1:"Un joueur",nb2:"Deux joueurs",
  loy1:"Votre loyauté",loyG:"Loyauté du joueur assis à gauche de Wakhan",loyD:"Loyauté du joueur assis à droite de Wakhan",
+ favDep:"Au début de la partie, c'est toujours le secteur politique.",
  favQ:"Secteur favorisé",
  go:"Commencer la partie",manque:"Choisissez d'abord chaque loyauté et le secteur favorisé.",
  prepT:"Avant de commencer",
@@ -805,14 +806,14 @@ const melanger=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 
 /* ---------- sauvegarde ---------- */
 const KEY="pp-wakhan";
-const VIDE=()=>({v:1,on:false,nj:1,loy:["",""],fav:"",pioche:[],def:[],tour:0,t:null,hist:[],fini:false});
+const VIDE=()=>({v:1,on:false,nj:1,loy:["",""],fav:"pol",pioche:[],def:[],tour:0,t:null,hist:[],fini:false});
 const TOUR=()=>({c:"",s:"",mel:false,dom:null,cd:null,i:0,faites:0,saut:0,passe:0,sub:"",bonus:0,ph:"act",etat:[null,null,null],note:""});
 function charger(){
   let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   const s=Object.assign(VIDE(),d);
   s.nj=s.nj===2?2:1;
   s.loy=[0,1].map(i=>Array.isArray(s.loy)&&COALS.includes(s.loy[i])?s.loy[i]:"");
-  if(!SECTS.includes(s.fav))s.fav="";
+  if(!SECTS.includes(s.fav))s.fav="pol";
   s.pioche=(Array.isArray(s.pioche)?s.pioche:[]).filter(x=>CARTE[x]);
   s.def=(Array.isArray(s.def)?s.def:[]).filter(x=>CARTE[x]);
   if(!Array.isArray(s.hist))s.hist=[];
@@ -919,7 +920,7 @@ function reglages(dep){
   if(dep)h+=`<p class="wk-lab">${U.nbQ}</p>`+seg("nj",[["1",U.nb1],["2",U.nb2]],String(S.nj));
   if(S.nj===1)h+=`<p class="wk-lab">${dep?U.loy1:U.loy1c}</p>`+segCoal("loy0",S.loy[0]);
   else h+=`<p class="wk-lab">${dep?U.loyG:U.loyGc}</p>`+segCoal("loy0",S.loy[0])+`<p class="wk-lab">${dep?U.loyD:U.loyDc}</p>`+segCoal("loy1",S.loy[1]);
-  return h+`<p class="wk-lab">${dep?U.favQ:U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav);
+  return h+`<p class="wk-lab">${dep?U.favQ:U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav)+(dep?`<p class="wk-exp">${U.favDep}</p>`:"");
 }
 const prepH=()=>`<ul class="wk-liste">${U.prep.map(p=>`<li>${p}</li>`).join("")}</ul>`;
 function depart(){

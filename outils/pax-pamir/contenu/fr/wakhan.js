@@ -68,6 +68,7 @@ ui:{
  nouv:"Nouvelle partie",
  nbQ:"Combien de joueurs affrontent Wakhan ?",nb1:"Un joueur",nb2:"Deux joueurs",
  loy1:"Votre loyauté",loyG:"Loyauté du joueur assis à gauche de Wakhan",loyD:"Loyauté du joueur assis à droite de Wakhan",
+ favDep:"Au début de la partie, c'est toujours le secteur politique.",
  favQ:"Secteur favorisé",
  go:"Commencer la partie",manque:"Choisissez d'abord chaque loyauté et le secteur favorisé.",
  prepT:"Avant de commencer",
