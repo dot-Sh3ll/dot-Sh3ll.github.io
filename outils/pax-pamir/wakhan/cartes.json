@@ -1,12 +1,13 @@
 {
- "source": "Photos de Paul du 14/12/2026 : boîte française de Pax Pamir (seconde édition), 24 cartes IA du Wakhan, livret pages 16 à 18, carte d'aide recto verso.",
- "etat": "Les 24 rectos sont lus et recoupés (chaque ordre de loyauté 4 fois, chaque case de flèche noire 4 fois, chaque région 4 fois en tête). Versos : 8 vus sur 24, et on ne sait pas quel verso va avec quel recto.",
+ "source": "Photos de Paul du 14/12/2026 : boîte française de Pax Pamir (seconde édition), 24 cartes IA du Wakhan recto et verso (chaque carte retournée sur place), livret pages 16 à 18 (rien après), carte d'aide recto verso.",
+ "etat": "Les 24 cartes sont lues recto et verso. Recoupements : chaque ordre de loyauté 4 fois, chaque case de flèche noire 4 fois, chaque région 4 fois en tête ; flèche rouge 11 fois en haut, 13 fois en bas ; versos : 12 « Supérieur (Gauche) » en haut, 12 « Inférieur (Droite) ». L'appariement est confirmé par la structure du paquet : deux cartes de même verso ont la même case de flèche noire (seule exception : C6, dont le verso commence par 2 là où la série attendrait 4, lu ainsi sur deux photos).",
  "legende": {
   "loyaute": "de gauche à droite sur la carte ; vert = rond vert à l'oiseau, rose = rond rose au lion, jaune = rond jaune à l'ours (coalitions à confirmer par Paul)",
   "fleche_rouge": "chevron rouge du bord gauche, en haut (à côté de Loyauté Pragmatique) ou en bas (à côté des régions) : il désigne la mention du haut ou du bas du verso de la première carte de la pioche",
   "fleche_noire": "case du bord gauche où se trouve l'ornement noir, de 1 (en haut) à 6 (en bas) : il désigne le nombre de même rang sur le verso de la première carte de la pioche",
   "regions": "de gauche à droite sur la carte ; formes à relier aux régions du plateau (à confirmer par Paul)",
-  "actions": "toutes les cartes finissent par « S'il reste des actions à mener, recommencez au début de cette carte. »"
+  "actions": "toutes les cartes finissent par « S'il reste des actions à mener, recommencez au début de cette carte. »",
+  "verso": "mention du haut, mention du bas, et les six nombres du bord droit, de haut en bas ; la flèche rouge de la carte tirée désigne la mention du haut ou du bas, la flèche noire le nombre de même rang, sur le verso de la carte suivante de la pioche"
  },
  "cartes": [
   {
@@ -31,7 +32,19 @@
     "Si une coalition est dominante, radicalisez un patriote correspondant.",
     "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     3,
+     4,
+     5,
+     0,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "A2",
@@ -55,7 +68,19 @@
     "Taxer.",
     "Si le secteur militaire est favorisé, radicalisez la carte militaire de plus haut rang.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     3,
+     4,
+     5,
+     0,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "A3",
@@ -79,7 +104,19 @@
     "Radicalisez une carte qui permettra à Wakhan de gouverner une nouvelle région.",
     "Construire.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
   },
   {
    "id": "A4",
@@ -103,7 +140,19 @@
     "Déplacer.",
     "Combattre.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     3,
+     4,
+     5,
+     0,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "A5",
@@ -127,7 +176,19 @@
     "Si Wakhan n'a pas de carte avec l'action Déplacer radicalisez une carte avec une action Déplacer.",
     "Déplacer.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     5,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "A6",
@@ -151,7 +212,19 @@
     "Radicalisez la carte politique de plus haut rang.",
     "Si le secteur militaire est favorisé, radicalisez la carte militaire de plus haut rang.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     2,
+     3,
+     4,
+     5,
+     0,
+     1
+    ]
+   }
   },
   {
    "id": "A7",
@@ -175,7 +248,19 @@
     "Déplacer.",
     "Trahir.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   }
   },
   {
    "id": "A8",
@@ -199,7 +284,19 @@
     "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
     "Si le secteur militaire est favorisé, radicalisez la carte militaire de plus haut rang.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     5,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "B1",
@@ -223,7 +320,19 @@
     "Taxer.",
     "Trahir.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     2,
+     3,
+     4,
+     5,
+     0,
+     1
+    ]
+   }
   },
   {
    "id": "B2",
@@ -247,7 +356,19 @@
     "Taxer.",
     "Radicalisez la carte espionnage de plus haut rang.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     2,
+     3,
+     4,
+     5,
+     0,
+     1
+    ]
+   }
   },
   {
    "id": "B3",
@@ -271,7 +392,19 @@
     "Construire.",
     "Déplacer.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   }
   },
   {
    "id": "B4",
@@ -295,7 +428,19 @@
     "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
     "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
   },
   {
    "id": "B5",
@@ -319,7 +464,19 @@
     "Trahir.",
     "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
   },
   {
    "id": "B6",
@@ -343,7 +500,19 @@
     "Taxer.",
     "Trahir.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   }
   },
   {
    "id": "B7",
@@ -367,7 +536,19 @@
     "Si Wakhan a moins de 2 roupies, radicalisez la carte qui lui rapportera le plus de roupies.",
     "Construire.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   }
   },
   {
    "id": "B8",
@@ -391,7 +572,19 @@
     "Radicalisez une carte qui permettra à Wakhan de gouverner une nouvelle région.",
     "Combattre.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     4,
+     5,
+     0,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "C1",
@@ -415,7 +608,19 @@
     "Construire.",
     "Déplacer.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     3,
+     4,
+     5,
+     0,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "C2",
@@ -439,7 +644,19 @@
     "Si la cour de Wakhan atteint sa limite, radicalisez la carte politique de plus haut rang.",
     "Taxer.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     5,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "C3",
@@ -463,7 +680,19 @@
     "Radicalisez la carte qui placerait le plus d'armées et/ou de routes.",
     "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
   },
   {
    "id": "C4",
@@ -487,7 +716,19 @@
     "Radicalisez une carte d'espionnage.",
     "Déplacer.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     5,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "C5",
@@ -511,7 +752,19 @@
     "Si Wakhan possède moins d'espions qu'un autre joueur, radicalisez la carte espionnage de plus haut rang.",
     "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Supérieur (Gauche)",
+    "bas": "Inférieur (Droite)",
+    "nombres": [
+     4,
+     5,
+     0,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "C6",
@@ -535,7 +788,19 @@
     "Si Wakhan a moins de 2 roupies, radicalisez la carte qui lui rapportera le plus de roupies.",
     "Construire.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     2,
+     3,
+     4,
+     5,
+     0,
+     1
+    ]
+   }
   },
   {
    "id": "C7",
@@ -559,7 +824,19 @@
     "Si le secteur politique est favorisé, radicalisez la carte économique de plus haut rang.",
     "Radicalisez la carte politique de plus haut rang.",
     "Radicaliser."
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     4,
+     5,
+     0,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "C8",
@@ -583,105 +860,19 @@
     "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
     "Combattre.",
     "Radicaliser."
-   ]
-  }
- ],
- "versos_vus": [
-  {
-   "haut": "Supérieur (Gauche)",
-   "bas": "Inférieur (Droite)",
-   "nombres": [
-    3,
-    4,
-    5,
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "haut": "Supérieur (Gauche)",
-   "bas": "Inférieur (Droite)",
-   "nombres": [
-    3,
-    4,
-    5,
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "haut": "Inférieur (Droite)",
-   "bas": "Supérieur (Gauche)",
-   "nombres": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
-  },
-  {
-   "haut": "Inférieur (Droite)",
-   "bas": "Supérieur (Gauche)",
-   "nombres": [
-    3,
-    4,
-    5,
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "haut": "Inférieur (Droite)",
-   "bas": "Supérieur (Gauche)",
-   "nombres": [
-    5,
-    0,
-    1,
-    2,
-    3,
-    4
-   ]
-  },
-  {
-   "haut": "Inférieur (Droite)",
-   "bas": "Supérieur (Gauche)",
-   "nombres": [
-    2,
-    3,
-    4,
-    5,
-    0,
-    1
-   ]
-  },
-  {
-   "haut": "Supérieur (Gauche)",
-   "bas": "Inférieur (Droite)",
-   "nombres": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    0
-   ]
-  },
-  {
-   "haut": "Supérieur (Gauche)",
-   "bas": "Inférieur (Droite)",
-   "nombres": [
-    5,
-    0,
-    1,
-    2,
-    3,
-    4
-   ]
+   ],
+   "verso": {
+    "haut": "Inférieur (Droite)",
+    "bas": "Supérieur (Gauche)",
+    "nombres": [
+     2,
+     3,
+     4,
+     5,
+     0,
+     1
+    ]
+   }
   }
  ]
 }

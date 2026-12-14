@@ -1,0 +1,12 @@
+{
+ "dossier": "pax-pamir",
+ "jeu": "pp",
+ "genre": "outil",
+ "lien": "pax-pamir/#wakhan",
+ "cree": "2026-12-14",
+ "texte": {
+  "fr": "Jouez avec Wakhan sans ses cartes IA : l'outil tire sa carte, lit les flèches et vous guide pas à pas dans son tour.",
+  "en": "Play with Wakhan without her AI cards: the tool draws her card, reads the arrows and walks you through her turn."
+ },
+ "epaisseur": 66
+}

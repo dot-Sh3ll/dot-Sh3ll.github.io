@@ -110,17 +110,130 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pager button{font-weight:600}.pager button[hidden]{display:none}.pager span{flex:1}
 @media print{.apphead,nav.toc,.pager{display:none}}
-/*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d8b4e8; --bleu-soft:#2a1d31; --rouge-soft:#2b1a33; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
-body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
+/* ---------- onglets : le guide, et l'outil « Jouer avec Wakhan » (14/12/2026, propre à Pax Pamir) ---------- */
+.tab{display:none}.tab.on{display:block}
+.apphead .lrmp-onglets{margin-left:auto;width:auto}
+/* outil Wakhan : tout l'onglet est sur le tapis (palette posée par le bloc « tapis » en bas de cette feuille).
+   Panneaux cousus, titres en étiquettes crème, réponses en cartes crème, action principale en jaune : la grammaire des outils du site. */
+.wkp{max-width:var(--site-w,1080px);margin:0 auto;padding:26px 28px 46px}
+body.livre .wkp.wkp{background:#0d2420;box-shadow:none;border-radius:0 0 6px 6px}
+body.livre:has(#tab-wakhan.on) .apphead .lrmp-onglets>[aria-selected="true"]{background:#0d2420;color:#f2efe6}
+.wkp h1{font-size:clamp(28px,4vw,40px);margin:0 0 .35em}
+.wkp .chapo{max-width:800px;margin:0;font-size:17.5px}
+.wk-grille{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 28px;align-items:start;margin-top:46px}
+.wk-grille.dep{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.wk-grille.jeu{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"a b" "a c";grid-template-rows:auto 1fr}
+.wk-a{grid-area:a;min-width:0}.wk-b{grid-area:b;min-width:0;margin-bottom:46px}.wk-c{grid-area:c;min-width:0}
+.wk-grille.jeu:not(:has(.wk-b)){grid-template-areas:"a c"}
+@media (max-width:960px){.wk-grille,.wk-grille.dep,.wk-grille.jeu{grid-template-columns:minmax(0,1fr)}.wk-grille.jeu{grid-template-areas:"b" "a" "c";grid-template-rows:auto}.wk-grille.jeu:not(:has(.wk-b)){grid-template-areas:"a" "c"}}
+.wk-pan{position:relative;margin:0 0 42px;padding:20px 20px 18px;border-radius:8px;background-color:#173831;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px);background-size:5px 5px;outline:1.5px dashed rgba(242,239,230,.24);outline-offset:-7px;box-shadow:0 12px 22px -14px rgba(0,0,0,.7)}
+.wk-pan>h2{display:table;margin:-36px 0 14px -6px;padding:5px 14px 6px;border-radius:2px;background:#f2efe6;color:#14211e;font:700 20px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;transform:rotate(-1.2deg);box-shadow:0 4px 8px -4px rgba(0,0,0,.55)}
+.wk-pan h3{font:700 19px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04;margin:18px 0 6px}
+.wk-pan p{margin:.5em 0}
+.wk-lab{font:700 16.5px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;color:var(--muted);margin:16px 0 7px}
+.wk-pan>h2+.wk-lab{margin-top:4px}
+.wkp button{min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid rgba(242,239,230,.35);background:transparent;color:inherit;font-weight:600;text-align:left}
+.wkp button:hover{border-color:#ffbe04}
+.wkp button:focus-visible,.wkp summary:focus-visible{outline:3px solid #ffbe04;outline-offset:2px}
+.wkp button.pri{background:#ffbe04;border-color:#ffbe04;color:#000;font-weight:700}
+.wkp button.pri:hover{background:#ffcf3d;border-color:#ffcf3d}
+.wkp button.pri:disabled{opacity:.45;cursor:default}
+.wkp button.big{font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;padding:12px 22px}
+.wk-seg{display:flex;flex-wrap:wrap;gap:8px}
+.wk-seg button[aria-pressed="true"]{border-color:#ffbe04;box-shadow:inset 0 0 0 1px #ffbe04;background:rgba(255,190,4,.13)}
+.wk-reps{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.wkp button.rep{width:100%;min-height:46px;padding:9px 14px;border:0;border-radius:4px;background:#f2efe6;color:#14211e;font-weight:500;box-shadow:0 3px 6px -4px rgba(0,0,0,.5)}
+.wkp button.rep:hover{box-shadow:inset 0 0 0 2px #ffbe04}
+.wkp button.rep.pri{background:#ffbe04;color:#000;font-weight:700}
+.wkp button.rep.pri:hover{background:#ffcf3d;box-shadow:0 3px 6px -4px rgba(0,0,0,.5)}
+.wkp button.lien{min-height:32px;padding:2px 0;border:0;background:none;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.wkp button.lien:hover{color:#ffbe04}
+.wk-pas{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:7px;vertical-align:-2px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.55)}
+.wk-pas.a{background:#3aa882}.wk-pas.b{background:#ea96c8}.wk-pas.r{background:#f3e45c}
+/* la carte IA tirée : une carte crème posée sur le tapis */
+.wk-carte,#wk-etape{scroll-margin-top:84px}
+.wk-carte{max-width:600px;margin:0 0 4px;border-radius:6px;overflow:hidden;background:#f2efe6;color:#14211e;box-shadow:0 12px 20px -12px rgba(0,0,0,.75)}
+.wk-c-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 16px 8px;background:var(--couv-f,#4a2059);color:var(--couv-t,#e6caf2);font:700 21px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.wk-c-hd span{font-size:16px;font-weight:600}
+.wk-c-b{padding:2px 16px 16px}
+.wk-c-l{font:700 15.5px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#5b3a69;margin:14px 0 6px}
+.wk-c-l small{font:500 13.5px/1 var(--body);text-transform:none;letter-spacing:0;color:#4a5550;margin-left:6px}
+.wk-loy{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0}
+.wk-loy li{margin:0;padding:4px 11px 4px 8px;border-radius:999px;background:#e6e0cf;font-weight:600;font-size:15.5px}
+.wk-loy li i{font-style:normal;font-weight:500;font-size:13px;margin-left:6px;color:#4a5550}
+.wk-loy li.pris{background:none;box-shadow:inset 0 0 0 1px #cfc8b4;color:#4a5550}
+.wk-loy li.on{background:#14211e;color:#f2efe6}.wk-loy li.on i{color:#ffd95a;font-weight:700}
+.wk-lig{margin:0;padding:0;list-style:none;counter-reset:l}
+.wk-lig li{counter-increment:l;position:relative;margin:0;padding:7px 8px 7px 34px;border-top:1px solid #dcd5c2;line-height:1.35}
+.wk-lig li:first-child{border-top:0}
+.wk-lig li::before{content:counter(l);position:absolute;left:10px;top:7px;font:700 18px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;color:#5b3a69}
+.wk-lig li.cur{background:#ffe38a;border-radius:3px;border-top-color:transparent;font-weight:600}
+.wk-lig li.cur+li{border-top-color:transparent}
+.wk-lig .st{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:#cfe9d8;color:#14532f}
+.wk-lig .st.non{background:#e6e0cf;color:#4a5550}
+.wk-boucle{margin:6px 0 0;font-style:italic;font-size:14.5px;color:#4a5550}
+.wk-reg{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:0}
+.wk-reg li{display:flex;align-items:center;gap:5px;margin:0;font-weight:600;font-size:15px}
+.wk-reg li+li::before{content:"›";margin:0 3px 0 1px;color:#6b6652;font-weight:700}
+.wk-forme{flex:none;color:#14211e}
+.wk-fls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+@media (max-width:520px){.wk-fls{grid-template-columns:1fr}}
+.wk-fl{padding:7px 11px 9px;border-radius:4px;background:#e6e0cf;font-size:14.5px;line-height:1.3}
+.wk-fl b{display:block;font:700 15.5px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.wk-fl strong{display:block;font-size:17px;line-height:1.25}
+.wk-fl.r b{color:#a81f2a}
+.wk-exp{margin:12px 0 0;font-size:14.5px;color:var(--muted)}
+.wk-c-x{margin:7px 0 0;font-size:13.5px;line-height:1.35;color:#4a5550}
+.wk-regl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:10px 0 2px;padding:7px 12px;border-radius:4px;background:#f2efe6;color:#14211e;font-weight:600;font-size:15px}
+.wk-regl .wk-reg{gap:4px 3px}
+.wkp.jeu h1{font-size:clamp(24px,3vw,30px)}
+/* le pas-à-pas */
+.wk-lnum{font:700 16.5px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04;margin:10px 0 4px}
+.wk-ligne{margin:0 0 12px;padding:10px 14px;border-left:5px solid #ffbe04;border-radius:0 4px 4px 0;background:#f2efe6;color:#14211e;font-weight:600;font-size:18px;line-height:1.35}
+.wk-q{font-weight:600;font-size:18px;margin:12px 0 0}
+.wk-pan p.wk-note{margin:0 0 10px;font:700 22px/1.1 "Caveat","Segoe Print",cursive;color:#ffd95a}
+.wk-liste{margin:8px 0;padding-left:1.2em}.wk-liste li{margin:.45em 0}
+.wk-liste ul{margin:.3em 0;padding-left:1.1em}
+.wk-puces{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px}
+.wkp .wk-puces button{min-height:30px;padding:2px 11px;border-radius:999px;border:1px solid rgba(242,239,230,.3);font-size:13.5px;font-weight:500;color:var(--muted)}
+.wkp .wk-puces button b{color:var(--ink);font-weight:700}
+.wk-amb{margin:0 0 14px;padding:10px 14px 12px;border-radius:4px;background:rgba(255,190,4,.11);box-shadow:inset 0 0 0 1px rgba(255,190,4,.5)}
+.wk-amb>b{font:700 18px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04}
+.wk-pan .wk-amb p{margin:4px 0 10px;font-size:15.5px}
+.wk-pied{margin-top:12px}
+.wk-go{margin-top:20px}
+.wk-lig .st.long{white-space:normal}
+.wk-marche span.l{text-align:right;padding-right:6px}
+.wk-marche{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:5px;max-width:340px;margin:12px 0 14px;font:700 15px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-align:center;align-items:center}
+.wk-marche span{color:var(--muted)}
+.wk-marche i{display:block;aspect-ratio:5/7;border-radius:3px;border:1.5px dashed rgba(242,239,230,.3)}
+.wk-marche i.on{border:0;background:#ffbe04;box-shadow:0 3px 6px -3px rgba(0,0,0,.6)}
+.wk-pan details{border-top:1px solid rgba(242,239,230,.16);padding:9px 0}
+.wk-pan details:first-of-type{border-top:0;padding-top:2px}
+.wk-pan summary{cursor:pointer;font-weight:600}
+.wk-pan details ol,.wk-pan details ul{margin:8px 0;padding-left:1.25em;font-size:15.5px}
+.wk-pan details p{font-size:15.5px}
+.wk-pan details h4{font:700 17px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffbe04;margin:12px 0 2px}
+.wk-pan p.wk-pioche{font-size:14.5px;color:var(--muted);margin:16px 0 0}
+.wk-fin{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 10px}
+.wk-conf{padding:10px 14px 12px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.3)}
+.wk-conf .wk-seg{margin-top:8px}
+@media (max-width:640px){.wkp{padding:20px 14px 36px}.wk-pan{padding:18px 14px 16px}.wk-ligne{font-size:17px}.wk-grille{margin-top:42px}}
+/*tapis*/body.livre :is(.quizbox,.calc,.wkp){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#c08ad9; --accent-ink:#1c0b24; --bleu:#d8b4e8; --bleu-soft:#2a1d31; --rouge-soft:#2b1a33; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.quizbox,.calc,.wkp) :is(.quizbox,.calc,.wkp){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
 </head>
 <body>
 <header class="apphead"><div class="in">
   <p class="title">{{nom_jeu}}<small>{{guide}}</small></p>
+  <div class="lrmp-onglets" role="tablist" aria-label="{{sections}}">
+    <button type="button" role="tab" data-tab="guide" aria-selected="true">{{onglet_guide}}</button>
+    <button type="button" role="tab" data-tab="wakhan" aria-selected="false">{{onglet_wakhan}}</button>
+  </div>
   <button type="button" class="themebtn" id="theme" aria-label="{{theme}}">◐</button>
 </div></header>
 
-<div class="learn">
+<div class="tab on" id="tab-guide"><div class="learn">
   <nav class="toc" id="toc" aria-label="{{sommaire}}">
     <div class="tbar"><i id="tbar"></i></div>
     <p class="barlabel" id="barlabel"></p>
@@ -129,7 +242,8 @@ body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box
     <div id="toclist"></div>
   </nav>
   <main id="guide"></main>
-</div>
+</div></div>
+<div class="tab" id="tab-wakhan"><div class="wkp" id="wakhan"></div></div>
 
 <script>
 /* contenu de la langue de la page : outils/<appli>/contenu/<langue>.js (GUIDE) */
@@ -187,11 +301,25 @@ function voir(id,haut){
   ST.cur=id;if(!QZ(id).length&&!ST.lues.includes(id))ST.lues.push(id);save();
   OUV.clear();OUV.add(e.b);
   document.querySelectorAll(".etape").forEach(s=>s.classList.toggle("on",s.id==="e-"+id));
-  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  if(ONG==="guide"&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);
   toc();if(QZ(id).length)quiz(id);
   if(haut)window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ST.cur)voir(h,true)});
+/* onglets (propre à Pax Pamir, 14/12/2026) : « guide » et « wakhan ». L'adresse #wakhan ouvre l'outil ; toute adresse du guide (#depart, #riviere…) ouvre le guide.
+   Sur l'onglet Wakhan, la couverture dit « Outils » à la place de « Guide stratégique », comme le livre de l'étagère. */
+let ONG=location.hash.slice(1)==="wakhan"?"wakhan":"guide";
+const GENRE=document.querySelector(".lrmp-genre"),GENRE0=GENRE?GENRE.textContent:"";
+function onglet(t,adresse){
+  ONG=t;
+  document.querySelectorAll(".lrmp-onglets button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===t)));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id==="tab-"+t));
+  if(GENRE)GENRE.textContent=t==="wakhan"?"{{genre_outil}}":GENRE0;
+  if(adresse){history.replaceState(null,"","#"+(t==="wakhan"?"wakhan":ST.cur));window.scrollTo(0,0)}
+}
+document.querySelectorAll(".lrmp-onglets button").forEach(b=>b.onclick=()=>onglet(b.dataset.tab,true));
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);
+  if(h==="wakhan"){if(ONG!=="wakhan")onglet("wakhan",false);return}
+  if(h&&cible(h)){if(ONG!=="guide")onglet("guide",false);if(h!==ST.cur)voir(h,true)}});
 /* quiz : une question à la fois, bonne réponse en premier dans la source, ordre tourné par le rang ; terminé quel que soit le score.
    Étape « quiz » = quiz final (GUIDE.quiz, ouvre l'encart de fin) ; une étape qui porte quiz:"clé" = quiz de mi-parcours (GUIDE.quizzes[clé], Ark Nova, 11/12/2026). */
 const QZ=id=>{if(id==="quiz")return GUIDE.quiz||[];const e=CH[IDX(id)];return e&&e.quiz&&GUIDE.quizzes?GUIDE.quizzes[e.quiz]||[]:[]};
@@ -220,7 +348,7 @@ function quiz(id){
   });
 }
 /* départ */
-voir(cible(location.hash.slice(1))||ST.cur,false);
+voir(cible(location.hash.slice(1))||ST.cur,false);onglet(ONG,false);
 /* thème */
 const TH=["dark","light"];let th=LS.get("theme","light");if(!TH.includes(th))th="light";
 const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);$("#theme").title=T.theme[th]};
@@ -242,6 +370,254 @@ if(C&&box){
   const tb=$("#tables");
   if(tb)tb.innerHTML=nets.map(n=>`<table><caption>${C.tNet} ${sg(n)}</caption><tr><th></th>${[1,2,3,4].map(o=>`<th>${o} Op${o>1?"s":""}</th>`).join("")}</tr>${[0,1,2,3,4].map(k=>`<tr><td>${C.tLigne.replace("{n}",k+1)}</td>${[1,2,3,4].map(o=>{const x=proba(n,o)[k];return `<td>${x>0?pc(x):"–"}</td>`}).join("")}</tr>`).join("")}</table>`).join("");
 }
+})();
+</script>
+<script>
+/* outil « Jouer avec Wakhan » : textes de la langue (outils/pax-pamir/contenu/<langue>/wakhan.js) */
+<!--CONTENU:wakhan-->
+</script>
+<script>
+(function(){
+"use strict";
+/* Outil « Jouer avec Wakhan » (14/12/2026).
+   Sources des règles : livret français pages 16 à 18, carte d'aide de Wakhan, 24 cartes IA (outils/pax-pamir/wakhan/cartes.json).
+   L'outil suit seulement la pioche IA, la loyauté des joueurs et le secteur favorisé. Tout le reste se demande au moment où la règle en a besoin :
+   on ne modélise ni le marché, ni les cours, ni le plateau.
+   Sauvegarde : clé pp-wakhan (ne jamais la renommer, un champ nouveau reçoit sa valeur par défaut au chargement). */
+/*cartes*/const WK_CARTES=[["A1","abr","h",3,"opgcsq","dom","esp","S",3],["A2","rab","b",3,"gpqsoc","Tx","mil","S",3],["A3","bar","h",6,"oqgpcs","gouv","Co","I",0],["A4","rba","b",3,"gpcsoq","De","Cb","I",3],["A5","abr","b",1,"sqpocg","sansdep","De","I",5],["A6","bra","b",4,"ocgpqs","pol","mil","I",2],["A7","bar","b",5,"qospgc","De","Tr","S",1],["A8","arb","b",1,"csoqpg","esp","mil","S",5],["B1","rba","h",4,"pcqosg","Tx","Tr","S",2],["B2","bra","b",4,"csoqgp","Tx","espi","S",2],["B3","arb","b",5,"cgpsqo","Co","De","I",1],["B4","arb","h",6,"cgsqpo","esp","cbt","S",0],["B5","bar","b",6,"pocgsq","Tr","cbt","I",0],["B6","bra","b",5,"gscqop","Tx","Tr","I",1],["B7","rab","h",5,"qpocgs","roup","Co","S",1],["B8","bar","h",2,"sqogpc","gouv","Cb","S",4],["C1","rab","h",3,"qocgps","Co","De","I",3],["C2","rba","h",1,"gqsocp","lim","Tx","I",5],["C3","rba","b",6,"pcqsog","arm","esp","S",0],["C4","bra","h",1,"osgpcq","unesp","De","S",5],["C5","abr","b",2,"sgpcqo","moinsesp","cbt","S",4],["C6","rab","b",2,"qopgsc","roup","Co","I",2],["C7","abr","h",2,"scqogp","eco","pol","I",4],["C8","arb","h",4,"pgscqo","cbt","Cb","I",2]];/*/cartes*/
+const racine=document.getElementById("wakhan");if(!racine||typeof WAKHAN==="undefined")return;
+const W=WAKHAN,U=W.ui;
+const CARTE={};WK_CARTES.forEach(c=>{CARTE[c[0]]={id:c[0],l:c[1],r:c[2],n:c[3],g:c[4],a:[c[5],c[6],"Ra"],vh:c[7],v0:c[8]}});
+const IDS=Object.keys(CARTE),COALS=["a","b","r"],SECTS=["pol","mil","eco","esp"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o&&k in o?o[k]:m);
+const maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const melanger=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- sauvegarde ---------- */
+const KEY="pp-wakhan";
+const VIDE=()=>({v:1,on:false,nj:1,loy:["",""],fav:"",pioche:[],def:[],tour:0,t:null,hist:[],fini:false});
+const TOUR=()=>({c:"",s:"",mel:false,dom:null,cd:null,i:0,faites:0,saut:0,passe:0,sub:"",bonus:0,ph:"act",etat:[null,null,null],note:""});
+function charger(){
+  let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const s=Object.assign(VIDE(),d);
+  s.nj=s.nj===2?2:1;
+  s.loy=[0,1].map(i=>Array.isArray(s.loy)&&COALS.includes(s.loy[i])?s.loy[i]:"");
+  if(!SECTS.includes(s.fav))s.fav="";
+  s.pioche=(Array.isArray(s.pioche)?s.pioche:[]).filter(x=>CARTE[x]);
+  s.def=(Array.isArray(s.def)?s.def:[]).filter(x=>CARTE[x]);
+  if(!Array.isArray(s.hist))s.hist=[];
+  if(s.t&&(!CARTE[s.t.c]||!CARTE[s.t.s]))s.t=null;
+  if(s.t){s.t=Object.assign(TOUR(),s.t);if(!Array.isArray(s.t.etat))s.t.etat=[null,null,null]}
+  if(s.on&&!(s.loy[0]&&s.fav))s.on=false;
+  return s}
+let S=charger(),CONF=false;
+const sauver=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- lecture de la carte tirée ----------
+   La carte tirée (C) est posée à droite de la pioche. Sa flèche rouge (en haut ou en bas) désigne la mention du haut ou du bas du verso
+   de la première carte de la pioche (V), sa flèche noire (case 1 à 6) le nombre de même rang sur ce verso. */
+const C=()=>CARTE[S.t.c],V=()=>CARTE[S.t.s];
+const pris=()=>S.loy.slice(0,S.nj);
+const prag=()=>{const p=pris();return C().l.split("").find(x=>!p.includes(x))||C().l[0]};
+const rouge=()=>C().r==="h"?V().vh:(V().vh==="S"?"I":"S");
+const noire=()=>(V().v0+C().n-1)%6;
+const ctx=()=>{const t=S.t,r=t?rouge():"S";
+  return {coal:t?W.coal[prag()]:"",fav:W.sect[S.fav]||"",ligne:U.ligneM[r],col:t?noire():0,cote:U.cote[r],joueur:U.joueur[r],dom:t&&t.cd&&t.cd!=="x"?W.coal[t.cd]:""}};
+
+/* ---------- déroulé du tour ---------- */
+function tirer(){
+  let mel=false;
+  if(!S.pioche.length){S.pioche=melanger(IDS);S.def=[]}
+  let c=S.pioche.shift();S.def.push(c);
+  /* pioche vide après le tirage : on mélange toute la défausse, carte tirée comprise, et on tire de nouveau (livret p. 16) */
+  if(!S.pioche.length){S.pioche=melanger(IDS);S.def=[];c=S.pioche.shift();S.def.push(c);mel=true}
+  S.tour++;S.hist=[];
+  S.t=Object.assign(TOUR(),{c,s:S.pioche[0],mel});
+}
+const pousser=()=>{S.hist.push(JSON.stringify(S.t));if(S.hist.length>80)S.hist.shift()};
+function av(){const t=S.t;t.sub="";t.i=(t.i+1)%3;if(t.i===0)t.passe++}
+function faire(compte){const t=S.t;t.etat[t.i]=compte?"fait":"bonus";if(compte)t.faites++;t.saut=0;av()}
+function passer(e){const t=S.t;t.etat[t.i]=e;t.saut++;av()}
+/* conditions que l'outil connaît : true = remplie, false = non remplie, null = il faut d'abord demander la coalition dominante */
+const COND={mil:()=>S.fav==="mil",eco:()=>S.fav==="pol",
+  dom:()=>S.t.cd===null?null:S.t.cd!=="x",esp:()=>S.t.cd===null?null:S.t.cd==="x"};
+/* Les lignes dont la condition n'est pas remplie sont passées d'office, et les actions s'arrêtent quand il le faut :
+   deux actions menées, ou un passage complet de la carte sans aucune action faisable (livret p. 17) */
+function normaliser(){
+  const t=S.t;if(!t||t.ph!=="act")return;
+  for(let g=0;g<12;g++){
+    if(t.faites>=2){t.ph="bonus";t.sub="";return}
+    if(t.saut>=3){t.ph="bonus";t.sub="";t.note="rien";return}
+    if(t.dom===null)return;
+    const k=C().a[t.i],f=COND[k];if(!f)return;
+    const v=f();if(v!==false)return;
+    passer("auto:"+k);
+  }
+}
+function agir(a,v){
+  const t=S.t;
+  switch(a){
+    case "nj":S.nj=v==="2"?2:1;break;
+    case "loy0":S.loy[0]=v;break;
+    case "loy1":S.loy[1]=v;break;
+    case "fav":S.fav=v;break;
+    case "go":if(!pret())return;S.on=true;S.fini=false;S.pioche=melanger(IDS);S.def=[];S.tour=0;S.t=null;S.hist=[];break;
+    case "tirer":tirer();break;
+    case "dom":pousser();t.dom=v==="1";break;
+    case "cd":pousser();t.cd=v;break;
+    case "chgdom":pousser();t.dom=null;break;
+    case "chgcd":pousser();t.cd=null;break;
+    case "cond":pousser();if(v==="1")t.sub="ok";else passer("saute");break;
+    case "achete":pousser();t.sub="jouer";break;
+    case "jouee":case "defaussee":pousser();faire(true);break;
+    case "cour":pousser();faire(v==="compte");break;
+    case "imp":pousser();passer("saute");break;
+    /* l'ambition : une action, sans toucher à la ligne en cours ; le marché et la domination ont pu changer, on les redemandera */
+    case "ambition":pousser();t.faites++;t.saut=0;t.sub="";t.dom=null;t.cd=null;break;
+    case "bonus+":pousser();t.bonus++;break;
+    case "bonusfin":pousser();t.ph="net";break;
+    case "fintour":S.t=null;S.hist=[];break;
+    case "retour":if(S.hist.length)S.t=JSON.parse(S.hist.pop());break;
+    case "fin":CONF=false;S.fini=true;break;
+    case "reprendre":S.fini=false;break;
+    case "nouvelle":CONF=true;break;
+    case "confnon":CONF=false;break;
+    case "confoui":CONF=false;S=Object.assign(VIDE(),{nj:S.nj});break;
+    default:return;
+  }
+  if(S.t)normaliser();
+  sauver();rendre();
+  if(["nj","loy0","loy1","fav","nouvelle","confnon","chgdom","chgcd"].indexOf(a)<0)vue(a==="tirer"?".wk-carte":"#wk-etape");
+}
+
+/* ---------- dessin ---------- */
+const poly=(n,R,rot,r2)=>{const p=[],m=r2?n*2:n;for(let i=0;i<m;i++){const a=rot+i*2*Math.PI/m,r=r2&&i%2?r2:R;p.push((12+r*Math.sin(a)).toFixed(1)+","+(12-r*Math.cos(a)).toFixed(1))}return p.join(" ")};
+/* les six symboles de région, tels qu'ils sont imprimés au bas des cartes IA */
+const FORMES={o:`<polygon points="${poly(8,11,Math.PI/8)}"/>`,p:`<polygon points="${poly(5,11.5,0)}"/>`,g:`<polygon points="${poly(8,11.5,0,8.3)}"/>`,
+  c:`<circle cx="12" cy="12" r="10.5"/>`,s:`<polygon points="${poly(5,12,0,5.4)}"/>`,q:`<rect x="2" y="2" width="20" height="20"/>`};
+const forme=k=>`<svg class="wk-forme" viewBox="0 0 24 24" width="27" height="27" role="img" aria-label="${esc(W.forme[k])}"><g fill="currentColor">${FORMES[k]}</g><circle cx="12" cy="12.4" r="2.6" fill="#f2efe6"/></svg>`;
+const pastille=k=>`<span class="wk-pas ${k}" aria-hidden="true"></span>`;
+const seg=(a,vals,cur)=>`<div class="wk-seg" role="group">${vals.map(x=>`<button type="button" data-a="${a}" data-v="${x[0]}" aria-pressed="${String(cur===x[0])}">${x[1]}</button>`).join("")}</div>`;
+const segCoal=(a,cur)=>seg(a,COALS.map(k=>[k,pastille(k)+esc(W.coal[k])]),cur);
+const reps=l=>`<div class="wk-reps">${l.map(x=>`<button type="button" class="rep" data-a="${x[0]}"${x[1]===undefined?"":` data-v="${x[1]}"`}>${x[2]}</button>`).join("")}</div>`;
+/* une phrase {j2:…} n'apparaît qu'à deux joueurs (la flèche rouge départage les joueurs) */
+const liste=(l,x)=>`<ul class="wk-liste">${l.filter(p=>typeof p==="string"||S.nj===2).map(p=>`<li>${fmt(typeof p==="string"?p:p.j2,x)}</li>`).join("")}</ul>`;
+const pret=()=>!!(S.loy[0]&&(S.nj===1||S.loy[1])&&S.fav);
+
+function reglages(dep){
+  let h="";
+  if(dep)h+=`<p class="wk-lab">${U.nbQ}</p>`+seg("nj",[["1",U.nb1],["2",U.nb2]],String(S.nj));
+  if(S.nj===1)h+=`<p class="wk-lab">${dep?U.loy1:U.loy1c}</p>`+segCoal("loy0",S.loy[0]);
+  else h+=`<p class="wk-lab">${dep?U.loyG:U.loyGc}</p>`+segCoal("loy0",S.loy[0])+`<p class="wk-lab">${dep?U.loyD:U.loyDc}</p>`+segCoal("loy1",S.loy[1]);
+  return h+`<p class="wk-lab">${dep?U.favQ:U.fav}</p>`+seg("fav",SECTS.map(k=>[k,esc(maj(W.sect[k]))]),S.fav);
+}
+const prepH=()=>`<ul class="wk-liste">${U.prep.map(p=>`<li>${p}</li>`).join("")}</ul>`;
+function depart(){
+  return `<div class="wk-grille dep"><section class="wk-pan"><h2>${U.nouv}</h2>${reglages(true)}
+  <p class="wk-go"><button type="button" class="pri big" data-a="go"${pret()?"":" disabled"}>${U.go}</button></p>${pret()?"":`<p class="wk-exp">${U.manque}</p>`}</section>
+  <section class="wk-pan"><h2>${U.prepT}</h2>${prepH()}</section></div>`;
+}
+function attente(){
+  return `<section class="wk-pan" id="wk-etape"><h2>${U.tourT}</h2><p class="wk-q">${S.tour?(S.nj===2?U.aVous2:U.aVous1):U.premier}</p>${S.tour?`<p>${U.avant}</p>`:""}
+  <p class="wk-go"><button type="button" class="pri big" data-a="tirer">${U.tirer}</button></p></section>`;
+}
+function carte(){
+  const t=S.t,c=C(),p=prag(),pr=pris(),x=ctx(),r=rouge();
+  const st=i=>{const e=t.etat[i];if(!e)return "";const k=e.split(":");
+    return k[0]==="auto"?`<span class="st non long">${U.e.auto}${U.dp}${W.auto[k[1]]}</span>`:`<span class="st${k[0]==="saute"?" non":""}">${U.e[k[0]]}</span>`};
+  return `<div class="wk-carte"><div class="wk-c-hd"><b>${U.carteT}</b><span>${fmt(U.tourN,{n:S.tour})}</span></div><div class="wk-c-b">
+  <p class="wk-c-l">${U.lp}</p><ol class="wk-loy">${c.l.split("").map(k=>`<li${k===p?' class="on"':pr.includes(k)?' class="pris"':""}>${pastille(k)}${esc(W.coal[k])}${k===p?`<i>${U.lpCe}</i>`:pr.includes(k)?`<i>${U.lpPris}</i>`:""}</li>`).join("")}</ol><p class="wk-c-x">${U.lpExp}</p>
+  <p class="wk-c-l">${U.actT}</p><ol class="wk-lig">${c.a.map((k,i)=>`<li${t.ph==="act"&&t.dom!==null&&i===t.i?' class="cur"':""}>${esc(W.lignes[k])}${st(i)}</li>`).join("")}</ol><p class="wk-boucle">${U.boucle}</p>
+  <p class="wk-c-l">${U.regT}<small>${U.regExp}</small></p>${regs()}
+  <div class="wk-fls"><div class="wk-fl r"><b>${U.flR}</b><strong>${esc(W.fl[r])}</strong>${fmt(U.flRx,x)}</div><div class="wk-fl n"><b>${U.flN}</b><strong>${noire()}</strong>${fmt(U.flNx,x)}</div></div>
+  </div></div>`;
+}
+/* la priorité des régions de la carte tirée : symboles de gauche à droite (et noms, quand ils sont connus) */
+const regs=()=>`<ol class="wk-reg">${C().g.split("").map(k=>`<li>${forme(k)}${W.reg[k]?esc(W.reg[k]):""}</li>`).join("")}</ol>`;
+const regLigne=()=>`<div class="wk-regl"><span>${U.regT}${U.dp}</span>${regs()}</div>`;
+const AVECREG={Co:1,Cb:1,De:1};
+const ligne=k=>`<p class="wk-lnum">${fmt(U.ligneN,{n:S.t.i+1})}</p><blockquote class="wk-ligne">${esc(W.lignes[k])}</blockquote>`;
+function puces(){
+  const t=S.t;let h="";
+  if(t.dom!==null)h+=`<button type="button" data-a="chgdom" title="${U.modif}">${U.pDom}${U.dp}<b>${t.dom?U.oui:U.non}</b> ✎</button>`;
+  if(t.cd!==null)h+=`<button type="button" data-a="chgcd" title="${U.modif}">${U.pCD}${U.dp}<b>${t.cd==="x"?U.cdNon:esc(W.coal[t.cd])}</b> ✎</button>`;
+  return h?`<div class="wk-puces">${h}</div>`:"";
+}
+function marche(r,n,x){
+  const rang=(lab,on)=>`<span class="l">${lab}</span>`+[0,1,2,3,4,5].map(i=>`<i${on&&i===n?' class="on"':""}></i>`).join("");
+  return `<div class="wk-marche" role="img" aria-label="${esc(fmt(U.mAlt,x))}"><span></span>${[0,1,2,3,4,5].map(i=>`<span>${i}</span>`).join("")}${rang(U.mHaut,r==="S")}${rang(U.mBas,r==="I")}</div>`;
+}
+function radGen(x){
+  const t=S.t,fin=reps([["achete",undefined,U.achete],["imp",undefined,U.aucuneGen]]);
+  if(t.dom)return `<p>${fmt(t.cd==="x"?U.raDomNon:U.raDom,x)}</p><p>${U.raDomTie} ${U.raDomAmb}</p>`+fin;
+  return `<p>${fmt(U.raFl[0],x)}</p>${marche(rouge(),noire(),x)}<ul class="wk-liste">${U.raFl.slice(1).map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ul>`+fin;
+}
+function jouer(x){
+  return `<h3>${U.jouerT}</h3><ol class="wk-liste">${U.jouer.map((p,i)=>`<li>${fmt(p,x)}${i===3?`<ul>${U.impact.map(q=>`<li>${fmt(q,x)}</li>`).join("")}</ul>`:""}</li>`).join("")}</ol>`
+    +regLigne()+reps([["jouee",undefined,U.jouee],["defaussee",undefined,U.defaussee]]);
+}
+function etapeAct(){
+  const t=S.t,k=C().a[t.i],x=ctx();
+  let h=`<h2>${fmt(U.actN,{n:t.faites+1})}</h2>`;
+  if(t.mel&&!t.passe&&t.i===0&&!S.hist.length)h+=`<p>${U.melange}</p>`;
+  if(t.passe)h+=`<p class="wk-note">${U.reprise}</p>`;
+  if(t.dom===null)return h+`<p class="wk-q">${U.qDom}</p>`+reps([["dom","1",U.oui],["dom","0",U.non]]);
+  h+=puces();
+  if(t.sub==="jouer")return h+ligne(k)+jouer(x);
+  if(t.dom)h+=`<aside class="wk-amb"><b>${U.ambT}</b><p>${U.amb}</p><button type="button" data-a="ambition">${U.ambB}</button></aside>`;
+  h+=ligne(k);
+  if((k==="dom"||k==="esp"||(k==="Ra"&&t.dom))&&t.cd===null)
+    return h+`<p class="wk-q">${U.qCD}</p>`+reps([["cd","x",U.cdNon]].concat(COALS.map(c=>["cd",c,pastille(c)+esc(W.coal[c])])));
+  if(W.cond[k]&&t.sub==="")return h+`<p class="wk-q">${W.cond[k].q}</p>`+reps(W.cond[k].r.map(r=>["cond",r[1]?"1":"0",r[0]]));
+  if(W.cour[k])return h+`<p>${U.courCommun}</p>`+liste(W.cour[k],x)+(AVECREG[k]?regLigne():"")+reps([["cour","compte",U.courAutre],["cour","bonus",fmt(U.courFav,x)],["imp",undefined,U.imp]]);
+  if(k==="Ra")return h+radGen(x);
+  return h+`<p>${U.raSpec}</p>`+(k==="dom"?`<p><b>${fmt(U.raDomCoal,x)}</b></p>`:"")+(k==="gouv"?`<p>${U.gouv}</p>`:"")+reps([["achete",undefined,U.achete],["imp",undefined,U.aucune]]);
+}
+const courRef=x=>`<p>${U.courCommun}</p>`+["Tx","Tr","Co","Cb","De","Ca"].map(k=>`<h4>${esc(W.courNom[k])}</h4>${liste(W.cour[k],x)}`).join("");
+const netRef=x=>`<p>${U.net[0]}</p><p>${U.net[1]}</p><ol class="wk-liste">${U.netL.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.netLev}</p>`;
+function etapeBonus(){
+  const t=S.t,x=ctx();
+  return `<h2>${U.bonusT}</h2>${t.note==="rien"?`<p class="wk-note">${U.rien}</p>`:""}${U.bonus.map(p=>`<p>${fmt(p,x)}</p>`).join("")}${t.bonus?`<p><b>${fmt(U.bonusN,{n:t.bonus})}</b></p>`:""}`
+    +reps([["bonus+",undefined,U.bonusFait],["bonusfin",undefined,U.bonusFin]])+`<details open><summary>${U.rCour}</summary>${courRef(x)}</details>`;
+}
+function etape(){
+  const t=S.t,h=t.ph==="act"?etapeAct():t.ph==="bonus"?etapeBonus():`<h2>${U.netT}</h2>${netRef(ctx())}<p class="wk-go"><button type="button" class="pri big" data-a="fintour">${U.finTour}</button></p>`;
+  return `<section class="wk-pan" id="wk-etape">${h}${S.hist.length?`<p class="wk-pied"><button type="button" class="lien" data-a="retour">← ${U.retour}</button></p>`:""}</section>`;
+}
+/* rubriques dépliées des rappels : gardées d'un affichage à l'autre (rien d'enregistré) */
+const OUV=new Set();
+function cote(){
+  const x=ctx(),det=(id,t,h)=>`<details data-d="${id}"${OUV.has(id)?" open":""}><summary>${t}</summary>${h}</details>`;
+  return `<section class="wk-pan"><h2>${U.table}</h2>${reglages(false)}<p class="wk-pioche">${fmt(U.pioche,{n:S.pioche.length,m:S.def.length})}</p></section>
+  <section class="wk-pan"><h2>${U.rappels}</h2>
+  ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol><p>${U.prioEx}</p>`)}
+  ${det("gen",U.rGen,`<ul>${U.gen.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
+  ${S.t?det("cour",U.rCour,courRef(x)):""}
+  ${det("net",U.rNet,netRef(x))}
+  ${det("dc",U.rDC,`<p>${U.dc}</p>`)}
+  ${det("prep",U.rPrep,prepH())}</section>
+  <div class="wk-fin">${CONF?`<div class="wk-conf"><b>${U.conf}</b><div class="wk-seg"><button type="button" data-a="confoui">${U.confOui}</button><button type="button" data-a="confnon">${U.confNon}</button></div></div>`
+    :`<button type="button" data-a="fin">${U.fin}</button><button type="button" class="lien" data-a="nouvelle">${U.nouvelle}</button>`}</div>`;
+}
+function fin(){
+  return `<div class="wk-grille dep"><section class="wk-pan"><h2>${U.finT}</h2><p class="wk-q">${U.finP}</p><div data-lrmp-soutien="partie"></div>
+  <p class="wk-go"><button type="button" class="pri big" data-a="confoui">${U.nouvelle}</button></p><p class="wk-pied"><button type="button" class="lien" data-a="reprendre">← ${U.retour}</button></p></section></div>`;
+}
+function rendre(){
+  const partie=S.on;racine.classList.toggle("jeu",partie);
+  racine.innerHTML=`<h1>${esc(W.t)}</h1>`+(partie?"":`<p class="chapo">${W.chapo}</p>`)+(S.fini?fin():!S.on?depart():`<div class="wk-grille jeu"><div class="wk-a">${S.t?etape():attente()}</div>${S.t?`<div class="wk-b">${carte()}</div>`:""}<aside class="wk-c">${cote()}</aside></div>`);
+}
+/* après un geste, le haut de l'étape (ou de la carte tirée) reste à l'écran */
+function vue(sel){
+  const e=racine.querySelector(sel);if(!e||!racine.offsetParent)return;
+  const r=e.getBoundingClientRect();
+  if(r.top<116||r.top>window.innerHeight-160)window.scrollTo({top:window.scrollY+r.top-124,behavior:"auto"});
+}
+racine.addEventListener("click",ev=>{const b=ev.target.closest("button[data-a]");if(b&&!b.disabled)agir(b.dataset.a,b.dataset.v)});
+racine.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.d){if(d.open)OUV.add(d.dataset.d);else OUV.delete(d.dataset.d)}},true);
+if(S.t)normaliser();
+rendre();
 })();
 </script>
 </body>

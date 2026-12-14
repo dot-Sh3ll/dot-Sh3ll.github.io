@@ -23,5 +23,9 @@
  "q_revoir": "Review “{e}”",
  "q_refaire": "Retake the quiz",
  "q_tout_mi": "Perfect score, well done! You can carry on with the guide.",
- "q_fin_mi": "Each link below takes you back to the step to read again. You can also carry on with the guide!"
+ "q_fin_mi": "Each link below takes you back to the step to read again. You can also carry on with the guide!",
+ "sections": "Sections",
+ "onglet_guide": "Strategy guide",
+ "onglet_wakhan": "Play with Wakhan",
+ "genre_outil": "Tools"
 }
