@@ -1,0 +1,687 @@
+{
+ "source": "Photos de Paul du 14/12/2026 : boîte française de Pax Pamir (seconde édition), 24 cartes IA du Wakhan, livret pages 16 à 18, carte d'aide recto verso.",
+ "etat": "Les 24 rectos sont lus et recoupés (chaque ordre de loyauté 4 fois, chaque case de flèche noire 4 fois, chaque région 4 fois en tête). Versos : 8 vus sur 24, et on ne sait pas quel verso va avec quel recto.",
+ "legende": {
+  "loyaute": "de gauche à droite sur la carte ; vert = rond vert à l'oiseau, rose = rond rose au lion, jaune = rond jaune à l'ours (coalitions à confirmer par Paul)",
+  "fleche_rouge": "chevron rouge du bord gauche, en haut (à côté de Loyauté Pragmatique) ou en bas (à côté des régions) : il désigne la mention du haut ou du bas du verso de la première carte de la pioche",
+  "fleche_noire": "case du bord gauche où se trouve l'ornement noir, de 1 (en haut) à 6 (en bas) : il désigne le nombre de même rang sur le verso de la première carte de la pioche",
+  "regions": "de gauche à droite sur la carte ; formes à relier aux régions du plateau (à confirmer par Paul)",
+  "actions": "toutes les cartes finissent par « S'il reste des actions à mener, recommencez au début de cette carte. »"
+ },
+ "cartes": [
+  {
+   "id": "A1",
+   "ou": "photo 166436 remise à l'endroit, rangée 1, carte 1",
+   "loyaute": [
+    "vert",
+    "rose",
+    "jaune"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 3,
+   "regions": [
+    "octogone",
+    "pentagone",
+    "etoile8",
+    "cercle",
+    "etoile5",
+    "carre"
+   ],
+   "actions": [
+    "Si une coalition est dominante, radicalisez un patriote correspondant.",
+    "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A2",
+   "ou": "photo 166436 remise à l'endroit, rangée 1, carte 2",
+   "loyaute": [
+    "jaune",
+    "vert",
+    "rose"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 3,
+   "regions": [
+    "etoile8",
+    "pentagone",
+    "carre",
+    "etoile5",
+    "octogone",
+    "cercle"
+   ],
+   "actions": [
+    "Taxer.",
+    "Si le secteur militaire est favorisé, radicalisez la carte militaire de plus haut rang.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A3",
+   "ou": "photo 166436 remise à l'endroit, rangée 1, carte 3",
+   "loyaute": [
+    "rose",
+    "vert",
+    "jaune"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 6,
+   "regions": [
+    "octogone",
+    "carre",
+    "etoile8",
+    "pentagone",
+    "cercle",
+    "etoile5"
+   ],
+   "actions": [
+    "Radicalisez une carte qui permettra à Wakhan de gouverner une nouvelle région.",
+    "Construire.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A4",
+   "ou": "photo 166436 remise à l'endroit, rangée 1, carte 4",
+   "loyaute": [
+    "jaune",
+    "rose",
+    "vert"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 3,
+   "regions": [
+    "etoile8",
+    "pentagone",
+    "cercle",
+    "etoile5",
+    "octogone",
+    "carre"
+   ],
+   "actions": [
+    "Déplacer.",
+    "Combattre.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A5",
+   "ou": "photo 166436 remise à l'endroit, rangée 2, carte 1",
+   "loyaute": [
+    "vert",
+    "rose",
+    "jaune"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 1,
+   "regions": [
+    "etoile5",
+    "carre",
+    "pentagone",
+    "octogone",
+    "cercle",
+    "etoile8"
+   ],
+   "actions": [
+    "Si Wakhan n'a pas de carte avec l'action Déplacer radicalisez une carte avec une action Déplacer.",
+    "Déplacer.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A6",
+   "ou": "photo 166436 remise à l'endroit, rangée 2, carte 2",
+   "loyaute": [
+    "rose",
+    "jaune",
+    "vert"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 4,
+   "regions": [
+    "octogone",
+    "cercle",
+    "etoile8",
+    "pentagone",
+    "carre",
+    "etoile5"
+   ],
+   "actions": [
+    "Radicalisez la carte politique de plus haut rang.",
+    "Si le secteur militaire est favorisé, radicalisez la carte militaire de plus haut rang.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A7",
+   "ou": "photo 166436 remise à l'endroit, rangée 2, carte 3",
+   "loyaute": [
+    "rose",
+    "vert",
+    "jaune"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 5,
+   "regions": [
+    "carre",
+    "octogone",
+    "etoile5",
+    "pentagone",
+    "etoile8",
+    "cercle"
+   ],
+   "actions": [
+    "Déplacer.",
+    "Trahir.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "A8",
+   "ou": "photo 166436 remise à l'endroit, rangée 2, carte 4",
+   "loyaute": [
+    "vert",
+    "jaune",
+    "rose"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 1,
+   "regions": [
+    "cercle",
+    "etoile5",
+    "octogone",
+    "carre",
+    "pentagone",
+    "etoile8"
+   ],
+   "actions": [
+    "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
+    "Si le secteur militaire est favorisé, radicalisez la carte militaire de plus haut rang.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B1",
+   "ou": "photo 166437 remise à l'endroit, rangée 1, carte 1",
+   "loyaute": [
+    "jaune",
+    "rose",
+    "vert"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 4,
+   "regions": [
+    "pentagone",
+    "cercle",
+    "carre",
+    "octogone",
+    "etoile5",
+    "etoile8"
+   ],
+   "actions": [
+    "Taxer.",
+    "Trahir.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B2",
+   "ou": "photo 166437 remise à l'endroit, rangée 1, carte 2",
+   "loyaute": [
+    "rose",
+    "jaune",
+    "vert"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 4,
+   "regions": [
+    "cercle",
+    "etoile5",
+    "octogone",
+    "carre",
+    "etoile8",
+    "pentagone"
+   ],
+   "actions": [
+    "Taxer.",
+    "Radicalisez la carte espionnage de plus haut rang.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B3",
+   "ou": "photo 166437 remise à l'endroit, rangée 1, carte 3",
+   "loyaute": [
+    "vert",
+    "jaune",
+    "rose"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 5,
+   "regions": [
+    "cercle",
+    "etoile8",
+    "pentagone",
+    "etoile5",
+    "carre",
+    "octogone"
+   ],
+   "actions": [
+    "Construire.",
+    "Déplacer.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B4",
+   "ou": "photo 166437 remise à l'endroit, rangée 1, carte 4",
+   "loyaute": [
+    "vert",
+    "jaune",
+    "rose"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 6,
+   "regions": [
+    "cercle",
+    "etoile8",
+    "etoile5",
+    "carre",
+    "pentagone",
+    "octogone"
+   ],
+   "actions": [
+    "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
+    "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B5",
+   "ou": "photo 166437 remise à l'endroit, rangée 2, carte 1",
+   "loyaute": [
+    "rose",
+    "vert",
+    "jaune"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 6,
+   "regions": [
+    "pentagone",
+    "octogone",
+    "cercle",
+    "etoile8",
+    "etoile5",
+    "carre"
+   ],
+   "actions": [
+    "Trahir.",
+    "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B6",
+   "ou": "photo 166437 remise à l'endroit, rangée 2, carte 2",
+   "loyaute": [
+    "rose",
+    "jaune",
+    "vert"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 5,
+   "regions": [
+    "etoile8",
+    "etoile5",
+    "cercle",
+    "carre",
+    "octogone",
+    "pentagone"
+   ],
+   "actions": [
+    "Taxer.",
+    "Trahir.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B7",
+   "ou": "photo 166437 remise à l'endroit, rangée 2, carte 3",
+   "loyaute": [
+    "jaune",
+    "vert",
+    "rose"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 5,
+   "regions": [
+    "carre",
+    "pentagone",
+    "octogone",
+    "cercle",
+    "etoile8",
+    "etoile5"
+   ],
+   "actions": [
+    "Si Wakhan a moins de 2 roupies, radicalisez la carte qui lui rapportera le plus de roupies.",
+    "Construire.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "B8",
+   "ou": "photo 166437 remise à l'endroit, rangée 2, carte 4",
+   "loyaute": [
+    "rose",
+    "vert",
+    "jaune"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 2,
+   "regions": [
+    "etoile5",
+    "carre",
+    "octogone",
+    "etoile8",
+    "pentagone",
+    "cercle"
+   ],
+   "actions": [
+    "Radicalisez une carte qui permettra à Wakhan de gouverner une nouvelle région.",
+    "Combattre.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C1",
+   "ou": "photo 166438 remise à l'endroit, rangée 1, carte 1",
+   "loyaute": [
+    "jaune",
+    "vert",
+    "rose"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 3,
+   "regions": [
+    "carre",
+    "octogone",
+    "cercle",
+    "etoile8",
+    "pentagone",
+    "etoile5"
+   ],
+   "actions": [
+    "Construire.",
+    "Déplacer.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C2",
+   "ou": "photo 166438 remise à l'endroit, rangée 1, carte 2",
+   "loyaute": [
+    "jaune",
+    "rose",
+    "vert"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 1,
+   "regions": [
+    "etoile8",
+    "carre",
+    "etoile5",
+    "octogone",
+    "cercle",
+    "pentagone"
+   ],
+   "actions": [
+    "Si la cour de Wakhan atteint sa limite, radicalisez la carte politique de plus haut rang.",
+    "Taxer.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C3",
+   "ou": "photo 166438 remise à l'endroit, rangée 1, carte 3",
+   "loyaute": [
+    "jaune",
+    "rose",
+    "vert"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 6,
+   "regions": [
+    "pentagone",
+    "cercle",
+    "carre",
+    "etoile5",
+    "octogone",
+    "etoile8"
+   ],
+   "actions": [
+    "Radicalisez la carte qui placerait le plus d'armées et/ou de routes.",
+    "Si aucune coalition ne domine, radicalisez la carte qui placerait le plus d'espions et/ou de tribus.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C4",
+   "ou": "photo 166438 remise à l'endroit, rangée 1, carte 4",
+   "loyaute": [
+    "rose",
+    "jaune",
+    "vert"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 1,
+   "regions": [
+    "octogone",
+    "etoile5",
+    "etoile8",
+    "pentagone",
+    "cercle",
+    "carre"
+   ],
+   "actions": [
+    "Radicalisez une carte d'espionnage.",
+    "Déplacer.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C5",
+   "ou": "photo 166438 remise à l'endroit, rangée 2, carte 1",
+   "loyaute": [
+    "vert",
+    "rose",
+    "jaune"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 2,
+   "regions": [
+    "etoile5",
+    "etoile8",
+    "pentagone",
+    "cercle",
+    "carre",
+    "octogone"
+   ],
+   "actions": [
+    "Si Wakhan possède moins d'espions qu'un autre joueur, radicalisez la carte espionnage de plus haut rang.",
+    "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C6",
+   "ou": "photo 166438 remise à l'endroit, rangée 2, carte 2",
+   "loyaute": [
+    "jaune",
+    "vert",
+    "rose"
+   ],
+   "fleche_rouge": "bas",
+   "fleche_noire": 2,
+   "regions": [
+    "carre",
+    "octogone",
+    "pentagone",
+    "etoile8",
+    "etoile5",
+    "cercle"
+   ],
+   "actions": [
+    "Si Wakhan a moins de 2 roupies, radicalisez la carte qui lui rapportera le plus de roupies.",
+    "Construire.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C7",
+   "ou": "photo 166438 remise à l'endroit, rangée 2, carte 3",
+   "loyaute": [
+    "vert",
+    "rose",
+    "jaune"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 2,
+   "regions": [
+    "etoile5",
+    "cercle",
+    "carre",
+    "octogone",
+    "etoile8",
+    "pentagone"
+   ],
+   "actions": [
+    "Si le secteur politique est favorisé, radicalisez la carte économique de plus haut rang.",
+    "Radicalisez la carte politique de plus haut rang.",
+    "Radicaliser."
+   ]
+  },
+  {
+   "id": "C8",
+   "ou": "photo 166438 remise à l'endroit, rangée 2, carte 4",
+   "loyaute": [
+    "vert",
+    "jaune",
+    "rose"
+   ],
+   "fleche_rouge": "haut",
+   "fleche_noire": 4,
+   "regions": [
+    "pentagone",
+    "etoile8",
+    "etoile5",
+    "cercle",
+    "carre",
+    "octogone"
+   ],
+   "actions": [
+    "Combattez sur la carte de cour de plus haute priorité, avec le plus d'espions et sur laquelle Wakhan a également au moins un espion.",
+    "Combattre.",
+    "Radicaliser."
+   ]
+  }
+ ],
+ "versos_vus": [
+  {
+   "haut": "Supérieur (Gauche)",
+   "bas": "Inférieur (Droite)",
+   "nombres": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "haut": "Supérieur (Gauche)",
+   "bas": "Inférieur (Droite)",
+   "nombres": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "haut": "Inférieur (Droite)",
+   "bas": "Supérieur (Gauche)",
+   "nombres": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "haut": "Inférieur (Droite)",
+   "bas": "Supérieur (Gauche)",
+   "nombres": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "haut": "Inférieur (Droite)",
+   "bas": "Supérieur (Gauche)",
+   "nombres": [
+    5,
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "haut": "Inférieur (Droite)",
+   "bas": "Supérieur (Gauche)",
+   "nombres": [
+    2,
+    3,
+    4,
+    5,
+    0,
+    1
+   ]
+  },
+  {
+   "haut": "Supérieur (Gauche)",
+   "bas": "Inférieur (Droite)",
+   "nombres": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "haut": "Supérieur (Gauche)",
+   "bas": "Inférieur (Droite)",
+   "nombres": [
+    5,
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ]
+}

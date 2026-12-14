@@ -1,6 +1,6 @@
-# Passation : prochain chat sur le site Less Rules, More Play (écrite le 14/12/2026, 10 h 50)
+# Passation : prochain chat sur le site Less Rules, More Play (écrite le 14/12/2026, 10 h 50, complétée à 11 h 30)
 
-**Chantier suivant (Paul, 14/12/2026) : un automa pour le Wakhan de Pax Pamir (seconde édition).** Rien n'est commencé. Paul relance lui-même le sujet : on peut donc en parler.
+**Chantier suivant (Paul, 14/12/2026) : un automa pour le Wakhan de Pax Pamir (seconde édition).** Réponses de Paul et cartes reçues, rien de construit (voir « État au 14/12/2026, 11 h 30 »). Paul relance lui-même le sujet : on peut donc en parler.
 Fait depuis le 11/12 (détail à la fin de `CLAUDE.md`) : tasse centrée sur FR · EN, « guide stratégique » partout (plus « guide de stratégie »), onglet Salles de Nemesis (nom dans la bande de couleur),
 Mage Knight (filtre des scénarios cohérent avec le module Quêtes, bonne réponse de nouveau verte dans les décisions, question « dé de Faction bleu » retirée).
 
@@ -11,6 +11,22 @@ Mage Knight (filtre des scénarios cohérent avec le module Quêtes, bonne répo
 
 **Ce qui existe** : `pax-pamir/` est un **guide stratégique** (code `pp`, violet aubergine `#8e4fa8`, Cinzel, gabarit de Twilight Struggle : `outils/pax-pamir/page.html`, `contenu/<langue>.js` = `GUIDE`, sauvegarde `pp-guide`).
 Il n'y a aucun outil de jeu pour Pax Pamir. L'automa serait un **livre « Outils »** du même jeu sur l'accueil, comme le compagnon de Mage Knight (`mage-knight/#compagnon`) ou le solo d'Imperium (`imperium/#solo`).
+
+### État au 14/12/2026, 11 h 30 : réponses de Paul reçues, cartes transcrites, rien de construit
+
+- **Décisions de Paul** : niveau a) **pas-à-pas guidé** ; adresse **`pax-pamir/#wakhan`** (onglet de l'appli existante) ; **encart de don discret** en fin de partie (type `'partie'`, sans lien d'achat).
+  Par défaut, annoncé à Paul sans objection attendue : couverture du guide, outil sur le tapis, FR et EN.
+- **Documents reçus (photos, non versées au dépôt)** : livret français pages 16 à 18 (« Jouer avec Wakhan »), les 24 cartes IA côté recto, 8 versos, la carte d'aide recto verso.
+  **Transcription : `outils/pax-pamir/wakhan/cartes.json`** (24 rectos lus et recoupés : loyauté pragmatique, flèche rouge en haut ou en bas, case de la flèche noire de 1 à 6, ordre des 6 régions, 3 lignes d'action).
+  Les photos sont à l'envers : les retourner de 180° avant de lire.
+- **Comment marchent les flèches** (livret p. 17 et cartes) : la carte tirée est posée à droite de la pioche. Son chevron rouge (bord gauche, en haut ou en bas) désigne la mention du haut ou du bas du verso de la première carte de la pioche
+  (« Supérieur (Gauche) » ou « Inférieur (Droite) »), son ornement noir (une des 6 cases du bord gauche) désigne le nombre de même rang sur ce verso (0 à 5). Un verso = une mention en haut + une suite cyclique de 0 à 5.
+- **Il manque, demandé à Paul** : (1) le verso de chacune des 24 cartes, **apparié à son recto** (photo des rectos, puis chaque carte retournée sur place) ; (2) quelle forme = quelle région (octogone, pentagone, étoile à 8 branches, cercle, étoile à 5 branches, carré) ;
+  (3) quelle pastille = quelle coalition (vert à l'oiseau, rose au lion, jaune à l'ours) ; (4) comment la flèche rouge départage deux joueurs (Taxer, Combattre) : le livret ne le dit pas ; (5) la colonne 0 du marché est-elle la plus à gauche ;
+  (6) « marché » (livret, cartes) ou « rivière » (guide de Paul) dans l'outil.
+- **Termes du livret à reprendre** : Radicaliser, Cadeau, Construire, Trahir, Combattre, Taxer, Déplacer ; secteurs politique, militaire, économique, espionnage ; secteur favorisé, coalition dominante, Contrôle de Domination, pot-de-vin, récompense, patriote, effet levier,
+  espions, tribus, armées, routes, blocs, cylindres, roupies, cour, marché, phase de nettoyage, loyauté pragmatique.
+- **Ce que l'outil suivrait lui-même (proposé à Paul)** : la pioche IA (tirage, défausse, remélange quand la pioche est vide, carte tirée comprise), la loyauté de chaque joueur humain (1 ou 2) et le secteur favorisé. Tout le reste se demande au moment où la règle en a besoin.
 
 ### À demander à Paul avant d'écrire (ne rien construire sans ses réponses)
 
