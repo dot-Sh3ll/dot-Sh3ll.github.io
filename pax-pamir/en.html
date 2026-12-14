@@ -977,18 +977,21 @@ function etape(){
 }
 /* rubriques dépliées des rappels : gardées d'un affichage à l'autre (rien d'enregistré) */
 const OUV=new Set();
-function cote(){
-  const x=ctx(),det=(id,t,h)=>`<details data-d="${id}"${OUV.has(id)?" open":""}><summary>${t}</summary>${h}</details>`;
+function table(){
   return `<section class="wk-pan"><h2>${U.table}</h2>${reglages(false)}<p class="wk-pioche">${fmt(U.pioche,{n:S.pioche.length,m:S.def.length})}</p></section>
-  <section class="wk-pan"><h2>${U.rappels}</h2>
+  <div class="wk-fin">${CONF?`<div class="wk-conf"><b>${U.conf}</b><div class="wk-seg"><button type="button" data-a="confoui">${U.confOui}</button><button type="button" data-a="confnon">${U.confNon}</button></div></div>`
+    :`<button type="button" data-a="fin">${U.fin}</button><button type="button" class="lien" data-a="nouvelle">${U.nouvelle}</button>`}</div>`;
+}
+/* les rappels, sous le bloc des actions (demande de Paul, 14/12/2026) */
+function rappels(){
+  const x=ctx(),det=(id,t,h)=>`<details data-d="${id}"${OUV.has(id)?" open":""}><summary>${t}</summary>${h}</details>`;
+  return `<section class="wk-pan wk-rap"><h2>${U.rappels}</h2>
   ${det("prio",U.rPrio,`<p>${U.prioI}</p><ol>${U.prio.map(p=>`<li>${fmt(p,x)}</li>`).join("")}</ol>`)}
   ${det("gen",U.rGen,`<ul>${U.gen.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
   ${S.t?det("cour",U.rCour,courRef(x)):""}
   ${det("net",U.rNet,netRef(x))}
   ${det("dc",U.rDC,`<p>${U.dc}</p>`)}
-  ${det("prep",U.rPrep,prepH())}</section>
-  <div class="wk-fin">${CONF?`<div class="wk-conf"><b>${U.conf}</b><div class="wk-seg"><button type="button" data-a="confoui">${U.confOui}</button><button type="button" data-a="confnon">${U.confNon}</button></div></div>`
-    :`<button type="button" data-a="fin">${U.fin}</button><button type="button" class="lien" data-a="nouvelle">${U.nouvelle}</button>`}</div>`;
+  ${det("prep",U.rPrep,prepH())}</section>`;
 }
 function fin(){
   return `<div class="wk-grille dep"><section class="wk-pan"><h2>${U.finT}</h2><p class="wk-q">${U.finP}</p><div data-lrmp-soutien="partie"></div>
@@ -996,7 +999,7 @@ function fin(){
 }
 function rendre(){
   const partie=S.on;racine.classList.toggle("jeu",partie);
-  racine.innerHTML=`<h1>${esc(W.t)}</h1>`+(partie?"":`<p class="chapo">${W.chapo}</p>`)+(S.fini?fin():!S.on?depart():`<div class="wk-grille jeu"><div class="wk-a">${S.t?etape():attente()}</div>${S.t?`<div class="wk-b">${carte()}</div>`:""}<aside class="wk-c">${cote()}</aside></div>`);
+  racine.innerHTML=`<h1>${esc(W.t)}</h1>`+(partie?"":`<p class="chapo">${W.chapo}</p>`)+(S.fini?fin():!S.on?depart():`<div class="wk-grille jeu"><div class="wk-a">${S.t?etape():attente()}${rappels()}</div>${S.t?`<div class="wk-b">${carte()}</div>`:""}<aside class="wk-c">${table()}</aside></div>`);
 }
 /* après un geste, le haut de l'étape (ou de la carte tirée) reste à l'écran */
 function vue(sel){
