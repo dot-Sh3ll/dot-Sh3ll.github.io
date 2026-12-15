@@ -1,0 +1,12 @@
+{
+ "jeu": "mk",
+ "pdf_fr": "mage-knight-legion-oubliee.pdf",
+ "pdf_en": "mage-knight-lost-legion.pdf",
+ "cree": "2026-12-15",
+ "titre": {"fr": "Extension La Légion Oubliée", "en": "The Lost Legion expansion"},
+ "texte": {
+  "fr": "Les Remparts, le Dédale et le Labyrinthe, les nouvelles capacités ennemies, puis les nouvelles Unités et comment affronter Volkare. Recto verso.",
+  "en": "Walls, the Maze and the Labyrinth, the new enemy abilities, then the new Units and how to face Volkare. Front and back."
+ },
+ "format": {"fr": "A5, 2 pages", "en": "A5, 2 pages"}
+}

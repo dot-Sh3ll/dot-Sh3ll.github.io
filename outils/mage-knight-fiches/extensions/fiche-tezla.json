@@ -1,0 +1,12 @@
+{
+ "jeu": "mk",
+ "pdf_fr": "mage-knight-ombres-de-tezla.pdf",
+ "pdf_en": "mage-knight-shades-of-tezla.pdf",
+ "cree": "2026-12-15",
+ "titre": {"fr": "Extension Les Ombres de Tezla", "en": "Shades of Tezla expansion"},
+ "texte": {
+  "fr": "Les deux Factions et leurs jetons, Défense, Vampire, Embuscade et Poursuite, puis comment affronter un Chef de Faction et démarrer à haut niveau. Recto verso.",
+  "en": "The two Factions and their tokens, Defend, Vampiric, Ambush and Pursuit, then how to face a Faction Leader and start at a high level. Front and back."
+ },
+ "format": {"fr": "A5, 2 pages", "en": "A5, 2 pages"}
+}

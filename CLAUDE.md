@@ -927,3 +927,16 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   (3) la flèche rouge entre deux joueurs : écrit « Gauche = le joueur assis à sa gauche », le livret ne le précise pas ; (4) colonne 0 du marché = la plus à gauche, « Supérieur » = la ligne du haut ;
   (5) vocabulaire du livret et des cartes (« marché », « Combattre ») alors que le guide dit « rivière » et « Bataille ». Anglais : ma traduction du livret et des cartes françaises (le texte des cartes anglaises peut différer).
 
+
+## Mage Knight : fiches A5 des deux extensions (15/12/2026, en ligne, FR et EN)
+
+- Deux fiches recto verso, demandées et validées par Paul dans le Design « Mage Knight · fiches A5 des deux extensions » (https://claude.ai/artifact/XSSkHRT2PubxxpcEfvhFBp) :
+  **La Légion Oubliée** (recto : Remparts, Dédale et Labyrinthe, Mine sans fond, Camp de réfugiés, six capacités ennemies ; verso : nouvelles Unités, Bannière de Commandement, Volkare)
+  et **Les Ombres de Tezla** (recto : Factions et dé, jetons Faction, Défense, Vampire, Embuscade, Poursuite ; verso : Chef de Faction avec un exemple, départ à haut niveau, nouveaux lieux).
+- Sources : `outils/mage-knight-fiches/extensions/fr/` (copies du Design, `Main.dc.html` du Design = `Legion-recto.dc.html`) et `en/` (ma traduction, termes de l'appli anglaise),
+  `pdf.py` (bleu `#52789d`, Marcellus, signale un débordement) → `fiches/mage-knight-legion-oubliee.pdf`, `mage-knight-lost-legion.pdf`, `mage-knight-ombres-de-tezla.pdf`, `mage-knight-shades-of-tezla.pdf`.
+  Cartes de l'accueil : `fiche-legion.json`, `fiche-tezla.json`. Après une retouche : `pdf.py`, `seo.py`.
+- Seule source des textes : les étapes « extensions » du tutoriel, plus les récompenses par chemin du Dédale et du Labyrinthe, reprises de l'aide de jeu (`aide/fr/5-legion.html`).
+  Le recto de la Légion redit en partie les pages 5 et 6 de l'aide de jeu (signalé à Paul, gardé). Absents des fiches : les nouveaux Héros (Wolfhawk, Krang, Braevalar) et la variante solo « Contrôle sur les Offres ».
+- **`fiches.py` lancé sans argument déplace le bloc des fiches après les schémas et le thème dans Imperium, Puerto Rico et Mage Knight** : après une nouvelle fiche, relancer plutôt le `build.sh` du jeu concerné puis `seo.py`.
+- Pas d'entrée « Quoi de neuf » (texte à soumettre à Paul).
