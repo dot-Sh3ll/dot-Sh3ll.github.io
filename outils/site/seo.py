@@ -149,7 +149,7 @@ def accueil(applis_ld=None):
         s = src.replace(b'<html lang="fr"'.decode(), f'<html lang="{c}"', 1).replace('<body data-lang="fr">', f'<body data-lang="{c}">', 1)
         s = re.sub(r"<title>.*?</title>\n?<!--seo-->.*?<!--/seo-->", lambda m: f"<title>{e(titre)}</title>\n" + b, s, count=1, flags=re.S)
         # liens relatifs : la page est un dossier plus bas
-        s = re.sub(r'((?:href|src|srcset)=")(?!https?:|/|#|data:|mailto:|\./")([^"]+")', r"\1../\2", s)
+        s = re.sub(r'((?:href|src|srcset)=")(?!https?:|/|#|\?|data:|mailto:|\./")([^"]+")', r"\1../\2", s)
         s = s.replace('register("sw.js")', 'register("../sw.js")')
         s = s.replace(' aria-current="page">FR</a>', '>FR</a>').replace(f'hreflang="{c}" lang="{c}">', f'hreflang="{c}" lang="{c}" aria-current="page">', 1)
         os.makedirs(c, exist_ok=True)

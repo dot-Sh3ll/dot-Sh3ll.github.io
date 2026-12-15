@@ -939,4 +939,4 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - Seule source des textes : les étapes « extensions » du tutoriel, plus les récompenses par chemin du Dédale et du Labyrinthe, reprises de l'aide de jeu (`aide/fr/5-legion.html`).
   Le recto de la Légion redit en partie les pages 5 et 6 de l'aide de jeu (signalé à Paul, gardé). Absents des fiches : les nouveaux Héros (Wolfhawk, Krang, Braevalar) et la variante solo « Contrôle sur les Offres ».
 - **`fiches.py` lancé sans argument déplace le bloc des fiches après les schémas et le thème dans Imperium, Puerto Rico et Mage Knight** : après une nouvelle fiche, relancer plutôt le `build.sh` du jeu concerné puis `seo.py`.
-- Pas d'entrée « Quoi de neuf » (texte à soumettre à Paul).
+- Entrée « Quoi de neuf » du 15/12/2026 (texte validé par Paul), lien vers l'accueil filtré `?jeu=mk`. **`seo.py` ne préfixe plus par `../` un lien qui commence par `?`** : sur `/en/`, un tel lien filtre donc l'accueil anglais au lieu de renvoyer vers l'accueil français.
