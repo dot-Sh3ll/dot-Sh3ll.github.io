@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 16/12/2026, 16 h : Primal: The Awakening, « Expliquer le jeu » en ligne, à relire par Paul, et fiche A5 dessinée dans le Design, en attente de sa validation).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 16/12/2026, 17 h 15 : Primal: The Awakening validé par Paul, « Expliquer le jeu » et fiche A5 en ligne ; restent l'entrée « Quoi de neuf » et la durée).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
@@ -28,6 +28,8 @@ document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
   réessayer. Le message « This repository moved » qui suit est sans conséquence.
 - Décision irréversible ou ambiguë (supprimer une page, changer une URL, changer l'identité visuelle) : demander à Paul.
 - **Avant chaque push : `python3 outils/verifier.py`** (0 erreur attendue).
+- **Rien de nouveau en ligne sans relecture ne porte « Nouveau » (demande de Paul, 16/12/2026)** : tant que Paul n'a pas relu une appli ou un livre poussé, l'accueil affiche l'étiquette « Bêta » **à la place** de « Nouveau » / « Mis à jour »
+  (`BETA={code:1}` dans le script d'`index.html`, `decorate()`). On retire le code de `BETA` dès que Paul a validé.
 
 ## Architecture
 
@@ -171,6 +173,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Suspense et révélations** : points de suspension avant la chute (« plusieurs gagnants… ou aucun », « … où il n'y a qu'une seule place ») ;
   révélation tardive (« Chose que je ne vous ai pas encore dite : … ») ; rappel d'une promesse faite plus tôt (« Vous vous souvenez, je vous
   avais dit que… Eh bien, … »). Semer tôt une récompense ou une menace, la payer plus loin.
+- **Pas de « Je vous l'avais promis » (Paul, 16/12/2026)** : pour revenir sur une chose annoncée plus tôt, écrire « C'est maintenant que je vous explique <ce qu'il y a à expliquer> ». Les écrans déjà en ligne d'autres jeux qui disent « Je vous l'avais promis » (Brass, Imperium, Spirit Island) n'ont pas été touchés.
 - **Différer sans culpabiliser** : « je vous expliquerai ça pendant la partie », « le moment venu ». Tout ce qui est différé va dans `plus`
   (`[quoi, quand]`, le « quand » étant le déclencheur en jeu : « À sa première apparition », « Au premier doute »).
 - **Encadrés** (`piege` + `pl`, ou `<div class="ex-piege"><b>Titre</b><p>…</p></div>` dans `html` pour un 2e encadré) : titres courts et parlés,
@@ -960,12 +963,9 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - **Contenu** : 11 écrans (Primal en une phrase, le monstre, le plateau de combat, votre chasseur, vos cartes Action, votre tour, votre séquence, le monstre réagit, l'Attrition, Struggle et Unleash,
   les blessures, le KO et la fin de la chasse), 16 entrées « Pour plus tard », aide-mémoire en 7 blocs. Promesses semées et payées : « le monstre n'a pas de tour » (écran 1 → 8), le temps compté (1 → 11).
   L'anglais est ma traduction, avec les termes du livret anglais. Le français porte des espaces insécables avant « ! ? : » (comme Nemesis).
-  **Poussé avant relecture (Paul corrige en ligne, comme Spirit Island et Brass).**
+  **Validé par Paul le 16/12/2026 (17 h)**, après ses corrections : écran 6, « Phase 1 » à « Phase 4 » dans les boîtes ; écran 7, « les combos » ; écran 8, « C'est maintenant que je vous explique comment le monstre attaque » et « C'est là tout le sel du jeu ».
 - **Accueil** : `outils/primal/carte.json` (`accueil.py appli`, genre `outil`, lien `primal/`), option « Primal: The Awakening » du formulaire et du menu, mention légale (FR, EN). **Pas d'entrée « Quoi de neuf » : texte à soumettre à Paul.**
-- **Fiche A5 recto verso : dessinée, PAS sur le site, en attente de la validation de Paul** dans le Design « Primal: The Awakening · aide de jeu A5 recto verso »
-  (https://claude.ai/artifact/Xtjrw7zCATGLsoJ54mhE5C) : recto « Comment jouer un round » (le round en quatre étapes, le tour en quatre phases, ce que fait chaque carte jouée, payer la stamina, pendant la phase d'Action),
-  verso « Comment le monstre réagit » (Behavior, Struggle et Unleash, des dégâts aux blessures, KO, ordre des effets simultanés, victoire et défaite, six « Quand… » tirés de la FAQ).
-  Braise foncée `#a33a22`, Barlow Condensed 700. Copie de travail : `outils/primal-fiches/fr/` (`Recto.dc.html` = `Main.dc.html` du Design, `Verso.dc.html`).
-  **Après sa validation** : recopier les pages du Design, écrire `en/` et `pdf.py` (modèle : `outils/brass-birmingham-fiches/pdf.py`) → `fiches/primal-aide-de-jeu.pdf` et `primal-game-aid.pdf`,
-  `accueil.py fiche`, `seo.py`, `verifier.py`. Absents de la fiche, signalés à Paul : les terrains et le glossaire des mots-clés.
-
+- **Fiche A5 recto verso : validée par Paul (16/12/2026) et en ligne, FR et EN**. Design « Primal: The Awakening · aide de jeu A5 recto verso » (https://claude.ai/artifact/Xtjrw7zCATGLsoJ54mhE5C) :
+  recto « Comment jouer un round », verso « Comment le monstre réagit ». Sources `outils/primal-fiches/fr/` (`Recto.dc.html` = `Main.dc.html` du Design) et `en/` (ma traduction, termes du livret anglais),
+  `pdf.py` (braise foncée `#a33a22`, Barlow Condensed 700) → `fiches/primal-aide-de-jeu.pdf`, `fiches/primal-game-aid.pdf`, aucun débordement. Carte de l'accueil `fiche-aide-de-jeu.json`.
+  Pas d'encart « À imprimer » dans l'appli (elle n'a pas d'aide-mémoire en onglet) : la fiche est sur l'accueil filtré `?jeu=pta`. Absents de la fiche : les terrains et le glossaire des mots-clés.

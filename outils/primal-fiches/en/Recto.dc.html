@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Primal: The Awakening · front · How to play a round</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+p,li{margin:0 0 1px}
+ul,ol{margin:0;padding-left:14px}
+</style>
+</helmet>
+<div style="width:559px;height:794px;box-sizing:border-box;padding:26px 30px 16px;background:#fff;color:#1c1d22;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.22;display:flex;flex-direction:column;gap:5px;overflow:hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1c1d22;padding-bottom:5px">
+<div>
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{accent}}">Primal: The Awakening</div>
+<h1 style="margin:1px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:29px;line-height:1.02;letter-spacing:.01em">How to play a round</h1>
+</div>
+<div style="font-size:11.5px;color:#4b4e58;text-align:right">Game aid · front</div>
+</div>
+
+<div style="border:2px solid {{accent}};border-radius:8px;padding:4px 9px;background:{{teinte}}">
+<h2 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;line-height:1.1;color:{{accent}}">The round in four steps</h2>
+<ol style="padding-left:16px">
+<li><b>Consume.</b> Each player may resolve one Consume ability, only one per round.</li>
+<li><b>Monster upkeep.</b> Except in round 1, discard and replace the behavior card with the lowest refresh value, all of them in case of a tie. Then the monster gains <b>1 struggle per player</b>.</li>
+<li><b>Player turns.</b> The aggro player goes first, then play continues clockwise.</li>
+<li><b>End of round.</b> Resolve “at the end of the round” effects, then advance the marker.</li>
+</ol>
+</div>
+
+<div style="background:{{accent}};color:#fff;border-radius:5px;padding:2px 9px;display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em">Your turn in four phases</span>
+<span style="font-size:12px;font-weight:600;text-align:right">The monster has no turn: it reacts during yours.</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">1 · Movement</h3>
+<ul>
+<li>Pay 1 stamina to move to an adjacent sector, once only.</li>
+<li>Otherwise, you become <b>threatened</b> until your next move.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">2 · Action</h3>
+<ul>
+<li>Play <b>up to 5 cards</b>, one at a time, from left to right: this is your sequence.</li>
+<li>You may also use an “Action” ability, and Revive once.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">3 · Attrition</h3>
+<ul>
+<li>Reveal one attrition card, or two if you are threatened: then keep the worse one.</li>
+<li>You suffer the damage on the stance card, unless your sequence holds <b>at least as many defensive cards</b> as the value revealed.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">4 · End of turn</h3>
+<ul>
+<li>Discard your sequence in the order you played it.</li>
+<li>Draw back up to your hand size of 5 cards.</li>
+<li>Turn the monster to face the player holding the aggro token.</li>
+</ul>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">
+<div style="border:2px solid {{accent}};border-radius:8px;padding:4px 8px;background:{{teinte}}">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">What each card played does</h3>
+<ul style="list-style:none;padding-left:0">
+<li><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #1c1d22;background:#c0392b;vertical-align:-1px;margin-right:4px"></span><b>Attack</b>: you deal your weapon damage, but only from an exposed side of the monster, shown in red on the stance card.</li>
+<li><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #1c1d22;background:#2f6fc0;vertical-align:-1px;margin-right:4px"></span><b>Maneuver</b>: you remove 1 struggle token from the monster.</li>
+<li><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #1c1d22;background:#3d9a4a;vertical-align:-1px;margin-right:4px"></span><b>Dodge</b> and <span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #1c1d22;background:#e0b020;vertical-align:-1px;margin-right:4px"></span><b>Parry</b>: these defensive cards count for attrition.</li>
+<li><b>Aggro card</b>, with the red icon in the top right corner: take the aggro token at once.</li>
+</ul>
+</div>
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">Paying a stamina cost</h3>
+<ul>
+<li>Discard cards from your hand, one at a time: each gives 1 stamina per icon in its bottom left corner.</li>
+<li>Stop as soon as the cost is paid: any excess is lost.</li>
+<li>A <b>stamina token</b> is worth 1 stamina. You take one at the end of your Action phase if you have <b>2 cards or more</b> left in hand, never more than one at a time.</li>
+</ul>
+</div>
+</div>
+
+<div style="border:1px solid {{filet}};border-radius:8px;padding:4px 8px">
+<h3 style="margin:0 0 2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.1;color:{{accent}}">During the Action phase</h3>
+<ul>
+<li>Resolve everything a card triggers, the monster included, before playing the next one.</li>
+<li><b>Assist</b>: during another player's Action phase, discard an Assist card so that they draw 1 card, once per turn.</li>
+<li><b>Revive</b>: in a knocked-out player's sector, pay 2 stamina to flip their KO token to its black side. If it already is, they rise.</li>
+</ul>
+</div>
+
+<div style="flex:1"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid {{accent}};padding-top:5px;font-size:11px;color:{{accent}}">
+<span style="font-weight:600">Less Rules, More Play · lessrulesmoreplay.com</span>
+<span>Game aid · 1/2</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#a33a22","options":["#a33a22","#8f2f1a","#b5431f"]},"$preview":{"width":559,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.accent ?? '#a33a22';
+const mix = (h, t) => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
+return { accent: a, teinte: mix(a, 0.92), filet: mix(a, 0.65) };
+}
+}
+</script>
+</body>
+</html>

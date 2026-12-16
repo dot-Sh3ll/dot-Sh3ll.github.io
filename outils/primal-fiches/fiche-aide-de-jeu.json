@@ -1,0 +1,23 @@
+{
+ "jeu": "pta",
+ "icone": "🔥",
+ "pdf_fr": "primal-aide-de-jeu.pdf",
+ "pdf_en": "primal-game-aid.pdf",
+ "cree": "2026-12-16",
+ "format": {
+  "fr": "A5, 2 pages",
+  "en": "A5, 2 pages"
+ },
+ "titre": {
+  "fr": "Aide de jeu",
+  "en": "Game aid"
+ },
+ "texte": {
+  "fr": "Comment jouer un round et votre tour en quatre phases, puis comment le monstre réagit, de ses cartes Behavior jusqu'au KO. Recto verso.",
+  "en": "How to play a round and your turn in four phases, then how the monster reacts, from its behavior cards to knockouts. Front and back."
+ },
+ "meta": {
+  "fr": "PDF · format A5 · français ou anglais",
+  "en": "PDF · A5 · English or French"
+ }
+}

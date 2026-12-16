@@ -675,6 +675,11 @@ footer a{color:var(--gold)}
 
   <section class="etagere fiches" data-bloc="fiche" id="fiches" aria-labelledby="et-fiche">
   <div class="rayon-f pdfs" data-sort>
+    <article class="pdf pta" data-game="pta" data-created="2026-12-16" data-updated="2026-12-16">
+      <a class="fi fr" href="fiches/primal-aide-de-jeu.pdf" download style="--r:1.0deg"><img src="img/fiches/primal-aide-de-jeu.webp" alt="" width="380" height="539" loading="lazy" decoding="async"><span class="no" style="--rn:-3.8deg"><span class="sc" aria-hidden="true"></span><span class="no-t"><span class="j">Primal: The Awakening</span><span class="sep"> · </span><span class="nm">Aide de jeu</span></span><span class="no-f">Format A5, 2 pages</span><span class="no-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger le PDF</span></span></a><a class="fi en" href="fiches/primal-game-aid.pdf" download style="--r:1.0deg"><img src="img/fiches/primal-game-aid.webp" alt="" width="380" height="539" loading="lazy" decoding="async"><span class="no" style="--rn:-3.8deg"><span class="sc" aria-hidden="true"></span><span class="no-t"><span class="j">Primal: The Awakening</span><span class="sep"> · </span><span class="nm">Game aid</span></span><span class="no-f">Format A5, 2 pages</span><span class="no-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the PDF</span></span></a>
+      <p class="desc fr">Comment jouer un round et votre tour en quatre phases, puis comment le monstre réagit, de ses cartes Behavior jusqu'au KO. Recto verso.</p>
+      <p class="desc en">How to play a round and your turn in four phases, then how the monster reacts, from its behavior cards to knockouts. Front and back.</p>
+    </article>
     <article class="pdf mk" data-game="mk" data-created="2026-12-15" data-updated="2026-12-15">
       <a class="fi fr" href="fiches/mage-knight-ombres-de-tezla.pdf" download style="--r:2.0deg"><img src="img/fiches/mage-knight-ombres-de-tezla.webp" alt="" width="380" height="539" loading="lazy" decoding="async"><span class="no" style="--rn:-5.4deg"><span class="sc" aria-hidden="true"></span><span class="no-t"><span class="j">Mage Knight</span><span class="sep"> · </span><span class="nm">Extension Les Ombres de Tezla</span></span><span class="no-f">Format A5, 2 pages</span><span class="no-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger le PDF</span></span></a><a class="fi en" href="fiches/mage-knight-shades-of-tezla.pdf" download style="--r:2.0deg"><img src="img/fiches/mage-knight-shades-of-tezla.webp" alt="" width="380" height="539" loading="lazy" decoding="async"><span class="no" style="--rn:-5.4deg"><span class="sc" aria-hidden="true"></span><span class="no-t"><span class="j">Mage Knight</span><span class="sep"> · </span><span class="nm">Shades of Tezla expansion</span></span><span class="no-f">Format A5, 2 pages</span><span class="no-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the PDF</span></span></a>
       <p class="desc fr">Les deux Factions et leurs jetons, Défense, Vampire, Embuscade et Poursuite, puis comment affronter un Chef de Faction et démarrer à haut niveau. Recto verso.</p>
@@ -966,13 +971,13 @@ footer a{color:var(--gold)}
       var c=el.dataset.created, u=el.dataset.updated||c, recent=u===last&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH, isNew=recent&&u===c,
           isUpd=recent&&u!==c;
       [].slice.call(el.querySelectorAll(".badge,.badges")).forEach(function(o){ o.remove() });
-      /* tutoriel en bêta : étiquette à côté de « Nouveau » (demande de Paul, 03/12/2026) */
+      /* pas encore relu par Paul : « Bêta » à la place de « Nouveau » ou « Mis à jour » (demande de Paul, 16/12/2026) ; BETA = {code du jeu: 1} */
       /* pastille ronde sur la couverture d'un livre, ou en coin de la fiche (une par langue) */
       var beta=BETA[el.getAttribute("data-game")], spots=el.querySelectorAll(".cv,.fi");
       [].forEach.call(spots,function(spot){
         if(!(isNew||isUpd||beta)) return;
         var box=document.createElement("span"); box.className="badges"; box.setAttribute("aria-hidden","true"); spot.appendChild(box);
-        if(isNew||isUpd){ var b=document.createElement("span"); b.className="badge "+(isNew?"new":"upd"); b.textContent=isNew?W("new"):W("upd"); box.appendChild(b) }
+        if((isNew||isUpd)&&!beta){ var b=document.createElement("span"); b.className="badge "+(isNew?"new":"upd"); b.textContent=isNew?W("new"):W("upd"); box.appendChild(b) }
         if(beta){ var bb=document.createElement("span"); bb.className="badge beta"; bb.textContent=lang==="fr"?"Bêta":"Beta"; box.appendChild(bb) }
       });
       var dt=el.querySelector(".date");
