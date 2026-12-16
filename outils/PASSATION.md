@@ -1,17 +1,24 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 14/12/2026, 23 h 30)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 16/12/2026, 15 h 30)
 
-**État : rien en cours.** L'outil « Jouer avec Wakhan » de Pax Pamir est terminé, en ligne et annoncé sur l'accueil (« Quoi de neuf » du 14/12/2026).
-Publication BGG de l'outil rédigée pour Paul le 14/12/2026 au soir (il la poste lui-même).
-Fait le 14/12 après la mise en ligne (détail à la fin de `CLAUDE.md`) : quatre points confirmés par Paul, secteur favorisé imposé à « politique » au départ,
-textes du pas-à-pas raccourcis (cas rares repliés dans « Précisions »), « Rappels » sous le bloc des actions, encarts de soutien `'epreuve'` et `'partie'` en marque-page
-(toutes les applis), cœur sur le bouton café de fin de partie (tous les compagnons : Paul n'a pas dit s'il le veut seulement sur Wakhan).
-Fait avant (11 au 14/12) : tasse centrée sur FR · EN, « guide stratégique » partout, onglet Salles de Nemesis, Mage Knight (filtre des scénarios, bonne réponse verte, question « dé de Faction » retirée).
+**État : rien en cours.** Dernier chantier, terminé et en ligne le 15/12/2026 : **deux fiches A5 recto verso pour les extensions de Mage Knight**,
+La Légion Oubliée et Les Ombres de Tezla, en français et en anglais, validées par Paul dans le Design, posées sur l'accueil et dans l'encart « À imprimer » de Mage Knight,
+annoncées dans « Quoi de neuf » (texte validé, lien `?jeu=mk`). Tout est décrit à la fin de `CLAUDE.md` (section « Mage Knight : fiches A5 des deux extensions »).
+
+À retenir de ce chantier :
+- Design : « Mage Knight · fiches A5 des deux extensions » (https://claude.ai/artifact/XSSkHRT2PubxxpcEfvhFBp). Sources `outils/mage-knight-fiches/extensions/` (`fr/`, `en/`, `pdf.py`, `fiche-legion.json`, `fiche-tezla.json`).
+  Après une retouche du Design : recopier les pages dans `fr/` (`Main.dc.html` du Design = `Legion-recto.dc.html`), reporter en anglais, `pdf.py`, `seo.py`, `verifier.py`, pousser.
+- L'anglais des fiches est ma traduction (termes de l'appli anglaise), Paul ne l'a pas relu.
+- **Après une nouvelle fiche, ne pas lancer `fiches.py` sans argument** : il déplace le bloc des fiches dans Imperium, Puerto Rico et Mage Knight. Relancer le `build.sh` du jeu concerné, puis `seo.py`.
+- `seo.py` ne préfixe plus par `../` un lien qui commence par `?` : un lien `?jeu=<code>` de « Quoi de neuf » filtre l'accueil anglais sur `/en/`.
+
+Avant (14/12/2026) : l'outil « Jouer avec Wakhan » de Pax Pamir, terminé, en ligne et annoncé (publication BGG rédigée pour Paul, il la poste lui-même).
 
 À lire avec `CLAUDE.md` (il suffit pour travailler). Préférences de Paul : celles de sa mémoire
 (vouvoiement partout, pousser sur `main` sans demander, avis franc, phrases avec du liant, pas de point-virgule, points d'exclamation bienvenus).
 
 **Idées non faites, à ne proposer que si Paul demande** : relecture du pas-à-pas de Wakhan en jouant une vraie partie, image de partage de Pax Pamir (elle dit seulement « Guide stratégique »),
-fiche A5 du tour de Wakhan, suivi des roupies ou de la cour de Wakhan dans l'outil.
+fiche A5 du tour de Wakhan, suivi des roupies ou de la cour de Wakhan dans l'outil. Pour les fiches des extensions de Mage Knight : reprendre les vignettes des sites de l'aide de jeu,
+ajouter les nouveaux Héros (Wolfhawk, Krang, Braevalar) et la variante solo « Contrôle sur les Offres », alléger le recto de la Légion qui redit les pages 5 et 6 de l'aide de jeu.
 
 ## Chantier : l'automa du Wakhan (Pax Pamir, seconde édition)
 
