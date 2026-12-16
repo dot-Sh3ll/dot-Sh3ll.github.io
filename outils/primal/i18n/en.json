@@ -1,0 +1,10 @@
+{
+ "_aide": "Interface strings; {{key}} in page.html.",
+ "titre_page": "Primal: The Awakening: teach the game at the table",
+ "nom_jeu": "Primal: The Awakening",
+ "theme": "Switch theme",
+ "theme_sombre": "Dark theme",
+ "theme_clair": "Light theme",
+ "ex_titre": "Teach the game",
+ "ex_intro": "A guide for teaching the game at the table in about ten short screens, plus a quick reminder of what hasn't been explained yet and will need to be later."
+}

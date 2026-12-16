@@ -251,5 +251,30 @@
    "Guide stratégique",
    "Strategy guide"
   ]
+ },
+ "primal": {
+  "code": "pta",
+  "formulaire": "Primal: The Awakening",
+  "couleur": "#e2512f",
+  "police": "Barlow Condensed",
+  "jeu": {
+   "fr": "Primal: The Awakening",
+   "en": "Primal: The Awakening"
+  },
+  "seo": {
+   "fr": [
+    "Primal: The Awakening : expliquer le jeu à la table",
+    "Expliquez Primal: The Awakening à votre table en onze écrans : le monstre, votre tour, ses réactions, l'Attrition et le KO. Gratuit, en français et en anglais."
+   ],
+   "en": [
+    "Primal: The Awakening: teach the game at the table",
+    "Teach Primal: The Awakening at your table in eleven screens: the monster, your turn, its reactions, attrition and knockouts. Free, in English and French."
+   ]
+  },
+  "og": [
+   "Primal: The Awakening",
+   "Expliquer le jeu à la table",
+   "Teach the game at the table"
+  ]
  }
 }

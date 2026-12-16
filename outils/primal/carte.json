@@ -1,0 +1,25 @@
+{
+ "dossier": "primal",
+ "jeu": "pta",
+ "genre": "outil",
+ "lien": "primal/",
+ "cree": "2026-12-16",
+ "nom": {
+  "fr": "Primal: The Awakening",
+  "en": "Primal: The Awakening"
+ },
+ "texte": {
+  "fr": "Expliquez le jeu à votre table en onze écrans : le monstre, votre tour, ses réactions, l'Attrition et le KO.",
+  "en": "Teach the game at your table in eleven screens: the monster, your turn, its reactions, attrition and knockouts."
+ },
+ "epaisseur": 66,
+ "nouveau_jeu": {
+  "chip": "Primal: The Awakening",
+  "recherche": "primal the awakening",
+  "accent": "#e2512f",
+  "fond": "#1d1715",
+  "texte": "#f27a55",
+  "police": "Barlow Condensed",
+  "graisse": 700
+ }
+}

@@ -2,7 +2,7 @@
    Pages : réseau d'abord (toujours la dernière version), copie locale si pas de réseau.
    Polices (commun/polices), icônes, PDF : copie locale d'abord, mise à jour en arrière-plan.
    VERSION et PRECACHE sont écrits par outils/site/sw.py (lancé par seo.py) : ne pas les modifier à la main. */
-const VERSION = "97f6531e9e";  // empreinte du contenu, écrite par outils/site/sw.py
+const VERSION = "47a7dc652e";  // empreinte du contenu, écrite par outils/site/sw.py
 const CACHE = "aides-de-jeu-" + VERSION;
 const PRECACHE = [
   "./", "index.html", "en/", "mage-knight/",
@@ -10,10 +10,11 @@ const PRECACHE = [
   "aeons-end/en.html", "puerto-rico/", "puerto-rico/en.html", "nemesis/",
   "nemesis/en.html", "spirit-island/", "spirit-island/en.html", "brass-birmingham/",
   "brass-birmingham/en.html", "twilight-struggle/", "twilight-struggle/en.html", "pax-pamir/",
-  "pax-pamir/en.html", "ark-nova/", "ark-nova/en.html", "manifest.webmanifest",
-  "commun/polices.css", "commun/tokens.css", "commun/composants.css", "commun/sauvegarde.js",
-  "commun/recherche.js", "commun/schemas.js", "commun/soutien.js", "icons/icon-192.png",
-  "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"
+  "pax-pamir/en.html", "ark-nova/", "ark-nova/en.html", "primal/",
+  "primal/en.html", "manifest.webmanifest", "commun/polices.css", "commun/tokens.css",
+  "commun/composants.css", "commun/sauvegarde.js", "commun/recherche.js", "commun/schemas.js",
+  "commun/soutien.js", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
+  "icons/favicon-32.png"
 ];
 const NEVER = ["goatcounter", "gc.zgo.at", "docs.google.com", "ko-fi.com"];
 

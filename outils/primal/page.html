@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{{_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre_page}}</title>
+<!--polices:Source Sans 3,Barlow Condensed,Caveat--><!--/polices-->
+<style>
+/* Primal: The Awakening : un seul écran, « Expliquer le jeu » (16/12/2026). Pas de tutoriel : le livret a déjà le sien, le Prologue.
+   Couleurs : rouge braise du dragon de la boîte, sur le papier (clair, par défaut) ou sur le tapis (sombre). Titres en Barlow Condensed,
+   comme les titres du livret. Le moteur et les styles d'« Expliquer le jeu » viennent de outils/site/partage/. */
+:root{--couv-f:#1d1715;--couv-t:#f27a55;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
+  --accent:#b23c1f; --accent-ink:#ffffff;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
+  --accent:#f27a55; --accent-ink:#1d0d07;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:0;letter-spacing:.01em}
+.themebtn{margin-left:auto;border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent}
+@media (max-width:640px){.apphead .title{font-size:20px}.themebtn{width:32px;height:32px}}
+.tab{display:none}.tab.on{display:block}
+.page{max-width:var(--site-w,1080px);margin:0 auto;padding:22px var(--site-pad,20px) 90px}
+@media print{.apphead{display:none}}
+<!--PARTAGE:expliquer.css-->
+/*tapis*/body.livre :is(.ex-tapis){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#f27a55; --accent-ink:#1d0d07; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.ex-tapis) :is(.ex-tapis){padding:0;background:none;box-shadow:none}/*/tapis*/
+</style>
+</head>
+<body>
+<header class="apphead"><div class="in">
+  <p class="title">{{nom_jeu}}</p>
+  <button type="button" class="themebtn" id="theme" aria-label="{{theme}}">◐</button>
+</div></header>
+
+<div class="tab on" id="tab-expliquer"><main class="page lrmp-ex"><div class="lrmp-ex-tete"><h1>{{ex_titre}}</h1><p>{{ex_intro}}</p></div><div class="lrmp-ex-boite" id="ex-boite"></div></main></div>
+<script><!--PARTAGE:expliquer.js-->
+<!--CONTENU:expliquer-->
+lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
+
+<script>
+(function(){
+"use strict";
+/* thème : clair (le papier) par défaut, sombre sur demande ; clé de sauvegarde « pta-theme » */
+const CLE="{{_code}}-";
+const LS={get(k,d){try{const v=localStorage.getItem(CLE+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(CLE+k,JSON.stringify(v))}catch(e){}}};
+const T={dark:"{{theme_sombre}}",light:"{{theme_clair}}"},b=document.getElementById("theme");
+const TH=["dark","light"];let th=LS.get("theme","light");if(!TH.includes(th))th="light";
+const applyTh=()=>{document.documentElement.setAttribute("data-theme",th);b.title=T[th]};
+b.onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set("theme",th);applyTh()};applyTh();
+})();
+</script>
+</body>
+</html>

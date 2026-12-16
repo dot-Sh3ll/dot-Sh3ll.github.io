@@ -119,7 +119,7 @@ s = re.sub(r"(<body[^>]*>)\n?", lambda m: m.group(1) + "\n" + bar, s, count=1)
 # Direction « L'étagère » (11/12/2026) : les applis converties reçoivent la classe « livre » sur <body> (styles : section
 # « livre » de commun/composants.css) et, dans leur couverture (.apphead), leur genre.
 LIVRE = {"brass-birmingham": "tuto", "spirit-island": "tuto", "nemesis": "tuto", "puerto-rico": "tuto",
-         "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil", "imperium": "tuto", "mage-knight": "tuto"}
+         "ark-nova": "guide", "twilight-struggle": "guide", "pax-pamir": "guide", "aeons-end": "outil", "imperium": "tuto", "mage-knight": "tuto", "primal": "outil"}
 GENRES = {"fr": {"tuto": "Tutoriel", "guide": "Guide stratégique", "outil": "Outils"},
           "en": {"tuto": "Tutorial", "guide": "Strategy guide", "outil": "Tools"}}
 dossier = os.path.basename(os.path.dirname(os.path.abspath(path)))

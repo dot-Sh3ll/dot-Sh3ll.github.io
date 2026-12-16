@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 APPS = {"brass-birmingham": '[data-tab]', "spirit-island": '[data-tab]', "nemesis": '[data-tab]', "puerto-rico": '[data-tab]',
         "imperium": '[data-tab]', "ark-nova": None, "twilight-struggle": None, "pax-pamir": '[data-tab]',
-        "aeons-end": 'button[role=tab]', "mage-knight": 'a[data-mode]'}
+        "aeons-end": 'button[role=tab]', "mage-knight": 'a[data-mode]', "primal": None}
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 def opt(n, d):
     return float(sys.argv[sys.argv.index(n) + 1]) if n in sys.argv else d

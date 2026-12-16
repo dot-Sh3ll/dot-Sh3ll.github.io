@@ -3,7 +3,7 @@
 import sys, json
 from playwright.sync_api import sync_playwright
 APPS={"brass-birmingham":'[data-tab]',"spirit-island":'[data-tab]',"nemesis":'[data-tab]',"puerto-rico":'[data-tab]',"imperium":'[data-tab]',
-      "ark-nova":None,"twilight-struggle":None,"pax-pamir":None,"aeons-end":'button[role=tab]',"mage-knight":'a[data-mode]'}
+      "ark-nova":None,"twilight-struggle":None,"pax-pamir":None,"aeons-end":'button[role=tab]',"mage-knight":'a[data-mode]',"primal":None}
 JS = r"""(()=>{
 function rgb(c){const m=c.match(/[\d.]+/g);if(!m)return [0,0,0,0];const v=m.map(Number);if(/^color\(/.test(c)){return [v[0]*255,v[1]*255,v[2]*255,v.length>3?v[3]:1]}return v}
 function lum(r,g,b){const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)}

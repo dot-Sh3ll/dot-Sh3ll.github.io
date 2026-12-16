@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 16/12/2026, 15 h 30 : rien en cours, les fiches A5 des deux extensions de Mage Knight sont en ligne et annoncées).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 16/12/2026, 16 h : Primal: The Awakening, « Expliquer le jeu » en ligne, à relire par Paul, et fiche A5 dessinée dans le Design, en attente de sa validation).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
@@ -59,6 +59,7 @@ Applis (registre : `outils/site/jeux.json`) :
 | `twilight-struggle` | ts | `#e0574f` rouge (bleu `--bleu` en second) | Playfair Display | FR EN | **guide stratégique** (pas de tutoriel) : `outils/twilight-struggle/` (`page.html`, `contenu/<langue>.js` = `GUIDE` : `chap` d'étapes + `quiz`) + `build.sh` |
 | `pax-pamir` | pp | `#8e4fa8` violet aubergine | Cinzel | FR EN | **guide stratégique**, même gabarit que Twilight Struggle, **+ outil « Jouer avec Wakhan »** (onglet `#wakhan`, voir la fin de ce fichier) |
 | `ark-nova` | an | `#48b46a` vert émeraude (or `#e6b54a` en second) | Bitter | FR EN | **guide stratégique**, même gabarit (synthèse de six textes de joueurs) |
+| `primal` | pta | `#e2512f` rouge braise | Barlow Condensed | FR EN | **outil « Expliquer le jeu » seul** (pas de tutoriel, pas d'onglets) : `outils/primal/` (`page.html`, `i18n/`, `contenu/<langue>/expliquer.js`) + `build.sh` (voir la fin de ce fichier) |
 
 Chaque jeu garde **sa police de titre et son thème** (clair ou sombre). L'expérience est commune : même barre du site,
 mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent`, `--app-accent-ink`, `--app-piste`,
@@ -940,3 +941,31 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   Le recto de la Légion redit en partie les pages 5 et 6 de l'aide de jeu (signalé à Paul, gardé). Absents des fiches : les nouveaux Héros (Wolfhawk, Krang, Braevalar) et la variante solo « Contrôle sur les Offres ».
 - **`fiches.py` lancé sans argument déplace le bloc des fiches après les schémas et le thème dans Imperium, Puerto Rico et Mage Knight** : après une nouvelle fiche, relancer plutôt le `build.sh` du jeu concerné puis `seo.py`.
 - Entrée « Quoi de neuf » du 15/12/2026 (texte validé par Paul), lien vers l'accueil filtré `?jeu=mk`. **`seo.py` ne préfixe plus par `../` un lien qui commence par `?`** : sur `/en/`, un tel lien filtre donc l'accueil anglais au lieu de renvoyer vers l'accueil français.
+
+
+## Primal: The Awakening : « Expliquer le jeu » et fiche A5 (16/12/2026)
+
+- **Avis demandé par Paul, puis sa décision** : pas de tutoriel interactif (le Prologue du livret en est déjà un, la difficulté du jeu tient aux mots-clés et à l'ordre des effets, le jeu n'existe qu'en anglais).
+  À la place : **un « Expliquer le jeu » et une fiche A5** (« alors go pour une fiche A5 et un expliquer le jeu »).
+- **Choix de Paul (16/12/2026)** : adresse **`primal/`** (une appli à un seul écran, livre de l'étagère « Outils »), code `pta`, identité **« Braise »** (rouge braise `#e2512f`, couverture cendre `#1d1715` et texte `#f27a55`,
+  titres en Barlow Condensed), vocabulaire **« mots des cartes »** : texte en français, termes du jeu en anglais comme sur les cartes, avec une courte explication à la première mention.
+  Gardés en anglais : Stance, Peril, Behavior, Struggle, Unleash, Boost, Rampage, Threatened, Aggro, Consume, Assist, Mastery, Toughness, Deplete, front / rear / flank.
+  En français : Attaque, Manœuvre, Esquive, Parade, Attrition, Blessure, Ranimer, Objectif, stamina (nom commun).
+- **Seules sources** : le Prologue du livret (pages 5 à 35) et la FAQ v2.1 (PDF joints par Paul, non versés au dépôt). **Le livret anglais fait foi quand le PDF français s'en écarte** :
+  le français dit Consume « une seule par tour » (anglais : une par round) et pose les dégâts d'Attrition sur la « carte Behavior actuelle » (anglais et FAQ : la carte Stance).
+  Vérifié sur les pages : étape de Struggle = 1 par joueur, Unleash à 3 par joueur puis retour à 1 par joueur, Escalation = 1 Struggle, une Manœuvre retire 1 Struggle.
+- **Appli** : `outils/primal/page.html` (pas d'onglets : couverture, titre, puis la boîte d'« Expliquer le jeu »), `i18n/<langue>.json` (pas encore de `ex_duree` : à poser quand Paul donne la durée),
+  `contenu/<langue>/expliquer.js` (`EXPL`), `build.sh` = assembleur. `"primal": "outil"` dans `LIVRE` de `chrome.py`, tapis `python3 outils/site/livre.py primal ".ex-tapis"`, thème clair par défaut (clé `pta-theme`, au registre).
+  Pas d'encart de fiches ni de soutien, pas de recherche. `contraste.py` et `contraste_jeu.py` connaissent `primal`.
+- **Contenu** : 11 écrans (Primal en une phrase, le monstre, le plateau de combat, votre chasseur, vos cartes Action, votre tour, votre séquence, le monstre réagit, l'Attrition, Struggle et Unleash,
+  les blessures, le KO et la fin de la chasse), 16 entrées « Pour plus tard », aide-mémoire en 7 blocs. Promesses semées et payées : « le monstre n'a pas de tour » (écran 1 → 8), le temps compté (1 → 11).
+  L'anglais est ma traduction, avec les termes du livret anglais. Le français porte des espaces insécables avant « ! ? : » (comme Nemesis).
+  **Poussé avant relecture (Paul corrige en ligne, comme Spirit Island et Brass).**
+- **Accueil** : `outils/primal/carte.json` (`accueil.py appli`, genre `outil`, lien `primal/`), option « Primal: The Awakening » du formulaire et du menu, mention légale (FR, EN). **Pas d'entrée « Quoi de neuf » : texte à soumettre à Paul.**
+- **Fiche A5 recto verso : dessinée, PAS sur le site, en attente de la validation de Paul** dans le Design « Primal: The Awakening · aide de jeu A5 recto verso »
+  (https://claude.ai/artifact/Xtjrw7zCATGLsoJ54mhE5C) : recto « Comment jouer un round » (le round en quatre étapes, le tour en quatre phases, ce que fait chaque carte jouée, payer la stamina, pendant la phase d'Action),
+  verso « Comment le monstre réagit » (Behavior, Struggle et Unleash, des dégâts aux blessures, KO, ordre des effets simultanés, victoire et défaite, six « Quand… » tirés de la FAQ).
+  Braise foncée `#a33a22`, Barlow Condensed 700. Copie de travail : `outils/primal-fiches/fr/` (`Recto.dc.html` = `Main.dc.html` du Design, `Verso.dc.html`).
+  **Après sa validation** : recopier les pages du Design, écrire `en/` et `pdf.py` (modèle : `outils/brass-birmingham-fiches/pdf.py`) → `fiches/primal-aide-de-jeu.pdf` et `primal-game-aid.pdf`,
+  `accueil.py fiche`, `seo.py`, `verifier.py`. Absents de la fiche, signalés à Paul : les terrains et le glossaire des mots-clés.
+

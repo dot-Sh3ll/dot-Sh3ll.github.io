@@ -1,6 +1,14 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 16/12/2026, 15 h 30)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 16/12/2026, 16 h)
 
-**État : rien en cours.** Dernier chantier, terminé et en ligne le 15/12/2026 : **deux fiches A5 recto verso pour les extensions de Mage Knight**,
+**État : Primal: The Awakening en cours.** Tout est décrit à la fin de `CLAUDE.md` (section « Primal: The Awakening : « Expliquer le jeu » et fiche A5 »).
+- **« Expliquer le jeu » en ligne depuis le 16/12/2026** : `primal/` (FR et EN, 11 écrans, 16 « Pour plus tard »), livre « Outils » sur l'accueil. Poussé avant relecture : **Paul relit en ligne et donne ses corrections**.
+  Restent : ses corrections, la ligne de durée (`ex_duree`, durée donnée par Paul), l'entrée « Quoi de neuf » (texte à lui soumettre, lien `?jeu=pta`).
+- **Fiche A5 recto verso : dessinée dans le Design, pas sur le site.** Design « Primal: The Awakening · aide de jeu A5 recto verso » (https://claude.ai/artifact/Xtjrw7zCATGLsoJ54mhE5C),
+  copie de travail dans `outils/primal-fiches/fr/`. **Attendre la validation de Paul**, puis : version anglaise, `pdf.py`, `accueil.py fiche`, `seo.py`, `verifier.py`, pousser.
+- Sources : Prologue du livret (pages 5 à 35) et FAQ v2.1, PDF joints par Paul (à lui redemander en pièce jointe dans un nouveau chat). Le livret anglais fait foi quand le PDF français s'en écarte.
+- Question posée à Paul, sans réponse : le formulaire Google « Votre avis » accepte-t-il la nouvelle option « Primal: The Awakening » (si son champ est une liste, il faut l'y ajouter à la main) ?
+
+Avant (15/12/2026) : **deux fiches A5 recto verso pour les extensions de Mage Knight**,
 La Légion Oubliée et Les Ombres de Tezla, en français et en anglais, validées par Paul dans le Design, posées sur l'accueil et dans l'encart « À imprimer » de Mage Knight,
 annoncées dans « Quoi de neuf » (texte validé, lien `?jeu=mk`). Tout est décrit à la fin de `CLAUDE.md` (section « Mage Knight : fiches A5 des deux extensions »).
 
