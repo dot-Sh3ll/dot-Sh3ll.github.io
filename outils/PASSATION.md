@@ -1,8 +1,14 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 16/12/2026, 17 h 15)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 17/12/2026, 12 h)
 
-**État : Primal: The Awakening terminé et validé par Paul (16/12/2026, 17 h).** « Expliquer le jeu » (`primal/`, FR et EN) et fiche A5 recto verso (FR et EN) en ligne. Tout est à la fin de `CLAUDE.md`.
-Restent : l'entrée « Quoi de neuf » (texte à soumettre à Paul, lien `?jeu=pta`), la ligne de durée (`ex_duree`, donnée par Paul), et la question du formulaire Google (option « Primal: The Awakening » à ajouter à la main si le champ est une liste fermée).
-**Nouvelles règles de Paul (16/12/2026)** : tout ce qui est poussé sans sa relecture porte « Bêta » sur l'accueil à la place de « Nouveau » (`BETA` d'`index.html`) ; plus de « Je vous l'avais promis », mais « C'est maintenant que je vous explique … ».
+**État : rien en cours.** Dernier chantier, terminé, validé par Paul et en ligne le 16/12/2026 : **Primal: The Awakening**, un « Expliquer le jeu » seul (`primal/`, FR et EN, 11 écrans, 16 « Pour plus tard », durée « environ 8 minutes »)
+et une fiche A5 recto verso (`fiches/primal-aide-de-jeu.pdf`, `fiches/primal-game-aid.pdf`), livre « Outils » et fiche sur l'accueil, entrée « Quoi de neuf » en ligne (texte validé, lien `?jeu=pta`). Tout est à la fin de `CLAUDE.md`.
+- Formulaire « Votre avis » vérifié le 16/12/2026 : le champ « Appli » du formulaire Google est un texte libre, rien à ajouter pour un nouveau jeu.
+- Publication BGG de Primal rédigée pour Paul le 16/12/2026 (en anglais, lien `/en/?jeu=pta`, finit par la phrase du pouce levé). C'est lui qui publie.
+- Design de la fiche : « Primal: The Awakening · aide de jeu A5 recto verso » (https://claude.ai/artifact/Xtjrw7zCATGLsoJ54mhE5C). Sources `outils/primal-fiches/` (`fr/`, `en/`, `pdf.py`, `fiche-aide-de-jeu.json`).
+
+**Nouvelles règles de Paul (16/12/2026), à appliquer partout** :
+- tout ce qui est poussé sans sa relecture porte « Bêta » sur l'accueil **à la place** de « Nouveau » / « Mis à jour » (`BETA={code:1}` du script d'`index.html`, `decorate()`), retiré dès qu'il a validé ;
+- dans « Expliquer le jeu », plus de « Je vous l'avais promis » : écrire « C'est maintenant que je vous explique … ». La formule reste dans des écrans en ligne de Brass Birmingham, Imperium et Spirit Island (non touchés, proposé à Paul sans réponse).
 
 Avant (15/12/2026) : **deux fiches A5 recto verso pour les extensions de Mage Knight**,
 La Légion Oubliée et Les Ombres de Tezla, en français et en anglais, validées par Paul dans le Design, posées sur l'accueil et dans l'encart « À imprimer » de Mage Knight,

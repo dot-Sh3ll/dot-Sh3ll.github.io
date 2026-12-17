@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 16/12/2026, 17 h 15 : Primal: The Awakening validé par Paul, « Expliquer le jeu » et fiche A5 en ligne ; restent l'entrée « Quoi de neuf » et la durée).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 17/12/2026, 12 h : rien en cours, Primal: The Awakening terminé et annoncé).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
@@ -964,7 +964,7 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   les blessures, le KO et la fin de la chasse), 16 entrées « Pour plus tard », aide-mémoire en 7 blocs. Promesses semées et payées : « le monstre n'a pas de tour » (écran 1 → 8), le temps compté (1 → 11).
   L'anglais est ma traduction, avec les termes du livret anglais. Le français porte des espaces insécables avant « ! ? : » (comme Nemesis).
   **Validé par Paul le 16/12/2026 (17 h)**, après ses corrections : écran 6, « Phase 1 » à « Phase 4 » dans les boîtes ; écran 7, « les combos » ; écran 8, « C'est maintenant que je vous explique comment le monstre attaque » et « C'est là tout le sel du jeu ».
-- **Accueil** : `outils/primal/carte.json` (`accueil.py appli`, genre `outil`, lien `primal/`), option « Primal: The Awakening » du formulaire et du menu, mention légale (FR, EN). **Pas d'entrée « Quoi de neuf » : texte à soumettre à Paul.**
+- **Accueil** : `outils/primal/carte.json` (`accueil.py appli`, genre `outil`, lien `primal/`), option « Primal: The Awakening » du formulaire et du menu, mention légale (FR, EN). Entrée « Quoi de neuf » du 16/12/2026 (texte validé par Paul). Durée `ex_duree` : environ 8 minutes (donnée par Paul).
 - **Fiche A5 recto verso : validée par Paul (16/12/2026) et en ligne, FR et EN**. Design « Primal: The Awakening · aide de jeu A5 recto verso » (https://claude.ai/artifact/Xtjrw7zCATGLsoJ54mhE5C) :
   recto « Comment jouer un round », verso « Comment le monstre réagit ». Sources `outils/primal-fiches/fr/` (`Recto.dc.html` = `Main.dc.html` du Design) et `en/` (ma traduction, termes du livret anglais),
   `pdf.py` (braise foncée `#a33a22`, Barlow Condensed 700) → `fiches/primal-aide-de-jeu.pdf`, `fiches/primal-game-aid.pdf`, aucun débordement. Carte de l'accueil `fiche-aide-de-jeu.json`.
