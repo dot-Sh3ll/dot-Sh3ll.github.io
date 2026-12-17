@@ -120,6 +120,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .etape-t{font-family:var(--display);font-size:20px;font-weight:400;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .etape-t span{font-family:inherit;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .etape details.boxes{margin:0 0 16px}
+.aide-e{margin:-4px 0 14px;color:var(--muted);font-size:14.5px;line-height:1.45;max-width:68ch}
 .mode[aria-pressed=true]{border-color:var(--gold);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--gold)}
 .mode[aria-pressed=true] .t{color:var(--gold)}
 .go{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px;text-align:center}
@@ -280,6 +281,7 @@ body.livre main{gap:26px}
 body.livre main{max-width:var(--site-w);width:calc(100% - 2 * var(--site-pad));margin:0 auto;padding:30px 28px 50px;background:var(--bg);box-shadow:5px 5px 0 -1px var(--tr1),9px 9px 0 -2px var(--tr2)}
 body.livre .vue-t h1{font-size:clamp(30px,4.2vw,42px);line-height:1.05}
 body.livre .vue-t p{margin:8px 0 0;color:var(--muted);max-width:64ch}
+body.livre .vue-t p.prem{color:var(--ink)}
 body.livre .etape-t{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:0}
 body.livre .etape-t span{display:block;margin-bottom:2px;font-size:17px;color:var(--gold);text-transform:none;letter-spacing:0}
 body.livre select,body.livre input[type=text],body.livre input[type=date]{background:var(--papier);color:#14211e;border:0;border-radius:4px;min-height:44px}
@@ -475,7 +477,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
 
 <main>
 <div class="view" id="view-gen">
-<div class="vue-t"><h1>New market</h1><p>Nine piles of gems, relics and spells drawn from the boxes you own. Pick the setup and the market type before each fight.</p></div>
+<div class="vue-t"><h1>New market</h1><p>Nine piles of gems, relics and spells drawn from the boxes you own. Pick the setup and the market type before each fight.</p><p class="prem"><b>First game?</b> Keep the settings already ticked, Classic and Optimised, and go!</p></div>
 <section class="ask" id="ask">
   <div class="etape">
   <h3 class="etape-t"><span>Step 1</span> Choose your nemesis and mages</h3>
@@ -489,6 +491,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
   </div>
   <div class="etape">
   <h3 class="etape-t"><span>Step 2</span> Choose a setup</h3>
+  <p class="aide-e">A setup sets the cost of each pile. “&lt; 4” means less than 4 aether, “any” means any cost. Classic is the setup from the base game rulebook.</p>
     <details class="boxes" id="boxes">
       <summary><b>Boxes used</b> · <span id="boxsum"></span></summary>
       <div data-lrmp-soutien="ligne-gamme"></div>
@@ -499,6 +502,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
   </div>
   <div class="etape">
   <h3 class="etape-t"><span>Step 3</span> Market direction</h3>
+  <p class="aide-e">These three directions are specific to this tool. They are not the suggested markets from the rulebook.</p>
   <div class="modes">
     <button class="mode" aria-pressed="false" data-mode="opt" type="button">
       <span class="k">The easiest</span><span class="t">Optimised</span>
@@ -1095,7 +1099,7 @@ const TYPES = [["Gem","Gems"],["Relic","Relics"],["Spell","Spells"]];
 const DISTS = [
   ["m1","Classic",[3,2,4]],["m2","Costly gems",[3,2,4]],["m3","More spells",[3,1,5]],["m4","Balanced",[3,3,3]],["m5","Stepped costs",[3,2,4]],["m6","More relics",[2,3,4]]
 ];
-let distChoice="";
+let distChoice="m1"; // Classique par défaut (demande de Paul, 17/12/2026)
 try{ const d=localStorage.getItem("ae-dist"); if(DISTS.some(x=>x[0]===d)) distChoice=d; }catch(e){}
 /* mises en place officielles (cartes « Mise en place du marché ») : coût imposé pour chaque pile.
    <4 = moins de 4, >5 = plus de 5, =4 = exactement 4, 4/5 = 4 ou 5, * = au choix */
@@ -1383,12 +1387,13 @@ function fill(slots, chooser){
     if(s.card){used.add(s.card.id);continue}
   }
   for(const s of slots){
-    if(s.card||s.free) continue;
+    if(s.card) continue;
     const ok=c=>!used.has(c.id)&&(!s.req||s.req.test(c));
     let cand=pool(s.type).filter(c=>ok(c) && (!s.test||s.test(c)));
     if(!cand.length){ s.test=null; s.role=s.fallbackRole||(s.req?"":s.role); cand=pool(s.type).filter(ok); } // rôle impossible avec le coût imposé : pas d'étiquette
     if(!cand.length&&s.req){ s.unmet=true; cand=pool(s.type).filter(c=>!used.has(c.id)); }
     const fresh=cand.filter(c=>!recent.has(c.id)); if(fresh.length) cand=fresh;
+    if(!cand.length) continue; // pile libre sans carte disponible : elle reste à choisir
     s.card=chooser(cand); used.add(s.card.id);
   }
   return slots;
@@ -1505,6 +1510,7 @@ function render(){
     if(bh) bh.onclick=()=>{hintShown=true;render()};
     if(bk) bk.onclick=()=>{keysShown=true;hintShown=true;render()};
   }
+  if(m.mode==="rand"||m.mode==="combo") note.innerHTML+="<p class='muted'>Not happy with a card? The Swap button draws another one.</p>";
   const um=m.slots.filter(s=>s.unmet).length;
   if(um) note.innerHTML+="<p class='muted'>"+um+" pile(s) drawn without the cost limit: not enough cards at the right cost in the ticked boxes.</p>";
   const nf=m.slots.filter(s=>s.free&&!s.card).length;
@@ -1529,7 +1535,7 @@ function render(){
         +'<div class="foot"><span>'+(m.mode==="opt"&&s.role?'<span class="chip role">'+esc(s.role)+'</span> ':'')
         +(m.mode==="opt"?bonus(c).why.map(w=>'<span class="chip adapt">'+esc(w)+'</span> ').join(""):'')
         +(s.req?'<span class="chip req'+(s.unmet?' off':'')+'" title="Cost required by the market setup">Cost '+esc(s.req.label)+'</span> ':'')
-        +(s.free?'<span class="chip req" title="Free pile in the market setup">Your choice</span> ':'')
+        +(s.free?'<span class="chip req" title="The setup sets no cost for this pile">Any cost</span> ':'')
         +'<span class="chip">'+esc(BOXNAME[c.box])+'</span></span>'
         +'<button class="swap" type="button" data-i="'+i+'" aria-label="Swap '+esc(c.fr||c.en)+'">Swap</button></div>';
       wrap.appendChild(el);
@@ -1544,7 +1550,7 @@ function pickerEl(s,i){ // choix de la carte d'une pile « au choix »
   const used=new Set(current.slots.filter((x,j)=>x.card&&j!==i).map(x=>x.card.id));
   const cand=pool(s.type).filter(c=>!used.has(c.id)).sort((a,b)=>a.cost-b.cost||String(a.fr||a.en).localeCompare(String(b.fr||b.en)));
   const box=document.createElement("div"); box.className="picker";
-  box.innerHTML='<div class="q">Which card did you choose?</div>'
+  box.innerHTML='<div class="q">Pick a card, or draw another one at random.</div>'
     +(cand.length?'<input type="search" placeholder="Search for a card" aria-label="Search for a card"><ul>'
       +cand.map(c=>'<li><button type="button" data-id="'+esc(c.id)+'" title="'+esc(BOXNAME[c.box])+'"><span class="pc">'+c.cost+'</span><span>'+esc(c.fr||c.en)+'</span></button></li>').join("")+'</ul>'
       :'<p class="muted">No card available in the ticked boxes.</p>')
@@ -1634,7 +1640,8 @@ function boxSum(){
 }
 
 /* trois étapes, puis « C'est parti ! » quand tout est choisi */
-let modeChoice="";
+let modeChoice="opt"; // Optimisé par défaut (demande de Paul, 17/12/2026)
+{ const b0=document.querySelector('.mode[data-mode="opt"]'); if(b0) b0.setAttribute("aria-pressed","true"); }
 function majGo(){
   const ok=[!!$("f-nem").value, MSEL.some(id=>$(id).value), !!distChoice, !!modeChoice];
   const M=["the nemesis","at least one mage","a setup","the market direction"], manque=M.filter((x,i)=>!ok[i]);

@@ -34,12 +34,13 @@ function fill(slots, chooser){
     if(s.card){used.add(s.card.id);continue}
   }
   for(const s of slots){
-    if(s.card||s.free) continue;
+    if(s.card) continue;
     const ok=c=>!used.has(c.id)&&(!s.req||s.req.test(c));
     let cand=pool(s.type).filter(c=>ok(c) && (!s.test||s.test(c)));
     if(!cand.length){ s.test=null; s.role=s.fallbackRole||(s.req?"":s.role); cand=pool(s.type).filter(ok); } // rôle impossible avec le coût imposé : pas d'étiquette
     if(!cand.length&&s.req){ s.unmet=true; cand=pool(s.type).filter(c=>!used.has(c.id)); }
     const fresh=cand.filter(c=>!recent.has(c.id)); if(fresh.length) cand=fresh;
+    if(!cand.length) continue; // pile libre sans carte disponible : elle reste à choisir
     s.card=chooser(cand); used.add(s.card.id);
   }
   return slots;
@@ -156,6 +157,7 @@ function render(){
     if(bh) bh.onclick=()=>{hintShown=true;render()};
     if(bk) bk.onclick=()=>{keysShown=true;hintShown=true;render()};
   }
+  if(m.mode==="rand"||m.mode==="combo") note.innerHTML+="<p class='muted'>Une carte ne vous convient pas ? Le bouton Changer en tire une autre.</p>";
   const um=m.slots.filter(s=>s.unmet).length;
   if(um) note.innerHTML+="<p class='muted'>"+um+" pile(s) tirée(s) sans tenir compte du coût : pas assez de cartes au bon coût dans les boîtes cochées.</p>";
   const nf=m.slots.filter(s=>s.free&&!s.card).length;
@@ -180,7 +182,7 @@ function render(){
         +'<div class="foot"><span>'+(m.mode==="opt"&&s.role?'<span class="chip role">'+esc(s.role)+'</span> ':'')
         +(m.mode==="opt"?bonus(c).why.map(w=>'<span class="chip adapt">'+esc(w)+'</span> ').join(""):'')
         +(s.req?'<span class="chip req'+(s.unmet?' off':'')+'" title="Coût imposé par la mise en place">Coût '+esc(s.req.label)+'</span> ':'')
-        +(s.free?'<span class="chip req" title="Pile au choix dans la mise en place">Au choix</span> ':'')
+        +(s.free?'<span class="chip req" title="La mise en place n\'impose aucun coût à cette pile">Coût libre</span> ':'')
         +'<span class="chip">'+esc(BOXNAME[c.box])+'</span></span>'
         +'<button class="swap" type="button" data-i="'+i+'" aria-label="Changer '+esc(c.fr||c.en)+'">Changer</button></div>';
       wrap.appendChild(el);
@@ -191,11 +193,11 @@ function render(){
   mk.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ picking=+b.dataset.pick; render(); });
   const pi=mk.querySelector(".picker input"); if(pi) pi.focus({preventScroll:true});
 }
-function pickerEl(s,i){ // choix de la carte d'une pile « au choix »
+function pickerEl(s,i){ // « Changer » sur une pile au coût libre : on choisit la carte ou on en tire une autre
   const used=new Set(current.slots.filter((x,j)=>x.card&&j!==i).map(x=>x.card.id));
   const cand=pool(s.type).filter(c=>!used.has(c.id)).sort((a,b)=>a.cost-b.cost||String(a.fr||a.en).localeCompare(String(b.fr||b.en)));
   const box=document.createElement("div"); box.className="picker";
-  box.innerHTML='<div class="q">Quelle carte avez-vous choisie ?</div>'
+  box.innerHTML='<div class="q">Choisissez une carte, ou tirez-en une autre au hasard.</div>'
     +(cand.length?'<input type="search" placeholder="Chercher une carte" aria-label="Chercher une carte"><ul>'
       +cand.map(c=>'<li><button type="button" data-id="'+esc(c.id)+'" title="'+esc(BOXNAME[c.box])+'"><span class="pc">'+c.cost+'</span><span>'+esc(c.fr||c.en)+'</span></button></li>').join("")+'</ul>'
       :'<p class="muted">Aucune carte disponible dans les boîtes cochées.</p>')
@@ -285,7 +287,8 @@ function boxSum(){
 }
 
 /* trois étapes, puis « C'est parti ! » quand tout est choisi */
-let modeChoice="";
+let modeChoice="opt"; // Optimisé par défaut (demande de Paul, 17/12/2026)
+{ const b0=document.querySelector('.mode[data-mode="opt"]'); if(b0) b0.setAttribute("aria-pressed","true"); }
 function majGo(){
   const ok=[!!$("f-nem").value, MSEL.some(id=>$(id).value), !!distChoice, !!modeChoice];
   const M=["la némésis","au moins un mage","une mise en place","l'orientation du marché"], manque=M.filter((x,i)=>!ok[i]);

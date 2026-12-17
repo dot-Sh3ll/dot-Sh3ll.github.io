@@ -969,3 +969,11 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   recto « Comment jouer un round », verso « Comment le monstre réagit ». Sources `outils/primal-fiches/fr/` (`Recto.dc.html` = `Main.dc.html` du Design) et `en/` (ma traduction, termes du livret anglais),
   `pdf.py` (braise foncée `#a33a22`, Barlow Condensed 700) → `fiches/primal-aide-de-jeu.pdf`, `fiches/primal-game-aid.pdf`, aucun débordement. Carte de l'accueil `fiche-aide-de-jeu.json`.
   Pas d'encart « À imprimer » dans l'appli (elle n'a pas d'aide-mémoire en onglet) : la fiche est sur l'accueil filtré `?jeu=pta`. Absents de la fiche : les terrains et le glossaire des mots-clés.
+
+## Aeon's End : retours d'un débutant sur « Nouveau marché » (17/12/2026, demandes de Paul)
+
+- **Les piles au coût libre sont tirées par l'outil** (elles restaient vides, « Carte au choix ») : `fill()` d'`affichage.js` ne saute plus `s.free`. Leur pastille dit « Coût libre » (EN « Any cost »), et leur bouton « Changer » ouvre toujours la liste (choisir une carte ou « Tirer au hasard »). Dans les cartes de mise en place, « au choix » est devenu « libre ».
+- **« Classique » cochée par défaut** (`distChoice="m1"` de `donnees.js`, un choix enregistré dans `ae-dist` reste prioritaire) et phrase d'aide sous l'étape 2 (texte de Paul : c'est la configuration du livret de règles de base).
+- **Phrase d'aide sous l'étape 3** : les trois orientations sont propres à l'outil, elles ne reprennent pas les marchés conseillés du livret. Style `.aide-e` de `page.html`.
+- **Trois aides ajoutées le même jour (accord de Paul)** : « Optimisé » coché par défaut (`modeChoice="opt"`) et phrase « Première partie ? Gardez les réglages déjà cochés, Classique et Optimisé, puis lancez ! » en tête (`p.prem`), lecture des coûts sous l'étape 2 (« < 4 », « libre »), rappel du bouton Changer (EN « Swap ») dans la note des marchés Original et Full random (Optimisé le disait déjà).
+- Les marchés conseillés du livret (« Deck Destruction », « Free charges ») ne sont pas dans l'outil, à n'écrire que d'après la page du livret.

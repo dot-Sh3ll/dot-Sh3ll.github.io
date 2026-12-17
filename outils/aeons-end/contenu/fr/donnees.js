@@ -452,7 +452,7 @@ const TYPES = [["Gem","Gemmes"],["Relic","Reliques"],["Spell","Sorts"]];
 const DISTS = [
   ["m1","Classique",[3,2,4]],["m2","Gemmes chères",[3,2,4]],["m3","Plus de sorts",[3,1,5]],["m4","Équilibrée",[3,3,3]],["m5","En escalier",[3,2,4]],["m6","Plus de reliques",[2,3,4]]
 ];
-let distChoice="";
+let distChoice="m1"; // Classique par défaut (demande de Paul, 17/12/2026)
 try{ const d=localStorage.getItem("ae-dist"); if(DISTS.some(x=>x[0]===d)) distChoice=d; }catch(e){}
 /* mises en place officielles (cartes « Mise en place du marché ») : coût imposé pour chaque pile.
    <4 = moins de 4, >5 = plus de 5, =4 = exactement 4, 4/5 = 4 ou 5, * = au choix */
@@ -471,6 +471,6 @@ function reqOf(code){
   if(m){ const n=+m[2]; return {label:(m[1]==="="?"":m[1]+"\u00a0")+n, test:m[1]==="<"?c=>c.cost<n:m[1]===">"?c=>c.cost>n:c=>c.cost===n}; }
   const v=code.split("/").map(Number); return {label:v.join("/"), test:c=>v.includes(c.cost)};
 }
-function setupText(k){ return TYPES.map(([t,label])=>label+" : "+SETUPS[k][t].map(x=>{ const r=reqOf(x); return r?r.label:"au choix"; }).join(", ")).join(" · ") }
+function setupText(k){ return TYPES.map(([t,label])=>label+" : "+SETUPS[k][t].map(x=>{ const r=reqOf(x); return r?r.label:"libre"; }).join(", ")).join(" · ") }
 function setupLines(k){ // une ligne par type : coûts des piles, lisibles sans survol
-  return TYPES.map(([t,label])=>'<i><em>'+esc(label)+'</em> '+SETUPS[k][t].map(x=>{ const r=reqOf(x); return r?esc(r.label):"au choix"; }).join(" · ")+'</i>').join("");
+  return TYPES.map(([t,label])=>'<i><em>'+esc(label)+'</em> '+SETUPS[k][t].map(x=>{ const r=reqOf(x); return r?esc(r.label):"libre"; }).join(" · ")+'</i>').join("");

@@ -452,7 +452,7 @@ const TYPES = [["Gem","Gems"],["Relic","Relics"],["Spell","Spells"]];
 const DISTS = [
   ["m1","Classic",[3,2,4]],["m2","Costly gems",[3,2,4]],["m3","More spells",[3,1,5]],["m4","Balanced",[3,3,3]],["m5","Stepped costs",[3,2,4]],["m6","More relics",[2,3,4]]
 ];
-let distChoice="";
+let distChoice="m1"; // Classique par défaut (demande de Paul, 17/12/2026)
 try{ const d=localStorage.getItem("ae-dist"); if(DISTS.some(x=>x[0]===d)) distChoice=d; }catch(e){}
 /* mises en place officielles (cartes « Mise en place du marché ») : coût imposé pour chaque pile.
    <4 = moins de 4, >5 = plus de 5, =4 = exactement 4, 4/5 = 4 ou 5, * = au choix */

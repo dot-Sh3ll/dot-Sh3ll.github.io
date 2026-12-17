@@ -34,12 +34,13 @@ function fill(slots, chooser){
     if(s.card){used.add(s.card.id);continue}
   }
   for(const s of slots){
-    if(s.card||s.free) continue;
+    if(s.card) continue;
     const ok=c=>!used.has(c.id)&&(!s.req||s.req.test(c));
     let cand=pool(s.type).filter(c=>ok(c) && (!s.test||s.test(c)));
     if(!cand.length){ s.test=null; s.role=s.fallbackRole||(s.req?"":s.role); cand=pool(s.type).filter(ok); } // rôle impossible avec le coût imposé : pas d'étiquette
     if(!cand.length&&s.req){ s.unmet=true; cand=pool(s.type).filter(c=>!used.has(c.id)); }
     const fresh=cand.filter(c=>!recent.has(c.id)); if(fresh.length) cand=fresh;
+    if(!cand.length) continue; // pile libre sans carte disponible : elle reste à choisir
     s.card=chooser(cand); used.add(s.card.id);
   }
   return slots;
@@ -156,6 +157,7 @@ function render(){
     if(bh) bh.onclick=()=>{hintShown=true;render()};
     if(bk) bk.onclick=()=>{keysShown=true;hintShown=true;render()};
   }
+  if(m.mode==="rand"||m.mode==="combo") note.innerHTML+="<p class='muted'>Not happy with a card? The Swap button draws another one.</p>";
   const um=m.slots.filter(s=>s.unmet).length;
   if(um) note.innerHTML+="<p class='muted'>"+um+" pile(s) drawn without the cost limit: not enough cards at the right cost in the ticked boxes.</p>";
   const nf=m.slots.filter(s=>s.free&&!s.card).length;
@@ -180,7 +182,7 @@ function render(){
         +'<div class="foot"><span>'+(m.mode==="opt"&&s.role?'<span class="chip role">'+esc(s.role)+'</span> ':'')
         +(m.mode==="opt"?bonus(c).why.map(w=>'<span class="chip adapt">'+esc(w)+'</span> ').join(""):'')
         +(s.req?'<span class="chip req'+(s.unmet?' off':'')+'" title="Cost required by the market setup">Cost '+esc(s.req.label)+'</span> ':'')
-        +(s.free?'<span class="chip req" title="Free pile in the market setup">Your choice</span> ':'')
+        +(s.free?'<span class="chip req" title="The setup sets no cost for this pile">Any cost</span> ':'')
         +'<span class="chip">'+esc(BOXNAME[c.box])+'</span></span>'
         +'<button class="swap" type="button" data-i="'+i+'" aria-label="Swap '+esc(c.fr||c.en)+'">Swap</button></div>';
       wrap.appendChild(el);
@@ -195,7 +197,7 @@ function pickerEl(s,i){ // choix de la carte d'une pile « au choix »
   const used=new Set(current.slots.filter((x,j)=>x.card&&j!==i).map(x=>x.card.id));
   const cand=pool(s.type).filter(c=>!used.has(c.id)).sort((a,b)=>a.cost-b.cost||String(a.fr||a.en).localeCompare(String(b.fr||b.en)));
   const box=document.createElement("div"); box.className="picker";
-  box.innerHTML='<div class="q">Which card did you choose?</div>'
+  box.innerHTML='<div class="q">Pick a card, or draw another one at random.</div>'
     +(cand.length?'<input type="search" placeholder="Search for a card" aria-label="Search for a card"><ul>'
       +cand.map(c=>'<li><button type="button" data-id="'+esc(c.id)+'" title="'+esc(BOXNAME[c.box])+'"><span class="pc">'+c.cost+'</span><span>'+esc(c.fr||c.en)+'</span></button></li>').join("")+'</ul>'
       :'<p class="muted">No card available in the ticked boxes.</p>')
@@ -285,7 +287,8 @@ function boxSum(){
 }
 
 /* trois étapes, puis « C'est parti ! » quand tout est choisi */
-let modeChoice="";
+let modeChoice="opt"; // Optimisé par défaut (demande de Paul, 17/12/2026)
+{ const b0=document.querySelector('.mode[data-mode="opt"]'); if(b0) b0.setAttribute("aria-pressed","true"); }
 function majGo(){
   const ok=[!!$("f-nem").value, MSEL.some(id=>$(id).value), !!distChoice, !!modeChoice];
   const M=["the nemesis","at least one mage","a setup","the market direction"], manque=M.filter((x,i)=>!ok[i]);
