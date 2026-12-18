@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 18/12/2026, 17 h : rien en cours, Paul va envoyer un livret de règles pour un avis sur un tutoriel sans la boîte).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 18/12/2026, 17 h 10 : rien en cours, avis donné sur The Elder Scrolls : La Trahison de la Deuxième Ère, pas de tutoriel, « Expliquer le jeu » et fiche A5 conseillés, en attente de la réponse de Paul).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
@@ -977,3 +977,8 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - **Phrase d'aide sous l'étape 3** : les trois orientations sont propres à l'outil, elles ne reprennent pas les marchés conseillés du livret. Style `.aide-e` de `page.html`.
 - **Trois aides ajoutées le même jour (accord de Paul)** : « Optimisé » coché par défaut (`modeChoice="opt"`) et phrase « Première partie ? Gardez les réglages déjà cochés, Classique et Optimisé, puis lancez ! » en tête (`p.prem`), lecture des coûts sous l'étape 2 (« < 4 », « libre »), rappel du bouton Changer (EN « Swap ») dans la note des marchés Original et Full random (Optimisé le disait déjà).
 - Les marchés conseillés du livret (« Deck Destruction », « Free charges ») ne sont pas dans l'outil, à n'écrire que d'après la page du livret.
+
+## The Elder Scrolls : La Trahison de la Deuxième Ère : avis du 18/12/2026 (rien de construit)
+
+- Paul n'a pas la boîte. Livre de règles VF lu en entier (Lucky Duck Games, version 1.0, 98 pages). **Avis : non pour un tutoriel** (la boîte a déjà un livret Tutoriel pas à pas et une rencontre d'introduction, le matériel n'est presque pas montré dans le livret, personne n'y a joué).
+  Conseillé : un « Expliquer le jeu » et une fiche A5, comme Primal. **En attente de la réponse de Paul, ne rien construire.** Détail, pages et pièces à lui demander : `outils/PASSATION.md`.

@@ -1,6 +1,26 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 18/12/2026, 17 h)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 18/12/2026, 17 h 10)
 
-**État : rien en cours.** Prochaine demande annoncée par Paul (18/12/2026) : **il va envoyer un livret de règles et veut un avis franc : peut-on faire un tutoriel sans qu'il possède la boîte ?**
+**État : rien en cours, rien de construit. Avis donné le 18/12/2026 sur *The Elder Scrolls : La Trahison de la Deuxième Ère*, en attente de la réponse de Paul.**
+
+## The Elder Scrolls : La Trahison de la Deuxième Ère (avis du 18/12/2026, Paul n'a pas la boîte)
+
+- **Reçu** : le livre de règles VF (Lucky Duck Games, version 1.0, 98 pages, cinq PDF `TES_R01_Rulebook_FR_web_1` à `_5`, non versés au dépôt : à lui redemander en pièce jointe). Lu en entier.
+- **Avis donné : non pour un tutoriel.** Trois raisons : (1) la boîte contient un **livret Tutoriel** pas à pas (pages 7, 10, 92), dont les exemples « Théo et Loreleï » du livre de règles sont des extraits, plus la rencontre d'introduction « Évasion de prison » (pages 92 à 94) ;
+  (2) le cœur du jeu est imprimé sur du matériel que le livret ne montre presque pas ; (3) ni Paul ni moi n'y avons joué.
+- **Conseillé à la place : un « Expliquer le jeu » et une fiche A5** (comme Primal). « Expliquer le jeu » : faisable d'après le livret seul (campagne en trois sessions, journée en cinq phases, tapis et cycle des dés, round de bataille, tour d'ennemi, trois types de bataille, round de fatigue).
+  Fiche A5 : recto la journée, verso le round de bataille (pages 13, 34 à 45, 57 à 64, 86), **à condition d'avoir vu les deux faces de la fiche de référence de la boîte** pour ne pas la refaire.
+- **Ce qui manque dans le livret** : le livret Tutoriel (la pièce qui décide) ; 21 des 24 fiches de ligne de compétences (en entier : Une main et un bouclier p. 21 ; en partie : Acrobaties p. 22, Combat p. 18) ; les faces des dés (Combat, Combat ennemis, instabilité, état) ;
+  12 des 15 fiches de classe (vus : Archer recto verso p. 25, Sorcier et Acrobate côté Novice p. 26 et 27) ; 8 des 10 peuples (vus : Elfe noire p. 24, Argonienne p. 27) ; la fiche de référence (états complets p. 67, compétences d'ennemis tronquées p. 4 et 67, compétences autochtones) ;
+  les coûts en XP du tapis d'aventurier (p. 31, illisibles sur l'image p. 18) ; les cinq livrets de quêtes (vus : Lilmoth p. 40, trois débuts de quête p. 47, Prison de Rose Noire p. 81 ; météo du Marais Noir : Soleil 3, Pluie 2, rien pour les Inondations).
+- **Termes** : tout est en VF officielle. Flottements du livret à faire trancher par Paul : « Piste de Récupération » (titre p. 23) contre « piste de Repos », « Larcin » / « Larçin » (p. 4, 55), paisible / pacifique, conflictuelle / belliqueuse.
+  Coquilles à ne pas recopier : titre de la page 47 (« carte Quête secondaire » pour une étape de quête de guilde), prénoms de l'exemple p. 89, « Spriggran » p. 79, « orc » p. 84.
+- **Demandé à Paul** : le livret Tutoriel (la page 10 dit que les documents français se téléchargent sur le site de Lucky Duck), la fiche de référence recto verso, une photo nette d'un tapis d'aventurier et de la fiche Combat, la FAQ ou les errata (la page 10 les place au-dessus du livret).
+- **Trouvé en ligne, non ouvert** : Dized héberge les règles avec un bouton « Lancer le tutoriel » (`rules.dized.com/fr/game/uA1IUAmrROyhokhzHGBvTg/…`). Page Ludum pour `JEUX` : `the-elder-scrolls-la-trahison-de-la-deuxieme-ere-14072` (259,90 €).
+- **Question posée, sans réponse** : veut-il le plan de l'« Expliquer le jeu » et de la fiche dans un Claude Doc, ou envoie-t-il d'abord le Tutoriel ? **Ne rien construire sans son accord** ; pas de tutoriel à reproposer sans avoir lu le livret Tutoriel.
+  S'il dit oui : identité à lui proposer (dossier, code, couleur, police), plan dans un Claude Doc, recette de Primal (fin de `CLAUDE.md`), `outils/EXPLIQUER.md`, fiche d'abord dans un Design, étiquette « Bêta » tant qu'il n'a pas relu.
+
+## Grille suivie pour cet avis (à reprendre pour un prochain livret)
+
 Lire le livret en entier avant de répondre, et juger sur ces points (leçons de Spirit Island, de Greenwood et de Primal) :
 - **Tout ce qu'un tutoriel doit montrer est-il dans le livret ?** Texte des cartes, valeurs des tuiles, plateaux, aides de jeu. Le blocage de Spirit Island venait des textes de cartes absents du livret (il a fallu des captures du jeu numérique et des photos du plateau). Lister précisément ce qui manque, page à l'appui.
 - **Les termes français** : livret VF ou seulement anglais ? Sans source française, les noms sont des traductions maison à confirmer (Spirit Island), ou l'on garde les mots des cartes en anglais (Primal).
