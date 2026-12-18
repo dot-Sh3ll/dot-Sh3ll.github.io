@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 17/12/2026, 12 h : rien en cours, Primal: The Awakening terminé et annoncé).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 18/12/2026, 17 h : rien en cours, Paul va envoyer un livret de règles pour un avis sur un tutoriel sans la boîte).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 

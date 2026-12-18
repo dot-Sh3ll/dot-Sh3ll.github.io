@@ -1,6 +1,18 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 17/12/2026, 12 h)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 18/12/2026, 17 h)
 
-**État : rien en cours.** Dernier chantier, terminé, validé par Paul et en ligne le 16/12/2026 : **Primal: The Awakening**, un « Expliquer le jeu » seul (`primal/`, FR et EN, 11 écrans, 16 « Pour plus tard », durée « environ 8 minutes »)
+**État : rien en cours.** Prochaine demande annoncée par Paul (18/12/2026) : **il va envoyer un livret de règles et veut un avis franc : peut-on faire un tutoriel sans qu'il possède la boîte ?**
+Lire le livret en entier avant de répondre, et juger sur ces points (leçons de Spirit Island, de Greenwood et de Primal) :
+- **Tout ce qu'un tutoriel doit montrer est-il dans le livret ?** Texte des cartes, valeurs des tuiles, plateaux, aides de jeu. Le blocage de Spirit Island venait des textes de cartes absents du livret (il a fallu des captures du jeu numérique et des photos du plateau). Lister précisément ce qui manque, page à l'appui.
+- **Les termes français** : livret VF ou seulement anglais ? Sans source française, les noms sont des traductions maison à confirmer (Spirit Island), ou l'on garde les mots des cartes en anglais (Primal).
+- **Ce que le matériel affiche** ne se demande jamais par cœur et se rappelle à l'écran : il faut donc savoir ce qui est imprimé (photos, ou illustrations du livret).
+- **Le livret suffit-il déjà ?** Un livret qui est lui-même un tutoriel pas à pas (Prologue de Primal) ne justifie pas un tutoriel : proposer alors « Expliquer le jeu » et une fiche A5. Kingdom Come : avis « pas de tutoriel ».
+- **Règles qui ne s'écrivent pas de mémoire** : rien n'entre dans une appli sans source dans les documents de Paul. Dire ce qu'il faudrait lui demander (photos, FAQ, page Ludum) et ce qui resterait « à confirmer ».
+Donner l'avis d'abord (oui, oui sous conditions, non), puis la liste de ce qui manque. Ne rien construire sans son accord, plan dans un Claude Doc comme pour Brass et Spirit Island.
+
+Dernier chantier (17/12/2026, en ligne) : **Aeon's End, « Nouveau marché », après les retours d'un débutant** : piles au coût libre tirées par l'outil, « Classique » et « Optimisé » cochés par défaut, phrases d'aide (première partie, lecture des coûts, orientations propres à l'outil, bouton Changer). Détail à la fin de `CLAUDE.md`. Réponse au joueur rédigée pour Paul (il la poste lui-même). Non fait, à n'écrire que d'après la page du livret : les marchés conseillés du livret de base (« Deck Destruction », « Free charges »).
+Le 17/12 aussi : réponse rédigée pour Paul à un commentaire sur l'outil Wakhan de Pax Pamir.
+
+Avant (16/12/2026), terminé, validé par Paul et en ligne : **Primal: The Awakening**, un « Expliquer le jeu » seul (`primal/`, FR et EN, 11 écrans, 16 « Pour plus tard », durée « environ 8 minutes »)
 et une fiche A5 recto verso (`fiches/primal-aide-de-jeu.pdf`, `fiches/primal-game-aid.pdf`), livre « Outils » et fiche sur l'accueil, entrée « Quoi de neuf » en ligne (texte validé, lien `?jeu=pta`). Tout est à la fin de `CLAUDE.md`.
 - Formulaire « Votre avis » vérifié le 16/12/2026 : le champ « Appli » du formulaire Google est un texte libre, rien à ajouter pour un nouveau jeu.
 - Publication BGG de Primal rédigée pour Paul le 16/12/2026 (en anglais, lien `/en/?jeu=pta`, finit par la phrase du pouce levé). C'est lui qui publie.
