@@ -2,6 +2,8 @@
 
 **État : rien en cours, rien de construit. Avis donné le 18/12/2026 sur *The Elder Scrolls : La Trahison de la Deuxième Ère*, en attente de la réponse de Paul.**
 
+**18/12/2026, 23 h 42 (Paul)** : « À venir » de l'accueil ne garde qu'une ligne, « Prochain jeu : Too Many Bones. » (EN « Next game: Too Many Bones. »), la ligne des schémas interactifs est retirée. Too Many Bones : rien de lu, rien de construit, livret et matériel à demander à Paul. Il n'a pas répondu sur The Elder Scrolls.
+
 ## The Elder Scrolls : La Trahison de la Deuxième Ère (avis du 18/12/2026, Paul n'a pas la boîte)
 
 - **Reçu** : le livre de règles VF (Lucky Duck Games, version 1.0, 98 pages, cinq PDF `TES_R01_Rulebook_FR_web_1` à `_5`, non versés au dépôt : à lui redemander en pièce jointe). Lu en entier.

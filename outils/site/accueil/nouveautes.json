@@ -100,12 +100,8 @@
  ],
  "avenir": [
   {
-   "fr": "<b>Schémas interactifs</b> dans les tutoriels : pas à pas, valeurs à régler, zones à toucher. Trois sont déjà à l'essai (Nemesis, Mage Knight, Imperium).",
-   "en": "<b>Interactive diagrams</b> in the tutorials: step by step, values to adjust, areas to tap. Three are already being tried out (Nemesis, Mage Knight, Imperium)."
-  },
-  {
-   "fr": "<b>Le prochain jeu est en cours de réflexion.</b>",
-   "en": "<b>The next game is being considered.</b>"
+   "fr": "<b>Prochain jeu : Too Many Bones.</b>",
+   "en": "<b>Next game: Too Many Bones.</b>"
   }
  ]
 }
