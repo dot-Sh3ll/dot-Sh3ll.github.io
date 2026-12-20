@@ -182,9 +182,9 @@ const GUIDE = {
   {
    "q": "At final scoring, what is each Conservation point beyond the first 10 worth?",
    "o": [
-    "3 Appeal.",
-    "1 Appeal.",
-    "2 Appeal, like the first 10."
+    "Three Appeal.",
+    "One Appeal.",
+    "Two Appeal, like the first 10."
    ],
    "x": "Your first 10 Conservation points are worth 2 Appeal each, the later ones 3. That's why supporting a project is often what pays the most.",
    "e": "points"

@@ -183,9 +183,9 @@ const GUIDE = {
   {
    "q": "Au décompte final, que vaut chaque point de Conservation au-delà des 10 premiers ?",
    "o": [
-    "3 d'Attrait.",
-    "1 d'Attrait.",
-    "2 d'Attrait, comme les 10 premiers."
+    "Trois d'Attrait.",
+    "Un d'Attrait.",
+    "Deux d'Attrait, comme les 10 premiers."
    ],
    "x": "Les 10 premiers points de Conservation valent 2 d'Attrait chacun, les suivants 3. C'est pourquoi soutenir un projet est souvent ce qui rapporte le plus.",
    "e": "points"
