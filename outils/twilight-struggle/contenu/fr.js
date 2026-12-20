@@ -16,7 +16,7 @@ const GUIDE = {
     {
      "id": "premier-evenement",
      "t": "La meilleure carte pour la phase « Premier évènement » du tour 1",
-     "html": "<div class=\"camps\">\n  <div class=\"camp urss\"><h3>Joueur URSS</h3><ul class=\"cartes\">\n    <li><b>Red Scare/Purge</b> <span>(Peur rouge/Purge)</span></li>\n    <li><b>Suez Crisis</b> <span>(Crise de Suez)</span></li>\n    <li><b>Arab-Israeli War</b> <span>(Guerre Arabo-Israélienne)</span></li>\n    <li><b>Socialist Governments</b> <span>(Gouvernements socialistes)</span></li>\n    <li><b>Vietnam Revolts</b> <span>(Révoltes au Vietnam)</span></li></ul></div>\n  <div class=\"camp us\"><h3>Joueur US</h3><ul class=\"cartes\">\n    <li><b>Marshall Plan</b> <span>(Plan Marshall)</span></li></ul></div>\n</div>"
+     "html": "<div class=\"camps\">\n  <div class=\"camp urss\"><h3>Joueur URSS</h3><ul class=\"cartes\">\n    <li><b>Red Scare/Purge</b> <span>(Peur rouge/Purge)</span></li>\n    <li><b>Suez Crisis</b> <span>(Crise de Suez)</span></li>\n    <li><b>Arab-Israeli War</b> <span>(Guerre Arabo-Israélienne)</span></li>\n    <li><b>Socialist Governments</b> <span>(Gouvernements socialistes)</span></li>\n    <li><b>Vietnam Revolts</b> <span>(Révoltes au Vietnam)</span></li></ul></div>\n  <div class=\"camp us\"><h3>Joueur US</h3><ul class=\"cartes\">\n    <li><b>Marshall Plan</b> <span>(Plan Marshall)</span></li>\n    <li><b>Red Scare/Purge</b> <span>(Peur rouge/Purge)</span>, si le reste de votre main a assez de points d'Opérations.</li>\n    <li><b>Defectors</b> <span>(Transfuges)</span>, à défaut d'une carte plus offensive : elle annule le premier évènement soviétique.</li></ul></div>\n</div>"
     },
     {
      "id": "cibles",
