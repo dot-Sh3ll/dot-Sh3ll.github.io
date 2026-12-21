@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 18/12/2026, 17 h 10 : rien en cours, avis donné sur The Elder Scrolls : La Trahison de la Deuxième Ère, pas de tutoriel, « Expliquer le jeu » et fiche A5 conseillés, en attente de la réponse de Paul).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 21/12/2026, 16 h 31 : rien en cours ; en attente des photos des formes de plateau de Mage Knight, de la réponse de Paul sur The Elder Scrolls et du livret de Too Many Bones).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 

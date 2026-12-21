@@ -1,8 +1,29 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 18/12/2026, 17 h 10)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 21/12/2026, 16 h 31)
 
-**État : rien en cours, rien de construit. Avis donné le 18/12/2026 sur *The Elder Scrolls : La Trahison de la Deuxième Ère*, en attente de la réponse de Paul.**
+**État au 21/12/2026, 16 h 31 : rien en cours. En attente de Paul : les photos des formes de plateau de Mage Knight (chantier accepté, rien dessiné), sa réponse sur The Elder Scrolls (avis du 18/12, plus bas), et le livret de Too Many Bones (prochain jeu annoncé, rien lu).**
 
-**18/12/2026, 23 h 42 (Paul)** : « À venir » de l'accueil ne garde qu'une ligne, « Prochain jeu : Too Many Bones. » (EN « Next game: Too Many Bones. »), la ligne des schémas interactifs est retirée. Too Many Bones : rien de lu, rien de construit, livret et matériel à demander à Paul. Il n'a pas répondu sur The Elder Scrolls.
+## Fait du 18 au 21/12/2026 (tout est en ligne)
+
+- **Accueil, « À venir »** : une seule ligne, « Prochain jeu : Too Many Bones. » (schémas interactifs retirés, demande de Paul).
+- **Ark Nova, quiz final, question 5** (retour d'un lecteur) : réponses en lettres (« Trois d'Attrait. », « Three Appeal. »…). Réponse au lecteur rédigée pour Paul.
+- **Twilight Struggle, étape `premier-evenement`, côté US** (retour d'un lecteur, vérifié sur twilightstrategy.com) : Plan Marshall, puis Peur rouge/Purge « si le reste de votre main a assez de points d'Opérations », puis Transfuges « à défaut d'une carte plus offensive ». Réponse au lecteur rédigée pour Paul.
+  **Non vérifié** : le nom français « Transfuges » (livret de cartes FR absent de la session). **Question sans réponse** : créditer twilightstrategy.com en bas du guide (il n'a pas de mention de sources) ?
+- **Champ « Rechercher une règle… » d'« Apprendre » un peu plus visible**, six tutoriels (`commun/composants.css`, `#lrmp-rech`) : loupe de la couleur du jeu, filet plus net, ombre légère, halo au focus. Mage Knight non capturé au test (champ invisible au chargement dans mon script), mêmes styles.
+- **Mage Knight, schémas de mise en place des scénarios de Volkare** (détail à la fin de `CLAUDE.md`) : Le Retour (Épique) et La Quête en solo et à deux, dans « Apprendre » (étape `volkare`) et dans le compagnon (sous « Mise en place » de chaque scénario de Volkare). Exception voulue par Paul à « schémas de mise en place abandonnés » (09/12).
+- **Mage Knight, étape `volkare` : trois points de règle ajoutés** (FR, EN, `contenu/<langue>/chapitres.js`) : lecture de la carte scénario (flèches de couleur, rouge = attaque, Sort = en double), Cristaux sur les emplacements de l'Offre des Unités, Blessure = repos + dé. De ma rédaction, d'après la page 15 du livret de La Légion Oubliée et le compagnon, **non relus par Paul**.
+- **« Quoi de neuf »** : entrée du 21/12/2026 en tête (texte validé par Paul), « Mage Knight : les plateaux des scénarios de Volkare dessinés… », lien `?jeu=mk`.
+
+## À faire ou à confirmer avec Paul
+
+1. **Mage Knight, formes de plateau des autres scénarios (accepté par Paul le 21/12)** : schémas « Plateau en pyramide » (27 scénarios), « Plateau ouvert » (8), « ouvert limité à 3 colonnes » et « à 4 colonnes » (Les Ombres de Tezla). **Rien n'est dessiné : j'attends ses photos** du livret de base (mise en place côté A et côté B) et du livret de Tezla. Ensuite : reprendre le générateur `mk-volkare` de `outils/mage-knight/page.html`, schéma sous « Mise en place » de chaque scénario du compagnon et dans l'étape « Préparer une partie » d'« Apprendre ».
+2. **Le Retour de Volkare, Éclair** affiche le schéma de l'Épique (page 13 non vue) : photo de la page à demander.
+3. **Étape `volkare`** : dix points de règle, la couper en deux (« Affronter Volkare » / « Le tour de Volkare ») ? « Le dé Mana de son jeton » à confirmer (section « Général Volkare » du livret non lue).
+4. **Sorts interactifs (109 à 112)** : leurs noms français ne sont dans aucune source. Noms anglais donnés de mémoire à Paul, non vérifiés. S'il donne les noms imprimés, les ajouter à `VK_DECK` du compagnon (FR, EN).
+5. **Non, refusés par Paul le 21/12** : schémas de mise en place pour Pax Pamir (pioche de Wakhan) et Twilight Struggle (placement de départ). Ne plus les proposer.
+
+
+
+**18/12/2026, 23 h 42 (Paul)**, gardé pour mémoire : « À venir » de l'accueil ne garde qu'une ligne, « Prochain jeu : Too Many Bones. » (EN « Next game: Too Many Bones. »), la ligne des schémas interactifs est retirée. Too Many Bones : rien de lu, rien de construit, livret et matériel à demander à Paul. Il n'a pas répondu sur The Elder Scrolls.
 
 ## The Elder Scrolls : La Trahison de la Deuxième Ère (avis du 18/12/2026, Paul n'a pas la boîte)
 
