@@ -159,6 +159,10 @@ th,td{border:1px solid var(--line);padding:3px 6px;text-align:right}th{backgroun
 /*tapis*/body.livre :is(.quizbox,.calc){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#6fd08f; --accent-ink:#0d2015; --bleu:#e6b54a; --bleu-soft:#2a2416; --rouge-soft:#1a2b1f; --ok:#6fcf97; --ok-soft:#16281d; --bad:#f08a83; --bad-soft:#33191a; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
 body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box-shadow:none}/*/tapis*/
 </style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=d8fc345e">
+<link rel="stylesheet" href="../commun/composants.css?v=42a6380e">
+<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -171,10 +175,6 @@ body.livre :is(.quizbox,.calc) :is(.quizbox,.calc){padding:0;background:none;box
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=d8fc345e">
-<link rel="stylesheet" href="../commun/composants.css?v=42a6380e">
-<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -254,7 +254,7 @@ const GUIDE = {
     {
      "id": "premier-projet",
      "t": "Your first conservation project",
-     "html": "<p>Supporting a conservation project is what scores the most points, and every source agrees: <b>support one early</b>, as soon as round 1 or 2.</p>\n<p>For this first project, take the bonus that gives an extra <b>association worker</b>. If the break doesn't come too fast, you can then take a second Association action in the same round, often for a partner zoo. The 3rd and 4th workers are worth much less: if you don't take this one early, you may never need it.</p>\n<p>Another school goes first for a reward from the purple section on the left of your map: it comes back at every break. The free size-2 enclosure, for example, taken early, is given to you again at every break until the end of the game!</p>\n<h3>Release to go fast</h3><p><b>Release</b> projects (Serengeti National Park, Savanna, Jungle…) can decide a game as early as round 1. Releasing an animal gains you Conservation and frees its enclosure for another animal. Eight animals are easy to play and release before the first break:</p>\n<ul>\n  <li>Cheetah, Wolf, American Alligator, Broad-snouted Caiman, Secretary Bird, Cinereous Vulture, White Stork and Australian Pelican.</li>\n  <li>The Secretary Bird also gives 1 Conservation point on its own.</li>\n</ul>\n<p>Animals with low Appeal for their size are the best ones to release, like Iconic Animals. Before playing a Release project from your hand, check that you benefit from it more than your opponents do.</p>\n<div class=\"encadre\"><b>Easy Conservation points</b><p>Basic Research and Release of Patents get you to 2 Conservation points fairly easily, or to 5 with a project. Mountain Tapir, Cotton-top Tamarin, Secretary Bird, Shoebill, Zoo School and Guided School Tours each give one and can be played early.</p></div>"
+     "html": "<p>Supporting a conservation project is what scores the most points, and every source agrees: <b>support one early</b>, as soon as round 1 or 2.</p>\n<p>For this first project, most of the time take a reward from the purple section on the left of your map. You get it right away, then again at every break until the end of the game. These are free actions, and that is what wins games: fewer actions that don't score!</p>\n<div class=\"fiche\">\n<h3>The size-2 enclosure</h3><p>It saves you money and Build actions, which you keep for the large enclosures that set up big points.</p>\n<h3>Snap a card</h3><p>You take the Cards action less often, and when you do, you can draw from the deck with no regrets.</p>\n<h3>The 5 money</h3><p>A little weaker, but it lets you take more scoring actions between two breaks, and helps you pay for expensive animals.</p>\n</div>\n<div class=\"encadre\"><b>What about the association worker?</b><p>It is only worth it if you use it before the next break. But your Association card goes back to slot 1, and your opponent will trigger the break if they can, precisely to deny it! This worker mostly serves partner zoos and universities, which score fewer points than projects. And you can get it another way: at 2 Conservation points, you choose between an upgrade and a worker. Take it for your first project only if you are sure to use it before the break, if that partner zoo or university really matters for your early game, and if you want the upgrade from the Conservation track.</p></div>\n<h3>Release to go fast</h3><p><b>Release</b> projects (Serengeti National Park, Savanna, Jungle…) can decide a game as early as round 1. Releasing an animal gains you Conservation and frees its enclosure for another animal. Eight animals are easy to play and release before the first break:</p>\n<ul>\n  <li>Cheetah, Wolf, American Alligator, Broad-snouted Caiman, Secretary Bird, Cinereous Vulture, White Stork and Australian Pelican.</li>\n  <li>The Secretary Bird also gives 1 Conservation point on its own.</li>\n</ul>\n<p>Animals with low Appeal for their size are the best ones to release, like Iconic Animals. Before playing a Release project from your hand, check that you benefit from it more than your opponents do.</p>\n<div class=\"encadre\"><b>Easy Conservation points</b><p>Basic Research and Release of Patents get you to 2 Conservation points fairly easily, or to 5 with a project. Mountain Tapir, Cotton-top Tamarin, Secretary Bird, Shoebill, Zoo School and Guided School Tours each give one and can be played early.</p></div>"
     },
     {
      "id": "partenaires",
@@ -275,7 +275,7 @@ const GUIDE = {
     {
      "id": "cartes",
      "t": "Cards, without wasting an action",
-     "html": "<p>In Ark Nova, you see few cards, and most cards you cannot play end up discarded. The consequence is widely agreed: <b>drawing blind from the deck is almost always a poor deal</b>.</p>\n<ul>\n  <li>Take your cards <b>from the display</b>, or wait until you see the one you need there. Until Cards is upgraded, that means Snap, at strength 5. After that, you choose within your Reputation range.</li>\n  <li>With Animals or Sponsors upgraded, a card in the display within your Reputation range can be played directly, for a little extra money. If you can afford it, do that rather than spending an action to take it: time is worth more than money.</li>\n  <li>Use <b>Snap</b> only for a card you are sure of.</li>\n  <li>Play Cards at strength 4 if needed, rarely below.</li>\n  <li>Don't overlook animals that draw cards, even the Stoat, which gives you only part of a card.</li>\n</ul>\n<div class=\"encadre\"><b>Two schools on the Cards action</b><p><b>Upgrade it early</b>Often right after your first upgrade: draw more, choose openly from the display and climb in Reputation.</p><p><b>Use it as little as possible</b>Because it scores no points by itself.</p><p>Common ground: every Cards action should bring you a card you will play.</p></div>\n<p>Think about your opponent too: taking a card they need can be worth more than the one you would have taken for yourself.</p>"
+     "html": "<p>In Ark Nova, every Cards action is an action that scores no points. So the goal is to take as few as possible, and to get as many cards as you can out of each one.</p>\n<ul>\n  <li><b>Drawing from the deck</b> gives you more cards per action. It is often the best choice: the less you play Cards, the more you play actions that score!</li>\n  <li><b>Snapping from the display</b> gives you only one card. Until Cards is upgraded, that means strength 5. Keep it for a specific card worth the sacrifice, or for a card your opponent needs.</li>\n  <li>With Animals or Sponsors upgraded, a card in the display within your Reputation range can be played directly, for a little extra money. If you can afford it, do that rather than spending an action to take it: time is worth more than money.</li>\n  <li>Play Cards at strength 4 if needed, rarely below.</li>\n  <li>Don't overlook animals that draw cards, even the Stoat, which gives you only part of a card.</li>\n</ul>\n<div class=\"encadre\"><b>Two schools on the Cards action</b><p><b>Upgrade it early</b>Often right after your first upgrade: draw more, choose openly from the display and climb in Reputation.</p><p><b>Use it as little as possible</b>Because it scores no points by itself.</p><p>Common ground: every Cards action should bring you a card you will play.</p></div>\n<p>Think about your opponent too: taking a card they need can be worth more than the one you would have taken for yourself.</p>"
     },
     {
      "id": "mecenes",
@@ -368,13 +368,13 @@ const GUIDE = {
    "e": "pause"
   },
   {
-   "q": "You support your first conservation project in round 1. Which bonus do you take first?",
+   "q": "You support your first conservation project in round 1. Which reward do you take most of the time?",
    "o": [
+    "A reward that comes back at every break, like the free size-2 enclosure.",
     "An extra association worker.",
-    "12 money.",
-    "3 X-tokens."
+    "12 money."
    ],
-   "x": "It often allows a second Association action in the same round, for a partner zoo.",
+   "x": "The worker may not be used before the break, which your opponent will trigger to deny it. A reward that comes back at every break gives you free actions until the end.",
    "e": "premier-projet"
   },
   {

@@ -1,4 +1,4 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 21/12/2026, 16 h 31)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 21/12/2026, 16 h 50)
 
 **État au 21/12/2026, 16 h 31 : rien en cours. En attente de Paul : les photos des formes de plateau de Mage Knight (chantier accepté, rien dessiné), sa réponse sur The Elder Scrolls (avis du 18/12, plus bas), et le livret de Too Many Bones (prochain jeu annoncé, rien lu).**
 
@@ -12,6 +12,8 @@
 - **Mage Knight, schémas de mise en place des scénarios de Volkare** (détail à la fin de `CLAUDE.md`) : Le Retour (Épique) et La Quête en solo et à deux, dans « Apprendre » (étape `volkare`) et dans le compagnon (sous « Mise en place » de chaque scénario de Volkare). Exception voulue par Paul à « schémas de mise en place abandonnés » (09/12).
 - **Mage Knight, étape `volkare` : trois points de règle ajoutés** (FR, EN, `contenu/<langue>/chapitres.js`) : lecture de la carte scénario (flèches de couleur, rouge = attaque, Sort = en double), Cristaux sur les emplacements de l'Offre des Unités, Blessure = repos + dé. De ma rédaction, d'après la page 15 du livret de La Légion Oubliée et le compagnon, **non relus par Paul**.
 - **« Quoi de neuf »** : entrée du 21/12/2026 en tête (texte validé par Paul), « Mage Knight : les plateaux des scénarios de Volkare dessinés… », lien `?jeu=mk`.
+
+- **Ark Nova, retour d'un lecteur (21/12/2026, 16 h 44, plan validé par Paul dans le Claude Doc « Ark Nova · retour d'un lecteur sur le guide stratégique », https://claude.ai/artifact/S82FzN12idHK13frjRLKdJ)** : conseil inversé, FR et EN. Étape `premier-projet` : les récompenses de la partie violette (enclos de taille 2, Saisir une carte, 5 crédits, reçues tout de suite puis à chaque pause) d'abord, le bénévole seulement sous conditions (encadré « Et le bénévole ? », 2 points de Conservation = amélioration ou bénévole, confirmé par Paul, livret p. 15 et 18). Étape `cartes` : piocher dans le paquet est souvent le meilleur choix, Saisir pour une carte précise. Quiz final, question 3 réécrite. Mondes marins (universités) : rien d'écrit, faute de source. **Sans réponse** : remercier ce lecteur en bas du guide (pseudo et lien à demander). Réponse au lecteur rédigée dans le Doc, Paul la poste.
 
 ## À faire ou à confirmer avec Paul
 
