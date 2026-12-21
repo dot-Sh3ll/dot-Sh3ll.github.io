@@ -451,6 +451,20 @@ html.lrmp-fond-sombre .app-tuto .lrmp-inter button.lrmp-inter-ch.ok,html.lrmp-fo
 .app-comp .stats b small{font-size:.9rem;color:var(--muted)}
 .app-comp footer{color:var(--muted);font-size:.84rem;padding:0 4px}
 @media (prefers-reduced-motion:reduce){.app-comp button{transition:none}}
+/* schémas de mise en place de Volkare (script mk-volkare) */
+.vkplan{margin:14px 0 6px;max-width:330px}.vkplan svg{display:block;width:100%;height:auto;overflow:visible}
+.vkplan h4{margin:0 0 6px;font-size:1.02rem}.vkplan figcaption{margin-top:6px;font-size:.92em;line-height:1.4;opacity:.85}
+.vk-bloc{margin-top:18px}.vk-bloc>h3{margin:0 0 4px}.vk-tous{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px;align-items:start}.vk-tous .vkplan{margin-top:8px}
+.vkplan path,.vkplan rect{stroke:rgba(0,0,0,.4);stroke-width:.9;stroke-linejoin:round}
+.vkplan .vk-p{fill:#6aa84f}.vkplan .vk-eau{fill:#4f86c0;stroke:none}.vkplan .vk-bord{fill:none}.vkplan .vk-o{fill:none;stroke:#fff;stroke-width:2.2}
+.vkplan .vk-v{fill:#8f2d3a}.vkplan .vk-vt{fill:#fff;font:700 17px/1 sans-serif}
+.vkplan .vk-r{fill:#f1e8d0;stroke:#7d6c46;stroke-dasharray:3 2.2}.vkplan .vk-c{fill:#7f9c3b}.vkplan .vk-k{fill:#b98d3d}
+.vkplan .vk-s{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-opacity:.7;stroke-dasharray:3 2.2}
+.vkplan .vk-carte{fill:#f6efdc;stroke:#6b5a37}.vkplan .vk-ct line{stroke:#6b5a37;stroke-width:1.4;stroke-linecap:round;opacity:.55}
+.vk-leg{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:.88em;line-height:1.3}.vk-leg li{display:flex;gap:8px;align-items:center;margin:0;padding:0;border:0}.vk-leg li::before{content:none}
+.vk-sw{flex:none;width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.4);box-sizing:border-box}
+.vk-sw.vk-p{background:linear-gradient(90deg,#4f86c0 38%,#6aa84f 38%)}.vk-sw.vk-v{background:#8f2d3a}.vk-sw.vk-r{background:#f1e8d0;border:1px dashed #7d6c46}.vk-sw.vk-c{background:#7f9c3b}.vk-sw.vk-k{background:#b98d3d}
+.vk-sw.vk-s{background:color-mix(in srgb,currentColor 16%,transparent);border:1px dashed currentColor}.vk-sw.vk-carte{background:#f6efdc;border-color:#6b5a37;border-radius:2px;width:12px}
 /* Mode « Expliquer le jeu », commun à toutes les applis (inséré par assembler.py à la place de <!--PARTAGE:expliquer.css-->).
    Chaque appli peut régler --ex-surface, --ex-sunk, --ex-line, --ex-ink, --ex-muted, --ex-accent, --ex-accent-ink, --ex-display ;
    sinon on reprend ses variables habituelles (--surface, --sunk, --line, --ink, --muted, --app-accent, --app-accent-ink, --display). */
@@ -615,6 +629,17 @@ body.livre .app-tuto #side-nav button.cur .n,body.livre .app-tuto #side-nav butt
 <script id="mk-mode-js">(function(){var M=["apprendre","libre","expliquer","jouer","aide"],m=location.hash.slice(1);if(M.indexOf(m)<0){try{m=localStorage.getItem("mk-mode")}catch(e){}}if(M.indexOf(m)<0)m="jouer";document.documentElement.setAttribute("data-mode",m)})();</script>
 <style id="mk-mode-css">html:not([data-mode=expliquer]) #app-ex,html[data-mode=expliquer] #app-tuto,html[data-mode=expliquer] #app-comp,html[data-mode=expliquer] #app-aide{display:none}html[data-mode=jouer] #app-tuto,html[data-mode=jouer] #app-aide,html[data-mode=apprendre] #app-comp,html[data-mode=apprendre] #app-aide,html[data-mode=aide] #app-tuto,html[data-mode=aide] #app-comp{display:none}</style>
 <style id="mk-onglets-css">html[data-mode="libre"] .app-tuto header.top{display:none}.app-tuto #chap{display:none}</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=d8fc345e">
+<link rel="stylesheet" href="../commun/composants.css?v=42a6380e">
+<!--/commun-->
+<style id="sitehead-css-mk">
+.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
+.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.topbar>.brand{font-size:21px;line-height:1.1}
+@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
+</style>
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -663,17 +688,6 @@ body.livre .app-tuto #side-nav button.cur .n,body.livre .app-tuto #side-nav butt
 </style>
 <script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <!--/theme-->
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=d8fc345e">
-<link rel="stylesheet" href="../commun/composants.css?v=42a6380e">
-<!--/commun-->
-<style id="sitehead-css-mk">
-.app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
-.app-tuto .wrap,.app-comp .wrap{max-width:var(--site-w)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
-.topbar{max-width:none!important;margin:0 0 6px!important;padding:10px calc(max(0px,(100% - var(--site-w))/2) + var(--site-pad))!important;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.topbar>.brand{font-size:21px;line-height:1.1}
-@media (max-width:480px){.topbar{justify-content:space-between!important;text-align:left!important}.topbar>.brand{font-size:18px}}
-</style>
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -1001,6 +1015,39 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 </div>
 
 </div>
+<script id="mk-volkare">/* Schémas de mise en place des scénarios de Volkare (demande de Paul, 21/12/2026), d'après les illustrations du livret
+   de La Légion Oubliée, pages 12 (Le Retour de Volkare) et 15 (La Quête de Volkare, solo et 2 joueurs).
+   Une tuile = une fleur de 7 cases. Position d'une tuile : [a, b] = a fois « vers le haut » + b fois « vers le haut à droite », depuis la tuile du Portail.
+   window.mkVolkare.plan(kind, n) : le schéma d'un scénario (compagnon) ; .tous() : les trois schémas (étape Volkare d'« Apprendre »). */
+window.mkVolkare=(function(){const L={titre:"How to lay out the map in Volkare's scenarios",t_retour:"Volkare's Return",t_q1:"Volkare's Quest, solo",t_q2:"Volkare's Quest, two players",c_retour:"The Map is open and limited to 4 columns. Volkare's Camp is the leftmost starting tile.",c_quete:"The board shape is set from the start, with Volkare's Camp opposite the Portal.",l_portail:"Starting tile with the Portal",l_camp:"Volkare's Camp",l_rev:"Tile revealed during setup",l_campagne:"Countryside tile, face down",l_royaume:"Core tile, face down",l_libre:"Space where the map can grow",l_carte:"Scenario card",alt_retour:"Map layout for Volkare's Return: the starting tile with the Portal at the bottom left, Volkare's Camp just above it, two revealed tiles to the right, then thirteen spaces in four columns rising to the right. The scenario card sits on the left.",alt_q1:"Map layout for Volkare's Quest, solo: the starting tile with the Portal at the bottom left, surrounded by three revealed tiles, then five Countryside tiles and six Core tiles face down in three columns, up to Volkare's Camp at the top right. The scenario card sits next to the Camp.",alt_q2:"Map layout for Volkare's Quest, two players: the starting tile with the Portal at the bottom left, surrounded by three revealed tiles, then six Countryside tiles and five Core tiles face down in three columns, up to Volkare's Camp at the top right. The scenario card sits next to the Camp."};
+ const S=10,R3=Math.sqrt(3),px=(q,r)=>[S*R3*(q+r/2),S*1.5*r],U=[1,-3],W=[3,-2];
+ const HX=[[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],f=n=>Math.round(n*10)/10;
+ const coins=(cx,cy)=>[0,1,2,3,4,5].map(k=>{const t=Math.PI/180*(60*k-30);return [cx+S*Math.cos(t),cy+S*Math.sin(t)]});
+ const hexD=(q,r)=>{const c=px(q,r);return 'M'+coins(c[0],c[1]).map(p=>f(p[0])+' '+f(p[1])).join('L')+'Z'};
+ /* contour de la fleur : les côtés qui ne sont partagés par aucune autre case, mis bout à bout */
+ const FLEUR=(function(){const E=[],K=p=>Math.round(p[0]*4)+','+Math.round(p[1]*4);
+  HX.forEach(h=>{const c=px(h[0],h[1]),P=coins(c[0],c[1]);for(let k=0;k<6;k++){const a=P[k],b=P[(k+1)%6];E.push({a,b,m:K([(a[0]+b[0])/2,(a[1]+b[1])/2])})}});
+  const n={};E.forEach(e=>n[e.m]=(n[e.m]||0)+1);const B=E.filter(e=>n[e.m]===1),ch=[B[0]];B.splice(0,1);
+  while(B.length){const fin=K(ch[ch.length-1].b),i=B.findIndex(e=>K(e.a)===fin);if(i<0)break;ch.push(B[i]);B.splice(i,1)}
+  return 'M'+ch.map(e=>f(e.a[0])+' '+f(e.a[1])).join('L')+'Z'})();
+ const pos=(a,b)=>{const c=px(a*U[0]+b*W[0],a*U[1]+b*W[1]);return [f(c[0]),f(c[1])]};
+ const tuile=(t,c)=>{const p=pos(t[0],t[1]),g=`<g transform="translate(${p[0]} ${p[1]}) scale(.95)">`;
+  if(c==='p')return g+`<path class="vk-p" d="${FLEUR}"/><path class="vk-eau" d="${hexD(-1,0)+hexD(-1,1)}"/><path class="vk-bord" d="${FLEUR}"/><circle class="vk-o" r="4.6"/></g>`;
+  if(c==='v')return g+`<path class="vk-v" d="${FLEUR}"/><text class="vk-vt" y="1" text-anchor="middle" dominant-baseline="central">V</text></g>`;
+  return g+`<path class="vk-${c}" d="${FLEUR}"/></g>`};
+ const carte=(x,y,w,h,r)=>`<rect class="vk-carte" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3" transform="translate(${x} ${y}) rotate(${r})"/><g class="vk-ct" transform="translate(${x} ${y}) rotate(${r})"><line x1="${-w/2+6}" x2="${w/2-6}" y1="-6" y2="-6"/><line x1="${-w/2+6}" x2="${w/2-6}" y1="0" y2="0"/><line x1="${-w/2+6}" x2="${w/2-10}" y1="6" y2="6"/></g>`;
+ const Q0=[[[1,0],'r'],[[0,1],'r'],[[-1,1],'r'],[[1,1],'c'],[[1,2],'c'],[[0,2],'c'],[[-1,2],'c'],[[-1,3],'c'],[[1,3],'k'],[[1,4],'k'],[[0,4],'k'],[[-1,4],'k'],[[-1,5],'k'],[[0,5],'v'],[[0,0],'p']];
+ const P={
+  retour:{t:L.t_retour,c:L.c_retour,alt:L.alt_retour,leg:['portail','camp','rev','libre','carte'],vb:'-84 -164 304 224',ca:[-62,-18,34,48,-11],
+   T:[[[1,1],'s'],[[1,2],'s'],[[1,3],'s'],[[0,2],'s'],[[0,3],'s'],[[0,4],'s'],[[-1,2],'s'],[[-1,3],'s'],[[-1,4],'s'],[[-2,2],'s'],[[-2,3],'s'],[[-2,4],'s'],[[-2,5],'s'],[[0,1],'r'],[[-1,1],'r'],[[1,0],'v'],[[0,0],'p']]},
+  q1:{t:L.t_q1,c:L.c_quete,alt:L.alt_q1,leg:['portail','camp','rev','campagne','royaume','carte'],vb:'-38 -236 262 284',ca:[168,-204,48,34,30],T:Q0.concat([[[0,3],'k']])},
+  q2:{t:L.t_q2,c:L.c_quete,alt:L.alt_q2,leg:['portail','camp','rev','campagne','royaume','carte'],vb:'-38 -236 262 284',ca:[168,-204,48,34,30],T:Q0.concat([[[0,3],'c']])}};
+ const CL={portail:'p',camp:'v',rev:'r',campagne:'c',royaume:'k',libre:'s',carte:'carte'};
+ function fig(k,titre,cap){const p=P[k];
+  return `<figure class="vkplan">${titre?`<h4>${p.t}</h4>`:''}<svg viewBox="${p.vb}" role="img" aria-label="${p.alt}">${p.T.map(x=>tuile(x[0],x[1])).join('')}${carte.apply(null,p.ca)}</svg>`+
+   `<ul class="vk-leg">${p.leg.map(x=>`<li><i class="vk-sw vk-${CL[x]}"></i>${L['l_'+x]}</li>`).join('')}</ul>${cap?`<figcaption>${p.c}</figcaption>`:''}</figure>`}
+ return {plan:(kind,n)=>fig(kind==='retour'?'retour':n>1?'q2':'q1',false,false),
+  tous:()=>`<div class="vk-bloc"><h3>${L.titre}</h3><div class="vk-tous">${fig('retour',true,true)+fig('q1',true,true)+fig('q2',true,true)}</div></div>`}})();</script>
 <script>(()=>{"use strict";
 
 
@@ -3114,7 +3161,7 @@ function renderCourse(){const T=COURSE[TI],id=ensureCase(),c=id&&CASES[id],U=PAR
   const fr=COURSE.filter(t=>t.part===T.part),nref=T.ref.length+T.faq.length+T.qref.length,
    eye=T.hp?T.part:U.eye.replace('{n}',T.c+1).replace('{N}',PARC.chap.length).replace('{c}',T.part).replace('{k}',fr.indexOf(T)+1).replace('{m}',fr.length);
   $('#c-top').innerHTML=lot4Haut(T)+`<div class="panel"><div class="eyebrow">${eye}</div><h2 class="chtitle">${T.h}</h2>${T.pos?`<p class="pos"><b>${U.pos}</b> ${T.pos}</p>`:''}${T.cases[0]==='rp'||T.cases[0]==='av'?`<p class="mkd-t">${(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av).i}</p>`:''}
-    ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
+    ${T.glo?`<dl class="glo">${T.glo.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`:T.rules.length?`<ul class="rules">${T.rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${brH(T.pieges||[])}${T.id==='volkare'?window.mkVolkare.tous():''}${nref?`<details class="lrmp-prec"><summary>${U.ref} (${nref})</summary><ul>${T.ref.concat(T.faq).map(f=>`<li>${f}</li>`).join('')}</ul>${T.qref.map(q=>qHtml(q)).join('')}</details>`:''}</div>
    ${T.cases.length&&CASES[T.cases[0]].type==='dec'&&PARC.cs[T.cases[0]].rp?(L=>`<div class="panel"><h2>${L.lt}</h2><p class="muted">${L.h}</p>${dcHtml(id)}</div>`)(T.cases[0]==='rp'?PARC.l4.rep:PARC.l4.av):T.cases.length?`<div class="panel"><div class="row between"><h2>${T.cases.every(x=>CASES[x].type==='demo')?PARC.tm.ex:T.cases.every(x=>['story','dec'].includes(CASES[x].type))?U.quiz:T.cases.length>1?U.minis:U.mini}</h2><span class="muted">${T.cases.filter(x=>CDONE.has(x)).length} / ${T.cases.length} ${U.reussi(T.cases.length)}</span></div>
     <div class="casetabs"${T.cases.length<2?' hidden':''}>${T.cases.map(x=>`<button data-case="${x}" class="${x===id?'cur':''} ${CDONE.has(x)?'ok':''}">${caseTitle(x)}</button>`).join('')}</div>
     ${c.type==='board'?`<p class="muted">${U.plateau}</p>`:c.type==='arena'?arHtml():c.type==='demo'?(c.k==='tm'?tmHtml():cmHtml()):c.type==='seul'?psHtml():c.type==='mj'?mjHtml(id):c.type==='dec'?dcHtml(id):c.type==='story'?`<h3>${c.title}</h3>`+stHtml():`<h3>${c.title}</h3>`+slHtml()}</div>`:''}${T.lab?`<details class="panel simplie"${SIMO?' open':''}><summary>${U.simRes} <span class="muted">(${U.facult})</span></summary>${labPart(T.lab).replace(/<h3>[^<]*<\/h3>/,'')}</details>`:''}`;
@@ -3567,7 +3614,7 @@ function gemsHtml(){return `<div class="gems">${KEYS.map(k=>`<div class="gem"><s
 function stateHtml(){if(volk())return volkState();return `<section class="panel"><div class="stats">
    <div><span class="sub">Deck</span><b>${S.deck.length}</b></div><div><span class="sub">Discard</span><b>${S.discard.length}</b></div><div><span class="sub">Turns</span><b>${S.turn}</b></div></div>
    <div class="sub">Dummy's Crystals</div>${gemsHtml()}</section>`}
-function scenBody(sc){return `<p><b>Objectif.</b> ${sc.goal}</p><div class="sub">Setup</div><ul>${sc.setup.map(x=>`<li>${x}</li>`).join('')}${questLine(sc)}</ul>${howTo(sc)}
+function scenBody(sc){return `<p><b>Objectif.</b> ${sc.goal}</p><div class="sub">Setup</div><ul>${sc.setup.map(x=>`<li>${x}</li>`).join('')}${questLine(sc)}</ul>${sc.volk?window.mkVolkare.plan(sc.volk.kind,sc.mode==='coop'?2:1):''}${howTo(sc)}
   <div class="sub">Scenario rules</div><ul>${sc.rules.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Fin.</b> ${sc.end}</p><p><b>Score.</b> ${sc.score}</p>`}
 function howTo(sc){if(sc.volk)return '';
   const all=sc.setup.join(' ')+' '+sc.rules.join(' '),two=sc.mode==='coop',n=two?2:1;

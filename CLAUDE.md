@@ -982,3 +982,11 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 
 - Paul n'a pas la boîte. Livre de règles VF lu en entier (Lucky Duck Games, version 1.0, 98 pages). **Avis : non pour un tutoriel** (la boîte a déjà un livret Tutoriel pas à pas et une rencontre d'introduction, le matériel n'est presque pas montré dans le livret, personne n'y a joué).
   Conseillé : un « Expliquer le jeu » et une fiche A5, comme Primal. **En attente de la réponse de Paul, ne rien construire.** Détail, pages et pièces à lui demander : `outils/PASSATION.md`.
+
+## Mage Knight : schémas de mise en place des scénarios de Volkare (21/12/2026, demande de Paul)
+
+- Trois schémas, d'après les illustrations du livret de La Légion Oubliée (photos de Paul, pages 12 et 15, non versées au dépôt) : Le Retour de Volkare (Épique), La Quête de Volkare en solo et à deux joueurs.
+  Les schémas à 3 et 4 joueurs de la Quête ne sont pas dessinés (le compagnon ne couvre que le solo et la coopération à deux).
+- Source unique : script `mk-volkare` de `outils/mage-knight/page.html` (`window.mkVolkare`, positions des tuiles `[a, b]` lues sur les photos, textes dans les clés `vk_*` des `i18n`, styles `.vkplan`).
+  `mkVolkare.tous()` : les trois schémas sous les règles de l'étape `volkare` d'« Apprendre » (`renderCourse`). `mkVolkare.plan(kind, n)` : le schéma du scénario dans `scenBody()` du compagnon (liste des scénarios et « Rappel du scénario »).
+- **À confirmer par Paul** : Le Retour de Volkare, Éclair affiche le schéma de l'Épique (même règle « ouvert limité à 4 colonnes », page 13 non vue). L'idée générale « schémas de mise en place » reste abandonnée pour les autres jeux.

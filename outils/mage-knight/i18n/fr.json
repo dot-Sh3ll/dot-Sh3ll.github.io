@@ -15,5 +15,21 @@
  "rappel_titre": "Avant de continuer : vous vous souvenez ?",
  "rappel_pourquoi": "Une question sur une étape déjà lue. Retrouver une règle de tête la fixe mieux que la relire, et à la table personne ne vous montrera le texte.",
  "rappel_faux": "Pas tout à fait. Essayez une autre réponse.",
- "rappel_revoir": "Revoir"
+ "rappel_revoir": "Revoir",
+ "vk_titre": "Comment installer le plateau dans les scénarios de Volkare",
+ "vk_t_retour": "Le Retour de Volkare",
+ "vk_t_q1": "La Quête de Volkare en solo",
+ "vk_t_q2": "La Quête de Volkare à deux joueurs",
+ "vk_c_retour": "Le plateau est ouvert et limité à 4 colonnes. Le Camp de Volkare est la plus à gauche des tuiles de départ.",
+ "vk_c_quete": "La forme du plateau est fixée dès le départ, avec le Camp de Volkare à l'opposé du Portail.",
+ "vk_l_portail": "Tuile de départ avec le Portail",
+ "vk_l_camp": "Camp de Volkare",
+ "vk_l_rev": "Tuile révélée à la mise en place",
+ "vk_l_campagne": "Tuile Campagne face cachée",
+ "vk_l_royaume": "Tuile Royaume face cachée",
+ "vk_l_libre": "Emplacement où le plateau peut s'étendre",
+ "vk_l_carte": "Carte scénario",
+ "vk_alt_retour": "Schéma du plateau du Retour de Volkare : la tuile de départ avec le Portail en bas à gauche, le Camp de Volkare juste au-dessus, deux tuiles révélées à droite, puis treize emplacements sur quatre colonnes qui montent vers la droite. La carte scénario est posée à gauche.",
+ "vk_alt_q1": "Schéma du plateau de la Quête de Volkare en solo : la tuile de départ avec le Portail en bas à gauche, entourée de trois tuiles révélées, puis cinq tuiles Campagne et six tuiles Royaume face cachée sur trois colonnes, jusqu'au Camp de Volkare en haut à droite. La carte scénario est posée près du Camp.",
+ "vk_alt_q2": "Schéma du plateau de la Quête de Volkare à deux joueurs : la tuile de départ avec le Portail en bas à gauche, entourée de trois tuiles révélées, puis six tuiles Campagne et cinq tuiles Royaume face cachée sur trois colonnes, jusqu'au Camp de Volkare en haut à droite. La carte scénario est posée près du Camp."
 }

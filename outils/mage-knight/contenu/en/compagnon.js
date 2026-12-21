@@ -366,7 +366,7 @@ function gemsHtml(){return `<div class="gems">${KEYS.map(k=>`<div class="gem"><s
 function stateHtml(){if(volk())return volkState();return `<section class="panel"><div class="stats">
    <div><span class="sub">Deck</span><b>${S.deck.length}</b></div><div><span class="sub">Discard</span><b>${S.discard.length}</b></div><div><span class="sub">Turns</span><b>${S.turn}</b></div></div>
    <div class="sub">Dummy's Crystals</div>${gemsHtml()}</section>`}
-function scenBody(sc){return `<p><b>Objectif.</b> ${sc.goal}</p><div class="sub">Setup</div><ul>${sc.setup.map(x=>`<li>${x}</li>`).join('')}${questLine(sc)}</ul>${howTo(sc)}
+function scenBody(sc){return `<p><b>Objectif.</b> ${sc.goal}</p><div class="sub">Setup</div><ul>${sc.setup.map(x=>`<li>${x}</li>`).join('')}${questLine(sc)}</ul>${sc.volk?window.mkVolkare.plan(sc.volk.kind,sc.mode==='coop'?2:1):''}${howTo(sc)}
   <div class="sub">Scenario rules</div><ul>${sc.rules.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Fin.</b> ${sc.end}</p><p><b>Score.</b> ${sc.score}</p>`}
 function howTo(sc){if(sc.volk)return '';
   const all=sc.setup.join(' ')+' '+sc.rules.join(' '),two=sc.mode==='coop',n=two?2:1;

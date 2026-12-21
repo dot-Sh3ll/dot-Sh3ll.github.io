@@ -15,5 +15,21 @@
  "rappel_titre": "Before you go on: do you remember?",
  "rappel_pourquoi": "One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",
  "rappel_faux": "Not quite. Try another answer.",
- "rappel_revoir": "Go back to"
+ "rappel_revoir": "Go back to",
+ "vk_titre": "How to lay out the map in Volkare's scenarios",
+ "vk_t_retour": "Volkare's Return",
+ "vk_t_q1": "Volkare's Quest, solo",
+ "vk_t_q2": "Volkare's Quest, two players",
+ "vk_c_retour": "The Map is open and limited to 4 columns. Volkare's Camp is the leftmost starting tile.",
+ "vk_c_quete": "The board shape is set from the start, with Volkare's Camp opposite the Portal.",
+ "vk_l_portail": "Starting tile with the Portal",
+ "vk_l_camp": "Volkare's Camp",
+ "vk_l_rev": "Tile revealed during setup",
+ "vk_l_campagne": "Countryside tile, face down",
+ "vk_l_royaume": "Core tile, face down",
+ "vk_l_libre": "Space where the map can grow",
+ "vk_l_carte": "Scenario card",
+ "vk_alt_retour": "Map layout for Volkare's Return: the starting tile with the Portal at the bottom left, Volkare's Camp just above it, two revealed tiles to the right, then thirteen spaces in four columns rising to the right. The scenario card sits on the left.",
+ "vk_alt_q1": "Map layout for Volkare's Quest, solo: the starting tile with the Portal at the bottom left, surrounded by three revealed tiles, then five Countryside tiles and six Core tiles face down in three columns, up to Volkare's Camp at the top right. The scenario card sits next to the Camp.",
+ "vk_alt_q2": "Map layout for Volkare's Quest, two players: the starting tile with the Portal at the bottom left, surrounded by three revealed tiles, then six Countryside tiles and five Core tiles face down in three columns, up to Volkare's Camp at the top right. The scenario card sits next to the Camp."
 }
