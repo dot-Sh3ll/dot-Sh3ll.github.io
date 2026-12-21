@@ -89,6 +89,12 @@ html{scroll-padding-top:calc(var(--sitehead-h) + 8px)}
 #lrmp-rech .lrmp-rech-champ input::placeholder,#lrmp-rech-aide .lrmp-rech-champ input::placeholder{color:var(--rm);opacity:1}
 #lrmp-rech .lrmp-rech-champ input::-webkit-search-cancel-button,#lrmp-rech-aide .lrmp-rech-champ input::-webkit-search-cancel-button{display:none}
 #lrmp-rech .lrmp-rech-champ input:focus,#lrmp-rech-aide .lrmp-rech-champ input:focus{outline:2px solid var(--ra);outline-offset:1px;border-color:var(--ra)}
+/* champ du sommaire d'« Apprendre » un peu plus visible (demande de Paul, 21/12/2026) : loupe de la couleur du jeu, filet plus net, légère ombre */
+#lrmp-rech .lrmp-rech-champ svg{color:var(--ra)}
+#lrmp-rech .lrmp-rech-champ input{border:1.5px solid color-mix(in srgb,currentColor 42%,transparent);box-shadow:0 1px 0 rgba(0,0,0,.05),0 4px 12px -6px rgba(0,0,0,.28);transition:border-color .15s,box-shadow .15s}
+#lrmp-rech .lrmp-rech-champ input::placeholder{color:color-mix(in srgb,currentColor 72%,transparent)}
+#lrmp-rech .lrmp-rech-champ input:hover{border-color:var(--ra)}
+#lrmp-rech .lrmp-rech-champ input:focus{border-color:var(--ra);box-shadow:0 0 0 4px color-mix(in srgb,var(--ra) 22%,transparent)}
 #lrmp-rech button.lrmp-rech-x,#lrmp-rech-aide button.lrmp-rech-x{position:absolute;right:4px;display:grid;place-items:center;width:32px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--rm);font:400 22px/1 var(--font-ui);cursor:pointer}
 #lrmp-rech button.lrmp-rech-x:hover,#lrmp-rech-aide button.lrmp-rech-x:hover{background:var(--rk);color:var(--ri)}
 #lrmp-rech button.lrmp-rech-x[hidden],#lrmp-rech-aide button.lrmp-rech-x[hidden]{display:none}
