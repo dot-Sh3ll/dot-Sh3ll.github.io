@@ -29,11 +29,10 @@
 <meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/accueil.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lessrulesmoreplay.com/#site","name":"Less Rules, More Play","alternateName":"lessrulesmoreplay.com","url":"https://lessrulesmoreplay.com/","description":"Tutoriels interactifs et fiches à imprimer gratuits pour Mage Knight, Imperium, Aeon's End, Puerto Rico, Nemesis, Spirit Island et Brass Birmingham.","inLanguage":["fr","en"],"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]}},{"@type":"CollectionPage","@id":"https://lessrulesmoreplay.com/en/#page","url":"https://lessrulesmoreplay.com/en/","name":"Free game aids for heavy board games | Less Rules, More Play","description":"Free interactive tutorials and printable aids for Mage Knight, Imperium, Aeon's End, Puerto Rico, Nemesis, Spirit Island and Brass Birmingham.","isPartOf":{"@id":"https://lessrulesmoreplay.com/#site"},"inLanguage":"en","image":"https://lessrulesmoreplay.com/img/og/accueil.jpg","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://lessrulesmoreplay.com/mage-knight/","name":"Mage Knight"},{"@type":"ListItem","position":2,"url":"https://lessrulesmoreplay.com/imperium/","name":"Imperium Antique"},{"@type":"ListItem","position":3,"url":"https://lessrulesmoreplay.com/aeons-end/","name":"Aeon's End"},{"@type":"ListItem","position":4,"url":"https://lessrulesmoreplay.com/puerto-rico/","name":"Puerto Rico 1897"},{"@type":"ListItem","position":5,"url":"https://lessrulesmoreplay.com/nemesis/","name":"Nemesis: Retaliation"},{"@type":"ListItem","position":6,"url":"https://lessrulesmoreplay.com/spirit-island/","name":"Spirit Island"},{"@type":"ListItem","position":7,"url":"https://lessrulesmoreplay.com/brass-birmingham/","name":"Brass Birmingham"},{"@type":"ListItem","position":8,"url":"https://lessrulesmoreplay.com/twilight-struggle/","name":"Twilight Struggle"},{"@type":"ListItem","position":9,"url":"https://lessrulesmoreplay.com/pax-pamir/","name":"Pax Pamir"},{"@type":"ListItem","position":10,"url":"https://lessrulesmoreplay.com/ark-nova/","name":"Ark Nova"},{"@type":"ListItem","position":11,"url":"https://lessrulesmoreplay.com/primal/","name":"Primal: The Awakening"}]}},{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"],"@id":"https://lessrulesmoreplay.com/#auteur","jobTitle":"Président d'une association de jeux de société","homeLocation":{"@type":"Place","name":"Strasbourg, France"}}]}</script>
 <!--/seo-->
-<!--polices:Barlow,Barlow Condensed,Rubik,Caveat-->
+<!--polices:Barlow,Barlow Condensed,Caveat-->
 <link rel="stylesheet" href="../commun/polices.css">
 <link rel="preload" href="../commun/polices/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../commun/polices/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../commun/polices/rubik-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../commun/polices/caveat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--/polices-->
 <style>
@@ -76,16 +75,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .kofi:hover{color:var(--gold)}
 .kofi svg{display:block;width:34px;height:34px;flex:none;order:2}
 
-/* --- slogan en tuiles, accroche, notes --- */
-.hero{padding-top:34px}
-.hero h1{margin:0}
-.sl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px .2em;padding:0 0 0 2px;font-family:"Rubik","Segoe UI",Arial,sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,60px);line-height:1;letter-spacing:-.02em;word-spacing:.12em}
-.tl{display:inline-block;border:6px solid #fff;border-radius:16px;box-shadow:0 0 0 1.5px #0b1512;padding:.1em .26em .14em;transform-origin:50% 100%}
-.tl.t1{background:#fff;color:var(--noir);transform:rotate(-1.6deg)}
-.tl.t2{background:var(--gold);color:var(--noir);transform:rotate(1.2deg)}
-.tl.t3{background:#0b1512;color:var(--gold);transform:rotate(-.8deg)}
-.hero p.accroche{margin:30px 0 0;max-width:40em;font-size:clamp(18px,1.9vw,21px);line-height:1.48;text-wrap:pretty}
-.actu{display:grid;grid-template-columns:6fr 5fr;gap:34px;align-items:stretch;padding-top:38px}
+/* --- slogan en pile de livres sur sa planche, accroche, notes (choix de Paul, 22/12/2026) --- */
+.hero{padding-top:28px}
+.haut{display:grid;grid-template-columns:minmax(0,462px) minmax(0,1fr);grid-template-areas:"pile texte" "bois bois";column-gap:52px;align-items:end}
+.hero h1{grid-area:pile;margin:0;padding-left:22px}
+.sl{display:flex;flex-direction:column;font-family:var(--cond);font-weight:700;font-size:60px;line-height:1}
+.tl{--b:20px;display:flex;align-items:center;height:1.2em;padding:0 calc(var(--b) + 8px) .12em calc(var(--b) + 26px);background:var(--f);color:var(--t);border-radius:3px 0 0 3px;white-space:nowrap;
+  box-shadow:inset var(--b) 0 0 var(--f),inset calc(var(--b) + 4px) 0 0 var(--l),inset calc(6px - var(--b)) 0 0 var(--f),inset calc(2px - var(--b)) 0 0 var(--l)}
+.tl.t1{--f:var(--papier);--t:var(--noir);--l:#a33a22;width:82%;margin-left:7.5%;transform:rotate(-1.4deg);transform-origin:0 100%}
+.tl.t2{--f:var(--gold);--t:var(--noir);--l:var(--noir);width:91%;margin-left:2%}
+.tl.t3{--f:#0b1512;--t:var(--gold);--l:var(--gold);width:95.5%;margin-left:4.5%;height:1.3em}
+.bois{grid-area:bois;height:24px;background:var(--chant);border-top:10px solid var(--bois);box-shadow:0 7px 0 rgba(0,0,0,.28)}
+.hero p.accroche{grid-area:texte;margin:0;padding-bottom:38px;max-width:40em;font-size:clamp(18px,1.9vw,21px);line-height:1.48;text-wrap:pretty}
+@media (max-width:960px){.haut{grid-template-columns:minmax(0,350px) minmax(0,1fr);column-gap:32px}.sl{font-size:48px}.tl{--b:14px}.hero p.accroche{padding-bottom:26px}}
+.actu{display:grid;grid-template-columns:6fr 5fr;gap:34px;align-items:stretch;padding-top:48px}
 body.filtre .actu{display:none}
 .actu-c{position:relative;background:var(--papier);color:var(--noir);padding:20px 22px 18px;transform:rotate(-.6deg)}
 .actu-c+.actu-c{transform:rotate(.7deg)}
@@ -249,7 +252,7 @@ footer a{color:var(--gold)}
   .brand .logo{width:86px;height:60px}
   .kofi .kofi-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .top-actions{gap:6px 10px}
-  .sl{font-size:13.4vw;gap:5px .2em}.tl{border-width:5px;border-radius:13px}
+  .haut{grid-template-columns:minmax(0,1fr);grid-template-areas:"pile" "bois" "texte"}.hero h1{padding:0;max-width:462px}.sl{font-size:min(13.4vw,60px)}.tl{--b:16px}.hero p.accroche{margin-top:30px;padding:0}
   .actu{grid-template-columns:1fr;gap:30px}
   .planche{padding:8px 14px}
   .planche-sup{display:none}
@@ -327,8 +330,11 @@ footer a{color:var(--gold)}
 </header>
 
 <section class="wrap hero">
+  <div class="haut">
   <h1><span class="fr sl"><span class="tl t1">Apprenez</span> <span class="tl t2">à jouer</span> <span class="tl t3">en jouant !</span></span><span class="en sl"><span class="tl t1">Learn</span> <span class="tl t2">to play</span> <span class="tl t3">by playing!</span></span></h1>
-  <p class="accroche"><span class="fr">Des tutoriels interactifs pour apprendre les règles, et des guides stratégiques pour aller plus loin. Mini-jeux et quiz : vous jouerez sans rouvrir le livret ni interroger une IA en pleine partie.</span><span class="en">Interactive tutorials to learn the rules, and strategy guides to go further. Mini-games and quizzes: you'll play with no need to reopen the rulebook or ask an AI mid-game.</span></p>
+  <p class="accroche"><span class="fr">Des tutoriels interactifs pour apprendre les règles, et des guides stratégiques pour aller plus loin. Mini-jeux et quiz : vous jouerez sans rouvrir le livret ni interroger une IA en pleine partie.</span><span class="en">Interactive tutorials to learn the rules, and strategy guides to go further. Mini-games and quizzes: you'll play with no need to reopen the rulebook or ask an AI mid-game.</span></p>
+  <div class="bois" aria-hidden="true"></div>
+  </div>
   <!--neuf--><section class="actu" id="actu" aria-labelledby="actu-t">
     <div class="actu-c"><h3 id="actu-t"><span class="fr">Quoi de neuf</span><span class="en">What's new</span></h3><ul><li><span><span class="fr"><b>Mage Knight : les plateaux des scénarios de Volkare dessinés</b>, dans le compagnon de partie et dans « Apprendre », avec la lecture de sa carte scénario.</span><span class="en"><b>Mage Knight: Volkare's scenario maps drawn</b>, in the game companion and in "Learn", with how to read his scenario card.</span> <a href="?jeu=mk"><span class="fr">Voir</span><span class="en">See it</span></a></span></li><li><span><span class="fr"><b>Primal: The Awakening : expliquez le jeu à votre table en onze écrans</b>, et imprimez son aide de jeu A5 recto verso.</span><span class="en"><b>Primal: The Awakening: teach the game at your table in eleven screens</b>, and print its double-sided A5 game aid.</span> <a href="?jeu=pta"><span class="fr">Voir</span><span class="en">See it</span></a></span></li></ul></div>
     <div class="actu-c avenir"><h3><span class="fr">À venir</span><span class="en">What's next</span></h3><ul><li><span><span class="fr"><b>Prochain jeu : Too Many Bones.</b></span><span class="en"><b>Next game: Too Many Bones.</b></span></span></li></ul><p><span class="fr">Une idée, un jeu à proposer ?</span><span class="en">An idea, a game to suggest?</span> <a href="#avis"><span class="fr">Je vous écoute !</span><span class="en">I'm listening!</span></a></p></div>
@@ -1101,23 +1107,6 @@ footer a{color:var(--gold)}
     l.classList.add("une");
     var t=l.getBoundingClientRect().top; if(t<70||t>window.innerHeight-200) window.scrollTo({top:window.scrollY+t-90,behavior:"smooth"});
   });
-  /* slogan : jamais plus large que l'accroche dessous (demande de Paul, 11/12/2026) ; sur téléphone les tuiles passent à la ligne, rien à faire */
-  function ajusterSlogan(){
-    var acc=document.querySelector(".hero p.accroche");
-    document.querySelectorAll(".hero .sl").forEach(function(sl){
-      sl.style.fontSize=""; if(!acc||sl.offsetParent===null||TEL()) return;
-      var t=sl.querySelectorAll(".tl"), r0=t[0].getBoundingClientRect(), r1=t[t.length-1].getBoundingClientRect();
-      var large=r1.right-r0.left, place=acc.getBoundingClientRect().width;
-      if(r1.top>r0.bottom-4) large=place+1; /* déjà sur deux lignes : on réduit aussi */
-      for(var k=0;k<12&&large>place;k++){
-        var f=parseFloat(getComputedStyle(sl).fontSize); sl.style.fontSize=(f*Math.max(.8,place/large)-.5)+"px";
-        t=sl.querySelectorAll(".tl"); r0=t[0].getBoundingClientRect(); r1=t[t.length-1].getBoundingClientRect();
-        large=r1.top>r0.bottom-4?place+1:r1.right-r0.left;
-      }
-    });
-  }
-  ajusterSlogan(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusterSlogan);
-  window.addEventListener("resize",ajusterSlogan);
   var tRe; window.addEventListener("resize",function(){ clearTimeout(tRe); tRe=setTimeout(function(){ ranger(estLibre()) },120) });
 
   function apply(){
