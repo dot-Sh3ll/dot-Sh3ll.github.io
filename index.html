@@ -80,8 +80,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .haut{display:grid;grid-template-columns:minmax(0,462px) minmax(0,1fr);grid-template-areas:"pile texte" "bois bois";column-gap:52px;align-items:end}
 .hero h1{grid-area:pile;margin:0;padding-left:22px}
 .sl{display:flex;flex-direction:column;font-family:var(--cond);font-weight:700;font-size:60px;line-height:1}
-.tl{--b:20px;display:flex;align-items:center;height:1.2em;padding:0 calc(var(--b) + 8px) .12em calc(var(--b) + 26px);background:var(--f);color:var(--t);border-radius:3px 0 0 3px;white-space:nowrap;
-  box-shadow:inset var(--b) 0 0 var(--f),inset calc(var(--b) + 4px) 0 0 var(--l),inset calc(6px - var(--b)) 0 0 var(--f),inset calc(2px - var(--b)) 0 0 var(--l)}
+.tl{--b:20px;display:flex;align-items:center;height:1.2em;padding:0 calc(var(--b) + 8px) .12em calc(var(--b) + 26px);color:var(--t);border-radius:3px 0 0 3px;white-space:nowrap;
+  background:linear-gradient(var(--l),var(--l)) var(--b) 0/4px 100% no-repeat,linear-gradient(var(--l),var(--l)) right calc(var(--b) - 6px) top 0/4px 100% no-repeat,var(--f)}
 .tl.t1{--f:var(--papier);--t:var(--noir);--l:#a33a22;width:82%;margin-left:7.5%;transform:rotate(-1.4deg);transform-origin:0 100%}
 .tl.t2{--f:var(--gold);--t:var(--noir);--l:var(--noir);width:91%;margin-left:2%}
 .tl.t3{--f:#0b1512;--t:var(--gold);--l:var(--gold);width:95.5%;margin-left:4.5%;height:1.3em}
