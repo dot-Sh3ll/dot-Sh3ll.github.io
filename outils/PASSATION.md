@@ -1,6 +1,12 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 21/12/2026, 16 h 50)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 26/12/2026, 14 h)
 
-**État au 21/12/2026, 16 h 31 : rien en cours. En attente de Paul : les photos des formes de plateau de Mage Knight (chantier accepté, rien dessiné), sa réponse sur The Elder Scrolls (avis du 18/12, plus bas), et le livret de Too Many Bones (prochain jeu annoncé, rien lu).**
+**État au 26/12/2026, 14 h : rien en cours, tout est poussé. En attente de Paul : les photos des formes de plateau de Mage Knight (chantier accepté, rien dessiné), sa réponse sur The Elder Scrolls (avis du 18/12, plus bas), et les livrets de Too Many Bones, Andromeda's Edge et Speakeasy (prochains jeux annoncés, rien lu).**
+
+## Fait du 22 au 26/12/2026 (tout est en ligne)
+
+- **Accueil, slogan en pile de livres** (22/12, direction A choisie par Paul) : trois livres couchés sur une planche, l'accroche à côté (dessous sur téléphone). Styles `.haut`, `.tl.t1` à `.t3`, `.bois` d'`index.html`. `ajusterSlogan()` et Rubik ne servent plus à l'accueil. Maquette : https://claude.ai/artifact/S4rXCzKDotz6CGoghVDFCr (directions B et C non retenues).
+- **Liseré de gauche des livres du slogan** (demande de Paul, capture sur téléphone) : il suivait l'arrondi du livre et se courbait aux deux bouts, il est maintenant droit (dégradés de fond au lieu d'une ombre intérieure). Interprétation de ma part de « change le liseré », dite à Paul, sans autre retour.
+- **« À venir »** : Andromeda's Edge et Speakeasy ajoutés après Too Many Bones (26/12). Aucune entrée « Quoi de neuf » ajoutée pour ces trois changements.
 
 ## Fait du 18 au 21/12/2026 (tout est en ligne)
 
