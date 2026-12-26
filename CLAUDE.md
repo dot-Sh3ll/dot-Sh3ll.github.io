@@ -841,6 +841,8 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 
 - **Accueil, slogan en pile de livres (choix de Paul, 22/12/2026, direction A du Design « Less Rules, More Play · alternatives pour le slogan de l'accueil », https://claude.ai/artifact/S4rXCzKDotz6CGoghVDFCr ; remplace les trois tuiles Rubik et `ajusterSlogan()`, supprimés)** : trois livres couchés (`.tl.t1` à `.t3` : crème à filets rouges, jaune, noir) en Barlow Condensed, posés sur une planche (`.bois`), l'accroche à droite. Grille `.haut` d'`index.html`, sur téléphone : pile, planche, puis accroche. La police Rubik n'est plus chargée par l'accueil (fichiers gardés).
 
+- **Prochains jeux annoncés dans « À venir » (Paul, 26/12/2026)** : Too Many Bones, Andromeda's Edge et Speakeasy. Rien de lu ni de construit.
+
 ## Accueil : catalogue et contrôles (11/12/2026, demande de Paul : « que les prochains ajouts et itérations soient sans bugs »)
 
 - **Source unique** : `outils/site/accueil/catalogue.json` = `jeux` (couleurs du livre `fond` / `texte`, `police` / `graisse` de la tranche, tailles `tranche` / `couv`, `hauteur`, `nom` FR et EN, mots de `recherche`),
