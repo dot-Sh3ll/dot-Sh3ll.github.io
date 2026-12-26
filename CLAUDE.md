@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 26/12/2026, 14 h : rien en cours ; en attente des photos des formes de plateau de Mage Knight, de la réponse de Paul sur The Elder Scrolls et des livrets de Too Many Bones, Andromeda's Edge et Speakeasy).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 26/12/2026, 14 h 10 : rien en cours ; Paul attend de recevoir Too Many Bones, Andromeda's Edge et Speakeasy ; formes de plateau de Mage Knight, The Elder Scrolls et remerciement du lecteur d'Ark Nova abandonnés).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
@@ -986,7 +986,7 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 ## The Elder Scrolls : La Trahison de la Deuxième Ère : avis du 18/12/2026 (rien de construit)
 
 - Paul n'a pas la boîte. Livre de règles VF lu en entier (Lucky Duck Games, version 1.0, 98 pages). **Avis : non pour un tutoriel** (la boîte a déjà un livret Tutoriel pas à pas et une rencontre d'introduction, le matériel n'est presque pas montré dans le livret, personne n'y a joué).
-  Conseillé : un « Expliquer le jeu » et une fiche A5, comme Primal. **En attente de la réponse de Paul, ne rien construire.** Détail, pages et pièces à lui demander : `outils/PASSATION.md`.
+  Conseillé : un « Expliquer le jeu » et une fiche A5, comme Primal. **Projet abandonné par Paul le 26/12/2026, ne plus le proposer.** Détail de l'avis : `outils/PASSATION.md`.
 
 ## Mage Knight : schémas de mise en place des scénarios de Volkare (21/12/2026, demande de Paul)
 
@@ -994,4 +994,4 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
   Les schémas à 3 et 4 joueurs de la Quête ne sont pas dessinés (le compagnon ne couvre que le solo et la coopération à deux).
 - Source unique : script `mk-volkare` de `outils/mage-knight/page.html` (`window.mkVolkare`, positions des tuiles `[a, b]` lues sur les photos, textes dans les clés `vk_*` des `i18n`, styles `.vkplan`).
   `mkVolkare.tous()` : les trois schémas sous les règles de l'étape `volkare` d'« Apprendre » (`renderCourse`). `mkVolkare.plan(kind, n)` : le schéma du scénario dans `scenBody()` du compagnon (liste des scénarios et « Rappel du scénario »).
-- **À confirmer par Paul** : Le Retour de Volkare, Éclair affiche le schéma de l'Épique (même règle « ouvert limité à 4 colonnes », page 13 non vue). L'idée générale « schémas de mise en place » reste abandonnée pour les autres jeux.
+- **Laissé tel quel (Paul, 26/12/2026), comme l'abandon des schémas des autres formes de plateau** : Le Retour de Volkare, Éclair affiche le schéma de l'Épique (même règle « ouvert limité à 4 colonnes », page 13 non vue). L'idée générale « schémas de mise en place » reste abandonnée pour les autres jeux.

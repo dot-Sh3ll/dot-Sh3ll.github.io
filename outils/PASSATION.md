@@ -1,6 +1,8 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 26/12/2026, 14 h)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 26/12/2026, 14 h 10)
 
-**État au 26/12/2026, 14 h : rien en cours, tout est poussé. En attente de Paul : les photos des formes de plateau de Mage Knight (chantier accepté, rien dessiné), sa réponse sur The Elder Scrolls (avis du 18/12, plus bas), et les livrets de Too Many Bones, Andromeda's Edge et Speakeasy (prochains jeux annoncés, rien lu).**
+**État au 26/12/2026, 14 h 10 : rien en cours, tout est poussé. Seule attente : les boîtes et livrets de Too Many Bones, Andromeda's Edge et Speakeasy (prochains jeux annoncés sur l'accueil). Paul ne les a pas encore reçus, ne pas les lui réclamer : il les enverra. À réception d'un livret, le lire en entier et donner d'abord un avis (tutoriel, « Expliquer le jeu » ou fiche).**
+
+**Abandonnés par Paul le 26/12/2026, 14 h 06 (« on oublie »), ne plus les proposer ni les demander** : les schémas des formes de plateau de Mage Knight (pyramide, ouvert, ouvert limité) et les photos qui allaient avec, The Elder Scrolls (tutoriel, « Expliquer le jeu » et fiche), le remerciement du lecteur en bas du guide Ark Nova. Les passages plus bas qui les disent en attente sont périmés.
 
 ## Fait du 22 au 26/12/2026 (tout est en ligne)
 
@@ -19,12 +21,12 @@
 - **Mage Knight, étape `volkare` : trois points de règle ajoutés** (FR, EN, `contenu/<langue>/chapitres.js`) : lecture de la carte scénario (flèches de couleur, rouge = attaque, Sort = en double), Cristaux sur les emplacements de l'Offre des Unités, Blessure = repos + dé. De ma rédaction, d'après la page 15 du livret de La Légion Oubliée et le compagnon, **non relus par Paul**.
 - **« Quoi de neuf »** : entrée du 21/12/2026 en tête (texte validé par Paul), « Mage Knight : les plateaux des scénarios de Volkare dessinés… », lien `?jeu=mk`.
 
-- **Ark Nova, retour d'un lecteur (21/12/2026, 16 h 44, plan validé par Paul dans le Claude Doc « Ark Nova · retour d'un lecteur sur le guide stratégique », https://claude.ai/artifact/S82FzN12idHK13frjRLKdJ)** : conseil inversé, FR et EN. Étape `premier-projet` : les récompenses de la partie violette (enclos de taille 2, Saisir une carte, 5 crédits, reçues tout de suite puis à chaque pause) d'abord, le bénévole seulement sous conditions (encadré « Et le bénévole ? », 2 points de Conservation = amélioration ou bénévole, confirmé par Paul, livret p. 15 et 18). Étape `cartes` : piocher dans le paquet est souvent le meilleur choix, Saisir pour une carte précise. Quiz final, question 3 réécrite. Mondes marins (universités) : rien d'écrit, faute de source. **Sans réponse** : remercier ce lecteur en bas du guide (pseudo et lien à demander). Réponse au lecteur rédigée dans le Doc, Paul la poste.
+- **Ark Nova, retour d'un lecteur (21/12/2026, 16 h 44, plan validé par Paul dans le Claude Doc « Ark Nova · retour d'un lecteur sur le guide stratégique », https://claude.ai/artifact/S82FzN12idHK13frjRLKdJ)** : conseil inversé, FR et EN. Étape `premier-projet` : les récompenses de la partie violette (enclos de taille 2, Saisir une carte, 5 crédits, reçues tout de suite puis à chaque pause) d'abord, le bénévole seulement sous conditions (encadré « Et le bénévole ? », 2 points de Conservation = amélioration ou bénévole, confirmé par Paul, livret p. 15 et 18). Étape `cartes` : piocher dans le paquet est souvent le meilleur choix, Saisir pour une carte précise. Quiz final, question 3 réécrite. Mondes marins (universités) : rien d'écrit, faute de source. Remercier ce lecteur en bas du guide : abandonné (Paul, 26/12/2026). Réponse au lecteur rédigée dans le Doc, Paul la poste.
 
 ## À faire ou à confirmer avec Paul
 
-1. **Mage Knight, formes de plateau des autres scénarios (accepté par Paul le 21/12)** : schémas « Plateau en pyramide » (27 scénarios), « Plateau ouvert » (8), « ouvert limité à 3 colonnes » et « à 4 colonnes » (Les Ombres de Tezla). **Rien n'est dessiné : j'attends ses photos** du livret de base (mise en place côté A et côté B) et du livret de Tezla. Ensuite : reprendre le générateur `mk-volkare` de `outils/mage-knight/page.html`, schéma sous « Mise en place » de chaque scénario du compagnon et dans l'étape « Préparer une partie » d'« Apprendre ».
-2. **Le Retour de Volkare, Éclair** affiche le schéma de l'Épique (page 13 non vue) : photo de la page à demander.
+1. **ABANDONNÉ (Paul, 26/12/2026). Mage Knight, formes de plateau des autres scénarios (accepté le 21/12)** : schémas « Plateau en pyramide » (27 scénarios), « Plateau ouvert » (8), « ouvert limité à 3 colonnes » et « à 4 colonnes » (Les Ombres de Tezla). **Rien n'est dessiné : j'attends ses photos** du livret de base (mise en place côté A et côté B) et du livret de Tezla. Ensuite : reprendre le générateur `mk-volkare` de `outils/mage-knight/page.html`, schéma sous « Mise en place » de chaque scénario du compagnon et dans l'étape « Préparer une partie » d'« Apprendre ».
+2. **Le Retour de Volkare, Éclair** affiche le schéma de l'Épique (page 13 non vue). Laissé tel quel, ne plus demander la photo (Paul, 26/12/2026).
 3. **Étape `volkare`** : dix points de règle, la couper en deux (« Affronter Volkare » / « Le tour de Volkare ») ? « Le dé Mana de son jeton » à confirmer (section « Général Volkare » du livret non lue).
 4. **Sorts interactifs (109 à 112)** : leurs noms français ne sont dans aucune source. Noms anglais donnés de mémoire à Paul, non vérifiés. S'il donne les noms imprimés, les ajouter à `VK_DECK` du compagnon (FR, EN).
 5. **Non, refusés par Paul le 21/12** : schémas de mise en place pour Pax Pamir (pioche de Wakhan) et Twilight Struggle (placement de départ). Ne plus les proposer.
@@ -33,7 +35,7 @@
 
 **18/12/2026, 23 h 42 (Paul)**, gardé pour mémoire : « À venir » de l'accueil ne garde qu'une ligne, « Prochain jeu : Too Many Bones. » (EN « Next game: Too Many Bones. »), la ligne des schémas interactifs est retirée. Too Many Bones : rien de lu, rien de construit, livret et matériel à demander à Paul. Il n'a pas répondu sur The Elder Scrolls.
 
-## The Elder Scrolls : La Trahison de la Deuxième Ère (avis du 18/12/2026, Paul n'a pas la boîte)
+## ABANDONNÉ le 26/12/2026 : The Elder Scrolls : La Trahison de la Deuxième Ère (avis du 18/12/2026, gardé pour mémoire)
 
 - **Reçu** : le livre de règles VF (Lucky Duck Games, version 1.0, 98 pages, cinq PDF `TES_R01_Rulebook_FR_web_1` à `_5`, non versés au dépôt : à lui redemander en pièce jointe). Lu en entier.
 - **Avis donné : non pour un tutoriel.** Trois raisons : (1) la boîte contient un **livret Tutoriel** pas à pas (pages 7, 10, 92), dont les exemples « Théo et Loreleï » du livre de règles sont des extraits, plus la rencontre d'introduction « Évasion de prison » (pages 92 à 94) ;
