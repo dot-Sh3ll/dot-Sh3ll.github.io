@@ -97,13 +97,16 @@ async def main():
                 if w > 760:
                     for x in await pg.evaluate(COUPE): faute(f"{lg} {w} : texte de couverture coupé, à raccourcir dans le catalogue : {x}")
                 if CAPT: await pg.screenshot(path=f"/tmp/lrmp-accueil/{lg}-{w}.png", full_page=True)
-                # 2. piles : ouvrir montre tout, sans débordement
+                # 2. piles : chacune, depuis l'accueil sans filtre, montre tout, sans débordement (une pile choisit sa catégorie : les autres disparaissent)
                 for i in range(await pg.locator(".pile:visible").count()):
-                    await pg.locator(".pile:visible").nth(0 if w > 760 else i).click(); await pg.wait_for_timeout(200)
-                e2 = await pg.evaluate(ETAT)
-                for r in e2["rayons"]:
-                    if r["deborde"]: faute(f"{lg} {w} : pile ouverte, étagère {r['bloc']} qui dépasse : {r['deborde']}")
-                    if r["bloc"] == "fiche" and r["n"] != len(cat["fiches"]): faute(f"{lg} {w} : pile des fiches ouverte, {r['n']} fiches visibles sur {len(cat['fiches'])}")
+                    await pg.goto(base); await pg.wait_for_timeout(400)
+                    await pg.locator(".pile:visible").nth(i).click(); await pg.wait_for_timeout(200)
+                    e2 = await pg.evaluate(ETAT)
+                    for r in e2["rayons"]:
+                        if r["deborde"]: faute(f"{lg} {w} : pile ouverte, étagère {r['bloc']} qui dépasse : {r['deborde']}")
+                    if len(e2["rayons"]) == 1:
+                        r = e2["rayons"][0]; att = len(cat["fiches"]) if r["bloc"] == "fiche" else len([x for x in cat["livres"] if x["genre"] == r["bloc"]])
+                        if r["n"] != att: faute(f"{lg} {w} : pile {r['bloc']} ouverte, {r['n']} visibles sur {att}")
                 # 2 bis. chaque catégorie (?cat=…) : sa section seulement, avec tout son contenu
                 for c in ("tuto", "outil", "guide", "fiche"):
                     await pg.goto(base + "&cat=" + c); await pg.wait_for_timeout(350)

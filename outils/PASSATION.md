@@ -1,6 +1,6 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 26/12/2026, 14 h 10)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 31/12/2026)
 
-**État au 26/12/2026, 14 h 10 : rien en cours, tout est poussé. Seule attente : les boîtes et livrets de Too Many Bones, Andromeda's Edge et Speakeasy (prochains jeux annoncés sur l'accueil). Paul ne les a pas encore reçus, ne pas les lui réclamer : il les enverra. À réception d'un livret, le lire en entier et donner d'abord un avis (tutoriel, « Expliquer le jeu » ou fiche).**
+**État au 31/12/2026 : Speakeasy en ligne en bêta (chapitres 1 et 2 sur 8, FR et EN), non relu par Paul. Suite : ses corrections, puis les chapitres 3 à 8 un par un, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Questions posées à Paul : retirer Speakeasy d'« À venir », texte « Quoi de neuf ». Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
 
 **Abandonnés par Paul le 26/12/2026, 14 h 06 (« on oublie »), ne plus les proposer ni les demander** : les schémas des formes de plateau de Mage Knight (pyramide, ouvert, ouvert limité) et les photos qui allaient avec, The Elder Scrolls (tutoriel, « Expliquer le jeu » et fiche), le remerciement du lecteur en bas du guide Ark Nova. Les passages plus bas qui les disent en attente sont périmés.
 

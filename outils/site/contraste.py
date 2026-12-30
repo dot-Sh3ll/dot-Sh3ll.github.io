@@ -2,7 +2,7 @@
 # usage : serveur local sur 8766 (python3 -m http.server 8766), puis python3 outils/site/contraste.py ; sortie : textes sous 3,2:1.
 import sys, json
 from playwright.sync_api import sync_playwright
-APPS={"brass-birmingham":'[data-tab]',"spirit-island":'[data-tab]',"nemesis":'[data-tab]',"puerto-rico":'[data-tab]',"imperium":'[data-tab]',
+APPS={"brass-birmingham":'[data-tab]', "speakeasy": '[data-tab]',"spirit-island":'[data-tab]',"nemesis":'[data-tab]',"puerto-rico":'[data-tab]',"imperium":'[data-tab]',
       "ark-nova":None,"twilight-struggle":None,"pax-pamir":None,"aeons-end":'button[role=tab]',"mage-knight":'a[data-mode]',"primal":None}
 JS = r"""(()=>{
 function rgb(c){const m=c.match(/[\d.]+/g);if(!m)return [0,0,0,0];const v=m.map(Number);if(/^color\(/.test(c)){return [v[0]*255,v[1]*255,v[2]*255,v.length>3?v[3]:1]}return v}

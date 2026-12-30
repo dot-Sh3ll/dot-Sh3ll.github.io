@@ -26,6 +26,7 @@ FICHIERS = {
     "Alegreya": "alegreya-latin.woff2",
     "Playfair Display": "playfair-display-latin.woff2",
     "Bitter": "bitter-latin.woff2",
+    "Limelight": "limelight-latin.woff2",
     "Barlow": "barlow-400-latin.woff2",
     "Barlow Condensed": "barlow-condensed-700-latin.woff2",
     "Rubik": "rubik-900-latin.woff2",

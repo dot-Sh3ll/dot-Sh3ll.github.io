@@ -1,0 +1,187 @@
+/* Speakeasy, contenu français. Sources des règles : le livret VF (Eagle-Gryphon Games / Philibert, corrigé v1.2), le livret anglais v19c, la FAQ d'avril 2026, et le matériel (photos de Paul, 30/12/2026).
+   Plan validé par Paul le 30/12/2026 (Claude Doc « Speakeasy · plan du tutoriel », https://claude.ai/artifact/6WzqGeJUjWFCRLSQjt4NB7).
+   Mise en scène de l'ACTE montré (de ma part) : Districts, tuiles, ordre des tours. Chaque question donne la bonne réponse en premier, le moteur change l'ordre.
+   p = [[erreur, jamais affichée], bon réflexe affiché]. q[].sc = dessin sous la question (même forme que les états de scene()). */
+const PARC={
+blocs:["Le cadre","Votre premier ACTE"],
+venir:["Vos Bâtiments","L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano","La fin de la partie"],
+pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau"],
+ui:{
+ retT:"Vous revenez : trois questions avant de reprendre",retP:"Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l'étape.",retPasser:"Passer",hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue.",rapRev:"Revoir « {t} »",
+ pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
+ etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitre{s} terminé{s} sur {t}",bientot:"bientôt",
+ chantier:"La suite arrive : les chapitres 3 à 8 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
+ sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
+ pas:"Décision {n} sur {t}",suite:"Décision suivante",voir:"Voir le bilan",re:"Recommencer",non:"Non.",revoir:"Revoir « {t} »",
+ assez:"Bilan : {n} sur {t} sans erreur. C'est suffisant : étape terminée. Chaque ligne marquée ✗ ouvre l'étape à revoir.",
+ court:"Bilan : {n} sur {t} sans erreur. Il en faut {m} pour terminer l'étape : revoyez les lignes marquées ✗, puis recommencez.",
+ defiT:"Vous connaissez déjà ?",defiP:"Essayez « {t} ». Réussi du premier coup, tout le chapitre est tenu pour terminé.",defiB:"Essayer",
+ connuT:"Chapitre tenu pour connu. Ses bons réflexes, tout de même :",
+ pause:"Fin du chapitre « {b} » : un bon endroit pour s'arrêter. Une nuit de repos permet de mieux retenir ce qui a été appris aujourd'hui.",
+ theme:{dark:"Thème : sombre",light:"Thème : clair"}},
+tb:{
+ dol:"{n} $",
+ camion:"Camion",mainT:"Votre main",bonus:"Bonus :",action:"Action :",influ:"Influence",jouee:"Jouée ce tour-ci",piochee:"Piochée en fin de tour",defaussee:"Défaussée",occupe:"Capo d'un adversaire",
+ cartAlt:"Les Districts de Manhattan et leurs emplacements Bâtiment",
+ cartLeg:{base:"Manhattan, dessiné simplement. Chaque numéro est un District.",vide:"Pointillés : emplacement Bâtiment libre.",S:"S : Speakeasy.",D:"D : Distillerie.",N:"N : Nightclub.",C:"C : Casino.",v:"Bordeaux ou rose : à vous.",a:"Gris : à un adversaire.",t:"Rond brun : tonneau.",g:"Rond vert G : Gangster en protection.",hl:"Cadre épais : le District dont on parle."},
+ act:{niv:"Niveau",posee:"Carte posée",aucune:"aucune",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
+  dit:["Gangsters dans la Zone VIP","tonneaux vendus","tonneaux produits","portée des Camions","force d'attaque"],
+  leg:"Case pleine : votre niveau actuel. Le chiffre dans la case : ce que ce niveau vous permet."},
+ lieuLeg:"En haut, les Personnes Véreuses. Encadré : l'action du Lieu, valable pour chacune. Sans cadre : l'action propre à la personne au-dessus.",
+ lieux:{gar:["Garage",["Personne de gauche","Personne de droite"],"Augmenter un niveau de 1",["Jouer une carte Flotte, avec +2 de portée","Charger et livrer des tonneaux"],1],
+  ent:["Bureau des Entreprises",["Personne de gauche","Personne du milieu","Personne de droite"],"Jusqu'à 2 fois : ouvrir un Speakeasy ou la Distillerie, ou prendre un Speakeasy Mafieux",["Obtenir un Livre Comptable","Augmenter un niveau de 1","Obtenir une carte Assistant"],0]},
+ noto:{px:{5:"Speakeasy 10 $, Nightclub ou Casino 15 $",12:"Speakeasy 15 $, Nightclub ou Casino 20 $",19:"Speakeasy 20 $, Nightclub ou Casino 25 $"},
+  b:{8:"1 Gangster",10:"objectif Livres",11:"1 carte Activité, 1 carte Assistant",14:"1 Gangster",15:"objectif Livres",17:"1 carte Activité, 1 carte Assistant",18:"15 $ au coffre",20:"1 carte Activité, 1 carte Assistant",22:"objectif Livres",25:"20 $ de cash"},
+  leg:"La piste de Notoriété. Cadre épais : à partir de cette case, chaque tonneau vendu rapporte ce prix. Sur les autres, le bonus reçu en y arrivant."},
+ et:{cash:"Cash :",cof:"Coffre :",not:"Notoriété :",hom:"Hommes de Main :",gan:"Gangsters en Zone VIP :",liv:"Livres Comptables :",inf:"Influence des cartes :",jet:"Jeton Influence :",fut:"Tonneaux à la Distillerie :"},
+ cartes:{livre:["vip","Salon VIP","1 Livre Comptable","obtenir une Protection",2],vip1:["vip","Salon VIP","niveau Salon VIP +1","obtenir une Protection",1],
+  piano:["soi","Soirée « Piano Lounge »","1 Livre Comptable","vendre des tonneaux",2],mars:["soi","Soirée « March 20 Jazz »","1 Gangster","vendre des tonneaux",1],
+  doc:["dis","Distillerie « Ask your Doctor »","1 Homme de Main gratuit","produire des tonneaux",2],luna:["dis","Distillerie « Luna Whiskey »","1 Gangster ou 1 carte Assistant","produire des tonneaux",1],
+  flo2:["flo","Flotte","aucun","charger et livrer, avec +2 de portée",2],flo1:["flo","Flotte","1 carte Assistant","charger et livrer",1]}},
+hp:[],
+e:[
+{id:"but",b:0,pos:0,t:"Devenir le plus riche de Manhattan",l:"New York, 1920. La Prohibition vient d'interdire l'alcool… et vous comptez bien en vivre ! Vous dirigez une famille mafieuse, vous ouvrez des bars clandestins, les Speakeasies, et vous les approvisionnez.",
+ r:["<b>Le plus d'argent gagne.</b> Pas de points de victoire ici : à la fin de la partie, on compte votre argent, et le plus riche l'emporte.",
+    "<b>L'alcool vous fait vivre au quotidien.</b> Vous produisez des tonneaux, vos Camions les livrent, vos bars les vendent. Cet argent-là sert surtout à grandir.",
+    "<b>Le contrôle de Manhattan et les Livres Comptables remplissent votre coffre.</b> Lucky Luciano, le patron, paie ceux qui contrôlent la ville. Vous verrez comment au chapitre 7, et les Livres au chapitre 6.",
+    "<b>La partie va de 1920 à 1933</b> : une manche de mise en place, puis quatre ACTES de 4, 3, 3 et 1 manches, puis un décompte final. À chaque manche, chacun joue un seul tour. Vous n'aurez donc que onze tours dans toute la partie. Chacun compte !",
+    "<b>Les ACTES 1 à 3 finissent mal.</b> Des Mafieux venus d'ailleurs attaquent vos bars, puis des Flics patrouillent. Rassurez-vous, vous apprendrez à vous protéger au chapitre 5."],
+ q:[{q:"Fin de la partie. Vous avez 40 $ devant vous et 150 $ dans votre coffre. Une adversaire a 90 $ devant elle et 80 $ dans son coffre. Rien d'autre à compter. Qui gagne ?",
+  o:["Vous : le cash et le coffre s'additionnent, à leur valeur entière.","Votre adversaire : seul l'argent devant soi compte.","Votre adversaire : l'argent du coffre ne compte que pour moitié."],
+  w:"Votre score additionne votre cash et l'argent de votre coffre. Vous avez 190 $, votre adversaire 170 $."}]},
+{id:"argent",b:0,pos:0,t:"Votre cash et votre coffre",l:"Votre argent se range à deux endroits. Il vaut autant à la fin de la partie, mais pas quand il s'agit de payer.",
+ r:["<b>Le cash</b> est l'argent posé devant vous, visible de tous. Vous commencez avec 15 $. Quand vous vendez de l'alcool, l'argent arrive ici.",
+    "<b>Le coffre</b> est l'argent caché derrière votre écran Coffre-fort. Vous commencez avec 30 $. Lucky Luciano et vos Livres Comptables paient directement ici.",
+    "<b>Vous pouvez dépenser les deux à tout moment</b>, mais l'argent du coffre est sale : il faut le blanchir. Pour payer 1 $, vous sortez 2 $ de votre coffre.",
+    "<b>L'argent du coffre est donc un bon matelas</b> pour la fin de la partie, et une solution de secours quand il manque quelques dollars."],
+ p:[["Payer 1 $ avec 1 $ du coffre","Pour payer 1 $ depuis votre coffre, sortez-en 2."]],
+ q:[{q:"Vous voulez ouvrir un Bâtiment à 12 $. Vous avez 9 $ de cash et 30 $ dans votre coffre. Comment payez-vous si vous donnez tout votre cash ?",
+  o:["9 $ de cash et 6 $ du coffre.","9 $ de cash et 3 $ du coffre.","Vous ne pouvez pas : une dépense vient d'un seul endroit."],
+  w:"Il manque 3 $. Depuis le coffre, chaque dollar payé en coûte 2 : vous en sortez donc 6."}]},
+{id:"manhattan",b:0,pos:0,t:"Manhattan",l:"Le plateau principal, c'est la ville que vous allez vous partager. Regardons ce qui s'y trouve.",
+ r:["<b>Trois Zones et seize Districts.</b> Downtown à gauche et Midtown au milieu ont six Districts chacune, Uptown à droite en a quatre, plus grands. Central Park sépare Uptown en deux.",
+    "<b>Des emplacements Bâtiment.</b> Il y en a deux par District, et trois dans ceux d'Uptown. C'est là que vous ouvrirez vos bars. Au départ, une tuile Ville attend sur chacun : elle est à vous si vous vous y installez.",
+    "<b>Des Speakeasies Mafieux.</b> Certains Districts sont déjà pris. Pour vous installer là-bas, il faudra leur force… ou plutôt une force supérieure. Vous verrez comment au chapitre 3.",
+    "<b>Des Flics.</b> Quatre d'entre eux sont en faction dès le départ. Un Bâtiment sans protection ne sert plus à rien quand un Flic est dans son District. On en reparle au chapitre 3.",
+    "<b>Des Ports, tout autour.</b> Des Bateaux de contrebandiers y sont amarrés, et leur alcool est à vendre, ou à voler ! Ce sera pour les chapitres 4 et 5.",
+    "<b>En haut, les huit Lieux.</b> Docks, Hôtel de ville, Restaurant, Commission, Bureau des Entreprises, Bureau de l'Urbanisme, Garage et Parc. C'est là que vous agirez à chaque tour."],
+ fig:"manhattan",figL:"Le nombre d'emplacements dessinés est celui d'une partie à 3 ou 4 joueurs.",
+ ref:["À 2 joueurs, on joue sur l'autre face du plateau : les Districts d'Uptown n'ont que deux emplacements, et cinq Districts sont bloqués. On n'y construit rien, mais les Camions les traversent."],
+ q:[{q:"Un adversaire a déjà un Speakeasy dans le District 8. Pouvez-vous ouvrir votre Distillerie dans ce même District ?",
+  sc:{z:1,v:["carte"],B:{8:[["S","a",0,0],0]},hl:[8]},
+  o:["Oui : un des deux emplacements est encore libre.","Non : le District est à lui.","Oui, mais il faut d'abord l'attaquer."],
+  w:"Un District n'appartient pas au premier arrivé. Tant qu'un emplacement Bâtiment est vide, n'importe quel joueur peut s'y installer."}]},
+{id:"activites",b:0,pos:0,t:"Votre plateau Activités",l:"Devant vous, votre plateau Activités dit de quoi votre famille est capable. Il a quatre Activités, plus votre Force, et toutes commencent au niveau 1.",
+ r:["<b>Salon VIP</b> : le nombre de Gangsters que vous pouvez garder dans votre Zone VIP, prêts à partir en mission.",
+    "<b>Soirée</b> : le nombre de tonneaux que vous pouvez vendre d'un coup.",
+    "<b>Distillerie</b> : le nombre de tonneaux que vous produisez d'un coup, à condition d'avoir une Distillerie en ville.",
+    "<b>Flotte</b> : la portée de vos Camions, donc le nombre de Districts qu'ils peuvent traverser. À partir du niveau 3, vous avez un deuxième Camion.",
+    "<b>Force</b> : votre puissance quand vous attaquez, ou quand on vous attaque.",
+    "<b>Le reste du plateau range vos pièces</b> : vos quatre Capos (vos lieutenants, un par tour), vos Bâtiments avec leur prix, vos Hommes de Main, vos Livres Comptables et jusqu'à quatre tuiles Ville."],
+ fig:"act0",figL:"Votre plateau au départ. Au-dessus de chaque Activité, il y a une place pour une carte, que vous verrez au chapitre 2.",
+ q:[{q:"Votre marqueur Distillerie est au niveau 3. Combien de tonneaux produisez-vous d'un coup ?",
+  sc:{v:["act"],nv:[1,1,3,1,1]},
+  o:["2 : on lit le chiffre imprimé sous le marqueur.","3 : autant que le niveau.","3, dont 1 à payer."],
+  w:"Le niveau et sa valeur sont deux choses différentes. Au niveau 3, la piste Distillerie indique 2 tonneaux, comme au niveau 2."}]},
+{id:"acte-montre",b:1,pos:1,t:"Un ACTE complet montré",l:"Avant d'entrer dans le détail, regardez vos quatre tours de l'ACTE 1 se dérouler. Ne cherchez pas à tout retenir : chaque moment sera repris plus tard, ici ou dans un prochain chapitre.",lab:"tm"},
+{id:"tour",b:1,pos:2,t:"Les trois temps d'un tour",l:"Un tour de Speakeasy est court : on envoie un homme, on agit, on pioche. Tout le sel est dans le choix de l'endroit !",
+ r:["<b>1. Une carte Assistant, si vous voulez.</b> Si vous en avez devant vous, vous pouvez profiter du bonus de l'une d'elles. Elle part ensuite derrière votre écran Coffre-fort et ne resservira plus. Elle peut encore rapporter de l'argent à la fin de la partie, comme vous le verrez au chapitre 8.",
+    "<b>2. Un Capo, obligatoirement.</b> Placez un de vos Capos sur une Personne Véreuse libre, dans l'un des huit Lieux, et faites les actions de cette personne.",
+    "<b>3. Une carte Activité.</b> Piochez la première carte d'un des quatre paquets, au choix. Les paquets sont face visible, donc vous savez ce que vous prenez. Il n'y a pas de limite de cartes en main.",
+    "<b>L'ACTE continue tant qu'il vous reste des Capos.</b> Vous en jouez quatre à l'ACTE 1, trois aux ACTES 2 et 3, et un seul à l'ACTE 4."],
+ ref:["Vos Capos reviennent au début de l'ACTE suivant, moins ceux que l'on retire de la partie : un avant l'ACTE 2, deux avant l'ACTE 4."],
+ q:[{q:"C'est votre tour. Vous avez deux cartes Assistant devant vous, et leurs bonus vous seraient utiles tous les deux. Que pouvez-vous faire ?",
+  o:["Utiliser une seule des deux, puis envoyer votre Capo.","Utiliser les deux, puis envoyer votre Capo.","Utiliser l'une avant votre Capo, et l'autre après."],
+  w:"Une carte Assistant par tour, au début du tour, avant d'envoyer votre Capo. L'autre attendra le prochain tour."}]},
+{id:"discuter",b:1,pos:3,t:"Discuter avec une Personne Véreuse",l:"Politiciens, entrepreneurs, garagistes : tout le monde a quelque chose à vous vendre. Envoyer un Capo, c'est faire tout ce que propose la personne qu'il rencontre.",
+ r:["<b>Un seul Capo par personne et par ACTE.</b> La place est prise jusqu'à la fin de l'ACTE, que ce soit par vous ou par un autre joueur.",
+    "<b>Vous pouvez revenir dans un même Lieu</b> tant qu'une autre personne y est libre.",
+    "<b>L'action encadrée est celle du Lieu</b> : vous la faites quelle que soit la personne. Les actions sans cadre sont propres à la personne située au-dessus.",
+    "<b>Les actions se font de haut en bas.</b> Ce que vous gagnez en haut sert donc déjà pour la ligne d'en dessous. Sur une même ligne, vous choisissez l'ordre.",
+    "<b>Vous pouvez sauter les actions qui ne vous intéressent pas.</b>",
+    "<b>Le Restaurant fait exception, deux fois.</b> Il accueille autant de Capos que l'on veut, et sa première action est obligatoire : défausser une carte et changer l'ordre du tour. Il a son propre chapitre, le 6."],
+ fig:"lieu",figL:"Un exemple : le Garage. À gauche comme à droite, vous augmentez d'abord un niveau.",
+ q:[{q:"Au tour précédent, votre Capo a discuté avec la personne de gauche des Docks. L'autre personne des Docks est libre. Pouvez-vous y envoyer un nouveau Capo ce tour-ci ?",
+  o:["Oui : c'est une autre personne.","Non : un seul Capo par joueur dans chaque Lieu.","Non, sauf si vous reprenez votre premier Capo."],
+  w:"La limite est d'un Capo par personne, pas par Lieu. Vous pouvez avoir plusieurs Capos dans le même Lieu, avec des personnes différentes."}]},
+{id:"jouer-carte",b:1,pos:4,t:"Jouer une carte Activité",l:"Vos cartes sont le moteur de votre famille. Chacune vous donne un bonus, puis une action, et elle continue à vous servir une fois posée.",
+ r:["<b>Quand jouez-vous une carte ?</b> Quand une action vous le permet, comme aux Docks (une carte Distillerie) ou au Garage (une carte Flotte). Piocher ne suffit pas.",
+    "<b>D'abord, remplacez.</b> La carte se pose au-dessus de son Activité. S'il y en avait déjà une, l'ancienne est défaussée. Les tonneaux posés sur une ancienne carte Distillerie passent sur la nouvelle.",
+    "<b>Ensuite, le bonus</b>, en haut à gauche, au-dessus des pointillés.",
+    "<b>Puis l'action</b>, sous les pointillés. Elle dépend du type de la carte : obtenir une Protection (Salon VIP), vendre des tonneaux (Soirée), produire des tonneaux (Distillerie), charger et livrer (Flotte).",
+    "<b>Enfin, l'Influence reste.</b> C'est le nombre en haut à droite. Tant que la carte est posée, elle compte. L'Influence sert à envoyer vos Gangsters protéger vos Bâtiments, et elle ne se dépense pas : vous la retrouvez entière à votre prochaine Protection."],
+ p:[["Attendre le tour suivant pour compter l'Influence d'une carte","L'Influence d'une carte sert dès que la carte est posée."]],
+ ref:["Quand une règle vous demande de défausser une carte Activité, elle vient toujours de votre main, jamais de votre plateau."],
+ q:[{q:"Envoyer un Gangster en Protection vous coûte 4 Influence. Vos cartes posées en donnent 2, et vous avez un Gangster en Zone VIP. Vous jouez la carte Salon VIP ci-dessous. Pouvez-vous envoyer votre Gangster avec son action ?",
+  sc:{v:["act","main"],nv:[1,1,1,1,1],cj:{dis:"doc"},main:["livre"]},
+  o:["Oui : la carte est posée avant son action, vous avez donc 4 Influence.","Non : son Influence ne compte qu'à partir du prochain tour.","Non : l'Influence d'une carte Salon VIP ne sert pas à sa propre action."],
+  w:"On pose la carte, on prend le bonus, puis on fait l'action. À ce moment-là, ses 2 Influence comptent déjà."}]},
+{id:"niveaux",b:1,pos:5,t:"Monter en niveau",l:"Plusieurs personnes et beaucoup de bonus vous disent « +1 niveau ». C'est ainsi que votre famille grandit, et que votre nom commence à circuler.",
+ r:["<b>Avancez le marqueur d'une case</b>, sur l'Activité indiquée ou sur celle de votre choix. La Force compte parmi les choix quand l'action dit « un niveau d'Activité ou de Force ».",
+    "<b>Votre Notoriété avance d'autant</b>, tout de suite. Elle est toujours égale à la somme de vos cinq niveaux, donc 5 au départ.",
+    "<b>La Notoriété fixe le prix de vos tonneaux</b>, et plusieurs de ses cases donnent un bonus à l'arrivée, comme un Gangster sur la case 8.",
+    "<b>Les derniers niveaux coûtent des cartes.</b> Le niveau 5 d'une Activité demande de défausser 1 carte Activité. Pour la Force, c'est 1 carte pour le niveau 4, et 2 cartes pour le niveau 5.",
+    "<b>Certaines cartes proposent un niveau de plus</b> contre une carte défaussée. N'importe quel type convient."],
+ fig:"noto",
+ p:[["Oublier d'avancer sa Notoriété","La Notoriété est toujours la somme de vos cinq niveaux : recomptez-la en cas de doute."]],
+ q:[{q:"Votre Force est au niveau 3. Au Garage, vous choisissez de l'augmenter. Que se passe-t-il ?",
+  o:["Vous défaussez 1 carte Activité, votre Force passe à 4 et votre Notoriété avance de 1.","Votre Force passe à 4 et votre Notoriété avance de 1, sans rien défausser.","Vous défaussez 1 carte Activité et votre Force passe à 4, sans changer votre Notoriété."],
+  w:"Le niveau 4 de la Force demande 1 carte Activité, de n'importe quel type. La Force compte dans la Notoriété comme les quatre Activités."}]},
+{id:"premier-acte",b:1,pos:1,t:"À vous de jouer : votre premier ACTE",l:"Cinq situations, saurez-vous prendre les bonnes décisions ? Le bilan vous dit quoi revoir.",lab:"ps"}
+],
+tm:{t:"L'ACTE 1, moment par moment",h:"Partie à 3 ou 4 joueurs. L'appli joue vos quatre tours, ceux des adversaires ne sont pas montrés. Ce qui vient de changer est surligné.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
+ fini:"Vos quatre Capos sont joués, l'ACTE se termine… et les Mafieux arrivent ! Ce sera l'affaire du chapitre 7. Si tout n'est pas encore clair, c'est normal : les étapes suivantes reprennent l'essentiel de ce que vous venez de voir.",
+ pas:[["1920, la mise en place","Pendant la mise en place, chacun ouvre un premier Bâtiment. Vous choisissez votre Distillerie, pour produire votre propre alcool. Elle coûte 5 $, s'installe dans le District 8 et vous donne 1 jeton Influence, ainsi que la tuile Ville qui s'y trouvait. Vous posez aussi une de vos quatre cartes, un Salon VIP, seulement pour son bonus : 1 Livre Comptable. Il vous reste 10 $ et trois cartes."],
+  ["Tour 1 · Bureau des Entreprises","Il vous faut des bars pour vendre. Vous envoyez donc un Capo discuter avec la personne du milieu. Première ligne : un niveau de plus, au choix. Vous prenez la Distillerie, qui produira 2 tonneaux au lieu d'un. Votre Notoriété passe à 6."],
+  ["Tour 1 · Deux Speakeasies","Deuxième ligne : ouvrir jusqu'à deux Bâtiments. Vous ouvrez deux Speakeasies à 3 $, les moins chers, dans les Districts 7 et 4. Pourquoi là ? Le District 7 est voisin du 8, et le District 4 est voisin des deux : vos Camions n'auront presque pas de route à faire."],
+  ["Tour 1 · Les bonus, puis la pioche","Chaque Speakeasy ouvert donne le bonus imprimé sous son emplacement : un Homme de Main gratuit pour le premier, un niveau pour le second. Vous choisissez la Flotte, et votre Notoriété passe à 7. Votre tour est fini, vous piochez une carte Soirée."],
+  ["Tour 2 · Docks","Vous avez des bars, mais rien à vendre. Aux Docks, la personne de gauche vous fait jouer une carte Distillerie et vous donne un Homme de Main gratuit. La carte « Ask your Doctor » en donne un autre, puis fait produire 2 tonneaux. Les Docks permettent aussi d'attaquer un Bateau, mais il faut un Gangster sur place : vous passez cette action. Vous piochez une carte Flotte."],
+  ["Tour 3 · Garage","Il reste à livrer. Au Garage, vous augmentez d'abord un niveau. Vous choisissez la Force, et votre Notoriété arrive sur la case 8 : elle vous donne un Gangster ! Il attend dans votre Zone VIP, qui a justement une place."],
+  ["Tour 3 · La livraison","Toujours avec la personne de gauche, vous jouez une carte Flotte. Votre Camion entre directement dans le District 8, sans dépenser de déplacement, et charge les 2 tonneaux. Il roule jusqu'au District 7, en dépose un, puis jusqu'au District 4, et dépose l'autre. Vous piochez une carte Salon VIP."],
+  ["Tour 4 · Restaurant","Le Restaurant vous oblige à défausser une carte et à choisir votre place dans l'ordre du tour. Vous sacrifiez la carte Flotte et prenez la 2e place. Cette place a un autre intérêt : protéger un Bâtiment vous coûtera 3 Influence, au lieu de 4 à la première."],
+  ["Tour 4 · La vente","Le Restaurant offre ensuite deux actions différentes. La première : jouer une carte Activité. « Piano Lounge » vous donne 1 Livre Comptable, puis vend vos 2 tonneaux. Avec une Notoriété de 8, un Speakeasy vend chaque tonneau 10 $. Vous voilà avec 24 $ !"],
+  ["Tour 4 · La protection","La seconde : jouer jusqu'à deux tuiles Ville. Celle ramassée dans le District 8 dit « Obtenir une Protection ». Vos quatre cartes posées donnent 8 Influence, et 3 suffisent pour envoyer votre Gangster garder le Speakeasy du District 7. Vous piochez une dernière carte."]]},
+cs:{
+ps:{t:"À vous de jouer : votre premier ACTE",h:"",bravo:"Cinq décisions sans faute : votre famille est entre de bonnes mains !",
+ b:{pers:["Un seul Capo par personne et par ACTE","discuter"],ordre:["Les actions se font de haut en bas","discuter"],carte:["Une carte jouée remplace l'ancienne","jouer-carte"],noto:["La Notoriété est la somme des cinq niveaux","niveaux"],cinq:["Le niveau 5 demande une carte de votre main","niveaux"]},
+ pas:[{k:"pers",q:"Vous voulez ouvrir un Speakeasy et augmenter un niveau au Bureau des Entreprises. Un adversaire discute déjà avec la personne du milieu. Que pouvez-vous faire ?",
+   o:["Discuter avec une des deux autres : vous ouvrirez votre Speakeasy, mais sans le niveau.","Discuter aussi avec la personne du milieu : chacun son tour.","Rien : ce Lieu est fermé jusqu'à la fin de l'ACTE."],
+   w:"Chaque personne ne discute qu'avec un seul Capo par ACTE. Les autres restent disponibles, et l'action encadrée du Lieu est la même pour toutes."},
+  {k:"ordre",q:"Au Garage, vous discutez avec la personne de droite. Votre Flotte est au niveau 2, et un deuxième Camion vous attend au niveau 3. Pouvez-vous livrer avec deux Camions dès ce tour-ci ?",
+   o:["Oui : vous augmentez d'abord votre Flotte, puis vous livrez avec les deux Camions.","Non : le deuxième Camion arrive au tour suivant.","Non : vous devez livrer avant d'augmenter un niveau."],
+   w:"Les actions se font de haut en bas : le niveau d'abord, la livraison ensuite. Ce que vous venez de gagner sert aussitôt."},
+  {k:"carte",q:"« Ask your Doctor » est posée sur votre Distillerie, avec 2 tonneaux dessus. Vous jouez « Luna Whiskey ». Que deviennent l'ancienne carte et ses tonneaux ?",
+   o:["L'ancienne carte est défaussée, et ses 2 tonneaux passent sur la nouvelle.","L'ancienne carte est défaussée avec ses 2 tonneaux.","L'ancienne carte revient dans votre main, et les tonneaux restent."],
+   w:"Une seule carte par Activité : la nouvelle remplace l'ancienne, qui est défaussée. Vos tonneaux, eux, sont conservés."},
+  {k:"noto",q:"Votre marqueur Notoriété est sur la case 9, mais vous avez un doute. D'après votre plateau Activités, où devrait-il être ?",
+   o:["Sur la case 10.","Sur la case 9 : tout est juste.","Sur la case 8 : la Force ne compte pas."],
+   w:"2 + 1 + 2 + 3 + 2 = 10. La Notoriété est la somme de vos quatre Activités et de votre Force : on peut donc toujours la recompter."},
+  {k:"cinq",q:"Un bonus vous offre un niveau de Flotte. Vous êtes au niveau 4, et vous n'avez plus de carte en main. Pouvez-vous passer au niveau 5 ?",
+   o:["Non : il faut défausser une carte Activité de votre main.","Oui, en défaussant la carte Flotte posée sur votre plateau.","Oui : un bonus est toujours gratuit."],
+   w:"Le niveau 5 demande de défausser une carte Activité, et une carte défaussée vient toujours de votre main."}]}},
+aide:`<h1>Aide-mémoire</h1>
+<h2>Votre tour</h2>
+<ol class="phases"><li><b>Une carte Assistant</b>, si vous voulez : prenez son bonus, puis rangez-la derrière votre écran Coffre-fort.</li>
+<li><b>Un Capo</b> sur une Personne Véreuse libre : faites ses actions, de haut en bas.</li>
+<li><b>Une carte Activité</b> piochée dans le paquet de votre choix.</li></ol>
+<h2>À ne pas oublier</h2>
+<ul class="quand"><li><b>Quand vous payez avec votre coffre :</b> sortez 2 $ pour chaque dollar à payer.</li>
+<li><b>Quand un Flic est dans le District d'un de vos Bâtiments :</b> ce Bâtiment ne compte plus et ne sert plus, sauf si un Gangster le protège.</li>
+<li><b>Quand vous finissez votre tour avec plus de quatre tuiles Ville :</b> gardez-en quatre, et reposez les autres dans l'offre.</li>
+<li><b>Quand vous augmentez un niveau :</b> avancez aussi votre Notoriété. Elle est toujours la somme de vos cinq niveaux.</li></ul>
+<h2>Une partie</h2>
+<table><thead><tr><th>ACTE</th><th>Manches</th><th>Vos Capos</th><th>À la fin</th></tr></thead><tbody>
+<tr><td>1</td><td>4</td><td>4</td><td>Phase de Lucky Luciano</td></tr><tr><td>2</td><td>3</td><td>3</td><td>Phase de Lucky Luciano</td></tr><tr><td>3</td><td>3</td><td>3</td><td>Phase de Lucky Luciano</td></tr><tr><td>4</td><td>1</td><td>1</td><td>Décompte final</td></tr></tbody></table>
+<h2>Envoyer un Capo</h2>
+<ul class="quand"><li><b>Quand une personne a déjà un Capo :</b> elle est prise jusqu'à la fin de l'ACTE. Le Restaurant, lui, n'a pas de limite.</li>
+<li><b>Quand une action est encadrée :</b> elle vaut pour toutes les personnes du Lieu. Sans cadre, elle est propre à la personne au-dessus.</li>
+<li><b>Quand une action ne vous intéresse pas :</b> vous pouvez la sauter. Seule la défausse et le changement d'ordre du Restaurant sont obligatoires.</li></ul>
+<h2>Jouer une carte Activité</h2>
+<ul class="quand"><li><b>Quand vous la posez :</b> défaussez l'ancienne carte de cette Activité, et gardez les tonneaux qui étaient dessus. Prenez le bonus, puis faites l'action.</li>
+<li><b>Quand elle est posée :</b> son Influence compte aussitôt, et tant que la carte reste là.</li>
+<li><b>L'action de chaque type :</b> Salon VIP, obtenir une Protection. Soirée, vendre des tonneaux. Distillerie, produire des tonneaux. Flotte, charger et livrer.</li></ul>
+<h2>Le prix des derniers niveaux</h2>
+<ul class="quand"><li><b>Activité, niveau 5 :</b> défaussez 1 carte Activité de votre main.</li>
+<li><b>Force, niveau 4 :</b> 1 carte. <b>Force, niveau 5 :</b> 2 cartes.</li></ul>
+<p class="muted">Cet aide-mémoire grandira avec les prochains chapitres : Bâtiments, alcool, Gangsters, Restaurant et phase de Lucky Luciano.</p>`
+};

@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 26/12/2026, 14 h 10 : rien en cours ; Paul attend de recevoir Too Many Bones, Andromeda's Edge et Speakeasy ; formes de plateau de Mage Knight, The Elder Scrolls et remerciement du lecteur d'Ark Nova abandonnés).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 31/12/2026 : Speakeasy en bêta, chapitres 1 et 2 en ligne, 3 à 8 à écrire ; Paul attend de recevoir Too Many Bones et Andromeda's Edge ; formes de plateau de Mage Knight, The Elder Scrolls et remerciement du lecteur d'Ark Nova abandonnés).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
@@ -58,6 +58,7 @@ Applis (registre : `outils/site/jeux.json`) :
 | `nemesis` | nr | `#9bd33a` vert acide | Rajdhani | FR EN | **format commun** : `outils/nemesis/` (`page.html`, `i18n/`, `contenu/<langue>/`) + `assembler.py nemesis` |
 | `spirit-island` | si | `#3fc9b0` turquoise | Alegreya | FR EN | **format commun** : `outils/spirit-island/` + `build.sh` (7 chapitres en ligne depuis le 03/12/2026) |
 | `brass-birmingham` | bb | `#e0893a` cuivre | Playfair Display | FR EN | **format commun** : `outils/brass-birmingham/` + `build.sh` (moteur repris de Spirit Island ; bêta, les 7 chapitres et l'épreuve en ligne depuis le 07/12/2026) |
+| `speakeasy` | sp | `#c4566f` bordeaux (couverture `#3a0f1c`, texte `#ecd39c`) | Limelight | FR EN | **format commun** : `outils/speakeasy/` + `build.sh` (moteur repris de Brass ; **bêta**, 2 chapitres sur 8) |
 | `twilight-struggle` | ts | `#e0574f` rouge (bleu `--bleu` en second) | Playfair Display | FR EN | **guide stratégique** (pas de tutoriel) : `outils/twilight-struggle/` (`page.html`, `contenu/<langue>.js` = `GUIDE` : `chap` d'étapes + `quiz`) + `build.sh` |
 | `pax-pamir` | pp | `#8e4fa8` violet aubergine | Cinzel | FR EN | **guide stratégique**, même gabarit que Twilight Struggle, **+ outil « Jouer avec Wakhan »** (onglet `#wakhan`, voir la fin de ce fichier) |
 | `ark-nova` | an | `#48b46a` vert émeraude (or `#e6b54a` en second) | Bitter | FR EN | **guide stratégique**, même gabarit (synthèse de six textes de joueurs) |
@@ -995,3 +996,13 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - Source unique : script `mk-volkare` de `outils/mage-knight/page.html` (`window.mkVolkare`, positions des tuiles `[a, b]` lues sur les photos, textes dans les clés `vk_*` des `i18n`, styles `.vkplan`).
   `mkVolkare.tous()` : les trois schémas sous les règles de l'étape `volkare` d'« Apprendre » (`renderCourse`). `mkVolkare.plan(kind, n)` : le schéma du scénario dans `scenBody()` du compagnon (liste des scénarios et « Rappel du scénario »).
 - **Laissé tel quel (Paul, 26/12/2026), comme l'abandon des schémas des autres formes de plateau** : Le Retour de Volkare, Éclair affiche le schéma de l'Épique (même règle « ouvert limité à 4 colonnes », page 13 non vue). L'idée générale « schémas de mise en place » reste abandonnée pour les autres jeux.
+
+## Speakeasy : tutoriel en bêta (31/12/2026)
+
+- **Plan validé par Paul le 30/12/2026** : Claude Doc « Speakeasy · plan du tutoriel » (https://claude.ai/artifact/6WzqGeJUjWFCRLSQjt4NB7), 8 chapitres, 38 étapes. En ligne : chapitres 1 « Le cadre » (4 étapes) et 2 « Votre premier ACTE » (6), FR et EN. Chapitres 3 à 8 dans `PARC.venir`.
+- **Décisions de Paul** : le solo viendra plus tard ; piste Flotte 2, 3, 3, 4, 4 (la piste imprimée l'emporte sur le livret) ; Joe Adonis +2 en défense ; pas de plafond de 24 $ sur la tuile Caisse qui paie 5 $ par niveau de Flotte (maximum 25 $, FAQ) ; pas de remerciement à DocGuillaume ; mini-extensions en une courte étape hors parcours.
+- **Sources** : livret VF, livret anglais v19c, FAQ d'avril 2026, photos du matériel (non versés au dépôt, à redemander à Paul). Textes : `outils/speakeasy/contenu/<langue>/parcours.js`.
+- **Dessins** (`page.html`) : `carte(e)` (Districts, voisinages lus sur le plateau), `activites(e)` (pistes `VAL`), `lieu(e)`, `noto()`, `mains()`, `etat()` (ce qui change est surligné). Une question se dessine par `q[].sc`. Sauvegarde `sp-tuto`, `sp-tab`, `sp-theme`.
+- **De ma part, à confirmer par Paul** : la mise en scène de l'ACTE montré, et « 1 carte Activité, 1 carte Assistant » aux cases 11, 17 et 20 de la Notoriété (lu sur les icônes).
+- **À chaque chapitre ajouté** : passer son titre de `venir` à `blocs`, mettre à jour `ui.chantier`, `beta_note` des `i18n`, le texte de `carte.json` et du catalogue, `DEFI`, l'aide-mémoire. Restent aussi : reprise, rappels, « Expliquer le jeu », lien Ludum (page produit non trouvée), fiche A5 à rediscuter, « Quoi de neuf » et « À venir » (textes à soumettre à Paul), retrait de la bêta (`BETA={sp:1}`, pastille, `beta_note`).
+- `test_accueil.py` : chaque pile est testée depuis l'accueil sans filtre (l'étagère Tutoriels a désormais une pile sur téléphone).

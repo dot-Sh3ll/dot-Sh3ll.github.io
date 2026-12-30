@@ -276,5 +276,30 @@
    "Expliquer le jeu à la table",
    "Teach the game at the table"
   ]
+ },
+ "speakeasy": {
+  "code": "sp",
+  "formulaire": "Speakeasy",
+  "couleur": "#c4566f",
+  "police": "Limelight",
+  "jeu": {
+   "fr": "Speakeasy",
+   "en": "Speakeasy"
+  },
+  "seo": {
+   "fr": [
+    "Speakeasy : apprendre les règles pas à pas",
+    "Apprenez à jouer à Speakeasy, le jeu de Vital Lacerda, avec un tutoriel interactif : un ACTE complet montré, des quiz et un aide-mémoire. Gratuit."
+   ],
+   "en": [
+    "Speakeasy: learn the rules step by step",
+    "Learn to play Speakeasy, the Vital Lacerda board game, with an interactive tutorial: a full ACT shown, quizzes and a reference sheet. Free."
+   ]
+  },
+  "og": [
+   "Speakeasy",
+   "Les règles pas à pas, aide-mémoire",
+   "Rules step by step, reference"
+  ]
  }
 }

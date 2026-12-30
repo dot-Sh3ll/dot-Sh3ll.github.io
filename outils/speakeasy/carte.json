@@ -1,0 +1,24 @@
+{
+ "dossier": "speakeasy",
+ "jeu": "sp",
+ "glyphe": "🥃",
+ "cree": "2026-12-31",
+ "nom": {
+  "fr": "Speakeasy",
+  "en": "Speakeasy"
+ },
+ "texte": {
+  "fr": "Apprenez pas à pas à bâtir votre empire clandestin sous la Prohibition : votre premier ACTE montré tour par tour, puis à vous de jouer. Les prochains chapitres arrivent.",
+  "en": "Learn step by step how to build your Prohibition empire: your first ACT shown turn by turn, then it's over to you. More chapters are on the way."
+ },
+ "genre": "tuto",
+ "nouveau_jeu": {
+  "chip": "Speakeasy",
+  "recherche": "speakeasy",
+  "accent": "#c4566f",
+  "fond": "#3a0f1c",
+  "texte": "#ecd39c",
+  "police": "Limelight",
+  "graisse": 400
+ }
+}

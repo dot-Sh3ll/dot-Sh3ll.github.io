@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="site-lang-js">(function(){try{var C="en",A=["fr", "en"],F={"fr":"./","en":"en.html"},B="en",ls=localStorage,P=Storage.prototype;if(!P.__lrmp)P.__lrmp={g:P.getItem,s:P.setItem,r:P.removeItem};if(C==="en"&&!P.__lrmp.g.call(ls,"lrmp-mig-de")){for(var i=0;i<ls.length;i++){var x=ls.key(i);if(x&&x.indexOf("de:")===0&&P.__lrmp.g.call(ls,"en:"+x.slice(3))===null)P.__lrmp.s.call(ls,"en:"+x.slice(3),P.__lrmp.g.call(ls,x))}P.__lrmp.s.call(ls,"lrmp-mig-de","1")}if(C!=="fr"){var g=P.__lrmp.g,st=P.__lrmp.s,r=P.__lrmp.r,k=function(x){x=String(x);return x==="site-lang"?x:C+":"+x};P.getItem=function(x){return g.call(this,k(x))};P.setItem=function(x,v){return st.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))}}var q=/[?&]lang=([a-z]{2})/.exec(location.search);if(q&&q[1]===C)return;var sl=ls.getItem("site-lang"),t=null;if(sl)t=sl;else if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)){var n=(navigator.language||"").slice(0,2).toLowerCase();if(n&&n!=="fr")t=n}if(t&&A.indexOf(t)<0)t=A.indexOf(B)>-1?B:null;if(t&&t!==C)location.replace(F[t]+location.hash)}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speakeasy: learn the rules step by step</title>
+<!--seo-->
+<meta name="description" content="Learn to play Speakeasy, the Vital Lacerda board game, with an interactive tutorial: a full ACT shown, quizzes and a reference sheet. Free.">
+<link rel="canonical" href="https://lessrulesmoreplay.com/speakeasy/en.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" hreflang="fr" href="https://lessrulesmoreplay.com/speakeasy/">
+<link rel="alternate" hreflang="en" href="https://lessrulesmoreplay.com/speakeasy/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lessrulesmoreplay.com/speakeasy/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Less Rules, More Play">
+<meta property="og:title" content="Speakeasy: learn the rules step by step">
+<meta property="og:description" content="Learn to play Speakeasy, the Vital Lacerda board game, with an interactive tutorial: a full ACT shown, quizzes and a reference sheet. Free.">
+<meta property="og:url" content="https://lessrulesmoreplay.com/speakeasy/en.html">
+<meta property="og:image" content="https://lessrulesmoreplay.com/img/og/speakeasy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speakeasy · Less Rules, More Play">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Speakeasy: learn the rules step by step">
+<meta name="twitter:description" content="Learn to play Speakeasy, the Vital Lacerda board game, with an interactive tutorial: a full ACT shown, quizzes and a reference sheet. Free.">
+<meta name="twitter:image" content="https://lessrulesmoreplay.com/img/og/speakeasy.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://lessrulesmoreplay.com/speakeasy/en.html#appli","name":"Speakeasy: learn the rules step by step","url":"https://lessrulesmoreplay.com/speakeasy/en.html","description":"Learn to play Speakeasy, the Vital Lacerda board game, with an interactive tutorial: a full ACT shown, quizzes and a reference sheet. Free.","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://lessrulesmoreplay.com/img/og/speakeasy.jpg","author":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"publisher":{"@type":"Person","name":"Paul Moussard","url":"https://lessrulesmoreplay.com/","sameAs":["https://ko-fi.com/paulmoussard","https://github.com/dot-Sh3ll"]},"about":{"@type":"Game","name":"Speakeasy"},"isPartOf":{"@type":"WebSite","name":"Less Rules, More Play","url":"https://lessrulesmoreplay.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Less Rules, More Play · Game aids","item":"https://lessrulesmoreplay.com/en/"},{"@type":"ListItem","position":2,"name":"Speakeasy","item":"https://lessrulesmoreplay.com/speakeasy/en.html"}]}]}</script>
+<!--/seo-->
+<!--polices:Limelight,Source Sans 3,Barlow Condensed,Caveat-->
+<link rel="stylesheet" href="../commun/polices.css">
+<link rel="preload" href="../commun/polices/limelight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/polices/caveat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--/polices-->
+<style>
+/* Speakeasy : sommaire par chapitres à gauche, colonne de lecture à droite (même plan que Brass Birmingham).
+   Couleurs : bordeaux et champagne. Papier par défaut, tapis en option. */
+:root{--couv-f:#3a0f1c;--couv-t:#ecd39c;--app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);
+  --bg:#f2efe6; --surface:#fffdf6; --sunk:#e8e2d1; --ink:#14211e; --muted:#46544f; --line:#d6cfbd;
+  --accent:#9c2f49; --accent-ink:#ffffff; --terra:#7a5716; --terra-soft:#f3e8cd;
+  --ok:#2c7a3f; --ok-soft:#e1f1e3; --bad:#b3372f; --bad-soft:#f8e1dd;
+  --adv:#5f6976;
+  --display:"Limelight",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45;
+  --accent:#e58aa0; --accent-ink:#2a0a12; --terra:#ecd39c; --terra-soft:#3a3420;
+  --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17;
+  --adv:#5f6976;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:7px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.ghost{background:transparent}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.apphead{position:sticky;top:var(--sitehead-h,0px);z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.apphead .in{max-width:var(--site-w,1080px);margin:0 auto;padding:10px var(--site-pad,20px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.apphead .title{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;margin:0}
+.apphead .lrmp-onglets{margin-left:auto;width:auto}
+.beta{display:inline-block;vertical-align:middle;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#ecd39c;color:#3a0f1c;margin-left:6px}
+.betanote:empty{display:none}.betanote{font-size:13px;line-height:1.4;color:var(--muted);border-left:3px solid var(--terra);padding:4px 8px;margin:8px 6px 0}
+.themebtn{border-radius:999px;width:36px;height:36px;padding:0;display:grid;place-items:center}
+@media (max-width:640px){.apphead .title{font-size:19px}.apphead .in{gap:8px;padding-top:8px;padding-bottom:8px}.themebtn{margin-left:auto;width:32px;height:32px}.apphead .lrmp-onglets{order:3;margin-left:0;width:100%}}
+.tab{display:none}.tab.on{display:block}
+.learn{max-width:var(--site-w,1080px);margin:0 auto;padding:0 var(--site-pad,20px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+nav.toc{position:sticky;top:calc(var(--sitehead-h,0px) + 64px);align-self:start;max-height:calc(100vh - var(--sitehead-h,0px) - 76px);overflow:auto;padding:22px 4px 20px 0}
+.toc .brand{font-family:var(--display);font-size:20px;font-weight:400;margin:0 6px 2px}
+.toc .brand small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.bar{height:6px;background:var(--sunk);border-radius:3px;margin:12px 6px 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.barlabel{font-size:13px;color:var(--muted);margin:0 6px 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--sunk)}
+.toc a.on{background:var(--accent);color:var(--accent-ink)}
+.toc a .n{font-variant-numeric:tabular-nums;font-size:12px;width:18px;color:var(--muted);flex:none}
+.toc a.on .n{color:inherit}
+.toc a .tick{margin-left:auto;font-size:12px;font-weight:700;color:var(--ok)}
+.toc a.on .tick{color:inherit}
+.toc .part{margin:6px 0 2px}.toc .part button,.toc .part .venir{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px;font:inherit;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);font-weight:700;cursor:pointer}
+.toc .part .venir{cursor:default;color:var(--muted);font-weight:600}
+.toc .part button:hover{background:var(--sunk)}.toc .part button[aria-expanded="true"]{color:var(--ink)}.toc .part .pn{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.toc .part .pn.ok{color:var(--ok);font-weight:700;font-size:14px}
+.tocbtn{display:none;width:100%;margin:10px 0 0}
+@media (max-width:860px){.learn{grid-template-columns:1fr}nav.toc{position:static;max-height:none;padding:16px 0 0}.toc ol{display:none}.toc.open ol{display:flex}.toc:not(.open) #lrmp-achat{display:none}.tocbtn{display:block}}
+main.read{padding:26px 0 90px;min-width:0}
+.readcol{min-width:0}
+.lrmp-rech-q .toc #toclist,.lrmp-rech-q .toc .tocbtn,.lrmp-rech-q .toc #lrmp-achat{display:none}
+#lrmp-achat{padding:0 4px 10px}#lrmp-achat:empty{display:none}#lrmp-achat a{display:inline;padding:0;margin:0;background:none;border:0;border-radius:0}
+.lrmp-rech-r #read{display:none}
+@media (max-width:860px){nav #lrmp-rech .lrmp-rech-bilan,nav #lrmp-rech .lrmp-rech-chaps{display:none}}
+section.ch{max-width:760px}
+.eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:23px;margin:34px 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 4px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:5px}
+.pos{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}.pos b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;margin-right:6px}
+ol.rules{list-style:none;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:8px}
+ol.rules>li{counter-increment:r;position:relative;padding:10px 14px 10px 50px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:0}
+ol.rules>li::before{content:counter(r);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sunk);color:var(--terra);font-weight:700;font-size:14px;display:grid;place-items:center}
+.reflexe{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.45}
+.reflexe>b{display:block;color:var(--ok);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.reflexe ul{margin:0;padding-left:1.15em}.reflexe li{margin:4px 0}.reflexe span{display:block}
+details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}
+.fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
+.mj-rap{display:block;font-weight:400;font-size:14.5px;margin-bottom:4px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 6px 6px 0}
+.leg{font-size:14.5px;color:var(--ink);margin:2px 0 12px}.cle{font-size:12.5px;font-style:italic;color:var(--muted);line-height:1.45;margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line)}
+.rappel{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;background:var(--surface)}.rappel-t{margin:0;font-weight:700}.rappel-p{margin:2px 0 8px;font-size:13.5px;color:var(--muted)}.rap-rev{margin-top:8px}.defi-b{display:flex;flex-wrap:wrap;gap:6px}.defi-b button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
+.defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
+.pause{color:var(--muted);font-size:14.5px;margin:18px 0 0}
+.chantier{font-size:14.5px;color:var(--muted);border-left:4px solid var(--line);padding:6px 12px;margin:18px 0 0}
+.lab{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:9px;padding:16px 18px;margin:20px 0}
+.lab>h3:first-child{margin-top:0;font-family:var(--display);font-weight:400;font-size:21px}
+.lab .hint{font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.choix button{text-align:left}@media(max-width:640px){.row.choix{flex-direction:column;align-items:stretch}}
+.out{margin-top:12px;padding:10px 12px;background:var(--sunk);border-radius:7px;min-height:22px}
+.out.ok{background:var(--ok-soft)}.out.bad{background:var(--bad-soft)}
+.sc .out.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink))}.sc .out.bad{color:color-mix(in srgb,var(--bad) 78%,var(--ink))}
+ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}ul.bilan li{margin:0;padding:6px 10px;border-radius:7px;background:var(--sunk)}ul.bilan li.ok{background:var(--ok-soft)}ul.bilan li.ko{background:var(--bad-soft)}ul.bilan li .revoir{margin-left:8px}
+.small{font-size:14px}.muted{color:var(--muted)}
+/* Manhattan, dessin simplifié */
+.d-c{fill:var(--sunk);stroke:var(--line);stroke-width:1.5}.d-c.dt{fill:color-mix(in srgb,#c79a3d 16%,var(--sunk))}.d-c.ut{fill:color-mix(in srgb,#b5613a 16%,var(--sunk))}.d-c.hl{stroke:var(--terra);stroke-width:3.5}
+.d-p{fill:color-mix(in srgb,#3f8a4d 30%,var(--sunk));stroke:var(--line)}.d-n{font-size:17px;font-weight:700;fill:var(--ink)}.d-z{font-size:17px;font-weight:700;fill:var(--muted);text-anchor:middle}
+.d-e{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}.d-l{font-size:15px;font-weight:700;text-anchor:middle}.d-t{fill:#a5682e;stroke:#fff;stroke-width:1.2}.d-g{fill:#2c7a3f;stroke:#fff;stroke-width:1.2}.d-gt{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
+.d-k{fill:#ecd39c;stroke:#3a0f1c;stroke-width:1}.d-kt{font-size:11px;font-weight:700;fill:#3a0f1c;text-anchor:middle}
+/* plateau Activités : cinq pistes de niveau */
+.oa{display:grid;grid-template-columns:auto repeat(5,minmax(26px,38px)) minmax(0,1fr);gap:5px 6px;align-items:center;font-size:14px}
+.oa .t{font-weight:700;padding-right:6px}.oa .h{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.2}.oa .h.g{text-align:left}
+.oa .c{height:28px;border-radius:5px;border:1px solid var(--line);background:var(--sunk);display:grid;place-items:center;font-variant-numeric:tabular-nums}.oa .c.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.oa .k{font-size:12.5px;line-height:1.25;color:var(--muted);padding-left:6px}.oa .k b{color:var(--ink)}
+@media(max-width:560px){.oa{grid-template-columns:auto repeat(5,minmax(24px,38px));gap:4px 5px}.oa .h.kh{display:none}.oa .k{grid-column:1/-1;padding:0 0 5px}.oa .k br{display:none}.oa .k.v{display:none}}
+/* un Lieu : ses Personnes Véreuses et leurs actions */
+.li{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14.5px;line-height:1.35;max-width:460px;margin:0 auto}.li>*{padding:8px 10px;border-radius:7px;text-align:center}.li .n{grid-column:1/-1;font-weight:700;padding:0}.li .p{background:var(--terra-soft);font-weight:700}.li .b{grid-column:1/-1;border:2px solid var(--accent)}.li .a{background:var(--sunk)}
+/* piste de Notoriété */
+.no{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:5px;font-size:12px;line-height:1.25}.no>div{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--sunk);min-height:46px}.no b{display:block;font-size:15px}.no .px{border-color:var(--accent);border-width:2px}.no .on{outline:3px solid var(--terra)}
+/* cartes en main */
+.ca{border:1px solid var(--line);border-top:8px solid var(--muted);border-radius:8px;background:var(--surface);padding:6px 9px;font-size:13.5px;line-height:1.3;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ca.vip{border-top-color:#a3203c}.ca.soi{border-top-color:#4a3a8c}.ca.dis{border-top-color:#b8501c}.ca.flo{border-top-color:#23703a}
+.ca small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.ca b{font-weight:700}.ca.act{outline:3px solid var(--terra);outline-offset:1px}.ca.x{opacity:.7;border-style:dashed}
+.cas-t{margin:10px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0 10px}
+.etat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}.etat span{background:var(--sunk);border-radius:999px;padding:2px 10px}.etat b{font-weight:700}.etat .ch{background:var(--terra);color:var(--bg)}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:9px;padding:13px 15px}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;padding:8px 12px}
+.opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.why{margin-top:9px;font-size:15.5px;padding:8px 11px;border-radius:7px;background:var(--sunk)}
+.q:has(.opts button.wrong) .why{color:color-mix(in srgb,var(--bad) 78%,var(--ink));background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 7px 7px 0}
+.q:has(.opts button.right) .why{color:color-mix(in srgb,var(--ok) 78%,var(--ink));background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 7px 7px 0}
+.done-banner{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.page{max-width:var(--site-w,1080px);margin:0 auto;padding:22px var(--site-pad,20px) 90px}
+.page>*{max-width:760px}
+ul.quand{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.quand>li{margin:0;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:0 8px 8px 0}
+ol.phases{list-style:none;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:6px}
+ol.phases>li{counter-increment:p;margin:0;padding:8px 12px 8px 46px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ol.phases>li::before{content:counter(p);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:0 0 12px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}
+@media print{.apphead,nav.toc,.pager{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/*tapis*/body.livre :is(.q,.rappel,.lab){--bg:#0d2420; --surface:#173831; --sunk:#0a1c19; --ink:#f2efe6; --muted:#b7c5be; --line:#2f4d45; --accent:#e58aa0; --accent-ink:#2a0a12; --terra:#ecd39c; --terra-soft:#3a3420; --ok:#6fcf8a; --ok-soft:#16301d; --bad:#f08a80; --bad-soft:#3b1a17; --adv:#5f6976; --app-accent:var(--accent);--app-accent-ink:var(--accent-ink);--app-piste:var(--sunk);--app-onglet:var(--muted);background:var(--surface);color:var(--ink);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.13)}
+body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;box-shadow:none}/*/tapis*/
+</style>
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=858521e0">
+<link rel="stylesheet" href="../commun/composants.css?v=42a6380e">
+<!--/commun-->
+<!--pwa-->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png">
+<meta name="theme-color" content="#0d0f16">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Less Rules">
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
+<script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!--/pwa-->
+</head>
+<body class="livre">
+<header class="sitehead">
+<div class="sh-in">
+<a class="sh-brand" href="../" aria-label="Back to the game aids home page"><img class="sh-logo" src="../img/logo/logo-barre.svg" alt="" width="89" height="62"></a>
+<div class="sh-act">
+<div class="sh-lang" role="group" aria-label="Langue / Language"><a href="./?lang=fr" hreflang="fr" lang="fr" aria-label="Passer en français" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a><span aria-current="true">EN</span></div>
+<span class="sh-sep" aria-hidden="true"></span>
+<a class="sh-kofi" href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><g transform="translate(-0.5 2)"><path d="M12.5 2.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3M17.5 1.8c-1.5 1.4-1.5 2.9 0 4.3s1.5 2.9 0 4.3" fill="none" stroke="#f3ead8" stroke-width="1.7" stroke-linecap="round" opacity=".7"/><path d="M24.6 17.2h1.6a3.4 3.4 0 0 1 0 6.8h-2.4" fill="none" stroke="#FFBE04" stroke-width="2.6" stroke-linecap="round"/><path d="M5.5 15.5h20v4.2c0 4.9-4 8.8-8.8 8.8h-2.4c-4.9 0-8.8-3.9-8.8-8.8z" fill="#FFBE04"/><ellipse cx="15.5" cy="15.5" rx="10" ry="2.6" fill="#ffd65a"/><ellipse cx="15.5" cy="15.6" rx="8.2" ry="1.7" fill="#5b3318"/><path d="M13.4 15.2c.7-.6 1.6.1 2.1.6.5-.5 1.4-1.2 2.1-.6.6.6-.5 1.4-2.1 1.9-1.6-.5-2.7-1.3-2.1-1.9z" fill="#e8c49a"/><path d="M8.6 19.5v.8c0 2.8 1.6 5.1 3.9 6.1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></g></svg><span class="sh-kofi-t">Buy me a coffee</span></a>
+</div>
+</div>
+</header><!--/sitehead-->
+<script id="theme-libelle">/* bouton de thème des applis converties : le mode en cours écrit en toutes lettres (demande de Paul, 11/12/2026) */
+(function(){var d=document.documentElement,fr=(d.lang||'fr').slice(0,2)==='fr',sonde;
+function lum(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 1;var v=m.slice(0,3).map(function(x){x=x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function maj(){if(!document.body||!document.body.classList.contains('livre'))return;var b=document.querySelector('.apphead #theme,.apphead #lrmp-theme');
+if(!sonde){sonde=document.createElement('i');sonde.style.cssText='position:absolute;width:0;height:0;overflow:hidden;background:var(--bg)';document.body.appendChild(sonde)}
+var s=lum(getComputedStyle(sonde).backgroundColor)<.25;d.classList.toggle('lrmp-fond-sombre',s);if(!b)return;var t=s?(fr?'Sombre':'Dark'):(fr?'Clair':'Light'),l=b.querySelector('.th-l');
+if(!l){l=document.createElement('span');l.className='th-l';b.appendChild(l)}if(l.textContent!==t)l.textContent=t;b.classList.add('a-libelle')}
+try{new MutationObserver(maj).observe(d,{attributes:true,attributeFilter:['data-theme','class']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',maj)}catch(e){}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#theme,#lrmp-theme'))setTimeout(maj,0)},true);
+document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})();</script>
+<header class="apphead"><div class="in">
+<span class="lrmp-genre">Tutorial</span>
+  <p class="title">Speakeasy <span class="beta">Beta</span></p>
+  <div class="lrmp-onglets" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
+    <button type="button" role="tab" data-tab="aide" aria-selected="false">Reference</button>
+  </div>
+  <button type="button" class="themebtn ghost" id="theme" aria-label="Change theme">◐</button>
+</div></header>
+
+<div class="tab on" id="tab-learn"><div class="learn">
+  <nav class="toc" id="toc" aria-label="Tutorial contents">
+    <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p>
+    <p class="betanote">Beta: two of the eight chapters are written, more is on the way.</p>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="barlabel" id="barlabel"></p>
+    <p class="lrmp-elan" id="lrmp-elan"></p>
+    <script>/* Phrase d'encouragement sous la barre de progression d'« Apprendre » (textes de Paul, 02/12/2026).
+   lrmpElan(chapitres terminés, nombre de chapitres) ; '' une fois tout terminé (l'encart de soutien prend la place). */
+function lrmpElan(ch,nb){
+  var en=(document.documentElement.lang||'fr').slice(0,2)==='en',r=nb-ch;
+  var T=en?{z:'Off you go with the first chapter!',c1:'Well done, that is a good start!',c2:'You are finding your rhythm!',c3:'Three chapters already! You are making good progress!',
+    m:'Halfway there!',pm:'More than halfway there!',x:'Nothing can stop you!',r2:'Only two chapters left!',r1:'Almost there: one last chapter!'}
+   :{z:'C’est parti pour le premier chapitre !',c1:'Bravo, c’est un bon début !',c2:'Vous prenez le rythme !',c3:'Trois chapitres déjà ! Vous avancez bien !',
+    m:'La moitié est faite !',pm:'Plus de la moitié est faite !',x:'Rien ne vous arrête !',r2:'Plus que deux chapitres !',r1:'Vous y êtes presque : un dernier chapitre !'};
+  if(r<=0)return '';
+  if(ch<=0)return T.z;
+  if(r===1)return T.r1;
+  if(r===2)return T.r2;
+  if(ch===1)return T.c1;
+  if(ch===2)return T.c2;
+  if(ch===3)return T.c3;
+  if(ch*2===nb)return T.m;
+  if(ch===Math.ceil(nb/2))return T.pm;
+  return T.x;
+}</script>
+    <div id="lrmp-fin" data-lrmp-soutien="fin" hidden></div>
+    <div id="rech"></div>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false">Show the contents</button>
+    <ol id="toclist"></ol>
+    <div id="lrmp-achat" data-lrmp-soutien="ligne-achat"></div>
+  </nav>
+  <div class="readcol"><div id="rech-zone"></div><main class="read" id="read"></main></div>
+</div></div>
+<div class="tab" id="tab-aide"><div class="page" id="aide"></div></div>
+
+<script>
+(function(){
+"use strict";
+/* Speakeasy, English content. Rule sources: English rulebook v19c, April 2026 FAQ, French rulebook, and the components (Paul's photos). Same structure as fr/parcours.js.
+   The right answer always comes first; the engine changes the order. */
+const PARC={
+blocs:["The setting","Your first ACT"],
+venir:["Your buildings","The booze","Your crew","The Restaurant and the Park","The Lucky Luciano phase","The end of the game"],
+pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level"],
+ui:{
+ retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",retPasser:"Skip",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read.",rapRev:"Review “{t}”",
+ pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
+ etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
+ chantier:"More is coming: chapters 3 to 8 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
+ pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
+ assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
+ court:"Summary: {n} of {t} without a mistake. You need {m} to finish the step: review the lines marked ✗, then start again.",
+ defiT:"Already know this?",defiP:"Try “{t}”. Succeed on the first try and the whole chapter counts as finished.",defiB:"Try it",
+ connuT:"Chapter counted as known. Its good habits, all the same:",
+ pause:"End of the chapter “{b}”: a good place to stop. A night's rest helps you remember what you learned today.",
+ theme:{dark:"Theme: dark",light:"Theme: light"}},
+tb:{
+ dol:"${n}",
+ camion:"Truck",mainT:"Your hand",bonus:"Benefit:",action:"Action:",influ:"Leverage",jouee:"Played this turn",piochee:"Drawn at the end of the turn",defaussee:"Discarded",occupe:"An opponent's Capo",
+ cartAlt:"The districts of Manhattan and their building spaces",
+ cartLeg:{base:"Manhattan, drawn simply. Each number is a district.",vide:"Dashed: empty building space.",S:"S: Speakeasy.",D:"D: Stills.",N:"N: Nightclub.",C:"C: Casino.",v:"Burgundy or pink: yours.",a:"Grey: an opponent's.",t:"Brown circle: barrel.",g:"Green circle G: Family Member protecting the building.",hl:"Thick frame: the district we're talking about."},
+ act:{niv:"Level",posee:"Card in play",aucune:"none",vip:"VIP Room",soi:"Party",dis:"Stills",flo:"Fleet",for:"Strength",
+  dit:["Family Members in the VIP area","barrels sold","barrels produced","Truck range","attack strength"],
+  leg:"Filled space: your current level. The number in the space: what that level lets you do."},
+ lieuLeg:"At the top, the Persons of Interest. In a box: the location's action, for any of them. Without a box: the action of the person above it.",
+ lieux:{gar:["Garage",["Person on the left","Person on the right"],"Increase a level by 1",["Play a Fleet card, with +2 range","Pick up and deliver barrels"],1],
+  ent:["Contractor Office",["Person on the left","Person in the middle","Person on the right"],"Up to 2 times: open a Speakeasy or the Stills, or take over a Mobster Speakeasy",["Gain a Book","Increase a level by 1","Gain a Helper card"],0]},
+ noto:{px:{5:"Speakeasy $10, Nightclub or Casino $15",12:"Speakeasy $15, Nightclub or Casino $20",19:"Speakeasy $20, Nightclub or Casino $25"},
+  b:{8:"1 Family Member",10:"Book goal",11:"1 Operations card, 1 Helper card",14:"1 Family Member",15:"Book goal",17:"1 Operations card, 1 Helper card",18:"$15 to your safe",20:"1 Operations card, 1 Helper card",22:"Book goal",25:"$20 cash"},
+  leg:"The Infamy track. Thick frame: from this space on, each barrel you sell is worth this price. On the others, the benefit you gain when you reach them."},
+ et:{cash:"Cash:",cof:"Safe:",not:"Infamy:",hom:"Goons:",gan:"Family Members in the VIP area:",liv:"Books:",inf:"Leverage from cards:",jet:"Leverage token:",fut:"Barrels at the Stills:"},
+ cartes:{livre:["vip","VIP Room","1 Book","get Protection",2],vip1:["vip","VIP Room","VIP Room level +1","get Protection",1],
+  piano:["soi","Party “Piano Lounge”","1 Book","sell barrels",2],mars:["soi","Party “March 20 Jazz”","1 Family Member","sell barrels",1],
+  doc:["dis","Stills “Ask your Doctor”","1 free Goon","produce barrels",2],luna:["dis","Stills “Luna Whiskey”","1 Family Member or 1 Helper card","produce barrels",1],
+  flo2:["flo","Fleet","none","pick up and deliver, with +2 range",2],flo1:["flo","Fleet","1 Helper card","pick up and deliver",1]}},
+hp:[],
+e:[
+{id:"but",b:0,pos:0,t:"Become the richest in Manhattan",l:"New York, 1920. Prohibition has just outlawed alcohol… and you fully intend to make a living from it! You run a crime family, you open secret bars, the Speakeasies, and you keep them supplied.",
+ r:["<b>The most money wins.</b> There are no victory points here: at the end of the game you count your money, and the richest player wins.",
+    "<b>Booze keeps you going day to day.</b> You produce barrels, your Trucks deliver them, your bars sell them. That money mostly helps you grow.",
+    "<b>Controlling Manhattan and cooking the Books fill your safe.</b> Lucky Luciano, the boss, pays those who control the city. You'll see how in chapter 7, and the Books in chapter 6.",
+    "<b>The game runs from 1920 to 1933</b>: a setup round, then four ACTS of 4, 3, 3 and 1 rounds, then a final scoring. In each round, everyone takes a single turn. So you only have eleven turns in the whole game. Every one counts!",
+    "<b>ACTS 1 to 3 end badly.</b> Mobsters from outside attack your bars, then Cops go on patrol. Don't worry, you'll learn how to protect yourself in chapter 5."],
+ q:[{q:"End of the game. You have $40 in front of you and $150 in your safe. An opponent has $90 in front of her and $80 in her safe. There is nothing else to count. Who wins?",
+  o:["You: cash and safe are added together, at full value.","Your opponent: only the money in front of you counts.","Your opponent: money in the safe only counts for half."],
+  w:"Your score adds your cash and the money in your safe. You have $190, your opponent $170."}]},
+{id:"argent",b:0,pos:0,t:"Your cash and your safe",l:"Your money is kept in two places. It's worth the same at the end of the game, but not when it comes to paying.",
+ r:["<b>Cash</b> is the money in front of you, visible to all. You start with $15. When you sell booze, the money arrives here.",
+    "<b>The safe</b> is the money hidden behind your Safe screen. You start with $30. Lucky Luciano and your Books pay straight into it.",
+    "<b>You may spend both at any time</b>, but the money in your safe is dirty: it has to be laundered. To pay $1, you take $2 out of your safe.",
+    "<b>So the safe is a good cushion</b> for the end of the game, and a fallback when you're a few dollars short."],
+ p:[["Paying $1 with $1 from the safe","To pay $1 from your safe, take out $2."]],
+ q:[{q:"You want to open a building that costs $12. You have $9 in cash and $30 in your safe. How do you pay if you give all your cash?",
+  o:["$9 in cash and $6 from the safe.","$9 in cash and $3 from the safe.","You can't: a payment has to come from one place."],
+  w:"You're $3 short. From the safe, each dollar you pay costs you 2, so you take out 6."}]},
+{id:"manhattan",b:0,pos:0,t:"Manhattan",l:"The main board is the city you're about to share. Let's look at what's on it.",
+ r:["<b>Three Zones and sixteen districts.</b> Downtown on the left and Midtown in the middle have six districts each. Uptown on the right has four, which are larger. Central Park splits Uptown in two.",
+    "<b>Building spaces.</b> There are two in each district, and three in the Uptown ones. That's where you'll open your bars. At the start, a City tile waits on each of them: it's yours if you move in.",
+    "<b>Mobster Speakeasies.</b> Some districts are already taken. To move in there, you'll need to match their strength… or rather, beat it. You'll see how in chapter 3.",
+    "<b>Cops.</b> Four of them are on duty from the start. An unprotected building is useless while a Cop is in its district. More on this in chapter 3.",
+    "<b>Ports, all around.</b> Rum-runner Ships are docked there, and their booze is for sale, or for stealing! That's for chapters 4 and 5.",
+    "<b>At the top, the eight locations.</b> Docks, City Hall, Restaurant, Commission, Contractor Office, City Planning Office, Garage and Park. That's where you'll act on every turn."],
+ fig:"manhattan",figL:"The number of spaces drawn is for a game with 3 or 4 players.",
+ ref:["With 2 players, you use the other side of the board: Uptown districts only have two spaces, and five districts are blocked. Nobody builds there, but Trucks can drive through."],
+ q:[{q:"An opponent already has a Speakeasy in district 8. Can you open your Stills in that same district?",
+  sc:{z:1,v:["carte"],B:{8:[["S","a",0,0],0]},hl:[8]},
+  o:["Yes: one of the two spaces is still empty.","No: the district is theirs.","Yes, but you have to attack it first."],
+  w:"A district doesn't belong to whoever gets there first. As long as a building space is empty, any player may move in."}]},
+{id:"activites",b:0,pos:0,t:"Your Operations board",l:"In front of you, your Operations board says what your family is capable of. It has four Operations, plus your Strength, and they all start at level 1.",
+ r:["<b>VIP Room</b>: how many Family Members you can keep in your VIP area, ready to be sent out.",
+    "<b>Party</b>: how many barrels you can sell at once.",
+    "<b>Stills</b>: how many barrels you produce at once, as long as you have a Stills in the city.",
+    "<b>Fleet</b>: the range of your Trucks, that is, how many districts they can drive through. From level 3 on, you have a second Truck.",
+    "<b>Strength</b>: your power when you attack, or when you're attacked.",
+    "<b>The rest of the board stores your pieces</b>: your four Capos (your lieutenants, one per turn), your buildings with their cost, your Goons, your Books and up to four City tiles."],
+ fig:"act0",figL:"Your board at the start. Above each Operation there is room for a card, which you'll see in chapter 2.",
+ q:[{q:"Your Stills marker is at level 3. How many barrels do you produce at once?",
+  sc:{v:["act"],nv:[1,1,3,1,1]},
+  o:["2: you read the number printed below the marker.","3: the same as the level.","3, one of which you have to pay for."],
+  w:"The level and its value are two different things. At level 3, the Stills track shows 2 barrels, the same as at level 2."}]},
+{id:"acte-montre",b:1,pos:1,t:"A full ACT shown",l:"Before going into detail, watch your four turns of ACT 1 unfold. Don't try to remember everything: each moment will come back later, here or in a coming chapter.",lab:"tm"},
+{id:"tour",b:1,pos:2,t:"The three parts of a turn",l:"A turn of Speakeasy is short: you send a man, you act, you draw. The spice is all in choosing where!",
+ r:["<b>1. A Helper card, if you like.</b> If you have any in front of you, you may gain the benefit of one of them. It then goes behind your Safe screen and can't be used again. It may still earn you money at the end of the game, as you'll see in chapter 8.",
+    "<b>2. A Capo, always.</b> Place one of your Capos on an available Person of Interest, in one of the eight locations, and perform that person's actions.",
+    "<b>3. An Operations card.</b> Draw the top card of one of the four decks, your choice. The decks are face up, so you know what you're taking. There is no hand limit.",
+    "<b>The ACT goes on as long as you have Capos.</b> You play four in ACT 1, three in ACTS 2 and 3, and only one in ACT 4."],
+ ref:["Your Capos come back at the start of the next ACT, minus those removed from the game: one before ACT 2, two before ACT 4."],
+ q:[{q:"It's your turn. You have two Helper cards in front of you, and both of their benefits would be useful. What can you do?",
+  o:["Use only one of them, then send your Capo.","Use both of them, then send your Capo.","Use one before your Capo and the other one after."],
+  w:"One Helper card per turn, at the start of the turn, before you send your Capo. The other one will wait for the next turn."}]},
+{id:"discuter",b:1,pos:3,t:"Talking with a Person of Interest",l:"Politicians, contractors, mechanics: everybody has something to sell you. Sending a Capo means doing everything offered by the person he meets.",
+ r:["<b>Only one Capo per person and per ACT.</b> The spot is taken until the end of the ACT, whether by you or by another player.",
+    "<b>You may come back to the same location</b> as long as another person is available there.",
+    "<b>The action in a box belongs to the location</b>: you perform it whichever person you talk with. Actions without a box belong to the person above them.",
+    "<b>Actions are performed from top to bottom.</b> So what you gain at the top is already useful for the row below. Within a row, you choose the order.",
+    "<b>You may skip actions you don't want.</b>",
+    "<b>The Restaurant is an exception, twice over.</b> It takes any number of Capos, and its first action is mandatory: discard a card and change the turn order. It has its own chapter, chapter 6."],
+ fig:"lieu",figL:"An example: the Garage. On the left or on the right, you increase a level first.",
+ q:[{q:"On your last turn, your Capo talked with the person on the left at the Docks. The other person at the Docks is available. Can you send a new Capo there this turn?",
+  o:["Yes: it's a different person.","No: only one Capo per player in each location.","No, unless you take your first Capo back."],
+  w:"The limit is one Capo per person, not per location. You may have several Capos in the same location, with different people."}]},
+{id:"jouer-carte",b:1,pos:4,t:"Playing an Operations card",l:"Your cards are your family's engine. Each one gives you a benefit, then an action, and it keeps helping you once it's in play.",
+ r:["<b>When do you play a card?</b> When an action lets you, such as at the Docks (a Stills card) or at the Garage (a Fleet card). Drawing it isn't enough.",
+    "<b>First, replace.</b> The card goes above its Operation. If there was already one there, the old one is discarded. Barrels sitting on an old Stills card move to the new one.",
+    "<b>Then the benefit</b>, top left, above the dashed line.",
+    "<b>Then the action</b>, below the dashed line. It depends on the type of card: get Protection (VIP Room), sell barrels (Party), produce barrels (Stills), pick up and deliver (Fleet).",
+    "<b>Finally, the Leverage stays.</b> It's the number in the top right corner. As long as the card is in play, it counts. Leverage is used to send your Family Members to protect your buildings, and it isn't spent: it will all be there for your next Protection."],
+ p:[["Waiting until the next turn to count a card's Leverage","A card's Leverage counts as soon as the card is in play."]],
+ ref:["When a rule asks you to discard an Operations card, it always comes from your hand, never from your board."],
+ q:[{q:"Sending a Family Member to protect a building costs you 4 Leverage. Your cards in play give 2, and you have a Family Member in your VIP area. You play the VIP Room card below. Can you send your Family Member with its action?",
+  sc:{v:["act","main"],nv:[1,1,1,1,1],cj:{dis:"doc"},main:["livre"]},
+  o:["Yes: the card is in play before its action, so you have 4 Leverage.","No: its Leverage only counts from your next turn.","No: a VIP Room card's Leverage can't be used for its own action."],
+  w:"You place the card, gain the benefit, then perform the action. By then, its 2 Leverage already count."}]},
+{id:"niveaux",b:1,pos:5,t:"Going up a level",l:"Several people and many benefits say “+1 level”. That's how your family grows, and how your name starts getting around.",
+ r:["<b>Move the marker one space</b>, on the Operation shown or on one of your choice. Strength is one of the choices when the action says “an Operations or Strength level”.",
+    "<b>Your Infamy moves by the same amount</b>, right away. It always equals the sum of your five levels, so 5 at the start.",
+    "<b>Infamy sets the price of your barrels</b>, and several of its spaces give a benefit when you reach them, such as a Family Member on space 8.",
+    "<b>The last levels cost cards.</b> Level 5 of an Operation requires you to discard 1 Operations card. For Strength, it's 1 card for level 4, and 2 cards for level 5.",
+    "<b>Some cards offer one more level</b> in exchange for a discarded card. Any type will do."],
+ fig:"noto",
+ p:[["Forgetting to move your Infamy","Infamy is always the sum of your five levels: recount it when in doubt."]],
+ q:[{q:"Your Strength is at level 3. At the Garage, you choose to increase it. What happens?",
+  o:["You discard 1 Operations card, your Strength goes up to 4 and your Infamy moves by 1.","Your Strength goes up to 4 and your Infamy moves by 1, without discarding anything.","You discard 1 Operations card and your Strength goes up to 4, with no change to your Infamy."],
+  w:"Strength level 4 requires 1 Operations card, of any type. Strength counts towards Infamy just like the four Operations."}]},
+{id:"premier-acte",b:1,pos:1,t:"Over to you: your first ACT",l:"Five situations: can you make the right decisions? The summary tells you what to review.",lab:"ps"}
+],
+tm:{t:"ACT 1, moment by moment",h:"A game with 3 or 4 players. The app plays your four turns, your opponents' turns aren't shown. What has just changed is highlighted.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
+ fini:"Your four Capos have been played, the ACT ends… and here come the Mobsters! That's for chapter 7. If it isn't all clear yet, that's normal: the next steps go over the main points of what you've just seen.",
+ pas:[["1920, the setup round","During setup, everyone opens a first building. You choose your Stills, to make your own booze. It costs $5, goes in district 8 and gives you 1 Leverage token, along with the City tile that was there. You also place one of your four cards, a VIP Room, only for its benefit: 1 Book. You're left with $10 and three cards."],
+  ["Turn 1 · Contractor Office","You need bars to sell in. So you send a Capo to talk with the person in the middle. First row: one more level, your choice. You pick the Stills, which will produce 2 barrels instead of one. Your Infamy goes up to 6."],
+  ["Turn 1 · Two Speakeasies","Second row: open up to two buildings. You open two $3 Speakeasies, the cheapest ones, in districts 7 and 4. Why there? District 7 is next to district 8, and district 4 is next to both: your Trucks will have hardly any driving to do."],
+  ["Turn 1 · The benefits, then a card","Each Speakeasy you open gives the benefit printed below its space: a free Goon for the first one, a level for the second. You choose the Fleet, and your Infamy goes up to 7. Your turn is over, you draw a Party card."],
+  ["Turn 2 · Docks","You have bars, but nothing to sell. At the Docks, the person on the left lets you play a Stills card and gives you a free Goon. The “Ask your Doctor” card gives you another one, then produces 2 barrels. The Docks also let you attack a Ship, but you need a Family Member there: you skip that action. You draw a Fleet card."],
+  ["Turn 3 · Garage","Now for the delivery. At the Garage, you first increase a level. You choose Strength, and your Infamy reaches space 8: it gives you a Family Member! They wait in your VIP area, which has just enough room."],
+  ["Turn 3 · The delivery","Still with the person on the left, you play a Fleet card. Your Truck enters directly in district 8, without spending any movement, and loads the 2 barrels. It drives to district 7, drops one off, then to district 4, and drops off the other. You draw a VIP Room card."],
+  ["Turn 4 · Restaurant","The Restaurant makes you discard a card and choose your place in the turn order. You give up the Fleet card and take 2nd place. That place has another advantage: protecting a building will cost you 3 Leverage, instead of 4 in first place."],
+  ["Turn 4 · The sale","The Restaurant then offers two different actions. The first one: play an Operations card. “Piano Lounge” gives you 1 Book, then sells your 2 barrels. With an Infamy of 8, a Speakeasy sells each barrel for $10. You now have $24!"],
+  ["Turn 4 · The protection","The second one: play up to two City tiles. The one you picked up in district 8 says “Get Protection”. Your four cards in play give 8 Leverage, and 3 are enough to send your Family Member to guard the Speakeasy in district 7. You draw one last card."]]},
+cs:{
+ps:{t:"Over to you: your first ACT",h:"",bravo:"Five decisions without a mistake: your family is in good hands!",
+ b:{pers:["Only one Capo per person and per ACT","discuter"],ordre:["Actions are performed from top to bottom","discuter"],carte:["A card you play replaces the old one","jouer-carte"],noto:["Infamy is the sum of the five levels","niveaux"],cinq:["Level 5 requires a card from your hand","niveaux"]},
+ pas:[{k:"pers",q:"You want to open a Speakeasy and increase a level at the Contractor Office. An opponent is already talking with the person in the middle. What can you do?",
+   o:["Talk with one of the other two: you'll open your Speakeasy, but without the level.","Talk with the person in the middle too: everyone gets a turn.","Nothing: this location is closed until the end of the ACT."],
+   w:"Each person only talks with one Capo per ACT. The others are still available, and the location's boxed action is the same for all of them."},
+  {k:"ordre",q:"At the Garage, you talk with the person on the right. Your Fleet is at level 2, and a second Truck awaits you at level 3. Can you deliver with two Trucks this very turn?",
+   o:["Yes: you increase your Fleet first, then deliver with both Trucks.","No: the second Truck arrives next turn.","No: you have to deliver before you increase a level."],
+   w:"Actions are performed from top to bottom: the level first, the delivery next. What you've just gained is useful right away."},
+  {k:"carte",q:"“Ask your Doctor” is in play on your Stills, with 2 barrels on it. You play “Luna Whiskey”. What happens to the old card and its barrels?",
+   o:["The old card is discarded, and its 2 barrels move to the new one.","The old card is discarded along with its 2 barrels.","The old card goes back to your hand, and the barrels stay."],
+   w:"Only one card per Operation: the new one replaces the old one, which is discarded. You keep your barrels."},
+  {k:"noto",q:"Your Infamy marker is on space 9, but you're not sure about it. According to your Operations board, where should it be?",
+   o:["On space 10.","On space 9: everything is right.","On space 8: Strength doesn't count."],
+   w:"2 + 1 + 2 + 3 + 2 = 10. Infamy is the sum of your four Operations and your Strength, so you can always recount it."},
+  {k:"cinq",q:"A benefit offers you a Fleet level. You're at level 4, and you have no cards left in hand. Can you go up to level 5?",
+   o:["No: you have to discard an Operations card from your hand.","Yes, by discarding the Fleet card in play on your board.","Yes: a benefit is always free."],
+   w:"Level 5 requires you to discard an Operations card, and a discarded card always comes from your hand."}]}},
+aide:`<h1>Reference</h1>
+<h2>Your turn</h2>
+<ol class="phases"><li><b>A Helper card</b>, if you like: gain its benefit, then put it behind your Safe screen.</li>
+<li><b>A Capo</b> on an available Person of Interest: perform their actions, from top to bottom.</li>
+<li><b>An Operations card</b> drawn from the deck of your choice.</li></ol>
+<h2>Don't forget</h2>
+<ul class="quand"><li><b>When you pay from your safe:</b> take out $2 for each dollar you pay.</li>
+<li><b>When a Cop is in the district of one of your buildings:</b> that building no longer counts or works, unless a Family Member protects it.</li>
+<li><b>When you end your turn with more than four City tiles:</b> keep four, and put the others back in the display.</li>
+<li><b>When you increase a level:</b> move your Infamy too. It's always the sum of your five levels.</li></ul>
+<h2>A game</h2>
+<table><thead><tr><th>ACT</th><th>Rounds</th><th>Your Capos</th><th>At the end</th></tr></thead><tbody>
+<tr><td>1</td><td>4</td><td>4</td><td>Lucky Luciano phase</td></tr><tr><td>2</td><td>3</td><td>3</td><td>Lucky Luciano phase</td></tr><tr><td>3</td><td>3</td><td>3</td><td>Lucky Luciano phase</td></tr><tr><td>4</td><td>1</td><td>1</td><td>Final scoring</td></tr></tbody></table>
+<h2>Sending a Capo</h2>
+<ul class="quand"><li><b>When a person already has a Capo:</b> they're taken until the end of the ACT. The Restaurant has no limit.</li>
+<li><b>When an action is in a box:</b> it's for every person at the location. Without a box, it belongs to the person above it.</li>
+<li><b>When you don't want an action:</b> you may skip it. Only the discard and the change of turn order at the Restaurant are mandatory.</li></ul>
+<h2>Playing an Operations card</h2>
+<ul class="quand"><li><b>When you place it:</b> discard the old card of that Operation, and keep the barrels that were on it. Gain the benefit, then perform the action.</li>
+<li><b>When it's in play:</b> its Leverage counts right away, and for as long as the card stays there.</li>
+<li><b>The action of each type:</b> VIP Room, get Protection. Party, sell barrels. Stills, produce barrels. Fleet, pick up and deliver.</li></ul>
+<h2>The price of the last levels</h2>
+<ul class="quand"><li><b>Operation, level 5:</b> discard 1 Operations card from your hand.</li>
+<li><b>Strength, level 4:</b> 1 card. <b>Strength, level 5:</b> 2 cards.</li></ul>
+<p class="muted">This reference sheet will grow with the coming chapters: buildings, booze, Family Members, Restaurant and Lucky Luciano phase.</p>`
+};
+
+/* ---------- Speakeasy : moteur du tutoriel (repris de Brass Birmingham) ----------
+   Tout le contenu est dans contenu/<langue>/parcours.js (PARC) : chapitres (blocs), étapes (e : id, b, pos, t, l, r points de règle,
+   p [[erreur jamais affichée, bon réflexe]], ref, fig, lab, q questions), tour montré (tm), consolidations (cs), textes des dessins (tb), aide-mémoire (aide).
+   PARC.venir = chapitres pas encore écrits : affichés grisés dans le sommaire, comptés dans « n chapitres terminés sur N ».
+   Sauvegarde : sp-tuto = {done:{id:1}, cur:id, q:{'étape:qN':{picked,ok,first}}, fin:{}, rate:{}, connu:{}} (identifiants d'étape, jamais de rang). */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const U=PARC.ui,TB=PARC.tb;
+const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e)));
+const ST=Object.assign({done:{},cur:CH[0].id,q:{},fin:{},rate:{},connu:{}},LS.get('sp-tuto',{}));
+['done','q','fin','rate','connu'].forEach(k=>ST[k]=ST[k]||{});if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;
+/* la reprise n'est jamais rouverte au chargement : on reprend à la première étape non terminée (sauvegarde inchangée avant la première navigation) */
+let CUR0=ST.cur;if((CH.find(c=>c.id===CUR0)||{}).hp)CUR0=(CH.find(c=>!c.hp&&!ST.done[c.id])||CH[0]).id;
+const saveST=()=>LS.set('sp-tuto',ST);
+const NP=CH.filter(c=>!c.hp).length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* retour après 18 h et plus (ST.vu, 3 étapes terminées au moins) : trois questions d'étapes terminées, en tête de la première étape affichée,
+   que l'on peut passer ; rien d'enregistré (comme Nemesis et Puerto Rico) */
+const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.q&&c.q.length);
+ if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.q[0],{de:c.id}));ST.vu=now;saveST()}
+const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
+
+/* ---------- dessins ----------
+   carte : Manhattan, seize Districts et leurs emplacements Bâtiment (disposition et voisinages lus sur la photo du plateau, 30/12/2026).
+   e.B = {district:[une entrée par emplacement : 0 (libre) ou [lettre S | D | N | C, 'v' vous | 'a' adversaire, Gangster 0/1, tonneau 0/1]]}
+   e.hl = Districts mis en avant ; e.ca = District du Camion ; e.z = 1 : seulement les Districts 4 à 12 */
+const DG={1:[0,60,66,104],2:[66,44,78,72],3:[66,116,78,94],4:[144,14,90,80],5:[144,94,90,58],6:[144,152,90,62],7:[240,0,90,72],8:[240,72,90,60],9:[240,132,90,72],10:[330,0,90,72],11:[330,72,90,60],12:[330,132,90,72],13:[426,0,114,78],15:[540,0,114,78],14:[426,126,114,78],16:[540,126,114,78]};
+function carte(e){const B=e.B||{},hl=e.hl||[],tt=Object.values(B).flat().filter(Boolean),P=TB.cartLeg;let g='',top='';
+ const vus=Object.keys(DG).filter(k=>!e.z||(+k>=4&&+k<=12));
+ vus.forEach(k=>{const [x,y,w,h]=DG[k],n=+k>12?3:2,cl=+k<7?' dt':+k>12?' ut':'',r=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="d-c${cl}`;
+  g+=r+'"/>';if(hl.includes(+k))top+=`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" class="d-c hl" style="fill:none"/>`;
+  top+=`<text x="${x+7}" y="${y+19}" class="d-n">${k}</text>`;
+  for(let i=0;i<n;i++){const sx=+k===1?x+17:x+w/2-(n*36-4)/2+i*36,sy=+k===1?y+28+i*34:y+h-31,b=(B[k]||[])[i];
+   if(!b){top+=`<rect x="${sx}" y="${sy}" width="32" height="24" rx="3" class="d-e"/>`;continue}
+   top+=`<rect x="${sx}" y="${sy}" width="32" height="24" rx="3" style="fill:${b[1]==='v'?'var(--accent)':'var(--adv)'}"/><text x="${sx+16}" y="${sy+17}" class="d-l" style="fill:${b[1]==='v'?'var(--accent-ink)':'#fff'}">${b[0]}</text>`;
+   if(b[2])top+=`<circle cx="${sx-1}" cy="${sy+3}" r="8.5" class="d-g"/><text x="${sx-1}" y="${sy+7}" class="d-gt">G</text>`;
+   if(b[3])top+=`<circle cx="${sx+31}" cy="${sy+2}" r="6.5" class="d-t"/>`}
+  if(e.ca===+k)top+=`<rect x="${x+w-54}" y="${y+5}" width="48" height="17" rx="4" class="d-k"/><text x="${x+w-30}" y="${y+17.5}" class="d-kt">${TB.camion}</text>`});
+ if(!e.z)g+=`<rect x="426" y="84" width="228" height="36" rx="4" class="d-p"/><text x="540" y="108" class="d-z">Central Park</text><text x="117" y="238" class="d-z">Downtown</text><text x="330" y="238" class="d-z">Midtown</text><text x="540" y="238" class="d-z">Uptown</text>`;
+ const L=[...new Set(tt.map(b=>b[0]))],leg=[P.base,tt.length<vus.length*2?P.vide:'',L.map(l=>P[l]).join(' '),tt.some(b=>b[1]==='v')?P.v:'',tt.some(b=>b[1]==='a')?P.a:'',tt.some(b=>b[3])?P.t:'',tt.some(b=>b[2])?P.g:'',hl.length?P.hl:''].filter(Boolean).join(' ');
+ return `<figure class="fig"><svg viewBox="${e.z?'141 -3 282 220':'-3 -3 660 248'}" style="max-width:${e.z?400:660}px" role="img" aria-label="${TB.cartAlt}">${g+top}</svg><figcaption class="cle">${leg}</figcaption></figure>`}
+/* plateau Activités : valeurs imprimées sous chaque niveau (plateau lu sur les photos de Paul, piste Flotte confirmée le 30/12/2026).
+   e.nv = [Salon VIP, Soirée, Distillerie, Flotte, Force] ; e.cj = {activité: clé de la carte posée} */
+const VAL=[[1,2,2,3,4],[2,2,3,3,4],[1,2,2,3,4],[2,3,3,4,4],[1,2,3,4,5]],AC=['vip','soi','dis','flo','for'];
+function activites(e){const cj=e.cj||{},T=TB.act,cartes=Object.keys(cj).length;
+ return `<figure class="fig"><div class="oa"><span class="h g">${T.niv}</span>${[1,2,3,4,5].map(n=>`<span class="h">${n}</span>`).join('')}<span class="h g kh" style="padding-left:6px">${cartes?T.posee:''}</span>${AC.map((a,i)=>`<span class="t">${T[a]}</span>${VAL[i].map((v,j)=>`<span class="c${e.nv[i]===j+1?' on':''}">${v}</span>`).join('')}<span class="k${cj[a]||!cartes?'':' v'}">${cj[a]?`${TB.cartes[cj[a]][1]}<br> <b>${TB.influ} ${TB.cartes[cj[a]][4]}</b>`:cartes?(i<4?T.aucune:''):T.dit[i]}</span>`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`}
+/* un Lieu : TB.lieux[clé] = [nom, [personnes], [action encadrée], [actions propres à chaque personne], encadré en haut 1 | en bas 0] ; e.capo = rang de la personne occupée */
+function lieu(e){const L=TB.lieux[e.li],n=L[1].length,b=`<div class="b">${L[2]}</div>`,a=L[3].map(x=>`<div class="a">${x}</div>`).join('');
+ return `<figure class="fig"><div class="li" style="grid-template-columns:repeat(${n},1fr)"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${p}${e.capo===i?`<br><span class="small">${TB.occupe}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${TB.lieuLeg}</figcaption></figure>`}
+/* piste de Notoriété, cases 5 à 25 (lue sur le plateau) */
+function noto(){const N=TB.noto;let h='';for(let c=5;c<=25;c++)h+=`<div class="${N.px[c]?'px':''}"><b>${c}</b>${N.px[c]||N.b[c]||''}</div>`;return `<figure class="fig"><div class="no">${h}</div><figcaption class="cle">${N.leg}</figcaption></figure>`}
+/* cartes en main : TB.cartes[clé] = [activité, nom, bonus, action, Influence] ; f = {clé:[classe, note]} */
+const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const c=TB.cartes[k],x=f&&f[k];return `<div class="ca ${c[0]}${x?' '+x[0]:''}"><b>${c[1].split(/ (?=[«“])/)[0]}</b>${/[«“]/.test(c[1])?`<i>${c[1].slice(c[1].search(/[«“]/))}</i>`:''}<span>${TB.bonus} ${c[2]}</span><span>${TB.action} ${c[3]}</span><span>${TB.influ} <b>${c[4]}</b></span>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
+/* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
+const etat=(e,av)=>`<div class="etat">${Object.keys(TB.et).filter(k=>e.et[k]||(av&&av.et&&av.et[k]!==e.et[k])).map(k=>`<span class="${av&&av.et&&av.et[k]!==e.et[k]?'ch':''}">${TB.et[k]} <b>${k==='cash'||k==='cof'?TB.dol.replace('{n}',e.et[k]):e.et[k]}</b></span>`).join('')}</div>`;
+/* un état du tour montré ou d'une décision : e.v = panneaux ; les cartes passent toujours sous le dessin */
+function scene(e,av){return (e.et?etat(e,av):'')+['carte','lieu','act','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
+
+/* ---------- l'ACTE montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
+   Partie à 3 ou 4 joueurs, ACTE 1. Mise en scène : départ Distillerie au District 8 (5 $), carte Salon VIP « Livre ».
+   Tour 1 Bureau des Entreprises (Distillerie 2, Speakeasies 7 et 4, bonus Homme de Main et Flotte 2), tour 2 Docks (Ask your Doctor, 2 tonneaux),
+   tour 3 Garage (Force 2, Gangster, livraison 8-7-4), tour 4 Restaurant (Piano Lounge, 2 ventes à 10 $, Protection à 3 Influence). */
+const TM=[];{let e={z:1,v:['carte','act','main'],et:{cash:10,cof:30,not:5,hom:1,gan:0,liv:1,inf:2,jet:1,fut:0},nv:[1,1,1,1,1],cj:{vip:'livre'},B:{8:[['D','v',0,0],0]},hl:[8],main:['piano','doc','flo2']};
+ const pas=f=>{TM.push(e);e=copie(e,x=>{x.mf=null;x.hl=[];f(x)})};
+ pas(e=>{e.v=['act'];e.nv[2]=2;e.et.not=6});
+ pas(e=>{e.v=['carte'];e.et.cash=4;e.B[7]=[['S','v',0,0],0];e.B[4]=[['S','v',0,0],0];e.hl=[7,4]});
+ pas(e=>{e.v=['act','main'];e.et.hom=2;e.nv[3]=2;e.et.not=7;e.main=['piano','doc','flo2','mars'];e.mf={mars:['act',TB.piochee]}});
+ pas(e=>{e.v=['act','main'];e.et.hom=4;e.et.fut=2;e.et.inf=4;e.cj.dis='doc';e.main=['doc','piano','flo2','mars','flo1'];e.mf={doc:['act',TB.jouee],flo1:['act',TB.piochee]}});
+ pas(e=>{e.v=['act'];e.nv[4]=2;e.et.not=8;e.et.gan=1});
+ pas(e=>{e.v=['carte','main'];e.et.fut=0;e.et.inf=6;e.cj.flo='flo2';e.B[7][0][3]=1;e.B[4][0][3]=1;e.ca=4;e.main=['flo2','piano','mars','flo1','vip1'];e.mf={flo2:['act',TB.jouee],vip1:['act',TB.piochee]}});
+ pas(e=>{e.v=['main'];e.main=['flo1','piano','mars','vip1'];e.mf={flo1:['x',TB.defaussee]}});
+ pas(e=>{e.v=['carte','main'];e.et.cash=24;e.et.liv=2;e.et.inf=8;e.cj.soi='piano';e.B[7][0][3]=0;e.B[4][0][3]=0;e.main=['piano','mars','vip1'];e.mf={piano:['act',TB.jouee]}});
+ pas(e=>{e.v=['carte','act'];e.et.gan=0;e.B[7][0][2]=1;e.hl=[7]});TM.push(e)}
+const LABS={};
+function montre(id,X0,ET){return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="tmz"></div></div>`},
+ init:h=>{let k=0;const X=X0(),Z=$('.tmz',h),d=()=>{const f=X.pas[k];
+  Z.innerHTML=`<p class="small muted" style="margin:0 0 4px">${X.n.replace('{n}',k+1).replace('{t}',X.pas.length)}</p><div class="out" style="margin:0 0 10px"><b>${f[0]}.</b> ${f[1]}</div>${scene(ET[k],ET[k-1])}<div class="row" style="margin-top:10px"><button type="button" data-m="p"${k?'':' disabled'}>${X.prec}</button><button type="button" class="pri" data-m="s"${k<X.pas.length-1?'':' disabled'}>${X.suiv}</button></div>${k===X.pas.length-1?`<p class="small" style="margin:10px 0 0">${X.fini}</p>`:''}`;
+  $('[data-m="p"]',Z).onclick=()=>{k--;d()};$('[data-m="s"]',Z).onclick=()=>{k++;d()};if(k===X.pas.length-1)finLab(id)};d()}}}
+LABS.tm=montre('tour-montre',()=>PARC.tm,TM);
+
+/* ---------- consolidations : suites de décisions sans guidage ; terminées à partir de 70 % de règles sans erreur ----------
+   X = {t,h,bravo,pas:[{k,q,o:[bonne réponse en premier],w}],b:{clé:[libellé, étape à revoir]}} ; E = un état par décision, passé à scene(). */
+function finLab(id){const c=CH.find(x=>x.id===id);
+ /* défi d'entrée : consolidation réussie au premier essai → chapitre tenu pour connu */
+ if(c&&DEFI[c.b]===id&&!ST.rate[id]){const ch=CH.filter(x=>x.b===c.b&&x.id!==id);if(ch.some(x=>!ST.done[x.id])){ST.connu[c.b]=1;ch.forEach(x=>ST.done[x.id]=1)}}
+ ST.fin[id]=1;saveST();if(c){check(c);connu(c)}toc();progress()}
+const seuil=t=>Math.ceil(t*.7-1e-9);
+function verdict(n,t,bravo){const r=s=>s.replace('{n}',n).replace(/\{t\}/g,t).replace('{m}',seuil(t));return n>=t?[bravo,1]:n>=seuil(t)?[r(U.assez),1]:[r(U.court),0]}
+function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div class="lab">${X.h?`<p class="hint">${X.h}</p>`:''}<div class="sc"></div></div>`},
+ init:h=>{const X=X0(),R=$('.sc',h),n=X.pas.length,K=[...new Set(X.pas.map(q=>q.k))];let k,bil,fait,msg,cls,ordre;
+  const mel=()=>melange(X.pas[Math.min(k,n-1)].o.map((_,i)=>i)),neuf=()=>{k=0;bil={};fait=0;msg='';cls='';ordre=mel()};
+  const d=()=>{const fin=k>=n,p=fin?null:X.pas[k];
+   const b=fin?`<button type="button" data-r="re">${U.re}</button>`:fait?`<button type="button" class="pri" data-r="suite">${k===n-1?U.voir:U.suite}</button>`:ordre.map(i=>`<button type="button" data-o="${i}">${p.o[i]}</button>`).join('');
+   R.innerHTML=`${fin?'':`${E&&E[k]?scene(E[k]):''}<p class="small muted" style="margin:0 0 4px">${U.pas.replace('{n}',k+1).replace('{t}',n)}</p><p style="margin:0 0 6px"><b>${p.q}</b></p>`}${msg?`<div class="out ${cls}" aria-live="polite">${msg}</div>`:''}<div class="row choix" style="margin-top:10px">${b}</div>${fin?`<ul class="bilan">${K.map(q=>{const L=X.b[q],t=(CH.find(c=>c.id===L[1])||{}).t;return `<li class="${bil[q]?'ok':'ko'}">${bil[q]?'✓':'✗'} ${L[0]}${!bil[q]&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}`;
+   $$('[data-o]',R).forEach(x=>x.onclick=()=>{const ok=+x.dataset.o===0;bil[p.k]=(p.k in bil?bil[p.k]:true)&&ok;fait=1;msg=(ok?'':U.non+' ')+p.w;cls=ok?'ok':'bad';d()});
+   $$('[data-go]',R).forEach(x=>x.onclick=()=>show(x.dataset.go,true));
+   if(fin&&O.libre&&!document.getElementById('ep-sout'))R.insertAdjacentHTML('beforeend','<div id="ep-sout" data-lrmp-soutien="epreuve"></div>');
+   $$('[data-r]',R).forEach(x=>x.onclick=()=>{if(x.dataset.r==='re'){neuf();return d()}k++;fait=0;msg='';cls='';
+    if(k>=n){const v=verdict(K.filter(q=>bil[q]).length,K.length,X.bravo);msg=v[0];cls=v[1]?'ok':'';if(O.hp){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok'}else if(O.libre){msg=v[0]===X.bravo?X.bravo:X.revoir;cls='ok';finLab(id)}else if(v[1])finLab(id);else{ST.rate[id]=1;saveST()}}else ordre=mel();d()})};
+  neuf();d()}}}
+/* « À vous de jouer : votre premier ACTE » : cinq décisions */
+const PS=[{v:['lieu'],li:'ent',capo:1},{v:['lieu','act'],li:'gar',nv:[1,1,2,2,2]},{v:['act','main'],nv:[1,1,2,1,1],cj:{dis:'doc'},main:['luna'],et:{fut:2}},{v:['act'],nv:[2,1,2,3,2]},{v:['act'],nv:[1,1,1,4,1],cj:{flo:'flo2'}}];
+LABS.ps=suite('premier-acte',()=>PARC.cs.ps,PS);
+/* défi d'entrée d'un chapitre : {rang du chapitre : étape} */
+const DEFI={1:'premier-acte'};
+
+/* ---------- affichage d'une étape ---------- */
+const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
+const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1]}),lieu:()=>lieu({li:'gar'}),noto:()=>noto({})};
+function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
+function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
+ return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.sc?scene(x.sc):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
+const OUV=new Set(),FERM=new Set();let DEPC;
+let HPO=false;
+function toc(){let h=!CH.some(c=>c.hp)?'':`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
+ PARC.blocs.forEach((part,k)=>{const l=CH.filter(c=>c.b===k),dn=l.filter(c=>ST.done[c.id]).length,o=(k===DEPC&&!FERM.has(k))||OUV.has(k);
+  h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${k+1}. ${part}</span><span class="pn${dn===l.length?' ok':''}">${dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
+  if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${j+1}</span><span>${c.t}</span>${ST.done[c.id]?`<span class="tick" aria-label="${U.termine}">✓</span>`:''}</a></li>`})});
+ (PARC.venir||[]).forEach((part,k)=>{h+=`<li class="part"><span class="venir"><span>${PARC.blocs.length+k+1}. ${part}</span><span class="pn">${U.bientot}</span></span></li>`});
+ $('#toclist').innerHTML=h;
+ const ho=$('#toclist [data-hpo]');if(ho)ho.onclick=()=>{HPO=!HPO;toc()};
+ $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
+ $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent=U.sommaireOn})}
+function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
+ $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace(/\{s\}/g,ch>1||(ch===0&&document.documentElement.lang.slice(0,2)==='en')?'s':'').replace('{t}',NBC);
+ const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(ch,NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
+ if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
+ const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
+ if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
+ if(c.id===CH[0].id&&CH.some(x=>x.hp))h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
+ const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
+  h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
+ if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${U.retT}</p><p class="rappel-p">${U.retP} <button type="button" data-passer>${U.retPasser}</button></p>${qBlock({id:'_rv',q:RV.list})}</div>`}
+ if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');if(c.fig2)h+=FIGS[c.fig2]()+(c.fig2L?`<p class="leg">${c.fig2L}</p>`:'');
+ h+=brH(c.p);
+ if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+ if(c.lab)h+=`<div id="labhost">${LABS[c.lab].html()}</div>`;
+ if(c.id==='epreuve'&&ST.fin.epreuve)h+=`<div id="ep-sout" data-lrmp-soutien="epreuve"></div>`;
+ if(c.q&&c.q.length)h+=`<h2>${U.quiz}</h2>${qBlock(c)}`;
+ h+=`<div id="donebox"></div><div id="connubox"></div>${DEFI[c.b]===c.id?`<p class="pause">${U.pause.replace('{b}',c.part)}</p>`:''}${!next&&(PARC.venir||[]).length?`<p class="chantier">${U.chantier}</p>`:''}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">${U.versAide} →</button>`}</div></section>`;
+ const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
+ $$('.q.rap',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);b.classList.add(j===0?'right':'wrong');if(j===0)st.ok=true;
+  const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+PARC.rap[c.id].w;if(j){const rv=$('.rap-rev',q);if(rv)rv.hidden=false}saveST()}));
+ $$('#retour .q',R).forEach((q,i)=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const x=RV.list[i],j=+b.dataset.j;if(b.classList.contains('right')||b.classList.contains('wrong'))return;b.classList.add(j===0?'right':'wrong');
+  const w=$('.why',q),de=CH.find(y=>y.id===x.de);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w+(j&&de?`<br><button type="button" class="rap-rev" data-go="${de.id}">${U.rapRev.replace('{t}',de.t)}</button>`:'');const g=$('[data-go]',w);if(g)g.onclick=()=>show(g.dataset.go,true)}));
+ $$('[data-passer]',R).forEach(b=>b.onclick=()=>{RV.off=1;const z=$('#retour');if(z)z.remove()});
+ $$('.q:not(.rap)',R).filter(q=>!q.closest('#retour')).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
+  b.classList.add(j===0?'right':'wrong');if(j===0){st.ok=true;if(st.picked.length===1)st.first=true}const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w;saveST();check(c)}));
+ $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+ check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
+/* une étape est terminée quand ses questions ont reçu leur bonne réponse, ou son exercice est allé au bout ; une étape sans question ni exercice se termine à la lecture */
+function check(c){const all=(c.q||[]).map((_,i)=>`${c.id}:q${i}`),ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length;
+ if(!ST.done[c.id]&&(c.lab?ST.fin[c.id]:ok===all.length)){ST.done[c.id]=1;saveST();toc();progress()}
+ const z=$('#donebox');if(z)z.innerHTML=ST.done[c.id]&&(c.lab||all.length)?`<div class="done-banner">${U.fait}</div>`:''}
+$('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?U.sommaireOff:U.sommaireOn};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
+
+/* ---------- aide-mémoire, onglets, thème, démarrage ---------- */
+$('#aide').innerHTML=PARC.aide;
+function tab(t){$$('.lrmp-onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='tab-'+t));LS.set('sp-tab',t);window.scrollTo(0,0)}
+$$('.lrmp-onglets button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const TH=['dark','light'];let th=LS.get('sp-theme','light');
+if(!TH.includes(th))th='light';const applyTh=()=>{document.documentElement.setAttribute('data-theme',th);$('#theme').title=U.theme[th]};
+$('#theme').onclick=()=>{th=TH[(TH.indexOf(th)+1)%2];LS.set('sp-theme',th);applyTh()};applyTh();
+const h0=location.hash.slice(1);show(CH.some(c=>c.id===h0)?h0:CUR0,false);
+if(!CH.some(c=>c.id===h0)){const t=LS.get('sp-tab','learn');tab(document.getElementById('tab-'+t)?t:'learn')}
+/* recherche dans le tutoriel et l'aide-mémoire (commun/recherche.js) */
+window.LRMP_RECH={champ:$('#rech'),zone:$('#rech-zone'),lecture:$('#read'),
+ chapitres:()=>CH.map((c,i)=>({id:c.id,n:CH.filter(x=>x.b===c.b).indexOf(c)+1,partie:c.b>=0?`${c.b+1}. ${c.part}`:c.part,titre:c.t,html:`<p>${c.l}</p><ol>${(c.r||[]).map(x=>`<li>${x}</li>`).join('')}</ol>${(c.p||[]).map(x=>`<p><b>${U.br}.</b> ${x[1]}</p>`).join('')}${(c.ref||[]).length?`<ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`})),
+ ouvrir:id=>show(id,false),racine:()=>$('#read'),courant:()=>ST.cur,
+ aide:{racine:()=>$('#aide'),onglet:n=>tab(n==='aide'?'aide':'learn')},
+ ui:{fr:{un:'étape',pl:'étapes',ici:'dans cette étape',ouvrir:"Ouvrir l'étape",voir:'Voir ce passage dans son étape'},en:{un:'step',pl:'steps',ici:'in this step',ouvrir:'Open the step',voir:'See this passage in its step'}}};
+})();
+</script>
+<script src="../commun/recherche.js?v=f299d66fdb" defer></script>
+<script src="../commun/soutien.js?v=265efbeee7" defer></script>
+<footer class="lrmp-pied">
+<a href="../?app=Speakeasy#avis">💌 Report a problem</a>
+<a href="https://ko-fi.com/paulmoussard" target="_blank" rel="noopener">Enjoyed this tool? Buy me a coffee ❤️</a>
+<script src="../commun/sauvegarde.js?v=6444ddcb9b" defer></script>
+<small>Unofficial, free fan-made tool, not affiliated with the game's publisher.</small>
+</footer>
+</body>
+</html>

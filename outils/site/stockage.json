@@ -91,6 +91,13 @@
    "cles": [
     "theme"
    ]
+  },
+  "speakeasy": {
+   "cles": [
+    "sp-tab",
+    "sp-theme",
+    "sp-tuto"
+   ]
   }
  }
 }
