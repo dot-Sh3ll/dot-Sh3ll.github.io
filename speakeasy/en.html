@@ -142,7 +142,7 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .pa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:4px 0;border:3px solid #8a5a2b;border-radius:10px;background:color-mix(in srgb,#8a5a2b 15%,var(--sunk));padding:8px 4px}
 .pa>div{min-width:0;padding:2px 5px;text-align:center;font-size:12px;line-height:1.25}
 .pa .t{font-weight:700;font-size:14px}.pa .kd{margin:5px 2px 8px;min-height:74px;border:4px solid var(--c);border-radius:3px;background:var(--surface);display:grid;place-content:center;gap:1px;padding:3px}
-.pa .kd.v{border-style:dashed;border-width:3px;color:var(--muted)}.pa .kd b{font-size:12.5px}.pa .di{color:var(--muted);margin-top:4px}
+.pa .fu{display:flex;gap:4px;justify-content:center;margin-top:3px}.pa .fu i{width:14px;height:14px;border-radius:50%;background:#a5682e;border:1.5px solid #fff}.pa .kd.v{border-style:dashed;border-width:3px;color:var(--muted)}.pa .kd b{font-size:12.5px}.pa .di{color:var(--muted);margin-top:4px}
 .pa>.fo{padding:2px 20px}.pa .fo{display:flex;flex-direction:column;justify-content:flex-end;gap:3px}.pa .fo .z{flex:1}.pa .fo .t{margin:0 0 5px}.pa .fo .z+.t{margin-top:16px}
 .pa .z{border-radius:5px;background:color-mix(in srgb,#8a5a2b 20%,var(--surface));padding:5px;display:grid;place-content:center;font-size:12.5px;color:var(--ink)}
 .pa .bas{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}.pa .bas .z{min-height:40px}.pa .bas .z.l{grid-column:1/-1}.pa .cre{margin-top:8px}
@@ -162,6 +162,13 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 @media(max-width:560px){.bt.g3,.bt.g2{grid-template-columns:minmax(0,1fr)}}
 /* une attaque : votre total contre la Force des Mafieux */
 .eq{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:center;font-size:13.5px;line-height:1.25;text-align:center}.eq>div{border-radius:8px;background:var(--sunk);border:1px solid var(--line);padding:7px 10px;width:116px}.eq big{display:block;font-size:26px;font-weight:700;line-height:1.15}.eq>span{align-self:center;font-size:22px;font-weight:700}.eq .me{border:2px solid var(--accent)}.eq .ma{background:#1c1a17;color:#ecd39c;border-color:#ecd39c}
+/* Bateaux de contrebandiers (plateau Docks) : une ligne par Bateau, cinq places de tonneau, prix dessous ; prix par tonneau selon la Notoriété */
+.dk{display:grid;gap:6px;margin:0 auto;max-width:470px}.dk>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:8px;border-radius:6px;background:color-mix(in srgb,var(--c) 26%,var(--sunk));border-left:10px solid var(--c);padding:7px 8px;font-size:14px;line-height:1.2}
+.dk .p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:12.5px;font-weight:700}.dk .p i{display:block;width:17px;height:17px;border-radius:50%;margin:0 auto 4px;background:#a5682e;border:1.5px solid #fff}.dk .p i.v{background:none;border:1.5px dashed var(--muted)}
+.px{display:grid;gap:4px;max-width:430px;margin:0 auto;font-size:14px;line-height:1.3}.px>div{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 10px;border-radius:6px;background:var(--sunk);border:2px solid transparent}.px .h{background:none;font-weight:600;padding:0 10px}.px .on{border-color:var(--accent);font-weight:700}
+.mj-q{margin:12px 0 6px;font-weight:700}.mj-l{margin:12px 0 5px;font-weight:600}.mj .row{gap:6px}.mj-n{min-width:42px}.mj .fig{margin:8px 0}.mj-re{margin-top:14px}.mj-sit{margin:0 0 10px;line-height:1.5}
+.mj-ph{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:0 0 10px;font-size:12.5px}.mj-ph li{margin:0;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.mj-ph li.on{background:var(--sunk);color:var(--ink);font-weight:700}
+.d-q{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}.d-qt{font-size:12px;fill:var(--muted);text-anchor:middle}.d-bt{font-size:12px;font-weight:700;fill:#1c1a17;text-anchor:middle}.d-r{fill:none;stroke:#ffbe04;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
 /* carte Activité en grand, ses trois parties repérées par des lettres */
 .an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
 .an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
@@ -268,7 +275,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Tutorial contents">
     <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p>
-    <p class="betanote">Beta: three of the eight chapters are written, more is on the way.</p>
+    <p class="betanote">Beta: four of the eight chapters are written, more is on the way.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -307,14 +314,14 @@ function lrmpElan(ch,nb){
 /* Speakeasy, English content. Rule sources: English rulebook v19c, April 2026 FAQ, French rulebook, and the components (Paul's photos). Same structure as fr/parcours.js.
    The right answer always comes first; the engine changes the order. */
 const PARC={
-blocs:["The setting","Your first ACT","Your buildings"],
-venir:["The booze","Your crew","The Restaurant and the Park","The Lucky Luciano phase","The end of the game"],
-pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game"],
+blocs:["The setting","Your first ACT","Your buildings","The booze"],
+venir:["Your crew","The Restaurant and the Park","The Lucky Luciano phase","The end of the game"],
+pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game","When you produce barrels","On your turn · Garage","When one of your Trucks delivers","When you sell barrels"],
 ui:{
  retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",retPasser:"Skip",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read.",rapRev:"Review “{t}”",
  pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
- chantier:"More is coming: chapters 4 to 8 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ chantier:"More is coming: chapters 5 to 8 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
  sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
  pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
  assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
@@ -325,17 +332,22 @@ ui:{
  theme:{dark:"Theme: dark",light:"Theme: light"}},
 tb:{
  dol:"${n}",
- camion:"Truck",flic:"Cop",
+ camion:"Truck",district:"District",port:"Port",
+ bat:{arn:["Arnold","Arnold Rothstein"],ste:["Stephanie","Stephanie St. Clair"],san:["Sandra","Sandra “Bluie” Daisy"],cap:["Al Capone","Al Capone"]},
+ docksLeg:"On the City Docks board: the barrels of each Ship, with the price of each one below it.",docksV:"Dashed: barrel already gone.",
+ prix:{h:["Infamy","Speakeasy","Nightclub or Casino"],c:"From space {n}",leg:"The price of a barrel, printed on the Infamy track. Framed: yours, with an Infamy of {n}."},
+ flic:"Cop",
  bati:{b:[["1 free Goon","1 level up","1 City tile"],["1 Family Member","1 Leverage token","1 Book"],["2 Family Members","2 Books","Get Protection"]],n:["Produce barrels","1 level up","Sell barrels"],
   pn:"$12",pc:"$17 and 1 Operations card",rem:"discount",leg:"Your buildings in reserve, at the bottom of your Operations board.",sd:"S: Speakeasy. D: Stills.",nc:"N: Nightclub. C: Casino.",b2:"Below each space: the benefit, if there is one. Red bar: the cost of each building in the group.",vide:"Dashed: the building is already in the city."},
  att:{v:["3","your Strength level"],h:["3","Goons returned to the supply"],t:["6","your attack strength"],m:["5","the Mobsters' strength"],leg:"An example of a successful attack. With only 2 Goons, you'd have 5 against 5, and that wouldn't be enough."},mainT:"Your hand",bonus:"Benefit:",action:"Action:",influ:"Leverage",jouee:"Played this turn",piochee:"Drawn at the end of the turn",defaussee:"Discarded",occupe:"An opponent's Capo",moi:"Your Capo",
  cartAlt:"The districts of Manhattan and their building spaces",
- cartLeg:{base:"Manhattan, drawn simply. Each number is a district.",vide:"Dashed: empty building space.",S:"S: Speakeasy.",D:"D: Stills.",N:"N: Nightclub.",C:"C: Casino.",v:"Burgundy or pink: yours.",a:"Grey: an opponent's.",t:"Brown circle: barrel.",g:"Green circle G: Family Member protecting the building.",M:"M: Mobster Speakeasy.",fo:"Orange label: the Mobsters' strength in that district.",fl:"Blue label: a Cop.",hl:"Thick frame: the district we're talking about."},
+ cartLeg:{base:"Manhattan, drawn simply. Each number is a district.",vide:"Dashed: empty building space.",S:"S: Speakeasy.",D:"D: Stills.",N:"N: Nightclub.",C:"C: Casino.",v:"Burgundy or pink: yours.",a:"Grey: an opponent's.",t:"Brown circle: barrel.",g:"Green circle G: Family Member protecting the building.",M:"M: Mobster Speakeasy.",fo:"Orange label: the Mobsters' strength in that district.",fl:"Blue label: a Cop.",ro:"Yellow arrow: the Truck's route.",po:"Dashed, by the water: an empty port.",ba:"In colour: a Rum-runner Ship in its port.",hl:"Thick frame: the district we're talking about."},
  act:{reste:["Goons","VIP area","Capos","4 City tile spaces","Speakeasies and Stills","Books","Nightclubs","Casinos"],carte:"a card",vide:"room for a card",vip:"VIP Room",soi:"Party",dis:"Stills",flo:"Fleet",for:"Strength",
   dit:["Family Members in the VIP area","barrels sold","barrels produced","Truck range","attack strength"],
-  leg:"Your Operations board, drawn simply. Solid circle: your marker, on its level. Below it, in colour: what that level lets you do. Dashed line: discard one or two cards to cross it."},
+  fu:"Brown circle: a barrel you've produced, waiting for a Truck.",leg:"Your Operations board, drawn simply. Solid circle: your marker, on its level. Below it, in colour: what that level lets you do. Dashed line: discard one or two cards to cross it."},
  lieuLeg:"At the top, the Persons of Interest. In a box: the location's action, for any of them. Without a box: the action of the person above it.",
  lieux:{gar:["Garage",["Person on the left","Person on the right"],"Increase a level by 1",["Play a Fleet card, with +2 range","Pick up and deliver barrels"],1],
+  doc:["Docks",["Person on the left","Person on the right"],"Ambush a Rum-runner Ship",["Play a Stills card, and hire 1 Goon for free","Play a Stills card"],0],
   ent:["Contractor Office",["Person on the left","Person in the middle","Person on the right"],"Up to 2 times: open a Speakeasy or the Stills, or take over a Mobster Speakeasy",["Gain a Book","Increase a level by 1","Gain a Helper card"],0]},
  noto:{px:{5:"Speakeasy $10, Nightclub or Casino $15",12:"Speakeasy $15, Nightclub or Casino $20",19:"Speakeasy $20, Nightclub or Casino $25"},
   b:{8:"1 Family Member",10:"Book goal",11:"1 Operations card, 1 Helper card",14:"1 Family Member",15:"Book goal",17:"1 Operations card, 1 Helper card",18:"$15 to your safe",20:"1 Operations card, 1 Helper card",22:"Book goal",25:"$20 cash"},
@@ -343,7 +355,7 @@ tb:{
  anat:{bonus:"1 free Goon",action:"Produce barrels",l:[["The benefit","Gained once, when you place the card."],["The action","Performed right after the benefit."],["The Leverage","Yours for as long as the card is in play."]],leg:"A Stills card. On the real card, the benefit and the action are icons, here they are spelled out."},
  pose:{av:"Before",ap:"After",k:["Luna Whiskey","Ask your Doctor"],leg:"The Stills frame on your board, at level 1. “Luna Whiskey” is discarded, its 2 barrels (brown circles) are kept. The action produces 1 more, circled in yellow."},
  monte:["Your Operations board","Infamy","An example: your Fleet goes from level 2 to level 3, so your Infamy goes up from 6 to 7. Dashed circles: the spaces you left. Bold rows on the track: the price of each barrel sold from that space on. On the other rows: the benefit you gain when you reach them."],
- et:{cash:"Cash:",cof:"Safe:",not:"Infamy:",hom:"Goons:",gan:"Family Members in the VIP area:",liv:"Books:",inf:"Leverage from cards:",jet:"Leverage token:",fut:"Barrels at the Stills:"},
+ et:{cash:"Cash:",cof:"Safe:",not:"Infamy:",hom:"Goons:",gan:"Family Members in the VIP area:",liv:"Books:",inf:"Leverage from cards:",jet:"Leverage token:",fut:"Barrels at the Stills:",mv:"Movement left:",cb:"Barrels on the Truck:"},
  cartes:{livre:["vip","VIP Room","1 Book","get Protection",2],vip1:["vip","VIP Room","VIP Room level +1","get Protection",1],
   piano:["soi","Party “Piano Lounge”","1 Book","sell barrels",2],mars:["soi","Party “March 20 Jazz”","1 Family Member","sell barrels",1],
   doc:["dis","Stills “Ask your Doctor”","1 free Goon","produce barrels",2],luna:["dis","Stills “Luna Whiskey”","1 Family Member or 1 Helper card","produce barrels",1],
@@ -499,7 +511,59 @@ e:[
   sc:{v:["bati"],bt:[0,0,0,1,1,0,0,0,0],bn:[1,1,1],bc:[1,1,1]},
   o:["$4: only the $8 discount counts.","$1: the $3 and $8 discounts add up.","$9: only the $3 discount counts."],
   w:"Two groups are empty, at $3 and at $8. You use the rightmost one: 12 − 8 = $4."}]},
-{id:"empire",b:2,pos:8,t:"Over to you: growing your empire",l:"Five situations: can you make the right decisions? The summary tells you what to review.",lab:"c3"}
+{id:"empire",b:2,pos:8,t:"Over to you: growing your empire",l:"Five situations: can you make the right decisions? The summary tells you what to review.",lab:"c3"},
+{id:"produire",b:3,pos:9,t:"Producing your own barrels",l:"Your bars are open, but their shelves are empty. Time to do some distilling, away from prying eyes!",
+ r:["<b>You need Operating Stills in the city.</b> Without them, or if a Cop shuts them down, the action gives you nothing.",
+    "<b>Produce the number of barrels printed below your Stills marker</b>, so 1 to 4 depending on your level.",
+    "<b>Place them on your Operations board</b>, in the Stills frame. They're ready, but not for sale yet: a Truck has to deliver them first, as you'll see in the next step.",
+    "<b>Most of the time, you produce by playing a Stills card</b>, since that's its action. At the Docks, either person lets you play one.",
+    "<b>The card isn't required, though.</b> A benefit can also tell you to “produce barrels”, and it works even if your Stills frame is empty."],
+ fig:"produire",figL:"At level 2, you produce 2 barrels at once.",fig2:"docksL",fig2L:"The Docks. An ambush requires a Family Member on the spot, you'll learn about it in chapter 5.",
+ ref:["You can also play without any Stills: barrels can be bought from the Rum-runners, and they can be stolen. That's step 3, then chapter 5."],
+ q:[{q:"You open your Nightclub in district 5, and its benefit is “Produce barrels”. How many do you produce?",
+  sc:{z:1,v:["carte","act"],B:{8:[["D","v",0,0],0],5:[["N","v",0,0],0]},nv:[1,1,2,1,1]},
+  o:["2: your Stills are Operating, and the track shows ×2.","None: you first need a card in the Stills frame.","1: without a card, you only produce one barrel."],
+  w:"Only your Operating Stills and your level matter. A Stills card is one way to trigger the action, but here the benefit takes care of it."}]},
+{id:"camions",b:3,pos:10,t:"Your Trucks deliver",l:"A barrel only sells next to a bar. To get it there, you need a Truck, a discreet driver… and a good route! Off to the Garage.",
+ r:["<b>Enter the city wherever you like.</b> The first time, your Truck leaves your board and arrives in the district of your choice, without spending any movement. After that, it stays in the city and sets off from where it stopped.",
+    "<b>Drive from district to district.</b> Your Truck's range is the number printed below your Fleet marker. The person on the left at the Garage adds 2, and some Fleet cards add 2 more. Each adjacent district you enter costs 1 movement, and diagonals aren't allowed.",
+    "<b>Load up along the way.</b> A Truck holds up to 2 barrels. In the district of your Operating Stills, it picks up the ones you've produced.",
+    "<b>Deliver along the way too.</b> In a district where you have an Operating building without a barrel, place one next to it. A building never has more than one barrel. Loading and delivering cost no movement.",
+    "<b>At Fleet level 3, you get a second Truck.</b> Each one has the full range, but they can't pass barrels to each other."],
+ fig:"lieu",figL:"The Garage. On the left, the delivery comes from the Fleet card's action. On the right, you deliver without playing a card.",fig2:"route",fig2L:"With a range of 2: the Truck enters district 8, loads 2 barrels, then delivers one in district 7 and the other in district 4.",
+ p:[["Driving through Central Park","Go around Central Park, no Truck can drive through it. Districts 13 and 15 are therefore not adjacent to districts 14 and 16."]],
+ ref:["A Truck may finish its movement with barrels on board: it keeps them for the next delivery.",
+      "You never deliver to the Stills.",
+      "With 2 players, Trucks drive through blocked districts like any other.",
+      "With two Trucks, the rulebook recommends finishing the first one's route before starting the second one's."],
+ q:[{q:"At the Garage, you talk with the person on the left and play a Fleet card without a range bonus. How much movement do you have?",
+  sc:{v:["act"],nv:[1,1,1,3,1]},
+  o:["5 for each of your two Trucks.","5 to share between your two Trucks.","3 for each of your two Trucks."],
+  w:"The Fleet track shows ×3, and the person on the left adds 2. That range applies to each Truck, and you have two of them from level 3."}]},
+{id:"contrebande",b:3,pos:11,t:"Buying from the Rum-runners",l:"Not enough barrels? Four Ships loaded with booze are waiting in the ports of Manhattan, and their captains don't ask questions!",
+ r:["<b>Bring a Truck to a district whose port has a Ship.</b> You can then buy its barrels, in the middle of your route.",
+    "<b>Pay the price shown below the Ship's rightmost barrel</b>, on the City Docks board, and load it. Barrels leave from right to left, so the next one often costs more.",
+    "<b>Buy at most 2 barrels per Ship</b>, even if you have two Trucks there.",
+    "<b>Then the Ship sails off.</b> It moves clockwise to the next port without a Ship. If it stops along your route, you can even buy from it again on the same trip!"],
+ fig:"bateaux",fig2:"ports",fig2L:"For example, if you buy from Arnold Rothstein in district 7, his Ship leaves for the port in district 13.",
+ p:[["Placing a bought barrel straight next to a bar","A barrel you buy always goes onto your Truck first: keep some room on board."]],
+ ref:["If the Ship is empty, pay the price of its leftmost space, and take the barrel from the supply."],
+ q:[{q:"Your Truck is in district 16. You buy 1 barrel from Al Capone. Where does his Ship go?",
+  sc:{v:["carte"],bo:{7:"arn",2:"ste",12:"san",16:"cap"}},
+  o:["To the port in district 6.","To the port in district 12, next to Sandra's Ship.","Nowhere: it still has barrels left."],
+  w:"The Ship leaves even after a single barrel is bought. Going clockwise, the next port is in district 12, but it's taken. So the Ship carries on to district 6."}]},
+{id:"vendre",b:3,pos:12,t:"Selling at the right price",l:"The barrels are delivered, the band is playing, the customers are thirsty. All that's left is to cash in!",
+ r:["<b>You sell when an action tells you to</b>, most often that of a Party card.",
+    "<b>Only barrels next to your Operating buildings can be sold.</b> Those still on a Truck or at the Stills will have to wait.",
+    "<b>Your Party marker sets the limit</b>: sell up to the number of barrels printed below it. You choose which ones.",
+    "<b>Your Infamy sets the prices.</b> Look at the last barrel space your marker has reached or passed: a Speakeasy sells at the lower of the two prices, a Nightclub or a Casino at the higher one.",
+    "<b>Take the money as cash</b>, and return the barrels to the supply. Your empty buildings can receive a delivery again."],
+ fig:"prix",figL:"An example: with an Infamy of 14, the last barrel space you've reached is 12.",
+ q:[{q:"You play a Party card. How much do you earn by selling?",
+  sc:{z:1,v:["carte","act","prix"],B:{7:[["S","v",0,1],0],9:[["N","v",0,1],0],12:[["C","v",0,1],0]},fl:[9],nv:[2,3,2,3,3],px:13},
+  o:["$35: one barrel at $15 and one at $20.","$55: one barrel at $15 and two at $20.","$30: two barrels at $15."],
+  w:"Your limit is 3 barrels, but your Nightclub in district 9 isn't Operating because of the Cop. That leaves your Speakeasy at $15 and your Casino at $20."}]},
+{id:"livraison",b:3,pos:8,t:"Over to you: a night of deliveries",l:"You're at the wheel! Fill your bars, then sell at the best price.",lab:"c4"}
 ],
 tm:{t:"ACT 1, moment by moment",h:"A game with 3 or 4 players. The app plays your four turns, your opponents' turns aren't shown. What has just changed is highlighted.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"Your four Capos have been played, the ACT ends… and here come the Mobsters! That's for chapter 7. If it isn't all clear yet, that's normal: the next steps go over the main points of what you've just seen.",
@@ -548,6 +612,43 @@ c3:{t:"Over to you: growing your empire",h:"",bravo:"Five decisions without a mi
   {k:"rem",q:"You open a Nightclub on an empty space. How much do you pay?",
    o:["$12.","$7.","$4."],
    w:"Your two empty groups do give you a $5 discount, but only for upgrading a Speakeasy. On an empty space, you pay the full cost."}]}},
+mj:{c4:{sit:"A game with 3 or 4 players. You're talking with the person on the left at the Garage: your Fleet is at level 1 (range 2), and this person adds 2. So your Truck has <b>4 movement</b>. Your goal: deliver a barrel to your Nightclub in district 5 and to your Speakeasies in districts 7 and 10.",
+  sitV:"On your next turn, you play the Party card “Piano Lounge”. Your Infamy is 8.",
+  ph:["Deliver","Sell","Cash in"],
+  qEntre:"Which district does your Truck enter? It's free.",
+  vers:"Drive to district:",
+  ici:"In district {n}, you can:",
+  bCh:"Load 1 barrel",
+  bA1:"Buy 1 barrel",
+  bA2:"Buy 2 barrels",
+  bLi:"Deliver 1 barrel",
+  bRe2:"Restart the delivery",
+  entre:"Your Truck enters district {n}, without spending any movement.",
+  roule:"Your Truck arrives in district {n}. Movement left: {m}.",
+  roule0:"Your Truck arrives in district {n}. That was its last movement.",
+  charge:"A barrel goes from your Stills onto the Truck.",
+  achat:"You pay {n}. Sandra's Ship leaves the port at once and sails to the one in district 13.",
+  livre:"Delivered! The barrel is next to your building.",
+  livreT:"Your three Operating buildings each have their barrel, great run!",
+  errPor:"Districts {a} and {n} aren't adjacent. A Truck moves one adjacent district at a time, never diagonally.",
+  errCap:"There isn't enough room: a Truck holds up to 2 barrels.",
+  errFlic:"There's a Cop in district 9 and no Family Member protects your Speakeasy. It isn't Operating, so it can't receive a barrel.",
+  errPlein:"This building already has its barrel, and it never has more than one.",
+  bloque:"Your Truck has no movement left, and some buildings are still waiting. Try another route!",
+  reprise:"The night starts over, your Truck hasn't entered the city yet.",
+  indice:"A hint: enter district 8, and end your run in district 10.",
+  qV:"Which barrels do you sell?",
+  ven:[["The Nightclub's and one Speakeasy's",""],["The two Speakeasies'","It's allowed, but a waste: a Nightclub sells at a higher price, and your limit is 2 barrels."],["All three","Your Party marker shows ×2: you sell 2 barrels at most."]],
+  okV:"Good choice! Your limit is 2 barrels, and the Nightclub sells at the higher price. The third barrel will wait for the next Party.",
+  qE:"How much do you earn?",
+  enc:[["$25",""],["$20","The Nightclub uses the higher of the two prices, so $15."],["$35","You'd need an Infamy of at least 12. At 8, the last barrel space you've reached is 5."]],
+  okE:"$15 for the Nightclub and $10 for the Speakeasy, in cash.",
+  bravo:"A night without a single mistake: your customers raise a glass to you!",
+  b:{por:["A Truck drives from one adjacent district to the next","camions"],
+  act:["You deliver to an Operating building without a barrel","camions"],
+  cap:["A Truck holds up to 2 barrels","camions"],
+  lim:["The Party level limits your sales, so pick the best ones","vendre"],
+  prix:["The price depends on your Infamy and on the building","vendre"]}}},
 aide:`<h1>Reference</h1>
 <h2>Your turn</h2>
 <ol class="phases"><li><b>A Helper card</b>, if you like: gain its benefit, then put it behind your Safe screen.</li>
@@ -578,7 +679,15 @@ aide:`<h1>Reference</h1>
 <li><b>When you open a Nightclub or a Casino:</b> only one of each per Zone. A Casino also requires 1 Operations card from your hand.</li>
 <li><b>When you upgrade a Speakeasy:</b> take off the cost of your rightmost empty group. No discount on an empty space.</li>
 <li><b>When a building stops Operating:</b> it keeps its barrel, but it counts as if it didn't exist.</li></ul>
-<p class="muted">This reference sheet will grow with the coming chapters: booze, Family Members, Restaurant and Lucky Luciano phase.</p>`
+<h2>The booze</h2>
+<ul class="quand"><li><b>When you produce:</b> you need Operating Stills. The number of barrels is printed below your Stills marker, and the card isn't required.</li>
+<li><b>When a Truck enters the city:</b> it chooses its district, without spending any movement. After that, 1 movement per adjacent district, with no diagonals and never through Central Park.</li>
+<li><b>When you work out its range:</b> the number below your Fleet marker, plus 2 with the person on the left at the Garage, plus 2 with some Fleet cards. It applies to each Truck.</li>
+<li><b>When you load:</b> up to 2 barrels per Truck, taken from your Operating Stills or bought from a Ship in the same district.</li>
+<li><b>When you buy from a Ship:</b> pay the price below the rightmost barrel, 2 barrels at most, then move the Ship clockwise to the next empty port.</li>
+<li><b>When you deliver:</b> 1 barrel per Operating building that has none, never to the Stills. Loading and delivering cost no movement.</li>
+<li><b>When you sell:</b> your Party level sets the number of barrels, your Infamy sets the prices. The lower one for a Speakeasy, the higher one for a Nightclub or a Casino.</li></ul>
+<p class="muted">This reference sheet will grow with the coming chapters: Family Members, Restaurant and Lucky Luciano phase.</p>`
 };
 
 /* ---------- Speakeasy : moteur du tutoriel (repris de Brass Birmingham) ----------
@@ -607,8 +716,11 @@ const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
    carte : Manhattan, seize Districts et leurs emplacements Bâtiment (disposition et voisinages lus sur la photo du plateau, 30/12/2026).
    e.B = {district:[une entrée par emplacement : 0 (libre) ou [lettre S | D | N | C, 'v' vous | 'a' adversaire, Gangster 0/1, tonneau 0/1]]}
    e.hl = Districts mis en avant ; [lettre 'M', 'm'] = Speakeasy Mafieux ; e.fo = {district: Force des Mafieux} ; e.fl = Districts avec un Flic ;
-   e.ca = District du Camion ; e.z = 1 : seulement les Districts 4 à 12 */
+   e.ca = District du Camion, e.cb = tonneaux à son bord ; e.ro = [Districts] : le trajet du Camion ; e.bo = {district: arn | ste | san | cap} : les Bateaux dans leurs Ports (les sept Ports sont alors dessinés) ; e.z = 1 : seulement les Districts 4 à 12 */
 const DG={1:[0,60,66,104],2:[66,44,78,72],3:[66,116,78,94],4:[144,14,90,80],5:[144,94,90,58],6:[144,152,90,62],7:[240,0,90,72],8:[240,72,90,60],9:[240,132,90,72],10:[330,0,90,72],11:[330,72,90,60],12:[330,132,90,72],13:[426,0,114,78],15:[540,0,114,78],14:[426,126,114,78],16:[540,126,114,78]};
+/* les sept Ports, dans le sens horaire, et le côté du District où ils sont (photo du plateau, 31/12/2026) ; couleurs, noms et prix des Bateaux : plateau Docks (livret p. 4), prix de gauche à droite */
+const PORT={1:1,2:0,7:0,13:0,16:1,12:1,6:1},PORTS=[1,2,7,13,16,12,6],BT={arn:['#c3c8cc',[7,6,6,5,4]],ste:['#3fb5ae',[9,8,7,6,5]],san:['#ef9a3c',[9,8,7,6,5]],cap:['#c98d9c',[10,9,8,7,6]]};
+const portSuivant=(d,occ)=>{let i=PORTS.indexOf(d);do i=(i+1)%7;while(occ.includes(PORTS[i]));return PORTS[i]};
 function carte(e){const B=e.B||{},hl=e.hl||[],tt=Object.values(B).flat().filter(Boolean),P=TB.cartLeg;let g='',top='';
  const vus=Object.keys(DG).filter(k=>!e.z||(+k>=4&&+k<=12));
  vus.forEach(k=>{const [x,y,w,h]=DG[k],n=+k>12?3:2,cl=+k<7?' dt':+k>12?' ut':'',r=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="d-c${cl}`;
@@ -622,10 +734,14 @@ function carte(e){const B=e.B||{},hl=e.hl||[],tt=Object.values(B).flat().filter(
    if(b[3])top+=`<circle cx="${sx+31}" cy="${sy+2}" r="6.5" class="d-t"/>`}
   if((e.fl||[]).includes(+k))top+=`<rect x="${x+w-39}" y="${y+5}" width="33" height="17" rx="4" class="d-f"/><text x="${x+w-22.5}" y="${y+17.5}" class="d-ft">${TB.flic}</text>`;
   if((e.fo||{})[k]){const L=TB.act.for.length>5?62:52;top+=`<rect x="${x+w-L-4}" y="${y+5}" width="${L}" height="17" rx="4" class="d-o"/><text x="${x+w-L/2-4}" y="${y+17.5}" class="d-ot">${TB.act.for} ${e.fo[k]}</text>`}
-  if(e.ca===+k)top+=`<rect x="${x+w-54}" y="${y+5}" width="48" height="17" rx="4" class="d-k"/><text x="${x+w-30}" y="${y+17.5}" class="d-kt">${TB.camion}</text>`});
- if(!e.z)g+=`<rect x="426" y="84" width="228" height="36" rx="4" class="d-p"/><text x="540" y="108" class="d-z">Central Park</text><text x="117" y="238" class="d-z">Downtown</text><text x="330" y="238" class="d-z">Midtown</text><text x="540" y="238" class="d-z">Uptown</text>`;
- const L=[...new Set(tt.map(b=>b[0]))],leg=[P.base,tt.length<vus.length*2?P.vide:'',L.map(l=>P[l]).join(' '),tt.some(b=>b[1]==='v')?P.v:'',tt.some(b=>b[1]==='a')?P.a:'',tt.some(b=>b[3])?P.t:'',e.fo?P.fo:'',e.fl?P.fl:'',tt.some(b=>b[2])?P.g:'',hl.length?P.hl:''].filter(Boolean).join(' ');
- return `<figure class="fig"><svg viewBox="${e.z?'141 -3 282 220':'-3 -3 660 248'}" style="max-width:${e.z?400:660}px" role="img" aria-label="${TB.cartAlt}">${g+top}</svg><figcaption class="cle">${leg}</figcaption></figure>`}
+  if(e.bo&&k in PORT){const b=e.bo[k],G=!e.z,pw=G?(+k===1?62:104):Math.min(w-8,84),ph=G?28:20,px=+k===2?140-pw:x+(w-pw)/2,py=PORT[k]?y+h+6:y-ph-6,sz=G?' style="font-size:20px"':'';top+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="5" ${b?`style="fill:${BT[b][0]};stroke:#1c1a17"`:'class="d-q"'}/><text x="${px+pw/2}" y="${py+(G?21:14.5)}" class="${b?'d-bt':'d-qt'}"${sz}>${b?TB.bat[b][0]:TB.port}</text>`}
+  const cy=y+((e.fl||[]).includes(+k)?19:0);
+  if(e.ca===+k&&e.cb)for(let i=0;i<e.cb;i++)top+=`<circle cx="${x+w-61}" cy="${cy+8+i*11}" r="5" class="d-t"/>`;
+  if(e.ca===+k)top+=`<rect x="${x+w-54}" y="${cy+5}" width="48" height="17" rx="4" class="d-k"/><text x="${x+w-30}" y="${cy+17.5}" class="d-kt">${TB.camion}</text>`});
+ const zy=e.bo?272:238;if(!e.z)g+=`<rect x="426" y="84" width="228" height="36" rx="4" class="d-p"/><text x="540" y="108" class="d-z">Central Park</text><text x="117" y="${zy}" class="d-z">Downtown</text><text x="330" y="${zy}" class="d-z">Midtown</text><text x="540" y="${zy}" class="d-z">Uptown</text>`;
+ if(e.ro){const c=e.ro.map(k=>[DG[k][0]+DG[k][2]/2,DG[k][1]+17]),z=c.length-1,u=Math.atan2(c[z][1]-c[z-1][1],c[z][0]-c[z-1][0]),pt=(t)=>`${c[z][0]-13*Math.cos(u+t)} ${c[z][1]-13*Math.sin(u+t)}`;g+=`<path d="M${c.map(q=>q.join(' ')).join('L')}M${pt(.55)}L${c[z].join(' ')}L${pt(-.55)}" class="d-r"/>`}
+ const L=[...new Set(tt.map(b=>b[0]))],leg=[P.base,tt.length<vus.length*2?P.vide:'',L.map(l=>P[l]).join(' '),tt.some(b=>b[1]==='v')?P.v:'',tt.some(b=>b[1]==='a')?P.a:'',e.cb||tt.some(b=>b[3])?P.t:'',e.fo?P.fo:'',e.fl?P.fl:'',tt.some(b=>b[2])?P.g:'',e.ro?P.ro:'',e.bo?P.po:'',e.bo&&Object.keys(e.bo).some(k=>vus.includes(k))?P.ba:'',hl.length?P.hl:''].filter(Boolean).join(' ');
+ return `<figure class="fig"><svg viewBox="${e.z?(e.bo?'141 -30 282 274':'141 -3 282 220'):e.bo?'-3 -38 660 320':'-3 -3 660 248'}" style="max-width:${e.z?400:660}px" role="img" aria-label="${TB.cartAlt}">${g+top}</svg><figcaption class="cle">${leg}</figcaption></figure>`}
 /* plateau Activités : valeurs imprimées sous chaque niveau (plateau lu sur les photos de Paul, piste Flotte confirmée le 30/12/2026).
    e.nv = [Salon VIP, Soirée, Distillerie, Flotte, Force] ; e.cj = {activité: clé de la carte posée} */
 const VAL=[[1,2,2,3,4],[2,2,3,3,4],[1,2,2,3,4],[2,3,3,4,4],[1,2,3,4,5]],AC=['vip','soi','dis','flo','for'];
@@ -633,16 +749,20 @@ const pi5=(a,i,n,av)=>{const cl=j=>(i<4?j===4:j>2)?' d':'';return `<div class="p
 /* e.av = {activité: niveau précédent} : l'ancienne case est en pointillés */
 function plateauA(e){const cj=e.cj||{},av=e.av||{},T=TB.act;
  const bloc=(a,i)=>{const k=cj[a]&&TB.cartes[cj[a]],n=k&&(k[1].match(/[«“].*/)||[''])[0];
-  return `<div class="c-${a}"><div class="t">${T[a]}</div><div class="kd${k?'':' v'}">${k?`<span>${n||T.carte}</span><b>${TB.influ} ${k[4]}</b>`:T.vide}</div>${pi5(a,i,e.nv[i],av[a])}<div class="di">${T.dit[i]}</div></div>`},
+  return `<div class="c-${a}"><div class="t">${T[a]}</div><div class="kd${k?'':' v'}">${k?`<span>${n||T.carte}</span><b>${TB.influ} ${k[4]}</b>`:a==='dis'&&e.fu?'':T.vide}${a==='dis'&&e.fu?`<span class="fu">${'<i></i>'.repeat(e.fu)}</span>`:''}</div>${pi5(a,i,e.nv[i],av[a])}<div class="di">${T.dit[i]}</div></div>`},
  z=(x,c)=>`<div class="z${c||''}">${x}</div>`,R=T.reste;
  return `<div class="pa">${bloc('vip',0)}${bloc('soi',1)}<div class="fo c-for">${e.tout?z(R[0])+z(R[1])+z(R[2]):''}<div class="t">${T.for}</div>${pi5('for',4,e.nv[4],av.for)}<div class="di">${T.dit[4]}</div></div>${bloc('dis',2)}${bloc('flo',3)}${e.tout?`<div class="bas">${z(R[3],' l')}${z(R[4],' l')}</div><div class="cre"></div><div class="bas">${z(R[5],' l')}${z(R[6])}${z(R[7])}</div>`:''}</div>`}
-const activites=e=>`<figure class="fig">${plateauA(e)}<figcaption class="cle">${TB.act.leg}</figcaption></figure>`;
+const activites=e=>`<figure class="fig">${plateauA(e)}<figcaption class="cle">${TB.act.leg}${e.fu?' '+TB.act.fu:''}</figcaption></figure>`;
 /* Bâtiments en réserve. e.bt = neuf cases du bas à gauche (1 : encore là, 0 : parti) ; e.bn, e.bc = Nightclubs et Casinos restants (3 cases chacun). Prix et bonus lus sur le plateau. */
 function bati(e){const T=TB.bati,cs=(l,b,let_)=>`<div class="c">${b.map((x,i)=>`<div><i${l[i]?'':' class="v"'}>${l[i]?let_[i]:''}</i>${x}</div>`).join('')}</div>`;let h='';
  if(e.bt)h+=`<div class="bt g3">${[0,1,2].map(g=>{const l=e.bt.slice(g*3,g*3+3),v=l.every(x=>!x);return `<div class="bg">${cs(l,T.b[g],g===1?['S','D','S']:['S','S','S'])}<div class="r">${TB.dol.replace('{n}',[3,5,8][g])}${v?` <em>${T.rem} ${TB.dol.replace('{n}',[3,5,8][g])}</em>`:''}</div></div>`}).join('')}</div>`;
  if(e.bn)h+=`<div class="bt g2"><div class="bg"><div class="h">Nightclubs</div>${cs(e.bn,T.n,['N','N','N'])}<div class="r">${T.pn}</div></div><div class="bg"><div class="h">Casinos</div>${cs(e.bc,['','',''],['C','C','C'])}<div class="r">${T.pc}</div></div></div>`;
  const pl=(e.bt||[]).concat(e.bn||[],e.bc||[]);
  return `<figure class="fig">${h}<figcaption class="cle">${[T.leg,e.bt?T.sd:'',e.bn?T.nc:'',T.b2].filter(Boolean).join(' ')}${pl.includes(0)?' '+T.vide:''}</figcaption></figure>`}
+/* Bateaux du plateau Docks : e.bx = {bateau: tonneaux restants}, les tonneaux partent par la droite */
+const docks=e=>`<figure class="fig"><div class="dk">${Object.keys(e.bx).map(b=>`<div style="--c:${BT[b][0]}"><b>${TB.bat[b][1]}</b><div class="p">${BT[b][1].map((x,i)=>`<span><i${i<e.bx[b]?'':' class="v"'}></i>${TB.dol.replace('{n}',x)}</span>`).join('')}</div></div>`).join('')}</div><figcaption class="cle">${TB.docksLeg}${Object.values(e.bx).some(n=>n<5)?' '+TB.docksV:''}</figcaption></figure>`;
+/* prix d'un tonneau : les trois cases tonneau de la piste de Notoriété, la plus haute en haut, comme sur la piste ; e.px = votre Notoriété */
+const prix=e=>{const T=TB.prix,on=e.px>=19?19:e.px>=12?12:5;return `<figure class="fig"><div class="px"><div class="h"><span>${T.h[0]}</span><span>${T.h[1]}</span><span>${T.h[2]}</span></div>${[[19,20,25],[12,15,20],[5,10,15]].map(r=>`<div class="${r[0]===on?'on':''}"><span>${T.c.replace('{n}',r[0])}</span><span>${TB.dol.replace('{n}',r[1])}</span><span>${TB.dol.replace('{n}',r[2])}</span></div>`).join('')}</div><figcaption class="cle">${T.leg.replace('{n}',e.px)}</figcaption></figure>`};
 /* une attaque réussie */
 function attaque(){const A=TB.att,b=(x,c)=>`<div class="${c||''}"><big>${x[0]}</big>${x[1]}</div>`;return `<figure class="fig"><div class="eq">${b(A.v,'me')}<span>+</span>${b(A.h,'me')}<span>=</span>${b(A.t,'me')}<span>&gt;</span>${b(A.m,'ma')}</div><figcaption class="cle">${A.leg}</figcaption></figure>`}
 /* anatomie d'une carte (« Ask your Doctor », lue sur la photo : bonus et action à gauche, Influence à droite, affiche dessous ; l'affiche est de notre dessin) */
@@ -663,7 +783,7 @@ const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>
 /* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
 const etat=(e,av)=>`<div class="etat">${Object.keys(TB.et).filter(k=>e.et[k]||(av&&av.et&&av.et[k]!==e.et[k])).map(k=>`<span class="${av&&av.et&&av.et[k]!==e.et[k]?'ch':''}">${TB.et[k]} <b>${k==='cash'||k==='cof'?TB.dol.replace('{n}',e.et[k]):e.et[k]}</b></span>`).join('')}</div>`;
 /* un état du tour montré ou d'une décision : e.v = panneaux ; les cartes passent toujours sous le dessin */
-function scene(e,av){return (e.et?etat(e,av):'')+['carte','lieu','bati','act','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
+function scene(e,av){return (e.et?etat(e,av):'')+['carte','docks','lieu','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
 
 /* ---------- l'ACTE montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Partie à 3 ou 4 joueurs, ACTE 1. Mise en scène : départ Distillerie au District 8 (5 $), carte Salon VIP « Livre ».
@@ -717,13 +837,54 @@ const C3=[{v:['lieu','carte','act'],li:'ent',moi:1,z:1,B:{10:[['M','m'],['S','a'
  {v:['carte'],B:{14:[['N','v',0,0],0,0],16:[['S','v',0,0],0,0],5:[['S','v',0,0],0]}},
  {v:['bati'],bt:[0,0,0,0,0,0,1,1,1],bn:[1,1,1],bc:[1,1,1],et:{cash:20}}];
 LABS.c3=suite('empire',()=>PARC.cs.c3,C3);
+/* chapitre 4, mini-jeu (plan validé par Paul) : une nuit de livraison. L'apprenant conduit vraiment le Camion, District par District (4 à 12).
+   Garage, personne de gauche : Flotte au niveau 1 (portée 2) + 2 = 4 déplacements. Distillerie active au District 8, 2 tonneaux. À livrer : Nightclub du 5, Speakeasies du 7 et du 10 ;
+   le Speakeasy du 9 est inactif (Flic). Le Bateau de Sandra « Bluie » Daisy est au Port du District 7, plein (5 $ le premier tonneau).
+   Une solution en 4 déplacements : 8 (charger 2), 5 (livrer), 8, 7 (livrer, acheter 1), 10 (livrer). D'autres existent, toutes sont acceptées.
+   Puis la vente : Soirée au niveau 2 (2 tonneaux), Notoriété 8 (10 $ et 15 $).
+   Bilan : por (District voisin), act (Bâtiment actif sans tonneau), cap (2 tonneaux par Camion), lim (limite de vente), prix. Textes : PARC.mj.c4. */
+const VOIS={4:[5,7,8],5:[4,6,8,9],6:[5,9],7:[4,8,10],8:[4,5,7,9,11],9:[5,6,8,12],10:[7,11],11:[8,10,12],12:[9,11]};
+function mjLivrer(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz"></div></div>`,
+ init:h=>{const X=X0(),Z=$('.mjz',h),K=['por','act','cap','lim','prix'],NV=[1,2,2,1,2];let S,ordre;
+  const route=()=>({ph:'liv',cash:20,ca:0,cb:0,mv:4,fu:2,bx:5,bo:{7:'san',12:'cap'},B:{5:[['N','v',0,0],0],7:[['S','v',0,0],['S','a',0,0]],8:[['D','v',0,0],0],9:[['S','v',0,0],0],10:[['S','v',0,0],0]}});
+  const neuf=()=>{S=Object.assign(route(),{f:{},msg:'',bad:0,fin:null,ess:0})};
+  const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1},R=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+  const reste=()=>[5,7,10].filter(k=>!S.B[k][0][3]).length;
+  const clore=()=>{const n=K.filter(k=>!S.f[k]).length,v=verdict(n,K.length,X.bravo);S.ph='fin';S.fin=[v[1],v[0]];if(v[1])return finLab(id);ST.rate[id]=1;saveST()};
+  const A={
+   d:k=>{k=+k;if(!S.ca){S.ca=k;return dit(R(X.entre,{n:k}))}if(!VOIS[S.ca].includes(k))return dit(R(X.errPor,{a:S.ca,n:k}),'por');S.ca=k;S.mv--;dit(R(S.mv?X.roule:X.roule0,{n:k,m:S.mv}))},
+   ch:()=>{if(S.cb===2)return dit(X.errCap,'cap');S.cb++;S.fu--;dit(X.charge)},
+   ac:n=>{n=+n;if(S.cb+n>2)return dit(X.errCap,'cap');let c=0;for(let i=0;i<n;i++)c+=BT.san[1][--S.bx];S.cb+=n;S.cash-=c;S.bo={12:'cap'};dit(R(X.achat,{n:TB.dol.replace('{n}',c)}))},
+   li:()=>{if(S.ca===9)return dit(X.errFlic,'act');const b=S.B[S.ca][0];if(b[3])return dit(X.errPlein,'act');b[3]=1;S.cb--;if(reste())return dit(X.livre);S.ph='ven';ordre=melange([0,1,2]);dit(X.livreT)},
+   re2:()=>{Object.assign(S,route());S.ess++;dit(X.reprise)},
+   v:k=>{if(k!=='0')return dit(X.ven[+k][1],'lim');S.ph='enc';ordre=melange([0,1,2]);dit(X.okV)},
+   e:k=>{if(k!=='0')return dit(X.enc[+k][1],'prix');S.B[5][0][3]=0;S.B[7][0][3]=0;S.cash+=25;dit(X.okE);clore()},
+   re:()=>neuf()};
+  const bt=(a,t,c)=>`<button type="button"${c?` class="${c}"`:''} data-a="${a}">${t}</button>`;
+  const d=()=>{const fin=S.ph==='fin',ix={liv:0,ven:1,enc:2,fin:2}[S.ph];let b='';
+   if(S.ph==='liv'){const mien=S.B[S.ca]&&S.ca!==8,nums=bl=>`<div class="row">${[4,5,6,7,8,9,10,11,12].filter(k=>k!==S.ca).map(k=>`<button type="button" class="mj-n" data-a="d:${k}" aria-label="${TB.district} ${k}">${k}</button>`).join('')}</div>`;
+    if(!S.ca)b=`<p class="mj-q">${X.qEntre}</p>${nums()}`;
+    else{const ac=(S.ca===8&&S.fu?bt('ch',X.bCh):'')+(S.bo[S.ca]==='san'?bt('ac:1',X.bA1)+bt('ac:2',X.bA2):'')+(mien&&S.cb?bt('li',X.bLi):'');
+     b=`${ac?`<p class="mj-l">${R(X.ici,{n:S.ca})}</p><div class="row">${ac}</div>`:''}${S.mv?`<p class="mj-l">${X.vers}</p>${nums()}`:ac?'':`<p class="mj-q">${X.bloque}</p>`}<div class="row" style="margin-top:12px">${bt('re2',X.bRe2,S.mv||ac?'ghost':'pri')}</div>${S.ess?`<p class="small" style="margin:8px 0 0">${X.indice}</p>`:''}`}}
+   else if(S.ph==='ven')b=`<p class="mj-q">${X.qV}</p><div class="row choix">${ordre.map(i=>bt('v:'+i,X.ven[i][0])).join('')}</div>`;
+   else if(S.ph==='enc')b=`<p class="mj-q">${X.qE}</p><div class="row choix">${ordre.map(i=>bt('e:'+i,X.enc[i][0])).join('')}</div>`;
+   Z.innerHTML=`<p class="mj-sit">${ix?X.sitV:X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===ix?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${ix?carte({z:1,B:S.B,fl:[9]}):carte({z:1,B:S.B,fl:[9],ca:S.ca,cb:S.cb,bo:S.bo})}${etat({et:ix?{cash:S.cash}:{cash:S.cash,mv:S.mv,cb:S.cb,fut:S.fu}})}${!ix&&S.bo[7]?docks({bx:{san:S.bx}}):''}${ix?activites({nv:NV,cj:{soi:'piano'}})+prix({px:8}):''}
+    <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}">${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
+    ${b}${fin||ix?`<div class="row">${bt('re',U.re,'ghost mj-re')}</div>`:''}`;
+   $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]);d()});
+   $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
+  neuf();d()}}}
+LABS.c4=mjLivrer('livraison',()=>PARC.mj.c4);
 /* défi d'entrée d'un chapitre : {rang du chapitre : étape} */
-const DEFI={1:'premier-acte',2:'empire'};
+const DEFI={1:'premier-acte',2:'empire',3:'livraison'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
 const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1],tout:1}),lieu:()=>lieu({li:'gar'}),anat,pose,monte,attaque,
  reserve:()=>bati({bt:[1,1,1,1,1,1,1,1,1]}),grands:()=>bati({bn:[1,1,1],bc:[1,1,1]}),remise:()=>bati({bt:[0,0,0,0,0,0,1,1,0]}),
+ produire:()=>carte({z:1,B:{8:[['D','v',0,0],0]},hl:[8]})+activites({nv:[1,1,2,1,1],cj:{dis:'doc'},fu:2}),docksL:()=>lieu({li:'doc'}),
+ route:()=>carte({z:1,B:{8:[['D','v',0,0],0],7:[['S','v',0,1],0],4:[['S','v',0,1],0]},ro:[8,7,4]}),
+ bateaux:()=>docks({bx:{arn:5,ste:3,san:5,cap:5}}),ports:()=>carte({bo:{7:'arn',2:'ste',12:'san',16:'cap'}}),prix:()=>prix({px:14}),
  flics:()=>carte({z:1,B:{8:[['S','v',1,1],['N','a',0,0]],10:[['D','v',0,0],0]},fl:[8,10]})};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
