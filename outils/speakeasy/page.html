@@ -138,6 +138,14 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .mj-q{margin:12px 0 6px;font-weight:700}.mj-l{margin:12px 0 5px;font-weight:600}.mj .row{gap:6px}.mj-n{min-width:42px}.mj .fig{margin:8px 0}.mj-re{margin-top:14px}.mj-sit{margin:0 0 10px;line-height:1.5}
 .mj-ph{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:0 0 10px;font-size:12.5px}.mj-ph li{margin:0;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.mj-ph li.on{background:var(--sunk);color:var(--ink);font-weight:700}
 .d-q{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}.d-qt{font-size:12px;fill:var(--muted);text-anchor:middle}.d-bt{font-size:12px;font-weight:700;fill:#1c1a17;text-anchor:middle}.d-r{fill:none;stroke:#ffbe04;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+/* Docks (3 colonnes de Zone, 3 rangées, 2 places par case, bonus à droite), Ordre du tour, haut du plateau Activités, tuile Caisse */
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(76px,1fr);gap:5px 6px;max-width:520px;margin:0 auto;font-size:13.5px;line-height:1.25;text-align:center;align-items:stretch}.gd .c{display:flex;gap:5px;justify-content:center;align-items:center;padding:7px 3px;background:color-mix(in srgb,#3f6f86 34%,var(--sunk));border:2px solid transparent;border-radius:5px}.gd .c.on{border-color:var(--accent)}
+.gd .c>*{display:flex;align-items:center;justify-content:center;flex:0 1 34px;min-width:0;height:34px;margin:0;padding:0;border-radius:5px;border:1.5px dashed var(--muted);font-weight:700;background:none;color:var(--ink)}.gd .c>.v{background:var(--accent);color:var(--accent-ink);border:0}.gd .c>.a{background:var(--adv);color:#fff;border:0}.gd .c>button{border:2px solid var(--accent);background:var(--sunk);cursor:pointer}
+.gd .bo{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:5px;padding:4px;background:var(--sunk)}.gd .z{font-weight:700}.gd .z.on{text-decoration:underline;text-underline-offset:3px}
+.odt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:460px;margin:0 auto;text-align:center;font-size:14px;line-height:1.3}.odt>div{border:2px solid var(--line);background:var(--sunk);border-radius:7px;padding:7px 4px}.odt .on{border-color:var(--accent)}.odt big{display:block;font-size:19px;font-weight:700}.odt em{font-style:normal;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.gro{display:grid;grid-template-columns:minmax(62px,.5fr) minmax(0,1fr) minmax(62px,.5fr);gap:10px;max-width:440px;margin:0 auto;text-align:center;font-size:14px;line-height:1.3;border:4px solid #8a5a3a;border-radius:8px;background:var(--sunk);padding:10px}.gro .h{grid-column:1/-1;font-weight:700}.gro .s{display:grid;gap:6px}.gro .s span{border:1.5px dashed var(--muted);border-radius:5px;padding:5px 2px;font-weight:700}.gro .s .on{border:1.5px solid #d9b98b;background:#8a5a3a;color:#fff}
+.gro .m{display:grid;align-content:center;gap:4px;border:1.5px dashed var(--muted);border-radius:7px;padding:8px}.gro .m.on{border:2px solid #ecd39c;background:#1c1a17;color:#ecd39c}
+.dk .p.df{grid-template-columns:repeat(6,minmax(0,1fr))}.dk .p.df i{width:23px;height:23px;line-height:20px;font-style:normal;font-size:12.5px}.dk .p.df i.v{border-style:solid;color:var(--ink)}.dk .p.df i.b{background:#d8ecf5;color:#143a4a;border-color:#143a4a}.dk .p.df i.x{outline:2.5px solid var(--accent);outline-offset:1px}
 /* carte Activité en grand, ses trois parties repérées par des lettres */
 .an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
 .an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
@@ -299,11 +307,23 @@ function bati(e){const T=TB.bati,cs=(l,b,let_)=>`<div class="c">${b.map((x,i)=>`
  const pl=(e.bt||[]).concat(e.bn||[],e.bc||[]);
  return `<figure class="fig">${h}<figcaption class="cle">${[T.leg,e.bt?T.sd:'',e.bn?T.nc:'',T.b2].filter(Boolean).join(' ')}${pl.includes(0)?' '+T.vide:''}</figcaption></figure>`}
 /* Bateaux du plateau Docks : e.bx = {bateau: tonneaux restants}, les tonneaux partent par la droite */
-const docks=e=>`<figure class="fig"><div class="dk">${Object.keys(e.bx).map(b=>`<div style="--c:${BT[b][0]}"><b>${TB.bat[b][1]}</b><div class="p">${BT[b][1].map((x,i)=>`<span><i${i<e.bx[b]?'':' class="v"'}></i>${TB.dol.replace('{n}',x)}</span>`).join('')}</div></div>`).join('')}</div><figcaption class="cle">${TB.docksLeg}${Object.values(e.bx).some(n=>n<5)?' '+TB.docksV:''}</figcaption></figure>`;
+/* e.df : la défense aussi. Valeur de base imprimée à droite (livret p. 4) ; sous les tonneaux partis, lue pour Stephanie seulement (10, 11, 12 : livret p. 18), ne pas en montrer pour les autres */
+const DEF={arn:9,ste:10,san:11,cap:12};
+const docks=e=>`<figure class="fig"><div class="dk">${Object.keys(e.bx).map(b=>{const n=e.bx[b],d=e.df;return `<div style="--c:${BT[b][0]}"><b>${TB.bat[b][1]}</b><div class="p${d?' df':''}">${BT[b][1].map((x,i)=>`<span><i${i<n?'':` class="v${d&&i===n?' x':''}"`}>${d&&i>=n?DEF[b]+5-i:''}</i>${TB.dol.replace('{n}',x)}</span>`).join('')}${d?`<span><i class="b${n===5?' x':''}">${DEF[b]}</i></span>`:''}</div></div>`}).join('')}</div><figcaption class="cle">${e.df?TB.docksL2:TB.docksLeg}${!e.df&&Object.values(e.bx).some(n=>n<5)?' '+TB.docksV:''}${e.df?' '+TB.docksD:''}</figcaption></figure>`;
+/* les Docks du plateau principal : e.dg = trois rangées de six places (v : à vous, a : adversaire, . : libre), e.gc = colonne visée ; clic = places touchables */
+function gdocks(e,clic){const T=TB.gd,G=e.dg||['......','......','......'],s=G.join('');
+ return `<figure class="fig"><div class="gd">${G.map((l,r)=>[0,1,2].map(z=>`<div class="c${e.gc===z?' on':''}">${[0,1].map(k=>{const c=z*2+k,x=l[c];return x==='.'?clic?`<button type="button" data-a="g:${r}${c}" aria-label="${T.pl}, ${T.z[z]}, ${T.b[r]}">+</button>`:'<span></span>':`<span class="${x}">G</span>`}).join('')}</div>`).join('')+`<div class="bo">${T.b[r]}</div>`).join('')}${T.z.map((z,i)=>`<div class="z${e.gc===i?' on':''}">${z}</div>`).join('')}<div></div></div><figcaption class="cle">${[T.leg,s.includes('v')?T.v:'',s.includes('a')?T.a:'',e.gc!=null?T.c:''].filter(Boolean).join(' ')}</figcaption></figure>`}
+/* coût d'une protection selon l'Ordre du tour ; e.or = votre rang (0 à 3) */
+const ordre=e=>{const T=TB.or;return `<figure class="fig"><p style="text-align:center;margin:0 0 6px"><b>${T.h}</b></p><div class="odt">${T.t.map((x,i)=>`<div class="${e.or===i?'on':''}">${x}<big>${T.c.replace('{n}',4-i)}</big>${e.or===i?`<em>${T.moi}</em>`:''}</div>`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
+/* haut du plateau Activités : six cases Homme de Main, de 0 $ à 5 $ (trois de chaque côté), et la place de l'Associé (Waxey Gordon : livret p. 10 et 17) ; e.hm = Hommes de Main, e.as = Associé */
+function gros(e){const T=TB.gr,c=i=>`<span class="${i<e.hm?'on':''}">${TB.dol.replace('{n}',i)}</span>`;
+ return `<figure class="fig"><div class="gro"><div class="h">${T.h}</div><div class="s">${[0,1,2].map(c).join('')}</div><div class="m${e.as?' on':''}">${e.as?`<span>${T.as}</span><b>${T.nom}</b><span>${T.px}</span><span>${T.f}</span>`:T.vide}</div><div class="s">${[3,4,5].map(c).join('')}</div></div><figcaption class="cle">${[T.leg,e.hm?T.o:'',e.as?T.al:''].filter(Boolean).join(' ')}</figcaption></figure>`}
+/* une tuile Caisse, recto et verso (celle de l'exemple du livret, p. 18 et 22) */
+const caisse=()=>{const T=TB.cs,z=(h,x)=>`<div><p style="margin:0 0 5px"><b>${h}</b></p><div class="z"><b>${x[0]}</b><span>${x[1]}</span></div></div>`;return `<figure class="fig"><div class="aa">${z(T.r,T.x)}<span class="f">→</span>${z(T.v,T.y)}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
 /* prix d'un tonneau : les trois cases tonneau de la piste de Notoriété, la plus haute en haut, comme sur la piste ; e.px = votre Notoriété */
 const prix=e=>{const T=TB.prix,on=e.px>=19?19:e.px>=12?12:5;return `<figure class="fig"><div class="px"><div class="h"><span>${T.h[0]}</span><span>${T.h[1]}</span><span>${T.h[2]}</span></div>${[[19,20,25],[12,15,20],[5,10,15]].map(r=>`<div class="${r[0]===on?'on':''}"><span>${T.c.replace('{n}',r[0])}</span><span>${TB.dol.replace('{n}',r[1])}</span><span>${TB.dol.replace('{n}',r[2])}</span></div>`).join('')}</div><figcaption class="cle">${T.leg.replace('{n}',e.px)}</figcaption></figure>`};
 /* une attaque réussie */
-function attaque(){const A=TB.att,b=(x,c)=>`<div class="${c||''}"><big>${x[0]}</big>${x[1]}</div>`;return `<figure class="fig"><div class="eq">${b(A.v,'me')}<span>+</span>${b(A.h,'me')}<span>=</span>${b(A.t,'me')}<span>&gt;</span>${b(A.m,'ma')}</div><figcaption class="cle">${A.leg}</figcaption></figure>`}
+function attaque(A){A=A||TB.att;const b=(x,c)=>`<div class="${c||''}"><big>${x[0]}</big>${x[1]}</div>`;return `<figure class="fig"><div class="eq">${b(A.v,'me')}${A.g?`<span>×</span>${b(A.g,'me')}`:''}<span>+</span>${b(A.h,'me')}<span>=</span>${b(A.t,'me')}<span>&gt;</span>${b(A.m,'ma')}</div><figcaption class="cle">${A.leg}</figcaption></figure>`}
 /* anatomie d'une carte (« Ask your Doctor », lue sur la photo : bonus et action à gauche, Influence à droite, affiche dessous ; l'affiche est de notre dessin) */
 function anat(){const A=TB.anat,l=x=>`<span class="l">${x}</span>`;
  return `<figure class="fig"><div class="an"><div class="an-c"><div class="an-h"><div class="an-g"><div>${l('A')}${A.bonus}</div><div>${l('B')}${A.action}</div></div><div class="an-d">${l('C')}<big>2</big>${TB.influ}</div></div><div class="an-i"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M24 4h12v20c0 8 14 10 14 24v32c0 4-3 6-6 6H16c-3 0-6-2-6-6V48c0-14 14-16 14-24z" fill="#b8501c"/><rect x="15" y="50" width="30" height="24" fill="#f9ecd9"/></svg>Ask your Doctor</div></div><dl>${A.l.map((x,i)=>`<dt>${l('ABC'[i])}${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><figcaption class="cle">${A.leg}</figcaption></figure>`}
@@ -314,7 +334,7 @@ function pose(){const A=TB.pose,t='<i class="to"></i>',z=(h,k,n,b)=>`<div><p sty
 const monte=()=>`<figure class="fig"><div class="mo"><div><h4>${TB.monte[0]}</h4>${plateauA({nv:[1,1,1,3,1],av:{flo:2}})}</div><div><h4>${TB.monte[1]}</h4>${colNoto(7,6)}</div></div><figcaption class="cle">${TB.monte[2]}</figcaption></figure>`;
 /* un Lieu : TB.lieux[clé] = [nom, [personnes], [action encadrée], [actions propres à chaque personne], encadré en haut 1 | en bas 0] ; e.capo = rang de la personne occupée, e.moi = rang de celle avec qui l'on discute */
 /* Personnes Véreuses : petits bustes dessinés (dessin original) ; c = casquette, n = tête nue, f = cheveux longs. LIEUX = ordre des huit Lieux en haut du plateau (photo du plateau) */
-const LIEUX=['doc','hot','res','com','ent','urb','gar','par'],GENS={gar:'cc',doc:'cc',ent:'ncn',urb:'nnf'},HABIT=['#3f6f86','#a5562b','#5d6b4f'],PEAU=['#e9c4a0','#8a5a3a','#dcae86'];
+const LIEUX=['doc','hot','res','com','ent','urb','gar','par'],GENS={gar:'cc',doc:'cc',ent:'ncn',urb:'nnf',hot:'nc',com:'cnc'},HABIT=['#3f6f86','#a5562b','#5d6b4f'],PEAU=['#e9c4a0','#8a5a3a','#dcae86'];
 const buste=(t,i)=>`<svg viewBox="0 0 80 58" aria-hidden="true">${t==='f'?'<path d="M26 40c-4-22 0-36 14-36s18 14 14 36z" fill="#6b2f1c"/>':''}<path d="M8 58c1-14 12-18 24-19h16c12 1 23 5 24 19z" fill="${HABIT[i]}"/><path d="M33 38l7 10 7-10z" fill="#f6ecd8"/><rect x="35" y="30" width="10" height="11" rx="4" fill="${PEAU[i]}"/><ellipse cx="40" cy="23" rx="10.5" ry="12.5" fill="${PEAU[i]}"/>${t==='c'?'<path d="M27 18c0-11 6-14 13-14s13 3 13 12l7 4H27z" fill="#8a7350"/>':t==='n'?'<path d="M29 20c-1-11 4-15 11-15s12 4 11 15c-3-6-6-8-11-8s-8 2-11 8z" fill="#5e4433"/>':'<path d="M29 22c0-10 4-14 11-14s11 4 11 14c-6-1-12-4-14-8-1 4-4 7-8 8z" fill="#6b2f1c"/>'}</svg>`;
 function lieu(e){const L=TB.lieux[e.li],n=L[1].length,b=`<div class="b">${L[2]}</div>`,a=L[3].map(x=>`<div class="a">${x}</div>`).join('');
  return `<figure class="fig"><div class="li-h" aria-hidden="true">${LIEUX.map(k=>`<i${k===e.li?' class="on"':''}></i>`).join('')}</div><div class="li" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${buste(GENS[e.li][i],i)}${p}${e.capo===i?`<br><span class="small">${TB.occupe}</span>`:''}${e.moi===i?`<br><span class="moi">${TB.moi}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${TB.lieuLeg}</figcaption></figure>`}
@@ -325,7 +345,7 @@ const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>
 /* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
 const etat=(e,av)=>`<div class="etat">${Object.keys(TB.et).filter(k=>e.et[k]||(av&&av.et&&av.et[k]!==e.et[k])).map(k=>`<span class="${av&&av.et&&av.et[k]!==e.et[k]?'ch':''}">${TB.et[k]} <b>${k==='cash'||k==='cof'?TB.dol.replace('{n}',e.et[k]):e.et[k]}</b></span>`).join('')}</div>`;
 /* un état du tour montré ou d'une décision : e.v = panneaux ; les cartes passent toujours sous le dessin */
-function scene(e,av){return (e.et?etat(e,av):'')+['carte','docks','lieu','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
+function scene(e,av){return (e.et?etat(e,av):'')+['carte','docks','gdocks','lieu','ordre','gros','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='gdocks'?gdocks(e):v==='ordre'?ordre(e):v==='gros'?gros(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
 
 /* ---------- l'ACTE montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Partie à 3 ou 4 joueurs, ACTE 1. Mise en scène : départ Distillerie au District 8 (5 $), carte Salon VIP « Livre ».
@@ -417,16 +437,58 @@ function mjLivrer(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz"><
    $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
   neuf();d()}}}
 LABS.c4=mjLivrer('livraison',()=>PARC.mj.c4);
+/* ---------- mini-jeu du chapitre 5 : deux tours pour une embuscade. Force 3, 1 Gangster déjà à Midtown, Stephanie à 11 de défense :
+   il faut le nouveau Gangster à Midtown, le Gangster adverse loué et 3 Hommes de Main (3 × 3 + 3 = 12). Les défaites par égalité sont voulues. ---------- */
+function mjEmbuscade(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz"></div></div>`,
+ init:h=>{const X=X0(),Z=$('.mjz',h),K=['zon','ass','for','bar'],DF=11;let S;
+  const D=n=>TB.dol.replace('{n}',n),R=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+  const base=()=>({ph:0,cash:8,hm:1,gan:1,liv:0,dg:['a.....','..v...','...a..'],adv:0,ren:0,bo:{7:'ste',2:'cap'},B:{7:[['S','v',0,1],0],8:[['D','v',0,0],0],9:[['S','v',0,0],0],10:[['S','v',0,0],0]}});
+  const neuf=()=>{S=Object.assign(base(),{f:{},msg:'',bad:0,fin:null})};
+  const dit=(m,f)=>{S.msg=m;S.bad=!!f;if(f)S.f[f]=1};
+  const mid=()=>S.dg.map(l=>l.slice(2,4)).join('').split('v').length-1;
+  const A={
+   vi:()=>dit(X.eV,'zon'),
+   g:k=>{const r=+k[0],c=+k[1],z=c>>1;if(z!==1)return dit(z?X.eU:X.eD,'zon');S.dg[r]=S.dg[r].slice(0,c)+'v'+S.dg[r].slice(c+1);if(r===0)S.liv=1;if(r===2)S.hm++;S.ph=1;dit(X.ok[r])},
+   en:()=>{if(S.hm>S.cash)return dit(X.eC);const n=S.hm;S.cash-=n;S.hm++;dit(R(X.eg,{n:D(n)}))},
+   ft:()=>{S.ph=2;dit(X.t2)},
+   ad:()=>{S.adv^=1;dit('')},p:()=>{if(S.ren<S.hm)S.ren++;dit('')},m:()=>{if(S.ren)S.ren--;dit('')},
+   as:()=>dit(X.eS,'ass'),
+   la:()=>{const a=3*(mid()+S.adv)+S.ren;if(a<=DF)return dit(R(a===DF?X.eg0:X.ei,{a})+(9+S.hm<=DF?' '+X.bl:''),'for');
+    S.cash+=10-S.adv;S.hm-=S.ren;S.ph=3;dit(R(X.gg,{a}))},
+   rj:()=>{Object.assign(S,base());dit(X.rj)},
+   t:k=>{if(k==='7'||k==='9')return dit(X['e'+k],'bar');S.B[k][0][3]=1;const r=S.dg.findIndex(l=>/v/.test(l.slice(2,4)));S.dg[r]=S.dg[r].replace('v','.');S.gan++;S.bo={13:'ste',2:'cap'};S.ph=4;dit(X.fin);
+    const n=K.filter(x=>!S.f[x]).length,v=verdict(n,K.length,X.bravo);S.fin=[v[1],v[0]];if(v[1])return finLab(id);ST.rate[id]=1;saveST()},
+   re:()=>neuf()};
+  const bt=(a,t,c)=>`<button type="button"${c?` class="${c}"`:''} data-a="${a}">${t}</button>`,row=x=>`<div class="row">${x}</div>`;
+  const d=()=>{const f=S.ph,fin=f===4,c=(n,t,k)=>`<div class="${k||'me'}"><big>${n}</big>${t}</div>`;let b='',s='';
+   if(!f)s=lieu({li:'hot',moi:0});if(f===2)s=lieu({li:'doc',capo:0,moi:1});
+   if(f!==3&&f!==1)s+=gdocks({dg:S.dg,gc:f===2?1:null},f===0);
+   if(f===1||f===2)s+=gros({hm:S.hm,as:1});
+   if(f===2)s+=docks({df:1,bx:{ste:4}});
+   if(f===0||f>2)s=(f>2?carte({B:S.B,fl:[9],bo:S.bo,fb:fin}):carte({bo:S.bo,B:S.B,fl:[9],hl:[7]}))+s;
+   if(f===0)b=`<p class="mj-q">${X.q1}</p>${row(bt('vi',X.bV))}`;
+   else if(f===1)b=`<p class="mj-q">${X.q2}</p>${row((S.hm<6?bt('en',R(X.bE,{n:D(S.hm)})):'')+bt('ft',X.bF,'pri'))}`;
+   else if(f===2)b=`<p class="mj-q">${X.q3}</p><div class="eq">${c(3,X.eq[0])}<span>×</span>${c(mid()+S.adv,X.eq[1])}<span>+</span>${c(S.ren,X.eq[2])}<span style="font-size:15px">${X.eq[4]}</span>${c(DF,X.eq[3],'ma')}</div><div style="margin-top:10px">${row(bt('ad',S.adv?X.bA0:X.bA)+(S.ren<S.hm?bt('p',X.bP):'')+(S.ren?bt('m',X.bM):'')+bt('as',X.bS))}</div>${row(bt('la',X.bL,'pri')+bt('rj',X.bR,'ghost'))}`;
+   else if(f===3)b=`<p class="mj-q">${X.q4}</p>${row([7,8,9,10].map(k=>`<button type="button" class="mj-n" data-a="t:${k}" aria-label="${TB.district} ${k}">${k}</button>`).join(''))}`;
+   Z.innerHTML=`<p class="mj-sit">${X.sit}</p><ol class="mj-ph">${X.ph.map((x,i)=>`<li${i===Math.min(f,3)?' class="on" aria-current="step"':''}>${x}</li>`).join('')}</ol>${s}${etat({et:{cash:S.cash,hom:S.hm,gan:S.gan,liv:S.liv}})}
+    <div aria-live="polite">${S.msg?`<div class="out${S.bad?' bad':''}">${S.msg}</div>`:''}${fin?`<div class="out ${S.fin[0]?'ok':'bad'}">${S.fin[1]}</div><ul class="bilan">${K.map(k=>{const L=X.b[k],t=(CH.find(c=>c.id===L[1])||{}).t,ok=!S.f[k];return `<li class="${ok?'ok':'ko'}">${ok?'✓':'✗'} ${L[0]}${!ok&&t?` <button type="button" class="ghost revoir" data-go="${L[1]}">${U.revoir.replace('{t}',t)}</button>`:''}</li>`}).join('')}</ul>`:''}</div>
+    ${b}${fin?row(bt('re',U.re,'ghost mj-re')):''}`;
+   $$('[data-a]',Z).forEach(x=>x.onclick=()=>{const a=x.dataset.a.split(':');A[a[0]](a[1]);d()});
+   $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
+  neuf();d()}}}
+LABS.c5=mjEmbuscade('embuscade-seule',()=>PARC.mj.c5);
 /* défi d'entrée d'un chapitre : {rang du chapitre : étape} */
-const DEFI={1:'premier-acte',2:'empire',3:'livraison'};
+const DEFI={1:'premier-acte',2:'empire',3:'livraison',4:'embuscade-seule'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={manhattan:()=>carte({}),ent:()=>lieu({li:'ent'}),urb:()=>lieu({li:'urb'}),act0:()=>activites({nv:[1,1,1,1,1],tout:1}),lieu:()=>lieu({li:'gar'}),anat,pose,monte,attaque,
+const FIGS={manhattan:()=>carte({}),ent:()=>lieu({li:'ent'}),urb:()=>lieu({li:'urb'}),act0:()=>activites({nv:[1,1,1,1,1],tout:1}),lieu:()=>lieu({li:'gar'}),anat,pose,monte,attaque:()=>attaque(),
  reserve:()=>bati({bt:[1,1,1,1,1,1,1,1,1]}),grands:()=>bati({bn:[1,1,1],bc:[1,1,1]}),remise:()=>bati({bt:[0,0,0,0,0,0,1,1,0]}),
  produire:()=>carte({z:1,B:{8:[['D','v',0,0],0]},hl:[8]})+activites({nv:[1,1,2,1,1],cj:{dis:'doc'},fu:2}),docksL:()=>lieu({li:'doc'}),
  route:()=>carte({z:1,B:{8:[['D','v',0,0],0],7:[['S','v',0,1],0],4:[['S','v',0,1],0]},ro:[8,7,4]}),
  bateaux:()=>docks({bx:{arn:5,ste:3,san:5,cap:5}}),ports:()=>carte({bo:{7:'arn',2:'ste',12:'san',16:'cap'},fb:1}),prix:()=>prix({px:14}),
+ vip:()=>activites({nv:[2,1,1,1,1]}),gdocks:()=>gdocks({dg:['....a.','.v....','..a...']}),hot:()=>lieu({li:'hot'}),ordre:()=>ordre({}),gros:()=>gros({hm:2,as:1}),com:()=>lieu({li:'com'}),
+ emb:()=>gdocks({dg:['v.....','.v....','a..a..'],gc:0})+docks({df:1,bx:{arn:5,ste:4,san:5,cap:5}})+attaque(TB.emb)+caisse(),
  flics:()=>carte({z:1,B:{8:[['S','v',1,1],['N','a',0,0]],10:[['D','v',0,0],0]},fl:[8,10]})};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
