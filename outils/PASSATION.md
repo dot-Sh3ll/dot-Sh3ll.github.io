@@ -1,6 +1,6 @@
 # Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 31/12/2026)
 
-**État au 31/12/2026 : Speakeasy en ligne en bêta (chapitres 1 et 2 sur 8, FR et EN), non relu par Paul. Suite : ses corrections, puis les chapitres 3 à 8 un par un, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Questions posées à Paul : retirer Speakeasy d'« À venir », texte « Quoi de neuf ». Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
+**État au 31/12/2026 : Speakeasy en ligne en bêta (chapitres 1 et 2 sur 8, FR et EN), non relu par Paul. Suite : ses corrections, puis les chapitres 3 à 8 un par un, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Accueil à jour (« Quoi de neuf » du 31/12, Speakeasy retiré d'« À venir »). Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
 
 **Abandonnés par Paul le 26/12/2026, 14 h 06 (« on oublie »), ne plus les proposer ni les demander** : les schémas des formes de plateau de Mage Knight (pyramide, ouvert, ouvert limité) et les photos qui allaient avec, The Elder Scrolls (tutoriel, « Expliquer le jeu » et fiche), le remerciement du lecteur en bas du guide Ark Nova. Les passages plus bas qui les disent en attente sont périmés.
 
@@ -12,7 +12,7 @@
 
 ## Fait du 18 au 21/12/2026 (tout est en ligne)
 
-- **Accueil, « À venir »** : une seule ligne, « Prochains jeux : Too Many Bones, Andromeda's Edge et Speakeasy. » (Andromeda's Edge et Speakeasy ajoutés à la demande de Paul, 26/12/2026, rien lu ni construit, livrets et matériel à lui demander) (schémas interactifs retirés, demande de Paul).
+- **Accueil, « À venir »** : une seule ligne, « Prochains jeux : Too Many Bones et Andromeda's Edge. » (Speakeasy retiré le 31/12/2026, en bêta) (Andromeda's Edge et Speakeasy ajoutés à la demande de Paul, 26/12/2026, rien lu ni construit, livrets et matériel à lui demander) (schémas interactifs retirés, demande de Paul).
 - **Ark Nova, quiz final, question 5** (retour d'un lecteur) : réponses en lettres (« Trois d'Attrait. », « Three Appeal. »…). Réponse au lecteur rédigée pour Paul.
 - **Twilight Struggle, étape `premier-evenement`, côté US** (retour d'un lecteur, vérifié sur twilightstrategy.com) : Plan Marshall, puis Peur rouge/Purge « si le reste de votre main a assez de points d'Opérations », puis Transfuges « à défaut d'une carte plus offensive ». Réponse au lecteur rédigée pour Paul.
   **Non vérifié** : le nom français « Transfuges » (livret de cartes FR absent de la session). **Question sans réponse** : créditer twilightstrategy.com en bas du guide (il n'a pas de mention de sources) ?
