@@ -136,13 +136,14 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .d-c{fill:var(--sunk);stroke:var(--line);stroke-width:1.5}.d-c.dt{fill:color-mix(in srgb,#c79a3d 16%,var(--sunk))}.d-c.ut{fill:color-mix(in srgb,#b5613a 16%,var(--sunk))}.d-c.hl{stroke:var(--terra);stroke-width:3.5}
 .d-p{fill:color-mix(in srgb,#3f8a4d 30%,var(--sunk));stroke:var(--line)}.d-n{font-size:17px;font-weight:700;fill:var(--ink)}.d-z{font-size:17px;font-weight:700;fill:var(--muted);text-anchor:middle}
 .d-e{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}.d-l{font-size:15px;font-weight:700;text-anchor:middle}.d-t{fill:#a5682e;stroke:#fff;stroke-width:1.2}.d-g{fill:#2c7a3f;stroke:#fff;stroke-width:1.2}.d-gt{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
+.d-m{fill:#1c1a17;stroke:#ecd39c;stroke-width:1.5}.d-f{fill:#1f4f8f;stroke:#fff;stroke-width:1}.d-ft,.d-ot{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}.d-o{fill:#e39a35;stroke:#1c1a17;stroke-width:1}.d-ot{fill:#1c1a17}
 .d-k{fill:#ecd39c;stroke:#3a0f1c;stroke-width:1}.d-kt{font-size:11px;font-weight:700;fill:#3a0f1c;text-anchor:middle}
 /* plateau Activités, disposé comme le carton (photo du livret, p. 6) : Salon VIP, Soirée, le centre avec la Force, Distillerie, Flotte ; le bas seulement avec e.tout */
-.pa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 0;border:3px solid #8a5a2b;border-radius:10px;background:color-mix(in srgb,#8a5a2b 15%,var(--sunk));padding:8px 4px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:4px 0;border:3px solid #8a5a2b;border-radius:10px;background:color-mix(in srgb,#8a5a2b 15%,var(--sunk));padding:8px 4px}
 .pa>div{min-width:0;padding:2px 5px;text-align:center;font-size:12px;line-height:1.25}
 .pa .t{font-weight:700;font-size:14px}.pa .kd{margin:5px 2px 8px;min-height:74px;border:4px solid var(--c);border-radius:3px;background:var(--surface);display:grid;place-content:center;gap:1px;padding:3px}
 .pa .kd.v{border-style:dashed;border-width:3px;color:var(--muted)}.pa .kd b{font-size:12.5px}.pa .di{color:var(--muted);margin-top:4px}
-.pa .fo{display:flex;flex-direction:column;justify-content:flex-end;gap:3px}.pa .fo .z{flex:1}.pa .fo .t{margin:0 0 5px}.pa .fo .z+.t{margin-top:16px}
+.pa>.fo{padding:2px 20px}.pa .fo{display:flex;flex-direction:column;justify-content:flex-end;gap:3px}.pa .fo .z{flex:1}.pa .fo .t{margin:0 0 5px}.pa .fo .z+.t{margin-top:16px}
 .pa .z{border-radius:5px;background:color-mix(in srgb,#8a5a2b 20%,var(--surface));padding:5px;display:grid;place-content:center;font-size:12.5px;color:var(--ink)}
 .pa .bas{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}.pa .bas .z{min-height:40px}.pa .bas .z.l{grid-column:1/-1}.pa .cre{margin-top:8px}
 .pi5{display:grid;grid-template-columns:repeat(5,minmax(0,28px));justify-content:center;gap:3px 2px;align-items:center;font-variant-numeric:tabular-nums}
@@ -151,7 +152,16 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .pi5 .x{font-size:12.5px;border-radius:3px;padding:1px 0}.pi5 .x.on{background:var(--c);color:#fff;font-weight:700}.pi5 .d{border-left:2px dashed var(--ink)}
 .c-vip{--c:#a3203c}.c-soi{--c:#4a3a8c}.c-dis{--c:#b8501c}.c-flo{--c:#23703a}.c-for{--c:#b88a14}
 @media(max-width:640px){.fig:has(.pa){padding:6px 4px}.fig .cle{padding-left:6px;padding-right:6px}.pa{grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 1px;border-width:2px}.pa>div{padding:0 3px;font-size:11px}.pa .t{font-size:12.5px}.pa .kd{min-height:66px;margin:4px 0 7px;border-width:3px}.pa .kd b{font-size:11.5px}.pa .pi5{gap:3px 1px}.pa .pi5 .n,.pa .pi5 .x{font-size:11px;letter-spacing:-.03em}
-.pa .fo{grid-row:2;grid-column:1/-1;width:150px;margin:6px auto 0}.pa .bas{grid-row:3}.pa .cre{display:none}}
+.pa>.fo{padding:0 3px}.pa .fo{grid-row:2;grid-column:1/-1;width:150px;margin:6px auto 0}.pa .bas{grid-row:3}.pa .cre{display:none}}
+/* Bâtiments en réserve : le bas du plateau Activités (à gauche trois groupes de trois, à droite Nightclubs et Casinos), bonus imprimé sous chaque case, prix sur la barre rouge */
+.bt{display:grid;gap:8px;border:3px solid #8a5a2b;border-radius:10px;background:color-mix(in srgb,#8a5a2b 15%,var(--sunk));padding:8px;margin:0 auto}.bt.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.bt.g2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px}.bt+.bt{margin-top:8px}
+.bg{border-radius:6px;overflow:hidden;background:#f1e4c3;color:#1c1a17;display:flex;flex-direction:column}.bg .h{font-weight:700;font-size:13.5px;text-align:center;padding:4px 4px 0}
+.bg .c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1}.bg .c>div{padding:7px 3px 6px;text-align:center;font-size:11.5px;line-height:1.2}.bg .c>div+div{border-left:1px solid #c9b78c}
+.bg i{display:grid;place-items:center;width:34px;height:28px;margin:0 auto 5px;border-radius:4px;background:#9c2f49;color:#fff;font-weight:700;font-style:normal;font-size:15px}.bg i.v{background:none;border:2px dashed #7d6c45}
+.bg .r{background:#8e2f22;color:#fff;font-weight:700;font-size:13px;line-height:1.25;text-align:center;padding:4px}.bg .r em{font-style:normal;background:#ffbe04;color:#1c1a17;border-radius:4px;padding:0 5px;white-space:nowrap}
+@media(max-width:560px){.bt.g3,.bt.g2{grid-template-columns:minmax(0,1fr)}}
+/* une attaque : votre total contre la Force des Mafieux */
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:center;font-size:13.5px;line-height:1.25;text-align:center}.eq>div{border-radius:8px;background:var(--sunk);border:1px solid var(--line);padding:7px 10px;width:116px}.eq big{display:block;font-size:26px;font-weight:700;line-height:1.15}.eq>span{align-self:center;font-size:22px;font-weight:700}.eq .me{border:2px solid var(--accent)}.eq .ma{background:#1c1a17;color:#ecd39c;border-color:#ecd39c}
 /* carte Activité en grand, ses trois parties repérées par des lettres */
 .an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
 .an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
@@ -258,7 +268,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Sommaire du tutoriel">
     <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p>
-    <p class="betanote">Bêta : deux chapitres sur huit sont écrits, la suite arrive.</p>
+    <p class="betanote">Bêta : trois chapitres sur huit sont écrits, la suite arrive.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -299,14 +309,14 @@ function lrmpElan(ch,nb){
    Mise en scène de l'ACTE montré (de ma part) : Districts, tuiles, ordre des tours. Chaque question donne la bonne réponse en premier, le moteur change l'ordre.
    p = [[erreur, jamais affichée], bon réflexe affiché]. q[].sc = dessin sous la question (même forme que les états de scene()). */
 const PARC={
-blocs:["Le cadre","Votre premier ACTE"],
-venir:["Vos Bâtiments","L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano","La fin de la partie"],
-pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau"],
+blocs:["Le cadre","Votre premier ACTE","Vos Bâtiments"],
+venir:["L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano","La fin de la partie"],
+pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau","À votre tour · Bureau des Entreprises","À votre tour · Bureau de l'Urbanisme","Pendant toute la partie"],
 ui:{
  retT:"Vous revenez : trois questions avant de reprendre",retP:"Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l'étape.",retPasser:"Passer",hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue.",rapRev:"Revoir « {t} »",
  pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
  etapeSur:"Chapitre {c} sur {nc} · {p} · étape {n} sur {t}",chSur:"{n} chapitre{s} terminé{s} sur {t}",bientot:"bientôt",
- chantier:"La suite arrive : les chapitres 3 à 8 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
+ chantier:"La suite arrive : les chapitres 4 à 8 sont en cours d'écriture. En attendant, l'aide-mémoire reprend ce que vous venez d'apprendre.",versAide:"Ouvrir l'aide-mémoire",
  sommaireOn:"Afficher le sommaire",sommaireOff:"Masquer le sommaire",
  pas:"Décision {n} sur {t}",suite:"Décision suivante",voir:"Voir le bilan",re:"Recommencer",non:"Non.",revoir:"Revoir « {t} »",
  assez:"Bilan : {n} sur {t} sans erreur. C'est suffisant : étape terminée. Chaque ligne marquée ✗ ouvre l'étape à revoir.",
@@ -317,9 +327,12 @@ ui:{
  theme:{dark:"Thème : sombre",light:"Thème : clair"}},
 tb:{
  dol:"{n} $",
- camion:"Camion",mainT:"Votre main",bonus:"Bonus :",action:"Action :",influ:"Influence",jouee:"Jouée ce tour-ci",piochee:"Piochée en fin de tour",defaussee:"Défaussée",occupe:"Capo d'un adversaire",
+ camion:"Camion",flic:"Flic",
+ bati:{b:[["Homme de Main gratuit","1 niveau de plus","1 tuile Ville"],["1 Gangster","1 jeton Influence","1 Livre"],["2 Gangsters","2 Livres","Obtenir une Protection"]],n:["Produire des tonneaux","1 niveau de plus","Vendre des tonneaux"],
+  pn:"12 $",pc:"17 $ et 1 carte Activité",rem:"remise",leg:"Vos Bâtiments en réserve, au bas de votre plateau Activités.",sd:"S : Speakeasy. D : Distillerie.",nc:"N : Nightclub. C : Casino.",b2:"Sous chaque case : le bonus, s'il y en a un. Barre rouge : le prix de chaque Bâtiment du groupe.",vide:"Pointillés : le Bâtiment est déjà parti en ville."},
+ att:{v:["3","votre niveau de Force"],h:["3","Hommes de Main rendus à la réserve"],t:["6","votre Force d'attaque"],m:["5","la Force des Mafieux"],leg:"Un exemple d'attaque réussie. Avec seulement 2 Hommes de Main, vous seriez à 5 contre 5, et cela ne suffirait pas."},mainT:"Votre main",bonus:"Bonus :",action:"Action :",influ:"Influence",jouee:"Jouée ce tour-ci",piochee:"Piochée en fin de tour",defaussee:"Défaussée",occupe:"Capo d'un adversaire",
  cartAlt:"Les Districts de Manhattan et leurs emplacements Bâtiment",
- cartLeg:{base:"Manhattan, dessiné simplement. Chaque numéro est un District.",vide:"Pointillés : emplacement Bâtiment libre.",S:"S : Speakeasy.",D:"D : Distillerie.",N:"N : Nightclub.",C:"C : Casino.",v:"Bordeaux ou rose : à vous.",a:"Gris : à un adversaire.",t:"Rond brun : tonneau.",g:"Rond vert G : Gangster en protection.",hl:"Cadre épais : le District dont on parle."},
+ cartLeg:{base:"Manhattan, dessiné simplement. Chaque numéro est un District.",vide:"Pointillés : emplacement Bâtiment libre.",S:"S : Speakeasy.",D:"D : Distillerie.",N:"N : Nightclub.",C:"C : Casino.",v:"Bordeaux ou rose : à vous.",a:"Gris : à un adversaire.",t:"Rond brun : tonneau.",g:"Rond vert G : Gangster en protection.",M:"M : Speakeasy Mafieux.",fo:"Étiquette orange : la Force des Mafieux dans ce District.",fl:"Étiquette bleue : un Flic.",hl:"Cadre épais : le District dont on parle."},
  act:{reste:["Hommes de Main","Zone VIP","Capos","4 places de tuiles Ville","Speakeasies et Distillerie","Livres Comptables","Nightclubs","Casinos"],carte:"une carte",vide:"place pour une carte",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
   dit:["Gangsters dans la Zone VIP","tonneaux vendus","tonneaux produits","portée des Camions","force d'attaque"],
   leg:"Votre plateau Activités, dessiné simplement. Rond plein : votre marqueur, sur son niveau. Dessous, en couleur : ce que ce niveau vous permet. Trait pointillé : défausser une ou deux cartes pour le franchir."},
@@ -428,7 +441,67 @@ e:[
  q:[{q:"Votre Force est au niveau 3. Au Garage, vous choisissez de l'augmenter. Que se passe-t-il ?",
   o:["Vous défaussez 1 carte Activité, votre Force passe à 4 et votre Notoriété avance de 1.","Votre Force passe à 4 et votre Notoriété avance de 1, sans rien défausser.","Vous défaussez 1 carte Activité et votre Force passe à 4, sans changer votre Notoriété."],
   w:"Le niveau 4 de la Force demande 1 carte Activité, de n'importe quel type. La Force compte dans la Notoriété comme les quatre Activités."}]},
-{id:"premier-acte",b:1,pos:1,t:"À vous de jouer : votre premier ACTE",l:"Cinq situations, saurez-vous prendre les bonnes décisions ? Le bilan vous dit quoi revoir.",lab:"ps"}
+{id:"premier-acte",b:1,pos:1,t:"À vous de jouer : votre premier ACTE",l:"Cinq situations, saurez-vous prendre les bonnes décisions ? Le bilan vous dit quoi revoir.",lab:"ps"},
+{id:"ouvrir",b:2,pos:6,t:"Ouvrir un Speakeasy ou la Distillerie",l:"Tout commence par un bar ! Direction le Bureau des Entreprises : chacune de ses personnes vous permet d'ouvrir jusqu'à deux Bâtiments dans le même tour.",
+ r:["<b>Choisissez un Bâtiment et payez-le.</b> Vous avez huit Speakeasies à 3, 5 ou 8 $, et une seule Distillerie, à 5 $. Vous pouvez commencer par le groupe que vous voulez.",
+    "<b>Posez-le sur un emplacement Bâtiment vide</b>, dans le District de votre choix. Il n'a pas besoin d'être voisin de vos autres Bâtiments.",
+    "<b>Prenez la tuile Ville</b> de cet emplacement, s'il y en a une, et rangez-la sur votre plateau Activités. Vous apprendrez à la jouer au chapitre 6.",
+    "<b>Recevez le bonus imprimé sous la case que vous venez de vider.</b> C'est lui qui justifie le prix : les Bâtiments à 8 $ donnent bien plus que ceux à 3 $ !"],
+ fig:"reserve",figL:"C'est le coin en bas à gauche de votre plateau. Vous y prenez vos Bâtiments un par un.",
+ ref:["À la fin de votre tour, vous gardez quatre tuiles Ville au plus. Les autres retournent dans l'offre, face visible."],
+ q:[{q:"Vous ouvrez le Speakeasy placé au-dessus du bonus « 1 tuile Ville ». Dans le District choisi, une tuile Ville attend sur l'emplacement. Combien de tuiles Ville recevez-vous ?",
+  sc:{v:["bati"],bt:[0,1,1,1,1,1,1,1,1]},
+  o:["2 : celle de l'emplacement, puis celle du bonus.","1 : le bonus, c'est justement la tuile de l'emplacement.","1 : vous choisissez l'une des deux."],
+  w:"Ce sont deux gains différents. Vous ramassez la tuile de l'emplacement, puis le bonus de votre plateau vous en donne une autre."}]},
+{id:"mafieux",b:2,pos:6,t:"Prendre la place des Mafieux",l:"Le District qui vous plaît est déjà rempli de Speakeasies Mafieux ? Rien n'est perdu, à condition d'être plus fort qu'eux !",
+ r:["<b>Attaquez un Speakeasy Mafieux au lieu de chercher un emplacement vide.</b> C'est une des deux ouvertures de votre tour. Si vous êtes assez fort, il retourne dans la réserve et vous ouvrez votre Bâtiment à sa place, au prix habituel et avec son bonus.",
+    "<b>La Force des Mafieux est écrite dans le District</b>, sur leur tuile Force.",
+    "<b>Votre Force d'attaque part de votre niveau de Force.</b> Chaque Homme de Main que vous rendez à la réserve ajoute 1, pour cette attaque seulement.",
+    "<b>Rendez d'abord vos Hommes de Main les plus chers</b>, donc ceux dont la case indique le prix le plus élevé.",
+    "<b>Un Associé Mafieux peut aussi vous prêter sa Force</b>, si vous le payez. Vous apprendrez à vous en faire un au chapitre 5."],
+ fig:"attaque",
+ p:[["Attaquer à Force égale","Pour prendre un Speakeasy Mafieux, il faut dépasser sa Force d'au moins 1."]],
+ ref:["Un Mafieux qui a perdu tous ses Speakeasies reste quand même en jeu."],
+ q:[{q:"Vous voulez vous installer dans le District 10. Combien d'Hommes de Main devez-vous rendre à la réserve ?",
+  sc:{z:1,v:["carte","act"],B:{10:[["M","m"],["M","m"]]},fo:{10:6},hl:[10],nv:[1,1,1,1,3],et:{hom:4}},
+  o:["4 : il vous faut 7 de Force.","3 : il vous faut 6 de Force.","Aucun : les Hommes de Main ne servent qu'à défendre."],
+  w:"Votre Force est de 3, celle des Mafieux est de 6. Avec 3 Hommes de Main, vous ne faites qu'égaler. Le quatrième vous fait gagner."}]},
+{id:"actif",b:2,pos:8,t:"Un Bâtiment actif",l:"Voici la règle qui commande toutes les autres. Le livret l'appelle même la Règle d'or !",
+ r:["<b>Un Bâtiment est actif s'il n'y a pas de Flic dans son District.</b> Tout va bien, il fonctionne.",
+    "<b>Avec un Flic dans le District, il lui faut un Gangster.</b> Chaque Gangster protège un seul Bâtiment, celui à côté duquel il est posé. Vous verrez comment l'envoyer au chapitre 5.",
+    "<b>Un Bâtiment inactif compte comme s'il n'existait pas.</b> Il ne produit pas, ne reçoit pas de tonneau et n'en vend pas. Il ne compte ni pour contrôler le District, ni à la fin de la partie.",
+    "<b>Vous pouvez quand même ouvrir un Bâtiment chez un Flic.</b> Il restera inactif jusqu'à l'arrivée d'un Gangster.",
+    "<b>Les Speakeasies Mafieux, eux, se moquent des Flics.</b>"],
+ fig:"flics",figL:"Un Flic est présent dans les Districts 8 et 10. Votre Speakeasy du District 8 est actif, grâce à son Gangster. Le Nightclub adverse à côté est inactif, et votre Distillerie du District 10 aussi.",
+ p:[["Rendre le tonneau d'un Bâtiment devenu inactif","Un Flic arrive ? Le tonneau posé à côté du Bâtiment y reste, il attend un Gangster pour être vendu."]],
+ q:[{q:"Vous jouez une carte Distillerie, dont l'action est de produire des tonneaux. Combien en produisez-vous ?",
+  sc:{z:1,v:["carte","act"],B:{8:[["D","v",0,0],0],7:[["S","v",0,0],0]},fl:[8],nv:[1,1,3,1,1]},
+  o:["Aucun : votre Distillerie est inactive.","2 : la piste Distillerie indique ×2.","1 : le Flic en saisit un."],
+  w:"Un Flic est dans le District 8 et aucun Gangster ne protège votre Distillerie. C'est comme si vous n'en aviez pas."}]},
+{id:"grands",b:2,pos:7,t:"Ouvrir un Nightclub ou un Casino",l:"Vos petits bars tournent ? Il est temps de voir plus grand ! Cette fois, vous allez au Bureau de l'Urbanisme, et là aussi vous pouvez agir jusqu'à deux fois dans le même tour.",
+ r:["<b>On ouvre un Nightclub ou un Casino comme un Speakeasy</b> : payez, posez-le sur un emplacement vide, prenez la tuile Ville et le bonus. Vous pouvez aussi prendre la place d'un Speakeasy Mafieux.",
+    "<b>Un Nightclub coûte 12 $.</b> Un Casino coûte 17 $, et vous défaussez en plus 1 carte Activité de votre main.",
+    "<b>Vous avez droit à un seul Nightclub et un seul Casino par Zone.</b> Les trois Zones sont Downtown, Midtown et Uptown.",
+    "<b>Tous deux vendent l'alcool plus cher</b> qu'un Speakeasy, comme vous le verrez au chapitre 4. Ils pèsent aussi plus lourd pour contrôler un District, au chapitre 7.",
+    "<b>Un Casino n'a pas de bonus immédiat, mais il rapporte du cash</b> : 3 $ à la fin de chaque manche où quelqu'un est allé au Restaurant, s'il est actif. On en reparle au chapitre 6."],
+ fig:"grands",figL:"C'est le coin en bas à droite de votre plateau.",
+ ref:["À 2 joueurs, un Casino actif rapporte 5 $ au lieu de 3."],
+ q:[{q:"Vous voulez ouvrir un deuxième Casino. Quel District pouvez-vous choisir ?",
+  sc:{v:["carte"],B:{5:[["C","v",0,0],0],9:[["N","v",0,0],0]}},
+  o:["Le District 12 : vous n'avez pas encore de Casino à Midtown.","Le District 2 : il est assez loin de votre premier Casino.","Aucun : votre Nightclub et votre Casino occupent déjà deux Zones."],
+  w:"La limite est d'un Casino par Zone. Downtown a déjà le vôtre, dans le District 5. À Midtown, vous n'avez qu'un Nightclub, et il ne gêne pas un Casino."}]},
+{id:"ameliorer",b:2,pos:7,t:"Améliorer un Speakeasy",l:"Au Bureau de l'Urbanisme, vous pouvez aussi transformer un Speakeasy déjà ouvert. Pas besoin de chercher un emplacement, et cela peut vous coûter bien moins cher !",
+ r:["<b>Choisissez un de vos Speakeasies et remplacez-le</b> par un Nightclub ou un Casino. La limite d'un de chaque par Zone vaut aussi ici. Le Speakeasy, lui, quitte la partie.",
+    "<b>Payez le prix du nouveau Bâtiment et recevez son bonus</b>, comme pour une ouverture.",
+    "<b>Un groupe vide vous donne une remise.</b> Quand les trois Bâtiments d'un groupe de Speakeasies ont quitté votre plateau, déduisez leur prix : 3, 5 ou 8 $.",
+    "<b>Les remises ne s'additionnent pas.</b> Seule compte celle du groupe vide le plus à droite, donc la plus élevée. Vous en profitez à chaque amélioration, jusqu'à la fin de la partie."],
+ fig:"remise",figL:"Un exemple : les groupes à 3 $ et à 5 $ sont vides. Chaque amélioration coûte 5 $ de moins, donc 7 $ pour un Nightclub.",
+ p:[["Compter la remise pour une ouverture","La remise vaut seulement quand vous améliorez un Speakeasy. Sur un emplacement vide, vous payez le prix entier."]],
+ q:[{q:"Vous améliorez un Speakeasy en Nightclub. Combien payez-vous ?",
+  sc:{v:["bati"],bt:[0,0,0,1,1,0,0,0,0],bn:[1,1,1],bc:[1,1,1]},
+  o:["4 $ : seule la remise de 8 $ compte.","1 $ : les remises de 3 $ et de 8 $ s'ajoutent.","9 $ : seule la remise de 3 $ compte."],
+  w:"Deux groupes sont vides, à 3 $ et à 8 $. On prend le plus à droite : 12 − 8 = 4 $."}]},
+{id:"empire",b:2,pos:8,t:"À vous de jouer : agrandir votre empire",l:"Cinq situations, saurez-vous prendre les bonnes décisions ? Le bilan vous dit quoi revoir.",lab:"c3"}
 ],
 tm:{t:"L'ACTE 1, moment par moment",h:"Partie à 3 ou 4 joueurs. L'appli joue vos quatre tours, ceux des adversaires ne sont pas montrés. Ce qui vient de changer est surligné.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Vos quatre Capos sont joués, l'ACTE se termine… et les Mafieux arrivent ! Ce sera l'affaire du chapitre 7. Si tout n'est pas encore clair, c'est normal : les étapes suivantes reprennent l'essentiel de ce que vous venez de voir.",
@@ -459,7 +532,24 @@ ps:{t:"À vous de jouer : votre premier ACTE",h:"",bravo:"Cinq décisions sans 
    w:"2 + 1 + 2 + 3 + 2 = 10. La Notoriété est la somme de vos quatre Activités et de votre Force : on peut donc toujours la recompter."},
   {k:"cinq",q:"Un bonus vous offre un niveau de Flotte. Vous êtes au niveau 4, et vous n'avez plus de carte en main. Pouvez-vous passer au niveau 5 ?",
    o:["Non : il faut défausser une carte Activité de votre main.","Oui, en défaussant la carte Flotte posée sur votre plateau.","Oui : un bonus est toujours gratuit."],
-   w:"Le niveau 5 demande de défausser une carte Activité, et une carte défaussée vient toujours de votre main."}]}},
+   w:"Le niveau 5 demande de défausser une carte Activité, et une carte défaussée vient toujours de votre main."}]},
+c3:{t:"À vous de jouer : agrandir votre empire",h:"",bravo:"Cinq décisions sans faute : Manhattan n'a qu'à bien se tenir !",
+ b:{force:["Il faut dépasser la Force des Mafieux","mafieux"],prix:["La place des Mafieux se paie au prix habituel","mafieux"],flic:["Un Flic rend inactif un Bâtiment sans Gangster","actif"],zone:["Un seul Nightclub et un seul Casino par Zone","grands"],rem:["La remise ne vaut que pour une amélioration","ameliorer"]},
+ pas:[{k:"force",q:"Au Bureau des Entreprises, vous discutez avec la personne qui vous fait d'abord monter un niveau, puis ouvrir des Bâtiments. Vous avez 3 Hommes de Main. Pouvez-vous prendre le Speakeasy Mafieux du District 10 dès ce tour-ci ?",
+   o:["Oui : montez votre Force à 3, puis rendez vos 3 Hommes de Main.","Oui, sans toucher à votre Force : avec vos 3 Hommes de Main, vous êtes à égalité.","Non : un niveau gagné ne compte qu'à partir du tour suivant."],
+   w:"Les actions se font de haut en bas, votre Force passe donc à 3 avant l'attaque. Avec 3 Hommes de Main, vous arrivez à 6, et vous dépassez les 5 des Mafieux."},
+  {k:"prix",q:"Vous êtes assez fort pour battre les Mafieux du District 4. Vous y installez votre dernier Speakeasy à 3 $. Que se passe-t-il ?",
+   o:["Vous payez 3 $ et vous recevez son bonus, une tuile Ville.","Vous ne payez rien : la place est gagnée par la force.","Vous payez 3 $, mais sans bonus : ce n'est pas une ouverture."],
+   w:"Prendre la place des Mafieux remplace la recherche d'un emplacement vide. Le reste ne change pas : vous payez, puis vous recevez le bonus."},
+  {k:"flic",q:"Vos trois Speakeasies ont chacun un tonneau. Lesquels peuvent vendre le leur ?",
+   o:["Ceux des Districts 4 et 7.","Celui du District 4 seulement.","Les trois : leurs tonneaux sont déjà livrés."],
+   w:"Il n'y a pas de Flic dans le District 4. Il y en a un dans le 7, mais un Gangster y protège votre Speakeasy. Celui du District 9 est inactif, son tonneau attendra."},
+  {k:"zone",q:"Vous voulez améliorer un Speakeasy en Nightclub. Lequel pouvez-vous choisir ?",
+   o:["Celui du District 5.","Celui du District 16.","L'un ou l'autre."],
+   w:"Vous avez déjà un Nightclub à Uptown, dans le District 14, et le District 16 est dans la même Zone. À Downtown, vous n'en avez pas encore."},
+  {k:"rem",q:"Vous ouvrez un Nightclub sur un emplacement vide. Combien payez-vous ?",
+   o:["12 $.","7 $.","4 $."],
+   w:"Vos deux groupes vides donnent bien droit à une remise de 5 $, mais seulement pour améliorer un Speakeasy. Sur un emplacement vide, le prix reste entier."}]}},
 aide:`<h1>Aide-mémoire</h1>
 <h2>Votre tour</h2>
 <ol class="phases"><li><b>Une carte Assistant</b>, si vous voulez : prenez son bonus, puis rangez-la derrière votre écran Coffre-fort.</li>
@@ -484,7 +574,13 @@ aide:`<h1>Aide-mémoire</h1>
 <h2>Le prix des derniers niveaux</h2>
 <ul class="quand"><li><b>Activité, niveau 5 :</b> défaussez 1 carte Activité de votre main.</li>
 <li><b>Force, niveau 4 :</b> 1 carte. <b>Force, niveau 5 :</b> 2 cartes.</li></ul>
-<p class="muted">Cet aide-mémoire grandira avec les prochains chapitres : Bâtiments, alcool, Gangsters, Restaurant et phase de Lucky Luciano.</p>`
+<h2>Vos Bâtiments</h2>
+<ul class="quand"><li><b>Quand vous ouvrez un Bâtiment :</b> payez, posez-le, prenez la tuile Ville de l'emplacement, puis le bonus imprimé sous la case vidée. Speakeasies et Distillerie s'ouvrent au Bureau des Entreprises, Nightclubs et Casinos au Bureau de l'Urbanisme.</li>
+<li><b>Quand vous attaquez un Speakeasy Mafieux :</b> dépassez sa Force d'au moins 1. Votre niveau de Force, plus 1 par Homme de Main rendu, en commençant par le plus cher.</li>
+<li><b>Quand vous ouvrez un Nightclub ou un Casino :</b> un seul de chaque par Zone. Le Casino demande aussi 1 carte Activité de votre main.</li>
+<li><b>Quand vous améliorez un Speakeasy :</b> déduisez le prix de votre groupe vide le plus à droite. Pas de remise sur un emplacement vide.</li>
+<li><b>Quand un Bâtiment devient inactif :</b> il garde son tonneau, mais il compte comme s'il n'existait pas.</li></ul>
+<p class="muted">Cet aide-mémoire grandira avec les prochains chapitres : alcool, Gangsters, Restaurant et phase de Lucky Luciano.</p>`
 };
 
 /* ---------- Speakeasy : moteur du tutoriel (repris de Brass Birmingham) ----------
@@ -512,7 +608,8 @@ const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
 /* ---------- dessins ----------
    carte : Manhattan, seize Districts et leurs emplacements Bâtiment (disposition et voisinages lus sur la photo du plateau, 30/12/2026).
    e.B = {district:[une entrée par emplacement : 0 (libre) ou [lettre S | D | N | C, 'v' vous | 'a' adversaire, Gangster 0/1, tonneau 0/1]]}
-   e.hl = Districts mis en avant ; e.ca = District du Camion ; e.z = 1 : seulement les Districts 4 à 12 */
+   e.hl = Districts mis en avant ; [lettre 'M', 'm'] = Speakeasy Mafieux ; e.fo = {district: Force des Mafieux} ; e.fl = Districts avec un Flic ;
+   e.ca = District du Camion ; e.z = 1 : seulement les Districts 4 à 12 */
 const DG={1:[0,60,66,104],2:[66,44,78,72],3:[66,116,78,94],4:[144,14,90,80],5:[144,94,90,58],6:[144,152,90,62],7:[240,0,90,72],8:[240,72,90,60],9:[240,132,90,72],10:[330,0,90,72],11:[330,72,90,60],12:[330,132,90,72],13:[426,0,114,78],15:[540,0,114,78],14:[426,126,114,78],16:[540,126,114,78]};
 function carte(e){const B=e.B||{},hl=e.hl||[],tt=Object.values(B).flat().filter(Boolean),P=TB.cartLeg;let g='',top='';
  const vus=Object.keys(DG).filter(k=>!e.z||(+k>=4&&+k<=12));
@@ -521,12 +618,15 @@ function carte(e){const B=e.B||{},hl=e.hl||[],tt=Object.values(B).flat().filter(
   top+=`<text x="${x+7}" y="${y+19}" class="d-n">${k}</text>`;
   for(let i=0;i<n;i++){const sx=+k===1?x+17:x+w/2-(n*36-4)/2+i*36,sy=+k===1?y+28+i*34:y+h-31,b=(B[k]||[])[i];
    if(!b){top+=`<rect x="${sx}" y="${sy}" width="32" height="24" rx="3" class="d-e"/>`;continue}
+   if(b[1]==='m'){top+=`<rect x="${sx}" y="${sy}" width="32" height="24" rx="3" class="d-m"/><text x="${sx+16}" y="${sy+17}" class="d-l" style="fill:#ecd39c">M</text>`;continue}
    top+=`<rect x="${sx}" y="${sy}" width="32" height="24" rx="3" style="fill:${b[1]==='v'?'var(--accent)':'var(--adv)'}"/><text x="${sx+16}" y="${sy+17}" class="d-l" style="fill:${b[1]==='v'?'var(--accent-ink)':'#fff'}">${b[0]}</text>`;
    if(b[2])top+=`<circle cx="${sx-1}" cy="${sy+3}" r="8.5" class="d-g"/><text x="${sx-1}" y="${sy+7}" class="d-gt">G</text>`;
    if(b[3])top+=`<circle cx="${sx+31}" cy="${sy+2}" r="6.5" class="d-t"/>`}
+  if((e.fl||[]).includes(+k))top+=`<rect x="${x+w-39}" y="${y+5}" width="33" height="17" rx="4" class="d-f"/><text x="${x+w-22.5}" y="${y+17.5}" class="d-ft">${TB.flic}</text>`;
+  if((e.fo||{})[k]){const L=TB.act.for.length>5?62:52;top+=`<rect x="${x+w-L-4}" y="${y+5}" width="${L}" height="17" rx="4" class="d-o"/><text x="${x+w-L/2-4}" y="${y+17.5}" class="d-ot">${TB.act.for} ${e.fo[k]}</text>`}
   if(e.ca===+k)top+=`<rect x="${x+w-54}" y="${y+5}" width="48" height="17" rx="4" class="d-k"/><text x="${x+w-30}" y="${y+17.5}" class="d-kt">${TB.camion}</text>`});
  if(!e.z)g+=`<rect x="426" y="84" width="228" height="36" rx="4" class="d-p"/><text x="540" y="108" class="d-z">Central Park</text><text x="117" y="238" class="d-z">Downtown</text><text x="330" y="238" class="d-z">Midtown</text><text x="540" y="238" class="d-z">Uptown</text>`;
- const L=[...new Set(tt.map(b=>b[0]))],leg=[P.base,tt.length<vus.length*2?P.vide:'',L.map(l=>P[l]).join(' '),tt.some(b=>b[1]==='v')?P.v:'',tt.some(b=>b[1]==='a')?P.a:'',tt.some(b=>b[3])?P.t:'',tt.some(b=>b[2])?P.g:'',hl.length?P.hl:''].filter(Boolean).join(' ');
+ const L=[...new Set(tt.map(b=>b[0]))],leg=[P.base,tt.length<vus.length*2?P.vide:'',L.map(l=>P[l]).join(' '),tt.some(b=>b[1]==='v')?P.v:'',tt.some(b=>b[1]==='a')?P.a:'',tt.some(b=>b[3])?P.t:'',e.fo?P.fo:'',e.fl?P.fl:'',tt.some(b=>b[2])?P.g:'',hl.length?P.hl:''].filter(Boolean).join(' ');
  return `<figure class="fig"><svg viewBox="${e.z?'141 -3 282 220':'-3 -3 660 248'}" style="max-width:${e.z?400:660}px" role="img" aria-label="${TB.cartAlt}">${g+top}</svg><figcaption class="cle">${leg}</figcaption></figure>`}
 /* plateau Activités : valeurs imprimées sous chaque niveau (plateau lu sur les photos de Paul, piste Flotte confirmée le 30/12/2026).
    e.nv = [Salon VIP, Soirée, Distillerie, Flotte, Force] ; e.cj = {activité: clé de la carte posée} */
@@ -539,6 +639,14 @@ function plateauA(e){const cj=e.cj||{},av=e.av||{},T=TB.act;
  z=(x,c)=>`<div class="z${c||''}">${x}</div>`,R=T.reste;
  return `<div class="pa">${bloc('vip',0)}${bloc('soi',1)}<div class="fo c-for">${e.tout?z(R[0])+z(R[1])+z(R[2]):''}<div class="t">${T.for}</div>${pi5('for',4,e.nv[4],av.for)}<div class="di">${T.dit[4]}</div></div>${bloc('dis',2)}${bloc('flo',3)}${e.tout?`<div class="bas">${z(R[3],' l')}${z(R[4],' l')}</div><div class="cre"></div><div class="bas">${z(R[5],' l')}${z(R[6])}${z(R[7])}</div>`:''}</div>`}
 const activites=e=>`<figure class="fig">${plateauA(e)}<figcaption class="cle">${TB.act.leg}</figcaption></figure>`;
+/* Bâtiments en réserve. e.bt = neuf cases du bas à gauche (1 : encore là, 0 : parti) ; e.bn, e.bc = Nightclubs et Casinos restants (3 cases chacun). Prix et bonus lus sur le plateau. */
+function bati(e){const T=TB.bati,cs=(l,b,let_)=>`<div class="c">${b.map((x,i)=>`<div><i${l[i]?'':' class="v"'}>${l[i]?let_[i]:''}</i>${x}</div>`).join('')}</div>`;let h='';
+ if(e.bt)h+=`<div class="bt g3">${[0,1,2].map(g=>{const l=e.bt.slice(g*3,g*3+3),v=l.every(x=>!x);return `<div class="bg">${cs(l,T.b[g],g===1?['S','D','S']:['S','S','S'])}<div class="r">${TB.dol.replace('{n}',[3,5,8][g])}${v?` <em>${T.rem} ${TB.dol.replace('{n}',[3,5,8][g])}</em>`:''}</div></div>`}).join('')}</div>`;
+ if(e.bn)h+=`<div class="bt g2"><div class="bg"><div class="h">Nightclubs</div>${cs(e.bn,T.n,['N','N','N'])}<div class="r">${T.pn}</div></div><div class="bg"><div class="h">Casinos</div>${cs(e.bc,['','',''],['C','C','C'])}<div class="r">${T.pc}</div></div></div>`;
+ const pl=(e.bt||[]).concat(e.bn||[],e.bc||[]);
+ return `<figure class="fig">${h}<figcaption class="cle">${[T.leg,e.bt?T.sd:'',e.bn?T.nc:'',T.b2].filter(Boolean).join(' ')}${pl.includes(0)?' '+T.vide:''}</figcaption></figure>`}
+/* une attaque réussie */
+function attaque(){const A=TB.att,b=(x,c)=>`<div class="${c||''}"><big>${x[0]}</big>${x[1]}</div>`;return `<figure class="fig"><div class="eq">${b(A.v,'me')}<span>+</span>${b(A.h,'me')}<span>=</span>${b(A.t,'me')}<span>&gt;</span>${b(A.m,'ma')}</div><figcaption class="cle">${A.leg}</figcaption></figure>`}
 /* anatomie d'une carte (« Ask your Doctor », lue sur la photo : bonus et action à gauche, Influence à droite, affiche dessous ; l'affiche est de notre dessin) */
 function anat(){const A=TB.anat,l=x=>`<span class="l">${x}</span>`;
  return `<figure class="fig"><div class="an"><div class="an-c"><div class="an-h"><div class="an-g"><div>${l('A')}${A.bonus}</div><div>${l('B')}${A.action}</div></div><div class="an-d">${l('C')}<big>2</big>${TB.influ}</div></div><div class="an-i"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M24 4h12v20c0 8 14 10 14 24v32c0 4-3 6-6 6H16c-3 0-6-2-6-6V48c0-14 14-16 14-24z" fill="#b8501c"/><rect x="15" y="50" width="30" height="24" fill="#f9ecd9"/></svg>Ask your Doctor</div></div><dl>${A.l.map((x,i)=>`<dt>${l('ABC'[i])}${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><figcaption class="cle">${A.leg}</figcaption></figure>`}
@@ -557,7 +665,7 @@ const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>
 /* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
 const etat=(e,av)=>`<div class="etat">${Object.keys(TB.et).filter(k=>e.et[k]||(av&&av.et&&av.et[k]!==e.et[k])).map(k=>`<span class="${av&&av.et&&av.et[k]!==e.et[k]?'ch':''}">${TB.et[k]} <b>${k==='cash'||k==='cof'?TB.dol.replace('{n}',e.et[k]):e.et[k]}</b></span>`).join('')}</div>`;
 /* un état du tour montré ou d'une décision : e.v = panneaux ; les cartes passent toujours sous le dessin */
-function scene(e,av){return (e.et?etat(e,av):'')+['carte','lieu','act','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
+function scene(e,av){return (e.et?etat(e,av):'')+['carte','lieu','bati','act','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
 
 /* ---------- l'ACTE montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Partie à 3 ou 4 joueurs, ACTE 1. Mise en scène : départ Distillerie au District 8 (5 $), carte Salon VIP « Livre ».
@@ -604,12 +712,21 @@ function suite(id,X0,E,O){O=O||{};return{html:()=>{const X=X0();return `<div cla
 /* « À vous de jouer : votre premier ACTE » : cinq décisions */
 const PS=[{v:['lieu'],li:'ent',capo:1},{v:['lieu','act'],li:'gar',nv:[1,1,2,2,2]},{v:['act','main'],nv:[1,1,2,1,1],cj:{dis:'doc'},main:['luna'],et:{fut:2}},{v:['act'],nv:[2,1,2,3,2]},{v:['act'],nv:[1,1,1,4,1],cj:{flo:'flo2'}}];
 LABS.ps=suite('premier-acte',()=>PARC.cs.ps,PS);
+/* « À vous de jouer : agrandir votre empire » : cinq décisions */
+const C3=[{v:['carte','act'],z:1,B:{10:[['M','m'],['S','a',0,0]]},fo:{10:5},hl:[10],nv:[1,1,1,1,2],et:{hom:3}},
+ {v:['carte','bati'],z:1,B:{4:[['M','m'],['M','m']]},fo:{4:6},hl:[4],bt:[0,0,1,1,1,1,1,1,1],et:{cash:14}},
+ {v:['carte'],z:1,B:{4:[['S','v',0,1],0],7:[['S','v',1,1],0],9:[['S','v',0,1],['S','a',0,0]]},fl:[7,9]},
+ {v:['carte'],B:{14:[['N','v',0,0],0,0],16:[['S','v',0,0],0,0],5:[['S','v',0,0],0]}},
+ {v:['bati'],bt:[0,0,0,0,0,0,1,1,1],bn:[1,1,1],bc:[1,1,1],et:{cash:20}}];
+LABS.c3=suite('empire',()=>PARC.cs.c3,C3);
 /* défi d'entrée d'un chapitre : {rang du chapitre : étape} */
-const DEFI={1:'premier-acte'};
+const DEFI={1:'premier-acte',2:'empire'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1],tout:1}),lieu:()=>lieu({li:'gar'}),anat,pose,monte};
+const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1],tout:1}),lieu:()=>lieu({li:'gar'}),anat,pose,monte,attaque,
+ reserve:()=>bati({bt:[1,1,1,1,1,1,1,1,1]}),grands:()=>bati({bn:[1,1,1],bc:[1,1,1]}),remise:()=>bati({bt:[0,0,0,0,0,0,1,1,0]}),
+ flics:()=>carte({z:1,B:{8:[['S','v',1,1],['N','a',0,0]],10:[['D','v',0,0],0]},fl:[8,10]})};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.sc?scene(x.sc):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
