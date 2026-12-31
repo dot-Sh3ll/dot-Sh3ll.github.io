@@ -137,16 +137,40 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .d-p{fill:color-mix(in srgb,#3f8a4d 30%,var(--sunk));stroke:var(--line)}.d-n{font-size:17px;font-weight:700;fill:var(--ink)}.d-z{font-size:17px;font-weight:700;fill:var(--muted);text-anchor:middle}
 .d-e{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}.d-l{font-size:15px;font-weight:700;text-anchor:middle}.d-t{fill:#a5682e;stroke:#fff;stroke-width:1.2}.d-g{fill:#2c7a3f;stroke:#fff;stroke-width:1.2}.d-gt{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
 .d-k{fill:#ecd39c;stroke:#3a0f1c;stroke-width:1}.d-kt{font-size:11px;font-weight:700;fill:#3a0f1c;text-anchor:middle}
-/* plateau Activités : cinq pistes de niveau */
-.oa{display:grid;grid-template-columns:auto repeat(5,minmax(26px,38px)) minmax(0,1fr);gap:5px 6px;align-items:center;font-size:14px}
-.oa .t{font-weight:700;padding-right:6px}.oa .h{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.2}.oa .h.g{text-align:left}
-.oa .c{height:28px;border-radius:5px;border:1px solid var(--line);background:var(--sunk);display:grid;place-items:center;font-variant-numeric:tabular-nums}.oa .c.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-.oa .k{font-size:12.5px;line-height:1.25;color:var(--muted);padding-left:6px}.oa .k b{color:var(--ink)}
-@media(max-width:560px){.oa{grid-template-columns:auto repeat(5,minmax(24px,38px));gap:4px 5px}.oa .h.kh{display:none}.oa .k{grid-column:1/-1;padding:0 0 5px}.oa .k br{display:none}.oa .k.v{display:none}}
+/* plateau Activités : quatre cadres et leur piste, de gauche à droite comme sur le carton, la Force dessous */
+.pa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;container-type:inline-size}
+.pa>div{min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 7px 8px;background:var(--sunk);text-align:center;font-size:12.5px;line-height:1.25}
+.pa .t{font-weight:700;font-size:14.5px}.pa .kd{margin:5px 0 7px;min-height:56px;border:3px solid var(--c);border-radius:4px;background:var(--surface);display:grid;place-content:center;gap:1px;padding:4px}
+.pa .kd.v{border-style:dashed;color:var(--muted)}.pa .kd b{font-size:13px}.pa .di{color:var(--muted);margin-top:4px}
+.pi5{display:grid;grid-template-columns:repeat(5,minmax(0,28px));justify-content:center;gap:3px 2px;align-items:center;font-variant-numeric:tabular-nums}
+.pi5 .n{font-size:11.5px;font-weight:700;color:var(--muted)}.pi5 .o{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--c) 28%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 60%,var(--surface))}
+.pi5 .o.on{background:var(--c);border:2px solid #fff;box-shadow:0 0 0 2px var(--c),0 3px 4px rgba(0,0,0,.4)}.pi5 .o.av{border:2px dashed var(--ink)}
+.pi5 .x{font-size:12.5px;border-radius:3px;padding:1px 0}.pi5 .x.on{background:var(--c);color:#fff;font-weight:700}.pi5 .d{border-left:2px dashed var(--ink)}
+.pa .fo{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}
+.c-vip{--c:#a3203c}.c-soi{--c:#4a3a8c}.c-dis{--c:#b8501c}.c-flo{--c:#23703a}.c-for{--c:#5a5f69}
+@media(max-width:640px){.pa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* carte Activité en grand, ses trois parties repérées par des lettres */
+.an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
+.an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
+.an-h{display:grid;grid-template-columns:1fr 1fr;min-height:128px}.an-g{background:#fbf8ef;display:grid;grid-template-rows:1fr 1fr;text-align:center}.an-g>div{padding:7px 8px;display:grid;place-content:center;justify-items:center;gap:3px}.an-g>div+div{border-top:2px dashed #6b665c}
+.an-d{color:#fff;display:grid;place-content:center;justify-items:center;gap:3px;font-weight:700}.an-d big{font-size:44px;line-height:1;font-family:var(--display);font-weight:400}
+.an-i{margin:12px 20px 18px;background:#f3dcc4;border-radius:3px;padding:12px 8px;text-align:center;font-weight:700;color:#6d2f10}.an-i svg{display:block;height:74px;margin:0 auto 6px}
+.an .l,.lt{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffbe04;color:#1c1a17;font-weight:700;font-size:13px;line-height:1}
+.an dl{margin:0;font-size:15px;line-height:1.4}.an dt{font-weight:700;display:flex;gap:8px;align-items:center}.an dd{margin:0 0 10px 30px}
+@media(max-width:560px){.an{grid-template-columns:minmax(0,1fr)}.an-c{width:230px;margin:0 auto}}
+/* avant / après : une carte en remplace une autre */
+.aa{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;max-width:470px;margin:0 auto;text-align:center;font-size:14px;line-height:1.3}.aa>.f{font-size:24px}
+.aa .z{border:4px solid #b8501c;border-radius:5px;background:var(--sunk);padding:9px 6px;display:grid;gap:4px;justify-items:center}.aa .z span.b{display:flex;gap:4px;min-height:16px}.aa .z i.to{width:15px;height:15px;border-radius:50%;background:#a5682e;border:1.5px solid #fff}.aa .z i.to.p{box-shadow:0 0 0 2px #ffbe04}
+/* un niveau qui monte : le plateau Activités à gauche, la piste de Notoriété debout à droite */
+.mo{display:grid;grid-template-columns:minmax(0,1fr) 215px;gap:16px;align-items:center}.mo .pa{grid-template-columns:repeat(2,minmax(0,1fr))}.mo h4{margin:0 0 6px;font-size:14.5px;text-align:center}
+@media(max-width:700px){.mo{grid-template-columns:minmax(0,1fr)}.mo .no{max-width:260px;margin:0 auto}}
 /* un Lieu : ses Personnes Véreuses et leurs actions */
 .li{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14.5px;line-height:1.35;max-width:460px;margin:0 auto}.li>*{padding:8px 10px;border-radius:7px;text-align:center}.li .n{grid-column:1/-1;font-weight:700;padding:0}.li .p{background:var(--terra-soft);font-weight:700}.li .b{grid-column:1/-1;border:2px solid var(--accent)}.li .a{background:var(--sunk)}
-/* piste de Notoriété */
-.no{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:5px;font-size:12px;line-height:1.25}.no>div{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--sunk);min-height:46px}.no b{display:block;font-size:15px}.no .px{border-color:var(--accent);border-width:2px}.no .on{outline:3px solid var(--terra)}
+/* piste de Notoriété : une colonne, la case 5 en bas, comme au bord droit du plateau */
+.no{border:2px solid var(--line);border-radius:8px;overflow:hidden;font-size:11.5px;line-height:1.15}
+.no>div{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:6px;min-height:25px;padding:1px 5px 1px 8px;background:var(--sunk);text-align:right}.no>div+div{border-top:1px solid var(--line)}
+.no b{display:grid;place-items:center;width:23px;height:23px;margin:0 auto;border-radius:50%;background:#e39a35;color:#1c1a17;font-size:12px}.no .px{background:var(--terra-soft);font-weight:700}
+.no .on b{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}.no .av b{outline:2px dashed var(--ink);outline-offset:1px}
 /* cartes en main */
 .ca{border:1px solid var(--line);border-top:8px solid var(--muted);border-radius:8px;background:var(--surface);padding:6px 9px;font-size:13.5px;line-height:1.3;display:flex;flex-direction:column;gap:2px;min-width:0}
 .ca.vip{border-top-color:#a3203c}.ca.soi{border-top-color:#4a3a8c}.ca.dis{border-top-color:#b8501c}.ca.flo{border-top-color:#23703a}
@@ -293,15 +317,18 @@ tb:{
  camion:"Camion",mainT:"Votre main",bonus:"Bonus :",action:"Action :",influ:"Influence",jouee:"Jouée ce tour-ci",piochee:"Piochée en fin de tour",defaussee:"Défaussée",occupe:"Capo d'un adversaire",
  cartAlt:"Les Districts de Manhattan et leurs emplacements Bâtiment",
  cartLeg:{base:"Manhattan, dessiné simplement. Chaque numéro est un District.",vide:"Pointillés : emplacement Bâtiment libre.",S:"S : Speakeasy.",D:"D : Distillerie.",N:"N : Nightclub.",C:"C : Casino.",v:"Bordeaux ou rose : à vous.",a:"Gris : à un adversaire.",t:"Rond brun : tonneau.",g:"Rond vert G : Gangster en protection.",hl:"Cadre épais : le District dont on parle."},
- act:{niv:"Niveau",posee:"Carte posée",aucune:"aucune",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
+ act:{carte:"une carte",vide:"place pour une carte",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
   dit:["Gangsters dans la Zone VIP","tonneaux vendus","tonneaux produits","portée des Camions","force d'attaque"],
-  leg:"Case pleine : votre niveau actuel. Le chiffre dans la case : ce que ce niveau vous permet."},
+  leg:"Votre plateau Activités, dessiné simplement. Rond plein : votre marqueur, sur son niveau. Dessous, en couleur : ce que ce niveau vous permet. Trait pointillé : défausser une ou deux cartes pour le franchir."},
  lieuLeg:"En haut, les Personnes Véreuses. Encadré : l'action du Lieu, valable pour chacune. Sans cadre : l'action propre à la personne au-dessus.",
  lieux:{gar:["Garage",["Personne de gauche","Personne de droite"],"Augmenter un niveau de 1",["Jouer une carte Flotte, avec +2 de portée","Charger et livrer des tonneaux"],1],
   ent:["Bureau des Entreprises",["Personne de gauche","Personne du milieu","Personne de droite"],"Jusqu'à 2 fois : ouvrir un Speakeasy ou la Distillerie, ou prendre un Speakeasy Mafieux",["Obtenir un Livre Comptable","Augmenter un niveau de 1","Obtenir une carte Assistant"],0]},
  noto:{px:{5:"Speakeasy 10 $, Nightclub ou Casino 15 $",12:"Speakeasy 15 $, Nightclub ou Casino 20 $",19:"Speakeasy 20 $, Nightclub ou Casino 25 $"},
   b:{8:"1 Gangster",10:"objectif Livres",11:"1 carte Activité, 1 carte Assistant",14:"1 Gangster",15:"objectif Livres",17:"1 carte Activité, 1 carte Assistant",18:"15 $ au coffre",20:"1 carte Activité, 1 carte Assistant",22:"objectif Livres",25:"20 $ de cash"},
-  leg:"La piste de Notoriété. Cadre épais : à partir de cette case, chaque tonneau vendu rapporte ce prix. Sur les autres, le bonus reçu en y arrivant."},
+  leg:""},
+ anat:{bonus:"1 Homme de Main gratuit",action:"Produire des tonneaux",l:[["Le bonus","Reçu une fois, quand vous posez la carte."],["L'action","Faite juste après le bonus."],["L'Influence","Elle reste à vous tant que la carte est posée."]],leg:"Une carte Distillerie. Sur la vraie carte, le bonus et l'action sont des icônes, ils sont écrits ici en toutes lettres."},
+ pose:{av:"Avant",ap:"Après",k:["Luna Whiskey","Ask your Doctor"],leg:"Le cadre Distillerie de votre plateau, au niveau 1. « Luna Whiskey » est défaussée, ses 2 tonneaux (ronds bruns) sont gardés. L'action en produit 1 de plus, cerclé de jaune."},
+ monte:["Votre plateau Activités","La Notoriété","Un exemple : votre Flotte passe du niveau 2 au niveau 3, donc votre Notoriété monte de 6 à 7. Cercles en pointillés : les cases quittées. Lignes en gras de la piste : le prix de chaque tonneau vendu à partir de cette case. Sur les autres lignes : le bonus reçu en y arrivant."],
  et:{cash:"Cash :",cof:"Coffre :",not:"Notoriété :",hom:"Hommes de Main :",gan:"Gangsters en Zone VIP :",liv:"Livres Comptables :",inf:"Influence des cartes :",jet:"Jeton Influence :",fut:"Tonneaux à la Distillerie :"},
  cartes:{livre:["vip","Salon VIP","1 Livre Comptable","obtenir une Protection",2],vip1:["vip","Salon VIP","niveau Salon VIP +1","obtenir une Protection",1],
   piano:["soi","Soirée « Piano Lounge »","1 Livre Comptable","vendre des tonneaux",2],mars:["soi","Soirée « March 20 Jazz »","1 Gangster","vendre des tonneaux",1],
@@ -331,7 +358,7 @@ e:[
  r:["<b>Trois Zones et seize Districts.</b> Downtown à gauche et Midtown au milieu ont six Districts chacune, Uptown à droite en a quatre, plus grands. Central Park sépare Uptown en deux.",
     "<b>Des emplacements Bâtiment.</b> Il y en a deux par District, et trois dans ceux d'Uptown. C'est là que vous ouvrirez vos bars. Au départ, une tuile Ville attend sur chacun : elle est à vous si vous vous y installez.",
     "<b>Des Speakeasies Mafieux.</b> Certains Districts sont déjà pris. Pour vous installer là-bas, il faudra leur force… ou plutôt une force supérieure. Vous verrez comment au chapitre 3.",
-    "<b>Des Flics.</b> Quatre d'entre eux sont en faction dès le départ. Un Bâtiment sans protection ne sert plus à rien quand un Flic est dans son District. On en reparle au chapitre 3.",
+    "<b>Des Flics.</b> Au début de la partie, quatre Districts tirés au hasard reçoivent chacun un Flic. Tant qu'il est là, les Bâtiments de ce District ne servent plus à rien : ils ne produisent pas et ne vendent pas, sauf si un Gangster les protège. On en reparle au chapitre 3.",
     "<b>Des Ports, tout autour.</b> Des Bateaux de contrebandiers y sont amarrés, et leur alcool est à vendre, ou à voler ! Ce sera pour les chapitres 4 et 5.",
     "<b>En haut, les huit Lieux.</b> Docks, Hôtel de ville, Restaurant, Commission, Bureau des Entreprises, Bureau de l'Urbanisme, Garage et Parc. C'est là que vous agirez à chaque tour."],
  fig:"manhattan",figL:"Le nombre d'emplacements dessinés est celui d'une partie à 3 ou 4 joueurs.",
@@ -346,7 +373,7 @@ e:[
     "<b>Distillerie</b> : le nombre de tonneaux que vous produisez d'un coup, à condition d'avoir une Distillerie en ville.",
     "<b>Flotte</b> : la portée de vos Camions, donc le nombre de Districts qu'ils peuvent traverser. À partir du niveau 3, vous avez un deuxième Camion.",
     "<b>Force</b> : votre puissance quand vous attaquez, ou quand on vous attaque.",
-    "<b>Le reste du plateau range vos pièces</b> : vos quatre Capos (vos lieutenants, un par tour), vos Bâtiments avec leur prix, vos Hommes de Main, vos Livres Comptables et jusqu'à quatre tuiles Ville."],
+    "<b>Le reste du plateau range vos pièces</b> : vos quatre Capos (vos lieutenants), vos Bâtiments avec leur prix, vos Hommes de Main, vos Livres Comptables et jusqu'à quatre tuiles Ville."],
  fig:"act0",figL:"Votre plateau au départ. Au-dessus de chaque Activité, il y a une place pour une carte, que vous verrez au chapitre 2.",
  q:[{q:"Votre marqueur Distillerie est au niveau 3. Combien de tonneaux produisez-vous d'un coup ?",
   sc:{v:["act"],nv:[1,1,3,1,1]},
@@ -363,7 +390,7 @@ e:[
   o:["Utiliser une seule des deux, puis envoyer votre Capo.","Utiliser les deux, puis envoyer votre Capo.","Utiliser l'une avant votre Capo, et l'autre après."],
   w:"Une carte Assistant par tour, au début du tour, avant d'envoyer votre Capo. L'autre attendra le prochain tour."}]},
 {id:"discuter",b:1,pos:3,t:"Discuter avec une Personne Véreuse",l:"Politiciens, entrepreneurs, garagistes : tout le monde a quelque chose à vous vendre. Envoyer un Capo, c'est faire tout ce que propose la personne qu'il rencontre.",
- r:["<b>Un seul Capo par personne et par ACTE.</b> La place est prise jusqu'à la fin de l'ACTE, que ce soit par vous ou par un autre joueur.",
+ r:["<b>Un seul Capo par personne et par ACTE.</b> Dès qu'un Capo discute avec une Personne Véreuse, le vôtre ou celui d'un adversaire, elle est prise : plus personne ne peut lui parler jusqu'à la fin de l'ACTE.",
     "<b>Vous pouvez revenir dans un même Lieu</b> tant qu'une autre personne y est libre.",
     "<b>L'action encadrée est celle du Lieu</b> : vous la faites quelle que soit la personne. Les actions sans cadre sont propres à la personne située au-dessus.",
     "<b>Les actions se font de haut en bas.</b> Ce que vous gagnez en haut sert donc déjà pour la ligne d'en dessous. Sur une même ligne, vous choisissez l'ordre.",
@@ -374,11 +401,13 @@ e:[
   o:["Oui : c'est une autre personne.","Non : un seul Capo par joueur dans chaque Lieu.","Non, sauf si vous reprenez votre premier Capo."],
   w:"La limite est d'un Capo par personne, pas par Lieu. Vous pouvez avoir plusieurs Capos dans le même Lieu, avec des personnes différentes."}]},
 {id:"jouer-carte",b:1,pos:4,t:"Jouer une carte Activité",l:"Vos cartes sont le moteur de votre famille. Chacune vous donne un bonus, puis une action, et elle continue à vous servir une fois posée.",
- r:["<b>Quand jouez-vous une carte ?</b> Quand une action vous le permet, comme aux Docks (une carte Distillerie) ou au Garage (une carte Flotte). Piocher ne suffit pas.",
-    "<b>D'abord, remplacez.</b> La carte se pose au-dessus de son Activité. S'il y en avait déjà une, l'ancienne est défaussée. Les tonneaux posés sur une ancienne carte Distillerie passent sur la nouvelle.",
-    "<b>Ensuite, le bonus</b>, en haut à gauche, au-dessus des pointillés.",
-    "<b>Puis l'action</b>, sous les pointillés. Elle dépend du type de la carte : obtenir une Protection (Salon VIP), vendre des tonneaux (Soirée), produire des tonneaux (Distillerie), charger et livrer (Flotte).",
-    "<b>Enfin, l'Influence reste.</b> C'est le nombre en haut à droite. Tant que la carte est posée, elle compte. L'Influence sert à envoyer vos Gangsters protéger vos Bâtiments, et elle ne se dépense pas : vous la retrouvez entière à votre prochaine Protection."],
+ r:["<b>D'abord, il faut y être invité.</b> Une carte piochée attend dans votre main. Vous la jouez quand une action vous le permet, comme aux Docks (une carte Distillerie) ou au Garage (une carte Flotte).",
+    "<b>Posez-la sur votre plateau Activités</b>, dans le cadre de son Activité. S'il y avait déjà une carte, l'ancienne est défaussée. Les tonneaux posés sur une carte Distillerie passent sur la nouvelle.",
+    "<b>Prenez son bonus (A).</b> Vous le recevez une seule fois, au moment où vous posez la carte.",
+    "<b>Faites son action (B).</b> C'est toujours la même pour un type de carte : le Salon VIP obtient une Protection, la Soirée vend des tonneaux, la Distillerie en produit, la Flotte les charge et les livre.",
+    "<b>Gardez son Influence (C).</b> Elle compte tant que la carte reste posée, et celles de vos quatre cartes s'additionnent. L'Influence sert à envoyer vos Gangsters protéger vos Bâtiments. Elle ne se dépense pas : vous la retrouvez entière à votre prochaine Protection !"],
+ fig:"anat",figH:1,
+ fig2:"pose",
  p:[["Attendre le tour suivant pour compter l'Influence d'une carte","L'Influence d'une carte sert dès que la carte est posée."]],
  ref:["Quand une règle vous demande de défausser une carte Activité, elle vient toujours de votre main, jamais de votre plateau."],
  q:[{q:"Envoyer un Gangster en Protection vous coûte 4 Influence. Vos cartes posées en donnent 2, et vous avez un Gangster en Zone VIP. Vous jouez la carte Salon VIP ci-dessous. Pouvez-vous envoyer votre Gangster avec son action ?",
@@ -386,12 +415,12 @@ e:[
   o:["Oui : la carte est posée avant son action, vous avez donc 4 Influence.","Non : son Influence ne compte qu'à partir du prochain tour.","Non : l'Influence d'une carte Salon VIP ne sert pas à sa propre action."],
   w:"On pose la carte, on prend le bonus, puis on fait l'action. À ce moment-là, ses 2 Influence comptent déjà."}]},
 {id:"niveaux",b:1,pos:5,t:"Monter en niveau",l:"Plusieurs personnes et beaucoup de bonus vous disent « +1 niveau ». C'est ainsi que votre famille grandit, et que votre nom commence à circuler.",
- r:["<b>Avancez le marqueur d'une case</b>, sur l'Activité indiquée ou sur celle de votre choix. La Force compte parmi les choix quand l'action dit « un niveau d'Activité ou de Force ».",
-    "<b>Votre Notoriété avance d'autant</b>, tout de suite. Elle est toujours égale à la somme de vos cinq niveaux, donc 5 au départ.",
+ r:["<b>Avancez le marqueur d'une case vers la droite</b> sur votre plateau Activités, sur la piste indiquée ou sur celle de votre choix. La Force compte parmi les choix quand l'action dit « un niveau d'Activité ou de Force ».",
+    "<b>Votre Notoriété monte d'autant</b>, tout de suite. Sa piste est la colonne au bord droit du plateau principal, et elle se lit de bas en haut. Elle est toujours égale à la somme de vos cinq niveaux, donc 5 au départ.",
     "<b>La Notoriété fixe le prix de vos tonneaux</b>, et plusieurs de ses cases donnent un bonus à l'arrivée, comme un Gangster sur la case 8.",
     "<b>Les derniers niveaux coûtent des cartes.</b> Le niveau 5 d'une Activité demande de défausser 1 carte Activité. Pour la Force, c'est 1 carte pour le niveau 4, et 2 cartes pour le niveau 5.",
     "<b>Certaines cartes proposent un niveau de plus</b> contre une carte défaussée. N'importe quel type convient."],
- fig:"noto",
+ fig:"monte",figH:1,
  p:[["Oublier d'avancer sa Notoriété","La Notoriété est toujours la somme de vos cinq niveaux : recomptez-la en cas de doute."]],
  q:[{q:"Votre Force est au niveau 3. Au Garage, vous choisissez de l'augmenter. Que se passe-t-il ?",
   o:["Vous défaussez 1 carte Activité, votre Force passe à 4 et votre Notoriété avance de 1.","Votre Force passe à 4 et votre Notoriété avance de 1, sans rien défausser.","Vous défaussez 1 carte Activité et votre Force passe à 4, sans changer votre Notoriété."],
@@ -499,13 +528,26 @@ function carte(e){const B=e.B||{},hl=e.hl||[],tt=Object.values(B).flat().filter(
 /* plateau Activités : valeurs imprimées sous chaque niveau (plateau lu sur les photos de Paul, piste Flotte confirmée le 30/12/2026).
    e.nv = [Salon VIP, Soirée, Distillerie, Flotte, Force] ; e.cj = {activité: clé de la carte posée} */
 const VAL=[[1,2,2,3,4],[2,2,3,3,4],[1,2,2,3,4],[2,3,3,4,4],[1,2,3,4,5]],AC=['vip','soi','dis','flo','for'];
-function activites(e){const cj=e.cj||{},T=TB.act,cartes=Object.keys(cj).length;
- return `<figure class="fig"><div class="oa"><span class="h g">${T.niv}</span>${[1,2,3,4,5].map(n=>`<span class="h">${n}</span>`).join('')}<span class="h g kh" style="padding-left:6px">${cartes?T.posee:''}</span>${AC.map((a,i)=>`<span class="t">${T[a]}</span>${VAL[i].map((v,j)=>`<span class="c${e.nv[i]===j+1?' on':''}">${v}</span>`).join('')}<span class="k${cj[a]||!cartes?'':' v'}">${cj[a]?`${TB.cartes[cj[a]][1]}<br> <b>${TB.influ} ${TB.cartes[cj[a]][4]}</b>`:cartes?(i<4?T.aucune:''):T.dit[i]}</span>`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`}
+const pi5=(a,i,n,av)=>{const cl=j=>(i<4?j===4:j>2)?' d':'';return `<div class="pi5">${[1,2,3,4,5].map((v,j)=>`<span class="n${cl(j)}">${v}</span>`).join('')}${[1,2,3,4,5].map(v=>`<span class="o${v===n?' on':v===av?' av':''}"></span>`).join('')}${i<4?VAL[i].map((v,j)=>`<span class="x${j+1===n?' on':''}">×${v}</span>`).join(''):''}</div>`};
+/* e.av = {activité: niveau précédent} : l'ancienne case est en pointillés */
+function plateauA(e){const cj=e.cj||{},av=e.av||{},T=TB.act;
+ return `<div class="pa">${AC.map((a,i)=>{const k=cj[a]&&TB.cartes[cj[a]],n=k&&(k[1].match(/[«“].*/)||[''])[0];
+  return i<4?`<div class="c-${a}"><div class="t">${T[a]}</div><div class="kd${k?'':' v'}">${k?`<span>${n||T.carte}</span><b>${TB.influ} ${k[4]}</b>`:T.vide}</div>${pi5(a,i,e.nv[i],av[a])}<div class="di">${T.dit[i]}</div></div>`
+   :`<div class="fo c-for"><span class="t">${T[a]}</span>${pi5(a,i,e.nv[i],av[a])}<span class="di">${T.dit[i]}</span></div>`}).join('')}</div>`}
+const activites=e=>`<figure class="fig">${plateauA(e)}<figcaption class="cle">${TB.act.leg}</figcaption></figure>`;
+/* anatomie d'une carte (« Ask your Doctor », lue sur la photo : bonus et action à gauche, Influence à droite, affiche dessous ; l'affiche est de notre dessin) */
+function anat(){const A=TB.anat,l=x=>`<span class="l">${x}</span>`;
+ return `<figure class="fig"><div class="an"><div class="an-c"><div class="an-h"><div class="an-g"><div>${l('A')}${A.bonus}</div><div>${l('B')}${A.action}</div></div><div class="an-d">${l('C')}<big>2</big>${TB.influ}</div></div><div class="an-i"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M24 4h12v20c0 8 14 10 14 24v32c0 4-3 6-6 6H16c-3 0-6-2-6-6V48c0-14 14-16 14-24z" fill="#b8501c"/><rect x="15" y="50" width="30" height="24" fill="#f9ecd9"/></svg>Ask your Doctor</div></div><dl>${A.l.map((x,i)=>`<dt>${l('ABC'[i])}${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><figcaption class="cle">${A.leg}</figcaption></figure>`}
+/* la même carte posée à la place d'une ancienne */
+function pose(){const A=TB.pose,t='<i class="to"></i>',z=(h,k,n,b)=>`<div><p style="margin:0 0 5px"><b>${h}</b></p><div class="z"><span>${k}</span><b>${TB.influ} ${n}</b><span class="b">${b}</span></div></div>`;
+ return `<figure class="fig"><div class="aa">${z(A.av,A.k[0],1,t+t)}<span class="f">→</span>${z(A.ap,A.k[1],2,t+t+'<i class="to p"></i>')}</div><figcaption class="cle">${A.leg}</figcaption></figure>`}
+/* un niveau qui monte : Flotte de 2 à 3, Notoriété de 6 à 7 */
+const monte=()=>`<figure class="fig"><div class="mo"><div><h4>${TB.monte[0]}</h4>${plateauA({nv:[1,1,1,3,1],av:{flo:2}})}</div><div><h4>${TB.monte[1]}</h4>${colNoto(7,6)}</div></div><figcaption class="cle">${TB.monte[2]}</figcaption></figure>`;
 /* un Lieu : TB.lieux[clé] = [nom, [personnes], [action encadrée], [actions propres à chaque personne], encadré en haut 1 | en bas 0] ; e.capo = rang de la personne occupée */
 function lieu(e){const L=TB.lieux[e.li],n=L[1].length,b=`<div class="b">${L[2]}</div>`,a=L[3].map(x=>`<div class="a">${x}</div>`).join('');
  return `<figure class="fig"><div class="li" style="grid-template-columns:repeat(${n},1fr)"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${p}${e.capo===i?`<br><span class="small">${TB.occupe}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${TB.lieuLeg}</figcaption></figure>`}
 /* piste de Notoriété, cases 5 à 25 (lue sur le plateau) */
-function noto(){const N=TB.noto;let h='';for(let c=5;c<=25;c++)h+=`<div class="${N.px[c]?'px':''}"><b>${c}</b>${N.px[c]||N.b[c]||''}</div>`;return `<figure class="fig"><div class="no">${h}</div><figcaption class="cle">${N.leg}</figcaption></figure>`}
+function colNoto(on,av){const N=TB.noto;let h='';for(let c=25;c>4;c--)h+=`<div class="${N.px[c]?'px':''}${c===on?' on':c===av?' av':''}"><span>${N.px[c]||N.b[c]||''}</span><b>${c}</b></div>`;return `<div class="no">${h}</div>`}
 /* cartes en main : TB.cartes[clé] = [activité, nom, bonus, action, Influence] ; f = {clé:[classe, note]} */
 const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>{const c=TB.cartes[k],x=f&&f[k];return `<div class="ca ${c[0]}${x?' '+x[0]:''}"><b>${c[1].split(/ (?=[«“])/)[0]}</b>${/[«“]/.test(c[1])?`<i>${c[1].slice(c[1].search(/[«“]/))}</i>`:''}<span>${TB.bonus} ${c[2]}</span><span>${TB.action} ${c[3]}</span><span>${TB.influ} <b>${c[4]}</b></span>${x&&x[1]?`<small>${x[1]}</small>`:''}</div>`}).join('')}</div>`;
 /* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
@@ -563,7 +605,7 @@ const DEFI={1:'premier-acte'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1]}),lieu:()=>lieu({li:'gar'}),noto:()=>noto({})};
+const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1]}),lieu:()=>lieu({li:'gar'}),anat,pose,monte};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.sc?scene(x.sc):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
@@ -590,8 +632,9 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
  if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${U.retT}</p><p class="rappel-p">${U.retP} <button type="button" data-passer>${U.retPasser}</button></p>${qBlock({id:'_rv',q:RV.list})}</div>`}
+ if(c.figH)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
  if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
- if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');if(c.fig2)h+=FIGS[c.fig2]()+(c.fig2L?`<p class="leg">${c.fig2L}</p>`:'');
+ if(c.fig&&!c.figH)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');if(c.fig2)h+=FIGS[c.fig2]()+(c.fig2L?`<p class="leg">${c.fig2L}</p>`:'');
  h+=brH(c.p);
  if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
  if(c.lab)h+=`<div id="labhost">${LABS[c.lab].html()}</div>`;
