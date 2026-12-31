@@ -177,6 +177,12 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .gro{display:grid;grid-template-columns:minmax(62px,.5fr) minmax(0,1fr) minmax(62px,.5fr);gap:10px;max-width:440px;margin:0 auto;text-align:center;font-size:14px;line-height:1.3;border:4px solid #8a5a3a;border-radius:8px;background:var(--sunk);padding:10px}.gro .h{grid-column:1/-1;font-weight:700}.gro .s{display:grid;gap:6px}.gro .s span{border:1.5px dashed var(--muted);border-radius:5px;padding:5px 2px;font-weight:700}.gro .s .on{border:1.5px solid #d9b98b;background:#8a5a3a;color:#fff}
 .gro .m{display:grid;align-content:center;gap:4px;border:1.5px dashed var(--muted);border-radius:7px;padding:8px}.gro .m.on{border:2px solid #ecd39c;background:#1c1a17;color:#ecd39c}
 .dk .p.df{grid-template-columns:repeat(6,minmax(0,1fr))}.dk .p.df i{width:23px;height:23px;line-height:20px;font-style:normal;font-size:12.5px}.dk .p.df i.v{border-style:solid;color:var(--ink)}.dk .p.df i.b{background:#d8ecf5;color:#143a4a;border-color:#143a4a}.dk .p.df i.x{outline:2.5px solid var(--accent);outline-offset:1px}
+/* chapitre 6 : piste d'Ordre du tour (deux rangées et le coût des Protections), tuiles Ville, objectifs des Livres */
+.tro{display:grid;grid-template-columns:minmax(78px,1.15fr) repeat(4,minmax(0,1fr));gap:6px;max-width:480px;margin:0 auto;font-size:13.5px;line-height:1.2;text-align:center;align-items:center}.tro .l{text-align:left;font-weight:600}.tro .r{display:flex;align-items:center;justify-content:center;width:100%;max-width:62px;aspect-ratio:1;margin:0 auto;border-radius:50%;border:1.5px dashed var(--muted);font-size:12px;padding:3px}.tro .r.v{background:var(--accent);color:var(--accent-ink);border:0;font-weight:700;font-size:13px}.tro .r.a{background:var(--adv);color:#fff;border:0;font-weight:700;font-size:15px}
+.tro .k{border:2px solid var(--line);border-radius:7px;background:var(--sunk);font-size:18px;font-weight:700;padding:5px 2px}.tro .k.on{border-color:var(--accent)}
+.tui{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:460px;margin:0 auto;text-align:center}.tui.o{grid-template-columns:repeat(3,minmax(0,1fr));max-width:360px}.tui .h{font-size:13px;line-height:1.2;font-weight:600}.tui .t{display:flex;align-items:center;justify-content:center;width:100%;max-width:96px;aspect-ratio:1;margin:0 auto;border-radius:50%;background:#efe3cc;color:#1c1a17;border:2px solid #b79b6c;font-size:12.5px;line-height:1.15;font-weight:600;padding:7px}.tui .t.d{background:#8a5a3a;color:#fff;border-color:#5e3b24}.tui .t.v{background:none;color:var(--muted);border:1.5px dashed var(--muted);font-weight:400}.tui.o .t{max-width:88px}@media(max-width:560px){.tui{gap:5px}.tui .t{font-size:11px;padding:2px}}
+.liv{display:grid;gap:8px;max-width:560px;margin:0 auto;font-size:13.5px;line-height:1.25}.liv>div{border-radius:8px;background:color-mix(in srgb,#3c7a4f 24%,var(--sunk));padding:8px 10px}.liv p{margin:0 0 6px}.liv .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}.liv .o{display:flex;flex-direction:column;justify-content:space-between;gap:5px;background:var(--panel,var(--sunk));border:1px solid var(--line);border-radius:6px;padding:6px 5px;text-align:center}.liv .c{display:flex;gap:4px;justify-content:center}.liv .c i{width:28px;height:21px;border-radius:3px;border:1.5px dashed var(--muted);font-style:normal;font-weight:700;font-size:12px;line-height:18px}.liv .c .v{background:var(--accent);color:var(--accent-ink);border-style:solid;border-color:var(--accent)}.liv .c .a{background:var(--adv);color:#fff;border-style:solid;border-color:var(--adv)}
+.li .grp{display:flex;justify-content:center;gap:6px}.li .grp svg{margin:0 0 5px;max-width:82px}.li .rouge{grid-column:1/-1;background:#8f2c2c;color:#fff;font-weight:600}
 /* carte Activité en grand, ses trois parties repérées par des lettres */
 .an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
 .an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
@@ -283,7 +289,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Tutorial contents">
     <p class="brand">Learn the rules<small>From the rulebook, with the FAQ clarifications</small></p>
-    <p class="betanote">Beta: five of the eight chapters are written, more is on the way.</p>
+    <p class="betanote">Beta: six of the eight chapters are written, more is on the way.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -322,14 +328,14 @@ function lrmpElan(ch,nb){
 /* Speakeasy, English content. Rule sources: English rulebook v19c, April 2026 FAQ, French rulebook, and the components (Paul's photos). Same structure as fr/parcours.js.
    The right answer always comes first; the engine changes the order. */
 const PARC={
-blocs:["The setting","Your first ACT","Your buildings","The booze","Your crew"],
-venir:["The Restaurant and the Park","The Lucky Luciano phase","The end of the game"],
-pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game","When you produce barrels","On your turn · Garage","When one of your Trucks delivers","When you sell barrels","When you gain a Family Member","On your turn · City Hall","On your turn · Commission","On your turn · Docks"],
+blocs:["The setting","Your first ACT","Your buildings","The booze","Your crew","The Restaurant and the Park"],
+venir:["The Lucky Luciano phase","The end of the game"],
+pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game","When you produce barrels","On your turn · Garage","When one of your Trucks delivers","When you sell barrels","When you gain a Family Member","On your turn · City Hall","On your turn · Commission","On your turn · Docks","On your turn · Restaurant","On your turn · Park"],
 ui:{
  sch:"Diagram {n}", retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",retPasser:"Skip",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read.",rapRev:"Review “{t}”",
  pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
- chantier:"More is coming: chapters 6 to 8 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
+ chantier:"More is coming: chapters 7 and 8 are being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
  sommaireOn:"Show the contents",sommaireOff:"Hide the contents",
  pas:"Decision {n} of {t}",suite:"Next decision",voir:"See the summary",re:"Start again",non:"No.",revoir:"Review “{t}”",
  assez:"Summary: {n} of {t} without a mistake. That's enough: step finished. Each line marked ✗ opens the step to review.",
@@ -339,6 +345,12 @@ ui:{
  pause:"End of the chapter “{b}”: a good place to stop. A night's rest helps you remember what you learned today.",
  theme:{dark:"Theme: dark",light:"Theme: light"}},
 tb:{
+ tr:{h:"Turn Order track",haut:"This round",bas:"Next round",pro:"Cost of Protection",v:"You",c:"1 more card",leg:"Top row: the current order. Bottom row: the places to take for the next round. Below: the Leverage each Family Member requires.",adv:"A, B, C: your opponents.",on:"Thick frame: what you pay from now on."},
+ tv:{h:"City tiles on your board",vide:"empty",leg:"The four City tile spaces on your Operations board.",oh:"City tile display",col:["Face-down stacks","Returned tiles","Tiles on offer"],dos:"back",oleg:"The display, at the bottom of the main board. The right column is refilled as soon as a tile is taken, the middle one only fills up with returned tiles."},
+ lv:{f:{doc:["Docks","Crate tiles you must have",[["1 Crate",15],["2 Crates",15],["3 Crates",15]]],hot:["City Hall","districts where you have a protected building",[["3 districts",20],["5 districts",20],["7 districts",20]]],par:["Central Park","5 tiles, different in every game",[["3 protected buildings",10,1],["5 Leverage",10,1],["1 building with a barrel in each Zone 🔓",10,1],["3 levels at 4 or more",10,1],["3 Casinos with a barrel 🔓",10,1]]],not:["Infamy","space to reach on the track",[["Space 10",10,2],["Space 15",15,2],["Space 22",20,2]]],zon:["Zones","1 tile per Zone, protected buildings",[["Downtown: 1 Speakeasy and 1 Nightclub in the same district",20,2],["Midtown: 2 Speakeasies in different districts",20,2],["Uptown: 1 Nightclub and 1 Casino in different districts",20,2]]]},b:["","and a benefit","and 1 level up"],v:"B",leg:"Below each goal, its two Book spaces and the money that goes to your safe.",vl:"Burgundy or pink: one of your Books.",al:"Grey: an opponent's.",cad:"🔓: a building that isn't Operating counts too.",ex:"The Central Park and Zone tiles are an example from one game."},
+ pc:{a:"Before",b:"After",x:["Garage, person on the right","An opponent's Capo","Park, person on the left","Your Capo"],y:["Garage, person on the right","Your Capo","Park, person on the left","The opponent's Capo"],leg:"An example of an exchange. You perform the Garage actions, and the opponent picks a small benefit at the Park."},
+ lieuLegR:"Top bar: the eight locations on the board, with this one in color. Red background: the mandatory action, first. In a box: your two actions.",lieuLegP:"Top bar: the eight locations on the board, with this one in color. First box: your action. Second box: what the player whose Capo is moved gains.",
+ tvt:["Get Protection","Produce barrels","Open a Speakeasy","","Sell barrels","1 Family Member","Pick up and deliver","1 Party card"],
  gd:{z:["Downtown","Midtown","Uptown"],b:["1 Book","1 City tile or 1 Operations card","1 free Goon"],leg:"The Docks, at the top left of the board. One column per Zone, with six spaces in each. To the right of each row: the benefit you gain by moving in.",v:"Burgundy or pink: your Family Members.",a:"Grey: an opponent's.",c:"Thick frame: the Zone of the Ship you're after.",pl:"Empty space"},
  or:{h:"Turn order",t:["1st","2nd","3rd","4th"],c:"{n} Leverage",moi:"You",leg:"What each Family Member sent to protect a building costs, printed below the Turn Order track. With two players, it's 4 for the first and 2 for the second."},
  gr:{h:"Goons",as:"Your Associate",vide:"Room for an Associate Mobster",nom:"Waxey Gordon",px:"$5 each time",f:"+4 Strength",leg:"The top of your Operations board. Each space shows the price of the Goon who moves in.",o:"Filled space: a Goon is there.",al:"In the middle: your Associate Mobster's tile, with the price and the strength."},
@@ -360,7 +372,9 @@ tb:{
   dit:["Family Members in the VIP area","barrels sold","barrels produced","Truck range","attack strength"],
   fu:"Brown circle: a barrel you've produced, waiting for a Truck.",leg:"Your Operations board, drawn simply. Solid circle: your marker, on its level. Below it, in colour: what that level lets you do. Dashed line: discard one or two cards to cross it."},
  lieuLeg:"Top bar: the eight locations on the board, with this one in colour. Below it, its Persons of Interest. In a box: the location's action, for any of them. Without a box: the action of the person above it.",
- lieux:{hot:["City Hall",["Person on the left","Person on the right"],"Gain 1 Family Member, and hire Goons",["Gain 1 Leverage token, and play a VIP Room card","Get Protection"],1],
+ lieux:{res:["Restaurant",["As many Capos as you like"],"2 different actions among: play an Operations card, play up to 2 City tiles, cook up to 3 Books",["Discard 1 Operations card, then choose your place in turn order"],0],
+  par:["Park",["Person on the left","Person in the middle","Person on the right"],"Exchange your Capo with an opponent's",[],1,"The opponent chooses: 1 Leverage token, 1 City tile or 1 Book"],
+  hot:["City Hall",["Person on the left","Person on the right"],"Gain 1 Family Member, and hire Goons",["Gain 1 Leverage token, and play a VIP Room card","Get Protection"],1],
   com:["Commission",["Person on the left","Person in the middle","Person on the right"],"Get an Associate Mobster, and hire Goons",["Gain a Helper card","Increase a level by 1","Gain 1 Family Member"],0],
   urb:["City Planning Office",["Person on the left","Person in the middle","Person on the right"],"Up to 2 times: open a Nightclub or a Casino, upgrade a Speakeasy, or take over a Mobster Speakeasy",["Play an Operations card of your choice","Increase a level by 1","Play a Party card"],1],
   gar:["Garage",["Person on the left","Person on the right"],"Increase a level by 1",["Play a Fleet card, with +2 range","Pick up and deliver barrels"],1],
@@ -639,7 +653,63 @@ e:[
   sc:{v:["gdocks"],dg:["v..a..",".v....","..a..."],gc:1},
   o:["No, you first need a Family Member of your own in the Midtown column","Yes, by paying $2 for the two opposing Family Members","Yes, with your two Family Members in Downtown"],
   w:"Opposing Family Members only come as backup. You need at least one of your own, in the Ship's column."}]},
-{id:"embuscade-seule",b:4,pos:16,t:"Over to you: an ambush at the Docks",l:"A Ship full of booze has just arrived in Midtown. Gather your crew, and leave with the loot!",lab:"c5"}
+{id:"embuscade-seule",b:4,pos:16,t:"Over to you: an ambush at the Docks",l:"A Ship full of booze has just arrived in Midtown. Gather your crew, and leave with the loot!",lab:"c5"},
+{id:"ordre-tour",b:5,pos:17,t:"Changing turn order",l:"The boss's Restaurant is where every scheme begins (see diagram 1). No reservation needed here: every Capo is welcome, even several of yours during the same ACT!",
+ r:["<b>Start by discarding an Operations card from your hand.</b> That's the price of admission, and it's mandatory. Without a card in hand, you can't come to the Restaurant.",
+    "<b>Then choose your place for the next round.</b> Put your marker on an empty space of the bottom row (see diagram 2). You may keep your current place, if the space right below it is empty.",
+    "<b>The 3rd and 4th places ask for one more card.</b> In return, your Protection costs less Leverage, and this new price applies right now.",
+    "<b>Finally, perform two different actions, in any order.</b> You choose among playing an Operations card, playing City tiles and cooking your Books. The last two are waiting for you in the next steps!",
+    "<b>At the end of the round, the markers from the bottom row move up to their new places.</b> The others shift to make room.",
+    "<b>That's also when Casinos pay!</b> If at least one Capo went to the Restaurant during the round, each player gains $3 cash per Operating Casino, even those who never set foot there."],
+ fig:"res",fig2:"tour",fig2L:"Here, you go from 2nd to 3rd place. So you discard a second card, and your Protection costs 2 Leverage instead of 3.",
+ p:[["One card is enough to play it at the Restaurant.","Do you want to play a card at the Restaurant? Come with at least two in hand: one to get in, one to play."]],
+ ref:["With 3 players, the 4th place isn't used. With 2 players, the 2nd place asks for one more card, and each Operating Casino pays $5.",
+      "If only places that ask for one more card are left and you don't have that card, you can't come to the Restaurant."],
+ q:[{q:"An opponent went to the Restaurant during this round, but you didn't. How much do you gain at the end of the round?",
+  sc:{v:["carte"],z:1,B:{5:[["C","v",0,0],0],9:[["C","v",0,0],0]},fl:[9]},
+  o:["$3, for your Operating Casino","$6, for your two Casinos","Nothing, you didn't go to the Restaurant"],
+  w:"One visit is enough for all Operating Casinos to pay. The one in district 9 has a Cop in its district and no Family Member: it isn't Operating."}]},
+{id:"tuiles-ville",b:5,pos:17,t:"Playing your City tiles",l:"You've been picking up City tiles since your first building, and they're piling up on your board. Here at the Restaurant, it's time to call in those little favors!",
+ r:["<b>Each tile offers a benefit or an action</b> (see diagram 1). You'll recognize what you already know: produce, deliver, sell, get Protection, increase a level…",
+    "<b>Play up to 2 tiles, one after the other.</b> A tile you've just gained can be played right away, if you haven't already played two.",
+    "<b>Tiles that open a building don't pay for it.</b> They only save you from sending a Capo to the Contractor Office or the City Planning Office.",
+    "<b>At the end of your turn, the tiles you played go to the display</b>, face up, in the middle column (see diagram 2). So your opponents can take them!",
+    "<b>When you gain a tile from the display, choose one you can see</b>, on the right or in the middle, as long as no other tile covers it (see diagram 2)."],
+ fig:"tuiles",fig2:"offre",
+ p:[["As soon as I have five tiles, I return one.","The limit of four tiles is only checked at the end of your turn. So you can go over it, just long enough to play two!"]],
+ ref:["To return tiles, start with the empty spaces of the middle column, then spread the others evenly. Only the tile on top can be taken."],
+ q:[{q:"At the Restaurant, you play the “Open a Speakeasy” tile. On the space you choose, you pick up a new City tile. Can you play it right away?",
+  sc:{v:["tuiles"],tv:[2,1]},
+  o:["Yes, and it will be your second and last tile","Yes, and then you'll play one more","No, it has to wait for your next visit"],
+  w:"A tile gained during the action can be played at once, but the limit is still 2 tiles."}]},
+{id:"livres",b:5,pos:17,t:"Cooking your Books",l:"Business is good, a little too good for the taxman… At the Restaurant, your accountants adjust the numbers, and your finest achievements become clean money, straight into your safe!",
+ r:["<b>Place up to 3 Books with a single action.</b> They leave your Operations board for the Book spaces on the main board.",
+    "<b>Each Book goes on a goal you fulfill.</b> There are five families: Docks, City Hall, Central Park, Infamy and Zones (see diagram 1).",
+    "<b>Fulfilling a goal costs you nothing.</b> You just need to have what it asks for when you place the Book, and you keep everything.",
+    "<b>The money goes to your safe.</b> At Central Park, on the Infamy track and in the Zones, you also gain the benefit of the space.",
+    "<b>You only place one Book per goal.</b> There are two spaces, but the second is for another player (see diagram 2). You may, however, fulfill several goals of the same family.",
+    "<b>Your buildings must be Operating, as always.</b> Zone goals even require all of them to be protected. Only the Central Park goals that show an open padlock accept a building that isn't Operating."],
+ fig:"livres",fig2:"livrex",fig2L:"Here, you already have a Book on “1 Crate”, so its second space is off limits for you. With two Crate tiles, you can place the next one on “2 Crates”.",
+ p:[["I wait until I have three Books.","Each goal only has two spaces. When you fulfill one, get to the Restaurant before others take them!"]],
+ ref:["Some Central Park goals ask for Strength. Add up your level, your Associate and your Goons, without paying or returning anything.",
+      "With two players, each goal only has one Book space."],
+ q:[{q:"You want to place a Book on the Midtown Zone goal: 2 Speakeasies in different districts. Can you?",
+  sc:{v:["carte","livres"],z:1,B:{7:[["S","v",1,0],0],10:[["S","v",0,0],0]},lv:["zon"],lg:{zon:[1]}},
+  o:["No, the Speakeasy in district 10 must be protected first","Yes, your two Speakeasies are Operating","Yes, one protected building in the Zone is enough"],
+  w:"For a Zone goal, Operating isn't enough: each building it asks for needs its own Family Member."}]},
+{id:"parc",b:5,pos:18,t:"Exchanging Capos at the Park",l:"Is the person you wanted to talk to already deep in conversation? Take a stroll in the Park (see diagram 1). They know how to fix these little setbacks…",
+ r:["<b>Send your Capo to an available person at the Park.</b> Then exchange it with an opponent's Capo, at any other location (see diagram 2).",
+    "<b>Perform all the actions of the person you join</b>, exactly as if you'd gone there directly.",
+    "<b>The opponent gets something in return.</b> Their Capo moves to the Park, and they choose a benefit: 1 Leverage token, 1 City tile or 1 Book. Of course, they keep whatever they had already gained.",
+    "<b>The Park only has three people.</b> Each exchange takes one of them until the end of the ACT, so don't wait too long!"],
+ fig:"par",fig2:"parcx",
+ p:[["If the person is taken, I change my plan.","Is the person you were after taken? Think of the Park before you change your plan!"]],
+ ref:["With 2 players, the Park has two people."],
+ q:[{q:"Your first Capo is at the Garage, with the person on the left. You'd like to perform those actions again by going through the Park. Can you?",
+  sc:{v:["lieu"],li:"gar",moi:0},
+  o:["No, you only exchange with an opponent's Capo","Yes, and you also gain the Park benefit","Yes, but without the Park benefit"],
+  w:"The Park lets you take an opponent's place, not replay your own."}]},
+{id:"restaurant-soir",b:5,pos:17,t:"Over to you: an evening at the Restaurant",l:"Your Capo walks into the Restaurant. Four situations: can you make the right decisions?",lab:"c6"}
 ],
 tm:{t:"ACT 1, moment by moment",h:"A game with 3 or 4 players. The app plays your four turns, your opponents' turns aren't shown. What has just changed is highlighted.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"Your four Capos have been played, the ACT ends… and here come the Mobsters! That's for chapter 7. If it isn't all clear yet, that's normal: the next steps go over the main points of what you've just seen.",
@@ -653,8 +723,26 @@ tm:{t:"ACT 1, moment by moment",h:"A game with 3 or 4 players. The app plays you
   ["Turn 4 · Restaurant","The Restaurant makes you discard a card and choose your place in the turn order. You give up the Fleet card and take 2nd place. That place has another advantage: protecting a building will cost you 3 Leverage, instead of 4 in first place."],
   ["Turn 4 · The sale","The Restaurant then offers two different actions. The first one: play an Operations card. “Piano Lounge” gives you 1 Book, then sells your 2 barrels. With an Infamy of 8, a Speakeasy sells each barrel for $10. You now have $24!"],
   ["Turn 4 · The protection","The second one: play up to two City tiles. The one you picked up in district 8 says “Get Protection”. Your four cards in play give 8 Leverage, and 3 are enough to send your Family Member to guard the Speakeasy in district 7. You draw one last card."]]},
-cs:{
-ps:{t:"Over to you: your first ACT",h:"",bravo:"Five decisions without a mistake: your family is in good hands!",
+cs:{c6:{h:"A game with 4 players, and it all happens during the same turn.",
+  bravo:"What an evening! The boss is saving you his best table.",
+  pas:[{k:"pla",
+  q:"You have 2 cards in hand, and you want to keep one for your next turn. Which place do you choose?",
+  o:["2nd","3rd","1st"],
+  w:"Getting in takes one card. The 3rd place would take the other one, and the 1st is already taken."},{k:"inf",
+  q:"You were in 4th position, and your marker is now below the 2nd. How much Leverage does a Family Member sent to protect a building require this turn?",
+  o:["3","1","2"],
+  w:"The new price applies as soon as your marker is placed, without waiting for the next round."},{k:"ord",
+  q:"You want to play your “Get Protection” tile in district 9, and place a Book at City Hall. In which order?",
+  o:["The tile first, then the Book","The Book first, then the tile","The order doesn't matter"],
+  w:"You have two protected districts. The tile gives you the third, and the “3 districts” goal is fulfilled just in time!"},{k:"liv",
+  q:"You now have 3 protected districts, 1 Crate tile and 2 Books. Among these two families, what can you place?",
+  o:["Only one Book, on “3 districts”","Both your Books, on the two spaces of “3 districts”","One Book on “3 districts”, another on “1 Crate”"],
+  w:"You're only allowed one Book per goal, and you already have one on “1 Crate”. Your second Book will wait for a new achievement."}],
+  b:{pla:["The 3rd and 4th places take one more card","ordre-tour"],
+  inf:["The price of Protection changes right away","ordre-tour"],
+  ord:["You perform your two actions in any order","ordre-tour"],
+  liv:["Only one Book per goal","livres"]}},
+ ps:{t:"Over to you: your first ACT",h:"",bravo:"Five decisions without a mistake: your family is in good hands!",
  b:{pers:["Only one Capo per person and per ACT","discuter"],ordre:["Actions are performed from top to bottom","discuter"],carte:["A card you play replaces the old one","jouer-carte"],noto:["Infamy is the sum of the five levels","niveaux"],cinq:["Level 5 requires a card from your hand","niveaux"]},
  pas:[{k:"pers",q:"You want to open a Speakeasy and increase a level at the Contractor Office. An opponent is already talking with the person in the middle. What can you do?",
    o:["Talk with one of the other two: you'll open your Speakeasy, but without the level.","Talk with the person in the middle too: everyone gets a turn.","Nothing: this location is closed until the end of the ACT."],
@@ -808,7 +896,16 @@ aide:`<h1>Reference</h1>
 <li><b>When you call on your Associate:</b> pay the price every time. They help against a Mobster Speakeasy or in defense, never against a Ship, and you can't attack the Speakeasies in their district.</li>
 <li><b>When you set up an ambush:</b> you need at least one Family Member of your own in the Ship's column. Strength × Family Members in the column (opponents' for $1 each), plus 1 per Goon returned. Beat the Ship's highest visible number.</li>
 <li><b>When the ambush succeeds:</b> cash from the Crate, which you flip. A barrel for an Operating building that has none or for your Operating Stills. One Family Member returns to your VIP area, and the Ship changes port.</li></ul>
-<p class="muted">This reference sheet will grow with the coming chapters: Restaurant and Lucky Luciano phase.</p>`
+<h2>The Restaurant</h2>
+<ul class="quand"><li><b>When you send a Capo there:</b> discard an Operations card, then put your marker on an empty place of the bottom row. The 3rd and 4th places take one more card. The price of your Protection changes at once.</li>
+<li><b>When you've chosen your place:</b> perform two different actions, in any order. Play an Operations card, play up to 2 City tiles, cook up to 3 Books.</li>
+<li><b>When a round ends:</b> if a Capo went to the Restaurant, each player gains $3 per Operating Casino, then turn order changes.</li>
+<li><b>When you've played City tiles:</b> return them at the end of your turn, to the middle column of the display.</li>
+<li><b>When you cook a Book:</b> fulfill the goal, without spending anything. Only one of your Books per goal. The money goes to your safe, with the benefit of the space if there is one.</li>
+<li><b>When a goal is about your buildings:</b> they must be Operating, and protected for a Zone goal. An open padlock accepts a building that isn't Operating.</li></ul>
+<h2>The Park</h2>
+<ul class="quand"><li><b>When a person is already taken:</b> go to the Park and exchange your Capo with the opponent's. Perform that person's actions. The opponent gains 1 Leverage token, 1 City tile or 1 Book, their choice.</li></ul>
+<p class="muted">This reference sheet will grow with the coming chapters: Lucky Luciano phase and end of the game.</p>`
 };
 
 /* ---------- Speakeasy : moteur du tutoriel (repris de Brass Birmingham) ----------
@@ -892,6 +989,18 @@ function gdocks(e,clic){const T=TB.gd,G=e.dg||['......','......','......'],s=G.j
  return `<figure class="fig"><div class="gd">${G.map((l,r)=>[0,1,2].map(z=>`<div class="c${e.gc===z?' on':''}">${[0,1].map(k=>{const c=z*2+k,x=l[c];return x==='.'?clic?`<button type="button" data-a="g:${r}${c}" aria-label="${T.pl}, ${T.z[z]}, ${T.b[r]}">+</button>`:'<span></span>':`<span class="${x}">G</span>`}).join('')}</div>`).join('')+`<div class="bo">${T.b[r]}</div>`).join('')}${T.z.map((z,i)=>`<div class="z${e.gc===i?' on':''}">${z}</div>`).join('')}<div></div></div><figcaption class="cle">${[T.leg,s.includes('v')?T.v:'',s.includes('a')?T.a:'',e.gc!=null?T.c:''].filter(Boolean).join(' ')}</figcaption></figure>`}
 /* coût d'une protection selon l'Ordre du tour ; e.or = votre rang (0 à 3) */
 const ordre=e=>{const T=TB.or;return `<figure class="fig"><p style="text-align:center;margin:0 0 6px"><b>${T.h}</b></p><div class="odt">${T.t.map((x,i)=>`<div class="${e.or===i?'on':''}">${x}<big>${T.c.replace('{n}',4-i)}</big>${e.or===i?`<em>${T.moi}</em>`:''}</div>`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
+/* piste d'Ordre du tour (photo du livret p. 4) : e.ot = rangée du haut, e.ob = rangée du bas (v : vous, A à C : adversaires, '' : libre), e.oh = place dont le coût est encadré */
+const tour=e=>{const T=TB.tr,r=(x,i,b)=>x?`<span class="r ${x==='v'?'v':'a'}">${x==='v'?T.v:x}</span>`:`<span class="r">${b&&i>1?T.c:''}</span>`;
+ return `<figure class="fig"><p style="text-align:center;margin:0 0 8px"><b>${T.h}</b></p><div class="tro"><span class="l">${T.haut}</span>${e.ot.map((x,i)=>r(x,i)).join('')}<span class="l">${T.bas}</span>${e.ob.map((x,i)=>r(x,i,1)).join('')}<span class="l">${T.pro}</span>${[4,3,2,1].map((n,i)=>`<span class="k${e.oh===i?' on':''}">${n}</span>`).join('')}</div><figcaption class="cle">${[T.leg,T.adv,e.oh!=null?T.on:''].filter(Boolean).join(' ')}</figcaption></figure>`};
+/* tuiles Ville : e.tv = rangs dans TB.tvt (quatre places) ; offre() : trois piles, colonne du milieu, trois tuiles visibles (photo du livret p. 5) */
+const tuiles=e=>{const T=TB.tv;return `<figure class="fig"><p style="text-align:center;margin:0 0 8px"><b>${T.h}</b></p><div class="tui">${[0,1,2,3].map(i=>e.tv[i]!=null?`<span class="t">${TB.tvt[e.tv[i]]}</span>`:`<span class="t v">${T.vide}</span>`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
+const offre=()=>{const T=TB.tv,m=[TB.tvt[4],'',''],d=[5,6,7].map(i=>TB.tvt[i]);return `<figure class="fig"><p style="text-align:center;margin:0 0 8px"><b>${T.oh}</b></p><div class="tui o">${T.col.map(x=>`<span class="h">${x}</span>`).join('')}${[0,1,2].map(i=>`<span class="t d">${T.dos}</span><span class="t${m[i]?'':' v'}">${m[i]||T.vide}</span><span class="t">${d[i]}</span>`).join('')}</div><figcaption class="cle">${T.oleg}</figcaption></figure>`};
+/* objectifs des Livres (livret p. 23) : e.lv = familles, e.lg = {famille:[rangs montrés]}, e.lp = {'doc0':'v','hot1':'a'} */
+function livres(e){const T=TB.lv,P=e.lp||{},vs=Object.values(P).join(''),tx=[];
+ const h=e.lv.map(f=>{const F=T.f[f];return `<div><p><b>${F[0]}</b> : ${F[1]}</p><div class="g">${F[2].map((o,i)=>{if(e.lg&&e.lg[f]&&!e.lg[f].includes(i))return '';tx.push(o[0]);const s=P[f+i]||'';return `<div class="o"><span>${o[0]}</span><span><span class="c">${[0,1].map(k=>`<i class="${s[k]||''}">${s[k]?T.v:''}</i>`).join('')}</span><b>${TB.dol.replace('{n}',o[1])}</b>${o[2]?`<br>${T.b[o[2]]}`:''}</span></div>`}).join('')}</div></div>`}).join('');
+ return `<figure class="fig"><div class="liv">${h}</div><figcaption class="cle">${[T.leg,vs.includes('v')?T.vl:'',vs.includes('a')?T.al:'',tx.join('').includes('🔓')?T.cad:'',e.lv.length>4?T.ex:''].filter(Boolean).join(' ')}</figcaption></figure>`}
+/* échange au Parc, avant et après */
+const parcx=()=>{const T=TB.pc,z=(h,x)=>`<div><p style="margin:0 0 5px"><b>${h}</b></p><div class="z"><span>${x[0]}</span><b>${x[1]}</b></div><div class="z" style="margin-top:6px"><span>${x[2]}</span><b>${x[3]}</b></div></div>`;return `<figure class="fig"><div class="aa">${z(T.a,T.x)}<span class="f">→</span>${z(T.b,T.y)}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
 /* haut du plateau Activités : six cases Homme de Main, de 0 $ à 5 $ (trois de chaque côté), et la place de l'Associé (Waxey Gordon : livret p. 10 et 17) ; e.hm = Hommes de Main, e.as = Associé */
 function gros(e){const T=TB.gr,c=i=>`<span class="${i<e.hm?'on':''}">${TB.dol.replace('{n}',i)}</span>`;
  return `<figure class="fig"><div class="gro"><div class="h">${T.h}</div><div class="s">${[0,1,2].map(c).join('')}</div><div class="m${e.as?' on':''}">${e.as?`<span>${T.as}</span><b>${T.nom}</b><span>${T.px}</span><span>${T.f}</span>`:T.vide}</div><div class="s">${[3,4,5].map(c).join('')}</div></div><figcaption class="cle">${[T.leg,e.hm?T.o:'',e.as?T.al:''].filter(Boolean).join(' ')}</figcaption></figure>`}
@@ -911,10 +1020,10 @@ function pose(){const A=TB.pose,t='<i class="to"></i>',z=(h,k,n,b)=>`<div><p sty
 const monte=()=>`<figure class="fig"><div class="mo"><div><h4>${TB.monte[0]}</h4>${plateauA({nv:[1,1,1,3,1],av:{flo:2}})}</div><div><h4>${TB.monte[1]}</h4>${colNoto(7,6)}</div></div><figcaption class="cle">${TB.monte[2]}</figcaption></figure>`;
 /* un Lieu : TB.lieux[clé] = [nom, [personnes], [action encadrée], [actions propres à chaque personne], encadré en haut 1 | en bas 0] ; e.capo = rang de la personne occupée, e.moi = rang de celle avec qui l'on discute */
 /* Personnes Véreuses : petits bustes dessinés (dessin original) ; c = casquette, n = tête nue, f = cheveux longs. LIEUX = ordre des huit Lieux en haut du plateau (photo du plateau) */
-const LIEUX=['doc','hot','res','com','ent','urb','gar','par'],GENS={gar:'cc',doc:'cc',ent:'ncn',urb:'nnf',hot:'nc',com:'cnc'},HABIT=['#3f6f86','#a5562b','#5d6b4f'],PEAU=['#e9c4a0','#8a5a3a','#dcae86'];
+const LIEUX=['doc','hot','res','com','ent','urb','gar','par'],GENS={gar:'cc',doc:'cc',ent:'ncn',urb:'nnf',hot:'nc',com:'cnc',res:'cnf',par:'fnc'},HABIT=['#3f6f86','#a5562b','#5d6b4f'],PEAU=['#e9c4a0','#8a5a3a','#dcae86'];
 const buste=(t,i)=>`<svg viewBox="0 0 80 58" aria-hidden="true">${t==='f'?'<path d="M26 40c-4-22 0-36 14-36s18 14 14 36z" fill="#6b2f1c"/>':''}<path d="M8 58c1-14 12-18 24-19h16c12 1 23 5 24 19z" fill="${HABIT[i]}"/><path d="M33 38l7 10 7-10z" fill="#f6ecd8"/><rect x="35" y="30" width="10" height="11" rx="4" fill="${PEAU[i]}"/><ellipse cx="40" cy="23" rx="10.5" ry="12.5" fill="${PEAU[i]}"/>${t==='c'?'<path d="M27 18c0-11 6-14 13-14s13 3 13 12l7 4H27z" fill="#8a7350"/>':t==='n'?'<path d="M29 20c-1-11 4-15 11-15s12 4 11 15c-3-6-6-8-11-8s-8 2-11 8z" fill="#5e4433"/>':'<path d="M29 22c0-10 4-14 11-14s11 4 11 14c-6-1-12-4-14-8-1 4-4 7-8 8z" fill="#6b2f1c"/>'}</svg>`;
-function lieu(e){const L=TB.lieux[e.li],n=L[1].length,b=`<div class="b">${L[2]}</div>`,a=L[3].map(x=>`<div class="a">${x}</div>`).join('');
- return `<figure class="fig"><div class="li-h" aria-hidden="true">${LIEUX.map(k=>`<i${k===e.li?' class="on"':''}></i>`).join('')}</div><div class="li" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${buste(GENS[e.li][i],i)}${p}${e.capo===i?`<br><span class="small">${TB.occupe}</span>`:''}${e.moi===i?`<br><span class="moi">${TB.moi}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${TB.lieuLeg}</figcaption></figure>`}
+function lieu(e){const L=TB.lieux[e.li],n=L[1].length,b=`<div class="b">${L[2]}</div>`,a=L[3].map(x=>`<div class="${e.li==='res'?'rouge':'a'}">${x}</div>`).join('')+(L[5]?`<div class="b">${L[5]}</div>`:'');
+ return `<figure class="fig"><div class="li-h" aria-hidden="true">${LIEUX.map(k=>`<i${k===e.li?' class="on"':''}></i>`).join('')}</div><div class="li" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${e.li==='res'?`<div class="grp">${[0,1,2].map(j=>buste(GENS.res[j],j)).join('')}</div>`:buste(GENS[e.li][i],i)}${p}${e.capo===i?`<br><span class="small">${TB.occupe}</span>`:''}${e.moi===i?`<br><span class="moi">${TB.moi}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${e.li==='res'?TB.lieuLegR:e.li==='par'?TB.lieuLegP:TB.lieuLeg}</figcaption></figure>`}
 /* piste de Notoriété, cases 5 à 25 (lue sur le plateau) */
 function colNoto(on,av){const N=TB.noto;let h='';for(let c=25;c>4;c--)h+=`<div class="${N.px[c]?'px':''}${c===on?' on':c===av?' av':''}"><span>${N.px[c]||N.b[c]||''}</span><b>${c}</b></div>`;return `<div class="no">${h}</div>`}
 /* cartes en main : TB.cartes[clé] = [activité, nom, bonus, action, Influence] ; f = {clé:[classe, note]} */
@@ -922,7 +1031,7 @@ const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>
 /* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
 const etat=(e,av)=>`<div class="etat">${Object.keys(TB.et).filter(k=>e.et[k]||(av&&av.et&&av.et[k]!==e.et[k])).map(k=>`<span class="${av&&av.et&&av.et[k]!==e.et[k]?'ch':''}">${TB.et[k]} <b>${k==='cash'||k==='cof'?TB.dol.replace('{n}',e.et[k]):e.et[k]}</b></span>`).join('')}</div>`;
 /* un état du tour montré ou d'une décision : e.v = panneaux ; les cartes passent toujours sous le dessin */
-function scene(e,av){return (e.et?etat(e,av):'')+['carte','docks','gdocks','lieu','ordre','gros','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='gdocks'?gdocks(e):v==='ordre'?ordre(e):v==='gros'?gros(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
+function scene(e,av){return (e.et?etat(e,av):'')+['carte','docks','gdocks','lieu','ordre','tour','gros','tuiles','livres','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='gdocks'?gdocks(e):v==='ordre'?ordre(e):v==='gros'?gros(e):v==='tour'?tour(e):v==='tuiles'?tuiles(e):v==='livres'?livres(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
 
 /* ---------- l'ACTE montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Partie à 3 ou 4 joueurs, ACTE 1. Mise en scène : départ Distillerie au District 8 (5 $), carte Salon VIP « Livre ».
@@ -1054,8 +1163,14 @@ function mjEmbuscade(id,X0){return{html:()=>`<div class="lab mj"><div class="mjz
    $$('[data-go]',Z).forEach(x=>x.onclick=()=>show(x.dataset.go,true))};
   neuf();d()}}}
 LABS.c5=mjEmbuscade('embuscade-seule',()=>PARC.mj.c5);
+/* « À vous de jouer : une soirée au Restaurant » : quatre décisions du même tour */
+const C6=[{v:['lieu','tour','main'],li:'res',moi:0,ot:['A','B','C','v'],ob:['A','','',''],main:['flo2','mars']},
+ {v:['tour'],ot:['A','B','C','v'],ob:['A','v','','']},
+ {v:['carte','tuiles','livres'],z:1,B:{4:[['S','v',1,0],0],7:[['N','v',1,0],0],9:[['S','v',0,0],0]},tv:[0],lv:['hot'],et:{gan:1,liv:2}},
+ {v:['livres'],lv:['doc','hot'],lp:{doc0:'v',hot1:'a'},et:{liv:2}}];
+LABS.c6=suite('restaurant-soir',()=>PARC.cs.c6,C6);
 /* défi d'entrée d'un chapitre : {rang du chapitre : étape} */
-const DEFI={1:'premier-acte',2:'empire',3:'livraison',4:'embuscade-seule'};
+const DEFI={1:'premier-acte',2:'empire',3:'livraison',4:'embuscade-seule',5:'restaurant-soir'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
@@ -1066,6 +1181,7 @@ const FIGS={manhattan:()=>carte({}),ent:()=>lieu({li:'ent'}),urb:()=>lieu({li:'u
  bateaux:()=>docks({bx:{arn:5,ste:3,san:5,cap:5}}),ports:()=>carte({bo:{7:'arn',2:'ste',12:'san',16:'cap'},fb:1}),prix:()=>prix({px:14}),
  vip:()=>activites({nv:[2,1,1,1,1]}),gdocks:()=>gdocks({dg:['....a.','.v....','..a...']}),hot:()=>lieu({li:'hot'}),ordre:()=>ordre({}),gros:()=>gros({hm:2,as:1}),com:()=>lieu({li:'com'}),
  emb:()=>gdocks({dg:['v.....','.v....','a..a..'],gc:0})+docks({df:1,bx:{arn:5,ste:4,san:5,cap:5}})+attaque(TB.emb)+caisse(),
+ res:()=>lieu({li:'res'}),tour:()=>tour({ot:['A','v','B','C'],ob:['','','v',''],oh:2}),tuiles:()=>tuiles({tv:[0,1,2]}),offre,livres:()=>livres({lv:['doc','hot','par','not','zon']}),livrex:()=>livres({lv:['doc'],lp:{doc0:'v'}}),par:()=>lieu({li:'par'}),parcx,
  flics:()=>carte({z:1,B:{8:[['S','v',1,1],['N','a',0,0]],10:[['D','v',0,0],0]},fl:[8,10]})};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
