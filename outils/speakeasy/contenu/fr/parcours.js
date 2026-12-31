@@ -24,7 +24,7 @@ tb:{
  camion:"Camion",mainT:"Votre main",bonus:"Bonus :",action:"Action :",influ:"Influence",jouee:"Jouée ce tour-ci",piochee:"Piochée en fin de tour",defaussee:"Défaussée",occupe:"Capo d'un adversaire",
  cartAlt:"Les Districts de Manhattan et leurs emplacements Bâtiment",
  cartLeg:{base:"Manhattan, dessiné simplement. Chaque numéro est un District.",vide:"Pointillés : emplacement Bâtiment libre.",S:"S : Speakeasy.",D:"D : Distillerie.",N:"N : Nightclub.",C:"C : Casino.",v:"Bordeaux ou rose : à vous.",a:"Gris : à un adversaire.",t:"Rond brun : tonneau.",g:"Rond vert G : Gangster en protection.",hl:"Cadre épais : le District dont on parle."},
- act:{carte:"une carte",vide:"place pour une carte",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
+ act:{reste:["Hommes de Main","Zone VIP","Capos","4 places de tuiles Ville","Speakeasies et Distillerie","Livres Comptables","Nightclubs","Casinos"],carte:"une carte",vide:"place pour une carte",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
   dit:["Gangsters dans la Zone VIP","tonneaux vendus","tonneaux produits","portée des Camions","force d'attaque"],
   leg:"Votre plateau Activités, dessiné simplement. Rond plein : votre marqueur, sur son niveau. Dessous, en couleur : ce que ce niveau vous permet. Trait pointillé : défausser une ou deux cartes pour le franchir."},
  lieuLeg:"En haut, les Personnes Véreuses. Encadré : l'action du Lieu, valable pour chacune. Sans cadre : l'action propre à la personne au-dessus.",

@@ -137,18 +137,21 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .d-p{fill:color-mix(in srgb,#3f8a4d 30%,var(--sunk));stroke:var(--line)}.d-n{font-size:17px;font-weight:700;fill:var(--ink)}.d-z{font-size:17px;font-weight:700;fill:var(--muted);text-anchor:middle}
 .d-e{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}.d-l{font-size:15px;font-weight:700;text-anchor:middle}.d-t{fill:#a5682e;stroke:#fff;stroke-width:1.2}.d-g{fill:#2c7a3f;stroke:#fff;stroke-width:1.2}.d-gt{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
 .d-k{fill:#ecd39c;stroke:#3a0f1c;stroke-width:1}.d-kt{font-size:11px;font-weight:700;fill:#3a0f1c;text-anchor:middle}
-/* plateau Activités : quatre cadres et leur piste, de gauche à droite comme sur le carton, la Force dessous */
-.pa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;container-type:inline-size}
-.pa>div{min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 7px 8px;background:var(--sunk);text-align:center;font-size:12.5px;line-height:1.25}
-.pa .t{font-weight:700;font-size:14.5px}.pa .kd{margin:5px 0 7px;min-height:56px;border:3px solid var(--c);border-radius:4px;background:var(--surface);display:grid;place-content:center;gap:1px;padding:4px}
-.pa .kd.v{border-style:dashed;color:var(--muted)}.pa .kd b{font-size:13px}.pa .di{color:var(--muted);margin-top:4px}
+/* plateau Activités, disposé comme le carton (photo du livret, p. 6) : Salon VIP, Soirée, le centre avec la Force, Distillerie, Flotte ; le bas seulement avec e.tout */
+.pa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 0;border:3px solid #8a5a2b;border-radius:10px;background:color-mix(in srgb,#8a5a2b 15%,var(--sunk));padding:8px 4px}
+.pa>div{min-width:0;padding:2px 5px;text-align:center;font-size:12px;line-height:1.25}
+.pa .t{font-weight:700;font-size:14px}.pa .kd{margin:5px 2px 8px;min-height:74px;border:4px solid var(--c);border-radius:3px;background:var(--surface);display:grid;place-content:center;gap:1px;padding:3px}
+.pa .kd.v{border-style:dashed;border-width:3px;color:var(--muted)}.pa .kd b{font-size:12.5px}.pa .di{color:var(--muted);margin-top:4px}
+.pa .fo{display:flex;flex-direction:column;justify-content:flex-end;gap:3px}.pa .fo .z{flex:1}
+.pa .z{border-radius:5px;background:color-mix(in srgb,#8a5a2b 20%,var(--surface));padding:5px;display:grid;place-content:center;font-size:12.5px;color:var(--ink)}
+.pa .bas{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}.pa .bas .z{min-height:40px}.pa .bas .z.l{grid-column:1/-1}.pa .cre{margin-top:8px}
 .pi5{display:grid;grid-template-columns:repeat(5,minmax(0,28px));justify-content:center;gap:3px 2px;align-items:center;font-variant-numeric:tabular-nums}
 .pi5 .n{font-size:11.5px;font-weight:700;color:var(--muted)}.pi5 .o{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--c) 28%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 60%,var(--surface))}
 .pi5 .o.on{background:var(--c);border:2px solid #fff;box-shadow:0 0 0 2px var(--c),0 3px 4px rgba(0,0,0,.4)}.pi5 .o.av{border:2px dashed var(--ink)}
 .pi5 .x{font-size:12.5px;border-radius:3px;padding:1px 0}.pi5 .x.on{background:var(--c);color:#fff;font-weight:700}.pi5 .d{border-left:2px dashed var(--ink)}
-.pa .fo{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}
-.c-vip{--c:#a3203c}.c-soi{--c:#4a3a8c}.c-dis{--c:#b8501c}.c-flo{--c:#23703a}.c-for{--c:#5a5f69}
-@media(max-width:640px){.pa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c-vip{--c:#a3203c}.c-soi{--c:#4a3a8c}.c-dis{--c:#b8501c}.c-flo{--c:#23703a}.c-for{--c:#b88a14}
+@media(max-width:640px){.fig:has(.pa){padding:6px 4px}.fig .cle{padding-left:6px;padding-right:6px}.pa{grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 1px;border-width:2px}.pa>div{padding:0 3px;font-size:11px}.pa .t{font-size:12.5px}.pa .kd{min-height:66px;margin:4px 0 7px;border-width:3px}.pa .kd b{font-size:11.5px}.pa .pi5{gap:3px 1px}.pa .pi5 .n,.pa .pi5 .x{font-size:11px;letter-spacing:-.03em}
+.pa .fo{grid-row:2;grid-column:1/-1;width:150px;margin:6px auto 0}.pa .bas{grid-row:3}.pa .cre{display:none}}
 /* carte Activité en grand, ses trois parties repérées par des lettres */
 .an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
 .an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
@@ -162,7 +165,7 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .aa{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;max-width:470px;margin:0 auto;text-align:center;font-size:14px;line-height:1.3}.aa>.f{font-size:24px}
 .aa .z{border:4px solid #b8501c;border-radius:5px;background:var(--sunk);padding:9px 6px;display:grid;gap:4px;justify-items:center}.aa .z span.b{display:flex;gap:4px;min-height:16px}.aa .z i.to{width:15px;height:15px;border-radius:50%;background:#a5682e;border:1.5px solid #fff}.aa .z i.to.p{box-shadow:0 0 0 2px #ffbe04}
 /* un niveau qui monte : le plateau Activités à gauche, la piste de Notoriété debout à droite */
-.mo{display:grid;grid-template-columns:minmax(0,1fr) 215px;gap:16px;align-items:center}.mo .pa{grid-template-columns:repeat(2,minmax(0,1fr))}.mo h4{margin:0 0 6px;font-size:14.5px;text-align:center}
+.mo{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:end}.mo h4{margin:0 0 6px;font-size:14.5px;text-align:center}
 @media(max-width:700px){.mo{grid-template-columns:minmax(0,1fr)}.mo .no{max-width:260px;margin:0 auto}}
 /* un Lieu : ses Personnes Véreuses et leurs actions */
 .li{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14.5px;line-height:1.35;max-width:460px;margin:0 auto}.li>*{padding:8px 10px;border-radius:7px;text-align:center}.li .n{grid-column:1/-1;font-weight:700;padding:0}.li .p{background:var(--terra-soft);font-weight:700}.li .b{grid-column:1/-1;border:2px solid var(--accent)}.li .a{background:var(--sunk)}
@@ -317,7 +320,7 @@ tb:{
  camion:"Camion",mainT:"Votre main",bonus:"Bonus :",action:"Action :",influ:"Influence",jouee:"Jouée ce tour-ci",piochee:"Piochée en fin de tour",defaussee:"Défaussée",occupe:"Capo d'un adversaire",
  cartAlt:"Les Districts de Manhattan et leurs emplacements Bâtiment",
  cartLeg:{base:"Manhattan, dessiné simplement. Chaque numéro est un District.",vide:"Pointillés : emplacement Bâtiment libre.",S:"S : Speakeasy.",D:"D : Distillerie.",N:"N : Nightclub.",C:"C : Casino.",v:"Bordeaux ou rose : à vous.",a:"Gris : à un adversaire.",t:"Rond brun : tonneau.",g:"Rond vert G : Gangster en protection.",hl:"Cadre épais : le District dont on parle."},
- act:{carte:"une carte",vide:"place pour une carte",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
+ act:{reste:["Hommes de Main","Zone VIP","Capos","4 places de tuiles Ville","Speakeasies et Distillerie","Livres Comptables","Nightclubs","Casinos"],carte:"une carte",vide:"place pour une carte",vip:"Salon VIP",soi:"Soirée",dis:"Distillerie",flo:"Flotte",for:"Force",
   dit:["Gangsters dans la Zone VIP","tonneaux vendus","tonneaux produits","portée des Camions","force d'attaque"],
   leg:"Votre plateau Activités, dessiné simplement. Rond plein : votre marqueur, sur son niveau. Dessous, en couleur : ce que ce niveau vous permet. Trait pointillé : défausser une ou deux cartes pour le franchir."},
  lieuLeg:"En haut, les Personnes Véreuses. Encadré : l'action du Lieu, valable pour chacune. Sans cadre : l'action propre à la personne au-dessus.",
@@ -531,9 +534,10 @@ const VAL=[[1,2,2,3,4],[2,2,3,3,4],[1,2,2,3,4],[2,3,3,4,4],[1,2,3,4,5]],AC=['vip
 const pi5=(a,i,n,av)=>{const cl=j=>(i<4?j===4:j>2)?' d':'';return `<div class="pi5">${[1,2,3,4,5].map((v,j)=>`<span class="n${cl(j)}">${v}</span>`).join('')}${[1,2,3,4,5].map(v=>`<span class="o${v===n?' on':v===av?' av':''}"></span>`).join('')}${i<4?VAL[i].map((v,j)=>`<span class="x${j+1===n?' on':''}">×${v}</span>`).join(''):''}</div>`};
 /* e.av = {activité: niveau précédent} : l'ancienne case est en pointillés */
 function plateauA(e){const cj=e.cj||{},av=e.av||{},T=TB.act;
- return `<div class="pa">${AC.map((a,i)=>{const k=cj[a]&&TB.cartes[cj[a]],n=k&&(k[1].match(/[«“].*/)||[''])[0];
-  return i<4?`<div class="c-${a}"><div class="t">${T[a]}</div><div class="kd${k?'':' v'}">${k?`<span>${n||T.carte}</span><b>${TB.influ} ${k[4]}</b>`:T.vide}</div>${pi5(a,i,e.nv[i],av[a])}<div class="di">${T.dit[i]}</div></div>`
-   :`<div class="fo c-for"><span class="t">${T[a]}</span>${pi5(a,i,e.nv[i],av[a])}<span class="di">${T.dit[i]}</span></div>`}).join('')}</div>`}
+ const bloc=(a,i)=>{const k=cj[a]&&TB.cartes[cj[a]],n=k&&(k[1].match(/[«“].*/)||[''])[0];
+  return `<div class="c-${a}"><div class="t">${T[a]}</div><div class="kd${k?'':' v'}">${k?`<span>${n||T.carte}</span><b>${TB.influ} ${k[4]}</b>`:T.vide}</div>${pi5(a,i,e.nv[i],av[a])}<div class="di">${T.dit[i]}</div></div>`},
+ z=(x,c)=>`<div class="z${c||''}">${x}</div>`,R=T.reste;
+ return `<div class="pa">${bloc('vip',0)}${bloc('soi',1)}<div class="fo c-for">${e.tout?z(R[0])+z(R[1])+z(R[2]):''}<div class="t">${T.for}</div>${pi5('for',4,e.nv[4],av.for)}<div class="di">${T.dit[4]}</div></div>${bloc('dis',2)}${bloc('flo',3)}${e.tout?`<div class="bas">${z(R[3],' l')}${z(R[4],' l')}</div><div class="cre"></div><div class="bas">${z(R[5],' l')}${z(R[6])}${z(R[7])}</div>`:''}</div>`}
 const activites=e=>`<figure class="fig">${plateauA(e)}<figcaption class="cle">${TB.act.leg}</figcaption></figure>`;
 /* anatomie d'une carte (« Ask your Doctor », lue sur la photo : bonus et action à gauche, Influence à droite, affiche dessous ; l'affiche est de notre dessin) */
 function anat(){const A=TB.anat,l=x=>`<span class="l">${x}</span>`;
@@ -605,7 +609,7 @@ const DEFI={1:'premier-acte'};
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1]}),lieu:()=>lieu({li:'gar'}),anat,pose,monte};
+const FIGS={manhattan:()=>carte({}),act0:()=>activites({nv:[1,1,1,1,1],tout:1}),lieu:()=>lieu({li:'gar'}),anat,pose,monte};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.sc?scene(x.sc):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}

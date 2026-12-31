@@ -22,7 +22,7 @@ tb:{
  camion:"Truck",mainT:"Your hand",bonus:"Benefit:",action:"Action:",influ:"Leverage",jouee:"Played this turn",piochee:"Drawn at the end of the turn",defaussee:"Discarded",occupe:"An opponent's Capo",
  cartAlt:"The districts of Manhattan and their building spaces",
  cartLeg:{base:"Manhattan, drawn simply. Each number is a district.",vide:"Dashed: empty building space.",S:"S: Speakeasy.",D:"D: Stills.",N:"N: Nightclub.",C:"C: Casino.",v:"Burgundy or pink: yours.",a:"Grey: an opponent's.",t:"Brown circle: barrel.",g:"Green circle G: Family Member protecting the building.",hl:"Thick frame: the district we're talking about."},
- act:{carte:"a card",vide:"room for a card",vip:"VIP Room",soi:"Party",dis:"Stills",flo:"Fleet",for:"Strength",
+ act:{reste:["Goons","VIP area","Capos","4 City tile spaces","Speakeasies and Stills","Books","Nightclubs","Casinos"],carte:"a card",vide:"room for a card",vip:"VIP Room",soi:"Party",dis:"Stills",flo:"Fleet",for:"Strength",
   dit:["Family Members in the VIP area","barrels sold","barrels produced","Truck range","attack strength"],
   leg:"Your Operations board, drawn simply. Solid circle: your marker, on its level. Below it, in colour: what that level lets you do. Dashed line: discard one or two cards to cross it."},
  lieuLeg:"At the top, the Persons of Interest. In a box: the location's action, for any of them. Without a box: the action of the person above it.",
