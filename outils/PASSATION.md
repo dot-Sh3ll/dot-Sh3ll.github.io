@@ -1,6 +1,6 @@
 # Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 31/12/2026)
 
-**État au 31/12/2026 : Speakeasy en ligne en bêta (chapitres 1 à 6 sur 8, FR et EN ; 1 à 4 corrigés par Paul, mini-jeu 4.5 et chapitres 5 et 6 à relire). Suite : ses corrections, puis les chapitres 7 et 8 un par un, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Accueil à jour (« Quoi de neuf » du 31/12, Speakeasy retiré d'« À venir »). Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
+**État au 31/12/2026 : Speakeasy en ligne en bêta (chapitres 1 à 7 sur 8, FR et EN ; 1 à 4 et étape 6.3 corrigés par Paul, mini-jeu 4.5 et chapitres 5, 6 et 7 à relire). Suite : ses corrections, puis le chapitre 8 et l'épreuve finale, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Accueil à jour (« Quoi de neuf » du 31/12, Speakeasy retiré d'« À venir »). Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
 
 **À faire une fois Speakeasy entièrement terminé (demande de Paul, 31/12/2026)** : repasse sur tous les chapitres des autres tutoriels (Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island, Brass Birmingham) pour numéroter les schémas et les citer dans les points de règle, « (voir schéma n) », comme dans Speakeasy (`U.sch`, `vs()` de `outils/speakeasy/page.html`).
 
