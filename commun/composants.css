@@ -252,6 +252,8 @@ body.livre .lrmp-mp .lrmp-soutien-t{white-space:normal;font:600 18px/1.15 var(--
 body.livre .lrmp-mp .lrmp-mp-s{font:600 20px/1.1 var(--main,"Caveat",cursive);color:#ffbe04;margin:0 0 11px;text-wrap:balance}
 body.livre .lrmp-mp a.lrmp-soutien-don{background:#ffbe04;color:#000;border-radius:6px;padding:7px 13px;font-weight:600}
 body.livre .lrmp-mp .lrmp-soutien-b{margin:0}
+/* sans coupon d'achat (anglais, ou jeu sans page Ludum), le bouton garde le même espace en bas qu'en haut (Paul, 01/01/2027) */
+body.livre .lrmp-soutien-c.lrmp-mp>.lrmp-soutien-b:last-child{padding-bottom:14px}
 body.livre .lrmp-mp .lrmp-mp-coupon{position:relative;margin:14px -14px 0 -40px;padding:9px 14px 12px 40px;border-top:1.5px dashed rgba(242,239,230,.35);font-size:12.5px;line-height:1.45;color:#c9d4cd;opacity:1;text-wrap:pretty}
 body.livre .lrmp-mp .lrmp-mp-coupon a{color:#f2efe6}
 body.livre .lrmp-mp .lrmp-mp-ciseaux{position:absolute;left:15px;top:10px;color:#c9d4cd}
