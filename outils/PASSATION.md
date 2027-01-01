@@ -1,6 +1,6 @@
 # Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 31/12/2026)
 
-> **01/01/2027, 18 h 30, Speakeasy solo** : livret solo reçu en photos, plan de l'application « Jouer contre Jo » soumis à Paul (https://claude.ai/artifact/UPKbc86vkZHkuGEd6D6JRH). Attendus : son accord, les faces des 21 cartes Action et des 16 cartes District, le plateau de Jo de près. La repasse des numéros de schémas vient après le solo (Paul).
+> **01/01/2027, 18 h 30, Speakeasy solo** : livret solo reçu en photos, plan de l'application « Jouer contre Jo » soumis à Paul (https://claude.ai/artifact/UPKbc86vkZHkuGEd6D6JRH). Cartes et plateau de Jo reçus et transcrits (`outils/speakeasy/solo/cartes.json`). Attendu : son accord. La repasse des numéros de schémas vient après le solo (Paul).
 >
 > **01/01/2027, soir, Speakeasy** : reprise, mini-quiz, 27 rappels, « Expliquer le jeu » (12 écrans) et « Hors parcours » (4 étapes) sont en ligne, FR et EN. Paul a validé les rappels et le hors parcours, et corrigé « Expliquer le jeu » (12 minutes). Attendus de Paul : les photos du **livret solo** (absent des documents reçus, rien à construire sans lui, plan à lui soumettre ensuite), la page Ludum. Ensuite : repasse des numéros de schémas dans les six autres tutoriels, fiche A5 à rediscuter.
 

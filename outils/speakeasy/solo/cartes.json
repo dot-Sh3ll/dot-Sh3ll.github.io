@@ -1,0 +1,156 @@
+{
+ "_note": "Lu sur les photos de Paul (01/01/2027). vip, soi, dis, flo = niveau +1 ; ordre = marqueur d'Ordre du tour. La carte 21 porte le numéro 14 (imprimé en double). Boussoles des Docks : jaune Downtown, verte Midtown, orange Uptown.",
+ "pistes": {
+  "vip": [1, 1, 2, 2, 3],
+  "soi": [1, 2, 2, 3, 3],
+  "dis": [1, 1, 2, 2, 3],
+  "flo": [2, 2, 3, 3, 4]
+ },
+ "districts": {
+  "1": "assistant",
+  "2": "docks-downtown",
+  "3": "assistant",
+  "4": "docks-downtown",
+  "5": "assistant",
+  "6": "docks-uptown",
+  "7": "assistant",
+  "8": "docks-uptown",
+  "9": "assistant",
+  "10": null,
+  "11": "assistant",
+  "12": null,
+  "13": "assistant",
+  "14": "docks-midtown",
+  "15": "assistant",
+  "16": "docks-midtown"
+ },
+ "action": [
+  {
+   "n": 1,
+   "paquet": 0,
+   "lieu": "doc",
+   "actions": ["dis", "produire"]
+  },
+  {
+   "n": 2,
+   "paquet": 0,
+   "lieu": "hot",
+   "actions": ["vip", "proteger"]
+  },
+  {
+   "n": 3,
+   "paquet": 0,
+   "lieu": "res",
+   "actions": ["ordre", "livres"]
+  },
+  {
+   "n": 4,
+   "paquet": 0,
+   "lieu": "com",
+   "actions": ["vip", "proteger"]
+  },
+  {
+   "n": 5,
+   "paquet": 0,
+   "lieu": "ent",
+   "actions": ["soi", "vendre"]
+  },
+  {
+   "n": 6,
+   "paquet": 0,
+   "lieu": "urb",
+   "actions": ["soi", "vendre"]
+  },
+  {
+   "n": 7,
+   "paquet": 0,
+   "lieu": "gar",
+   "actions": ["flo", "livrer"]
+  },
+  {
+   "n": 8,
+   "paquet": 1,
+   "lieu": "hot",
+   "actions": ["vip", "proteger", "speakeasy", "produire"]
+  },
+  {
+   "n": 9,
+   "paquet": 1,
+   "lieu": "urb",
+   "actions": ["soi", "vendre", "nightclub", "embuscade"]
+  },
+  {
+   "n": 10,
+   "paquet": 1,
+   "lieu": "gar",
+   "actions": ["flo", "speakeasy", "livrer", "vendre"]
+  },
+  {
+   "n": 11,
+   "paquet": 2,
+   "lieu": "doc",
+   "actions": ["dis", "produire", "embuscade"]
+  },
+  {
+   "n": 12,
+   "paquet": 2,
+   "lieu": "hot",
+   "actions": ["vip", "proteger", "speakeasy", "vendre", "livrer"]
+  },
+  {
+   "n": 13,
+   "paquet": 2,
+   "lieu": "com",
+   "actions": ["dis", "produire", "nightclub", "livrer", "vendre"]
+  },
+  {
+   "n": 14,
+   "paquet": 2,
+   "lieu": "ent",
+   "actions": ["soi", "produire", "speakeasy2", "proteger", "livres"]
+  },
+  {
+   "n": 15,
+   "paquet": 2,
+   "lieu": "gar",
+   "actions": ["flo", "speakeasy2", "livrer"]
+  },
+  {
+   "n": 16,
+   "paquet": 3,
+   "lieu": "res",
+   "actions": ["ordre", "flo", "casino", "proteger", "livres"]
+  },
+  {
+   "n": 17,
+   "paquet": 3,
+   "lieu": "ent",
+   "actions": ["vip", "produire", "speakeasy", "livrer", "vendre"]
+  },
+  {
+   "n": 18,
+   "paquet": 3,
+   "lieu": "urb",
+   "actions": ["dis", "flo", "casino", "livrer"]
+  },
+  {
+   "n": 19,
+   "paquet": 4,
+   "lieu": "res",
+   "actions": ["ordre", "soi", "nightclub", "proteger", "vendre"]
+  },
+  {
+   "n": 20,
+   "paquet": 4,
+   "lieu": "com",
+   "actions": ["vip", "soi", "casino", "proteger", "livres"]
+  },
+  {
+   "n": 21,
+   "paquet": 4,
+   "lieu": "doc",
+   "actions": ["dis", "produire", "embuscade", "livres"],
+   "imprime": 14
+  }
+ ]
+}
