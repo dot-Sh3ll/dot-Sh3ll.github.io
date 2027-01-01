@@ -1,14 +1,24 @@
-# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 31/12/2026)
+# Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 01/01/2027)
 
-> **01/01/2027, 19 h, Speakeasy solo en ligne en bêta** : `speakeasy/#solo`, détail dans `CLAUDE.md` (« Mode solo »). Attendu de Paul : une partie test, puis retrait de la bêta et texte « Quoi de neuf ». Ensuite : numéros de schémas dans les six autres tutoriels.
->
-> **01/01/2027, 18 h 30, Speakeasy solo** : livret solo reçu en photos, plan de l'application « Jouer contre Jo » soumis à Paul (https://claude.ai/artifact/UPKbc86vkZHkuGEd6D6JRH). Cartes et plateau de Jo reçus et transcrits (`outils/speakeasy/solo/cartes.json`). Attendu : son accord. La repasse des numéros de schémas vient après le solo (Paul).
->
-> **01/01/2027, soir, Speakeasy** : reprise, mini-quiz, 27 rappels, « Expliquer le jeu » (12 écrans) et « Hors parcours » (4 étapes) sont en ligne, FR et EN. Paul a validé les rappels et le hors parcours, et corrigé « Expliquer le jeu » (12 minutes). Attendus de Paul : les photos du **livret solo** (absent des documents reçus, rien à construire sans lui, plan à lui soumettre ensuite), la page Ludum. Ensuite : repasse des numéros de schémas dans les six autres tutoriels, fiche A5 à rediscuter.
+**État au 01/01/2027, 19 h : Speakeasy est terminé (Paul : « on a fini avec speakeasy »), tout est en ligne, rien en cours ni non poussé.** Tutoriel (8 chapitres, épreuve, reprise, mini-quiz, rappels, hors parcours), « Expliquer le jeu » (12 minutes) et application solo « Jouer contre Jo » (`speakeasy/#solo`), FR et EN. Détail et sources : fin de `CLAUDE.md`.
+Publication BGG rédigée pour Paul (tutoriel et solo en bêta, lien `https://lessrulesmoreplay.com/en/?jeu=sp`), c'est lui qui la poste.
 
-**État au 01/01/2027 : Speakeasy validé par Paul, bêta retirée (les 8 chapitres et l'épreuve finale, FR et EN). Suite : reprise, mini-quiz, rappels, « Expliquer le jeu », hors parcours, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Accueil à jour (« Quoi de neuf » du 31/12, Speakeasy retiré d'« À venir »). Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
+## Chantier suivant : les numéros de schémas dans six tutoriels (demande de Paul, 31/12/2026, à faire « une fois Speakeasy fini », donc maintenant)
 
-**À faire une fois Speakeasy entièrement terminé (demande de Paul, 31/12/2026)** : repasse sur tous les chapitres des autres tutoriels (Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island, Brass Birmingham) pour numéroter les schémas et les citer dans les points de règle, « (voir schéma n) », comme dans Speakeasy (`U.sch`, `vs()` de `outils/speakeasy/page.html`).
+- **But** : dans Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island et Brass Birmingham, numéroter les schémas de chaque étape et les citer dans les points de règle, « (voir schéma n) », EN « (see diagram n) ».
+- **Modèle** : `outils/speakeasy/page.html`. Après l'affichage de l'étape, chaque figure reçoit son numéro (`U.sch`, `<p class="sn">`), et `vs()` change la mention en lien qui descend au dessin, dans les points de règle `r` et l'introduction `l`. Les numéros repartent à 1 à chaque étape.
+- **Où sont les schémas** : Mage Knight, Imperium et Puerto Rico par `outils/site/schemas.py` ; Nemesis par `outils/nemesis/figures.py` ; Spirit Island et Brass Birmingham par `fig` / `fig2` des étapes (`FIGS` de `page.html`, moteur le plus proche de Speakeasy : commencer par eux).
+- **Attention** : ne pas réordonner les points de règle ni déplacer les marqueurs `<!--f:-->` d'Imperium (`STEPS` en dépend) ; ne citer un schéma que si le point parle vraiment de ce qu'il montre ; ne pas numéroter les dessins d'exercices ; vérifier que les mentions ne polluent pas la recherche ni l'aide-mémoire ; FR et EN ensemble.
+- **Méthode proposée** : faire la liste des étapes qui ont un schéma et des points qui le citeraient, un jeu à la fois, en commençant par Brass Birmingham, et montrer le premier jeu à Paul avant les cinq autres.
+
+## Speakeasy : ce qui reste ouvert (ne bloque rien)
+
+1. **Le solo porte encore l'étiquette Bêta** (`BETA={"speakeasy/#solo":1}` d'`index.html`) : Paul n'a pas dit l'avoir relu ni joué. La retirer quand il le valide, puis lui soumettre un texte « Quoi de neuf » (aucune entrée n'annonce le solo).
+2. **Quatre interprétations du solo sans réponse** : Bateau trop vide complété par la réserve, tonneau volé posé sur la Distillerie seulement si elle est active, plusieurs Bâtiments attaqués défendus du plus cher au moins cher, bouteilles à 15 $ (existent-elles ?).
+3. **Paiements à deux joueurs** absents de l'étape `deux-joueurs` (Downtown 30, 20, 10 $, Midtown 20, 10, 0 $, Uptown 40, 30, 20 $, lus sur la photo du plateau) : proposé, sans réponse.
+4. Anglais du solo : ma traduction, livret solo anglais non vu. Plus tard : Succès Solo et rangs, page Ludum (`JEUX` de `commun/soutien.js`), fiche A5 à rediscuter.
+
+**Jeux à venir** : Paul attend Too Many Bones et Andromeda's Edge, ne pas les lui réclamer. À réception d'un livret, le lire en entier et donner d'abord un avis.
 
 **Abandonnés par Paul le 26/12/2026, 14 h 06 (« on oublie »), ne plus les proposer ni les demander** : les schémas des formes de plateau de Mage Knight (pyramide, ouvert, ouvert limité) et les photos qui allaient avec, The Elder Scrolls (tutoriel, « Expliquer le jeu » et fiche), le remerciement du lecteur en bas du guide Ark Nova. Les passages plus bas qui les disent en attente sont périmés.
 

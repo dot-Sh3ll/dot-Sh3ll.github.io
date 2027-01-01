@@ -5,7 +5,7 @@ Site statique servi par GitHub Pages (branche `main`, domaine `lessrulesmoreplay
 Ancien domaine `paulmoussard.com` (changement d'adresse fait dans Search Console le 26/11/2026) (enregistré chez OVH, DNS chez Cloudflare depuis le 26/11/2026, DNSSEC coupé) : règle Cloudflare
 « Single Redirect » 301 `http*://*paulmoussard.com/*` → `https://lessrulesmoreplay.com/${3}`, chaîne de requête conservée ; à garder au moins jusqu'en 2028. Auteur : **Paul Moussard**.
 Ce fichier suffit pour travailler sur le site ; `outils/README.md` détaille chaque script.
-**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 31/12/2026 : Speakeasy validé par Paul et sorti de bêta le 01/01/2027, 8 chapitres, épreuve, reprise, rappels, « Expliquer le jeu » et hors parcours en ligne, application solo « Jouer contre Jo » en bêta depuis le 01/01/2027, à tester par Paul ; Paul attend de recevoir Too Many Bones et Andromeda's Edge ; formes de plateau de Mage Knight, The Elder Scrolls et remerciement du lecteur d'Ark Nova abandonnés).
+**Nouveau chat : lire d'abord `outils/PASSATION.md`** (état au 01/01/2027 : Speakeasy terminé, tutoriel validé, application solo « Jouer contre Jo » encore en bêta ; chantier suivant : numéros de schémas dans les six autres tutoriels ; Paul attend de recevoir Too Many Bones et Andromeda's Edge ; formes de plateau de Mage Knight, The Elder Scrolls et remerciement du lecteur d'Ark Nova abandonnés).
 **Avant de toucher à un tutoriel, un aide-mémoire ou « Expliquer le jeu » : lire `outils/PEDAGOGIE.md`** ; pour « Expliquer le jeu », aussi `outils/EXPLIQUER.md` (passation) (méthode pédagogique du site, condensé du
 document de Paul, recette suivie sur Nemesis, contrôle avant de pousser).
 
