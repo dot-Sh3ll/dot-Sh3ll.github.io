@@ -59,7 +59,7 @@ rules:[
 `<b>Phase Joueurs :</b> à partir du premier joueur, dans le sens horaire, chacun joue un tour : <b>1.</b> effectuer 2 actions, <b>2.</b> perte d'oxygène si le recycleur d'air de sa section est inactif, <b>3.</b> dégâts du feu s'il est dans une salle en feu. On enchaîne les tours jusqu'à ce que <b>tout le monde ait passé</b>.`,
 `<b>Phase Intrus :</b> <b>1.</b> chaque Intrus dans une salle en feu subit 1 touche (et le nid en feu perd 1 œuf), <b>2.</b> les Intrus attaquent les personnages de leur salle.`,
 `<b>Phase Événement :</b> <b>3.</b> piochez et résolvez une carte Événement (des Intrus se déplacent, puis effet principal, puis effet secondaire), <b>4.</b> piochez un jeton dans le sac Intrus : la colonie se développe.`,
-`<b>Phase Nettoyage :</b> <b>5.</b> le jeton Premier joueur passe au voisin de gauche du premier joueur de la manche, <b>6.</b> chacun pioche pour remonter à 5 cartes en main, <b>7.</b> le compte-tours avance d'une case.`,
+`<b>Phase Nettoyage :</b> <b>5.</b> le jeton Premier joueur passe au voisin de gauche du premier joueur de la manche, <b>6.</b> chacun pioche pour remonter à 5 cartes en main, <b>7.</b> le compte-tours avance d'une case (voir schéma 1).`,
 `Si le compte-tours arrive sur la case du jeton <b>Vaisseau</b>, le vaisseau tente d'atterrir. S'il arrive sur la case du jeton <b>Autodestruction</b>, le complexe explose. S'il est déjà sur la dernière case, la partie se termine.`,
 `<b>Priorité au premier joueur :</b> quand les règles départagent des joueurs, la priorité va au détenteur du jeton Premier joueur, ou à défaut au plus proche de lui dans le sens horaire.`],
 html:`<div class="ex"><b>Effets d'un événement.</b> Les effets qui touchent des personnages se résolvent dans l'ordre du tour. Ceux qui touchent les marqueurs Bruit des couloirs se résolvent à partir du couloir en haut à gauche du complexe, rangée par rangée. Si un effet est impossible, ignorez-le et résolvez le reste.</div>`,
@@ -73,9 +73,9 @@ quiz:[
 lead:`À votre tour, vous faites 2 actions parmi celles de votre plateau Personnage. La plupart se paient en défaussant des cartes Action.`,
 rules:[
 `Vous <b>devez</b> faire 2 actions. Vous pouvez faire deux fois la même. Si vous ne pouvez faire aucune autre action, vous devez faire l'action <b>Passer</b>.`,
-`<b>Coût 0 :</b> Jouer une carte Action, Passer.`,
-`<b>Coût 1 carte :</b> Se déplacer, Placer 1 jeton Sécurisation ✖, Effectuer un tir dans une salle. Tirer une rafale dans un couloir, Combattre en mêlée, Utiliser un objet, Activer le robot ✖, Échanger ✖, Utiliser un équipement tactique.`,
-`<b>Coût 2 cartes :</b> Action de salle ✖, Déplacement prudent ✖.`,
+`<b>Coût 0 :</b> Jouer une carte Action, Passer (voir schéma 1).`,
+`<b>Coût 1 carte :</b> Se déplacer, Placer 1 jeton Sécurisation ✖, Effectuer un tir dans une salle. Tirer une rafale dans un couloir, Combattre en mêlée, Utiliser un objet, Activer le robot ✖, Échanger ✖, Utiliser un équipement tactique (voir schéma 1).`,
+`<b>Coût 2 cartes :</b> Action de salle ✖, Déplacement prudent ✖ (voir schéma 1).`,
 `Les actions marquées ✖ sont des actions <b>hors combat</b> : impossibles si vous êtes <b>engagé dans un combat</b>, c'est-à-dire dans une salle avec au moins 1 Intrus.`,
 `Pour payer, défaussez le nombre de cartes requis, face visible : leurs effets ne sont <b>pas</b> résolus. Puis résolvez l'action.`,
 `<b>Passer</b> est une action : vous ne passez pas automatiquement quand vous n'avez plus de cartes. En passant, vous pouvez défausser autant de cartes Action et Contamination de votre main que vous voulez. Ensuite, votre tour est ignoré jusqu'à la fin de la manche, mais vous pouvez encore jouer des réactions.`,
@@ -119,7 +119,7 @@ rules:[
 `Si le cube atteint la case marquée d'un <b>crâne</b>, votre personnage meurt : sa figurine et tous ses objets sont retirés, vous ne pouvez plus gagner.`,
 `<b>Blessure grave :</b> piochez une carte au hasard et posez-la sur la section libre la plus à gauche. Elle impose un handicap et réduit votre santé maximum : le cube ne peut jamais aller sur une case couverte. Si elle couvre la case du cube, celui-ci passe aussitôt sur la première case de la section suivante.`,
 `Deux blessures graves identiques ne cumulent pas leurs effets. Pour en défausser une, il faut un objet ou une salle (Bloc opératoire, Infirmerie). Vous choisissez laquelle, les autres glissent d'une section vers la gauche. Le cube ne bouge pas.`,
-`<b>Armure :</b> elle se pose sur la section État critique. Quand le cube atteint cette section, l'armure est détruite <b>au lieu</b> de perdre 1 point de santé, puis vous appliquez le reste des dégâts. Une seule armure à la fois. Elle ne va jamais dans le sac à dos. Si votre cube est déjà en État critique, vous ne pouvez pas en équiper une nouvelle : défaussez-la.`],
+`<b>Armure :</b> elle se pose sur la section État critique. Quand le cube atteint cette section, l'armure est détruite <b>au lieu</b> de perdre 1 point de santé, puis vous appliquez le reste des dégâts (voir schéma 1). Une seule armure à la fois. Elle ne va jamais dans le sac à dos. Si votre cube est déjà en État critique, vous ne pouvez pas en équiper une nouvelle : défaussez-la.`],
 cas:[
 {q:`Votre cube est sur la dernière case de la section Affaibli. Vous portez une armure et perdez 2 points de santé. Que se passe-t-il ?`,o:[`Vous perdez 2 points, l'armure reste`,`L'armure est détruite au lieu du 1er point, puis le cube avance de 1`,`L'armure absorbe les 2 points`],a:1,w:`En entrant dans la section de l'armure, vous la défaussez au lieu de perdre ce point, puis vous appliquez le reste : le cube avance d'une case.`}],
 quiz:[
@@ -152,7 +152,7 @@ rules:[
 `Chaque section a un <b>recycleur d'air</b> (actif ou inactif), qu'on change depuis sa salle de contrôle, et des salles qui lui sont propres (marquées A, B ou C). Les salles « ? » sont aléatoires : elles ne seront pas toutes en jeu.`,
 `Aucune salle ni aucun couloir ne peut sortir des limites formées par les plateaux périphériques.`,
 `Une tuile Salle indique : nom, effet, <b>icônes Objet</b> (pour la Fouille), icône <b>Ordinateur</b> (salle accessible à distance pour certains effets), type et numéro de référence (pour départager), et parfois une icône « jamais sécurisée » ou « jamais en panne ».`,
-`Un couloir relié à une salle lui est toujours <b>adjacent</b>, quoi qu'il y ait dessus. Un couloir à la frontière de 2 sections est dans les deux. Un couloir relié à une seule salle est <b>inexploré</b>, un couloir sans Intrus est <b>vide</b> (même avec un marqueur Bruit).`,
+`Un couloir relié à une salle lui est toujours <b>adjacent</b>, quoi qu'il y ait dessus. Un couloir à la frontière de 2 sections est dans les deux. Un couloir relié à une seule salle est <b>inexploré</b> (voir schéma 1), un couloir sans Intrus est <b>vide</b> (même avec un marqueur Bruit).`,
 `Un couloir accueille : <b>la Reine et jusqu'à 2 autres Intrus</b>, <b>ou</b> jusqu'à <b>6</b> Adultes, Guerriers et Larves, <b>ou</b> <b>1 marqueur Bruit</b>. Un Intrus qui entre dans un couloir avec un marqueur Bruit le défausse. On ne pose jamais de marqueur Bruit sur un Intrus.`,
 `<b>Couloir renforcé :</b> défaussez son marqueur Bruit et retournez-le : sa valeur de bruit devient 0, aucun jet de bruit n'y place plus de marqueur, mais les Intrus peuvent toujours y passer. Les couloirs de l'hibernatorium ne peuvent jamais être renforcés.`,
 `<b>Portes :</b> un seuil de porte = une porte ouverte. Fermée, on pose un jeton Porte. Détruite, on le couche : elle reste ouverte pour toujours. Une porte fermée bloque tout ce qui est de l'autre côté (sauf les marqueurs Bruit) : pas de déplacement ni de rafale à travers, et le feu ne se propage pas. Les Intrus qui doivent la franchir la <b>détruisent</b> au lieu de bouger.`,
@@ -188,7 +188,7 @@ quiz:[
 lead:`Un personnage va toujours d'une salle à une autre, jamais dans un couloir. Quand il emprunte un couloir inexploré, il découvre une nouvelle salle.`,
 rules:[
 `<b>1. Choisissez une direction :</b> un couloir adjacent à votre salle (ni porte fermée, ni rien de l'autre côté qui bloque).`,
-`<b>2. Attaques d'opportunité :</b> chaque Intrus de votre salle et du couloir emprunté, du plus gros au plus petit, résout une attaque contre vous (<b>3 au plus</b>).`,
+`<b>Attaques d'opportunité :</b> chaque Intrus de votre salle et du couloir emprunté, du plus gros au plus petit, résout une attaque contre vous, <b>3 au plus</b> (voir schéma 1).`,
 `<b>3a. Salle découverte :</b> déplacez votre figurine, en <b>déplacement prudent</b>, posez un jeton Sécurisation dans la salle d'arrivée. Puis faites un <b>jet de bruit</b>. Tout déplacement entraîne un jet de bruit, même vers une salle occupée.`,
 `<b>3b. Couloir inexploré :</b> résolvez une <b>séquence d'exploration</b>. Piochez une carte Exploration et orientez-la comme le plateau (icône Nord).`,
 `<b>Exploration, dans l'ordre :</b> placez la salle du type indiqué (A, B, C ou « ? », s'il n'en reste plus, une « ? »), placez les couloirs indiqués, seuil de porte côté nouvelle salle, sauf ceux qui sortiraient du complexe ou mèneraient à une salle déjà placée. Posez marqueurs et jetons (pas de 2e marqueur Bruit dans un couloir). Déplacez votre figurine (+ Sécurisation si prudent), résolvez l'effet d'arrivée (souvent un jet de bruit), défaussez la carte.`,
@@ -259,7 +259,7 @@ lead:`Les Intrus vont vers le personnage le plus proche, par le chemin le plus c
 rules:[
 `Ils bougent à cause des <b>cartes Événement</b>, des <b>jets de bruit</b>, d'un effet qui les <b>repousse</b> et de l'<b>activation de la Reine</b>.`,
 `<b>Règles générales :</b> ils se déplacent en groupe vers le personnage le plus proche, par le chemin le plus court (en <b>ignorant les portes</b> pour le calculer). D'un couloir, ils vont dans la salle adjacente. D'une salle, dans le couloir adjacent.`,
-`Si plusieurs Intrus doivent entrer d'un couloir dans une salle occupée par un personnage, <b>seul le plus gros</b> y entre, et il attaque aussitôt (sauf jeton Sécurisation). Un Intrus dans une salle avec un personnage <b>ne bouge pas</b> : il reste en combat.`,
+`Si plusieurs Intrus doivent entrer d'un couloir dans une salle occupée par un personnage, <b>seul le plus gros</b> y entre, et il attaque aussitôt, sauf jeton Sécurisation (voir schéma 1). Un Intrus dans une salle avec un personnage <b>ne bouge pas</b> : il reste en combat.`,
 `<b>Cartes Événement :</b> une icône de couloir orientée fait bouger tous les Intrus des couloirs de cette orientation vers une salle adjacente. L'icône « salle » fait sortir tous les Intrus des salles vers un couloir. On traite les groupes un par un, en partant du haut à gauche, rangée par rangée.`,
 `<b>Priorités de cible :</b> le personnage le plus proche. À égalité, celui qui a déclenché l'attaque ou le déplacement. Puis le premier dans l'ordre du tour.`,
 `<b>Égalités de chemin :</b> à longueur égale, le chemin qui commence par le couloir ou la salle au plus petit numéro de référence. Si le couloir visé est plein (6), ils prennent un autre chemin de même longueur s'il existe. Sinon, ceux qui peuvent entrer le font et les autres attendent.`,
@@ -278,7 +278,7 @@ lead:`Un Intrus attaque dès qu'il entre dans une salle occupée, et chaque Intr
 rules:[
 `<b>Attaque standard :</b> piochez une carte <b>Attaque d'Intrus</b>, cherchez l'icône du type d'Intrus qui attaque et résolvez l'effet associé, puis défaussez la carte. On ne remélange que si le jeu le demande.`,
 `<b>Cible :</b> le joueur qui a provoqué l'arrivée de l'Intrus. Sinon, le premier dans l'ordre du tour parmi ceux de la salle.`,
-`<b>Phase Intrus :</b> dans chaque salle, chaque Intrus attaque un personnage. On commence par la salle en haut à gauche, rangée par rangée. Les plus gros attaquent d'abord, tous sur le premier dans l'ordre du tour, sauf s'il meurt ou quitte la salle.`,
+`<b>Phase Intrus :</b> dans chaque salle, chaque Intrus attaque un personnage. On commence par la salle en haut à gauche, rangée par rangée (voir schéma 1). Les plus gros attaquent d'abord, tous sur le premier dans l'ordre du tour, sauf s'il meurt ou quitte la salle.`,
 `<b>Attaque de Larve :</b> pas de carte Attaque. Le personnage reçoit 1 carte <b>Contamination</b> dans sa défausse et la Larve va sur son plateau Personnage : il est <b>infecté</b>. S'il en avait déjà une, la Larve qui attaque est défaussée.`,
 `<b>Empêcher une attaque :</b> certains effets l'annulent entièrement : aucune carte piochée, aucun effet.`,
 `Il est impossible d'attaquer un autre personnage. Mais l'enfermer dans une salle en flammes n'est pas une attaque…`],
@@ -324,7 +324,7 @@ quiz:[
 {id:'reine',part:'Combat',t:'La Reine',
 lead:`La Reine est un ennemi unique, résistant et agressif. On ne la tue pas avec des cubes : il faut épuiser ses cartes Santé.`,
 rules:[
-`Ses touches font avancer le cube de la <b>piste des touches portées à la Reine</b>, une case par touche, au lieu de poser des cubes sur sa figurine.`,
+`Ses touches font avancer le cube de la <b>piste des touches portées à la Reine</b>, une case par touche, au lieu de poser des cubes sur sa figurine (voir schéma 1).`,
 `Quand le cube atteint le bout de la piste : ignorez les autres touches de cette action, révélez la première <b>carte Santé de la Reine</b>, défaussez sans les révéler autant de cartes de sa pioche que le numéro indiqué, résolvez l'effet du bas de la carte (même si la Reine vient de mourir), défaussez-la et remettez le cube à 0.`,
 `Quand sa dernière carte Santé est défaussée, la Reine meurt : retirez sa figurine, ignorez les effets qui la font apparaître et retournez l'aide de jeu Intrus côté « La Reine est morte ». Les jetons Reine font alors apparaître des Guerriers puis quittent la partie, et les Guerriers et Adultes tirés en phase Événement ajoutent des Larves au lieu de Reines.`,
 `<b>Activation</b> (le plus souvent avec un jeton Reine du sac) : elle attaque un personnage de sa salle si possible. Sinon, elle se déplace une fois vers le plus proche, avec les mêmes priorités que les autres Intrus.`,
@@ -342,8 +342,8 @@ rules:[
 `Une carte Contamination reçue va dans votre <b>défausse</b>. Elle a le même dos que vos cartes Action mais <b>ne peut pas</b> payer une action.`,
 `Chaque carte cache un texte. Le <b>scanner</b> le révèle : si le mot <b>« Infectée »</b> apparaît, la carte est infectée (et vous aussi). Attention aux faux mots très proches !`,
 `L'effet qui vous fait scanner (objet, action, salle) dit quoi faire d'une carte infectée. Le plus souvent, la procédure d'infection.`,
-`<b>Procédure d'infection :</b> scannez toutes les Contaminations de votre main. S'il y en a une infectée, placez une Larve sur votre plateau (sauf s'il y en a déjà une). Puis mettez toutes les Contaminations de votre main dans votre défausse.`,
-`<b>Procédure d'éclosion :</b> tirez 4 cartes de votre pioche Action. Aucune Contamination : vous survivez et défaussez votre main. Au moins une : votre personnage est tué. En cours de partie, posez alors 1 Adulte dans votre salle. S'il y a un autre personnage, il l'attaque.`,
+`<b>Procédure d'infection :</b> scannez toutes les Contaminations de votre main (voir schéma 1). S'il y en a une infectée, placez une Larve sur votre plateau (sauf s'il y en a déjà une). Puis mettez toutes les Contaminations de votre main dans votre défausse.`,
+`<b>Procédure d'éclosion :</b> tirez 4 cartes de votre pioche Action (voir schéma 1). Aucune Contamination : vous survivez et défaussez votre main. Au moins une : votre personnage est tué. En cours de partie, posez alors 1 Adulte dans votre salle. S'il y a un autre personnage, il l'attaque.`,
 `Une Larve sur votre plateau n'a pas d'effet immédiat, mais elle réduit fortement vos chances de survie à la fin. Le Bloc opératoire permet de la retirer.`,
 `Pour se débarrasser des Contaminations : l'Abri (retire celles de votre main sans les scanner, si vous n'avez pas de Larve) et la Salle de décontamination (toutes celles de votre pioche et de votre défausse).`],
 quiz:[
@@ -376,7 +376,7 @@ quiz:[
 lead:`Un robot attend dans l'hibernatorium. Sa spécialité, tirée au hasard, n'est connue qu'une fois qu'on l'a atteint. Il ne fait que ce qu'on lui demande.`,
 rules:[
 `La carte Robot est révélée quand une salle est reliée à l'hibernatorium pour la première fois. Le robot peut alors être activé. Il existe 6 cartes Robot. Une seule sert par partie.`,
-`<b>Activer le robot</b> (hors combat) : 1 carte si vous êtes dans sa salle. À distance, depuis une salle avec <b>ordinateur</b>, en payant 1 carte de plus. Avec un <b>jeton Info</b> (Salle des serveurs), l'activation à distance ne coûte pas de carte supplémentaire.`,
+`<b>Activer le robot</b> (hors combat) : 1 carte si vous êtes dans sa salle (voir schéma 1). À distance, depuis une salle avec <b>ordinateur</b>, en payant 1 carte de plus. Avec un <b>jeton Info</b> (Salle des serveurs), l'activation à distance ne coûte pas de carte supplémentaire.`,
 `Le robot ne bouge que par les actions des joueurs, de salle en salle voisine. Il ignore les Intrus (et ils l'ignorent), mais ne franchit pas les portes fermées, n'explore jamais (sauf le robot d'exploration) et ne fait jamais de jet de bruit.`,
 `Il commence avec 1 jeton Munitions et 1 jeton Oxygène. Dans sa salle, l'action Utiliser un équipement tactique vous permet d'utiliser ses jetons et d'échanger des jetons avec lui (sauf ceux de vos armes).`,
 `Robot en panne : il ne fait rien, mais ses jetons et les effets qui demandent sa présence restent utilisables. Dans sa salle, vous pouvez défausser la panne depuis le robot.`],
@@ -387,9 +387,9 @@ quiz:[
 lead:`Pour gagner, il faut sortir vivant (ou hiberner). Trois portes de sortie, chacune avec ses risques.`,
 rules:[
 `<b>DCA :</b> 2 jetons empilés, celui du dessus dit si la DCA est active. Le Contrôle du recycleur B permet de les consulter en secret et de les réordonner. Vous pouvez dire ce que vous avez vu, ou mentir, mais pas les montrer.`,
-`<b>Arrivée du vaisseau</b> (compte-tours sur la case du jeton Vaisseau) : révélez le jeton DCA du dessus. <b>Active</b> : le vaisseau est abattu, retirez son jeton. <b>Inactive</b> (ou jetons retirés par le Réacteur) : il se pose dans la zone d'atterrissage et les jetons DCA sont retirés.`,
-`<b>Embarquer :</b> action de salle de la zone d'atterrissage, avec jet de bruit (échec si un Intrus est dans la salle après le jet). Placez votre figurine sur l'emplacement DCA vide. À bord, votre tour est ignoré, vous ne perdez ni oxygène ni santé, vous piochez normalement en Nettoyage. Si un Intrus apparaît dans la zone d'atterrissage, tous les passagers débarquent.`,
-`<b>Décoller :</b> au début de la phase Événement, n'importe quel passager peut décider, seul, de faire décoller le vaisseau. Tous ceux à bord sont échappés.`,
+`<b>Arrivée du vaisseau</b> (compte-tours sur la case du jeton Vaisseau) : révélez le jeton DCA du dessus (voir schéma 1). <b>Active</b> : le vaisseau est abattu, retirez son jeton. <b>Inactive</b> (ou jetons retirés par le Réacteur) : il se pose dans la zone d'atterrissage et les jetons DCA sont retirés.`,
+`<b>Embarquer :</b> action de salle de la zone d'atterrissage, avec jet de bruit (voir schéma 1). C'est un échec si un Intrus est dans la salle après le jet. Placez votre figurine sur l'emplacement DCA vide. À bord, votre tour est ignoré, vous ne perdez ni oxygène ni santé, vous piochez normalement en Nettoyage. Si un Intrus apparaît dans la zone d'atterrissage, tous les passagers débarquent.`,
+`<b>Décoller :</b> au début de la phase Événement, n'importe quel passager peut décider, seul, de faire décoller le vaisseau (voir schéma 1). Tous ceux à bord sont échappés.`,
 `<b>Navette d'évacuation :</b> jet de bruit pour y entrer, une seule place. La DCA ne l'arrête pas. <b>Hibernatorium :</b> jet de bruit pour hiberner, s'il a été activé. Mais si le complexe est détruit, les hibernés meurent.`,
 `<b>Autodestruction</b> (Système de refroidissement) : posez le jeton à 5 manches de la manche en cours (4 cases entre les deux), ou après la dernière case s'il en reste moins. Quand le compte-tours l'atteint, le complexe explose : tout le monde encore dedans meurt, hibernatorium compris. Seul le <b>Réacteur</b> peut l'arrêter.`],
 faq:[

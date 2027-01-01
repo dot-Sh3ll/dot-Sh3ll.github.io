@@ -59,7 +59,7 @@ rules:[
 `<b>Player Phase:</b> starting with the Starting Player, clockwise, each player takes a Turn: <b>1.</b> perform 2 Actions, <b>2.</b> Oxygen loss if the Life Support of their Section is inactive, <b>3.</b> Fire damage if they are in a Room with Fire. Turns go round until <b>everyone has Passed</b>.`,
 `<b>Intruder Phase:</b> <b>1.</b> each Intruder in a Room with Fire receives 1 Hit (and a burning Nest loses 1 Egg), <b>2.</b> Intruders Attack the Characters in their Room.`,
 `<b>Event Phase:</b> <b>3.</b> draw and resolve an Event card (Intruders move, then main effect, then secondary effect), <b>4.</b> draw a token from the Intruder bag: the colony develops.`,
-`<b>Cleanup Phase:</b> <b>5.</b> the Starting Player token passes to the left of this Round's Starting Player, <b>6.</b> everyone draws back up to 5 cards, <b>7.</b> the Round track moves forward one space.`,
+`<b>Cleanup Phase:</b> <b>5.</b> the Starting Player token passes to the left of this Round's Starting Player, <b>6.</b> everyone draws back up to 5 cards, <b>7.</b> the Round track moves forward one space (see diagram 1).`,
 `If the Round track reaches the <b>Lander</b> token, the Lander tries to land. If it reaches the <b>Autodestruction</b> token, the Facility explodes. If it is already on the last space, the game ends.`,
 `<b>Turn order as tiebreaker:</b> when the rules break a tie between players, priority goes to the holder of the Starting Player token, or else the closest player clockwise from them.`],
 html:`<div class="ex"><b>Event effects.</b> Effects on Characters are resolved in Turn order. Effects on Noise markers in Corridors are resolved from the top-left Corridor of the Facility, row by row. If an effect is impossible, ignore it and resolve the rest.</div>`,
@@ -73,9 +73,9 @@ quiz:[
 lead:`On your Turn, you perform 2 Actions from those on your Character board. Most of them are paid for by discarding Action cards.`,
 rules:[
 `You <b>must</b> perform 2 Actions. You may perform the same one twice. If you cannot perform any other Action, you must perform the <b>Pass</b> Action.`,
-`<b>Cost 0:</b> Play an Action card, Pass.`,
-`<b>Cost 1 card:</b> Make a Move, Place 1 Secure token ✖, Fire a Shot in a Room. Fire a Burst at a Corridor, Perform a Melee Attack, Use an Item, Activate the Robot ✖, Trade ✖, Use any Tactical Gear.`,
-`<b>Cost 2 cards:</b> Use the Room ✖, Make a Move Cautiously ✖.`,
+`<b>Cost 0:</b> Play an Action card, Pass (see diagram 1).`,
+`<b>Cost 1 card:</b> Make a Move, Place 1 Secure token ✖, Fire a Shot in a Room. Fire a Burst at a Corridor, Perform a Melee Attack, Use an Item, Activate the Robot ✖, Trade ✖, Use any Tactical Gear (see diagram 1).`,
+`<b>Cost 2 cards:</b> Use the Room ✖, Make a Move Cautiously ✖ (see diagram 1).`,
 `Actions marked ✖ are <b>Not in Combat</b> Actions: you cannot perform them while you are <b>in Combat</b>, that is, in a Room with at least 1 Intruder.`,
 `To pay, discard the required number of cards face up: their effects are <b>not</b> resolved. Then resolve the Action.`,
 `<b>Pass</b> is an Action: you do not Pass automatically when you run out of cards. When you Pass, you may discard any number of Action and Contamination cards from your hand. Then your Turn is skipped until the end of the Round, but you can still play Reactions.`,
@@ -119,7 +119,7 @@ rules:[
 `If the marker reaches the space with a <b>skull</b>, your Character dies: their miniature and all their Items are removed, and you can no longer win.`,
 `<b>Serious Wound:</b> draw a card at random and place it on the leftmost free section. It imposes a handicap and lowers your maximum Health: the marker can never go on a covered space. If it covers the marker's space, the marker immediately moves to the first space of the next section.`,
 `Two identical Serious Wounds do not stack their effects. To discard one, you need an Item or a Room (Surgery Room, Infirmary). You choose which, and the others slide one section left. The marker does not move.`,
-`<b>Armor:</b> it goes on the Heavily Injured section. When the marker reaches that section, the Armor is destroyed <b>instead of</b> losing 1 Health point, then you apply the rest of the damage. One Armor at a time. It never goes in the Backpack. If your marker is already Heavily Injured, you cannot equip a new one: discard it.`],
+`<b>Armor:</b> it goes on the Heavily Injured section. When the marker reaches that section, the Armor is destroyed <b>instead of</b> losing 1 Health point, then you apply the rest of the damage (see diagram 1). One Armor at a time. It never goes in the Backpack. If your marker is already Heavily Injured, you cannot equip a new one: discard it.`],
 cas:[
 {q:`Your marker is on the last space of the Injured section. You wear Armor and lose 2 Health. What happens?`,o:[`You lose 2 points, the Armor stays`,`The Armor is destroyed instead of the 1st point, then the marker moves 1`,`The Armor absorbs both points`],a:1,w:`When you enter the Armor's section, you discard it instead of losing that point, then apply the rest: the marker moves one space.`}],
 quiz:[
@@ -152,7 +152,7 @@ rules:[
 `Each Section has <b>Life Support</b> (active or inactive), changed from its control Room, and Rooms of its own (marked A, B or C). "?" Rooms are random: they will not all be in play.`,
 `No Room or Corridor may go beyond the limits formed by the border pieces.`,
 `A Room tile shows: name, effect, <b>Item icons</b> (for Searching), a <b>Computer</b> icon (Room reachable remotely by some effects), type and reference number (for tiebreaks), and sometimes a "never Secured" or "never Malfunctions" icon.`,
-`A Corridor connected to a Room is always <b>adjacent</b> to it, whatever is on it. A Corridor on the border of 2 Sections is in both. A Corridor connected to a single Room is <b>Unexplored</b>, a Corridor with no Intruder is <b>empty</b> (even with a Noise marker).`,
+`A Corridor connected to a Room is always <b>adjacent</b> to it, whatever is on it. A Corridor on the border of 2 Sections is in both. A Corridor connected to a single Room is <b>Unexplored</b> (see diagram 1), a Corridor with no Intruder is <b>empty</b> (even with a Noise marker).`,
 `A Corridor holds: <b>the Queen and up to 2 other Intruders</b>, <b>or</b> up to <b>6</b> Adults, Drones and Larvae, <b>or</b> <b>1 Noise marker</b>. An Intruder entering a Corridor with a Noise marker discards it. A Noise marker is never placed where an Intruder is.`,
 `<b>Reinforced Corridor:</b> discard its Noise marker and flip it: its Noise value becomes 0, no Noise roll ever places a marker there, but Intruders can still move through. The Hibernatorium's Corridors can never be Reinforced.`,
 `<b>Doors:</b> a Door slot = an open Door. Closed, it gets a Door token. Destroyed, the token is laid down: it stays open for good. A closed Door blocks everything on the other side (except Noise markers): no Movement or Burst through it, and Fire does not spread. Intruders that must pass through <b>destroy</b> it instead of moving.`,
@@ -188,7 +188,7 @@ quiz:[
 lead:`A Character always goes from Room to Room, never into a Corridor. Going through an Unexplored Corridor discovers a new Room.`,
 rules:[
 `<b>1. Choose a direction:</b> a Corridor adjacent to your Room (no closed Door, nothing on the other side blocking).`,
-`<b>2. Opportunity Attacks:</b> each Intruder in your Room and in the chosen Corridor, from largest to smallest, resolves an Attack against you (<b>3 at most</b>).`,
+`<b>Opportunity Attacks:</b> each Intruder in your Room and in the chosen Corridor, from largest to smallest, resolves an Attack against you, <b>3 at most</b> (see diagram 1).`,
 `<b>3a. Discovered Room:</b> move your miniature, when <b>Moving Cautiously</b>, place a Secure token in the Room you enter. Then make a <b>Noise roll</b>. Every Movement causes a Noise roll, even into an occupied Room.`,
 `<b>3b. Unexplored Corridor:</b> resolve an <b>Exploration Sequence</b>. Draw an Exploration card and orient it like the board (North icon).`,
 `<b>Exploration, in order:</b> place a Room of the type shown (A, B, C or "?", if none are left, a "?"), place the Corridors shown, Door slot facing the new Room, except those that would leave the Facility or lead to a Room already placed. Place markers and tokens (no 2nd Noise marker in a Corridor). Move your miniature (+ Secure token if Cautious). Resolve the Entrance Effect (often a Noise roll), discard the card.`,
@@ -259,7 +259,7 @@ lead:`Intruders head for the closest Character, by the shortest path, alternatin
 rules:[
 `They move because of <b>Event cards</b>, <b>Noise rolls</b>, an effect that <b>Repels</b> them and <b>Queen activation</b>.`,
 `<b>General rules:</b> they move as a group towards the closest Character, by the shortest path (<b>ignoring Doors</b> to work it out). From a Corridor, they go into the adjacent Room. From a Room, into the adjacent Corridor.`,
-`If several Intruders must go from a Corridor into a Room occupied by a Character, <b>only the largest one</b> enters, and it Attacks at once (unless there is a Secure token). An Intruder in a Room with a Character <b>does not move</b>: it stays in Combat.`,
+`If several Intruders must go from a Corridor into a Room occupied by a Character, <b>only the largest one</b> enters, and it Attacks at once, unless there is a Secure token (see diagram 1). An Intruder in a Room with a Character <b>does not move</b>: it stays in Combat.`,
 `<b>Event cards:</b> an oriented Corridor icon moves every Intruder in Corridors of that orientation into an adjacent Room. The "Room" icon moves every Intruder in Rooms into a Corridor. Groups are moved one by one, from the top left, row by row.`,
 `<b>Target priority:</b> the closest Character, on a tie, the one who triggered the Attack or movement. Then the first in Turn order.`,
 `<b>Path ties:</b> for equal lengths, the path starting with the Corridor or Room with the lowest reference number. If the target Corridor is full (6), they take another path of the same length if there is one. Otherwise those who can enter do, and the rest wait.`,
@@ -278,7 +278,7 @@ lead:`An Intruder Attacks as soon as it enters an occupied Room, and every Intru
 rules:[
 `<b>Standard Attack:</b> draw an <b>Intruder Attack</b> card, find the icon of the attacking Intruder type and resolve the matching effect, then discard the card. Reshuffle only when the game says so.`,
 `<b>Target:</b> the player who caused the Intruder to arrive. Otherwise, the first in Turn order among those in the Room.`,
-`<b>Intruder Phase:</b> in each Room, each Intruder Attacks a Character. Start with the top-left Room, row by row. Larger Intruders Attack first, all on the first in Turn order, unless that Character dies or leaves the Room.`,
+`<b>Intruder Phase:</b> in each Room, each Intruder Attacks a Character. Start with the top-left Room, row by row (see diagram 1). Larger Intruders Attack first, all on the first in Turn order, unless that Character dies or leaves the Room.`,
 `<b>Larva Attack:</b> no Attack card. The Character gets 1 <b>Contamination</b> card in their discard pile and the Larva goes on their Character board: they are <b>Infected</b>. If they already had one, the attacking Larva is discarded.`,
 `<b>Preventing an Attack:</b> some effects cancel it entirely: no card drawn, no effect.`,
 `You cannot Attack another Character. But locking them in a burning Room is not an Attack…`],
@@ -324,7 +324,7 @@ quiz:[
 {id:'reine',part:'Combat',t:'The Queen',
 lead:`The Queen is a unique enemy, tough and aggressive. You do not kill her with Hit markers: you have to run out her Health cards.`,
 rules:[
-`Her Hits move the marker on the <b>Queen's Hit track</b>, one space per Hit, instead of placing markers on her miniature.`,
+`Her Hits move the marker on the <b>Queen's Hit track</b>, one space per Hit, instead of placing markers on her miniature (see diagram 1).`,
 `When the marker reaches the end of the track: ignore any other Hits from that Action, reveal the top <b>Queen Health card</b>, discard that many cards from her deck without revealing them, resolve the effect at the bottom of the card (even if the Queen has just died), discard it and reset the marker to 0.`,
 `When her last Health card is discarded, the Queen dies: remove her miniature, ignore effects that make her appear, and flip the Intruder Help sheet to "The Queen is dead". Queen tokens then place Drones and leave the game, and Drones and Adults drawn in the Event Phase add Larvae instead of Queens.`,
 `<b>Activation</b> (usually from a Queen token in the bag): she Attacks a Character in her Room if possible. Otherwise, she moves once towards the closest one, with the same priorities as other Intruders.`,
@@ -342,8 +342,8 @@ rules:[
 `A Contamination card you receive goes into your <b>discard pile</b>. It has the same back as your Action cards but <b>cannot</b> pay for an Action.`,
 `Each card hides a text. The <b>Scanner</b> reveals it: if the word <b>"Infected"</b> appears, the card is infected (and so are you). Beware of fake words that look very similar!`,
 `The effect that makes you scan (Item, Action, Room) says what to do with an infected card. Most often, the Infection Procedure.`,
-`<b>Infection Procedure:</b> scan all Contamination cards in your hand. If one is infected, place a Larva on your board (unless there already is one). Then put all Contamination cards from your hand into your discard pile.`,
-`<b>Hatching procedure:</b> draw 4 cards from your Action deck. No Contamination: you survive and discard your hand. At least one: your Character is killed. During the game, also place 1 Adult in your Room. If another Character is there, it Attacks them.`,
+`<b>Infection Procedure:</b> scan all Contamination cards in your hand (see diagram 1). If one is infected, place a Larva on your board (unless there already is one). Then put all Contamination cards from your hand into your discard pile.`,
+`<b>Hatching procedure:</b> draw 4 cards from your Action deck (see diagram 1). No Contamination: you survive and discard your hand. At least one: your Character is killed. During the game, also place 1 Adult in your Room. If another Character is there, it Attacks them.`,
 `A Larva on your board has no immediate effect, but it greatly lowers your chances of surviving the end. The Surgery Room can remove it.`,
 `To get rid of Contamination: the Shelter (removes those in your hand without scanning them, if you have no Larva) and the Decontamination Room (all those in your deck and discard pile).`],
 quiz:[
@@ -376,7 +376,7 @@ quiz:[
 lead:`A Robot waits in the Hibernatorium. Its speciality, drawn at random, is only known once someone reaches it. It only does what it is told.`,
 rules:[
 `The Robot card is revealed when a Room is connected to the Hibernatorium for the first time. The Robot can then be activated. There are 6 Robot cards. Only one is used per game.`,
-`<b>Activate the Robot</b> (Not in Combat): 1 card if you are in its Room. Remotely, from a Room with a <b>Computer</b>, by paying 1 more card. With a <b>Data token</b> (Server Room), remote activation costs no extra card.`,
+`<b>Activate the Robot</b> (Not in Combat): 1 card if you are in its Room (see diagram 1). Remotely, from a Room with a <b>Computer</b>, by paying 1 more card. With a <b>Data token</b> (Server Room), remote activation costs no extra card.`,
 `The Robot only moves through players' Actions, from Room to neighbouring Room. It ignores Intruders (and they ignore it), but cannot pass closed Doors, never explores (except the Exploration Robot) and never makes Noise rolls.`,
 `It starts with 1 Ammo token and 1 Oxygen token. In its Room, the Use any Tactical Gear Action lets you use its tokens and swap tokens with it (except those in your Weapons).`,
 `Malfunctioning Robot: it does nothing, but its tokens and effects requiring its presence remain usable. In its Room, you may discard the Malfunction from the Robot.`],
@@ -387,9 +387,9 @@ quiz:[
 lead:`To win, you have to get out alive (or hibernate). Three ways out, each with its own risks.`,
 rules:[
 `<b>Anti-Aircraft:</b> 2 stacked tokens, the top one says whether the Anti-Aircraft system is active. Life Support Control B lets you check them in secret and reorder them. You may say what you saw, or lie, but not show them.`,
-`<b>Lander arrival</b> (Round track on the Lander token's space): reveal the top Anti-Aircraft token. <b>Active</b>: the Lander is shot down, remove its token. <b>Inactive</b> (or tokens removed by the Reactor): it lands in the Landing Zone and the Anti-Aircraft tokens are removed.`,
-`<b>Boarding:</b> the Landing Zone's Room action, with a Noise roll (fails if an Intruder is in the Room after the roll). Place your miniature on the empty Anti-Aircraft slot. On board, your Turn is skipped, you lose neither Oxygen nor Health, you draw as usual in Cleanup. If an Intruder appears in the Landing Zone, all passengers disembark.`,
-`<b>Launch:</b> at the start of the Event Phase, any passenger may decide, alone, to launch the Lander. Everyone on board has escaped.`,
+`<b>Lander arrival</b> (Round track on the Lander token's space): reveal the top Anti-Aircraft token (see diagram 1). <b>Active</b>: the Lander is shot down, remove its token. <b>Inactive</b> (or tokens removed by the Reactor): it lands in the Landing Zone and the Anti-Aircraft tokens are removed.`,
+`<b>Boarding:</b> the Landing Zone's Room action, with a Noise roll (see diagram 1). It fails if an Intruder is in the Room after the roll. Place your miniature on the empty Anti-Aircraft slot. On board, your Turn is skipped, you lose neither Oxygen nor Health, you draw as usual in Cleanup. If an Intruder appears in the Landing Zone, all passengers disembark.`,
+`<b>Launch:</b> at the start of the Event Phase, any passenger may decide, alone, to launch the Lander (see diagram 1). Everyone on board has escaped.`,
 `<b>Escape Shuttle:</b> Noise roll to get in, one seat only. Anti-Aircraft does not stop it. <b>Hibernatorium:</b> Noise roll to hibernate, if it has been turned on. But if the Facility is destroyed, hibernating Characters die.`,
 `<b>Autodestruction</b> (Cooling System): place the token 5 Rounds after the current one (4 spaces between them), or after the last space if fewer remain. When the Round track reaches it, the Facility explodes: everyone still inside dies, Hibernatorium included. Only the <b>Reactor</b> can stop it.`],
 faq:[
