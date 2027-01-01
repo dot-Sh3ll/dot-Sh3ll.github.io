@@ -331,7 +331,7 @@ FIGS = {
       "unite": "à une Unité, Armure 3 :", "unite2": "1 Blessure, les 3 Dégâts sont absorbés",
       "note": "L'Armure ne retire pas de Dégâts : elle dit combien de Dégâts absorbe chaque Blessure.",
       "alt": "Dégâts et Blessures. 5 Dégâts au Héros d'Armure 2 : on les découpe en tranches de 2, la dernière incomplète. Chaque tranche donne une carte Blessure, soit 3 Blessures. 3 Dégâts à une Unité d'Armure 3 : une seule tranche, une seule Blessure, et l'Unité absorbe les 3 Dégâts."}),
-    "cap": "<b>Attention à la confusion fréquente :</b> les Dégâts ne se soustraient pas de l'Armure. On les découpe en tranches de la taille de l'Armure, arrondi au supérieur, et chaque tranche devient une carte Blessure. 5 Dégâts contre Armure 2 : 3 Blessures, pas 3 Dégâts « restants »."},
+    "cap": "On découpe les Dégâts en tranches de la taille de l'Armure, arrondi au supérieur, et chaque tranche devient une carte Blessure. Ici, 5 Dégâts contre une Armure de 2 donnent 3 Blessures."},
   ],
   "en": [
    {"anchor": "Attacking: phases 1 and 4", "svg": mk_combat({"phases": [("1. Ranged, Siege", "only those Attacks"), ("2. Block", "each attack separately"), ("3. Damage", "whatever is not blocked"), ("4. Attack", "all Attacks")],
@@ -359,7 +359,7 @@ FIGS = {
       "unite": "to a Unit, Armor 3:", "unite2": "1 Wound, all 3 Damage absorbed",
       "note": "Armor does not remove Damage: it says how much Damage each Wound absorbs.",
       "alt": "Damage and Wounds. 5 Damage to a Hero with Armor 2: cut it into slices of 2, the last one incomplete. Each slice gives one Wound card, so 3 Wounds. 3 Damage to a Unit with Armor 3: a single slice, a single Wound, and the Unit absorbs all 3 Damage."}),
-    "cap": "<b>A common mix-up:</b> Damage is not subtracted from Armor. It is cut into slices the size of the Armor, rounded up, and each slice becomes a Wound card. 5 Damage against Armor 2: 3 Wounds, not 3 Damage “left over”."},
+    "cap": "Cut the Damage into slices the size of the Armor, rounded up, and each slice becomes a Wound card. Here, 5 Damage against Armor 2 makes 3 Wounds."},
   ],
  },
  "imperium": {
@@ -548,7 +548,18 @@ def css(v):
             f".s-path{{fill:none;stroke:{v['accent']};stroke-width:2;stroke-dasharray:6 4}}.s-limit{{stroke:{v['warn']};stroke-width:2;stroke-dasharray:5 4}}")
 
 
-def figure(f):
+# tutoriels aux schémas numérotés (« voir schéma n » dans les points de règle) ; "n" d'un schéma = son rang dans l'étape, 1 par défaut
+NUM = {"mage-knight"}
+SN = {"fr": "Schéma", "en": "Diagram"}
+
+
+def css_num(v):
+    return (".lrmp-fig .sn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;line-height:1.2;margin:0 0 8px}.vs-l{white-space:nowrap}"
+            f".vsb,.app .vsb{{all:unset;cursor:pointer;color:{v['accent']};text-decoration:underline;text-underline-offset:2px;white-space:nowrap}}"
+            f".vsb:focus-visible{{outline:2px solid {v['accent']};outline-offset:2px}}.lrmp-fig{{scroll-margin-top:190px}}")
+
+
+def figure(f, num=""):
     """Un schéma ; interactif (commun/schemas.js) quand il porte "inter" : "zones" + "textes" {zone: texte}, ou "tranches" + "l" (textes du réglage)."""
     att, plus = "", ""
     if f.get("inter") == "zones":
@@ -556,18 +567,18 @@ def figure(f):
         plus = '<ol class="lrmp-inter-t" hidden>' + "".join(f'<li data-k="{k}">{v}</li>' for k, v in f["textes"].items()) + "</ol>"
     elif f.get("inter") == "tranches":
         att = ' data-inter="tranches" data-l="' + html.escape(json.dumps(f["l"], ensure_ascii=False), quote=True) + '"'
-    return f'<figure class="lrmp-fig"{att}>{f["svg"]}{plus}<figcaption>{f["cap"]}</figcaption></figure>'
+    return f'<figure class="lrmp-fig"{att}>{num}{f["svg"]}{plus}<figcaption>{f["cap"]}</figcaption></figure>'
 
 
 def bloc(dossier, lang):
-    figs = [{"a": f["anchor"], "h": figure(f)} for f in FIGS[dossier][lang]]
+    figs = [{"a": f["anchor"], "h": figure(f, f'<p class="sn">{SN[lang]} {f.get("n", 1)}</p>' if dossier in NUM else "")} for f in FIGS[dossier][lang]]
     js = ("(function(){var F=" + json.dumps(figs, ensure_ascii=False) + ",OU=" + OU[dossier] + ";"
           "function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;"
           "if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;"
           "fig.dataset.fig=String(i);e.insertAdjacentElement('afterend',fig)})}"
           "var busy=false;function run(){if(busy)return;busy=true;try{place()}finally{busy=false}}"
           "run();new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true})})();")
-    return ("<!--schemas-->\n<style id=\"schemas-css\">" + css(VARS[dossier]) + "</style>\n<script id=\"schemas-js\">" + js + "</script>\n<!--/schemas-->")
+    return ("<!--schemas-->\n<style id=\"schemas-css\">" + css(VARS[dossier]) + (css_num(VARS[dossier]) if dossier in NUM else "") + "</style>\n<script id=\"schemas-js\">" + js + "</script>\n<!--/schemas-->")
 
 
 def apply(dossier):
