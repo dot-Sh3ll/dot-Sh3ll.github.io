@@ -250,37 +250,44 @@ def imp_zones(t):
 
 
 # ------------------------------------------------------------------ Imperium : deux fins de partie
-def imp_fin(t):
-    c = T(20, 14, t["dec"], "s-t", "start")
+def imp_dec(t):
+    c = ""
     for i, (a, b) in enumerate(t["decs"]):
         x = 20 + i * 162
-        c += boite(x, 28, 152, a, b, "s-phase")
+        c += boite(x, 10, 152, a, b, "s-phase")
         if i < 3:
-            c += fleche(x + 153, 55, x + 160, 55)
-    c += T(20, 112, t["eff"], "s-t", "start")
+            c += fleche(x + 153, 37, x + 160, 37)
+    return svg(76, c, t["alt"])
+
+
+# ------------------------------------------------------------------ Imperium : l'Effondrement
+def imp_eff(t):
+    c = ""
     for i, (a, b) in enumerate(t["effs"]):
         x = 20 + i * 220
-        c += boite(x, 126, 200, a, b, "s-warn")
+        c += boite(x, 10, 200, a, b, "s-warn")
         if i < 2:
-            c += fleche(x + 201, 153, x + 218, 153)
-    c += T(340, 208, t["note"], "s-s s-em")
-    return svg(224, c, t["alt"])
+            c += fleche(x + 201, 37, x + 218, 37)
+    return svg(108, c + T(340, 92, t["note"], "s-s s-em"), t["alt"])
 
 
-# ------------------------------------------------------------------ Imperium : Acquérir ou Innover
-def imp_marche(t):
-    c = T(170, 14, t["acq"], "s-t") + T(510, 14, t["inn"], "s-t")
-    c += f'<line class="s-limit" x1="340" y1="6" x2="340" y2="212"/>'
-    # Acquérir : la carte et son Instabilité vont en main
-    c += carte(40, 36, True) + T(68, 118, t["marche"]) + fleche(104, 70, 196, 70) + T(150, 58, t["prend"])
-    c += carte(210, 36, True) + T(238, 118, t["main"])
-    # Innover : la carte en main, l'Instabilité retourne dans la pile
-    c += carte(380, 36, True) + T(408, 118, t["marche"]) + fleche(444, 58, 556, 44) + T(500, 36, t["prend"])
-    c += carte(570, 12, False) + T(598, 88, t["main"])
-    c += fleche(444, 100, 556, 132) + f'<rect class="s-dmg" x="570" y="124" width="40" height="18" rx="3"/>' + T(590, 154, t["pile"])
-    c += T(170, 180, t["acq1"]) + T(170, 200, t["acq2"]) + T(510, 180, t["inn1"]) + T(510, 200, t["inn2"])
-    c += T(340, 238, t["note"], "s-s s-em")
-    return svg(254, c, t["alt"])
+# ------------------------------------------------------------------ Imperium : Acquérir
+def imp_acq(t):
+    # la carte et son Instabilité vont en main
+    c = carte(180, 14, True) + T(208, 96, t["marche"]) + fleche(250, 48, 430, 48) + T(340, 34, t["prend"])
+    c += carte(445, 14, True) + T(473, 96, t["main"])
+    c += T(340, 128, t["l1"]) + T(340, 150, t["l2"])
+    return svg(166, c, t["alt"])
+
+
+# ------------------------------------------------------------------ Imperium : Innover
+def imp_inn(t):
+    # la carte en main, l'Instabilité retourne dans la pile
+    c = carte(180, 36, True) + T(208, 118, t["marche"]) + fleche(250, 60, 430, 44) + T(340, 34, t["prend"])
+    c += carte(445, 12, False) + T(473, 88, t["main"])
+    c += fleche(250, 98, 430, 130) + f'<rect class="s-dmg" x="453" y="122" width="40" height="18" rx="3"/>' + T(473, 152, t["pile"])
+    c += T(340, 182, t["l1"]) + T(340, 204, t["l2"]) + T(340, 232, t["note"], "s-s s-em")
+    return svg(248, c, t["alt"])
 
 
 # ------------------------------------------------------------------ Puerto Rico : le plafond des Carrières
@@ -444,12 +451,15 @@ FIGS["mage-knight"]["en"] += [
   "cap": "Even Level: reveal two Skills from your stack, keep one and place the other in the common Offer, then choose an Advanced Action from the Offer. Any new card goes on top of your Deck."},
 ]
 FIGS["imperium"]["fr"] += [
- {"anchor": "Acquérir", "svg": imp_marche({"acq": "Acquérir", "inn": "Innover", "marche": "Marché", "prend": "vous prenez", "main": "Main", "pile": "pile Instabilités",
-    "acq1": "La carte arrive en main avec son Instabilité.", "acq2": "Sa remplaçante reçoit une Instabilité.",
-    "inn1": "L'Instabilité retourne dans la pile.", "inn2": "Ou : la première carte d'une pioche.",
+ {"anchor": "Acquérir", "svg": imp_acq({"marche": "Marché", "prend": "vous prenez", "main": "Main",
+    "l1": "La carte arrive en main avec son Instabilité.", "l2": "Sa remplaçante reçoit une Instabilité.",
+    "alt": "Acquérir : la carte du Marché arrive dans votre main avec la carte Instabilités glissée dessous, et la carte qui la remplace en reçoit une nouvelle."}),
+  "cap": "En rouge : la carte Instabilités glissée sous la carte. Vous gagnez aussi les ressources posées sur la carte. La carte qui en remplace une Acquise reçoit une Instabilité, sauf si c'est une Région."},
+ {"anchor": "Innover", "svg": imp_inn({"marche": "Marché", "prend": "vous prenez", "main": "Main", "pile": "pile Instabilités",
+    "l1": "L'Instabilité retourne dans la pile.", "l2": "Ou : la première carte d'une pioche.",
     "note": "Avec Innover, les effets « lorsque vous Acquérez » ne se déclenchent pas.",
-    "alt": "Acquérir : la carte du Marché arrive dans votre main avec la carte Instabilités glissée dessous, et la carte qui la remplace en reçoit une nouvelle. Innover : la carte arrive dans votre main seule, l'Instabilité retourne dans la pile. Vous pouvez aussi prendre la première carte d'une pioche."}),
-  "cap": "En rouge : la carte Instabilités glissée sous la carte. Dans les deux cas, vous gagnez les ressources posées sur la carte. La carte qui en remplace une Acquise reçoit une Instabilité, sauf si c'est une Région."},
+    "alt": "Innover : la carte arrive dans votre main seule, l'Instabilité retourne dans la pile. Vous pouvez aussi prendre la première carte d'une pioche."}),
+  "cap": "En rouge : la carte Instabilités, qui reste hors de votre main. Vous gagnez les ressources posées sur la carte du Marché."},
  {"anchor": "Faire une Action, jouer une carte", "inter": "zones", "textes": {
     "marche": "<b>Marché</b> : les cartes à prendre. Du Marché à la main : Acquérir ou Innover.",
     "main": "<b>Main</b> : vos cartes. Elles arrivent du Marché (Acquérir ou Innover) et du deck (Piocher). Elles partent vers la défausse (jouer ou défausser), la zone de jeu (jouer une carte permanente), sous une carte en jeu (Réserver) ou vers l'Histoire (Archiver).",
@@ -464,20 +474,25 @@ FIGS["imperium"]["fr"] += [
         "reserver": "Réserver", "archiver": "Archiver", "abandon": "Abandonner (une Région) : elle part dans la défausse"},
     "note": "Au score, vos cartes comptent partout, Réservées et Histoire comprises.",
     "alt": "Où vont vos cartes. Du Marché à la main : Acquérir ou Innover. Du deck à la main : Piocher. De la main à la défausse : jouer ou défausser. De la défausse au deck : mélanger. De la main à la zone de jeu : jouer une carte permanente. Retour en main : Rappeler. De la main à une carte en jeu : Réserver. Vers l'Histoire, sous votre carte Puissance : Archiver. De la zone de jeu à la défausse : Abandonner une Région."}),
-  "cap": "Seules les Régions peuvent être Abandonnées ou Rappelées. Une carte Réservée ou archivée dans votre Histoire n'est plus en jeu, mais ses points comptent."},
- {"anchor": "Le Décompte", "svg": imp_fin({"dec": "Décompte", "decs": [("Déclenché", "en cours de manche"), ("Finir la manche", "Solstice compris"), ("Une manche de plus", "entière, avec Solstice"), ("On compte", "plus de points gagne")],
-    "eff": "Effondrement", "effs": [("Pile Instabilités vide", "à l'instant même"), ("Arrêt immédiat", "l'action en cours s'arrête"), ("On compte", "le moins d'Instabilités gagne")],
+  "cap": "Seules les Régions peuvent être Abandonnées ou Rappelées. Une carte Réservée ou archivée dans votre Histoire n'est plus en jeu, mais ses points comptent. Pas d'inquiétude si certains mots sont nouveaux : Acquérir et Innover sont expliqués au chapitre 4, Abandonner, Rappeler, Réserver et l'Histoire au chapitre 5."},
+ {"anchor": "Le Décompte", "svg": imp_dec({"decs": [("Déclenché", "en cours de manche"), ("Finir la manche", "Solstice compris"), ("Une manche de plus", "entière, avec Solstice"), ("On compte", "plus de points gagne")],
+    "alt": "Décompte : une fois déclenché, on finit la manche, Solstice compris, on joue une manche entière de plus, puis on compte. Le plus de points gagne."}),
+  "cap": "Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné sur sa face B, ou par un effet."},
+ {"anchor": "L'Effondrement", "svg": imp_eff({"effs": [("Pile Instabilités vide", "à l'instant même"), ("Arrêt immédiat", "l'action en cours s'arrête"), ("On compte", "le moins d'Instabilités gagne")],
     "note": "L'Effondrement l'emporte, même si un Décompte est déjà lancé.",
-    "alt": "Deux fins. Décompte : une fois déclenché, on finit la manche, Solstice compris, on joue une manche entière de plus, puis on compte. Le plus de points gagne. Effondrement : dès que la pile Instabilités est vide, la partie s'arrête, l'action en cours est interrompue, et le joueur qui a le moins d'Instabilités gagne."}),
-  "cap": "Le Décompte se déclenche quand la pioche Principale est vide, quand un joueur Développe sa dernière carte, quand le Roi des rois est retourné sur sa face B, ou par un effet. Égalité à l'Effondrement : on départage aux points du Décompte."},
+    "alt": "Effondrement : dès que la pile Instabilités est vide, la partie s'arrête, l'action en cours est interrompue, et le joueur qui a le moins d'Instabilités gagne."}),
+  "cap": "En cas d'égalité, on départage aux points du Décompte."},
 ]
 FIGS["imperium"]["en"] += [
- {"anchor": "Acquire", "svg": imp_marche({"acq": "Acquire", "inn": "Break through", "marche": "Market", "prend": "you take", "main": "Hand", "pile": "Unrest pile",
-    "acq1": "The card comes to your hand with its Unrest.", "acq2": "Its replacement gets a new Unrest.",
-    "inn1": "The Unrest goes back to the pile.", "inn2": "Or: the top card of a deck.",
+ {"anchor": "Acquire", "svg": imp_acq({"marche": "Market", "prend": "you take", "main": "Hand",
+    "l1": "The card comes to your hand with its Unrest.", "l2": "Its replacement gets a new Unrest.",
+    "alt": "Acquire: the Market card comes to your hand with the Unrest card tucked under it, and the card replacing it gets a new one."}),
+  "cap": "In red: the Unrest card tucked under the card. You also gain the resources placed on the card. The card replacing an Acquired one gets an Unrest, unless it is a Region."},
+ {"anchor": "Break through", "svg": imp_inn({"marche": "Market", "prend": "you take", "main": "Hand", "pile": "Unrest pile",
+    "l1": "The Unrest goes back to the pile.", "l2": "Or: the top card of a deck.",
     "note": "When you Break through, “when you Acquire” effects do not trigger.",
-    "alt": "Acquire: the Market card comes to your hand with the Unrest card tucked under it, and the card replacing it gets a new one. Break through: the card comes to your hand alone, the Unrest goes back to the pile. You may also take the top card of a deck."}),
-  "cap": "In red: the Unrest card tucked under the card. Either way, you gain the resources placed on the card. The card replacing an Acquired one gets an Unrest, unless it is a Region."},
+    "alt": "Break through: the card comes to your hand alone, the Unrest goes back to the pile. You may also take the top card of a deck."}),
+  "cap": "In red: the Unrest card, which stays out of your hand. You gain the resources placed on the Market card."},
  {"anchor": "Take an Action, play a card", "inter": "zones", "textes": {
     "marche": "<b>Market</b>: cards to take. From the Market to your hand: Acquire or Break through.",
     "main": "<b>Hand</b>: your cards. They come from the Market (Acquire or Break through) and from the deck (Draw). They leave for the discard pile (play or discard), the play area (play a permanent card), under a card in play (Garrison) or into your History.",
@@ -492,12 +507,14 @@ FIGS["imperium"]["en"] += [
         "reserver": "Garrison", "archiver": "To History", "abandon": "Abandon (a Region): it goes to the discard pile"},
     "note": "At scoring, your cards count wherever they are, Garrisoned and History included.",
     "alt": "Where your cards go. From the Market to your hand: Acquire or Break through. From the deck to your hand: Draw. From your hand to the discard pile: play or discard. From the discard pile to the deck: shuffle. From your hand to the play area: play a permanent card. Back to your hand: Recall. From your hand under a card in play: Garrison. Into your History, under your Power card. From the play area to the discard pile: Abandon a Region."}),
-  "cap": "Only Regions can be Abandoned or Recalled. A card Garrisoned or put into your History is no longer in play, but its points count."},
- {"anchor": "The Countdown", "svg": imp_fin({"dec": "Countdown", "decs": [("Triggered", "mid-round"), ("Finish the round", "Solstice included"), ("One more round", "full, with Solstice"), ("Count", "most points wins")],
-    "eff": "Collapse", "effs": [("Unrest pile empty", "at that very moment"), ("Immediate stop", "the Action in progress ends"), ("Count", "fewest Unrest wins")],
+  "cap": "Only Regions can be Abandoned or Recalled. A card Garrisoned or put into your History is no longer in play, but its points count. Don't worry if some words are new: Acquire and Break through are explained in chapter 4, Abandon, Recall, Garrison and History in chapter 5."},
+ {"anchor": "The Countdown", "svg": imp_dec({"decs": [("Triggered", "mid-round"), ("Finish the round", "Solstice included"), ("One more round", "full, with Solstice"), ("Count", "most points wins")],
+    "alt": "Countdown: once triggered, finish the round, Solstice included, play one more full round, then count, most points wins."}),
+  "cap": "The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped to side B, or by an effect."},
+ {"anchor": "The Collapse", "svg": imp_eff({"effs": [("Unrest pile empty", "at that very moment"), ("Immediate stop", "the Action in progress ends"), ("Count", "fewest Unrest wins")],
     "note": "Collapse wins out, even if a Countdown is already under way.",
-    "alt": "Two endings. Countdown: once triggered, finish the round, Solstice included, play one more full round, then count, most points wins. Collapse: as soon as the Unrest pile is empty, the game stops, the Action in progress is interrupted, and the player with the fewest Unrest wins."}),
-  "cap": "The Countdown is triggered when the Main deck is empty, when a player Develops their last card, when King of Kings is flipped to side B, or by an effect. Tie at Collapse: break it with Countdown points."},
+    "alt": "Collapse: as soon as the Unrest pile is empty, the game stops, the Action in progress is interrupted, and the player with the fewest Unrest wins."}),
+  "cap": "In case of a tie, Countdown points break it."},
 ]
 FIGS["puerto-rico"]["fr"] += [
   {"anchor": "carrieres", "svg": pr_carrieres({"titre": "Vous avez 3 Carrières occupées. Combien comptent ?",
@@ -549,7 +566,7 @@ def css(v):
 
 
 # tutoriels aux schémas numérotés (« voir schéma n » dans les points de règle) ; "n" d'un schéma = son rang dans l'étape, 1 par défaut
-NUM = {"mage-knight"}
+NUM = {"mage-knight", "imperium"}
 SN = {"fr": "Schéma", "en": "Diagram"}
 
 
@@ -572,6 +589,9 @@ def figure(f, num=""):
 
 def bloc(dossier, lang):
     figs = [{"a": f["anchor"], "h": figure(f, f'<p class="sn">{SN[lang]} {f.get("n", 1)}</p>' if dossier in NUM else "")} for f in FIGS[dossier][lang]]
+    # une pointe de flèche par schéma : celle d'un schéma masqué (Imperium garde toutes ses étapes dans la page) ne se dessine pas
+    for i, x in enumerate(figs):
+        x["h"] = x["h"].replace('id="s-fl"', f'id="s-fl{i}"').replace("url(#s-fl)", f"url(#s-fl{i})")
     js = ("(function(){var F=" + json.dumps(figs, ensure_ascii=False) + ",OU=" + OU[dossier] + ";"
           "function place(){F.forEach(function(f,i){var e=OU(f.a);if(!e)return;var n=e.nextElementSibling;"
           "if(n&&n.dataset&&n.dataset.fig==String(i))return;var d=document.createElement('div');d.innerHTML=f.h;var fig=d.firstChild;"

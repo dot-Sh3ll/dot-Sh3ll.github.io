@@ -630,6 +630,9 @@ IMP=(()=>{
  const U=()=>PARC.ui,F={};
  CH.forEach(c=>{const p=c.html.split(/<!--f:([^>]*?)-->/);F[c.id]={_:{h:p[0]}};for(let i=1;i<p.length;i+=2){const [n,l]=p[i].split('|');F[c.id][n]={h:p[i+1],l}}});
  /* assemble des fragments : les puces consécutives d'une même liste sont regroupées, avec le bon numéro de départ */
+ /* « voir schéma n » : lien vers le n-ième schéma de l'étape (numéroté par outils/site/schemas.py) */
+ const vs=t=>t.replace(/(\(?)((?:voir|see) (?:schéma|diagram) (\d))(\)?[\u00a0 ]?[.,:!]?)/g,(m,a,x,n,z)=>`<span class="vs-l">${a}<button type="button" class="vsb" data-s="${n}">${x}</button>${z}</span>`);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vsb'),s=b&&b.closest('section.ch'),f=s&&s.querySelectorAll('figure.lrmp-fig')[b.dataset.s-1];if(f)f.scrollIntoView({behavior:'smooth',block:'start'})});
  const frags=l=>{let h='',grp=null;const flush=()=>{if(grp){h+=grp.t==='ul'?`<ul>${grp.h}</ul>`:`<ol start="${grp.n}">${grp.h}</ol>`;grp=null}};
   (l||[]).forEach(([c,...ns])=>ns.forEach(n=>{const f=F[c][n];if(!f)return;if(f.l){const t=f.l==='ul'?'ul':'ol',num=+f.l.slice(2)||1,body=f.h.replace(/<\/?(ul|ol)>/g,'');
     if(grp&&grp.t===t&&grp.c===c)grp.h+=body;else{flush();grp={t,c,n:num,h:body}}}else{flush();h+=f.h}}));flush();return h};
@@ -700,7 +703,7 @@ const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.do
    const eb=s.hp?s.part:P.etape.replace('{c}',PARC.blocs.indexOf(s.part)+1).replace('{nc}',NB).replace('{p}',s.part).replace('{e}',ip+1).replace('{ne}',steps.filter(x=>x.part===s.part).length);
    let h=`<div class="eyebrow">${eb}</div><h1>${s.t}</h1>${s.posT?`<p class="pos"><b>${P.pos}</b> ${s.posT}</p>`:''}<p class="lead">${s.lead}</p>${s.hp===1?`<p class="hpnote">${P.hpNote}</p>`:''}${encarts(s,i)}<div class="retourbox"></div>`;
    if(RP.length)h+=`<div class="rappel"><p class="rappel-t">${P.rappelT}</p><p class="rappel-p">${P.rappelP}</p>${qHtml(RP,s.id,'n')}</div>`;
-   h+=`<div class="frags">${s.html}</div>${brH(s.pieges||[])}`;
+   h+=`<div class="frags">${vs(s.html)}</div>${brH(s.pieges||[])}`;
    if(s.ref)h+=`<details class="plus"><summary>${P.ref}</summary>${s.ref}</details>`;
    if(s.lab)h+=s.lab==='ps'?`<div class="lab">${PARC.ps.h?`<p class="hint">${PARC.ps.h}</p>`:''}<div id="guided"></div></div>`:`<div class="labhost" data-lab="${s.lab}"></div>`;
    if(s.qs.length)h+=`<div class="quiz"><h2>${s.qs.some(x=>x.sit)?P.sit:P.verif}</h2>${qHtml(s.qs,s.id,'q')}</div>`;

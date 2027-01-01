@@ -58,7 +58,7 @@ function carte(s) {
   return {t: t, m: m};
 }
 /* « (voir schéma n) » / « (see diagram n) » : un renvoi au dessin de l'étape, ni cherché ni montré dans les résultats */
-function sansRenvoi(s) { return s.replace(/[ \u00a0]?\((?:voir sch[eé]ma|see diagram) \d+\)|, (?:voir sch[eé]ma|see diagram) \d+(?=\))/gi, ''); }
+function sansRenvoi(s) { return s.replace(/[ \u00a0]?<span class="vs-l">\(<button[^>]*>[^<]*<\/button>\)([^<]*)<\/span>/g, '$1').replace(/[ \u00a0]?\((?:voir sch[eé]ma|see diagram) \d+\)|, (?:voir sch[eé]ma|see diagram) \d+(?=\))/gi, ''); }
 function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
 function mots(q) {
   var w = simple(q).split(/[^a-z0-9]+/).filter(function (x) { return x.length > 1; });
