@@ -999,7 +999,7 @@ footer a{color:var(--gold)}
   function W(k){ return (WORDS[lang]||WORDS.en)[k] }
   /* --- dates, badges et tri « à la une » --- */
   function fmt(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString(W("locale"),{day:"numeric",month:"short",year:"numeric"}) }catch(e){ return d } }
-  var BETA={sp:1};
+  var BETA={};
   function decorate(){
     document.querySelectorAll("[data-created]").forEach(function(el){
       /* badge seulement sur ce qui a été ajouté ou mis à jour en dernier sur le site (même date), sinon tout paraît neuf (demande de Paul, 01/12/2026) */

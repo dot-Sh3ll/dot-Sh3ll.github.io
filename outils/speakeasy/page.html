@@ -219,7 +219,7 @@ body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;b
 </head>
 <body>
 <header class="apphead"><div class="in">
-  <p class="title">{{nom_jeu}} <span class="beta">{{beta}}</span></p>
+  <p class="title">{{nom_jeu}}</p>
   <div class="lrmp-onglets" role="tablist" aria-label="{{sections}}">
     <button type="button" role="tab" data-tab="learn" aria-selected="true">{{apprendre}}</button>
     <button type="button" role="tab" data-tab="aide" aria-selected="false">{{aide_memoire}}</button>
@@ -230,7 +230,6 @@ body.livre :is(.q,.rappel,.lab) :is(.q,.rappel,.lab){padding:0;background:none;b
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="{{sommaire}}">
     <p class="brand">{{apprendre_les_regles}}<small>{{source}}</small></p>
-    <p class="betanote">{{beta_note}}</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
