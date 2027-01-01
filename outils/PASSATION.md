@@ -1,5 +1,7 @@
 # Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 31/12/2026)
 
+> **01/01/2027, soir, Speakeasy** : reprise, mini-quiz, 27 rappels, « Expliquer le jeu » (12 écrans) et « Hors parcours » (4 étapes) sont en ligne, FR et EN, **poussés avant relecture de Paul**. Attendus de Paul : ses corrections, la durée d'« Expliquer le jeu » (`ex_duree`), les photos du **livret solo** (absent des documents reçus, rien à construire sans lui, plan à lui soumettre ensuite), la page Ludum. Ensuite : repasse des numéros de schémas dans les six autres tutoriels, fiche A5 à rediscuter.
+
 **État au 01/01/2027 : Speakeasy validé par Paul, bêta retirée (les 8 chapitres et l'épreuve finale, FR et EN). Suite : reprise, mini-quiz, rappels, « Expliquer le jeu », hors parcours, d'après le plan validé (détail, sources et points à confirmer : fin de `CLAUDE.md`). Accueil à jour (« Quoi de neuf » du 31/12, Speakeasy retiré d'« À venir »). Paul attend toujours Too Many Bones et Andromeda's Edge, ne pas les lui réclamer : à réception d'un livret, le lire en entier et donner d'abord un avis.**
 
 **À faire une fois Speakeasy entièrement terminé (demande de Paul, 31/12/2026)** : repasse sur tous les chapitres des autres tutoriels (Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island, Brass Birmingham) pour numéroter les schémas et les citer dans les points de règle, « (voir schéma n) », comme dans Speakeasy (`U.sch`, `vs()` de `outils/speakeasy/page.html`).

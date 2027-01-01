@@ -262,13 +262,13 @@ lrmpExpliquer(document.getElementById('ex-boite'),EXPL);</script>
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const U=PARC.ui,TB=PARC.tb;
-const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e)));
+const CH=PARC.e.map(e=>Object.assign({part:PARC.blocs[e.b],posT:e.pos==null?'':PARC.pos[e.pos]},e)).concat((PARC.hp||[]).map(e=>Object.assign({b:-1,hp:1,part:PARC.ui.hpT,posT:''},e))).concat((PARC.hors||[]).map(e=>Object.assign({b:-2,hp:2,part:PARC.ui.horsT,posT:''},e)));
 const ST=Object.assign({done:{},cur:CH[0].id,q:{},fin:{},rate:{},connu:{}},LS.get('sp-tuto',{}));
 /* 31/12/2026 : la fin de l'ACTE montré était enregistrée sous un mauvais nom, on la recopie */
 if(ST.fin['tour-montre'])ST.fin['acte-montre']=ST.done['acte-montre']=1;
 ['done','q','fin','rate','connu'].forEach(k=>ST[k]=ST[k]||{});if(!CH.some(c=>c.id===ST.cur))ST.cur=CH[0].id;
 /* la reprise n'est jamais rouverte au chargement : on reprend à la première étape non terminée (sauvegarde inchangée avant la première navigation) */
-let CUR0=ST.cur;if((CH.find(c=>c.id===CUR0)||{}).hp)CUR0=(CH.find(c=>!c.hp&&!ST.done[c.id])||CH[0]).id;
+let CUR0=ST.cur;if((CH.find(c=>c.id===CUR0)||{}).hp===1)CUR0=(CH.find(c=>!c.hp&&!ST.done[c.id])||CH[0]).id;
 const saveST=()=>LS.set('sp-tuto',ST);
 const NP=CH.filter(c=>!c.hp).length,NBC=PARC.blocs.length+(PARC.venir||[]).length;
 const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -575,27 +575,28 @@ function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.sc?scene(x.sc):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
 const OUV=new Set(),FERM=new Set();let DEPC;
-let HPO=false;
-function toc(){let h=!CH.some(c=>c.hp)?'':`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
+let HPO=false,HORSO=false;
+function toc(){let h=!CH.some(c=>c.hp===1)?'':`<li class="part"><button type="button" data-hpo aria-expanded="${HPO}"><span>${U.hpT}</span><span class="pn"></span></button></li>`;if(HPO)CH.filter(c=>c.hp===1).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`});if(DEPC===undefined){const f=CH.find(c=>!c.hp&&!ST.done[c.id]),cc=CH.find(c=>!c.hp&&c.id===ST.cur);DEPC=(f||cc||CH[0]).b;if(cc)OUV.add(cc.b)}
  PARC.blocs.forEach((part,k)=>{const l=CH.filter(c=>c.b===k),dn=l.filter(c=>ST.done[c.id]).length,o=(k===DEPC&&!FERM.has(k))||OUV.has(k);
   h+=`<li class="part"><button type="button" data-part="${k}" aria-expanded="${o}"><span>${k+1}. ${part}</span><span class="pn${dn===l.length?' ok':''}">${dn===l.length?'✓':dn+'/'+l.length}</span></button></li>`;
   if(o)l.forEach((c,j)=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">${j+1}</span><span>${c.t}</span>${ST.done[c.id]?`<span class="tick" aria-label="${U.termine}">✓</span>`:''}</a></li>`})});
  (PARC.venir||[]).forEach((part,k)=>{h+=`<li class="part"><span class="venir"><span>${PARC.blocs.length+k+1}. ${part}</span><span class="pn">${U.bientot}</span></span></li>`});
- $('#toclist').innerHTML=h;
+ if((PARC.hors||[]).length){h+=`<li class="part"><button type="button" data-hors aria-expanded="${HORSO}"><span>${U.horsT}</span><span class="pn"></span></button></li>`;if(HORSO)CH.filter(c=>c.hp===2).forEach(c=>{h+=`<li><a href="#${c.id}" data-id="${c.id}" class="${ST.cur===c.id?'on':''}"><span class="n">•</span><span>${c.t}</span></a></li>`})}
+ $('#toclist').innerHTML=h;const hz=$('#toclist [data-hors]');if(hz)hz.onclick=()=>{HORSO=!HORSO;toc()};
  const ho=$('#toclist [data-hpo]');if(ho)ho.onclick=()=>{HPO=!HPO;toc()};
  $$('#toclist [data-part]').forEach(b=>b.onclick=()=>{const k=+b.dataset.part;if(b.getAttribute('aria-expanded')==='true'){OUV.delete(k);FERM.add(k)}else{FERM.delete(k);OUV.add(k)}toc()});
  $$('#toclist a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id,true);$('#toc').classList.remove('open');$('#tocbtn').setAttribute('aria-expanded','false');$('#tocbtn').textContent=U.sommaireOn})}
-function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
+function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
  $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace(/\{s\}/g,ch>1||(ch===0&&document.documentElement.lang.slice(0,2)==='en')?'s':'').replace('{t}',NBC);
  const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(ch,NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
 /* « voir schéma n » : lien vers le n-ième dessin de l'étape ; les dessins sont numérotés après l'affichage */
 const vs=t=>t.replace(/(\(?)((?:voir|see) (?:schéma|diagram) (\d))(\)?[\u00a0 ]?[.,:!]?)/g,(m,a,x,n,z)=>`<span class="vs-l">${a}<button type="button" class="vs" data-s="${n}">${x}</button>${z}</span>`);
-function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
+function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>(x.hp||0)===(c.hp||0)),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp===1)HPO=true;if(c.hp===2)HORSO=true;
  if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
  const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
- let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${vs(c.l)}</p>`;
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp===2?U.horsT:c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${vs(c.l)}</p>`;
  if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
- if(c.id===CH[0].id&&CH.some(x=>x.hp))h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
+ if(c.id===CH[0].id&&CH.some(x=>x.hp===1))h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp===1).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
  if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${U.retT}</p><p class="rappel-p">${U.retP} <button type="button" data-passer>${U.retPasser}</button></p>${qBlock({id:'_rv',q:RV.list})}</div>`}
@@ -620,7 +621,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 /* une étape est terminée quand ses questions ont reçu leur bonne réponse, ou son exercice est allé au bout ; une étape sans question ni exercice se termine à la lecture */
 function check(c){const all=(c.q||[]).map((_,i)=>`${c.id}:q${i}`),ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length;
- if(!ST.done[c.id]&&(c.lab?ST.fin[c.id]:ok===all.length)){ST.done[c.id]=1;saveST();toc();progress()}
+ if(!c.hp&&!ST.done[c.id]&&(c.lab?ST.fin[c.id]:ok===all.length)){ST.done[c.id]=1;saveST();toc();progress()}
  const z=$('#donebox');if(z)z.innerHTML=ST.done[c.id]&&(c.lab||all.length)?`<div class="done-banner">${U.fait}</div>`:''}
 $('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o);$('#tocbtn').textContent=o?U.sommaireOff:U.sommaireOn};
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CH.some(c=>c.id===id)&&id!==ST.cur){tab('learn');show(id,true)}});
