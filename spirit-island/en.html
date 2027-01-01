@@ -121,6 +121,7 @@ details.plus{margin:16px 0;border:1px solid var(--line);border-radius:8px;paddin
 details.plus>summary{cursor:pointer;font-weight:600;color:var(--muted)}details.plus>ul{margin:10px 0 6px}
 .fig{margin:14px 0 6px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:var(--body)}
+.sn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;line-height:1.2;margin:0 0 8px}.vs-l{white-space:nowrap}.vsb{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.vsb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}section.ch>figure.fig{scroll-margin-top:190px}.fig>.fiche{border:0;padding:0;margin:0;background:none}.fig>.cjs{margin-bottom:4px}.fig>.leg{margin:6px 0 0!important}.cj-n.lg{font-size:15px!important}
 .leg{font-size:13.5px;color:var(--muted);margin:0 0 10px}
 .rappel{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;background:var(--surface)}.rappel-t{margin:0;font-weight:700}.rappel-p{margin:2px 0 8px;font-size:13.5px;color:var(--muted)}.rap-rev{margin-top:8px}.defi-b{display:flex;flex-wrap:wrap;gap:6px}.defi-b button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
 .defi{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.defi span{flex:1 1 260px}
@@ -585,7 +586,7 @@ blocs:["The frame","Your first turn","The Invaders","Blight and Presence","Actin
 venir:[],
 pos:["Before the game","Spirit phase · Growth","Spirit phase · Energy and cards","Spirit phase · Play cards","Fast and Slow Power phases","A whole turn","Invader phase","Invader phase · Explore","Invader phase · Build","Invader phase · Ravage","Whenever a Blight is added","Power phases · Resolving a Power","Whenever you generate Fear","Invader phase · Fear","Spirit phase","Time Passes"],
 ui:{
- retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Go back to “{t}”",
+ sch:"Diagram {n}",retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you have already read. Recalling a rule from memory fixes it better than rereading it, and at the table nobody will show you the text.",rapRev:"Go back to “{t}”",
 pos:"Where in the turn",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
  chantier:"",versAide:"Open the reference sheet",
@@ -638,19 +639,19 @@ e:[
   o:["You win at once: at level 2, no Town and no City is enough.","Play goes on: every Invader has to leave the island.","You win at the end of the turn, if no Town is built before then."],
   w:"You win the moment the condition of the current Terror Level is met. At level 2, Explorers no longer count."}]},
 {id:"ile",b:0,pos:0,t:"The island: lands, terrains, coast",l:"Each player brings a piece of the island: a board. Here is board A, the one you will see throughout this tutorial.",
- r:["Each board has <b>eight numbered lands</b>, two of each terrain: Jungle, Mountain, Sands, Wetland. Terrain matters a lot: it says where the Invaders will act.",
+ r:["Each board has <b>eight numbered lands</b> (see diagram 1), two of each terrain: Jungle, Mountain, Sands, Wetland. Terrain matters a lot: it says where the Invaders will act.",
     "Two lands are <b>adjacent</b> when they touch, even at a corner, even across two boards when you play with others.",
-    "A land that touches the Ocean is <b>Coastal</b>, the others are Inland. The Ocean is not a land: nothing is ever placed there.",
-    "Each land shows the pieces it starts with. These can be Invaders (Explorer, Town, City), Dahan, the people of the island, and Blight. You will see what Blight is a little later."],fig:"ile"},
+    "A land that touches the Ocean is <b>Coastal</b>, the others are Inland (see diagram 1). The Ocean is not a land: nothing is ever placed there.",
+    "Each land shows the pieces it starts with (see diagram 1). These can be Invaders (Explorer, Town, City), Dahan, the people of the island, and Blight. You will see what Blight is a little later."],fig:"ile"},
 {id:"esprit",b:0,pos:0,t:"Your Spirit: its panel and its four cards",l:"Each Spirit has its cardboard panel and four Power cards. In this tutorial, you play River Surges in Sunlight.",
- r:["The top part of <b>your Spirit panel</b> shows the three options you will have in your Growth phase. Below come two Presence tracks (Energy per turn, Card Plays), your innate Power and your special rule. No need to worry: each of these parts gets its own step in the next chapter.",
+ r:["The top part of <b>your Spirit panel</b> shows the three options you will have in your Growth phase. Below come two Presence tracks (Energy per turn, Card Plays), your innate Power and your special rule (see diagram 1). No need to worry: each of these parts gets its own step in the next chapter.",
     "Your <b>four unique Power cards</b> are your starting hand. You will learn to read them in the next chapter.",
     "A <b>Presence token</b> marks a land you occupy. The back of your Spirit panel says where you place them at the start of the game: for this Spirit, one Presence in the highest-numbered Wetland of its island board.",
-    "The rest of your Presence tokens go on the two tracks, one per space, except the leftmost space of each. You will soon see why: every Presence that leaves a track uncovers a higher number."],fig:"plateau"},
+    "The rest of your Presence tokens go on the two tracks, one per space, except the leftmost space of each (see diagram 1). You will soon see why: every Presence that leaves a track uncovers a higher number."],fig:"plateau"},
 {id:"tour-montre",b:1,pos:5,t:"A full turn shown",l:"A turn has five phases, always in this order: Spirit phase, Fast Powers, Invader phase, Slow Powers, and finally Time Passes (the last phase). Before going into details, watch one whole turn unfold. Don't try to remember everything: each moment gets its own step afterwards.",lab:"tm"},
 {id:"croissance",b:1,pos:1,t:"Growth",l:"Every turn starts with Growth: your Spirit spreads across the island, or regains its strength.",
- r:["Your panel says how many Growth options to choose: the River chooses <b>one</b> of three (some Spirits choose more). Do <b>everything</b> the chosen option shows, in the order you like.",
-    "<b>Add a Presence</b>: take it from the track you choose, always the leftmost one still covered, and place it within the range shown, counted from a land with your Presence.",
+ r:["Your panel says how many Growth options to choose: the River chooses <b>one</b> of three (see diagram 1). Some Spirits choose more. Do <b>everything</b> the chosen option shows, in the order you like.",
+    "<b>Add a Presence</b>: take it from the track you choose, always the leftmost one still covered (see diagram 1), and place it within the range shown, counted from a land with your Presence.",
     "<b>Reclaim Cards</b>: take every card of your discard pile back into your hand.",
     "<b>Gain a Power Card</b>: a new card joins your hand. How to choose it? That is for a later chapter."],fig:"plateau",
  p:[["Reading the number above the arrow as a number of Presence to add","The number above the arrow of “Add a Presence” is a range: how far from your Presence the new one may go."]],
@@ -666,9 +667,9 @@ e:[
  q:[{q:"Your Energy track shows 1, 2, 2 uncovered, and you kept 1 Energy from last turn. You want to play two cards that cost 2 each. Can you?",
   o:["No: you gain 2, the highest number, which makes 3 Energy.","Yes: you gain 1 + 2 + 2 = 5, which makes 6 Energy.","Yes: Slow cards are paid for later, in their own phase."],
   w:"You gain only the highest uncovered number, 2. With the 1 you kept, that makes 3: one card at 2, not both."}]},
-{id:"carte",b:1,pos:3,t:"Reading a Power card",l:"Everything a Power does is printed on its card. Here are your four cards, and your innate Power: take a moment to look at them.",
- r:["Each card gives its <b>cost</b> in Energy, its <b>speed</b> (Fast or Slow, the next step covers it), its <b>range</b> and its <b>target</b>.",
-    "Each card also carries <b>elements</b>, the small coloured icons. They are yours as soon as you play the card, and until the end of the turn, when Time Passes.",
+{id:"carte",b:1,pos:3,t:"Reading a Power card",l:"Everything a Power does is printed on its card. Here are your four cards: take a moment to look at them.",
+ r:["Each card gives its <b>cost</b> in Energy, its <b>speed</b> (Fast or Slow, the next step covers it), its <b>range</b> and its <b>target</b> (see diagram 1).",
+    "Each card also carries <b>elements</b>, the small coloured icons (see diagram 1). They are yours as soon as you play the card, and until the end of the turn, when Time Passes.",
     "Elements are never spent: they are counted. With enough elements, your <b>innate Power</b> triggers, at no Energy cost and without counting as a card played."],fig:"main",
  q:[{q:"Slow phase. Earlier this turn you played and resolved Flash Floods (🟡 🔵), and you played River's Bounty (🟡 🔵 🔴). Massive Flooding asks for 🟡 🔵🔵. Can you use it?",
   o:["Yes: the elements of both cards last until Time Passes.","No: Flash Floods has resolved, its elements are gone.","No: the first Power to use an element spends it."],
@@ -683,16 +684,16 @@ e:[
   w:"The target is chosen when the Power resolves, so any land in range will do. But a Fast Power is used in the Fast phase, or not at all."}]},
 {id:"premier-tour",b:1,pos:5,t:"Over to you: your first turn",l:"Nothing new here: it is the turn after the one you watched, and this time, you decide. Five situations: can you make the right decisions?",lab:"ps"},
 {id:"trois-cartes",b:2,pos:6,t:"Three cards that slide",l:"Good news: the Invaders decide nothing. Three cards say where they will act, and you can read them in advance to plan your answer.",
- r:["The Invader board has three spaces: <b>Ravage, Build, Explore</b>. Each one acts only in the lands of the terrain shown on its card. At the start of the game, some spaces are still empty: no card, no action.",
+ r:["The Invader board has three spaces: <b>Ravage, Build, Explore</b> (see diagram 1). Each one acts only in the lands of the terrain shown on its card. At the start of the game, some spaces are still empty: no card, no action.",
     "Every Invader phase resolves them in that order. For Explore, a new card is turned up from the Invader deck.",
-    "Then the cards <b>slide left</b>: the Explore card goes to Build, the Build card to Ravage, and the Ravage card to the discard pile. What was just Explored will be Built next turn, then Ravaged the turn after."],
- ref:["Before these three actions, the Invader phase has two earlier parts, Blighted Island and Fear: don't worry about them yet, later chapters cover them.","Later in the deck, some cards show two terrains (the action hits the lands of both) or the Coastal lands."],
+    "Then the cards <b>slide left</b>: the Explore card goes to Build, the Build card to Ravage, and the Ravage card to the discard pile (see diagram 1). What was just Explored will be Built next turn, then Ravaged the turn after."],
+ ref:["Before these three actions, the Invader phase has two earlier parts, Blighted Island and Fear: don't worry about them yet, later chapters cover them.","Later in the deck, some cards show two terrains (the action hits the lands of both) or the Coastal lands."],fig:"inv",figL:"An example in mid-game: all three spaces have their card.",
  q:[{inv:{rav:'j',con:'w',exp:'s'},q:"Here is the Invader board during this turn: Ravage in the Jungles, Build in the Wetlands, and the card turned up to Explore is Sands. Where will the Invaders Ravage next turn?",
   o:["In the Wetlands: the Build card slides to the Ravage space.","In the Jungles again: the Ravage card stays put.","In the Sands: the newest card acts first."],
   w:"The cards slide left at the end of the phase: what was Built this turn is Ravaged next turn, what was Explored is Built."}]},
 {id:"explorer",b:2,pos:7,t:"Explore",l:"And this is how the Invaders spread over the island, from the coast and from their settlements.",
  r:["Turn up the top card of the Invader deck. In every land of that terrain that meets the condition (next rule), add <b>1 Explorer</b>, taken from the supply.",
-    "The condition: the land <b>holds</b> a Town or a City, or it is <b>adjacent</b> to a land that holds one, or else to the Ocean. One reason is enough.",
+    "The condition: the land <b>holds</b> a Town or a City, or it is <b>adjacent</b> to a land that holds one, or else to the Ocean (see diagram 1). One reason is enough.",
     "Never more than 1 Explorer per land, even if several reasons add up. And an Explorer does not draw another one."],fig:"depart",figL:"Board A at the start of the game.",
  q:[{ile:{L:{2:{c:1,d:1},3:{d:2},4:{b:1,x:1},5:{p:1},6:{d:1},7:{d:2,x:1},8:{t:1}},hl:[3,8]},q:"Board A at the start of the game. The Explore card is Jungle: lands 3 and 8. Where does an Explorer arrive?",
   o:["In both: land 3 is Coastal, land 8 holds a Town.","In land 8 only: Explorers set out from a Town or a City.","In land 3 only: a land that already holds a Town is not Explored."],
@@ -748,7 +749,7 @@ e:[
   w:"With the printed space, the game is lost the moment no Blight is left on it."}]},
 {id:"desolation-seule",b:3,pos:10,t:"Over to you: a Blighted land",l:"Nothing new: one Ravage on board A, and its consequences. Four situations: can you make the right decisions?",lab:"c4"},
 {id:"degats",b:4,pos:11,t:"Damage, Destroy, Remove, Replace",l:"You now know what the Invaders do. Your turn to act on the island! This is where your Powers come into play.",
- r:["<b>Damage</b>: unless stated otherwise, it is always Damage to the Invaders in the target land, and you split it among them as you like. Your Powers harm neither the land nor the Dahan.",
+ r:["<b>Damage</b> (see diagram 1): unless stated otherwise, it is always Damage to the Invaders in the target land, and you split it among them as you like. Your Powers harm neither the land nor the Dahan.",
     "An Invader is destroyed as soon as its Damage reaches its Health: Explorer 1, Town 2, City 3. Damage from several Powers adds up within a turn. Whatever is left on a survivor clears when Time Passes.",
     "<b>Destroy</b>: the piece goes back to the supply. A destroyed Town generates 1 Fear, a City 2 Fear, whether by Damage or by an effect. What Fear does is the next chapter.",
     "<b>Remove</b>: the piece goes back to the supply, as if it fled. <b>Replace</b>: you swap the piece for another one, which keeps any Damage already taken. <strong>Watch out: neither one generates Fear.</strong>"],fig:"flash",
@@ -757,15 +758,15 @@ e:[
   o:["None: Remove generates no Fear.","3: 1 for the Town, 2 for the City.","1: they are not destroyed, so the Fear is reduced."],
   w:"Only a destroyed Town or City generates Fear. Removed, the piece leaves without frightening anyone."}]},
 {id:"defense",b:4,pos:11,t:"Defend",l:"Sometimes you can't drive the Invaders off in time. Then you protect the land.",
- r:["<b>Defend 2</b> means: whenever the Invaders deal Damage in the target land this turn, reduce by 2 the Damage done to the land and to the Dahan.",
+ r:["<b>Defend 2</b> (see diagram 1) means: whenever the Invaders deal Damage in the protected land this turn, reduce by 2 the Damage done to the land and to the Dahan.",
     "Several Defend effects in the same land add up, and they last the whole turn.",
     "Defend harms no one: the Invaders stay, they just Ravage less hard."],fig:"ward",
  q:[{q:"Ravage in a land with 1 City, 1 Explorer and 2 Dahan: 4 Damage. The land has Defend 3. What happens, before the Dahan fight back?",
   o:["Only 1 Damage gets through: no Blight, one Dahan is just Damaged.","Defend only protects the land: 4 Damage destroy both Dahan.","1 Damage is left: a Blight is added."],
   w:"Defend reduces the Damage done to the land and to the Dahan: 4 − 3 = 1. It takes 2 for a Blight, 2 to destroy a Dahan."}]},
 {id:"deplacer",b:4,pos:11,t:"Gather and Push",l:"The Dahan are your best allies, and the Invaders are not always in the right place. These two verbs move pieces around.",
- r:["<b>Gather</b>: bring pieces into the target land, from lands adjacent to it.",
-    "<b>Push</b>: the reverse. Move pieces out of the target land into adjacent lands. Each piece goes where you like, not necessarily to the same place, never into the Ocean.",
+ r:["<b>Gather</b> (see diagram 1): bring pieces into the target land, from lands adjacent to it.",
+    "<b>Push</b> (see diagram 1): the reverse. Move pieces out of the target land into adjacent lands. Each piece goes where you like, not necessarily to the same place, never into the Ocean.",
     "Pieces never move more than one land: a Power's range is for choosing the target, not for going further."],fig:"deplacer",
  p:[["Having a Power affect neighbouring lands","A Power acts on a single land, its target. Only Gather and Push move pieces from or to a neighbouring land."]],
  q:[{ile:{L:{2:{c:1,d:1},3:{d:2},4:{b:1},5:{p:1},6:{d:1},7:{d:2,p:1},8:{t:1,x:1}},hl:[8]},q:"You play Wash Away on land 8, which holds 1 Town and 1 Explorer. Where can they go?",
@@ -773,7 +774,7 @@ e:[
   w:"Push sends each piece into a land adjacent to the target, whichever you like. Range only matters for choosing the target."}]},
 {id:"portee",b:4,pos:11,t:"Range and Sacred Sites",l:"Remember your Spirit's special rule, at the very start? I promised to explain what a Sacred Site is. Here it is.",
  r:["A Power's <b>range</b> says how many lands away from one of your Presence it can target. Range 0: a land where you have Presence. You can always target closer.",
-    "A <b>Sacred Site</b> is a land where you have at least two Presence. Some Powers can only be used from a Sacred Site: the icon is left of the range.",
+    "A <b>Sacred Site</b> is a land where you have at least two Presence. Some Powers can only be used from a Sacred Site (see diagram 1): the icon is left of the range.",
     "For your Spirit, the special rule River's Domain changes everything: a Presence in a Wetland counts as a Sacred Site, even on its own.",
     "The <b>Target</b> box may restrict the land: a terrain, a Coastal land, or a land holding certain pieces."],fig:"resil",
  p:[["Forgetting a card's target restriction","A card's Target box may restrict the terrain or the content of the land: read it before choosing."]],
@@ -781,7 +782,7 @@ e:[
   o:["Yes: land 4 is 1 land away from Wetland 5.","No: a Sacred Site needs two Presence in the same land.","Yes, but from Sands 7, which is also 1 land away."],
   w:"Thanks to River's Domain, your Presence in a Wetland counts as a Sacred Site. Sands 7 is not one: a single Presence."}]},
 {id:"principes",b:4,pos:11,t:"One land, one turn, one use",l:"Three principles apply to every Power. They settle almost every doubt.",
- r:["<b>Do as much as you can</b>: if part of a Power doesn't apply, skip it and do the rest. The only targeting limits are those in the Target box.",
+ r:["<b>Do as much as you can</b> (see diagram 1): if part of a Power doesn't apply, skip it and do the rest. The only targeting limits are those in the Target box.",
     "<b>One land</b>: all of a Power's effects happen in the same land, its target. “Destroy up to 3 Explorers” means 3 Explorers in that land.",
     "<b>One turn</b>: an effect that changes nothing on the board, like “Invaders do not Build here”, lasts this turn only.",
     "<b>One use</b>: each Power is used once per turn. An Innate Power triggers only once, even with twice the Elements it asks for."],fig:"pull",
@@ -799,7 +800,7 @@ e:[
   w:"The City generates 2 Fear: the first empties the Pool, you earn a card, the markers come back, and the second Fear moves at once."}]},
 {id:"cartes-peur",b:5,pos:13,t:"Resolving Fear cards",l:"An earned Fear card means a bad moment for the Invaders… but not right away.",
  r:["Earned Fear cards wait, face down. They are resolved at the start of the next Invader phase, right after Blighted Island, one at a time, in the order you earned them.",
-    "Each card has three effects, one per Terror Level. You apply only the one for the current level when you resolve it, which may be higher than when you earned it.",
+    "Each card has three effects, one per Terror Level (see diagram 1). You apply only the one for the current level when you resolve it, which may be higher than when you earned it.",
     "Like those of Powers, its effects last this turn only, unless they change something on the board. Then the card goes to the Fear discard."],fig:"peurC",
  p:[["Resolving a Fear card as soon as it is earned","An earned Fear card waits, face down, for the next Invader phase."]],
  q:[{q:"You earn a Fear card during the Slow Power phase. When do you resolve it?",
@@ -814,8 +815,8 @@ e:[
   w:"The new level applies as soon as the divider is revealed, with its victory condition."}]},
 {id:"peur-seule",b:5,pos:13,t:"Over to you: Fear",l:"A solo game, the Fear Pool and a Fear card: follow the Fear from start to finish. Five situations: can you make the right decisions?",lab:"c6"},
 {id:"inne",b:6,pos:11,t:"Elements and Innate Power",l:"Remember the Elements, “a bit like mana”? Here is what they are really for: triggering your Innate Power.",
- r:["Your Innate Power triggers for free if you have all the Elements of one of its thresholds: it costs no Energy and no Card Play.",
-    "Apply every threshold you meet, from top to bottom: they add up. Except when a threshold says “instead”: it replaces the previous ones.",
+ r:["Your Innate Power triggers for free if you have all the Elements of one of its thresholds (see diagram 1): it costs no Energy and no Card Play.",
+    "Apply every threshold you meet, from top to bottom: they add up. Except when a threshold says “instead” (see diagram 1): it replaces the previous ones.",
     "A threshold checks your Elements, it does not use them up. Each Spirit counts only its own.",
     "You may act as if you had fewer Elements, to avoid a threshold."],fig:"inne",
  p:[["Believing a Power's line replaces the one before","A Power's thresholds add up, except when a threshold says “instead”."],["Spending Elements, or sharing them between Spirits","A threshold checks your Elements without using them up, and each Spirit counts only its own."]],
@@ -1262,7 +1263,7 @@ function ile(e){let g=`<polygon points="0,0 340,0 340,222 0,222" style="fill:var
   g+=`<polygon points="${pts}" class="i-l${hl?' i-hl':''}" style="fill:var(--t${t})"/><text x="${x}" y="${y}" class="i-n">${n}</text><text x="${x+12}" y="${y-1}" class="i-t">${TB.terr[t]}</text>`;
   let k=0;PCS.forEach(([p,f,ink])=>{for(let i=0;i<(L[p]||0);i++){const px=x+(k%co)*26,py=y+8+Math.floor(k/co)*rs;k++;
    g+=`<rect x="${px}" y="${py}" width="23" height="16" rx="${p==='p'?8:3}" style="fill:${f};stroke:${p==='dd'?'var(--bad)':'rgba(0,0,0,.55)'};stroke-width:${p==='dd'?2:1}"/><text x="${px+11.5}" y="${py+12}" text-anchor="middle" class="i-p" style="fill:${ink}">${TB.pc[p]}</text>`}})});
- return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${TB.ileLeg}</p>`}
+ return `<figure class="fig"><svg viewBox="0 0 340 222" role="img" aria-label="${TB.ileAlt}">${g}</svg></figure><p class="leg">${Object.values(e.L||{}).some(l=>l.dd)?TB.ileLeg:TB.ileLeg.replace(/ \((?:contour rouge|red outline)[^)]*\)/,'')}</p>`}
 /* fiche d'Esprit : e.g = option de Croissance choisie, e.en / e.cp = nombre de cases découvertes sur chaque piste */
 function fiche(e){const P=(titre,l,n)=>`<div class="piste"><b>${titre}</b>${l.map((v,i)=>{const d=i<n,h=d&&i===n-1&&typeof v==='number'||(d&&i===n-2&&typeof l[n-1]!=='number');return `<span class="rond${d?'':' c'}${h?' h':''}${typeof v==='number'?'':' l'}">${v}</span>`}).join('')}</div>`;
  return `<div class="fiche">${e.sansG?'':`<h4>${TB.crT}</h4><div class="crs">${TB.cr.map((x,i)=>`<div class="cr${e.g===i?' act':''}"><b>${TB.option} ${i+1}</b>${x}</div>`).join('')}</div>`}<h4>${TB.pistesT}</h4>${P(TB.pEn,[1,2,2,3,4,4,5],e.en||1)}${P(TB.pCp,[1,2,2,3,TB.recl,4,5],e.cp||1)}<p class="leg" style="margin:6px 0 0">${TB.pistesLeg}</p></div>`}
@@ -1270,7 +1271,7 @@ function fiche(e){const P=(titre,l,n)=>`<div class="piste"><b>${titre}</b>${l.ma
 function plateau(){const c=TB.cartes.inne,seuils=c.x.split('<br>')[0].split(/ (?=<b>)/);
  return `<div class="fiche plat"><p class="plat-t">${TB.plT}</p>${fiche({en:1,cp:1,nu:1}).replace(/^<div class="fiche">|<\/div>$/g,'')}<h4>${TB.plIn} · ${c.n}</h4><p class="pl">${TB.lent} · ${TB.portee} ${c.r}</p><ul class="inn">${seuils.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${TB.plSp} · ${TB.spN}</h4><p class="pl">${TB.spX}</p><p class="elleg">${TB.elLeg}</p></div>`}
 /* cartes Pouvoir de l'Esprit et pouvoir inné : toujours dessinées avec leur texte */
-function carte(id,cls,note,btn){const c=TB.cartes[id];return `<div class="cj ${c.v}${cls?' '+cls:''}"><span class="cj-n">${c.n}</span><div class="cj-t"><span>${c.v==='innee'?TB.innee:TB.cout+' '+c.c}</span><span>${c.v==='rapide'?TB.rapide:TB.lent}</span><span>${TB.portee} ${c.r}</span></div><span class="cj-l">${TB.elem}</span><p class="cj-x">${c.e}</p><span class="cj-l">${TB.effet}</span><p class="cj-x">${c.x}</p>${note?`<span class="cj-m">${note}</span>`:''}${btn||''}</div>`}
+function carte(id,cls,note,btn){const c=TB.cartes[id];return `<div class="cj ${c.v}${cls?' '+cls:''}"><span class="cj-n${c.n.length>21?' lg':''}">${c.n}</span><div class="cj-t"><span>${c.v==='innee'?TB.innee:TB.cout+' '+c.c}</span><span>${c.v==='rapide'?TB.rapide:TB.lent}</span><span>${TB.portee} ${c.r}</span></div><span class="cj-l">${TB.elem}</span><p class="cj-x">${c.e}</p><span class="cj-l">${TB.effet}</span><p class="cj-x">${c.x}</p>${note?`<span class="cj-m">${note}</span>`:''}${btn||''}</div>`}
 const cartes=(l,f)=>`<div class="cjs">${l.map(id=>carte(id,f&&f[id]&&f[id][0],f&&f[id]&&f[id][1])).join('')}</div>`;
 const etat=e=>`<div class="etat"><span>${TB.energie} : <b>${e.energie}</b></span>${e.el?`<span>${TB.elem} : <b>${e.el}</b></span>`:''}</div>`;
 const envah=e=>`<div class="inv">${['rav','con','exp'].map(k=>`<div class="${e.inv[k]?'plein':''}"><b>${TB.inv[k]}</b>${e.inv[k]?TB.terrN[e.inv[k]]:TB.vide}</div>`).join('')}</div><p class="leg" style="margin:0 0 8px">${TB.invLeg}</p>`;
@@ -1409,7 +1410,9 @@ const DEFI={1:'premier-tour',2:'envahisseurs-seul',3:'desolation-seule',4:'agir-
 
 /* ---------- affichage d'une étape ---------- */
 const brH=l=>l&&l.length?`<div class="reflexe"><b>${l.length>1?U.brs:U.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:'';
-const FIGS={ward:()=>cartes(['ward'])+`<p class="elleg">${TB.elLeg}</p>`,deplacer:()=>cartes(['wash','bounty']),resil:()=>cartes(['resil']),pull:()=>cartes(['pull']),inne:()=>cartes(['inne'])+`<p class="elleg">${TB.elLeg}</p>`,peurE:()=>peurD({niv:1,tot:4,gen:3,gag:0}),peurC:()=>peurC('dem',0),ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[5]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),plateau:()=>plateau(),main:()=>cartes(['boon','flash','bounty','wash'])+`<p class="elleg">${TB.elLeg}</p>`,flash:()=>cartes(['flash'])};
+/* dessin d'étape dans son cadre : seules les figure.fig posées directement dans l'étape sont numérotées */
+const cadre=h=>`<figure class="fig">${h}</figure>`,elL=()=>`<p class="elleg">${TB.elLeg}</p>`;
+const FIGS={inv:()=>cadre(envah({inv:{rav:'m',con:'j',exp:'s'}})),ward:()=>cadre(cartes(['ward'])+elL()),deplacer:()=>cadre(cartes(['wash','bounty'])),resil:()=>cadre(cartes(['resil'])),pull:()=>cadre(cartes(['pull'])),inne:()=>cadre(cartes(['inne'])+elL()),peurE:()=>peurD({niv:1,tot:4,gen:3,gag:0}),peurC:()=>cadre(peurC('dem',0)),ile:()=>ile({L:D0.L,hl:[]}),depart:()=>ile({L:D0.L,hl:[]}),fiche:()=>fiche({en:1,cp:1})+cartes(['inne']),plateau:()=>cadre(plateau()),main:()=>cadre(cartes(['boon','flash','bounty','wash'])+elL()),flash:()=>cadre(cartes(['flash']))};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);
  return `<div class="q" data-k="${key}"><div class="qt">${x.q}</div>${x.inv?envah({inv:x.inv}):''}${x.ile?ile(x.ile):''}<div class="opts">${ord.map(j=>`<button type="button" data-j="${j}" class="${st&&st.picked&&st.picked.includes(j)?(j===0?'right':'wrong'):''}">${x.o[j]}</button>`).join('')}</div><div class="why" ${st&&st.picked&&st.picked.length?'':'hidden'}>${st&&st.picked&&st.picked.length&&!st.ok?`<b>${U.nonRegle}</b> `:''}${x.w}</div></div>`}).join('')}</div>`}
@@ -1427,16 +1430,18 @@ function toc(){let h=`<li class="part"><button type="button" data-hpo aria-expan
 function progress(){const d=CH.filter(c=>ST.done[c.id]).length,ch=PARC.blocs.filter((p,k)=>CH.filter(c=>c.b===k).every(c=>ST.done[c.id])).length,tout=d>=NP&&!(PARC.venir||[]).length;
  $('#bar').style.width=(100*d/NP*PARC.blocs.length/NBC)+'%';$('#barlabel').textContent=U.chSur.replace('{n}',ch).replace(/\{s\}/g,ch>1||(ch===0&&document.documentElement.lang.slice(0,2)==='en')?'s':'').replace('{t}',NBC);
  const E=$('#lrmp-elan');E.textContent=ch<NBC?lrmpElan(ch,NBC):'';E.hidden=!E.textContent;$('#lrmp-fin').hidden=!tout;$('#lrmp-achat').hidden=tout}
+/* « voir schéma n » : lien vers le n-ième dessin de l'étape, numéroté après l'affichage */
+const vs=t=>t.replace(/(\(?)((?:voir|see) (?:schéma|diagram) (\d))(\)?[\u00a0 ]?[.,:!]?)/g,(m,a,x,n,z)=>`<span class="vs-l">${a}<button type="button" class="vsb" data-s="${n}">${x}</button>${z}</span>`);
 function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id===ST.cur),i=CH.indexOf(c),G=CH.filter(x=>!x.hp===!c.hp),j=G.indexOf(c),prev=G[j-1],next=G[j+1];if(c.hp)HPO=true;
  if(av&&i===CH.indexOf(av)+1&&av.b!==c.b){OUV.delete(av.b);FERM.add(av.b);FERM.delete(c.b);OUV.add(c.b)}ST.cur=c.id;saveST();
  const l=CH.filter(x=>x.b===c.b),d=DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
- let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${c.l}</p>`;
+ let h=`<section class="ch" id="ch-${c.id}"><span class="eyebrow">${c.hp?U.hpT:U.etapeSur.replace('{c}',c.b+1).replace('{nc}',NBC).replace('{p}',c.part).replace('{n}',l.indexOf(c)+1).replace('{t}',l.length).replace(U.hpT+U.hpT,U.hpT)}</span><h1>${c.t}</h1>${c.posT?`<p class="pos"><b>${U.pos}</b> ${c.posT}</p>`:''}<p class="lead">${vs(c.l)}</p>`;
  if(d&&d!==c&&l[0]===c&&l.some(x=>!ST.done[x.id]))h+=`<div class="defi"><span><b>${U.defiT}</b> ${U.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${U.defiB}</button></div>`;
  if(c.id===CH[0].id)h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
  if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<details class="rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${U.retT}</summary><p class="rappel-p">${U.retP}</p>${qBlock({id:'_rv',q:RV.list})}</details>`}
- if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${vs(x)}</li>`).join('')}</ol>`;
  if(c.fig)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
  h+=brH(c.p);
  if(c.ref&&c.ref.length)h+=`<details class="plus"><summary>${U.ref} (${c.ref.length})</summary><ul>${c.ref.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
@@ -1444,7 +1449,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  if(c.id==='epreuve'&&ST.fin.epreuve)h+=`<div id="ep-sout" data-lrmp-soutien="epreuve"></div>`;
  if(c.q&&c.q.length)h+=`<h2>${U.quiz}</h2>${qBlock(c)}`;
  h+=`<div id="donebox"></div><div id="connubox"></div>${DEFI[c.b]===c.id?`<p class="pause">${U.pause.replace('{b}',c.part)}</p>`:''}${!next&&(PARC.venir||[]).length?`<p class="chantier">${U.chantier}</p>`:''}<div class="pager">${prev?`<button type="button" data-go="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button type="button" class="pri" data-go="${next.id}">${next.t} →</button>`:`<button type="button" class="pri" data-tab="aide">${U.versAide} →</button>`}</div></section>`;
- const R=$('#read');R.innerHTML=h;if(c.lab)LABS[c.lab].init($('#labhost'));
+ const R=$('#read');R.innerHTML=h;const SF=$$('section.ch>figure.fig',R);SF.forEach((f,i)=>f.insertAdjacentHTML('afterbegin',`<p class="sn">${U.sch.replace('{n}',i+1)}</p>`));$$('.vsb',R).forEach(b=>b.onclick=()=>SF[b.dataset.s-1]&&SF[b.dataset.s-1].scrollIntoView({behavior:'smooth',block:'start'}));if(c.lab)LABS[c.lab].init($('#labhost'));
  $$('.q.rap',R).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);b.classList.add(j===0?'right':'wrong');if(j===0)st.ok=true;
   const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+PARC.rap[c.id].w;if(j){const rv=$('.rap-rev',q);if(rv)rv.hidden=false}saveST()}));
  $$('#retour .q',R).forEach((q,i)=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const x=RV.list[i],j=+b.dataset.j;if(b.classList.contains('right')||b.classList.contains('wrong'))return;b.classList.add(j===0?'right':'wrong');
