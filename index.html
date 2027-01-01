@@ -448,6 +448,15 @@ footer a{color:var(--gold)}
         <div class="foot"><span class="date"></span><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-imp">Open</span></span></div>
       </div>
     </a>
+    <a class="card livre sp inv" data-game="sp" data-genre="outil" data-created="2027-01-01" data-updated="2027-01-01" href="speakeasy/#solo" style="--ep:66px;--hp:52px;--lp:95%">
+      <div class="tr" aria-hidden="true"><span class="tr-n">Speakeasy</span><span class="tr-g"><span class="fr">Outils</span><span class="en">Tools</span></span></div>
+      <div class="cv">
+        <div class="banner"><span class="cv-g"><span class="fr">Outils</span><span class="en">Tools</span></span><h3>Speakeasy</h3></div>
+        <p class="fr">Jouez en solo contre Jo : l'application tire ses cartes, joue son tour et compte son argent. Vous déplacez ses pièces.</p>
+        <p class="en">Play solo against Jo: the app draws his cards, plays his turn and counts his money. You just move his pieces.</p>
+        <div class="foot"><span class="date"></span><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-sp">Open</span></span></div>
+      </div>
+    </a>
     <a class="card livre pta" data-game="pta" data-genre="outil" data-created="2026-12-16" data-updated="2026-12-16" href="primal/" style="--ep:66px;--hp:52px;--lp:95%">
       <div class="tr" aria-hidden="true"><span class="tr-n">Primal: The Awakening</span><span class="tr-g"><span class="fr">Outils</span><span class="en">Tools</span></span></div>
       <div class="cv">
@@ -606,6 +615,15 @@ footer a{color:var(--gold)}
 
   <section class="etagere" data-bloc="outil" aria-labelledby="et-outil">
   <div class="rayon" data-sort data-genre="outil">
+    <a class="card livre sp inv" data-game="sp" data-genre="outil" data-created="2027-01-01" data-updated="2027-01-01" href="speakeasy/#solo" style="--ep:66px;--hp:52px;--lp:95%">
+      <div class="tr" aria-hidden="true"><span class="tr-n">Speakeasy</span><span class="tr-g"><span class="fr">Outils</span><span class="en">Tools</span></span></div>
+      <div class="cv">
+        <div class="banner"><span class="cv-g"><span class="fr">Outils</span><span class="en">Tools</span></span><h3>Speakeasy</h3></div>
+        <p class="fr">Jouez en solo contre Jo : l'application tire ses cartes, joue son tour et compte son argent. Vous déplacez ses pièces.</p>
+        <p class="en">Play solo against Jo: the app draws his cards, plays his turn and counts his money. You just move his pieces.</p>
+        <div class="foot"><span class="date"></span><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-sp">Open</span></span></div>
+      </div>
+    </a>
     <a class="card livre pta" data-game="pta" data-genre="outil" data-created="2026-12-16" data-updated="2026-12-16" href="primal/" style="--ep:66px;--hp:52px;--lp:95%">
       <div class="tr" aria-hidden="true"><span class="tr-n">Primal: The Awakening</span><span class="tr-g"><span class="fr">Outils</span><span class="en">Tools</span></span></div>
       <div class="cv">
@@ -900,6 +918,15 @@ footer a{color:var(--gold)}
         <div class="foot"><span class="date"></span><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-sp">Open</span></span></div>
       </div>
     </a>
+    <a class="card livre sp inv" data-game="sp" data-genre="outil" data-created="2027-01-01" data-updated="2027-01-01" href="speakeasy/#solo" style="--ep:66px;--hp:52px;--lp:95%">
+      <div class="tr" aria-hidden="true"><span class="tr-n">Speakeasy</span><span class="tr-g"><span class="fr">Outils</span><span class="en">Tools</span></span></div>
+      <div class="cv">
+        <div class="banner"><span class="cv-g"><span class="fr">Outils</span><span class="en">Tools</span></span><h3>Speakeasy</h3></div>
+        <p class="fr">Jouez en solo contre Jo : l'application tire ses cartes, joue son tour et compte son argent. Vous déplacez ses pièces.</p>
+        <p class="en">Play solo against Jo: the app draws his cards, plays his turn and counts his money. You just move his pieces.</p>
+        <div class="foot"><span class="date"></span><span class="go"><span class="fr">Ouvrir</span><span class="en" data-k="open-sp">Open</span></span></div>
+      </div>
+    </a>
     <a class="card livre si" data-game="si" data-genre="tuto" data-created="2026-12-03" data-updated="2026-12-03" href="spirit-island/" style="--ep:104px;--hp:69px;--lp:96%">
       <div class="tr" aria-hidden="true"><span class="tr-n">Spirit Island</span><span class="tr-g"><span class="fr">Tutoriel</span><span class="en">Tutorial</span></span></div>
       <div class="cv">
@@ -999,7 +1026,7 @@ footer a{color:var(--gold)}
   function W(k){ return (WORDS[lang]||WORDS.en)[k] }
   /* --- dates, badges et tri « à la une » --- */
   function fmt(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString(W("locale"),{day:"numeric",month:"short",year:"numeric"}) }catch(e){ return d } }
-  var BETA={};
+  var BETA={"speakeasy/#solo":1};
   function decorate(){
     document.querySelectorAll("[data-created]").forEach(function(el){
       /* badge seulement sur ce qui a été ajouté ou mis à jour en dernier sur le site (même date), sinon tout paraît neuf (demande de Paul, 01/12/2026) */
@@ -1007,9 +1034,9 @@ footer a{color:var(--gold)}
       var c=el.dataset.created, u=el.dataset.updated||c, recent=u===last&&(NOW-new Date(u+"T12:00:00"))/DAY<=FRESH, isNew=recent&&u===c,
           isUpd=recent&&u!==c;
       [].slice.call(el.querySelectorAll(".badge,.badges")).forEach(function(o){ o.remove() });
-      /* pas encore relu par Paul : « Bêta » à la place de « Nouveau » ou « Mis à jour » (demande de Paul, 16/12/2026) ; BETA = {code du jeu: 1} */
+      /* pas encore relu par Paul : « Bêta » à la place de « Nouveau » ou « Mis à jour » (demande de Paul, 16/12/2026) ; BETA = {code du jeu ou lien du livre: 1} */
       /* pastille ronde sur la couverture d'un livre, ou en coin de la fiche (une par langue) */
-      var beta=BETA[el.getAttribute("data-game")], spots=el.querySelectorAll(".cv,.fi");
+      var lk=el.matches("a")?el:el.querySelector("a[href]"), beta=BETA[el.getAttribute("data-game")]||(lk&&BETA[lk.getAttribute("href").replace("../","").replace("en.html","")]), spots=el.querySelectorAll(".cv,.fi");
       [].forEach.call(spots,function(spot){
         if(!(isNew||isUpd||beta)) return;
         var box=document.createElement("span"); box.className="badges"; box.setAttribute("aria-hidden","true"); spot.appendChild(box);

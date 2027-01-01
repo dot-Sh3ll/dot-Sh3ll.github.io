@@ -13,5 +13,7 @@
  "beta_note": "Bêta : les huit chapitres sont écrits. La reprise et « Expliquer le jeu » arrivent.",
  "ex_titre": "Expliquer le jeu",
  "ex_intro": "Un fil rouge pour présenter le jeu à la table en une dizaine d'écrans courts, et un petit rappel de ce qui n'a pas été expliqué et devra l'être plus tard.",
- "ex_duree": "Durée estimée de l'explication : environ 12 minutes, une fois le jeu entièrement mis en place."
+ "ex_duree": "Durée estimée de l'explication : environ 12 minutes, une fois le jeu entièrement mis en place.",
+ "onglet_solo": "Jouer contre Jo",
+ "genre_outil": "Outils"
 }

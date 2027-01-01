@@ -183,6 +183,18 @@
  "livres": [
   {
    "jeu": "sp",
+   "genre": "outil",
+   "lien": "speakeasy/#solo",
+   "texte": {
+    "fr": "Jouez en solo contre Jo : l'application tire ses cartes, joue son tour et compte son argent. Vous déplacez ses pièces.",
+    "en": "Play solo against Jo: the app draws his cards, plays his turn and counts his money. You just move his pieces."
+   },
+   "cree": "2027-01-01",
+   "maj": "2027-01-01",
+   "epaisseur": 66
+  },
+  {
+   "jeu": "sp",
    "genre": "tuto",
    "lien": "speakeasy/",
    "texte": {
