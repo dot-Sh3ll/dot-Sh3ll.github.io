@@ -3,6 +3,12 @@
  "neuf": [
   {
    "date": "2027-01-01",
+   "lien": "?cat=tuto",
+   "fr": "<b>Des schémas plus faciles à suivre !</b> Dans Brass Birmingham, Spirit Island, Nemesis, Mage Knight, Imperium et Puerto Rico, chaque règle renvoie maintenant au schéma qui l'illustre.",
+   "en": "<b>Diagrams that are easier to follow!</b> In Brass Birmingham, Spirit Island, Nemesis, Mage Knight, Imperium and Puerto Rico, rules now link to the diagram that illustrates them."
+  },
+  {
+   "date": "2027-01-01",
    "lien": "speakeasy/",
    "fr": "<b>Speakeasy est complet !</b> Les huit chapitres du tutoriel sont en ligne, jusqu'à l'épreuve finale.",
    "en": "<b>Speakeasy is complete!</b> All eight chapters of the tutorial are online, all the way to the final test."

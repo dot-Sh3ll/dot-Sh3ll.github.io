@@ -1,11 +1,12 @@
 # Passation : prochain chat sur le site Less Rules, More Play (mise à jour le 01/01/2027)
 
-**État au 01/01/2027, 19 h : Speakeasy est terminé (Paul : « on a fini avec speakeasy »), tout est en ligne, rien en cours ni non poussé.** Tutoriel (8 chapitres, épreuve, reprise, mini-quiz, rappels, hors parcours), « Expliquer le jeu » (12 minutes) et application solo « Jouer contre Jo » (`speakeasy/#solo`), FR et EN. Détail et sources : fin de `CLAUDE.md`.
+**État au 01/01/2027, 20 h : numéros de schémas terminés (plus bas), Speakeasy terminé (Paul : « on a fini avec speakeasy »), tout est en ligne, rien en cours ni non poussé.** Tutoriel (8 chapitres, épreuve, reprise, mini-quiz, rappels, hors parcours), « Expliquer le jeu » (12 minutes) et application solo « Jouer contre Jo » (`speakeasy/#solo`), FR et EN. Détail et sources : fin de `CLAUDE.md`.
 Publication BGG rédigée pour Paul (tutoriel et solo en bêta, lien `https://lessrulesmoreplay.com/en/?jeu=sp`), c'est lui qui la poste.
 
 ## Numéros de schémas : chantier terminé le 01/01/2027
 
 Brass Birmingham (validé par Paul), Spirit Island, Nemesis, Mage Knight, Imperium et Puerto Rico sont en ligne, FR et EN : 50 schémas numérotés, 82 mentions « (voir schéma n) ». Les cinq derniers sont à relire par Paul en ligne. Mécanique et choix, jeu par jeu : fin de `CLAUDE.md`.
+Annoncé dans « Quoi de neuf » le 01/01/2027 (texte validé par Paul), lien vers l'accueil filtré sur les tutoriels (`?cat=tuto`). À regarder en relecture : Spirit Island 3.1, Nemesis 4.5 et 7.2, Mage Knight 3.5, Imperium 4.1, 4.2, 6.4, 7.1 et 7.2, Puerto Rico 5.1. **Rien d'autre en cours, aucun chantier suivant décidé par Paul.**
 
 ## Speakeasy : ce qui reste ouvert (ne bloque rien)
 
