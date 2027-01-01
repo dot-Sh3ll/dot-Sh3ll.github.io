@@ -3,15 +3,9 @@
 **État au 01/01/2027, 19 h : Speakeasy est terminé (Paul : « on a fini avec speakeasy »), tout est en ligne, rien en cours ni non poussé.** Tutoriel (8 chapitres, épreuve, reprise, mini-quiz, rappels, hors parcours), « Expliquer le jeu » (12 minutes) et application solo « Jouer contre Jo » (`speakeasy/#solo`), FR et EN. Détail et sources : fin de `CLAUDE.md`.
 Publication BGG rédigée pour Paul (tutoriel et solo en bêta, lien `https://lessrulesmoreplay.com/en/?jeu=sp`), c'est lui qui la poste.
 
-## Chantier suivant : les numéros de schémas dans six tutoriels (demande de Paul, 31/12/2026, à faire « une fois Speakeasy fini », donc maintenant)
+## Numéros de schémas : chantier terminé le 01/01/2027
 
-**État au 01/01/2027 : Brass Birmingham (validé), Spirit Island, Nemesis, Mage Knight et Imperium (à relire) sont faits et en ligne.** Détail à la fin de `CLAUDE.md`. Reste Puerto Rico : soumettre d'abord à Paul la liste des étapes et des points de règle de chaque jeu.
-
-- **But** : dans Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island et Brass Birmingham, numéroter les schémas de chaque étape et les citer dans les points de règle, « (voir schéma n) », EN « (see diagram n) ».
-- **Modèle** : `outils/speakeasy/page.html`. Après l'affichage de l'étape, chaque figure reçoit son numéro (`U.sch`, `<p class="sn">`), et `vs()` change la mention en lien qui descend au dessin, dans les points de règle `r` et l'introduction `l`. Les numéros repartent à 1 à chaque étape.
-- **Où sont les schémas** : Mage Knight, Imperium et Puerto Rico par `outils/site/schemas.py` ; Nemesis par `outils/nemesis/figures.py` ; Spirit Island et Brass Birmingham par `fig` / `fig2` des étapes (`FIGS` de `page.html`, moteur le plus proche de Speakeasy : commencer par eux).
-- **Attention** : ne pas réordonner les points de règle ni déplacer les marqueurs `<!--f:-->` d'Imperium (`STEPS` en dépend) ; ne citer un schéma que si le point parle vraiment de ce qu'il montre ; ne pas numéroter les dessins d'exercices ; vérifier que les mentions ne polluent pas la recherche ni l'aide-mémoire ; FR et EN ensemble.
-- **Méthode proposée** : faire la liste des étapes qui ont un schéma et des points qui le citeraient, un jeu à la fois, en commençant par Brass Birmingham, et montrer le premier jeu à Paul avant les cinq autres.
+Brass Birmingham (validé par Paul), Spirit Island, Nemesis, Mage Knight, Imperium et Puerto Rico sont en ligne, FR et EN : 50 schémas numérotés, 82 mentions « (voir schéma n) ». Les cinq derniers sont à relire par Paul en ligne. Mécanique et choix, jeu par jeu : fin de `CLAUDE.md`.
 
 ## Speakeasy : ce qui reste ouvert (ne bloque rien)
 

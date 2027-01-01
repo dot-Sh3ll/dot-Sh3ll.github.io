@@ -129,8 +129,8 @@ rules:[
 `The Builder may buy <b>1 Building</b> and pays <b>1 coin less</b> than its cost. Then each player, clockwise, may buy 1 at full price.`,
 `The Building goes on an empty City space. A <b>Large Building</b> takes 2 adjacent spaces but counts as a single Building.`,
 `You can never own <b>the same Building twice</b>.`,
-`Each <b>occupied Quarry</b> lowers the price by 1 coin, capped by the board section: at most 1 Quarry in the top section, 2 in the second, 3 in the third, 4 for Large Buildings.`,
-`Discounts add up (advantage, Quarries…). A Building never costs less than 0.`,
+`Each <b>occupied Quarry</b> lowers the price by 1 coin, capped by the board section (see diagram 1): at most 1 Quarry in the top section, 2 in the second, 3 in the third, 4 for Large Buildings.`,
+`Discounts add up (advantage, Quarries…). A Building never costs less than 0 (see diagram 1).`,
 `The new Building arrives <b>without a worker</b> (unless you have an occupied School).`,
 `If the Builder builds nothing, they get nothing for the advantage. Full City: no more Builder action. A Large Building cannot be built if only 1 space is left.`,
 `Filling all 12 City spaces triggers the end of the game (at the end of the round).`
@@ -195,8 +195,8 @@ quiz:[
 {id:'capitaine',part:'The roles',t:'The Captain: loading ships',
 lead:`The most tightly ruled phase of the game. Loading earns VP, and it is <b>mandatory</b> whenever possible. The lab lets you play whole phases: the simulator refuses illegal loads and tells you why.`,
 rules:[
-`The Captain loads first, then each player clockwise, and <b>it goes around several times</b> until nobody can load anymore.`,
-`On your turn, if you can load, <b>you must load</b>. You choose the type freely, but <b>only one type</b> per turn.`,
+`The Captain loads first, then each player clockwise, and <b>it goes around several times</b> until nobody can load anymore (see diagram 1).`,
+`On your turn, if you can load, <b>you must load</b> (see diagram 1). You choose the type freely, but <b>only one type</b> per turn.`,
 `A ship carries <b>only one type</b> of Good, and <b>no two ships ever carry the same type</b>.`,
 `If you load a type that is on no ship and several ships are empty, you must choose the one that lets you <b>load the most barrels</b>.`,
 `You load <b>as many barrels as possible</b> of that type: no holding back while there is room.`,

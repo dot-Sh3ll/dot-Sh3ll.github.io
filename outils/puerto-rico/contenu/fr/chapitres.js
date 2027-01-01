@@ -129,8 +129,8 @@ rules:[
 `Le Bâtisseur peut acheter <b>1 bâtiment</b> et le paie <b>1 Peso de moins</b> que son coût. Puis chacun, dans le sens horaire, peut en acheter 1 au prix normal.`,
 `Le bâtiment se pose sur une case Ville vide. Un <b>grand bâtiment</b> occupe 2 cases adjacentes, mais compte comme un seul bâtiment.`,
 `Vous ne pouvez pas avoir <b>deux fois le même bâtiment</b>.`,
-`Chaque <b>Carrière occupée</b> réduit le prix d'1 Peso, avec un plafond selon la rangée du plateau : 1 Carrière au plus dans la 1re rangée, 2 dans la 2e, 3 dans la 3e, 4 pour les grands bâtiments.`,
-`Les réductions se cumulent (privilège, Carrières…). Un bâtiment ne coûte jamais moins de 0.`,
+`Chaque <b>Carrière occupée</b> réduit le prix d'1 Peso, avec un plafond selon la rangée du plateau (voir schéma 1) : 1 Carrière au plus dans la 1re rangée, 2 dans la 2e, 3 dans la 3e, 4 pour les grands bâtiments.`,
+`Les réductions se cumulent (privilège, Carrières…). Un bâtiment ne coûte jamais moins de 0 (voir schéma 1).`,
 `Le nouveau bâtiment arrive <b>sans ouvrier</b> (sauf avec une École occupée).`,
 `Si le Bâtisseur ne construit rien, il ne reçoit rien pour son privilège. Ville pleine : plus d'action Bâtisseur. Il est impossible de poser un grand bâtiment s'il ne reste qu'une case.`,
 `Remplir ses 12 cases Ville déclenche la fin de partie (à la fin du tour).`
@@ -195,8 +195,8 @@ quiz:[
 {id:'capitaine',part:'Les personnages',t:'Le Capitaine : charger les navires',
 lead:`La phase la plus encadrée du jeu. Charger rapporte des PV, et c'est <b>obligatoire</b> dès qu'on peut. L'atelier vous fait jouer des phases complètes : le simulateur refuse les chargements illégaux et vous explique pourquoi.`,
 rules:[
-`Le Capitaine charge en premier, puis chacun dans le sens horaire, et <b>ça tourne plusieurs fois</b> jusqu'à ce que plus personne ne puisse charger.`,
-`Quand c'est à vous de charger, si vous pouvez charger, <b>vous devez charger</b>. Vous choisissez librement le type, mais <b>un seul type</b> à chaque fois.`,
+`Le Capitaine charge en premier, puis chacun dans le sens horaire, et <b>ça tourne plusieurs fois</b> jusqu'à ce que plus personne ne puisse charger (voir schéma 1).`,
+`Quand c'est à vous de charger, si vous pouvez charger, <b>vous devez charger</b> (voir schéma 1). Vous choisissez librement le type, mais <b>un seul type</b> à chaque fois.`,
 `Un navire ne transporte <b>qu'un type</b> de marchandise, et <b>deux navires ne transportent jamais le même type</b>.`,
 `Si vous chargez un type qui n'est sur aucun navire et que plusieurs navires sont vides, vous devez prendre <b>celui qui vous permet de charger le plus de barils</b>. Si plusieurs navires vides permettent le même chargement, vous choisissez.`,
 `Vous chargez <b>le maximum possible</b> de ce type : pas question de garder des barils s'il reste de la place.`,

@@ -389,20 +389,20 @@ FIGS = {
  },
  "puerto-rico": {
   "fr": [
-   {"anchor": "navires", "svg": pr_capitaine({"joueurs": ["Capitaine", "Joueur 2", "Joueur 3"],
+   {"anchor": "capitaine", "svg": pr_capitaine({"joueurs": ["Capitaine", "Joueur 2", "Joueur 3"],
       "tours": [("1er tour de table", "+++"), ("2e tour", "+-+"), ("3e tour", "--+"), ("4e tour", "---")], "charge": "charge", "rien": "ne peut pas",
       "fin": "Plus personne ne peut charger", "fins": "stockage, puis on vide les navires pleins",
       "note": "Tant qu'un joueur peut charger, on continue : chacun une seule fois par tour de table.",
       "alt": "Le tour de table du Capitaine : trois joueurs chargent au premier tour, deux au deuxième, un seul au troisième, personne au quatrième. Quand plus personne ne peut charger, on stocke puis on vide les navires pleins."}),
-    "cap": "Exemple à trois : au 3e tour de table, seul le joueur 3 peut encore charger, alors il charge. Au 4e, plus personne : la phase passe au stockage (chapitre suivant)."},
+    "cap": "Exemple à trois : au 3e tour de table, seul le joueur 3 peut encore charger, alors il charge. Au 4e, plus personne : la phase passe au stockage, que vous verrez à l'étape 3 de ce chapitre."},
   ],
   "en": [
-   {"anchor": "navires", "svg": pr_capitaine({"joueurs": ["Captain", "Player 2", "Player 3"],
+   {"anchor": "capitaine", "svg": pr_capitaine({"joueurs": ["Captain", "Player 2", "Player 3"],
       "tours": [("1st time round", "+++"), ("2nd time", "+-+"), ("3rd time", "--+"), ("4th time", "---")], "charge": "loads", "rien": "cannot",
       "fin": "Nobody can load any more", "fins": "storage, then full ships are emptied",
       "note": "As long as someone can load, play goes on: each player once per time round.",
       "alt": "The Captain's rounds: three players load the first time round, two the second, only one the third, nobody the fourth. When nobody can load any more, goods are stored, then full ships are emptied."}),
-    "cap": "Example with three players: the 3rd time round, only player 3 can still load, so they load. The 4th time, nobody can: the phase moves on to storage (next chapter)."},
+    "cap": "Example with three players: the 3rd time round, only player 3 can still load, so they load. The 4th time, nobody can: the phase moves on to storage, which you will see in step 3 of this chapter."},
   ],
  },
 }
@@ -566,7 +566,7 @@ def css(v):
 
 
 # tutoriels aux schémas numérotés (« voir schéma n » dans les points de règle) ; "n" d'un schéma = son rang dans l'étape, 1 par défaut
-NUM = {"mage-knight", "imperium"}
+NUM = {"mage-knight", "imperium", "puerto-rico"}
 SN = {"fr": "Schéma", "en": "Diagram"}
 
 
