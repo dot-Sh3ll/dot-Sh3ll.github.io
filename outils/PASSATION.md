@@ -5,6 +5,8 @@ Publication BGG rédigée pour Paul (tutoriel et solo en bêta, lien `https://le
 
 ## Chantier suivant : les numéros de schémas dans six tutoriels (demande de Paul, 31/12/2026, à faire « une fois Speakeasy fini », donc maintenant)
 
+**État au 01/01/2027 : Brass Birmingham est fait et en ligne, Paul le relit. Ne pas passer aux cinq autres avant son accord.** Détail à la fin de `CLAUDE.md`. Ensuite Spirit Island (même moteur), puis Nemesis, Mage Knight, Imperium, Puerto Rico.
+
 - **But** : dans Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island et Brass Birmingham, numéroter les schémas de chaque étape et les citer dans les points de règle, « (voir schéma n) », EN « (see diagram n) ».
 - **Modèle** : `outils/speakeasy/page.html`. Après l'affichage de l'étape, chaque figure reçoit son numéro (`U.sch`, `<p class="sn">`), et `vs()` change la mention en lien qui descend au dessin, dans les points de règle `r` et l'introduction `l`. Les numéros repartent à 1 à chaque étape.
 - **Où sont les schémas** : Mage Knight, Imperium et Puerto Rico par `outils/site/schemas.py` ; Nemesis par `outils/nemesis/figures.py` ; Spirit Island et Brass Birmingham par `fig` / `fig2` des étapes (`FIGS` de `page.html`, moteur le plus proche de Speakeasy : commencer par eux).

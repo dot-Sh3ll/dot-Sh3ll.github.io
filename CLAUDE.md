@@ -1044,3 +1044,11 @@ Sur l'accueil, seul « Prochain jeu : Spirit Island » est annoncé dans « À v
 - **À faire une fois Speakeasy entièrement terminé (demande de Paul, 31/12/2026, confirmée le 01/01/2027 : après le mode solo)** : repasse sur tous les chapitres des autres tutoriels (Mage Knight, Imperium, Puerto Rico, Nemesis, Spirit Island, Brass Birmingham) pour numéroter les schémas et les citer dans les points de règle, « (voir schéma n) », comme dans Speakeasy (`U.sch`, `vs()` de `outils/speakeasy/page.html`).
 - **À chaque chapitre ajouté** : passer son titre de `venir` à `blocs`, mettre à jour `ui.chantier`, `beta_note` des `i18n`, le texte de `carte.json` et du catalogue, `DEFI`, l'aide-mémoire. Restent : mode solo, lien Ludum (page produit non trouvée), fiche A5 à rediscuter.
 - `test_accueil.py` : chaque pile est testée depuis l'accueil sans filtre (l'étagère Tutoriels a désormais une pile sur téléphone).
+
+## Numéros de schémas dans les six autres tutoriels (chantier lancé le 01/01/2027)
+
+- **Brass Birmingham fait (01/01/2027, liste validée par Paul, à relire par lui avant les cinq autres)** : 11 schémas numérotés dans 9 étapes, 19 mentions « (voir schéma n) » / « (see diagram n) » dans les points de règle, FR et EN. Mécanique de Speakeasy (`U.sch`, `vs()` dans `outils/brass-birmingham/page.html`), mais le lien a la classe `.vsb` : `.vs` y désigne déjà le verso d'une tuile.
+  Seules les `figure.fig` posées directement dans l'étape sont numérotées : les dessins de `vos-tuiles`, `vendre-cubes` et `retourner` ont donc reçu un cadre. Étape `ordre` : deux étiquettes, non numérotées (Paul). Quiz et exercices : jamais numérotés.
+  Verso des tuiles redessiné comme le texte le décrit (moitié supérieure noire avec niveau et ⬡, PV en bas à gauche, revenu en bas à droite). Étape `developper`, « Pour référence » : renvoi corrigé, chapitre 7 au lieu de 6.
+- **Recherche, tous les tutoriels** : `sansRenvoi()` de `commun/recherche.js` retire ces mentions de l'index et des résultats, et le saut vers le passage en tient compte. Rien à faire dans les jeux suivants.
+- **Restent** : Spirit Island, Nemesis, Mage Knight, Imperium, Puerto Rico. Pour chacun, soumettre d'abord à Paul la liste des étapes et des points de règle.
