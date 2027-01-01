@@ -12,7 +12,7 @@ usage (depuis la racine du dépôt) : python3 outils/site/rappels.py [appli …]
 import json, re, sys, pathlib
 
 RACINE = pathlib.Path('outils')
-APPLIS = ['imperium', 'nemesis', 'mage-knight', 'puerto-rico', 'spirit-island', 'brass-birmingham']
+APPLIS = ['imperium', 'nemesis', 'mage-knight', 'puerto-rico', 'spirit-island', 'brass-birmingham', 'speakeasy']
 
 
 def lire(appli):

@@ -1,0 +1,327 @@
+# Questions du rappel « Avant de continuer » (Speakeasy), 01/01/2027. Une par étape d'arrivée, hors exercices, ACTE montré et épreuve.
+# Chacune porte sur une étape lue 3 à 5 étapes plus tôt, sur une facette qu'aucune autre question ne pose (quiz d'étape, fins de chapitre, mini-jeux, épreuve).
+# Format : voir imperium.txt. Injecté par : python3 outils/site/rappels.py speakeasy
+
+@ activites | but
+Q: Combien de tours jouerez-vous pendant toute la partie ?
++ Onze
+- Quatre, un par ACTE
+- Treize, un par année de Prohibition
+W: Les quatre ACTES durent 4, 3, 3 et 1 manches, et vous jouez un seul tour par manche.
+q: How many turns will you play in the whole game?
++ Eleven
+- Four, one per ACT
+- Thirteen, one per year of Prohibition
+w: The four ACTS last 4, 3, 3 and 1 rounds, and you take a single turn per round.
+
+@ tour | argent
+Q: Lucky Luciano vous paie. Où va cet argent ?
++ Dans votre coffre
+- Devant vous, en cash
+- Au choix, en cash ou dans votre coffre
+W: Lucky Luciano et vos Livres Comptables paient directement dans le coffre. Vos ventes, elles, vous rapportent du cash.
+q: Lucky Luciano pays you. Where does that money go?
++ To your safe
+- In front of you, as cash
+- Your choice, cash or safe
+w: Lucky Luciano and your Books pay straight into the safe. Your sales bring you cash.
+
+@ discuter | manhattan
+Q: Une tuile Ville attend sur un emplacement Bâtiment. Comment l'obtenir ?
++ En ouvrant un Bâtiment à cet endroit
+- En y amenant un Camion
+- En y envoyant un Capo
+W: La tuile est à vous si vous vous installez sur cet emplacement. Les Capos, eux, vont dans les huit Lieux.
+q: A City tile is waiting on a building space. How do you get it?
++ By opening a building there
+- By bringing a Truck there
+- By sending a Capo there
+w: The tile is yours if you settle on that space. Capos go to the eight locations.
+
+@ jouer-carte | activites
+Q: Vous voulez garder plus de Gangsters prêts à partir en mission. Quel niveau augmentez-vous ?
++ Salon VIP
+- Force
+- Soirée
+W: Le Salon VIP fixe le nombre de Gangsters de votre Zone VIP. La Force, c'est votre puissance en attaque et en défense.
+q: You want to keep more Family Members ready for a mission. Which level do you increase?
++ VIP Room
+- Strength
+- Party
+w: The VIP Room sets how many Family Members fit in your VIP area. Strength is your power in attack and defense.
+
+@ niveaux | tour
+Q: Vous avez déjà cinq cartes Activité en main. Que faites-vous à la fin de votre tour ?
++ Vous piochez une carte et vous les gardez toutes
+- Vous piochez une carte, puis vous en défaussez une
+- Vous ne piochez pas
+W: Votre tour se termine toujours par une pioche, et il n'y a pas de limite de cartes en main.
+q: You already have five Operations cards in hand. What do you do at the end of your turn?
++ Draw a card and keep them all
+- Draw a card, then discard one
+- Skip drawing
+w: Your turn always ends with a draw, and there is no hand limit.
+
+@ ouvrir | discuter
+Q: Une des actions de votre Personne Véreuse ne vous intéresse pas. Que faites-vous ?
++ Vous la sautez, et vous faites les autres
+- Vous la faites quand même, elle est obligatoire
+- Vous vous arrêtez là, les suivantes sont perdues
+W: Vous pouvez sauter les actions qui ne vous intéressent pas. Seul le Restaurant a une action obligatoire.
+q: One of the actions of your Person of Interest is of no interest to you. What do you do?
++ Skip it, and take the others
+- Take it anyway, it's mandatory
+- Stop there, the next ones are lost
+w: You can skip the actions you don't want. Only the Restaurant has a mandatory action.
+
+@ mafieux | jouer-carte
+Q: Une carte Soirée est posée sur votre plateau depuis deux tours. Que vous apporte-t-elle encore ?
++ Son Influence
+- Son bonus, à chaque tour
+- Son action, une fois par tour
+W: Le bonus et l'action ne servent qu'au moment où vous posez la carte. Son Influence compte tant qu'elle reste en place.
+q: A Party card has been on your board for two turns. What does it still give you?
++ Its Leverage
+- Its benefit, every turn
+- Its action, once per turn
+w: The benefit and the action only happen when you place the card. Its Leverage counts as long as it stays there.
+
+@ actif | niveaux
+Q: À quoi vous sert une Notoriété élevée ?
++ À vendre vos tonneaux plus cher
+- À payer vos Bâtiments moins cher
+- À éloigner les Flics
+W: La Notoriété fixe le prix de vos tonneaux. Plusieurs de ses cases donnent aussi un bonus à l'arrivée.
+q: What is a high Infamy good for?
++ Selling your barrels for more money
+- Paying less for your buildings
+- Keeping the Cops away
+w: Infamy sets the price of your barrels. Several of its spaces also give a benefit when you reach them.
+
+@ grands | ouvrir
+Q: Vous avez un Speakeasy dans le District 4. Où pouvez-vous ouvrir le prochain ?
++ Dans n'importe quel District qui a un emplacement libre
+- Dans un District voisin du 4
+- Dans la même Zone que le premier
+W: Vos Bâtiments n'ont pas besoin d'être voisins. Il suffit d'un emplacement libre, où que ce soit.
+q: You have a Speakeasy in district 4. Where can you open the next one?
++ In any district with an empty space
+- In a district next to district 4
+- In the same Zone as the first one
+w: Your buildings don't have to be neighbors. Any empty space will do, wherever it is.
+
+@ ameliorer | mafieux
+Q: Vous rendez un Homme de Main pour attaquer des Mafieux. Lequel rendez-vous ?
++ Celui de la case la plus chère
+- Celui de la case la moins chère
+- Celui de votre choix
+W: On rend d'abord les Hommes de Main dont la case indique le prix le plus élevé.
+q: You return a Goon to attack some Mobsters. Which one do you return?
++ The one on the most expensive space
+- The one on the cheapest space
+- Any one you like
+w: Goons are returned starting from the space with the highest price.
+
+@ produire | actif
+Q: Pouvez-vous ouvrir un Speakeasy dans un District où il y a un Flic ?
++ Oui, mais il restera inactif tant qu'aucun Gangster ne le protège
+- Oui, et le Flic s'en va
+- Non, le District est fermé
+W: Le Flic n'empêche pas d'ouvrir un Bâtiment. Il l'empêche de fonctionner, jusqu'à l'arrivée d'un Gangster.
+q: Can you open a Speakeasy in a district with a Cop?
++ Yes, but it won't be Operating until a Family Member protects it
+- Yes, and the Cop leaves
+- No, the district is closed
+w: A Cop doesn't stop you from opening a building. It stops the building from Operating, until a Family Member arrives.
+
+@ camions | grands
+Q: En plus de vendre l'alcool au prix fort, que vous apporte un Casino actif ?
++ Du cash, à la fin de certaines manches
+- Un Gangster, dès son ouverture
+- Une remise sur vos Nightclubs
+W: Un Casino actif rapporte du cash à la fin de chaque manche où quelqu'un est allé au Restaurant.
+q: Besides selling alcohol at the top price, what does an Operating Casino bring you?
++ Cash, at the end of some rounds
+- A Family Member, as soon as it opens
+- A discount on your Nightclubs
+w: An Operating Casino earns cash at the end of each round in which someone went to the Restaurant.
+
+@ contrebande | ameliorer
+Q: Vous améliorez un Speakeasy en Nightclub. Que devient le Speakeasy ?
++ Il quitte la partie
+- Il revient sur votre plateau, prêt à resservir
+- Il reste à côté du Nightclub
+W: Le Nightclub prend sa place dans le District, et le Speakeasy ne resservira plus.
+q: You upgrade a Speakeasy into a Nightclub. What happens to the Speakeasy?
++ It leaves the game
+- It goes back to your board, ready to be used again
+- It stays next to the Nightclub
+w: The Nightclub takes its place in the district, and the Speakeasy won't be used again.
+
+@ vendre | produire
+Q: Vous produisez 2 tonneaux. Où les posez-vous ?
++ Sur votre plateau Activités, dans le cadre Distillerie
+- Dans votre Camion
+- À côté de deux de vos Speakeasies
+W: Ils attendent sur votre plateau. Un Camion devra passer les charger dans le District de votre Distillerie.
+q: You produce 2 barrels. Where do you put them?
++ On your Operations board, in the Stills frame
+- In your Truck
+- Next to two of your Speakeasies
+w: They wait on your board. A Truck will have to come and load them in the district of your Stills.
+
+@ gangster | camions
+Q: Votre Camion termine son trajet avec 1 tonneau à bord. Que devient ce tonneau ?
++ Il reste dans le Camion pour la prochaine livraison
+- Il retourne dans la réserve
+- Il revient à votre Distillerie
+W: Un Camion peut finir son trajet chargé, et il repartira de là où il s'est arrêté.
+q: Your Truck ends its route with 1 barrel on board. What happens to that barrel?
++ It stays in the Truck for the next delivery
+- It goes back to the supply
+- It returns to your Stills
+w: A Truck can end its route loaded, and it will set off again from where it stopped.
+
+@ proteger | contrebande
+Q: Vos deux Camions, vides, sont dans le District où un Bateau bien rempli est amarré. Combien de tonneaux pouvez-vous lui acheter au plus ?
++ 2
+- 4, soit 2 par Camion
+- Tous ceux que vous pouvez payer
+W: La limite est de 2 tonneaux par Bateau, même avec deux Camions sur place. Ensuite, le Bateau s'en va.
+q: Your two empty Trucks are in the district where a well-stocked Ship is docked. How many barrels can you buy from it at most?
++ 2
+- 4, so 2 per Truck
+- As many as you can pay for
+w: The limit is 2 barrels per Ship, even with two Trucks there. Then the Ship leaves.
+
+@ renforts | vendre
+Q: Un tonneau est encore dans votre Camion. Pouvez-vous le vendre ?
++ Non, il doit d'abord être livré à côté d'un Bâtiment actif
+- Oui, au prix le plus bas
+- Oui, si le Camion est dans le District d'un de vos bars
+W: Seuls les tonneaux posés à côté de vos Bâtiments actifs se vendent.
+q: A barrel is still in your Truck. Can you sell it?
++ No, it must first be delivered next to an Operating building
+- Yes, at the lowest price
+- Yes, if the Truck is in the district of one of your bars
+w: Only barrels placed next to your Operating buildings can be sold.
+
+@ embuscade | gangster
+Q: Vous placez un Gangster aux Docks. Qu'est-ce qui décide du bonus que vous recevez ?
++ La rangée où vous le placez
+- La colonne où vous le placez
+- Le Bateau amarré dans cette Zone
+W: Le bonus est imprimé au bout de la rangée. La colonne, elle, correspond à une Zone de Manhattan.
+q: You place a Family Member at the Docks. What decides the benefit you gain?
++ The row where you place it
+- The column where you place it
+- The Ship docked in that Zone
+w: The benefit is printed at the end of the row. The column matches a Zone of Manhattan.
+
+@ ordre-tour | proteger
+Q: Votre Nightclub et votre Speakeasy sont dans le même District, avec un Flic. Un Gangster est posé à côté du Nightclub. Lesquels sont actifs ?
++ Le Nightclub seulement
+- Les deux
+- Aucun des deux
+W: Un Gangster protège un seul Bâtiment, celui à côté duquel il est posé.
+q: Your Nightclub and your Speakeasy are in the same district, with a Cop. A Family Member is next to the Nightclub. Which ones are Operating?
++ Only the Nightclub
+- Both
+- Neither
+w: A Family Member protects a single building, the one it's placed next to.
+
+@ tuiles-ville | renforts
+Q: Vous avez déjà un Associé, et vous vous associez à un autre Mafieux. Que devient le premier ?
++ Il retourne sur le plateau Mafieux
+- Il reste, vous avez désormais deux Associés
+- Il quitte la partie
+W: Vous n'avez qu'un seul Associé à la fois. L'ancien reprend sa place sur le plateau Mafieux.
+q: You already have an Associate, and you associate with another Mobster. What happens to the first one?
++ They go back to the Mobster board
+- They stay, you now have two Associates
+- They leave the game
+w: You only have one Associate at a time. The previous one goes back to the Mobster board.
+
+@ livres | embuscade
+Q: Votre Associé peut-il vous prêter sa Force pour une embuscade ?
++ Non, jamais
+- Oui, si vous le payez
+- Oui, si son District est dans la Zone du Bateau
+W: Votre Associé aide contre les Speakeasies Mafieux et pour défendre vos Bâtiments. Aux Docks, il reste à la maison.
+q: Can your Associate lend you their strength for an ambush?
++ No, never
+- Yes, if you pay them
+- Yes, if their district is in the Ship's Zone
+w: Your Associate helps against Mobster Speakeasies and to defend your buildings. For the Docks, they stay at home.
+
+@ parc | ordre-tour
+Q: Vous n'avez plus aucune carte en main. Pouvez-vous envoyer un Capo au Restaurant ?
++ Non, l'entrée vous coûte une carte
+- Oui, mais vous prenez la dernière place
+- Oui, mais vous ne faites qu'une action au lieu de deux
+W: Défausser une carte Activité de votre main est obligatoire pour entrer au Restaurant.
+q: You have no cards left in hand. Can you send a Capo to the Restaurant?
++ No, getting in costs you a card
+- Yes, but you take the last place
+- Yes, but you only take one action instead of two
+w: Discarding an Operations card from your hand is mandatory to enter the Restaurant.
+
+@ reglements | tuiles-ville
+Q: Vous jouez une tuile Ville « Ouvrir un Speakeasy ». Combien payez-vous le Bâtiment ?
++ Son prix habituel
+- Rien, la tuile l'offre
+- La moitié de son prix
+W: La tuile vous évite seulement d'envoyer un Capo au Bureau des Entreprises. Le Bâtiment se paie normalement.
+q: You play an “Open a Speakeasy” City tile. How much do you pay for the building?
++ Its usual price
+- Nothing, the tile covers it
+- Half its price
+w: The tile only saves you from sending a Capo to the Contractor Office. You pay for the building as usual.
+
+@ defendre | livres
+Q: Vous remplissez deux objectifs différents des Docks, et vous avez 2 Livres. Que pouvez-vous placer ?
++ Un Livre sur chacun des deux objectifs
+- Un seul Livre, car c'est la même famille
+- Vos deux Livres sur le même objectif
+W: La limite est d'un Livre par objectif. Vous pouvez en remplir plusieurs dans une même famille.
+q: You fulfill two different Docks goals, and you have 2 Books. What can you place?
++ One Book on each of the two goals
+- Only one Book, because it's the same family
+- Both Books on the same goal
+w: The limit is one Book per goal. You can fulfill several goals in the same family.
+
+@ controle | parc
+Q: Au Parc, vous échangez votre Capo avec celui d'un adversaire. Que reçoit cet adversaire ?
++ Un bonus qu'il choisit parmi trois
+- Rien, c'est le risque du métier
+- Les actions de la personne du Parc
+W: Il choisit entre 1 jeton Influence, 1 tuile Ville et 1 Livre, et il garde ce qu'il avait déjà gagné.
+q: At the Park, you exchange your Capo with an opponent's. What does that opponent gain?
++ A benefit they choose from three
+- Nothing, it's an occupational hazard
+- The actions of the person at the Park
+w: They choose between 1 Leverage token, 1 City tile and 1 Book, and they keep what they had already gained.
+
+@ paiement | reglements
+Q: À partir de quand savez-vous dans quels Districts les Mafieux vont arriver ?
++ Dès le début de l'ACTE
+- Au moment où l'on révèle la tuile Mafieux
+- Une fois que tous les Capos ont joué
+W: Les tuiles rouges sont posées dans les Districts pendant tout l'ACTE. Seule l'identité du Mafieux reste une surprise.
+q: From what point do you know which districts the Mobsters will arrive in?
++ From the start of the ACT
+- When the Mobster tile is revealed
+- Once every Capo has been played
+w: The red tiles are in the districts during the whole ACT. Only the Mobster's identity remains a surprise.
+
+@ decompte | controle
+Q: Dans un District, il y a votre Distillerie, active, et deux Speakeasies Mafieux. Qui contrôle ce District ?
++ Vous
+- Les Mafieux, à deux contre un
+- Personne
+W: Les Mafieux ne contrôlent un District que si aucun joueur n'y a de Bâtiment actif. Une simple Distillerie suffit donc !
+q: In a district, there are your Stills, Operating, and two Mobster Speakeasies. Who controls this district?
++ You
+- The Mobsters, two against one
+- No one
+w: The Mobsters only control a district if no player has an Operating building there. So mere Stills are enough!

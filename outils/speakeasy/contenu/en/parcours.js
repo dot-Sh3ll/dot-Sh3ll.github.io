@@ -73,7 +73,13 @@ tb:{
   piano:["soi","Party “Piano Lounge”","1 Book","sell barrels",2],mars:["soi","Party “March 20 Jazz”","1 Family Member","sell barrels",1],
   doc:["dis","Stills “Ask your Doctor”","1 free Goon","produce barrels",2],luna:["dis","Stills “Luna Whiskey”","1 Family Member or 1 Helper card","produce barrels",1],
   flo2:["flo","Fleet","none","pick up and deliver, with +2 range",2],flo1:["flo","Fleet","1 Helper card","pick up and deliver",1]}},
-hp:[],
+hp:[{id:"reprise",t:"Yes, and I need a refresher",l:"Fourteen situations drawn from the whole tutorial, with their drawings. A mistake? The summary line sends you back to the step to reread.",lab:"rp"},
+ {id:"avant-de-jouer",t:"Mini-quiz before you play again",l:"Six questions to check that the rules people forget most are still there. Nothing is saved.",lab:"av"}],
+rp:{h:"Nothing is saved, do it again whenever you like.",bravo:"It all came back, without a mistake. Enjoy your game!",revoir:"Refresher finished. Each line marked ✗ opens the step to reread before you play.",
+ qs:{"c6-pla":"You go to the Restaurant with 2 cards in hand, and you want to keep one for your next turn. Which place do you choose?","c7-hie":"Who controls district 8?"},
+ bq:{contrebande:"The Ship leaves for the next free Port",vendre:"Only Operating buildings sell",proteger:"Each Family Member you send requires Leverage",embuscade:"You need a Family Member of your own in the column",livres:"A Zone goal requires protected buildings",decompte:"Only protected buildings score at the end"}},
+av:{h:"The rules most often forgotten.",bravo:"Six out of six, you are ready. Enjoy your game!",revoir:"Quiz finished. Each line marked ✗ opens the step to reread before you play.",
+ bq:{tour:"Only one Helper card per turn",niveaux:"Increasing a level moves your Infamy forward",renforts:"A Goon costs the price of their space","ordre-tour":"One visit to the Restaurant makes every Operating Casino pay",parc:"At the Park, you exchange with an opponent",controle:"Only one building counts per player"}},
 e:[
 {id:"but",b:0,pos:0,t:"Become the richest in Manhattan",l:"New York, 1920. Prohibition has just outlawed alcohol… and you fully intend to make a living from it! You run a crime family, you open secret bars, the Speakeasies, and you keep them supplied.",
  r:["<b>The most money wins.</b> There are no victory points here: at the end of the game you count your money, and the richest player wins.",
@@ -744,3 +750,305 @@ aide:`<h1>Reference</h1>
 <li><b>When you have Helper cards:</b> each different bottle is worth the amount on its card. A duplicate bottle only counts once. Count the cards behind your screen too.</li>
 <li><b>When there's a tie:</b> protected buildings, then buildings overall, then placed Books, then Family Members in play.</li></ul>`
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/speakeasy.txt, ne pas modifier ici */
+PARC.rap={
+"activites": {
+"de": "but",
+"q": "How many turns will you play in the whole game?",
+"o": [
+"Eleven",
+"Four, one per ACT",
+"Thirteen, one per year of Prohibition"
+],
+"a": 0,
+"w": "The four ACTS last 4, 3, 3 and 1 rounds, and you take a single turn per round."
+},
+"tour": {
+"de": "argent",
+"q": "Lucky Luciano pays you. Where does that money go?",
+"o": [
+"To your safe",
+"In front of you, as cash",
+"Your choice, cash or safe"
+],
+"a": 0,
+"w": "Lucky Luciano and your Books pay straight into the safe. Your sales bring you cash."
+},
+"discuter": {
+"de": "manhattan",
+"q": "A City tile is waiting on a building space. How do you get it?",
+"o": [
+"By opening a building there",
+"By bringing a Truck there",
+"By sending a Capo there"
+],
+"a": 0,
+"w": "The tile is yours if you settle on that space. Capos go to the eight locations."
+},
+"jouer-carte": {
+"de": "activites",
+"q": "You want to keep more Family Members ready for a mission. Which level do you increase?",
+"o": [
+"VIP Room",
+"Strength",
+"Party"
+],
+"a": 0,
+"w": "The VIP Room sets how many Family Members fit in your VIP area. Strength is your power in attack and defense."
+},
+"niveaux": {
+"de": "tour",
+"q": "You already have five Operations cards in hand. What do you do at the end of your turn?",
+"o": [
+"Draw a card and keep them all",
+"Draw a card, then discard one",
+"Skip drawing"
+],
+"a": 0,
+"w": "Your turn always ends with a draw, and there is no hand limit."
+},
+"ouvrir": {
+"de": "discuter",
+"q": "One of the actions of your Person of Interest is of no interest to you. What do you do?",
+"o": [
+"Skip it, and take the others",
+"Take it anyway, it's mandatory",
+"Stop there, the next ones are lost"
+],
+"a": 0,
+"w": "You can skip the actions you don't want. Only the Restaurant has a mandatory action."
+},
+"mafieux": {
+"de": "jouer-carte",
+"q": "A Party card has been on your board for two turns. What does it still give you?",
+"o": [
+"Its Leverage",
+"Its benefit, every turn",
+"Its action, once per turn"
+],
+"a": 0,
+"w": "The benefit and the action only happen when you place the card. Its Leverage counts as long as it stays there."
+},
+"actif": {
+"de": "niveaux",
+"q": "What is a high Infamy good for?",
+"o": [
+"Selling your barrels for more money",
+"Paying less for your buildings",
+"Keeping the Cops away"
+],
+"a": 0,
+"w": "Infamy sets the price of your barrels. Several of its spaces also give a benefit when you reach them."
+},
+"grands": {
+"de": "ouvrir",
+"q": "You have a Speakeasy in district 4. Where can you open the next one?",
+"o": [
+"In any district with an empty space",
+"In a district next to district 4",
+"In the same Zone as the first one"
+],
+"a": 0,
+"w": "Your buildings don't have to be neighbors. Any empty space will do, wherever it is."
+},
+"ameliorer": {
+"de": "mafieux",
+"q": "You return a Goon to attack some Mobsters. Which one do you return?",
+"o": [
+"The one on the most expensive space",
+"The one on the cheapest space",
+"Any one you like"
+],
+"a": 0,
+"w": "Goons are returned starting from the space with the highest price."
+},
+"produire": {
+"de": "actif",
+"q": "Can you open a Speakeasy in a district with a Cop?",
+"o": [
+"Yes, but it won't be Operating until a Family Member protects it",
+"Yes, and the Cop leaves",
+"No, the district is closed"
+],
+"a": 0,
+"w": "A Cop doesn't stop you from opening a building. It stops the building from Operating, until a Family Member arrives."
+},
+"camions": {
+"de": "grands",
+"q": "Besides selling alcohol at the top price, what does an Operating Casino bring you?",
+"o": [
+"Cash, at the end of some rounds",
+"A Family Member, as soon as it opens",
+"A discount on your Nightclubs"
+],
+"a": 0,
+"w": "An Operating Casino earns cash at the end of each round in which someone went to the Restaurant."
+},
+"contrebande": {
+"de": "ameliorer",
+"q": "You upgrade a Speakeasy into a Nightclub. What happens to the Speakeasy?",
+"o": [
+"It leaves the game",
+"It goes back to your board, ready to be used again",
+"It stays next to the Nightclub"
+],
+"a": 0,
+"w": "The Nightclub takes its place in the district, and the Speakeasy won't be used again."
+},
+"vendre": {
+"de": "produire",
+"q": "You produce 2 barrels. Where do you put them?",
+"o": [
+"On your Operations board, in the Stills frame",
+"In your Truck",
+"Next to two of your Speakeasies"
+],
+"a": 0,
+"w": "They wait on your board. A Truck will have to come and load them in the district of your Stills."
+},
+"gangster": {
+"de": "camions",
+"q": "Your Truck ends its route with 1 barrel on board. What happens to that barrel?",
+"o": [
+"It stays in the Truck for the next delivery",
+"It goes back to the supply",
+"It returns to your Stills"
+],
+"a": 0,
+"w": "A Truck can end its route loaded, and it will set off again from where it stopped."
+},
+"proteger": {
+"de": "contrebande",
+"q": "Your two empty Trucks are in the district where a well-stocked Ship is docked. How many barrels can you buy from it at most?",
+"o": [
+"2",
+"4, so 2 per Truck",
+"As many as you can pay for"
+],
+"a": 0,
+"w": "The limit is 2 barrels per Ship, even with two Trucks there. Then the Ship leaves."
+},
+"renforts": {
+"de": "vendre",
+"q": "A barrel is still in your Truck. Can you sell it?",
+"o": [
+"No, it must first be delivered next to an Operating building",
+"Yes, at the lowest price",
+"Yes, if the Truck is in the district of one of your bars"
+],
+"a": 0,
+"w": "Only barrels placed next to your Operating buildings can be sold."
+},
+"embuscade": {
+"de": "gangster",
+"q": "You place a Family Member at the Docks. What decides the benefit you gain?",
+"o": [
+"The row where you place it",
+"The column where you place it",
+"The Ship docked in that Zone"
+],
+"a": 0,
+"w": "The benefit is printed at the end of the row. The column matches a Zone of Manhattan."
+},
+"ordre-tour": {
+"de": "proteger",
+"q": "Your Nightclub and your Speakeasy are in the same district, with a Cop. A Family Member is next to the Nightclub. Which ones are Operating?",
+"o": [
+"Only the Nightclub",
+"Both",
+"Neither"
+],
+"a": 0,
+"w": "A Family Member protects a single building, the one it's placed next to."
+},
+"tuiles-ville": {
+"de": "renforts",
+"q": "You already have an Associate, and you associate with another Mobster. What happens to the first one?",
+"o": [
+"They go back to the Mobster board",
+"They stay, you now have two Associates",
+"They leave the game"
+],
+"a": 0,
+"w": "You only have one Associate at a time. The previous one goes back to the Mobster board."
+},
+"livres": {
+"de": "embuscade",
+"q": "Can your Associate lend you their strength for an ambush?",
+"o": [
+"No, never",
+"Yes, if you pay them",
+"Yes, if their district is in the Ship's Zone"
+],
+"a": 0,
+"w": "Your Associate helps against Mobster Speakeasies and to defend your buildings. For the Docks, they stay at home."
+},
+"parc": {
+"de": "ordre-tour",
+"q": "You have no cards left in hand. Can you send a Capo to the Restaurant?",
+"o": [
+"No, getting in costs you a card",
+"Yes, but you take the last place",
+"Yes, but you only take one action instead of two"
+],
+"a": 0,
+"w": "Discarding an Operations card from your hand is mandatory to enter the Restaurant."
+},
+"reglements": {
+"de": "tuiles-ville",
+"q": "You play an “Open a Speakeasy” City tile. How much do you pay for the building?",
+"o": [
+"Its usual price",
+"Nothing, the tile covers it",
+"Half its price"
+],
+"a": 0,
+"w": "The tile only saves you from sending a Capo to the Contractor Office. You pay for the building as usual."
+},
+"defendre": {
+"de": "livres",
+"q": "You fulfill two different Docks goals, and you have 2 Books. What can you place?",
+"o": [
+"One Book on each of the two goals",
+"Only one Book, because it's the same family",
+"Both Books on the same goal"
+],
+"a": 0,
+"w": "The limit is one Book per goal. You can fulfill several goals in the same family."
+},
+"controle": {
+"de": "parc",
+"q": "At the Park, you exchange your Capo with an opponent's. What does that opponent gain?",
+"o": [
+"A benefit they choose from three",
+"Nothing, it's an occupational hazard",
+"The actions of the person at the Park"
+],
+"a": 0,
+"w": "They choose between 1 Leverage token, 1 City tile and 1 Book, and they keep what they had already gained."
+},
+"paiement": {
+"de": "reglements",
+"q": "From what point do you know which districts the Mobsters will arrive in?",
+"o": [
+"From the start of the ACT",
+"When the Mobster tile is revealed",
+"Once every Capo has been played"
+],
+"a": 0,
+"w": "The red tiles are in the districts during the whole ACT. Only the Mobster's identity remains a surprise."
+},
+"decompte": {
+"de": "controle",
+"q": "In a district, there are your Stills, Operating, and two Mobster Speakeasies. Who controls this district?",
+"o": [
+"You",
+"The Mobsters, two against one",
+"No one"
+],
+"a": 0,
+"w": "The Mobsters only control a district if no player has an Operating building there. So mere Stills are enough!"
+}
+};
+/*/rap*/

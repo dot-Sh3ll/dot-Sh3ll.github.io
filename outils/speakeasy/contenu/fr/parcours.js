@@ -75,7 +75,13 @@ tb:{
   piano:["soi","Soirée « Piano Lounge »","1 Livre Comptable","vendre des tonneaux",2],mars:["soi","Soirée « March 20 Jazz »","1 Gangster","vendre des tonneaux",1],
   doc:["dis","Distillerie « Ask your Doctor »","1 Homme de Main gratuit","produire des tonneaux",2],luna:["dis","Distillerie « Luna Whiskey »","1 Gangster ou 1 carte Assistant","produire des tonneaux",1],
   flo2:["flo","Flotte","aucun","charger et livrer, avec +2 de portée",2],flo1:["flo","Flotte","1 carte Assistant","charger et livrer",1]}},
-hp:[],
+hp:[{id:"reprise",t:"Oui, et j'ai besoin de me rafraîchir la mémoire",l:"Quatorze situations tirées de tout le tutoriel, avec leurs dessins. Une erreur ? La ligne du bilan vous renvoie à l'étape à relire.",lab:"rp"},
+ {id:"avant-de-jouer",t:"Mini-quiz avant d'y rejouer",l:"Six questions pour vérifier que les règles qu'on oublie le plus sont bien là. Rien n'est enregistré.",lab:"av"}],
+rp:{h:"Rien n'est enregistré, refaites-le quand vous voulez.",bravo:"Tout est revenu, sans faute. Bonne partie !",revoir:"Reprise terminée. Chaque ligne marquée ✗ ouvre l'étape à relire avant de jouer.",
+ qs:{"c6-pla":"Vous allez au Restaurant avec 2 cartes en main, et vous voulez en garder une pour votre prochain tour. Quelle place choisissez-vous ?","c7-hie":"Qui contrôle le District 8 ?"},
+ bq:{contrebande:"Le Bateau part vers le prochain Port libre",vendre:"Seuls les Bâtiments actifs vendent",proteger:"Chaque Gangster envoyé demande de l'Influence",embuscade:"Il faut un Gangster à vous dans la colonne",livres:"Un objectif de Zone demande des Bâtiments protégés",decompte:"Seuls les Bâtiments protégés rapportent à la fin"}},
+av:{h:"Les règles les plus souvent oubliées.",bravo:"Six sur six, vous êtes prêt. Bonne partie !",revoir:"Quiz terminé. Chaque ligne marquée ✗ ouvre l'étape à relire avant de jouer.",
+ bq:{tour:"Une seule carte Assistant par tour",niveaux:"Augmenter un niveau fait avancer la Notoriété",renforts:"Un Homme de Main coûte le prix de sa case","ordre-tour":"Une visite au Restaurant fait payer tous les Casinos actifs",parc:"Au Parc, on échange avec un adversaire",controle:"Un seul Bâtiment compte par joueur"}},
 e:[
 {id:"but",b:0,pos:0,t:"Devenir le plus riche de Manhattan",l:"New York, 1920. La Prohibition vient d'interdire l'alcool… et vous comptez bien en vivre ! Vous dirigez une famille mafieuse, vous ouvrez des bars clandestins, les Speakeasies, et vous les approvisionnez.",
  r:["<b>Le plus d'argent gagne.</b> Pas de points de victoire ici : à la fin de la partie, on compte votre argent, et le plus riche l'emporte.",
@@ -746,3 +752,305 @@ aide:`<h1>Aide-mémoire</h1>
 <li><b>Quand vous avez des cartes Assistant :</b> chaque bouteille différente rapporte la somme de sa carte. Une bouteille en double ne compte qu'une fois. Comptez aussi les cartes derrière votre écran.</li>
 <li><b>Quand il y a égalité :</b> Bâtiments protégés, puis Bâtiments en tout, puis Livres falsifiés, puis Gangsters présents.</li></ul>`
 };
+/*rap*/
+/* questions du rappel « Avant de continuer » : générées par outils/site/rappels.py depuis outils/site/rappels/speakeasy.txt, ne pas modifier ici */
+PARC.rap={
+"activites": {
+"de": "but",
+"q": "Combien de tours jouerez-vous pendant toute la partie ?",
+"o": [
+"Onze",
+"Quatre, un par ACTE",
+"Treize, un par année de Prohibition"
+],
+"a": 0,
+"w": "Les quatre ACTES durent 4, 3, 3 et 1 manches, et vous jouez un seul tour par manche."
+},
+"tour": {
+"de": "argent",
+"q": "Lucky Luciano vous paie. Où va cet argent ?",
+"o": [
+"Dans votre coffre",
+"Devant vous, en cash",
+"Au choix, en cash ou dans votre coffre"
+],
+"a": 0,
+"w": "Lucky Luciano et vos Livres Comptables paient directement dans le coffre. Vos ventes, elles, vous rapportent du cash."
+},
+"discuter": {
+"de": "manhattan",
+"q": "Une tuile Ville attend sur un emplacement Bâtiment. Comment l'obtenir ?",
+"o": [
+"En ouvrant un Bâtiment à cet endroit",
+"En y amenant un Camion",
+"En y envoyant un Capo"
+],
+"a": 0,
+"w": "La tuile est à vous si vous vous installez sur cet emplacement. Les Capos, eux, vont dans les huit Lieux."
+},
+"jouer-carte": {
+"de": "activites",
+"q": "Vous voulez garder plus de Gangsters prêts à partir en mission. Quel niveau augmentez-vous ?",
+"o": [
+"Salon VIP",
+"Force",
+"Soirée"
+],
+"a": 0,
+"w": "Le Salon VIP fixe le nombre de Gangsters de votre Zone VIP. La Force, c'est votre puissance en attaque et en défense."
+},
+"niveaux": {
+"de": "tour",
+"q": "Vous avez déjà cinq cartes Activité en main. Que faites-vous à la fin de votre tour ?",
+"o": [
+"Vous piochez une carte et vous les gardez toutes",
+"Vous piochez une carte, puis vous en défaussez une",
+"Vous ne piochez pas"
+],
+"a": 0,
+"w": "Votre tour se termine toujours par une pioche, et il n'y a pas de limite de cartes en main."
+},
+"ouvrir": {
+"de": "discuter",
+"q": "Une des actions de votre Personne Véreuse ne vous intéresse pas. Que faites-vous ?",
+"o": [
+"Vous la sautez, et vous faites les autres",
+"Vous la faites quand même, elle est obligatoire",
+"Vous vous arrêtez là, les suivantes sont perdues"
+],
+"a": 0,
+"w": "Vous pouvez sauter les actions qui ne vous intéressent pas. Seul le Restaurant a une action obligatoire."
+},
+"mafieux": {
+"de": "jouer-carte",
+"q": "Une carte Soirée est posée sur votre plateau depuis deux tours. Que vous apporte-t-elle encore ?",
+"o": [
+"Son Influence",
+"Son bonus, à chaque tour",
+"Son action, une fois par tour"
+],
+"a": 0,
+"w": "Le bonus et l'action ne servent qu'au moment où vous posez la carte. Son Influence compte tant qu'elle reste en place."
+},
+"actif": {
+"de": "niveaux",
+"q": "À quoi vous sert une Notoriété élevée ?",
+"o": [
+"À vendre vos tonneaux plus cher",
+"À payer vos Bâtiments moins cher",
+"À éloigner les Flics"
+],
+"a": 0,
+"w": "La Notoriété fixe le prix de vos tonneaux. Plusieurs de ses cases donnent aussi un bonus à l'arrivée."
+},
+"grands": {
+"de": "ouvrir",
+"q": "Vous avez un Speakeasy dans le District 4. Où pouvez-vous ouvrir le prochain ?",
+"o": [
+"Dans n'importe quel District qui a un emplacement libre",
+"Dans un District voisin du 4",
+"Dans la même Zone que le premier"
+],
+"a": 0,
+"w": "Vos Bâtiments n'ont pas besoin d'être voisins. Il suffit d'un emplacement libre, où que ce soit."
+},
+"ameliorer": {
+"de": "mafieux",
+"q": "Vous rendez un Homme de Main pour attaquer des Mafieux. Lequel rendez-vous ?",
+"o": [
+"Celui de la case la plus chère",
+"Celui de la case la moins chère",
+"Celui de votre choix"
+],
+"a": 0,
+"w": "On rend d'abord les Hommes de Main dont la case indique le prix le plus élevé."
+},
+"produire": {
+"de": "actif",
+"q": "Pouvez-vous ouvrir un Speakeasy dans un District où il y a un Flic ?",
+"o": [
+"Oui, mais il restera inactif tant qu'aucun Gangster ne le protège",
+"Oui, et le Flic s'en va",
+"Non, le District est fermé"
+],
+"a": 0,
+"w": "Le Flic n'empêche pas d'ouvrir un Bâtiment. Il l'empêche de fonctionner, jusqu'à l'arrivée d'un Gangster."
+},
+"camions": {
+"de": "grands",
+"q": "En plus de vendre l'alcool au prix fort, que vous apporte un Casino actif ?",
+"o": [
+"Du cash, à la fin de certaines manches",
+"Un Gangster, dès son ouverture",
+"Une remise sur vos Nightclubs"
+],
+"a": 0,
+"w": "Un Casino actif rapporte du cash à la fin de chaque manche où quelqu'un est allé au Restaurant."
+},
+"contrebande": {
+"de": "ameliorer",
+"q": "Vous améliorez un Speakeasy en Nightclub. Que devient le Speakeasy ?",
+"o": [
+"Il quitte la partie",
+"Il revient sur votre plateau, prêt à resservir",
+"Il reste à côté du Nightclub"
+],
+"a": 0,
+"w": "Le Nightclub prend sa place dans le District, et le Speakeasy ne resservira plus."
+},
+"vendre": {
+"de": "produire",
+"q": "Vous produisez 2 tonneaux. Où les posez-vous ?",
+"o": [
+"Sur votre plateau Activités, dans le cadre Distillerie",
+"Dans votre Camion",
+"À côté de deux de vos Speakeasies"
+],
+"a": 0,
+"w": "Ils attendent sur votre plateau. Un Camion devra passer les charger dans le District de votre Distillerie."
+},
+"gangster": {
+"de": "camions",
+"q": "Votre Camion termine son trajet avec 1 tonneau à bord. Que devient ce tonneau ?",
+"o": [
+"Il reste dans le Camion pour la prochaine livraison",
+"Il retourne dans la réserve",
+"Il revient à votre Distillerie"
+],
+"a": 0,
+"w": "Un Camion peut finir son trajet chargé, et il repartira de là où il s'est arrêté."
+},
+"proteger": {
+"de": "contrebande",
+"q": "Vos deux Camions, vides, sont dans le District où un Bateau bien rempli est amarré. Combien de tonneaux pouvez-vous lui acheter au plus ?",
+"o": [
+"2",
+"4, soit 2 par Camion",
+"Tous ceux que vous pouvez payer"
+],
+"a": 0,
+"w": "La limite est de 2 tonneaux par Bateau, même avec deux Camions sur place. Ensuite, le Bateau s'en va."
+},
+"renforts": {
+"de": "vendre",
+"q": "Un tonneau est encore dans votre Camion. Pouvez-vous le vendre ?",
+"o": [
+"Non, il doit d'abord être livré à côté d'un Bâtiment actif",
+"Oui, au prix le plus bas",
+"Oui, si le Camion est dans le District d'un de vos bars"
+],
+"a": 0,
+"w": "Seuls les tonneaux posés à côté de vos Bâtiments actifs se vendent."
+},
+"embuscade": {
+"de": "gangster",
+"q": "Vous placez un Gangster aux Docks. Qu'est-ce qui décide du bonus que vous recevez ?",
+"o": [
+"La rangée où vous le placez",
+"La colonne où vous le placez",
+"Le Bateau amarré dans cette Zone"
+],
+"a": 0,
+"w": "Le bonus est imprimé au bout de la rangée. La colonne, elle, correspond à une Zone de Manhattan."
+},
+"ordre-tour": {
+"de": "proteger",
+"q": "Votre Nightclub et votre Speakeasy sont dans le même District, avec un Flic. Un Gangster est posé à côté du Nightclub. Lesquels sont actifs ?",
+"o": [
+"Le Nightclub seulement",
+"Les deux",
+"Aucun des deux"
+],
+"a": 0,
+"w": "Un Gangster protège un seul Bâtiment, celui à côté duquel il est posé."
+},
+"tuiles-ville": {
+"de": "renforts",
+"q": "Vous avez déjà un Associé, et vous vous associez à un autre Mafieux. Que devient le premier ?",
+"o": [
+"Il retourne sur le plateau Mafieux",
+"Il reste, vous avez désormais deux Associés",
+"Il quitte la partie"
+],
+"a": 0,
+"w": "Vous n'avez qu'un seul Associé à la fois. L'ancien reprend sa place sur le plateau Mafieux."
+},
+"livres": {
+"de": "embuscade",
+"q": "Votre Associé peut-il vous prêter sa Force pour une embuscade ?",
+"o": [
+"Non, jamais",
+"Oui, si vous le payez",
+"Oui, si son District est dans la Zone du Bateau"
+],
+"a": 0,
+"w": "Votre Associé aide contre les Speakeasies Mafieux et pour défendre vos Bâtiments. Aux Docks, il reste à la maison."
+},
+"parc": {
+"de": "ordre-tour",
+"q": "Vous n'avez plus aucune carte en main. Pouvez-vous envoyer un Capo au Restaurant ?",
+"o": [
+"Non, l'entrée vous coûte une carte",
+"Oui, mais vous prenez la dernière place",
+"Oui, mais vous ne faites qu'une action au lieu de deux"
+],
+"a": 0,
+"w": "Défausser une carte Activité de votre main est obligatoire pour entrer au Restaurant."
+},
+"reglements": {
+"de": "tuiles-ville",
+"q": "Vous jouez une tuile Ville « Ouvrir un Speakeasy ». Combien payez-vous le Bâtiment ?",
+"o": [
+"Son prix habituel",
+"Rien, la tuile l'offre",
+"La moitié de son prix"
+],
+"a": 0,
+"w": "La tuile vous évite seulement d'envoyer un Capo au Bureau des Entreprises. Le Bâtiment se paie normalement."
+},
+"defendre": {
+"de": "livres",
+"q": "Vous remplissez deux objectifs différents des Docks, et vous avez 2 Livres. Que pouvez-vous placer ?",
+"o": [
+"Un Livre sur chacun des deux objectifs",
+"Un seul Livre, car c'est la même famille",
+"Vos deux Livres sur le même objectif"
+],
+"a": 0,
+"w": "La limite est d'un Livre par objectif. Vous pouvez en remplir plusieurs dans une même famille."
+},
+"controle": {
+"de": "parc",
+"q": "Au Parc, vous échangez votre Capo avec celui d'un adversaire. Que reçoit cet adversaire ?",
+"o": [
+"Un bonus qu'il choisit parmi trois",
+"Rien, c'est le risque du métier",
+"Les actions de la personne du Parc"
+],
+"a": 0,
+"w": "Il choisit entre 1 jeton Influence, 1 tuile Ville et 1 Livre, et il garde ce qu'il avait déjà gagné."
+},
+"paiement": {
+"de": "reglements",
+"q": "À partir de quand savez-vous dans quels Districts les Mafieux vont arriver ?",
+"o": [
+"Dès le début de l'ACTE",
+"Au moment où l'on révèle la tuile Mafieux",
+"Une fois que tous les Capos ont joué"
+],
+"a": 0,
+"w": "Les tuiles rouges sont posées dans les Districts pendant tout l'ACTE. Seule l'identité du Mafieux reste une surprise."
+},
+"decompte": {
+"de": "controle",
+"q": "Dans un District, il y a votre Distillerie, active, et deux Speakeasies Mafieux. Qui contrôle ce District ?",
+"o": [
+"Vous",
+"Les Mafieux, à deux contre un",
+"Personne"
+],
+"a": 0,
+"w": "Les Mafieux ne contrôlent un District que si aucun joueur n'y a de Bâtiment actif. Une simple Distillerie suffit donc !"
+}
+};
+/*/rap*/
