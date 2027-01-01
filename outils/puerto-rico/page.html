@@ -515,7 +515,7 @@ function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTM
 /* encarts placés sous l'introduction : raccourcis sur la première étape, défi d'entrée du chapitre, questions de retour */
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
-  if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${P.retT}</p><p class="rappel-p">${P.retP} <button type="button" class="ghost" data-passer>${P.retPasser}</button></p>${qBlock(RV.list,'v',c.id)}</div>`}
+  if(RV.id===c.id)h+=`<details class="rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${P.retT}</summary><p class="rappel-p">${P.retP}</p>${qBlock(RV.list,'v',c.id)}</details>`}
  if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
  const d=!c.hp&&DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
  if(d&&i>0&&CH[i-1].b!==c.b&&CH.some(x=>x.b===c.b&&!x.hp&&!ST.done[x.id]))h+=`<div class="defi"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${P.defiB}</button></div>`;
@@ -551,6 +551,7 @@ if(!ST.vCalc){delete ST.q['carrieres:q1'];delete ST.q['carrieres:q2'];ST.vCalc=1
 /* 02/12/2026, 22 h 13 (Paul : retirer les questions qui vont de soi ou qui se répètent ; « le but, c'est de voir si la personne a compris une fois ») : domaine (1 ouvrier par demi-cercle), tour (personnage déjà pris), paysan (qui renouvelle), producteur (Raffinerie et moment du bonus : redites des cas), fin-du-tour (Pesos et Gouverneur : repris par la question « reste »), tuile (Port sans ouvrier : dit à l'étape grands), aventurier (les autres ne font rien), fin (jetons PV : même règle que le cas). Réponses des questions restantes recopiées à leur nouveau rang, une fois (ST.vAlleg). */
 if(!ST.vAlleg){const q=ST.q,mv=(a,b)=>{if(q[a]!==undefined)q[b]=q[a];else delete q[b];delete q[a]};['domaine:q0','tour:q0','paysan:q1','aventurier:q0','fin:q0'].forEach(k=>delete q[k]);mv('producteur:q2','producteur:q0');delete q['producteur:q1'];mv('fin-du-tour:q2','fin-du-tour:q0');delete q['fin-du-tour:q1'];mv('tuile:c1','tuile:c0');ST.vAlleg=1;saveST()}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
+document.addEventListener('toggle',e=>{if(e.target.id==='retour'&&RV)RV.ouv=e.target.open},true);
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now;saveST()}
 function progress(){const d=CH.filter(c=>!c.hp&&ST.done[c.id]).length,ch=[...new Set(CH.filter(c=>!c.hp).map(c=>c.part))].filter(p=>CH.filter(c=>c.part===p).every(c=>ST.done[c.id])).length,NBC=new Set(CH.filter(c=>!c.hp).map(c=>c.part)).size;$('#bar').style.width=(100*d/NP)+'%';$('#barlabel').textContent={{chapitre_valide_sur}};{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NBC);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=d<NP;const A=$('#lrmp-achat');if(A)A.hidden=d>=NP}
@@ -580,7 +581,6 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
   if(j!==a){$('.why',q).innerHTML=`<b>${PARC.ui.nonRegle}</b> `+src[+kd.slice(1)].w+(de?` <button type="button" class="ghost revoir" data-go="${de.id}">{{rappel_revoir}}</button>`:'');$('.why',q).hidden=false;$$('[data-go]',q).forEach(b=>b.onclick=()=>show(b.dataset.go,true))}else $('.why',q).innerHTML=src[+kd.slice(1)].w;
   saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));
- $$('[data-passer]',R).forEach(b=>b.onclick=()=>{RV.off=1;$('#retour').remove()});
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?{{question_sur_resolue_dont}}:'';

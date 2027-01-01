@@ -500,12 +500,13 @@ function clore(id,v){if(v[1])return finLab(id);rate(id)}
 function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui.brs:PARC.ui.br}</b>${l.length>1?`<ul>${l.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`:`<span>${l[0][1]}</span>`}</div>`:''}
 function connu(c){const z=$('#connubox');if(!z)return;const P=PARC.ui;z.innerHTML=ST.connu&&ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="rappel"><p class="rappel-t">${P.connuT}</p>${CH.filter(x=>x.b===c.b&&!x.hp).flatMap(x=>x.pieges||[]).map((y,i,l)=>i?'':brH(l)).join('')}</div>`:''}
 /* retour après une absence (18 h et plus, 3 étapes terminées au moins) : trois questions sur des étapes terminées, que l'on peut passer */
+document.addEventListener('toggle',e=>{if(e.target.id==='retour'&&RV)RV.ouv=e.target.open},true);
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.quiz&&c.quiz.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.quiz[0],{de:c}));ST.vu=now}
 /* encarts placés sous l'introduction d'une étape : raccourcis de la première étape, défi d'entrée du bloc, questions de retour */
 function encarts(c,i){const P=PARC.ui;let h='';
  if(RV.list.length&&!RV.off){if(RV.id===null){RV.id=c.id;RV.list.forEach((_,k)=>delete ST.q[`${c.id}:v${k}`])}
-  if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${P.retT}</p><p class="rappel-p">${P.retP} <button type="button" class="ghost" data-passer>${P.retPasser}</button></p>${qBlock(RV.list,'v',c.id)}</div>`}
+  if(RV.id===c.id)h+=`<details class="rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${P.retT}</summary><p class="rappel-p">${P.retP}</p>${qBlock(RV.list,'v',c.id)}</details>`}
  if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
  const d=!c.hp&&DEFI[c.b]&&CH.find(x=>x.id===DEFI[c.b]);
  if(d&&i>0&&CH[i-1].b!==c.b&&CH.some(x=>x.b===c.b&&!x.hp&&!ST.done[x.id]))h+=`<div class="defi"><span><b>${P.defiT}</b> ${P.defiP.replace('{t}',d.t)}</span><button type="button" data-go="${d.id}">${P.defiB}</button></div>`;
@@ -691,7 +692,6 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
   if(j!==a){$('.why',q).innerHTML={{reponse_fausse}}+(de?` <button type="button" class="ghost revoir" data-go="${de.id}">{{rappel_revoir}}</button>`:'');$('.why',q).hidden=false;$$('[data-go]',q).forEach(b=>b.onclick=()=>show(b.dataset.go,true))}else $('.why',q).innerHTML=src[+kd.slice(1)].w;
   saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=e=>{e.preventDefault();tab(b.dataset.tab)});
- $$('[data-passer]',R).forEach(b=>b.onclick=()=>{RV.off=1;$('#retour').remove()});
  check(c);connu(c);toc();progress();if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)window.scrollTo(0,0)}
 function check(c){const all=[...(c.quiz||[]).map((_,i)=>`${c.id}:q${i}`),...(c.cas||[]).map((_,i)=>`${c.id}:c${i}`)];const ok=all.filter(k=>ST.q[k]&&ST.q[k].ok).length,first=all.filter(k=>ST.q[k]&&ST.q[k].first).length;
  const sc=$('#qscore');if(sc)sc.textContent=ok?{{bilan_quiz}}:'';

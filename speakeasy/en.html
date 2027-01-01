@@ -400,10 +400,6 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
   body.livre .lrmp-ex .ex-nav button.pri{order:-1;flex:1 1 100%}
 }
 </style>
-<!--commun-->
-<link rel="stylesheet" href="../commun/tokens.css?v=858521e0">
-<link rel="stylesheet" href="../commun/composants.css?v=29c3c75a">
-<!--/commun-->
 <!--pwa-->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
@@ -416,6 +412,10 @@ body.livre .lrmp-ex .ex-clavier{color:var(--muted)}
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 <script data-goatcounter="https://shell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--/pwa-->
+<!--commun-->
+<link rel="stylesheet" href="../commun/tokens.css?v=858521e0">
+<link rel="stylesheet" href="../commun/composants.css?v=658637ec">
+<!--/commun-->
 </head>
 <body class="livre">
 <header class="sitehead">
@@ -651,7 +651,7 @@ blocs:["The setting","Your first ACT","Your buildings","The booze","Your crew","
 venir:[],
 pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game","When you produce barrels","On your turn · Garage","When one of your Trucks delivers","When you sell barrels","When you gain a Family Member","On your turn · City Hall","On your turn · Commission","On your turn · Docks","On your turn · Restaurant","On your turn · Park","End of the ACT · Mob War","End of the ACT · Cops and control","End of the ACT · Payout","ACT 4 · a single round"],
 ui:{
- sch:"Diagram {n}", retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",retPasser:"Skip",horsT:"Off the path",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read.",rapRev:"Review “{t}”",
+ sch:"Diagram {n}", retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",horsT:"Off the path",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read.",rapRev:"Review “{t}”",
  pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
  etapeSur:"Chapter {c} of {nc} · {p} · step {n} of {t}",chSur:"{n} chapter{s} finished out of {t}",bientot:"soon",
  chantier:"More is coming: the last chapter is being written. Meanwhile, the reference sheet sums up what you've just learned.",versAide:"Open the reference sheet",
@@ -1755,6 +1755,7 @@ const NP=CH.filter(c=>!c.hp).length,NBC=PARC.blocs.length+(PARC.venir||[]).lengt
 const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* retour après 18 h et plus (ST.vu, 3 étapes terminées au moins) : trois questions d'étapes terminées, en tête de la première étape affichée,
    que l'on peut passer ; rien d'enregistré (comme Nemesis et Puerto Rico) */
+document.addEventListener('toggle',e=>{if(e.target.id==='retour'&&RV)RV.ouv=e.target.open},true);
 const RV={id:null,list:[],off:0};{const now=Date.now(),fait=CH.filter(c=>!c.hp&&ST.done[c.id]&&c.q&&c.q.length);
  if(ST.vu&&now-ST.vu>18*36e5&&fait.length>=3)RV.list=melange(fait).slice(0,3).map(c=>Object.assign({},c.q[0],{de:c.id}));ST.vu=now;saveST()}
 const copie=(b,f)=>{const e=JSON.parse(JSON.stringify(b));f(e);return e};
@@ -2080,7 +2081,7 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
  if(c.id===CH[0].id&&CH.some(x=>x.hp===1))h+=`<div class="defi"><span><b>${U.hpT}</b><br>${U.hpP}</span><span class="defi-b">${CH.filter(x=>x.hp===1).map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join('')}</span></div>`;
  const RA=PARC.rap&&PARC.rap[c.id];if(RA){const key=c.id+':n0',st=ST.q[key],L=RA.o.length,r=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=RA.o.map((_,k)=>(k+r)%L),de=CH.find(x=>x.id===RA.de);
   h+=`<div class="rappel"><p class="rappel-t">${U.rapT}</p><p class="rappel-p">${U.rapP}</p><div class="q rap" data-k="${key}"><div class="qt">${RA.q}</div><div class="opts">${ord.map(k=>`<button type="button" data-j="${k}" class="${st&&st.picked&&st.picked.includes(k)?(k===0?'right':'wrong'):''}">${RA.o[k]}</button>`).join('')}</div><div class="why"${st&&st.picked&&st.picked.length?'':' hidden'}>${st&&st.picked&&st.picked.length?(st.ok?'':`<b>${U.nonRegle}</b> `)+RA.w:''}</div>${de?`<button type="button" class="rap-rev" data-go="${de.id}"${st&&st.picked&&st.picked.some(k=>k)?'':' hidden'}>${U.rapRev.replace('{t}',de.t)}</button>`:''}</div></div>`}
- if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<div class="rappel" id="retour"><p class="rappel-t">${U.retT}</p><p class="rappel-p">${U.retP} <button type="button" data-passer>${U.retPasser}</button></p>${qBlock({id:'_rv',q:RV.list})}</div>`}
+ if(RV.list.length&&!RV.off&&!c.hp){if(RV.id===null)RV.id=c.id;if(RV.id===c.id)h+=`<details class="rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${U.retT}</summary><p class="rappel-p">${U.retP}</p>${qBlock({id:'_rv',q:RV.list})}</details>`}
  if(c.figH)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');
  if(c.r&&c.r.length)h+=`<h2>${U.regles}</h2><ol class="rules">${c.r.map(x=>`<li>${vs(x)}</li>`).join('')}</ol>`;
  if(c.fig&&!c.figH)h+=FIGS[c.fig]()+(c.figL?`<p class="leg">${c.figL}</p>`:'');if(c.fig2)h+=FIGS[c.fig2]()+(c.fig2L?`<p class="leg">${c.fig2L}</p>`:'');
@@ -2095,7 +2096,6 @@ function show(id,scroll){const c=CH.find(x=>x.id===id)||CH[0],av=CH.find(x=>x.id
   const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+PARC.rap[c.id].w;if(j){const rv=$('.rap-rev',q);if(rv)rv.hidden=false}saveST()}));
  $$('#retour .q',R).forEach((q,i)=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const x=RV.list[i],j=+b.dataset.j;if(b.classList.contains('right')||b.classList.contains('wrong'))return;b.classList.add(j===0?'right':'wrong');
   const w=$('.why',q),de=CH.find(y=>y.id===x.de);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w+(j&&de?`<br><button type="button" class="rap-rev" data-go="${de.id}">${U.rapRev.replace('{t}',de.t)}</button>`:'');const g=$('[data-go]',w);if(g)g.onclick=()=>show(g.dataset.go,true)}));
- $$('[data-passer]',R).forEach(b=>b.onclick=()=>{RV.off=1;const z=$('#retour');if(z)z.remove()});
  $$('.q:not(.rap)',R).filter(q=>!q.closest('#retour')).forEach(q=>$$('.opts button',q).forEach(b=>b.onclick=()=>{const k=q.dataset.k,j=+b.dataset.j,x=c.q[+k.split(':q')[1]],st=ST.q[k]||(ST.q[k]={picked:[]});if(st.picked.includes(j))return;st.picked.push(j);
   b.classList.add(j===0?'right':'wrong');if(j===0){st.ok=true;if(st.picked.length===1)st.first=true}const w=$('.why',q);w.hidden=false;w.innerHTML=(j===0?'':`<b>${U.nonRegle}</b> `)+x.w;saveST();check(c)}));
  $$('[data-go]',R).forEach(b=>b.onclick=()=>show(b.dataset.go,true));$$('[data-tab]',R).forEach(b=>b.onclick=()=>tab(b.dataset.tab));

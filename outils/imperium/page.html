@@ -687,7 +687,8 @@ function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui
  const rapQ=id=>{const x=PARC.rap&&PARC.rap[id];if(!x)return null;const L=x.o.length,r=[...id].reduce((t,c)=>t+c.charCodeAt(0),0)%L;return Object.assign({},x,{o:x.o.slice(r).concat(x.o.slice(0,r)),a:(L-r)%L})};
  const rappel=(s,i)=>s.hp?[]:rapQ(s.id)?[Object.assign(rapQ(s.id),{de:rapQ(s.id).de})]:[i-3,i-5].filter(k=>k>=0&&steps[k].qs.length).slice(0,1).map(k=>Object.assign({},steps[k].qs[i%steps[k].qs.length],{de:steps[k].id}));
  /* ---------- retour après une absence (18 h et plus, 3 étapes terminées au moins) ---------- */
- const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.done[s.id]&&s.qs.length);if(store.vu&&now-store.vu>18*36e5&&f.length>=3)RV.list=melange(f).slice(0,3).map(s=>Object.assign({},s.qs[0],{de:s.id}));store.vu=now;save()}
+ document.addEventListener('toggle',e=>{if(e.target.id==='retour'&&RV)RV.ouv=e.target.open},true);
+const RV={list:[],off:0};{const now=Date.now(),f=steps.filter(s=>!s.hp&&store.done[s.id]&&s.qs.length);if(store.vu&&now-store.vu>18*36e5&&f.length>=3)RV.list=melange(f).slice(0,3).map(s=>Object.assign({},s.qs[0],{de:s.id}));store.vu=now;save()}
  function pause(s){return s.id==='epreuve'?`<p class="pause">${U().jouer}</p>`:!s.hp&&DEFI[s.b]===s.id&&s.b<6?`<p class="pause">${U().pause.replace('{b}',s.part)}</p>`:''}
  function encarts(s,i){let h='';const P=U();
   if(i===0)h+=`<div class="defi"><span><b>${P.entreeT}</b><br>${P.entreeP}</span><div class="defi-b"><button type="button" data-go="reprise">${PARC.rp.rep.t}</button><button type="button" data-go="avant-de-jouer">${PARC.rp.av.t}</button></div></div>`;
@@ -707,8 +708,7 @@ function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui
    el.innerHTML=h;main.append(el);wireQs(el,s.qs,s.id,'q');wireQs(el,RP,s.id,'n');
    $$('.labhost',el).forEach(x=>{const L=LABS[x.dataset.lab];x.innerHTML=L.html();L.init(x)});check(s);connu(s)});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&S(b.dataset.go)){e.preventDefault();go(b.dataset.go)}
-   const t=e.target.closest('[data-tabgo]');if(t){const o=document.querySelector(`.lrmp-onglets [data-tab="${t.dataset.tabgo}"]`);if(o)o.click()}
-   if(e.target.closest('[data-passer]')){RV.off=1;$$('.retourbox').forEach(z=>z.innerHTML='')}});
+   const t=e.target.closest('[data-tabgo]');if(t){const o=document.querySelector(`.lrmp-onglets [data-tab="${t.dataset.tabgo}"]`);if(o)o.click()}});
   $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').textContent=o?P.menuF:P.menuO}}
  /* ---------- sommaire par chapitres : « Vous avez déjà joué à ce jeu ? » en tête et replié (02/12/2026), seul le chapitre en cours ouvert ---------- */
  const OUV=new Set(),FERM=new Set();/* au chargement, le chapitre ouvert est celui de la première étape non terminée du parcours, plus celui de l'étape affichée s'il diffère (demande de Paul, 02/12/2026) */let DEPC;
@@ -722,7 +722,7 @@ function brH(l){return l&&l.length?`<div class="reflexe"><b>${l.length>1?PARC.ui
  function progress(){const n=steps.filter(s=>!s.hp&&store.done[s.id]).length,ch=PARC.blocs.filter(p=>steps.filter(s=>s.part===p).every(s=>store.done[s.id])).length;
   $('#bar').style.width=(100*n/NP)+'%';$('#barlabel').textContent=U().prog.replace('{n}',ch).replace(/\{s\}/g,ch>1?'s':'').replace('{t}',NB);{const E=$('#lrmp-elan');if(E){E.textContent=lrmpElan(ch,NB);E.hidden=!E.textContent}}const F=$('#lrmp-fin');if(F)F.hidden=n<NP;const A=$('#lrmp-achat');if(A)A.hidden=n>=NP}
  function show(){const id=cur();$$('section.ch').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<div class="rappel" id="retour"><p class="rappel-t">${U().retT}</p><p class="rappel-p">${U().retP} <button type="button" class="ghost" data-passer>${U().retPasser}</button></p>${qHtml(RV.list,id,'v')}</div>`;wireQs(z,RV.list,id,'v');RV.off=1}}
+  if(RV.list.length&&!RV.off){const z=$('#s-'+id+' .retourbox');if(z&&!z.innerHTML){RV.list.forEach((_,k)=>delete store.q[`${id}:v${k}`]);z.innerHTML=`<details class="rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${U().retT}</summary><p class="rappel-p">${U().retP}</p>${qHtml(RV.list,id,'v')}</details>`;wireQs(z,RV.list,id,'v');RV.off=1}}
   $('#nav').classList.remove('open');toc()}
  /* passage à l'étape suivante qui ouvre un nouveau chapitre : le sommaire replie le chapitre quitté et déplie le nouveau (demande de Paul, 02/12/2026) */
  function go(id){const av=S(store.step),c=S(id);if(av&&c&&steps.indexOf(c)===steps.indexOf(av)+1&&av.part!==c.part&&!av.hp&&!c.hp){OUV.delete(av.part);FERM.add(av.part);FERM.delete(c.part);OUV.add(c.part)}store.step=id;save();show();window.scrollTo(0,0)}

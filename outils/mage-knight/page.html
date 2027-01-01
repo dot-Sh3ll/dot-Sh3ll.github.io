@@ -857,6 +857,7 @@ PARC.cs.ep=PARC.l4.ep;CASES.ep={type:'dec',title:PARC.l4.ep.t};
  PARC.cs.av=avecB({t:PARC.l4.av.t,i:'',bravo:PARC.l4.av.bravo,rp:1},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
  CASES.rp={type:'dec',title:PARC.l4.rep.t};CASES.av={type:'dec',title:PARC.l4.av.t}}
 const RATE=new Set(),CONNU=new Set();let VU=0,RV=null;const RVA={};
+document.addEventListener('toggle',e=>{if(e.target.id==='retour'&&RV)RV.ouv=e.target.open},true);
 try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.rate||[]).forEach(x=>RATE.add(x));(v.connu||[]).forEach(x=>CONNU.add(x));VU=v.vu||0}catch(e){}
 {const now=Date.now(),faites=PARCOURS.filter(i=>chapDone(i)&&COURSE[i].quiz.length);
  if(VU&&now-VU>18*3600e3&&faites.length>=3)RV=shuffle(faites.slice()).slice(0,3).map(i=>{const s=COURSE[i];return {s:i,q:s.quiz[Math.floor(Math.random()*s.quiz.length)]}});
@@ -872,7 +873,7 @@ function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
- if(RV&&!RV.passe){h+=`<div class="panel rappel"><h2>${L.rv.t}</h2>${RV.map((r,n)=>{const q=r.q,a=RVA[n];return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rv="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact+' '+q.why:`${U.non} ${q.why} <button data-topic="${r.s}">${PARC.ps.voir}</button>`}</p>`}</div>`}).join('')}<div class="row"><button data-rv="passer">${L.rv.passer}</button></div></div>`}
+ if(RV){h+=`<details class="panel rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${L.rv.t}</summary>${RV.map((r,n)=>{const q=r.q,a=RVA[n];return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rv="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact+' '+q.why:`${U.non} ${q.why} <button data-topic="${r.s}">${PARC.ps.voir}</button>`}</p>`}</div>`}).join('')}</details>`}
  if(T.id==='but')h+=`<div class="panel mkd-defi"><span><b>${L.entreeT}</b><br>${L.entreeP}</span><div class="defi-b"><button data-topic="${sIdx('reprise')}">${L.rep.t}</button><button data-topic="${sIdx('avant-de-jouer')}">${L.av.t}</button></div></div>`;
  const C1=CONS[T.c];if(C1&&!T.hp&&COURSE.filter(x=>!x.hp&&x.c===T.c)[0]===T&&!CONNU.has(T.c)&&!PARCOURS.every(i=>COURSE[i].c!==T.c||chapDone(i)))
   h+=`<div class="panel mkd-defi"><span><b>${L.defiT}</b> ${L.defiP.replace('{t}',COURSE[sIdx(C1[0])].t)}</span><button data-topic="${sIdx(C1[0])}">${L.defiB}</button></div>`;
@@ -958,7 +959,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.ps)return psAct(d.ps);
   if(d.mj)return mjAct(d.mj);
   if(d.dc)return dcAct(d.dc);
-  if(d.rv){if(d.rv==='passer'){RV.passe=true}else{const [n,x]=d.rv.split(':');RVA[+n]=+x}return render()}
+  if(d.rv){const [n,x]=d.rv.split(':');RVA[+n]=+x;return render()}
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
   if(d.foe!==undefined)return arEnemy(+d.foe);
   if(d.aunit!==undefined)return arUnit(+d.aunit);

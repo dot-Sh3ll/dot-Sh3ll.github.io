@@ -596,3 +596,16 @@ body.livre .app-tuto .card:has(.band.mc-g) .cname{background:var(--m-g)}
 body.livre .app-tuto .card:has(.band.mc-b) .cname{background:var(--m-b)}
 body.livre .app-tuto .card:has(.band.mc-w) .cname{background:#e4dfcf}
 body.livre .app-tuto .card.wound .cname{background:var(--bad)}
+
+/* retour après 18 h : bloc repliable, fermé par défaut (demande de Paul, 01/01/2027) */
+body.livre details.rappel{padding:0 18px}
+body.livre details.rappel[open]{padding-bottom:18px}
+body.livre details.rappel>summary.rappel-t::before{content:none}
+body.livre details.rappel>summary.rappel-t{display:flex;width:100%;max-width:none;box-sizing:border-box;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:17px 0;
+  background:none;box-shadow:none;transform:none;color:var(--papier);font:700 19px/1.2 var(--cond);cursor:pointer;list-style:none}
+body.livre details.rappel>summary.rappel-t::-webkit-details-marker{display:none}
+body.livre details.rappel>summary.rappel-t::after{content:"Ouvrir";flex:none;padding:5px 13px 6px;border-radius:6px;background:var(--papier);color:var(--da-encre);font-size:16px}
+body.livre details.rappel[open]>summary.rappel-t::after{content:"Fermer"}
+html[lang=en] body.livre details.rappel>summary.rappel-t::after{content:"Open"}
+html[lang=en] body.livre details.rappel[open]>summary.rappel-t::after{content:"Close"}
+body.livre details.rappel>summary.rappel-t:hover::after{background:var(--da-jaune);color:#000}

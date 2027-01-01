@@ -679,7 +679,7 @@ body.livre .app-tuto #side-nav button.cur .n,body.livre .app-tuto #side-nav butt
 <!--/theme-->
 <!--commun-->
 <link rel="stylesheet" href="../commun/tokens.css?v=858521e0">
-<link rel="stylesheet" href="../commun/composants.css?v=29c3c75a">
+<link rel="stylesheet" href="../commun/composants.css?v=658637ec">
 <!--/commun-->
 <style id="sitehead-css-mk">
 .app-tuto #side-nav{top:calc(8px + var(--sitehead-h))!important;max-height:calc(92vh - var(--sitehead-h))!important}
@@ -2074,7 +2074,7 @@ PARC.l4={
  connuT:"Chapitre tenu pour connu. Ses bons réflexes, à lire quand même :",
  pause:"Fin du chapitre « {c} ». C'est un bon endroit pour s'arrêter : une nuit de repos permet de mieux retenir ce qui a été appris aujourd'hui.",
  jouer:"Vous savez jouer. Lancez une première partie de la Mission de Reconnaissance dans les jours qui viennent : c'est à la table que tout se met en place.",
- rv:{t:"Bon retour. Trois questions sur ce que vous avez déjà vu, avant de reprendre.",passer:"Passer"},
+ rv:{t:"Bon retour. Trois questions sur ce que vous avez déjà vu, avant de reprendre."},
  ep:{t:"Dernière épreuve : une Manche, sans aide",i:"Dix situations d'une Manche de la Mission de Reconnaissance, du premier pas au premier soir : saurez-vous prendre les bonnes décisions ? L'aide-mémoire est autorisé, comme à la table.",bravo:"Manche complète sans erreur. Vous savez jouer : il ne manque que la boîte.",finiT:"Épreuve terminée",fini:"Le parcours est terminé : vous pouvez jouer. Chaque ligne marquée ✗ ouvre l'étape à revoir. Vous pouvez refaire l'épreuve quand vous le voulez.",
   b:{errants:["Les ennemis errants","ennemis-errants"],mvt:["Se déplacer et explorer","se-deplacer"],parer:["Parer : tout ou rien","parer"],unite:["Une Unité encaisse","unite-encaisse"],attaquer:["Attaquer en phase 4","attaquer"],apres:["Après le combat","apres-combat"],fin:["La fin du tour","fin-du-tour"],repos:["Se reposer","se-reposer"],manche:["La fin de la Manche","fin-de-manche"],nuit:["Ce que la Nuit change","nuit"]},
   pas:[{k:"errants",q:"Vous partez du Portail. Le chemin le plus court passe d'une case voisine d'Orques Maraudeurs à une autre case voisine d'eux.",o:[["Ils attaquent, et votre Mouvement s'arrête",1,"Passer d'une case voisine d'eux à une autre case voisine d'eux les provoque."],["Rien, tant que vous n'entrez pas sur leur case",0,"Longer leur case suffit à les provoquer."],["Ils attaquent, mais vous finissez votre Mouvement d'abord",0,"Le combat commence aussitôt : votre Mouvement s'arrête."]]},
@@ -3122,6 +3122,7 @@ PARC.cs.ep=PARC.l4.ep;CASES.ep={type:'dec',title:PARC.l4.ep.t};
  PARC.cs.av=avecB({t:PARC.l4.av.t,i:'',bravo:PARC.l4.av.bravo,rp:1},['n:ordre','interaction:1','epineux:8','combat:0','combat:1','n:tranches'].map(deQ));
  CASES.rp={type:'dec',title:PARC.l4.rep.t};CASES.av={type:'dec',title:PARC.l4.av.t}}
 const RATE=new Set(),CONNU=new Set();let VU=0,RV=null;const RVA={};
+document.addEventListener('toggle',e=>{if(e.target.id==='retour'&&RV)RV.ouv=e.target.open},true);
 try{const v=JSON.parse(localStorage.getItem('mk-course')||'{}')||{};(v.rate||[]).forEach(x=>RATE.add(x));(v.connu||[]).forEach(x=>CONNU.add(x));VU=v.vu||0}catch(e){}
 {const now=Date.now(),faites=PARCOURS.filter(i=>chapDone(i)&&COURSE[i].quiz.length);
  if(VU&&now-VU>18*3600e3&&faites.length>=3)RV=shuffle(faites.slice()).slice(0,3).map(i=>{const s=COURSE[i];return {s:i,q:s.quiz[Math.floor(Math.random()*s.quiz.length)]}});
@@ -3137,7 +3138,7 @@ function suiviDefis(){let ch=false;const cons=Object.values(CONS).map(x=>x[1]);
  Object.keys(CONS).forEach(c=>{const cs=CONS[c][1];c=+c;if(CDONE.has(cs)&&!RATE.has(cs)&&!CONNU.has(c)){CONNU.add(c);COURSE.forEach(s=>{if(!s.hp&&s.c===c)FIN.add(s.id)});ch=true}});
  if(ch)persist()}
 function lot4Haut(T){const L=PARC.l4,U=PARC.ui;let h='';
- if(RV&&!RV.passe){h+=`<div class="panel rappel"><h2>${L.rv.t}</h2>${RV.map((r,n)=>{const q=r.q,a=RVA[n];return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rv="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact+' '+q.why:`${U.non} ${q.why} <button data-topic="${r.s}">${PARC.ps.voir}</button>`}</p>`}</div>`}).join('')}<div class="row"><button data-rv="passer">${L.rv.passer}</button></div></div>`}
+ if(RV){h+=`<details class="panel rappel" id="retour"${RV.ouv?' open':''}><summary class="rappel-t">${L.rv.t}</summary>${RV.map((r,n)=>{const q=r.q,a=RVA[n];return `<div class="q"><p>${q.q}</p><div class="opts2">${q.o.map((o,x)=>`<button data-rv="${n}:${x}" class="${a===x?(x===q.a?'right':'wrong'):''}">${o}</button>`).join('')}</div>${a===undefined?'':`<p class="fb ${a===q.a?'good':'bad'}">${a===q.a?U.exact+' '+q.why:`${U.non} ${q.why} <button data-topic="${r.s}">${PARC.ps.voir}</button>`}</p>`}</div>`}).join('')}</details>`}
  if(T.id==='but')h+=`<div class="panel mkd-defi"><span><b>${L.entreeT}</b><br>${L.entreeP}</span><div class="defi-b"><button data-topic="${sIdx('reprise')}">${L.rep.t}</button><button data-topic="${sIdx('avant-de-jouer')}">${L.av.t}</button></div></div>`;
  const C1=CONS[T.c];if(C1&&!T.hp&&COURSE.filter(x=>!x.hp&&x.c===T.c)[0]===T&&!CONNU.has(T.c)&&!PARCOURS.every(i=>COURSE[i].c!==T.c||chapDone(i)))
   h+=`<div class="panel mkd-defi"><span><b>${L.defiT}</b> ${L.defiP.replace('{t}',COURSE[sIdx(C1[0])].t)}</span><button data-topic="${sIdx(C1[0])}">${L.defiB}</button></div>`;
@@ -3223,7 +3224,7 @@ APPROOT.addEventListener('click',e=>{
   if(d.ps)return psAct(d.ps);
   if(d.mj)return mjAct(d.mj);
   if(d.dc)return dcAct(d.dc);
-  if(d.rv){if(d.rv==='passer'){RV.passe=true}else{const [n,x]=d.rv.split(':');RVA[+n]=+x}return render()}
+  if(d.rv){const [n,x]=d.rv.split(':');RVA[+n]=+x;return render()}
   if(d.ar){if(d.ar==='restart'){arStart(AR.id);return render()}if(AR.over)return;return d.ar==='attack'?arAttack():d.ar==='block'?arBlock():d.ar==='next'?arNext():d.ar==='hero'?arHero():arEnd()}
   if(d.foe!==undefined)return arEnemy(+d.foe);
   if(d.aunit!==undefined)return arUnit(+d.aunit);

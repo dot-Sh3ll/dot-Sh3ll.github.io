@@ -551,6 +551,7 @@ mêmes onglets principaux (`.lrmp-onglets`, couleur de l'appli via `--app-accent
 - **Coche ✓ d'un chapitre terminé en vert (demande de Paul, 02/12/2026)**, dans le sommaire des quatre tutoriels : classe `.pn.ok` (`--ok` dans Nemesis et Puerto Rico, `--laurel` dans Imperium, `--good` dans Mage Knight), comme les coches d'étape.
 - **Demande de Paul (30/11/2026) : chaque tutoriel doit avoir son chapitre « Vous avez déjà joué à ce jeu ? »** en tête du sommaire, comme Nemesis
   (reprise « Oui, et j'ai besoin de me rafraîchir la mémoire » + « Avant de jouer »). Fait : Nemesis, Mage Knight, Puerto Rico, Imperium.
+- **Retour après 18 h dans un bloc repliable (demande de Paul, 01/01/2027), sept tutoriels** : « Vous revenez : trois questions… » (Mage Knight : « Bon retour… ») est un `<details class="rappel" id="retour">`, **fermé par défaut**, bouton « Ouvrir » / « Fermer » (mots dans `commun/composants.css`, fin de fichier). Le bouton « Passer » et sa clé `retPasser` sont supprimés. L'état ouvert est gardé tant que la page reste ouverte (`RV.ouv`), rien d'enregistré. Le rappel « Avant de continuer » n'a pas changé.
 
 ## Langues
 
