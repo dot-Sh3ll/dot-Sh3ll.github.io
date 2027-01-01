@@ -189,6 +189,9 @@ ul.bilan{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:c
 .hie{display:grid;gap:3px;max-width:330px;margin:0 auto;text-align:center;font-size:14.5px;line-height:1.25}.hie span{border:1px solid var(--line);border-radius:7px;background:var(--sunk);padding:6px 10px}.hie i{font-style:normal;font-size:11px;line-height:1;color:var(--muted)}.hie .g{border:2px solid var(--accent);font-weight:700}.hie .m{background:#1c1a17;color:#ecd39c;border-color:#ecd39c}
 .pay{display:grid;grid-template-columns:minmax(52px,.7fr) repeat(3,minmax(0,1fr));gap:5px 7px;max-width:430px;margin:0 auto;text-align:center;font-size:14.5px;line-height:1.3}.pay>*{padding:5px 3px;border-radius:5px}.pay .z{color:#1c1a17;font-weight:700}.z0{background:#d8c65a}.z1{background:#a9ad7c}.z2{background:#d99557}
 .zon{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;max-width:380px;margin:0 auto;align-items:end;color:#1c1a17;font-size:14px;line-height:1.25}.zon .t{border-radius:7px;overflow:hidden}.zon .t>div{display:flex;gap:6px;justify-content:center;align-items:center;min-height:40px;border-top:1px solid rgba(28,26,23,.4)}.zon .t>.h{border:0;font-weight:700}.zon .t>div:last-child{background:#eadfc6}.zon .t i{display:flex;align-items:center;justify-content:center;min-width:32px;height:30px;padding:0 6px;border-radius:6px;font-style:normal;font-weight:700;font-size:13px;background:var(--adv);color:#fff}.zon .t .v{background:#8f2c48;color:#fff;box-shadow:0 0 0 2px #fff}.zon .t .m{background:#1c1a17;color:#ecd39c}.zon .p{border-radius:7px;padding:6px 8px;display:grid;gap:3px}.zon .p span{display:flex;justify-content:space-between;gap:6px}
+/* chapitre 8 : valeur des Bâtiments protégés, bouteilles des cartes Assistant */
+.val{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:460px;margin:0 auto;text-align:center;font-size:14px;line-height:1.25}.val>div{border:1px solid var(--line);border-radius:8px;background:var(--sunk);padding:9px 3px}.val b{display:block;font-size:21px;margin-top:4px}.val svg{display:block;margin:0 auto 5px;width:52px}@media (max-width:420px){.val{grid-template-columns:repeat(2,minmax(0,1fr));max-width:260px}}
+.bou{display:grid;gap:6px;max-width:300px;margin:0 auto;font-size:14.5px;line-height:1.25}.bou>div{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;background:#f3ecd6;color:#1c1a17;border:1px solid #b79b6c;border-radius:6px;padding:5px 12px}.bou svg{display:block;height:34px;margin:0 auto}.bou b{font-size:17px}.bou .x b{text-decoration:line-through;font-weight:400}.bou .x{opacity:.8}
 /* carte Activité en grand, ses trois parties repérées par des lettres */
 .an{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;max-width:600px;margin:4px auto}
 .an-c{border-radius:12px;background:#b8501c;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.35);color:#1c1a17;font-size:14px;line-height:1.25}
@@ -295,7 +298,7 @@ document.addEventListener('DOMContentLoaded',maj);addEventListener('load',maj)})
 <div class="tab on" id="tab-learn"><div class="learn">
   <nav class="toc" id="toc" aria-label="Sommaire du tutoriel">
     <p class="brand">Apprendre les règles<small>D'après le livret de règles, avec les précisions de la FAQ</small></p>
-    <p class="betanote">Bêta : sept chapitres sur huit sont écrits, la suite arrive.</p>
+    <p class="betanote">Bêta : les huit chapitres sont écrits. La reprise et « Expliquer le jeu » arrivent.</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="barlabel" id="barlabel"></p>
     <p class="lrmp-elan" id="lrmp-elan"></p>
@@ -336,9 +339,9 @@ function lrmpElan(ch,nb){
    Mise en scène de l'ACTE montré (de ma part) : Districts, tuiles, ordre des tours. Chaque question donne la bonne réponse en premier, le moteur change l'ordre.
    p = [[erreur, jamais affichée], bon réflexe affiché]. q[].sc = dessin sous la question (même forme que les états de scene()). */
 const PARC={
-blocs:["Le cadre","Votre premier ACTE","Vos Bâtiments","L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano"],
-venir:["La fin de la partie"],
-pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau","À votre tour · Bureau des Entreprises","À votre tour · Bureau de l'Urbanisme","Pendant toute la partie","Quand vous produisez des tonneaux","À votre tour · Garage","Quand un de vos Camions livre","Quand vous vendez des tonneaux","Quand vous obtenez un Gangster","À votre tour · Hôtel de ville","À votre tour · Commission","À votre tour · Docks","À votre tour · Restaurant","À votre tour · Parc","Fin de l'ACTE · Règlements de comptes","Fin de l'ACTE · Les Flics et le contrôle","Fin de l'ACTE · Paiement"],
+blocs:["Le cadre","Votre premier ACTE","Vos Bâtiments","L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano","La fin de la partie"],
+venir:[],
+pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau","À votre tour · Bureau des Entreprises","À votre tour · Bureau de l'Urbanisme","Pendant toute la partie","Quand vous produisez des tonneaux","À votre tour · Garage","Quand un de vos Camions livre","Quand vous vendez des tonneaux","Quand vous obtenez un Gangster","À votre tour · Hôtel de ville","À votre tour · Commission","À votre tour · Docks","À votre tour · Restaurant","À votre tour · Parc","Fin de l'ACTE · Règlements de comptes","Fin de l'ACTE · Les Flics et le contrôle","Fin de l'ACTE · Paiement","ACTE 4 · une seule manche"],
 ui:{
  sch:"Schéma {n}", retT:"Vous revenez : trois questions avant de reprendre",retP:"Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l'étape.",retPasser:"Passer",hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue.",rapRev:"Revoir « {t} »",
  pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
@@ -353,6 +356,8 @@ ui:{
  pause:"Fin du chapitre « {b} » : un bon endroit pour s'arrêter. Une nuit de repos permet de mieux retenir ce qui a été appris aujourd'hui.",
  theme:{dark:"Thème : sombre",light:"Thème : clair"}},
 tb:{
+ val:{h:"Ce que rapporte un Bâtiment protégé",n:["Speakeasy","Nightclub","Distillerie","Casino"],leg:"Rond vert G : un Gangster en protection. Sans lui, le Bâtiment ne rapporte rien."},
+ bou:{n:{cre:"Bouteille beige",arg:"Bouteille argentée",ros:"Bouteille rose",vio:"Bouteille violette",ora:"Bouteille orange"},rien:"déjà comptée",h:"Vos cartes Assistant",leg:"Le bas de chaque carte Assistant, dessiné simplement : sa bouteille à gauche, la somme qu'elle rapporte à droite."},
  mafq:"Mafieux ?",flicq:"Flic ?",
  mk:{f:"Force",r:"Règlement de comptes",t:"Force de cette attaque : {n}",leg:"Une tuile Mafieux, dessinée simplement. Case marron : sa Force. Case rouge : ce qu'il ajoute le jour de son arrivée."},
  arr:{a:"Le Mafieux arrive",b:"Il s'est installé",leg:"Le District 8, avant et après l'arrivée de Birdie Brown. S : votre Speakeasy. M : un Speakeasy Mafieux. Étiquette orange : la Force des Mafieux dans ce District."},
@@ -783,7 +788,22 @@ e:[
   sc:{v:["zone"],zn:2,zp:{M:3,v:2,A:2,B:1}},
   o:["25 $","35 $","45 $"],
   w:"Un marqueur est au-dessus du vôtre, et il y en a deux sur votre case. Vous êtes donc à la 3e place."}]},
-{id:"fin-acte",b:6,pos:21,t:"À vous de jouer : la fin d'un ACTE",l:"Les Mafieux arrivent, les Flics aussi, et Lucky Luciano sort son carnet. Cinq situations, saurez-vous prendre les bonnes décisions ?",lab:"c7"}
+{id:"fin-acte",b:6,pos:21,t:"À vous de jouer : la fin d'un ACTE",l:"Les Mafieux arrivent, les Flics aussi, et Lucky Luciano sort son carnet. Cinq situations, saurez-vous prendre les bonnes décisions ?",lab:"c7"},
+{id:"decompte",b:7,pos:22,t:"Le dernier ACTE et le décompte",l:"La Prohibition vit ses derniers instants… Il vous reste une seule manche pour mettre vos affaires en ordre ! Ensuite, tout le monde ouvre son coffre, et l'on découvre enfin qui est le plus riche de Manhattan.",
+ r:["<b>Vous ne jouez qu'un seul Capo.</b> L'ACTE 4 dure une seule manche, et Lucky Luciano ne paie plus. En échange, plus aucun Mafieux ne vient vous attaquer !",
+    "<b>Additionnez votre cash et l'argent de votre coffre.</b> Ici, pas besoin de blanchir quoi que ce soit : 1 $ du coffre vaut bien 1 $.",
+    "<b>Ajoutez l'argent de vos Bâtiments protégés</b> (voir schéma 1). Il leur faut vraiment un Gangster, même si aucun Flic n'est dans le District.",
+    "<b>C'est maintenant que je vous explique à quoi servent les bouteilles de vos cartes Assistant.</b> Chaque bouteille différente vous rapporte la somme imprimée sur sa carte (voir schéma 2). Comptez aussi les cartes rangées derrière votre écran !",
+    "<b>Le joueur qui a le plus d'argent remporte la partie.</b>"],
+ fig:"valeurs",fig2:"bouteilles",fig2L:"Ici, vous avez deux bouteilles violettes, et une seule compte. Vos cartes rapportent donc 5 + 20 + 10 + 10 = 45 $.",
+ p:[["À l'ACTE 4, les Gangsters ne servent plus à rien.","Avant votre dernier tour, regardez votre Zone VIP. Un Gangster envoyé près d'un Bâtiment vous rapporte de 10 à 20 $ !"]],
+ ref:["En cas d'égalité, on compare dans cet ordre : le plus de Bâtiments protégés, le plus de Bâtiments en tout, le plus de Livres falsifiés, puis le plus de Gangsters sur le plateau principal, aux Docks et sur le plateau Activités.",
+      "Le reste de vos affaires ne compte pas : tonneaux invendus, Livres non placés, tuiles Ville et Hommes de Main."],
+ q:[{q:"C'est le décompte final. Combien vos Bâtiments vous rapportent-ils ?",
+  sc:{v:["carte","val"],z:1,B:{4:[["S","v",1,0],0],6:[["N","v",0,0],0],8:[["D","v",1,0],0],11:[["C","v",0,0],0]}},
+  o:["30 $","65 $","50 $"],
+  w:"Seuls votre Speakeasy et votre Distillerie ont un Gangster : 10 + 20 = 30 $. Votre Casino et votre Nightclub sont actifs, mais ils ne sont pas protégés."}]},
+{id:"epreuve",b:7,pos:8,t:"Dernière épreuve du tutoriel",l:"Dix situations, tirées de tout le tutoriel : saurez-vous prendre les bonnes décisions ? L'aide-mémoire est permis. Allez jusqu'au bout, chaque ligne du bilan vous renvoie à l'étape à revoir !",lab:"ep"}
 ],
 tm:{t:"L'ACTE 1, moment par moment",h:"Partie à 3 ou 4 joueurs. L'appli joue vos quatre tours, ceux des adversaires ne sont pas montrés. Ce qui vient de changer est surligné.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Vos quatre Capos sont joués, l'ACTE se termine… et les Mafieux arrivent ! Ce sera l'affaire du chapitre 7. Si tout n'est pas encore clair, c'est normal : les étapes suivantes reprennent l'essentiel de ce que vous venez de voir.",
@@ -797,6 +817,50 @@ tm:{t:"L'ACTE 1, moment par moment",h:"Partie à 3 ou 4 joueurs. L'appli joue vo
   ["Tour 4 · Restaurant","Le Restaurant vous oblige à défausser une carte et à choisir votre place dans l'ordre du tour. Vous sacrifiez la carte Flotte et prenez la 2e place. Cette place a un autre intérêt : protéger un Bâtiment vous coûtera 3 Influence, au lieu de 4 à la première."],
   ["Tour 4 · La vente","Le Restaurant offre ensuite deux actions différentes. La première : jouer une carte Activité. « Piano Lounge » vous donne 1 Livre Comptable, puis vend vos 2 tonneaux. Avec une Notoriété de 8, un Speakeasy vend chaque tonneau 10 $. Vous voilà avec 24 $ !"],
   ["Tour 4 · La protection","La seconde : jouer jusqu'à deux tuiles Ville. Celle ramassée dans le District 8 dit « Obtenir une Protection ». Vos quatre cartes posées donnent 8 Influence, et 3 suffisent pour envoyer votre Gangster garder le Speakeasy du District 7. Vous piochez une dernière carte."]]},
+ep:{h:"",
+  bravo:"Dix décisions sans erreur : Lucky Luciano vous garde une place à sa table. Bonne première partie !",
+  revoir:"Épreuve terminée, et le tutoriel aussi : vous pouvez jouer ! Chaque ligne marquée ✗ ouvre l'étape à revoir. Vous pouvez refaire l'épreuve quand vous le voulez.",
+  pas:[{k:"ass",
+  q:"Une de vos cartes Assistant offre 2 Livres, et vous remplissez deux objectifs. Ce tour-ci, vous envoyez votre Capo au Restaurant. Pouvez-vous y placer ces 2 Livres ?",
+  o:["Oui, car la carte Assistant se joue avant le Capo","Non, ils ne serviront qu'à votre prochain tour","Non, la carte Assistant se joue après le Capo"],
+  w:"Le bonus de la carte Assistant arrive au tout début de votre tour. Vos Livres sont donc prêts quand votre Capo entre au Restaurant."},{k:"mem",
+  q:"Waxey Gordon est votre Associé, et le District 4 est le sien. Votre Force est de 3, et vous pouvez le payer. Quel Speakeasy Mafieux pouvez-vous prendre ?",
+  o:["Celui du District 12","Celui du District 4","L'un ou l'autre"],
+  w:"Avec votre Homme de Main et votre Associé, vous montez à 3 + 1 + 4 = 8, et vous dépassez 6. Mais les Speakeasies de votre Associé sont intouchables : c'est l'honneur des voleurs !"},{k:"liv",
+  q:"Votre Camion transporte 2 tonneaux, et il lui reste assez de portée pour aller partout. Dans quels Districts pouvez-vous livrer ?",
+  o:["Seulement dans le District 9","Dans les Districts 7 et 9","Dans les Districts 8 et 9"],
+  w:"Votre Speakeasy du District 7 a déjà son tonneau, et l'on ne livre jamais à la Distillerie. Le second tonneau restera dans le Camion."},{k:"ven",
+  q:"Vous jouez une carte Soirée, et vos trois Bâtiments ont un tonneau. Combien pouvez-vous gagner au plus ?",
+  o:["40 $","55 $","35 $"],
+  w:"Votre marqueur Soirée vous limite à 2 tonneaux, et c'est vous qui choisissez lesquels. Vendez ceux du Nightclub et du Casino, à 20 $ chacun."},{k:"doc",
+  q:"Vous obtenez un Gangster et vous le placez aux Docks. Votre ancien Gangster, déjà là, serait plus utile dans une autre colonne. Peut-il bouger ?",
+  o:["Oui, mais sans recevoir de bonus","Oui, et il reçoit le bonus de sa nouvelle rangée","Non, il reste où il est"],
+  w:"Quand un nouveau Gangster arrive aux Docks, les autres peuvent changer de place. Seul le nouveau venu reçoit un bonus."},{k:"inf",
+  q:"Pour obtenir une Protection, vous avez utilisé toute l'Influence de vos cartes, et vous avez défaussé un jeton Influence. De combien d'Influence disposerez-vous pour la prochaine ?",
+  o:["5","0","6"],
+  w:"Vos cartes posées donnent 2 + 1 + 2 = 5, et cette Influence ne s'épuise pas. Seul le jeton est parti."},{k:"par",
+  q:"Un adversaire discute avec la personne dont vous avez besoin. Vous pensez au Parc, mais ses trois personnes ont déjà un Capo. Que pouvez-vous faire ?",
+  o:["Changer de plan, car l'échange n'est plus possible","Aller quand même au Parc, qui accueille tous les Capos","Échanger votre Capo sans passer par le Parc"],
+  w:"Chaque échange occupe une personne du Parc jusqu'à la fin de l'ACTE. Le seul Lieu sans limite, c'est le Restaurant."},{k:"maf",
+  q:"Birdie Brown attaque vos deux Bâtiments du District 9. Vous les défendez tous les deux avec succès. Que devient-elle ?",
+  o:["Elle quitte la partie","Elle reste dans le District, sans Speakeasy","Elle attaque le District suivant"],
+  w:"Il n'y avait aucun emplacement vide, et vous n'avez rien perdu. Un Mafieux qui n'ouvre aucun Speakeasy en arrivant quitte la partie."},{k:"con",
+  q:"Le Flic vient d'arriver dans le District 8. Qui le contrôle ?",
+  o:["Votre adversaire","Vous","Vous et votre adversaire"],
+  w:"Les deux Bâtiments sont protégés, c'est donc leur type qui décide. Un Nightclub passe devant un Speakeasy."},{k:"fin",
+  q:"C'est votre dernier tour. Vous avez encore un Gangster en Zone VIP, et assez d'Influence pour l'envoyer. Quel Bâtiment protégez-vous pour gagner le plus d'argent ?",
+  o:["Votre Casino","Votre Nightclub","Aucun, ils sont déjà tous actifs"],
+  w:"Au décompte, un Bâtiment sans Gangster ne rapporte rien, même s'il est actif. Ici, le Casino rapporte 20 $, le Nightclub 15 $."}],
+  b:{ass:["La carte Assistant se joue avant le Capo","tour"],
+  mem:["On n'attaque pas les Speakeasies de son Associé","renforts"],
+  liv:["On livre à un bar actif qui n'a pas de tonneau","camions"],
+  ven:["La Soirée fixe le nombre de tonneaux vendus","vendre"],
+  doc:["Aux Docks, seul le nouveau Gangster reçoit un bonus","gangster"],
+  inf:["L'Influence des cartes ne s'épuise pas","proteger"],
+  par:["Le Parc n'a que trois personnes","parc"],
+  maf:["Un Mafieux sans Speakeasy à son arrivée quitte la partie","defendre"],
+  con:["Entre Bâtiments protégés, le type décide","controle"],
+  fin:["Seuls les Bâtiments protégés rapportent à la fin","decompte"]}},
 cs:{c7:{h:"Partie à 4 joueurs, fin de l'ACTE 2. Tout se suit, d'une décision à l'autre.",
   bravo:"Vos affaires ont survécu à la nuit, et le patron est content de vous !",
   pas:[{k:"ega",
@@ -1011,7 +1075,12 @@ aide:`<h1>Aide-mémoire</h1>
 <li><b>Quand les Flics arrivent :</b> chaque tuile Flics devient un Flic. Les Bâtiments sans Gangster de ces Districts deviennent inactifs.</li>
 <li><b>Quand on compte un District :</b> un Bâtiment protégé passe devant, puis Casino, Nightclub, Speakeasy, Distillerie. Un seul Bâtiment actif par joueur, et les ex æquo contrôlent tous. Sans Bâtiment actif de joueur, un Speakeasy Mafieux suffit aux Mafieux.</li>
 <li><b>Quand Lucky Luciano paie :</b> votre place est le nombre de marqueurs au-dessus du vôtre et sur sa case, le vôtre et celui des Mafieux compris. Sans District dans la Zone, pas de paiement. L'argent va dans votre coffre.</li></ul>
-<p class="muted">Cet aide-mémoire grandira avec le dernier chapitre : la fin de la partie.</p>`
+<h2>La fin de la partie</h2>
+<ul class="quand"><li><b>Quand l'ACTE 4 commence :</b> vous n'avez qu'un seul Capo, donc un seul tour. Ensuite, pas de phase de Lucky Luciano, on passe au décompte.</li>
+<li><b>Quand vous comptez votre argent :</b> cash et coffre, à leur valeur entière.</li>
+<li><b>Quand un Bâtiment a son Gangster :</b> ajoutez 10 $ pour un Speakeasy, 15 $ pour un Nightclub, 20 $ pour la Distillerie, 20 $ pour un Casino. Sans Gangster, il ne rapporte rien, même actif.</li>
+<li><b>Quand vous avez des cartes Assistant :</b> chaque bouteille différente rapporte la somme de sa carte. Une bouteille en double ne compte qu'une fois. Comptez aussi les cartes derrière votre écran.</li>
+<li><b>Quand il y a égalité :</b> Bâtiments protégés, puis Bâtiments en tout, puis Livres falsifiés, puis Gangsters présents.</li></ul>`
 };
 
 /* ---------- Speakeasy : moteur du tutoriel (repris de Brass Birmingham) ----------
@@ -1125,12 +1194,12 @@ function pose(){const A=TB.pose,t='<i class="to"></i>',z=(h,k,n,b)=>`<div><p sty
  return `<figure class="fig"><div class="aa">${z(A.av,A.k[0],1,t+t)}<span class="f">→</span>${z(A.ap,A.k[1],2,t+t+'<i class="to p"></i>')}</div><figcaption class="cle">${A.leg}</figcaption></figure>`}
 /* un niveau qui monte : Flotte de 2 à 3, Notoriété de 6 à 7 */
 const monte=()=>`<figure class="fig"><div class="mo"><div><h4>${TB.monte[0]}</h4>${plateauA({nv:[1,1,1,3,1],av:{flo:2}})}</div><div><h4>${TB.monte[1]}</h4>${colNoto(7,6)}</div></div><figcaption class="cle">${TB.monte[2]}</figcaption></figure>`;
-/* un Lieu : TB.lieux[clé] = [nom, [personnes], [action encadrée], [actions propres à chaque personne], encadré en haut 1 | en bas 0] ; e.capo = rang de la personne occupée, e.moi = rang de celle avec qui l'on discute */
+/* un Lieu : TB.lieux[clé] = [nom, [personnes], [action encadrée], [actions propres à chaque personne], encadré en haut 1 | en bas 0] ; e.capo = rang de la personne occupée (ou liste de rangs), e.moi = rang de celle avec qui l'on discute */
 /* Personnes Véreuses : petits bustes dessinés (dessin original) ; c = casquette, n = tête nue, f = cheveux longs. LIEUX = ordre des huit Lieux en haut du plateau (photo du plateau) */
 const LIEUX=['doc','hot','res','com','ent','urb','gar','par'],GENS={gar:'cc',doc:'cc',ent:'ncn',urb:'nnf',hot:'nc',com:'cnc',res:'cnf',par:'fnc'},HABIT=['#3f6f86','#a5562b','#5d6b4f'],PEAU=['#e9c4a0','#8a5a3a','#dcae86'];
 const buste=(t,i)=>`<svg viewBox="0 0 80 58" aria-hidden="true">${t==='f'?'<path d="M26 40c-4-22 0-36 14-36s18 14 14 36z" fill="#6b2f1c"/>':''}<path d="M8 58c1-14 12-18 24-19h16c12 1 23 5 24 19z" fill="${HABIT[i]}"/><path d="M33 38l7 10 7-10z" fill="#f6ecd8"/><rect x="35" y="30" width="10" height="11" rx="4" fill="${PEAU[i]}"/><ellipse cx="40" cy="23" rx="10.5" ry="12.5" fill="${PEAU[i]}"/>${t==='c'?'<path d="M27 18c0-11 6-14 13-14s13 3 13 12l7 4H27z" fill="#8a7350"/>':t==='n'?'<path d="M29 20c-1-11 4-15 11-15s12 4 11 15c-3-6-6-8-11-8s-8 2-11 8z" fill="#5e4433"/>':'<path d="M29 22c0-10 4-14 11-14s11 4 11 14c-6-1-12-4-14-8-1 4-4 7-8 8z" fill="#6b2f1c"/>'}</svg>`;
 function lieu(e){const L=TB.lieux[e.li],n=L[1].length,b=`<div class="b">${L[2]}</div>`,a=L[3].map(x=>`<div class="${e.li==='res'?'rouge':'a'}">${x}</div>`).join('')+(L[5]?`<div class="b">${L[5]}</div>`:'');
- return `<figure class="fig"><div class="li-h" aria-hidden="true">${LIEUX.map(k=>`<i${k===e.li?' class="on"':''}></i>`).join('')}</div><div class="li" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${e.li==='res'?`<div class="grp">${[0,1,2].map(j=>buste(GENS.res[j],j)).join('')}</div>`:buste(GENS[e.li][i],i)}${p}${e.capo===i?`<br><span class="small">${TB.occupe}</span>`:''}${e.moi===i?`<br><span class="moi">${TB.moi}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${e.li==='res'?TB.lieuLegR:e.li==='par'?TB.lieuLegP:TB.lieuLeg}</figcaption></figure>`}
+ return `<figure class="fig"><div class="li-h" aria-hidden="true">${LIEUX.map(k=>`<i${k===e.li?' class="on"':''}></i>`).join('')}</div><div class="li" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><div class="n">${L[0]}</div>${L[1].map((p,i)=>`<div class="p">${e.li==='res'?`<div class="grp">${[0,1,2].map(j=>buste(GENS.res[j],j)).join('')}</div>`:buste(GENS[e.li][i],i)}${p}${[].concat(e.capo==null?[]:e.capo).includes(i)?`<br><span class="small">${TB.occupe}</span>`:''}${e.moi===i?`<br><span class="moi">${TB.moi}</span>`:''}</div>`).join('')}${L[4]?b+a:a+b}</div><figcaption class="cle">${e.li==='res'?TB.lieuLegR:e.li==='par'?TB.lieuLegP:TB.lieuLeg}</figcaption></figure>`}
 /* tuile Mafieux (Force et modificateur lus sur les tuiles, photos de Paul du 30/12/2026 et livret p. 9 et 10 ; portrait de notre dessin) ; e.mk = clé, e.mt = montrer le total */
 const MAF={bir:['Birdie Brown','f',6,1,1],gam:['Carlo Gambino','n',7,1,0],ger:['Gertrude Lythgoe','f',8,1,2]};
 const maf=e=>{const T=TB.mk,M=MAF[e.mk];return `<figure class="fig"><div class="maf"><div>${buste(M[1],M[4])}<b>${M[0]}</b></div><div><div class="k">${T.f}<big>${M[2]}</big></div><div class="k">${T.r}<big>+${M[3]}</big></div></div>${e.mt?`<div class="to">${T.t.replace('{n}',M[2]+M[3])}</div>`:''}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
@@ -1141,6 +1210,10 @@ const hier=()=>{const T=TB.hi;return `<figure class="fig"><div class="hie">${T.l
 const PAIE=[[35,25,15,10,5],[25,15,10,5,0],[45,35,25,20,15]];
 const tarif=()=>{const T=TB.zo;return `<figure class="fig"><div class="pay"><span>${T.pl}</span>${T.z.map((z,i)=>`<span class="z z${i}">${z}</span>`).join('')}${T.p.map((x,r)=>`<b>${x}</b>${[0,1,2].map(i=>`<span class="z z${i}">${TB.dol.replace('{n}',PAIE[i][r])}</span>`).join('')}`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
 function zone(e){const T=TB.zo,Q=Object.entries(e.zp);return `<figure class="fig"><div class="zon"><div class="t z${e.zn}"><div class="h">${T.z[e.zn]}</div>${[4,3,2,1,0].map(c=>`<div>${Q.filter(x=>x[1]===c).map(([k])=>`<i class="${k==='v'?'v':k==='M'?'m':''}">${k==='v'?T.v:k==='M'?T.m:k}</i>`).join('')}</div>`).join('')}</div><div class="p z${e.zn}">${T.p.map((x,i)=>`<span>${x}<b>${TB.dol.replace('{n}',PAIE[e.zn][i])}</b></span>`).join('')}</div></div><figcaption class="cle">${T.cle} ${T.mle} ${T.ale.replace(/A.*?C/,Q.map(x=>x[0]).filter(k=>/[ABC]/.test(k)).join(', '))}</figcaption></figure>`}
+/* décompte (livret VF p. 20) : valeur d'un Bâtiment protégé ; e.bq = bouteilles des cartes Assistant, une bouteille en double est barrée (sommes lues sur la photo de l'exemple) */
+const valeurs=()=>{const T=TB.val;return `<figure class="fig"><p style="text-align:center;margin:0 0 8px"><b>${T.h}</b></p><div class="val">${[['S',10],['N',15],['D',20],['C',20]].map((x,i)=>`<div><svg viewBox="0 0 52 34" aria-hidden="true"><rect x="14" y="8" width="32" height="24" rx="3" style="fill:var(--accent)"/><text x="30" y="25" class="d-l" style="fill:var(--accent-ink)">${x[0]}</text><circle cx="13" cy="11" r="8.5" class="d-g"/><text x="13" y="15" class="d-gt">G</text></svg>${T.n[i]}<b>${TB.dol.replace('{n}',x[1])}</b></div>`).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
+const BOUT={cre:['#e3cf9a',5],arg:['#aab6bf',20],ros:['#e07f9f',10],vio:['#64479b',10],ora:['#d9822b',5]};
+const bouteilles=e=>{const T=TB.bou,vu={};return `<figure class="fig"><p style="text-align:center;margin:0 0 8px"><b>${T.h}</b></p><div class="bou">${e.bq.map(k=>{const x=vu[k];vu[k]=1;return `<div class="${x?'x':''}"><svg viewBox="0 0 18 40" aria-hidden="true"><path d="M6.5 1h5v10c0 4 5 5 5 10v15c0 2-1 3-3 3h-9c-2 0-3-1-3-3V21c0-5 5-6 5-10z" fill="${BOUT[k][0]}" stroke="#1c1a17"/><rect x="4" y="23" width="10" height="9" fill="#fffaf0"/></svg><span>${T.n[k]}${x?` (${T.rien})`:''}</span><b>${TB.dol.replace('{n}',BOUT[k][1])}</b></div>`}).join('')}</div><figcaption class="cle">${T.leg}</figcaption></figure>`};
 /* piste de Notoriété, cases 5 à 25 (lue sur le plateau) */
 function colNoto(on,av){const N=TB.noto;let h='';for(let c=25;c>4;c--)h+=`<div class="${N.px[c]?'px':''}${c===on?' on':c===av?' av':''}"><span>${N.px[c]||N.b[c]||''}</span><b>${c}</b></div>`;return `<div class="no">${h}</div>`}
 /* cartes en main : TB.cartes[clé] = [activité, nom, bonus, action, Influence] ; f = {clé:[classe, note]} */
@@ -1148,7 +1221,7 @@ const mains=(l,f)=>`<p class="cas-t">${TB.mainT}</p><div class="cas">${l.map(k=>
 /* ce que vous avez : TB.et = libellés ; ce qui vient de changer est surligné */
 const etat=(e,av)=>`<div class="etat">${Object.keys(TB.et).filter(k=>e.et[k]||(av&&av.et&&av.et[k]!==e.et[k])).map(k=>`<span class="${av&&av.et&&av.et[k]!==e.et[k]?'ch':''}">${TB.et[k]} <b>${k==='cash'||k==='cof'?TB.dol.replace('{n}',e.et[k]):e.et[k]}</b></span>`).join('')}</div>`;
 /* un état du tour montré ou d'une décision : e.v = panneaux ; les cartes passent toujours sous le dessin */
-function scene(e,av){return (e.et?etat(e,av):'')+['carte','maf','zone','docks','gdocks','lieu','ordre','tour','gros','tuiles','livres','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='maf'?maf(e):v==='zone'?zone(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='gdocks'?gdocks(e):v==='ordre'?ordre(e):v==='gros'?gros(e):v==='tour'?tour(e):v==='tuiles'?tuiles(e):v==='livres'?livres(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
+function scene(e,av){return (e.et?etat(e,av):'')+['carte','val','maf','zone','docks','gdocks','lieu','ordre','tour','gros','tuiles','livres','bati','act','prix','main'].filter(v=>(e.v||[]).includes(v)).map(v=>v==='carte'?carte(e):v==='maf'?maf(e):v==='val'?valeurs():v==='zone'?zone(e):v==='lieu'?lieu(e):v==='docks'?docks(e):v==='gdocks'?gdocks(e):v==='ordre'?ordre(e):v==='gros'?gros(e):v==='tour'?tour(e):v==='tuiles'?tuiles(e):v==='livres'?livres(e):v==='prix'?prix(e):v==='bati'?bati(e):v==='act'?activites(e):mains(e.main||[],e.mf)).join('')}
 
 /* ---------- l'ACTE montré : l'appli joue, l'apprenant fait avancer (PARC.tm.pas = [[titre, texte]], états ci-dessous) ----------
    Partie à 3 ou 4 joueurs, ACTE 1. Mise en scène : départ Distillerie au District 8 (5 $), carte Salon VIP « Livre ».
@@ -1292,6 +1365,18 @@ const C7=[];{let e={z:1,v:['carte','maf'],mk:'gam',hl:[5],et:{nfo:4,hom:5},ar:[1
  e=copie(e,s=>{s.v=['carte'];s.hl=[7];s.tf=[];s.fl=[7,11];delete s.fo;s.et={};s.B[10][0]=['M','m']});delete e.et;C7.push(e);
  e=copie(e,s=>{s.hl=[8]});C7.push(e);C7.push({v:['zone'],zn:1,zp:{v:2,M:2,A:2,B:0,C:0}})}
 LABS.c7=suite('fin-acte',()=>PARC.cs.c7,C7);
+/* dernière épreuve : dix situations indépendantes, terminée quel que soit le score */
+const EP=[{v:['lieu','main'],li:'res',moi:0,main:['mars'],et:{liv:0}},
+ {v:['carte','gros'],z:1,B:{4:[['M','m'],['M','m']],12:[['M','m'],['M','m']]},fo:{4:4,12:6},hm:1,as:1,et:{nfo:3,hom:1}},
+ {v:['carte'],z:1,B:{7:[['S','v',0,1],0],8:[['D','v',0,0],0],9:[['C','v',0,0],0]},ca:5,cb:2},
+ {v:['carte','act','prix'],z:1,B:{5:[['S','v',0,1],0],9:[['N','v',0,1],0],12:[['C','v',0,1],0]},nv:[2,2,3,3,3],px:13},
+ {v:['gdocks'],dg:['......','.v....','..a...']},
+ {v:['act'],nv:[3,1,1,2,1],cj:{vip:'livre',soi:'mars',flo:'flo2'}},
+ {v:['lieu'],li:'par',capo:[0,1,2]},
+ {v:['carte','maf'],o:9,mk:'bir',fo:{9:6},B:{9:[['S','v',0,0],['N','v',0,0]]}},
+ {v:['carte'],o:8,fl:[8],B:{8:[['S','v',1,0],['N','a',1,0]]}},
+ {v:['carte','val'],z:1,B:{6:[['N','v',0,0],0],8:[['D','v',1,0],0],11:[['C','v',0,0],0]},et:{gan:1}}];
+LABS.ep=suite('epreuve',()=>PARC.ep,EP,{libre:1});
 /* défi d'entrée d'un chapitre : {rang du chapitre : étape} */
 const DEFI={1:'premier-acte',2:'empire',3:'livraison',4:'embuscade-seule',5:'restaurant-soir',6:'fin-acte'};
 
@@ -1306,6 +1391,7 @@ const FIGS={manhattan:()=>carte({}),ent:()=>lieu({li:'ent'}),urb:()=>lieu({li:'u
  emb:()=>gdocks({dg:['v.....','.v....','a..a..'],gc:0})+docks({df:1,bx:{arn:5,ste:4,san:5,cap:5}})+attaque(TB.emb)+caisse(),
  res:()=>lieu({li:'res'}),tour:()=>tour({ot:['A','v','B','C'],ob:['','','v',''],oh:2}),tuiles:()=>tuiles({tv:[0,1,2]}),offre,livres:()=>livres({lv:['doc','hot','par','not','zon']}),livrex:()=>livres({lv:['doc'],lp:{doc0:'v'}}),par:()=>lieu({li:'par'}),parcx,
  alerte:()=>carte({ar:[4,8,14],tf:[5,10,13,15],B:{8:[['S','v',0,0],0]}}),arrivee:()=>maf({mk:'bir',mt:1})+avap({o:8,ar:[8],B:{8:[['S','v',0,0],0]}},{o:8,fo:{8:6},B:{8:[['S','v',0,0],['M','m']]}},TB.arr),defense:()=>attaque(TB.def),perdu:()=>avap({o:14,fo:{14:7},B:{14:[['S','v',1,1],['C','a',0,0],['M','m']]}},{o:14,fo:{14:7},B:{14:[['M','m'],['C','a',0,0],['M','m']]}},TB.per),hier,ctrl:()=>carte({z:1,fl:[7],B:{7:[['C','v',0,0],['M','m']],8:[['S','v',1,0],['N','a',0,0]],10:[['N','a',0,0],['S','v',0,0]],12:[['D','v',0,0],['M','m']]}}),tarif,zonex:()=>zone({zn:1,zp:{v:2,M:2,A:1,B:1,C:0}}),
+ valeurs,bouteilles:()=>bouteilles({bq:['cre','arg','ros','vio','vio']}),
  flics:()=>carte({z:1,B:{8:[['S','v',1,1],['N','a',0,0]],10:[['D','v',0,0],0]},fl:[8,10]})};
 function connu(c){const z=$('#connubox');if(!z)return;z.innerHTML=ST.connu[c.b]&&DEFI[c.b]===c.id?`<div class="defi"><span><b>${U.connuT}</b></span></div>${brH(CH.filter(x=>x.b===c.b).flatMap(x=>x.p||[]))}`:''}
 function qBlock(c){return `<div class="qs">${c.q.map((x,i)=>{const key=`${c.id}:q${i}`,st=ST.q[key],L=x.o.length,r=[...key].reduce((t,ch)=>t+ch.charCodeAt(0),0)%L,ord=x.o.map((_,j)=>(j+r)%L);

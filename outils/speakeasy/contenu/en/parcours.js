@@ -1,9 +1,9 @@
 /* Speakeasy, English content. Rule sources: English rulebook v19c, April 2026 FAQ, French rulebook, and the components (Paul's photos). Same structure as fr/parcours.js.
    The right answer always comes first; the engine changes the order. */
 const PARC={
-blocs:["The setting","Your first ACT","Your buildings","The booze","Your crew","The Restaurant and the Park","The Lucky Luciano phase"],
-venir:["The end of the game"],
-pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game","When you produce barrels","On your turn · Garage","When one of your Trucks delivers","When you sell barrels","When you gain a Family Member","On your turn · City Hall","On your turn · Commission","On your turn · Docks","On your turn · Restaurant","On your turn · Park","End of the ACT · Mob War","End of the ACT · Cops and control","End of the ACT · Payout"],
+blocs:["The setting","Your first ACT","Your buildings","The booze","Your crew","The Restaurant and the Park","The Lucky Luciano phase","The end of the game"],
+venir:[],
+pos:["Before the game","ACT 1 · four rounds","On your turn","When a Capo talks","When you play an Operations card","When you increase a level","On your turn · Contractor Office","On your turn · City Planning Office","Throughout the game","When you produce barrels","On your turn · Garage","When one of your Trucks delivers","When you sell barrels","When you gain a Family Member","On your turn · City Hall","On your turn · Commission","On your turn · Docks","On your turn · Restaurant","On your turn · Park","End of the ACT · Mob War","End of the ACT · Cops and control","End of the ACT · Payout","ACT 4 · a single round"],
 ui:{
  sch:"Diagram {n}", retT:"Welcome back: three questions before you carry on",retP:"They are about steps you have completed. A mistake offers to review the step.",retPasser:"Skip",hpT:"Have you played this game before?",hpP:"Two shortcuts, without redoing the whole course.",rapT:"Before you go on: do you remember?",rapP:"One question on a step you've already read.",rapRev:"Review “{t}”",
  pos:"Where in the game",regles:"The rules",quiz:"Quiz",br:"Good habit",brs:"Good habits",ref:"For reference",nonRegle:"Not quite. The rule:",fait:"Step finished ✓",termine:"finished",
@@ -18,6 +18,8 @@ ui:{
  pause:"End of the chapter “{b}”: a good place to stop. A night's rest helps you remember what you learned today.",
  theme:{dark:"Theme: dark",light:"Theme: light"}},
 tb:{
+ val:{h:"What a protected building is worth",n:["Speakeasy","Nightclub","Stills","Casino"],leg:"Green circle G: a Family Member protecting the building. Without one, it's worth nothing."},
+ bou:{n:{cre:"Cream bottle",arg:"Silver bottle",ros:"Pink bottle",vio:"Purple bottle",ora:"Orange bottle"},rien:"already counted",h:"Your Helper cards",leg:"The bottom of each Helper card, drawn simply: its bottle on the left, the money it's worth on the right."},
  mafq:"Mobster?",flicq:"Cop?",
  mk:{f:"Strength",r:"Mob War",t:"Strength of this attack: {n}",leg:"A Mobster tile, drawn simply. Brown box: their strength. Red box: what they add on the day they arrive."},
  arr:{a:"The Mobster arrives",b:"Settled in",leg:"District 8, before and after Birdie Brown arrives. S: your Speakeasy. M: a Mobster Speakeasy. Orange label: the Mobsters' strength in this district."},
@@ -448,7 +450,22 @@ e:[
   sc:{v:["zone"],zn:2,zp:{M:3,v:2,A:2,B:1}},
   o:["$25","$35","$45"],
   w:"One marker is above yours, and there are two on your space. So you're in 3rd place."}]},
-{id:"fin-acte",b:6,pos:21,t:"Over to you: the end of an ACT",l:"The Mobsters are coming, so are the Cops, and Lucky Luciano is taking out his notebook. Five situations: can you make the right decisions?",lab:"c7"}
+{id:"fin-acte",b:6,pos:21,t:"Over to you: the end of an ACT",l:"The Mobsters are coming, so are the Cops, and Lucky Luciano is taking out his notebook. Five situations: can you make the right decisions?",lab:"c7"},
+{id:"decompte",b:7,pos:22,t:"The last ACT and final scoring",l:"Prohibition is living its last moments… You have a single round left to put your business in order! Then everyone opens their safe, and you finally find out who is the richest in Manhattan.",
+ r:["<b>You only play one Capo.</b> ACT 4 lasts a single round, and Lucky Luciano doesn't pay anymore. On the bright side, no more Mobsters are coming to attack you!",
+    "<b>Add up your cash and the money in your safe.</b> No laundering needed here: $1 from the safe is worth a full $1.",
+    "<b>Add the money from your protected buildings</b> (see diagram 1). They really do need a Family Member, even if there's no Cop in the district.",
+    "<b>Now it's time to explain what the bottles on your Helper cards are for.</b> Each different bottle is worth the amount printed on its card (see diagram 2). Count the cards behind your screen too!",
+    "<b>The player with the most money wins the game.</b>"],
+ fig:"valeurs",fig2:"bouteilles",fig2L:"Here, you have two purple bottles, and only one counts. So your cards are worth 5 + 20 + 10 + 10 = $45.",
+ p:[["In ACT 4, Family Members are useless.","Before your last turn, look at your VIP area. A Family Member sent next to a building earns you $10 to $20!"]],
+ ref:["In case of a tie, compare in this order: most protected buildings, most buildings overall, most placed Books, then most Family Members on the main board, at the Docks and on the Operations board.",
+      "The rest of your business doesn't count: unsold barrels, Books you haven't placed, City tiles and Goons."],
+ q:[{q:"It's final scoring. How much are your buildings worth?",
+  sc:{v:["carte","val"],z:1,B:{4:[["S","v",1,0],0],6:[["N","v",0,0],0],8:[["D","v",1,0],0],11:[["C","v",0,0],0]}},
+  o:["$30","$65","$50"],
+  w:"Only your Speakeasy and your Stills have a Family Member: 10 + 20 = $30. Your Casino and your Nightclub are Operating, but they aren't protected."}]},
+{id:"epreuve",b:7,pos:8,t:"Final test of the tutorial",l:"Ten situations, taken from the whole tutorial: can you make the right decisions? You may use the reference sheet. Go all the way, each line of the summary takes you back to the step to review!",lab:"ep"}
 ],
 tm:{t:"ACT 1, moment by moment",h:"A game with 3 or 4 players. The app plays your four turns, your opponents' turns aren't shown. What has just changed is highlighted.",n:"Moment {n} of {t}",prec:"← Back",suiv:"Next →",
  fini:"Your four Capos have been played, the ACT ends… and here come the Mobsters! That's for chapter 7. If it isn't all clear yet, that's normal: the next steps go over the main points of what you've just seen.",
@@ -462,6 +479,50 @@ tm:{t:"ACT 1, moment by moment",h:"A game with 3 or 4 players. The app plays you
   ["Turn 4 · Restaurant","The Restaurant makes you discard a card and choose your place in the turn order. You give up the Fleet card and take 2nd place. That place has another advantage: protecting a building will cost you 3 Leverage, instead of 4 in first place."],
   ["Turn 4 · The sale","The Restaurant then offers two different actions. The first one: play an Operations card. “Piano Lounge” gives you 1 Book, then sells your 2 barrels. With an Infamy of 8, a Speakeasy sells each barrel for $10. You now have $24!"],
   ["Turn 4 · The protection","The second one: play up to two City tiles. The one you picked up in district 8 says “Get Protection”. Your four cards in play give 8 Leverage, and 3 are enough to send your Family Member to guard the Speakeasy in district 7. You draw one last card."]]},
+ep:{h:"",
+  bravo:"Ten decisions without a mistake: Lucky Luciano is saving you a seat at his table. Enjoy your first game!",
+  revoir:"Test finished, and the tutorial too: you can play! Each line marked ✗ opens the step to review. You can take the test again whenever you like.",
+  pas:[{k:"ass",
+  q:"One of your Helper cards gives 2 Books, and you meet two goals. This turn, you send your Capo to the Restaurant. Can you place those 2 Books there?",
+  o:["Yes, because the Helper card is used before the Capo","No, they can only be used on your next turn","No, the Helper card is used after the Capo"],
+  w:"The benefit of the Helper card comes at the very start of your turn. So your Books are ready when your Capo walks into the Restaurant."},{k:"mem",
+  q:"Waxey Gordon is your Associate, and district 4 is his. Your Strength is 3, and you can pay him. Which Mobster Speakeasy can you take over?",
+  o:["The one in district 12","The one in district 4","Either one"],
+  w:"With your Goon and your Associate, you reach 3 + 1 + 4 = 8, which beats 6. But your Associate's Speakeasies are off limits: that's honor among thieves!"},{k:"liv",
+  q:"Your Truck is carrying 2 barrels, and it has enough movement left to go anywhere. In which districts can you deliver?",
+  o:["Only in district 9","In districts 7 and 9","In districts 8 and 9"],
+  w:"Your Speakeasy in district 7 already has its barrel, and you never deliver to the Stills. The second barrel stays on the Truck."},{k:"ven",
+  q:"You play a Party card, and your three buildings each have a barrel. What's the most you can earn?",
+  o:["$40","$55","$35"],
+  w:"Your Party marker limits you to 2 barrels, and you choose which ones. Sell those of the Nightclub and the Casino, at $20 each."},{k:"doc",
+  q:"You gain a Family Member and place it at the Docks. Your other Family Member, already there, would be more useful in another column. Can it move?",
+  o:["Yes, but without gaining a benefit","Yes, and it gains the benefit of its new row","No, it stays where it is"],
+  w:"When a new Family Member arrives at the Docks, the others can change places. Only the newcomer gains a benefit."},{k:"inf",
+  q:"To get Protection, you used all the Leverage from your cards and discarded a Leverage token. How much Leverage will you have for the next one?",
+  o:["5","0","6"],
+  w:"The cards on your board give 2 + 1 + 2 = 5, and that Leverage never runs out. Only the token is gone."},{k:"par",
+  q:"An opponent is talking to the person you need. You think of the Park, but its three people already have a Capo. What can you do?",
+  o:["Change your plan, because the exchange is no longer possible","Go to the Park anyway, it welcomes every Capo","Exchange your Capo without going through the Park"],
+  w:"Each exchange takes up one person at the Park until the end of the ACT. The only location without a limit is the Restaurant."},{k:"maf",
+  q:"Birdie Brown attacks both of your buildings in district 9. You successfully defend both. What happens to her?",
+  o:["She leaves the game","She stays in the district, without a Speakeasy","She attacks the next district"],
+  w:"There was no empty space, and you lost nothing. A Mobster who doesn't open any Speakeasy on arrival leaves the game."},{k:"con",
+  q:"The Cop has just arrived in district 8. Who controls it?",
+  o:["Your opponent","You","You and your opponent"],
+  w:"Both buildings are protected, so their type decides. A Nightclub comes before a Speakeasy."},{k:"fin",
+  q:"It's your last turn. You still have a Family Member in the VIP area, and enough Leverage to send it. Which building do you protect to earn the most money?",
+  o:["Your Casino","Your Nightclub","None, they're all Operating already"],
+  w:"In final scoring, a building without a Family Member is worth nothing, even if it's Operating. Here, the Casino is worth $20, the Nightclub $15."}],
+  b:{ass:["The Helper card is used before the Capo","tour"],
+  mem:["You don't attack your Associate's Speakeasies","renforts"],
+  liv:["Deliver to an Operating bar without a barrel","camions"],
+  ven:["Your Party level sets how many barrels you sell","vendre"],
+  doc:["At the Docks, only the new Family Member gains a benefit","gangster"],
+  inf:["Leverage from cards never runs out","proteger"],
+  par:["The Park only has three people","parc"],
+  maf:["A Mobster without a Speakeasy on arrival leaves the game","defendre"],
+  con:["Between protected buildings, the type decides","controle"],
+  fin:["Only protected buildings are worth money at the end","decompte"]}},
 cs:{c7:{h:"4-player game, end of ACT 2. Each decision follows on from the last.",
   bravo:"Your business survived the night, and the boss is pleased with you!",
   pas:[{k:"ega",
@@ -676,5 +737,10 @@ aide:`<h1>Reference</h1>
 <li><b>When the Cops arrive:</b> each Cop tile becomes a Cop. Buildings without a Family Member in those districts stop Operating.</li>
 <li><b>When you check a district:</b> a protected building comes first, then Casino, Nightclub, Speakeasy, Stills. Only one Operating building per player, and tied players all control it. With no Operating player building, one Mobster Speakeasy is enough for the Mobsters.</li>
 <li><b>When Lucky Luciano pays:</b> your place is the number of markers above yours and on its space, including yours and the Mobsters'. No district in the Zone, no payout. The money goes to your safe.</li></ul>
-<p class="muted">This reference sheet will grow with the last chapter: the end of the game.</p>`
+<h2>The end of the game</h2>
+<ul class="quand"><li><b>When ACT 4 starts:</b> you only have one Capo, so a single turn. After that, no Lucky Luciano phase, go straight to final scoring.</li>
+<li><b>When you count your money:</b> cash and safe, at full value.</li>
+<li><b>When a building has its Family Member:</b> add $10 for a Speakeasy, $15 for a Nightclub, $20 for the Stills, $20 for a Casino. Without one, it's worth nothing, even if it's Operating.</li>
+<li><b>When you have Helper cards:</b> each different bottle is worth the amount on its card. A duplicate bottle only counts once. Count the cards behind your screen too.</li>
+<li><b>When there's a tie:</b> protected buildings, then buildings overall, then placed Books, then Family Members in play.</li></ul>`
 };

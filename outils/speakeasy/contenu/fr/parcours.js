@@ -3,9 +3,9 @@
    Mise en scène de l'ACTE montré (de ma part) : Districts, tuiles, ordre des tours. Chaque question donne la bonne réponse en premier, le moteur change l'ordre.
    p = [[erreur, jamais affichée], bon réflexe affiché]. q[].sc = dessin sous la question (même forme que les états de scene()). */
 const PARC={
-blocs:["Le cadre","Votre premier ACTE","Vos Bâtiments","L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano"],
-venir:["La fin de la partie"],
-pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau","À votre tour · Bureau des Entreprises","À votre tour · Bureau de l'Urbanisme","Pendant toute la partie","Quand vous produisez des tonneaux","À votre tour · Garage","Quand un de vos Camions livre","Quand vous vendez des tonneaux","Quand vous obtenez un Gangster","À votre tour · Hôtel de ville","À votre tour · Commission","À votre tour · Docks","À votre tour · Restaurant","À votre tour · Parc","Fin de l'ACTE · Règlements de comptes","Fin de l'ACTE · Les Flics et le contrôle","Fin de l'ACTE · Paiement"],
+blocs:["Le cadre","Votre premier ACTE","Vos Bâtiments","L'alcool","Vos hommes","Le Restaurant et le Parc","La phase de Lucky Luciano","La fin de la partie"],
+venir:[],
+pos:["Avant la partie","ACTE 1 · quatre manches","À votre tour","Quand un Capo discute","Quand vous jouez une carte Activité","Quand vous augmentez un niveau","À votre tour · Bureau des Entreprises","À votre tour · Bureau de l'Urbanisme","Pendant toute la partie","Quand vous produisez des tonneaux","À votre tour · Garage","Quand un de vos Camions livre","Quand vous vendez des tonneaux","Quand vous obtenez un Gangster","À votre tour · Hôtel de ville","À votre tour · Commission","À votre tour · Docks","À votre tour · Restaurant","À votre tour · Parc","Fin de l'ACTE · Règlements de comptes","Fin de l'ACTE · Les Flics et le contrôle","Fin de l'ACTE · Paiement","ACTE 4 · une seule manche"],
 ui:{
  sch:"Schéma {n}", retT:"Vous revenez : trois questions avant de reprendre",retP:"Elles portent sur des étapes que vous avez terminées. Une erreur vous propose de revoir l'étape.",retPasser:"Passer",hpT:"Vous avez déjà joué à ce jeu ?",hpP:"Deux raccourcis, sans refaire tout le parcours.",rapT:"Avant de continuer : vous vous souvenez ?",rapP:"Une question sur une étape déjà lue.",rapRev:"Revoir « {t} »",
  pos:"Où dans la partie",regles:"Les points de règle",quiz:"Quiz",br:"Bon réflexe",brs:"Bons réflexes",ref:"Pour référence",nonRegle:"Pas tout à fait. La règle :",fait:"Étape terminée ✓",termine:"terminée",
@@ -20,6 +20,8 @@ ui:{
  pause:"Fin du chapitre « {b} » : un bon endroit pour s'arrêter. Une nuit de repos permet de mieux retenir ce qui a été appris aujourd'hui.",
  theme:{dark:"Thème : sombre",light:"Thème : clair"}},
 tb:{
+ val:{h:"Ce que rapporte un Bâtiment protégé",n:["Speakeasy","Nightclub","Distillerie","Casino"],leg:"Rond vert G : un Gangster en protection. Sans lui, le Bâtiment ne rapporte rien."},
+ bou:{n:{cre:"Bouteille beige",arg:"Bouteille argentée",ros:"Bouteille rose",vio:"Bouteille violette",ora:"Bouteille orange"},rien:"déjà comptée",h:"Vos cartes Assistant",leg:"Le bas de chaque carte Assistant, dessiné simplement : sa bouteille à gauche, la somme qu'elle rapporte à droite."},
  mafq:"Mafieux ?",flicq:"Flic ?",
  mk:{f:"Force",r:"Règlement de comptes",t:"Force de cette attaque : {n}",leg:"Une tuile Mafieux, dessinée simplement. Case marron : sa Force. Case rouge : ce qu'il ajoute le jour de son arrivée."},
  arr:{a:"Le Mafieux arrive",b:"Il s'est installé",leg:"Le District 8, avant et après l'arrivée de Birdie Brown. S : votre Speakeasy. M : un Speakeasy Mafieux. Étiquette orange : la Force des Mafieux dans ce District."},
@@ -450,7 +452,22 @@ e:[
   sc:{v:["zone"],zn:2,zp:{M:3,v:2,A:2,B:1}},
   o:["25 $","35 $","45 $"],
   w:"Un marqueur est au-dessus du vôtre, et il y en a deux sur votre case. Vous êtes donc à la 3e place."}]},
-{id:"fin-acte",b:6,pos:21,t:"À vous de jouer : la fin d'un ACTE",l:"Les Mafieux arrivent, les Flics aussi, et Lucky Luciano sort son carnet. Cinq situations, saurez-vous prendre les bonnes décisions ?",lab:"c7"}
+{id:"fin-acte",b:6,pos:21,t:"À vous de jouer : la fin d'un ACTE",l:"Les Mafieux arrivent, les Flics aussi, et Lucky Luciano sort son carnet. Cinq situations, saurez-vous prendre les bonnes décisions ?",lab:"c7"},
+{id:"decompte",b:7,pos:22,t:"Le dernier ACTE et le décompte",l:"La Prohibition vit ses derniers instants… Il vous reste une seule manche pour mettre vos affaires en ordre ! Ensuite, tout le monde ouvre son coffre, et l'on découvre enfin qui est le plus riche de Manhattan.",
+ r:["<b>Vous ne jouez qu'un seul Capo.</b> L'ACTE 4 dure une seule manche, et Lucky Luciano ne paie plus. En échange, plus aucun Mafieux ne vient vous attaquer !",
+    "<b>Additionnez votre cash et l'argent de votre coffre.</b> Ici, pas besoin de blanchir quoi que ce soit : 1 $ du coffre vaut bien 1 $.",
+    "<b>Ajoutez l'argent de vos Bâtiments protégés</b> (voir schéma 1). Il leur faut vraiment un Gangster, même si aucun Flic n'est dans le District.",
+    "<b>C'est maintenant que je vous explique à quoi servent les bouteilles de vos cartes Assistant.</b> Chaque bouteille différente vous rapporte la somme imprimée sur sa carte (voir schéma 2). Comptez aussi les cartes rangées derrière votre écran !",
+    "<b>Le joueur qui a le plus d'argent remporte la partie.</b>"],
+ fig:"valeurs",fig2:"bouteilles",fig2L:"Ici, vous avez deux bouteilles violettes, et une seule compte. Vos cartes rapportent donc 5 + 20 + 10 + 10 = 45 $.",
+ p:[["À l'ACTE 4, les Gangsters ne servent plus à rien.","Avant votre dernier tour, regardez votre Zone VIP. Un Gangster envoyé près d'un Bâtiment vous rapporte de 10 à 20 $ !"]],
+ ref:["En cas d'égalité, on compare dans cet ordre : le plus de Bâtiments protégés, le plus de Bâtiments en tout, le plus de Livres falsifiés, puis le plus de Gangsters sur le plateau principal, aux Docks et sur le plateau Activités.",
+      "Le reste de vos affaires ne compte pas : tonneaux invendus, Livres non placés, tuiles Ville et Hommes de Main."],
+ q:[{q:"C'est le décompte final. Combien vos Bâtiments vous rapportent-ils ?",
+  sc:{v:["carte","val"],z:1,B:{4:[["S","v",1,0],0],6:[["N","v",0,0],0],8:[["D","v",1,0],0],11:[["C","v",0,0],0]}},
+  o:["30 $","65 $","50 $"],
+  w:"Seuls votre Speakeasy et votre Distillerie ont un Gangster : 10 + 20 = 30 $. Votre Casino et votre Nightclub sont actifs, mais ils ne sont pas protégés."}]},
+{id:"epreuve",b:7,pos:8,t:"Dernière épreuve du tutoriel",l:"Dix situations, tirées de tout le tutoriel : saurez-vous prendre les bonnes décisions ? L'aide-mémoire est permis. Allez jusqu'au bout, chaque ligne du bilan vous renvoie à l'étape à revoir !",lab:"ep"}
 ],
 tm:{t:"L'ACTE 1, moment par moment",h:"Partie à 3 ou 4 joueurs. L'appli joue vos quatre tours, ceux des adversaires ne sont pas montrés. Ce qui vient de changer est surligné.",n:"Moment {n} sur {t}",prec:"← Retour",suiv:"Suite →",
  fini:"Vos quatre Capos sont joués, l'ACTE se termine… et les Mafieux arrivent ! Ce sera l'affaire du chapitre 7. Si tout n'est pas encore clair, c'est normal : les étapes suivantes reprennent l'essentiel de ce que vous venez de voir.",
@@ -464,6 +481,50 @@ tm:{t:"L'ACTE 1, moment par moment",h:"Partie à 3 ou 4 joueurs. L'appli joue vo
   ["Tour 4 · Restaurant","Le Restaurant vous oblige à défausser une carte et à choisir votre place dans l'ordre du tour. Vous sacrifiez la carte Flotte et prenez la 2e place. Cette place a un autre intérêt : protéger un Bâtiment vous coûtera 3 Influence, au lieu de 4 à la première."],
   ["Tour 4 · La vente","Le Restaurant offre ensuite deux actions différentes. La première : jouer une carte Activité. « Piano Lounge » vous donne 1 Livre Comptable, puis vend vos 2 tonneaux. Avec une Notoriété de 8, un Speakeasy vend chaque tonneau 10 $. Vous voilà avec 24 $ !"],
   ["Tour 4 · La protection","La seconde : jouer jusqu'à deux tuiles Ville. Celle ramassée dans le District 8 dit « Obtenir une Protection ». Vos quatre cartes posées donnent 8 Influence, et 3 suffisent pour envoyer votre Gangster garder le Speakeasy du District 7. Vous piochez une dernière carte."]]},
+ep:{h:"",
+  bravo:"Dix décisions sans erreur : Lucky Luciano vous garde une place à sa table. Bonne première partie !",
+  revoir:"Épreuve terminée, et le tutoriel aussi : vous pouvez jouer ! Chaque ligne marquée ✗ ouvre l'étape à revoir. Vous pouvez refaire l'épreuve quand vous le voulez.",
+  pas:[{k:"ass",
+  q:"Une de vos cartes Assistant offre 2 Livres, et vous remplissez deux objectifs. Ce tour-ci, vous envoyez votre Capo au Restaurant. Pouvez-vous y placer ces 2 Livres ?",
+  o:["Oui, car la carte Assistant se joue avant le Capo","Non, ils ne serviront qu'à votre prochain tour","Non, la carte Assistant se joue après le Capo"],
+  w:"Le bonus de la carte Assistant arrive au tout début de votre tour. Vos Livres sont donc prêts quand votre Capo entre au Restaurant."},{k:"mem",
+  q:"Waxey Gordon est votre Associé, et le District 4 est le sien. Votre Force est de 3, et vous pouvez le payer. Quel Speakeasy Mafieux pouvez-vous prendre ?",
+  o:["Celui du District 12","Celui du District 4","L'un ou l'autre"],
+  w:"Avec votre Homme de Main et votre Associé, vous montez à 3 + 1 + 4 = 8, et vous dépassez 6. Mais les Speakeasies de votre Associé sont intouchables : c'est l'honneur des voleurs !"},{k:"liv",
+  q:"Votre Camion transporte 2 tonneaux, et il lui reste assez de portée pour aller partout. Dans quels Districts pouvez-vous livrer ?",
+  o:["Seulement dans le District 9","Dans les Districts 7 et 9","Dans les Districts 8 et 9"],
+  w:"Votre Speakeasy du District 7 a déjà son tonneau, et l'on ne livre jamais à la Distillerie. Le second tonneau restera dans le Camion."},{k:"ven",
+  q:"Vous jouez une carte Soirée, et vos trois Bâtiments ont un tonneau. Combien pouvez-vous gagner au plus ?",
+  o:["40 $","55 $","35 $"],
+  w:"Votre marqueur Soirée vous limite à 2 tonneaux, et c'est vous qui choisissez lesquels. Vendez ceux du Nightclub et du Casino, à 20 $ chacun."},{k:"doc",
+  q:"Vous obtenez un Gangster et vous le placez aux Docks. Votre ancien Gangster, déjà là, serait plus utile dans une autre colonne. Peut-il bouger ?",
+  o:["Oui, mais sans recevoir de bonus","Oui, et il reçoit le bonus de sa nouvelle rangée","Non, il reste où il est"],
+  w:"Quand un nouveau Gangster arrive aux Docks, les autres peuvent changer de place. Seul le nouveau venu reçoit un bonus."},{k:"inf",
+  q:"Pour obtenir une Protection, vous avez utilisé toute l'Influence de vos cartes, et vous avez défaussé un jeton Influence. De combien d'Influence disposerez-vous pour la prochaine ?",
+  o:["5","0","6"],
+  w:"Vos cartes posées donnent 2 + 1 + 2 = 5, et cette Influence ne s'épuise pas. Seul le jeton est parti."},{k:"par",
+  q:"Un adversaire discute avec la personne dont vous avez besoin. Vous pensez au Parc, mais ses trois personnes ont déjà un Capo. Que pouvez-vous faire ?",
+  o:["Changer de plan, car l'échange n'est plus possible","Aller quand même au Parc, qui accueille tous les Capos","Échanger votre Capo sans passer par le Parc"],
+  w:"Chaque échange occupe une personne du Parc jusqu'à la fin de l'ACTE. Le seul Lieu sans limite, c'est le Restaurant."},{k:"maf",
+  q:"Birdie Brown attaque vos deux Bâtiments du District 9. Vous les défendez tous les deux avec succès. Que devient-elle ?",
+  o:["Elle quitte la partie","Elle reste dans le District, sans Speakeasy","Elle attaque le District suivant"],
+  w:"Il n'y avait aucun emplacement vide, et vous n'avez rien perdu. Un Mafieux qui n'ouvre aucun Speakeasy en arrivant quitte la partie."},{k:"con",
+  q:"Le Flic vient d'arriver dans le District 8. Qui le contrôle ?",
+  o:["Votre adversaire","Vous","Vous et votre adversaire"],
+  w:"Les deux Bâtiments sont protégés, c'est donc leur type qui décide. Un Nightclub passe devant un Speakeasy."},{k:"fin",
+  q:"C'est votre dernier tour. Vous avez encore un Gangster en Zone VIP, et assez d'Influence pour l'envoyer. Quel Bâtiment protégez-vous pour gagner le plus d'argent ?",
+  o:["Votre Casino","Votre Nightclub","Aucun, ils sont déjà tous actifs"],
+  w:"Au décompte, un Bâtiment sans Gangster ne rapporte rien, même s'il est actif. Ici, le Casino rapporte 20 $, le Nightclub 15 $."}],
+  b:{ass:["La carte Assistant se joue avant le Capo","tour"],
+  mem:["On n'attaque pas les Speakeasies de son Associé","renforts"],
+  liv:["On livre à un bar actif qui n'a pas de tonneau","camions"],
+  ven:["La Soirée fixe le nombre de tonneaux vendus","vendre"],
+  doc:["Aux Docks, seul le nouveau Gangster reçoit un bonus","gangster"],
+  inf:["L'Influence des cartes ne s'épuise pas","proteger"],
+  par:["Le Parc n'a que trois personnes","parc"],
+  maf:["Un Mafieux sans Speakeasy à son arrivée quitte la partie","defendre"],
+  con:["Entre Bâtiments protégés, le type décide","controle"],
+  fin:["Seuls les Bâtiments protégés rapportent à la fin","decompte"]}},
 cs:{c7:{h:"Partie à 4 joueurs, fin de l'ACTE 2. Tout se suit, d'une décision à l'autre.",
   bravo:"Vos affaires ont survécu à la nuit, et le patron est content de vous !",
   pas:[{k:"ega",
@@ -678,5 +739,10 @@ aide:`<h1>Aide-mémoire</h1>
 <li><b>Quand les Flics arrivent :</b> chaque tuile Flics devient un Flic. Les Bâtiments sans Gangster de ces Districts deviennent inactifs.</li>
 <li><b>Quand on compte un District :</b> un Bâtiment protégé passe devant, puis Casino, Nightclub, Speakeasy, Distillerie. Un seul Bâtiment actif par joueur, et les ex æquo contrôlent tous. Sans Bâtiment actif de joueur, un Speakeasy Mafieux suffit aux Mafieux.</li>
 <li><b>Quand Lucky Luciano paie :</b> votre place est le nombre de marqueurs au-dessus du vôtre et sur sa case, le vôtre et celui des Mafieux compris. Sans District dans la Zone, pas de paiement. L'argent va dans votre coffre.</li></ul>
-<p class="muted">Cet aide-mémoire grandira avec le dernier chapitre : la fin de la partie.</p>`
+<h2>La fin de la partie</h2>
+<ul class="quand"><li><b>Quand l'ACTE 4 commence :</b> vous n'avez qu'un seul Capo, donc un seul tour. Ensuite, pas de phase de Lucky Luciano, on passe au décompte.</li>
+<li><b>Quand vous comptez votre argent :</b> cash et coffre, à leur valeur entière.</li>
+<li><b>Quand un Bâtiment a son Gangster :</b> ajoutez 10 $ pour un Speakeasy, 15 $ pour un Nightclub, 20 $ pour la Distillerie, 20 $ pour un Casino. Sans Gangster, il ne rapporte rien, même actif.</li>
+<li><b>Quand vous avez des cartes Assistant :</b> chaque bouteille différente rapporte la somme de sa carte. Une bouteille en double ne compte qu'une fois. Comptez aussi les cartes derrière votre écran.</li>
+<li><b>Quand il y a égalité :</b> Bâtiments protégés, puis Bâtiments en tout, puis Livres falsifiés, puis Gangsters présents.</li></ul>`
 };
