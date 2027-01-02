@@ -2255,7 +2255,7 @@ regRien:"Jo has no building to defend. Resolve yours as usual.",regNon:"None of 
 cop:"A Cop enters each district shown by a Cop tile.",copI:"These buildings of Jo's stop Operating: {l}.",
 ctlRien:"Jo has no Operating buildings. Lucky Luciano gives him nothing.",paie:"{z}: Jo is in {n}, and gains {m}.",paie0:"Jo gains nothing this time.",
 na2:"Everyone takes their Capos back. Place 2 new Mobster District tiles and 4 new Cop tiles.",na3:"Everyone takes their Capos back. Place 3 new Mobster District tiles and 4 new Cop tiles.",na4:"Everyone takes their Capos back, but will only play one. This is the last round!"},
-q:{ouiT:"Yes, and there is a City tile on the space",ouiS:"Yes, but no City tile",non:"No",okT:"Done, continue",
+q:{oui20:"Yes",ouiT:"Yes, and there is a City tile on the space",ouiS:"Yes, but no City tile",non:"No",okT:"Done, continue",
 lieu:"{l}: where can Jo's Capo go?",lieuP:"Jo takes the left spot if it's free, otherwise the right one.",lieuP1:"Only one spot is still possible for Jo.",l:["On the left, the spot is free","On the right, the spot is free"],libre:"The spot is free",prises:"Nowhere, they're all taken",prise:"The spot is taken",
 parc:"Is there a free spot in the Park?",parcO:"Yes, there is a free spot",parcN:"No, the Park is full",
 bat:"{b}, district {d}: can Jo move in?",batP:"Yes if there's an empty space left, or a Mobster Speakeasy. Jo always has enough Strength to take it!",
@@ -2434,7 +2434,7 @@ function question(){const e=S.f[0],q=(t,r,x)=>`<p class="jo-q">${nb(t)}</p>${x||
  case "lieu":{const c=carteN(S.c),l=placesDe(c.lieu).filter(p=>!capoA(c.lieu,p));return q(T(X.q.lieu,{l:X.lieux[c.lieu]}),l.map((p,i)=>rep("lieu",p,c.lieu==="doc"?X.q.libre:X.q.l[p],i?"":"pri")).join("")+rep("lieu","non",l.length>1?X.q.prises:X.q.prise),`<p class="jo-pt">${nb(l.length>1?X.q.lieuP:X.q.lieuP1)}</p>`)}
  case "parc":return q(X.q.parc,rep("parc","oui",X.q.parcO,"pri")+rep("parc","non",X.q.parcN));
  case "bat":return q(T(X.q.bat,{b:nomT(e.t),d:e.d}),oui("bat"),`<p class="jo-pt">${nb(X.q.batP)}</p>`);
- case "d20":return q(T(X.q.d20,{d:e.d}),oui("d20"),`<p class="jo-pt">${nb(X.q.d20P)}</p>`);
+ case "d20":return q(T(X.q.d20,{d:e.d}),rep("d20","t",X.q.oui20,"pri")+rep("d20","non",X.q.non),`<p class="jo-pt">${nb(X.q.d20P)}</p>`);
  case "ast":return q(X.q.ast,[20,15,10,5].map(n=>rep("ast",n,T(X.q.astN,{m:arg(n)}))).join("")+rep("ast",0,X.q.astD),`<p class="jo-pt">${nb(S.bo.length?T(X.q.astJ,{l:liste(S.bo.slice().sort((a,b)=>b-a).map(arg))}):X.q.ast0)}</p>`);
  case "emb":return q(X.q.emb,[0,1,2].map(z=>rep("emb",z,X.zones[z])).join(""),`<p class="jo-pt">${nb(X.q.embP)}</p>`);
  case "liv":{const L=planLivres(e),z=zonesLiv();return `<p class="jo-q">${nb(X.q.liv)}</p>${z.length?`<p class="jo-pt">${nb(X.q.livZ)}</p><div class="jo-seg">${z.map(k=>bascule("lz",k,nb(T(X.q.livZb,{z:X.zones[k],l:liste(S.bat.filter(b=>b.g&&Z(b.d)===k).sort(tri).map(nomB))})),e.zo.includes(k))).join("")}</div>`:""}<p class="jo-lab">${nb(L.length?X.q.livL:X.q.liv0)}</p>${L.length?`<ul class="jo-obj">${L.map(x=>`<li><span>${nomObj(x.id)} <b>${arg(x.m)}</b></span>${x.id[0]==="z"?"":bt("lp",x.id,X.q.livP)}</li>`).join("")}</ul>`:""}<div class="jo-reps">${rep("liv",null,X.fait,"pri")}</div>`}

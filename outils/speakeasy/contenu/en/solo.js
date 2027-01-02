@@ -35,7 +35,7 @@ regRien:"Jo has no building to defend. Resolve yours as usual.",regNon:"None of 
 cop:"A Cop enters each district shown by a Cop tile.",copI:"These buildings of Jo's stop Operating: {l}.",
 ctlRien:"Jo has no Operating buildings. Lucky Luciano gives him nothing.",paie:"{z}: Jo is in {n}, and gains {m}.",paie0:"Jo gains nothing this time.",
 na2:"Everyone takes their Capos back. Place 2 new Mobster District tiles and 4 new Cop tiles.",na3:"Everyone takes their Capos back. Place 3 new Mobster District tiles and 4 new Cop tiles.",na4:"Everyone takes their Capos back, but will only play one. This is the last round!"},
-q:{ouiT:"Yes, and there is a City tile on the space",ouiS:"Yes, but no City tile",non:"No",okT:"Done, continue",
+q:{oui20:"Yes",ouiT:"Yes, and there is a City tile on the space",ouiS:"Yes, but no City tile",non:"No",okT:"Done, continue",
 lieu:"{l}: where can Jo's Capo go?",lieuP:"Jo takes the left spot if it's free, otherwise the right one.",lieuP1:"Only one spot is still possible for Jo.",l:["On the left, the spot is free","On the right, the spot is free"],libre:"The spot is free",prises:"Nowhere, they're all taken",prise:"The spot is taken",
 parc:"Is there a free spot in the Park?",parcO:"Yes, there is a free spot",parcN:"No, the Park is full",
 bat:"{b}, district {d}: can Jo move in?",batP:"Yes if there's an empty space left, or a Mobster Speakeasy. Jo always has enough Strength to take it!",
